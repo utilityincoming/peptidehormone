@@ -387,6 +387,95 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 17, kind: "modification", label: "LKKTETQ (17–23)", detail: "The fragment marketed as TB-500 is the N-acetylated form of this stretch." },
     ],
   },
+  {
+    slug: "exenatide",
+    form: "Exenatide (exendin-4)",
+    residues: "HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS",
+    source: "UniProt P26349, exendin-4 (residues 48–86)",
+    marks: [
+      ...termini(39, "C-terminal serine amide (Ser39)."),
+      { at: 2, kind: "modification", label: "Gly2", detail: "Glycine at position 2 (GLP-1 has alanine) resists DPP-4 — the basis of exendin-4's durability." },
+    ],
+  },
+  {
+    slug: "pramlintide",
+    form: "Pramlintide",
+    residues: "KCNTATCATQRLANFLVHSSNNFGPILPPTNVGSNTY",
+    source: "PubChem CID 70691388; human amylin with Pro at 25, 28, 29",
+    marks: [
+      ...termini(37, "C-terminal tyrosine amide (Tyr37)."),
+      { at: [2, 7], kind: "disulfide", label: "Cys2–Cys7", detail: "N-terminal ring inherited from amylin." },
+      { at: 25, kind: "modification", label: "Pro25", detail: "One of three prolines (25, 28, 29) that block the aggregation native amylin undergoes." },
+      { at: 28, kind: "modification", label: "Pro28", detail: "Proline replaces the native serine." },
+      { at: 29, kind: "modification", label: "Pro29", detail: "Proline replaces the native serine." },
+    ],
+  },
+  {
+    slug: "bpc-157",
+    form: "BPC-157 (pentadecapeptide)",
+    residues: "GEPPPGKPADDAGLV",
+    source: "PubChem CID 9941957 (formula C62H98N16O22); a partial sequence of gastric protein BPC",
+    marks: [
+      ...termini(15, "Free C-terminus (Val15)."),
+    ],
+  },
+  {
+    slug: "tb-500",
+    form: "TB-500 (Ac-LKKTETQ)",
+    residues: "LKKTETQ",
+    source: "FDA 2026 evaluation: Ac-LKKTETQ, thymosin β4 residues 17–23",
+    marks: [
+      ...termini(7, "Free C-terminus (Gln7)."),
+      { at: 1, kind: "modification", label: "N-acetyl-Leu1", detail: "N-terminal acetylation is what distinguishes TB-500 from the bare LKKTETQ fragment." },
+    ],
+  },
+  {
+    slug: "semax",
+    form: "Semax (MEHFPGP)",
+    residues: "MEHFPGP",
+    source: "PubChem CID 122178; synthetic heptapeptide",
+    marks: [
+      ...termini(7, "Free C-terminus (Pro7)."),
+      { at: 1, kind: "modification", label: "MEHF (1–4)", detail: "Residues 1–4 are the ACTH(4–7) fragment; the Pro-Gly-Pro tail is added for stability." },
+    ],
+  },
+  {
+    slug: "dsip",
+    form: "DSIP (nonapeptide)",
+    residues: "WAGGDASGE",
+    source: "PubChem CID 68816; delta sleep-inducing peptide",
+    marks: [
+      ...termini(9, "Free C-terminus (Glu9)."),
+    ],
+  },
+  {
+    slug: "epitalon",
+    form: "Epitalon (Ala-Glu-Asp-Gly)",
+    residues: "AEDG",
+    source: "ChEBI:230091; synthetic tetrapeptide",
+    marks: [
+      ...termini(4, "Free C-terminus (Gly4)."),
+    ],
+  },
+  {
+    slug: "kpv",
+    form: "KPV — α-MSH(11–13)",
+    residues: "KPV",
+    source: "ChEBI:160254; the C-terminal tripeptide of α-MSH",
+    marks: [
+      ...termini(3, "Free C-terminus (Val3)."),
+    ],
+  },
+  {
+    slug: "ghk-cu",
+    form: "GHK-Cu (Gly-His-Lys · Cu²⁺)",
+    residues: "GHK",
+    source: "DrugBank DB14683; copper-binding tripeptide",
+    marks: [
+      ...termini(3, "Free C-terminus (Lys3)."),
+      { at: 2, kind: "modification", label: "His2 · Cu²⁺", detail: "The histidine imidazole anchors the coordinated copper(II) ion." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
