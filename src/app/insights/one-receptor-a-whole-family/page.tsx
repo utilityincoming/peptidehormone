@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -72,7 +72,7 @@ export default function Article() {
             <Section title="One dock, many ligands">
               <P>
                 All of these signals converge on a shared entry point: the{" "}
-                <Em>activin type&nbsp;II receptors</Em>, ActRIIA and ActRIIB. A ligand
+                <Em>activin type&nbsp;II receptors</Em>, ActRIIA and ActRIIB. A <Term slug="ligand">ligand</Term>
                 docks there, the receptor recruits a type&nbsp;I partner (the kinases ALK4
                 or ALK5), and that pair switches on{" "}
                 <Link href="/hormones/activin-a" className={LINK}>Smad2/3</Link> inside the

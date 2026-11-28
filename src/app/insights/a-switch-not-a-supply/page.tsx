@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -123,7 +123,7 @@ export default function Article() {
                 growth-axis peptides, where you cycle to keep a receptor from going numb to a
                 signal it&rsquo;s hearing too constantly. GHK-Cu&rsquo;s effect is dose-triggered
                 transcriptional programming, not a receptor waiting to fatigue. So the reason to
-                break isn&rsquo;t to <Em>prevent desensitization</Em> &mdash; it&rsquo;s to let a
+                break isn&rsquo;t to <Term slug="desensitization"><Em>prevent desensitization</Em></Term> &mdash; it&rsquo;s to let a
                 phased program reach the phase that makes the work permanent.
               </Callout>
             </Section>

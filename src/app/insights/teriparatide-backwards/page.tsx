@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -176,7 +176,7 @@ export default function Article() {
                 secretes PTHrP continuously into the blood, the result is the leading cause
                 of hypercalcemia of malignancy — the skeleton stripped of calcium by exactly
                 the mechanism continuous PTH1-receptor signaling predicts. One receptor, two
-                ligands, and in both the identical rule: a pulse builds bone, a plateau
+                <Term slug="ligand">ligands</Term>, and in both the identical rule: a pulse builds bone, a plateau
                 dissolves it. The receptor is not reading which molecule arrived; it is
                 reading how long the message lasts.
               </P>
