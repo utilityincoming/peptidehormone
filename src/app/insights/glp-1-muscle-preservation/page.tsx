@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -151,7 +151,7 @@ export default function Article() {
               <P>
                 The proof that this brake is real, and releasable, is dramatic: animals
                 and rare humans born without functional myostatin develop pronounced
-                muscle hypertrophy. The body&rsquo;s natural antagonist,{" "}
+                muscle hypertrophy. The body&rsquo;s natural <Term slug="antagonist">antagonist</Term>,{" "}
                 <Link href="/hormones/follistatin" className={LINK}>follistatin</Link>,
                 binds and neutralizes both myostatin and activin — the endogenous way of
                 lifting the brake. That is the biology a new class of drugs is trying to
@@ -163,7 +163,7 @@ export default function Article() {
             <Section title="Releasing the brake, three ways">
               <P>
                 The programs racing into this space differ in one decisive way:{" "}
-                <Em>how far up the pathway they cut in</Em>. Block a single ligand and
+                <Em>how far up the pathway they cut in</Em>. Block a single <Term slug="ligand">ligand</Term> and
                 you get precision; block the shared receptor and you catch everything
                 signaling through it for a bigger effect. Three antibodies, paired with a
                 GLP-1 drug, map that spectrum from most selective to broadest — each a

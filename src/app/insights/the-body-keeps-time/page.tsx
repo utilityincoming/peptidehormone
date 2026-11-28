@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -106,7 +106,7 @@ export default function Article() {
             <Section title="Why a receptor can read time">
               <P>
                 For timing to carry meaning, something downstream has to be able to tell a
-                pulse from a plateau. That something is receptor <Em>desensitization</Em>,
+                pulse from a plateau. That something is receptor <Term slug="desensitization"><Em>desensitization</Em></Term>,
                 and it is the shared machinery under every case that follows. A receptor
                 pulsed with gaps recovers between beats and answers each one cleanly. The
                 same receptor bathed in a continuous, high level downregulates — it uncouples
@@ -146,7 +146,7 @@ export default function Article() {
                 </Link>{" "}
                 is released in sharp nightly bursts over near-zero troughs, and it is the
                 burst pattern, not the average level, the tissues read — which is why
-                injected GH, a flat plateau, is a worse signal than a secretagogue that lets
+                injected GH, a flat plateau, is a worse signal than a <Term slug="secretagogue">secretagogue</Term> that lets
                 the gland fire its own pulse.{" "}
                 <Link href="/insights/teriparatide-backwards" className={LINK}>
                   Parathyroid hormone

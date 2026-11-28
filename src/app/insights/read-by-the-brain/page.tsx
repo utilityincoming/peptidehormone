@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -85,7 +85,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The sentence written for the pancreas">
               <P>
-                For a decade the incretin story was a metabolic one: hold blood sugar, quiet
+                For a decade the <Term slug="incretin">incretin</Term> story was a metabolic one: hold blood sugar, quiet
                 appetite, lower weight. The{" "}
                 <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> and{" "}
                 <Link href="/hormones/gip" className={LINK}>GIP</Link> receptors were studied
@@ -98,7 +98,7 @@ export default function Article() {
               <P>
                 It is, mechanically, close to familiar ground: a single peptide that agonizes
                 both GIP and GLP-1, the same receptor pair as tirzepatide, engineered for a far
-                longer half-life — roughly 9 to 12.5 days in Lilly&rsquo;s{" "}
+                longer <Term slug="half-life">half-life</Term> — roughly 9 to 12.5 days in Lilly&rsquo;s{" "}
                 <a href={REF.phase1} target="_blank" rel="noopener noreferrer" className={LINK}>2026 Phase 1 poster</a>,
                 supporting weekly dosing. What is unfamiliar is the direction.
                 Eli Lilly is leading brenipatide&rsquo;s development not with obesity but with
