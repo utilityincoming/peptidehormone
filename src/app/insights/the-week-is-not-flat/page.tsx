@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -72,7 +72,7 @@ export default function Article() {
               <P>
                 <Link href="/hormones/cagrilintide" className={LINK}>Cagrilintide</Link> is
                 injected once a week, and a weekly habit trains people to treat the drug as a
-                weekly mood: on, or not on. The pharmacokinetics do not work that way. The
+                weekly mood: on, or not on. The <Term slug="pharmacokinetics">pharmacokinetics</Term> do not work that way. The
                 human half-life reported for it is 159 to 195 hours — about seven to eight
                 days. At the next injection, on that range, something like half of the
                 previous dose is still in circulation and something like half is gone. The
@@ -83,7 +83,7 @@ export default function Article() {
               <P>
                 That return gets misread in both directions. As failure: the drug wore off,
                 so it is not strong enough. As a cue to add more before the week is over. The
-                first reading ignores the clock. The second fights it. A half-life near the
+                first reading ignores the clock. The second fights it. A <Term slug="half-life">half-life</Term> near the
                 dosing interval also means the injections stack. Each new one lands on the
                 remainder of the earlier ones, so the level keeps rising for several weeks
                 even when the amount injected does not change. Week one at a given amount is

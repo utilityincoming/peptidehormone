@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -155,7 +155,7 @@ export default function Article() {
                 One precursor, cleaved tissue-specifically into different products — a pigment
                 signal here, a stress signal there. ACTH&rsquo;s own receptor, MC2R on the
                 adrenal, is unusual in responding essentially only to ACTH and not to the
-                MSH peptides it shares a parent with, which is how the melanocortin family
+                MSH peptides it shares a parent with, which is how the <Term slug="melanocortin">melanocortin</Term> family
                 keeps a pigment hormone and a cortisol hormone from being confused. The
                 stress chain, in other words, is a branch of the same POMC tree the{" "}
                 <Link href="/families/melanocortins" className={LINK}>melanocortin family</Link>{" "}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -68,7 +68,7 @@ export default function Article() {
             <Section title="The field you can read, and the field you can reach">
               <P>
                 A good reference is exhaustive about identity. It will give you a
-                peptide&rsquo;s sequence, its receptor, the second messenger it trips, the
+                peptide&rsquo;s sequence, its receptor, the <Term slug="second-messenger">second messenger</Term> it trips, the
                 half-life the native form is stuck with and the trick an analog uses to
                 escape it. That is the field you can <Em>read</Em>. It is complete, it is
                 stable, and — this is the quiet part — it is the same today as it was last
