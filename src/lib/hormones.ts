@@ -1583,6 +1583,7 @@ const BASE: Hormone[] = [
       "How does TB-500 relate to endogenous thymosin β4?",
       "What is genuinely known about TB-500 in humans?",
     ],
+    mw: 889,
     halfLife: "Poorly characterized in humans",
   },
 
