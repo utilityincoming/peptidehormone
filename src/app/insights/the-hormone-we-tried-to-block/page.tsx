@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -171,7 +171,7 @@ export default function Article() {
 
             <Section title="The blockers worked, and that was the problem">
               <P>
-                Several companies made glucagon receptor antagonists, and on the
+                Several companies made glucagon receptor <Term slug="antagonist">antagonists</Term>, and on the
                 measure they were designed for, they delivered. In phase 2, the oral
                 antagonist LY2409021 lowered blood glucose and HbA1c in people with
                 type 2 diabetes over 12 and 24 weeks (

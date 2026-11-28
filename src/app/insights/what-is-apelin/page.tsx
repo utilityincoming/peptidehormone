@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -198,7 +198,7 @@ export default function Article() {
               <P>
                 The developmental job belongs to elabela. In the fish, losing it
                 wrecks heart formation at a stage when apelin is dispensable for that
-                step. In adult mammals both ligands can dilate vessels and support
+                step. In adult mammals both <Term slug="ligand">ligands</Term> can dilate vessels and support
                 contraction. A paper that says &ldquo;the apelin receptor&rdquo; is
                 therefore ambiguous about which peptide was speaking. IUPHAR&rsquo;s
                 recommendation is to treat elabela as a second endogenous ligand and

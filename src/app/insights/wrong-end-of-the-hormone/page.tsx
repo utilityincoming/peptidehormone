@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { GlossaryTip as Term } from "@/components/GlossaryTip";
 
 const insight = getInsight("wrong-end-of-the-hormone")!;
 
@@ -62,7 +63,7 @@ export default function Article() {
                 &ndash; has exactly one approved on-demand treatment, and it is a peptide.{" "}
                 <Link href="/hormones/pt-141" className={LINK}>Bremelanotide</Link>, sold as
                 Vyleesi, was approved in June 2019 for premenopausal women with acquired,
-                generalised HSDD. Step two: bremelanotide is a <Em>melanocortin</Em>, an analog of
+                generalised HSDD. Step two: bremelanotide is a <Term slug="melanocortin"><Em>melanocortin</Em></Term>, an analog of
                 the pigment hormone{" "}
                 <Link href="/hormones/alpha-msh" className={LINK}>&alpha;-MSH</Link>. Step three:{" "}
                 <Link href="/hormones/kpv" className={LINK}>KPV</Link> is also a melanocortin, also

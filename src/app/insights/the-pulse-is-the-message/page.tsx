@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -129,7 +129,7 @@ export default function Article() {
                 rhythm.
               </P>
               <P>
-                The mechanism is receptor desensitization. A GnRH receptor that is
+                The mechanism is receptor <Term slug="desensitization">desensitization</Term>. A GnRH receptor that is
                 pulsed recovers between beats and answers each one; a receptor bathed
                 continuously downregulates, uncouples from its signaling, and goes
                 quiet. Later work mapped how the beat itself is decoded downstream,
@@ -182,7 +182,7 @@ export default function Article() {
             <Section title="The cleaner mirror: antagonists">
               <P>
                 If the agonist reaches OFF by the scenic route (stimulate, flare, then
-                desensitize), the antagonists take the direct one.{" "}
+                desensitize), the <Term slug="antagonist">antagonists</Term> take the direct one.{" "}
                 <Link href="/hormones/cetrorelix" className={LINK}>Cetrorelix</Link>,
                 ganirelix, degarelix and relugolix bind the GnRH receptor and block it,
                 so gonadotropin release falls immediately, with no flare. The clinical
