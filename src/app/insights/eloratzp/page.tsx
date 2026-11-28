@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -95,7 +95,7 @@ export default function Article() {
                 welds GLP-1 and amylin into one chain and fixes the ratio. CagriSema is
                 two pens of cagrilintide plus semaglutide. EloraTZP is the third answer:
                 two satiety families, independently engineered, mixed rather than fused.
-                A two-week amylin analog and a five-day dual incretin in the same
+                A two-week amylin analog and a five-day dual <Term slug="incretin">incretin</Term> in the same
                 injection is a mixture, not a molecule.
               </P>
               <Callout label="The reframe">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -74,7 +74,7 @@ export default function Article() {
               <DistillationDiagram />
               <P>
                 If that shape of story feels familiar, it should. It is the same move that
-                gave the melanocortin family its cleanest fragment &mdash; take a large,
+                gave the <Term slug="melanocortin">melanocortin</Term> family its cleanest fragment &mdash; take a large,
                 busy source, find the smallest piece that still does the interesting thing,
                 and keep only that. Where{" "}
                 <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link> was
@@ -132,7 +132,7 @@ export default function Article() {
 
             <Section title="The bioregulator hypothesis">
               <P>
-                A tripeptide is far too small to fold into a lock-and-key ligand for a cell-
+                A tripeptide is far too small to fold into a lock-and-key <Term slug="ligand">ligand</Term> for a cell-
                 surface receptor. So the Khavinson school proposes something else entirely,
                 and it is the boldest mechanistic claim in peptide science: that these
                 &ldquo;short peptide bioregulators&rdquo; pass through the cell and nuclear

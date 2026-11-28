@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -125,7 +125,7 @@ export default function Article() {
               </P>
               <P>
                 Drug companies followed the pharmacology anyway and built a family of
-                growth hormone secretagogues, including the oral compound MK-677. In
+                growth hormone <Term slug="secretagogue">secretagogues</Term>, including the oral compound MK-677. In
                 1996 a team at Merck used one of them as bait and cloned the receptor
                 it bound: a G-protein-coupled receptor in the pituitary and
                 hypothalamus with no known natural activator (
@@ -314,7 +314,7 @@ export default function Article() {
               <P>
                 The receptor had one more surprise. In 2018 a liver- and gut-derived
                 peptide called LEAP2, filed away years earlier as a minor antimicrobial,
-                was shown to be a natural antagonist of the ghrelin receptor. It rises
+                was shown to be a natural <Term slug="antagonist">antagonist</Term> of the ghrelin receptor. It rises
                 with feeding and falls with fasting, the mirror image of ghrelin (
                 <a href={REF.leap2} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Ge et&nbsp;al., Cell Metab, 2018
