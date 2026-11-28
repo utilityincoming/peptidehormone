@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -230,7 +230,7 @@ export default function Article() {
             <Section title="The brake, read as a signal">
               <P>
                 Somatostatin is the inverse of almost everything else on this shelf. The
-                incretins and the growth secretagogues are accelerators you supply; the
+                incretins and the growth <Term slug="secretagogue">secretagogues</Term> are accelerators you supply; the
                 natriuretic peptides are signals you{" "}
                 <Link href="/insights/the-heart-is-a-gland" className={LINK}>protect rather than replace</Link>.
                 Somatostatin is a brake you cannot usefully supply in native form, so medicine

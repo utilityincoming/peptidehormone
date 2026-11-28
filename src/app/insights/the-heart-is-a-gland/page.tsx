@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -100,7 +100,7 @@ export default function Article() {
                 out, is also a gland.
               </P>
               <P>
-                What it secretes are the <Em>natriuretic peptides</Em>. When the heart
+                What it secretes are the <Term slug="natriuretic-peptide"><Em>natriuretic peptides</Em></Term>. When the heart
                 wall is stretched, by the extra volume or pressure of a body carrying
                 too much fluid, cardiac muscle releases them into the blood:{" "}
                 <Link href="/hormones/anp" className={LINK}>ANP</Link> from the atria,{" "}

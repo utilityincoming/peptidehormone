@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -177,7 +177,7 @@ export default function Article() {
                 <a href={REF.willard} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Willard et&nbsp;al., 2020
                 </a>
-                ). That is what pharmacologists mean by <Em>biased</Em> agonism:
+                ). That is what pharmacologists mean by <Term slug="biased-agonism"><Em>biased</Em> agonism</Term>:
                 same receptor, different mix of downstream signals. The trafficking
                 studies tell the same story, with tirzepatide keeping more receptor at
                 the cell surface than matched GLP-1 agonists (

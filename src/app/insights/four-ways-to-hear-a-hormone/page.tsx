@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -111,10 +111,10 @@ export default function Article() {
             <Section title="The default: a G-protein-coupled receptor">
               <P>
                 The overwhelming majority of the catalog is heard the same way — by a{" "}
-                <Em>G-protein-coupled receptor</Em>, a single protein chain that threads back and
+                <Term slug="gpcr"><Em>G-protein-coupled receptor</Em></Term>, a single protein chain that threads back and
                 forth through the membrane seven times. When the peptide docks on its outer face,
                 the coil shifts and, on the inside, switches on a G-protein, which in turn fires a{" "}
-                <Em>second messenger</Em>: usually cAMP (through a Gs protein) or a pulse of
+                <Term slug="second-messenger"><Em>second messenger</Em></Term>: usually cAMP (through a Gs protein) or a pulse of
                 calcium (through Gq). The list is enormous —{" "}
                 <Link href="/insights/glp-1-signaling" className={LINK}>GLP-1</Link> and glucagon,{" "}
                 <Link href="/insights/teriparatide-backwards" className={LINK}>PTH</Link>,{" "}
@@ -136,7 +136,7 @@ export default function Article() {
                 second messenger, so a handful of molecules outside the cell become a loud signal
                 inside it — in seconds, and reversibly. That suits the moment-to-moment control
                 most hormones are for. It also carries the family&rsquo;s signature weakness:
-                over-stimulate a GPCR and it <Em>desensitizes</Em> — pulled off the surface and
+                over-stimulate a GPCR and it <Term slug="desensitization"><Em>desensitizes</Em></Term> — pulled off the surface and
                 quieted. That single fact is the engine behind an idea this reference meets again
                 and again, that{" "}
                 <Link href="/insights/the-body-keeps-time" className={LINK}>the body keeps

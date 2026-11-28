@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -118,7 +118,7 @@ export default function Article() {
               <P>
                 That is exactly the move behind{" "}
                 <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link>, the
-                anti-inflammatory tail cut from the melanocortin hormone α-MSH. Selank runs
+                anti-inflammatory tail cut from the <Term slug="melanocortin">melanocortin</Term> hormone α-MSH. Selank runs
                 the same play on a different parent: it is a modified fragment of tuftsin,
                 an immune-active peptide, re-pointed toward anxiety. In both cases the
                 engineering is the believable part — a short, peptidase-resistant fragment
@@ -190,7 +190,7 @@ export default function Article() {
 
             <Section title="The cautionary coda: DSIP">
               <P>
-                The neuropeptide shelf holds a standing warning about how long a brain
+                The <Term slug="neuropeptide">neuropeptide</Term> shelf holds a standing warning about how long a brain
                 peptide can stay unresolved.{" "}
                 <Link href="/hormones/dsip" className={LINK}>Delta sleep-inducing peptide</Link>{" "}
                 was pulled from the blood of sleeping rabbits in the 1970s and named for the
