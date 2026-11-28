@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -122,7 +122,7 @@ export default function Article() {
                 CCK answers the question &ldquo;should this meal end?&rdquo;, not &ldquo;how much
                 fat should the body carry?&rdquo; The long-run defended-weight machinery — the
                 world of <Link href="/insights/the-signal-you-cant-turn-up" className={LINK}>leptin</Link>{" "}
-                and the incretins — sits above it. Pushing a meal-ending signal harder doesn&rsquo;t
+                and the <Term slug="incretin">incretins</Term> — sits above it. Pushing a meal-ending signal harder doesn&rsquo;t
                 move the set-point it was never in charge of.
               </Callout>
             </Section>

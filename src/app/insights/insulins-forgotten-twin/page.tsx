@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -88,7 +88,7 @@ export default function Article() {
               </P>
               <AmylinReceptor />
               <P>
-                That accessory is a <Em>RAMP</Em> — a receptor activity-modifying protein.
+                That accessory is a <Term slug="ramp"><Em>RAMP</Em></Term> — a receptor activity-modifying protein.
                 On its own, the calcitonin receptor responds to calcitonin. Clamp a RAMP
                 onto it and the same core receptor is re-tuned: now it prefers amylin. Swap
                 which RAMP (there are three) and you get the family of amylin receptors. The
@@ -169,7 +169,7 @@ export default function Article() {
               <P>
                 So why is a hormone discovered in 1987 suddenly one of the hottest bets in
                 metabolic medicine? Because it does its work through a{" "}
-                <Em>different door</Em> than the incretins. GLP-1 drives satiety through the
+                <Em>different door</Em> than the <Term slug="incretin">incretins</Term>. GLP-1 drives satiety through the
                 GLP-1 receptor; amylin drives it through amylin receptors in the area
                 postrema. Two separate pathways converging on the same goal means their
                 effects <Em>stack</Em> rather than overlap — the appetite suppression adds

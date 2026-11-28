@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -104,7 +104,7 @@ export default function Article() {
               <P>
                 ACE-083 was the purest possible test of the idea. It was built from{" "}
                 <Link href="/hormones/follistatin" className={LINK}>follistatin</Link>, the
-                body&rsquo;s own myostatin antagonist, and engineered to stay where it was
+                body&rsquo;s own myostatin <Term slug="antagonist">antagonist</Term>, and engineered to stay where it was
                 put — injected <Em>directly into a target muscle</Em> so the effect would
                 be local and the rest of the body left alone. Acceleron ran it in
                 facioscapulohumeral muscular dystrophy (FSHD) and Charcot-Marie-Tooth
