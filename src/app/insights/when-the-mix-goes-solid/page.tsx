@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -237,7 +237,7 @@ export default function Article() {
                 reads a surface: a precise spacing of charges and backbone hydrogen
                 bonds. Isoaspartate changes both. Depending on whether that asparagine
                 sat in a contact, the edited chain can lose affinity, become a weaker
-                partial agonist, or — if the contact was not important — keep most of
+                <Term slug="partial-agonist">partial agonist</Term>, or — if the contact was not important — keep most of
                 its activity while presenting a new epitope. You cannot see which of
                 those you have. Insulin’s own pharmaceutical history is this reaction:
                 deamidation at specific A- and B-chain asparagines is a primary
@@ -345,7 +345,7 @@ export default function Article() {
               </P>
               <P>
                 Pharmaceutical combinations that do share a container — a few premixed
-                insulins, a co-formulated incretin — earned that container with
+                insulins, a co-formulated <Term slug="incretin">incretin</Term> — earned that container with
                 compatibility studies at a defined pH, with defined excipients, for a
                 defined hold time. The studies are the product. Two powders and a
                 bottle of bacteriostatic water are not a study. They are the conditions

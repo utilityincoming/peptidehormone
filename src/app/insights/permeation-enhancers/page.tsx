@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -117,7 +117,7 @@ export default function Article() {
             <P>Likewise, nausea, vomiting, diarrhea and constipation are real adverse effects in oral semaglutide labeling. They are not diagnostic tests for enhancer-mediated injury: the active GLP-1 drug itself has gastrointestinal effects and delays gastric emptying. A combination product’s symptom reports alone cannot apportion causality between peptide, enhancer, formulation and their interaction.<Cite n={6} /><Cite n={3} /></P>
           </Section>
           <Section title="Food, water and other pills: the formulation is the mechanism">
-            <P>The familiar “about one percent” belongs to a particular oral semaglutide formulation, not to the intrinsic oral absorbability of every peptide or every SNAC tablet. The archived January 2024 US Rybelsus label estimates absolute bioavailability at approximately 0.4–1%. It specifies an empty stomach, no more than four ounces of plain water, and at least 30 minutes before food, drink or other oral medicines. These are historical, product-specific labeling facts, not universal directions for future formulations.<Cite n={6} /></P>
+            <P>The familiar “about one percent” belongs to a particular oral semaglutide formulation, not to the intrinsic oral absorbability of every peptide or every SNAC tablet. The archived January 2024 US Rybelsus label estimates absolute <Term slug="bioavailability">bioavailability</Term> at approximately 0.4–1%. It specifies an empty stomach, no more than four ounces of plain water, and at least 30 minutes before food, drink or other oral medicines. These are historical, product-specific labeling facts, not universal directions for future formulations.<Cite n={6} /></P>
             <P>Why the choreography? A local absorption environment depends on tablet disintegration, co-location, fluid volume, residence time and competing contents. Survival in a stability assay is not proof of crossing; a large improvement over almost no baseline absorption can still leave little absolute exposure. Both mean exposure and its variability matter, especially when a drug has little margin between too little and too much.<Cite n={2} /><Cite n={4} /></P>
             <P>Interaction claims need the same discipline. The archived label reports 33% greater total thyroxine exposure with levothyroxine co-administration and warns that delayed gastric emptying can affect oral medicines. That is a demonstrated product interaction; it does not prove that SNAC indiscriminately admits all nearby drugs through a damaged barrier. “Everything gets absorbed more” is not a substitute for drug-specific interaction testing.<Cite n={6} /></P>
           </Section>
