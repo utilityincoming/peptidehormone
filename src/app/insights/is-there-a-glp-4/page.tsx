@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -95,7 +95,7 @@ export default function Article() {
                 sugar. If &ldquo;GLP-2&rdquo; meant &ldquo;GLP-1 but more,&rdquo; it would
                 act on metabolism harder. Instead it does something else entirely. The
                 sequence of numbers was never a ladder of power; it was a list of what fell
-                out of one prohormone.
+                out of one <Term slug="prohormone">prohormone</Term>.
               </P>
               <Callout label="The category error">
                 &ldquo;GLP-4&rdquo; asks for the next rung on a ladder that isn&rsquo;t a
@@ -122,7 +122,7 @@ export default function Article() {
             <Section title="Move 1 — a new hormone in the chord: amylin">
               <P>
                 The triple agonist recruited GIP and glucagon alongside GLP-1. The next
-                recruit isn&rsquo;t another incretin at all — it&rsquo;s{" "}
+                recruit isn&rsquo;t another <Term slug="incretin">incretin</Term> at all — it&rsquo;s{" "}
                 <Link href="/hormones/amylin" className={LINK}>amylin</Link>, a hormone
                 co-secreted with insulin that curbs appetite through a{" "}
                 <Em>separate</Em> brainstem circuit. Because it works through a different

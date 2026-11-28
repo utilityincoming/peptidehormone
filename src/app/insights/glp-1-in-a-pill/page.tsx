@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -213,7 +213,7 @@ export default function Article() {
 
             <Section title="Why this was supposed to be hard">
               <P>
-                None of this was expected to work. The GLP-1 receptor is a class B GPCR — a
+                None of this was expected to work. The GLP-1 receptor is a <Term slug="class-b-gpcr">class B GPCR</Term> — a
                 receptor with a large extracellular domain that evolved to grab a long
                 peptide by wrapping around it, like a hand closing over a rope. Small
                 molecules are pebbles by comparison, and for years the conventional wisdom

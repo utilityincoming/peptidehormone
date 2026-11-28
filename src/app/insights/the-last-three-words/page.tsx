@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -80,7 +80,7 @@ export default function Article() {
 
             <Section title="Cut to the clause">
               <P>
-                The melanocortin <Em>message</Em> &mdash; the part the receptors actually read
+                The <Term slug="melanocortin">melanocortin</Term> <Em>message</Em> &mdash; the part the receptors actually read
                 &mdash; sits in the middle of the peptide, four residues written
                 His&ndash;Phe&ndash;Arg&ndash;Trp. That is the pharmacophore: keep it and you
                 have a melanocortin agonist, pigment and appetite included.{" "}

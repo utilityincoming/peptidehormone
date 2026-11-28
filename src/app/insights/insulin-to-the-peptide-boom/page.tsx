@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -139,8 +139,8 @@ export default function Article() {
                 <a href={REF.eng} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Eng et&nbsp;al., JBC, 1992
                 </a>
-                ). Approved in 2005, it was the first of the incretin drugs: not a
-                replacement hormone, but a re-engineered <Em>signal</Em>. Acylation —
+                ). Approved in 2005, it was the first of the <Term slug="incretin">incretin</Term> drugs: not a
+                replacement hormone, but a re-engineered <Em>signal</Em>. <Term slug="acylation">Acylation</Term> —
                 bolting a fatty-acid chain onto the peptide so it clings to albumin — then
                 stretched the two-minute half-life of native GLP-1 into the week-long action
                 of{" "}
