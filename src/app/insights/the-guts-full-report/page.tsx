@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -112,7 +112,7 @@ export default function Article() {
                 voice in a coordinated chorus, co-released with others, timed against
                 the meal, and answered by the brain as a whole. What follows is a
                 reference read of the rest of the report: the family of gut and
-                appetite peptides the incretin era only partly borrowed.
+                appetite peptides the <Term slug="incretin">incretin</Term> era only partly borrowed.
               </P>
             </Section>
 
@@ -170,7 +170,7 @@ export default function Article() {
                 co-secretes both after a meal, the incretin the drugs copied and a
                 satiety peptide the drugs mostly left behind. They are released
                 together but read differently. GLP-1 acts through its own class B
-                receptor. Circulating PYY is trimmed by the same DPP-4 enzyme that
+                receptor. Circulating PYY is trimmed by the same <Term slug="dpp-4">DPP-4</Term> enzyme that
                 degrades GLP-1 into its active PYY3-36 form, which acts at Y2
                 receptors on the appetite circuits of the hypothalamus, a different
                 receptor on a different arm of the same system.

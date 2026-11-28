@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 
 const insight = getInsight("the-arm-that-points-at-the-liver")!;
@@ -116,7 +116,7 @@ export default function Article() {
                 right, the insulin arm holds blood sugar in check while the glucagon
                 arm spends energy and empties the liver. Balance the two and you
                 recruit weight loss from both sides of the ledger — less taken in,
-                more spent — with the liver getting a benefit neither incretin arm
+                more spent — with the liver getting a benefit neither <Term slug="incretin">incretin</Term> arm
                 delivers on its own.
               </P>
               <Callout label="The trade-off to respect">
