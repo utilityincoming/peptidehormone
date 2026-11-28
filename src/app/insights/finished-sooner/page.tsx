@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -132,7 +132,7 @@ export default function Article() {
 
             <Section title="Satiety and nausea are neighbors">
               <P>
-                Amylin is read in the area postrema, a hindbrain site with a thin
+                Amylin is read in the <Term slug="area-postrema">area postrema</Term>, a hindbrain site with a thin
                 blood–brain barrier so that a circulating hormone can be heard. The same
                 neighborhood is the chemoreceptor trigger zone: the place the body uses to
                 decide that something in the blood should be vomited. Satiety and nausea are

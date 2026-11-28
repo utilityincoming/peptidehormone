@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -117,7 +117,7 @@ export default function Article() {
                 receptor all its own. So there are exactly two buttons you can press
                 to ask for more growth hormone without injecting the hormone itself —
                 push GHRH, or press ghrelin&rsquo;s receptor — and the entire
-                secretagogue shelf is one or the other, or both at once.
+                <Term slug="secretagogue">secretagogue</Term> shelf is one or the other, or both at once.
               </P>
               <Callout label="The thesis">
                 The community&rsquo;s case for secretagogues over straight HGH is that
