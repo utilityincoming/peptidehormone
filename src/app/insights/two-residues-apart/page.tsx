@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -164,7 +164,7 @@ export default function Article() {
                 The <Em>vaptans</Em> run the opposite way: tolvaptan and conivaptan
                 <Em> block</Em> V2, so the kidney dumps free water without dumping
                 electrolytes — &ldquo;aquaretics.&rdquo; In the SALT trials, the oral V2
-                antagonist tolvaptan corrected the low sodium of hyponatremia (
+                <Term slug="antagonist">antagonist</Term> tolvaptan corrected the low sodium of hyponatremia (
                 <a href={REF.salt} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Schrier et&nbsp;al., NEJM, 2006
                 </a>

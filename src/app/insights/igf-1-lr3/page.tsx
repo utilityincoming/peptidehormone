@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -164,7 +164,7 @@ export default function Article() {
                 ternary complex with IGFBP-3 and the acid-labile subunit (ALS). That
                 complex is too big to leave the bloodstream easily, and it shields IGF-1
                 from degradation and clearance. This is why endogenous IGF-1 has a
-                circulating half-life measured in hours &ndash; roughly 12&ndash;16 h
+                circulating <Term slug="half-life">half-life</Term> measured in hours &ndash; roughly 12&ndash;16 h
                 &ndash; while the small free fraction clears in about 10&ndash;15 minutes (
                 <a href={REF.igfbp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   IGFBP biology

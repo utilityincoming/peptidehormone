@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -78,12 +78,12 @@ export default function Article() {
                 Performance catalogs are organized the way a person shops. Energy. Recovery.
                 A top five. Under each heading the names arrive with a time of day attached,
                 as if the hour were part of the molecule. It is not. A time of day is a claim
-                about <Em>pharmacokinetics</Em>: how fast the concentration rises, how fast it
+                about <Term slug="pharmacokinetics"><Em>pharmacokinetics</Em></Term>: how fast the concentration rises, how fast it
                 falls, and whether the next dose arrives before the last one is gone.
               </P>
               <P>
                 That claim is checkable, and checking it is how a stack comes apart. Three
-                questions cover almost every list. Has a human half-life been measured? Does
+                questions cover almost every list. Has a human <Term slug="half-life">half-life</Term> been measured? Does
                 that half-life, set against the interval, make a pulse or a plateau? Do the
                 names hit one receptor or two? The{" "}
                 <Link href="/insights/mechanism-is-not-proof" className={LINK}>
