@@ -298,6 +298,95 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: [1, 7], kind: "disulfide", label: "Cys1–Cys7", detail: "N-terminal ring required for receptor activity." },
     ],
   },
+  {
+    slug: "anp",
+    form: "ANP-28",
+    residues: "SLRRSSCFGGRMDRIGAQSGLGCNSFRY",
+    source: "UniProt P01160, atrial natriuretic peptide (residues 124–151)",
+    marks: [
+      ...termini(28, "Free C-terminal tyrosine (Tyr28)."),
+      { at: [7, 23], kind: "disulfide", label: "Cys7–Cys23", detail: "The 17-residue ring that defines the natriuretic peptide family." },
+    ],
+  },
+  {
+    slug: "bnp",
+    form: "BNP-32",
+    residues: "SPKMVQGSGCFGRKMDRISSSSGLGCKVLRRH",
+    source: "UniProt P16860, brain natriuretic peptide 32 (residues 103–134)",
+    marks: [
+      ...termini(32, "Free C-terminus (His32)."),
+      { at: [10, 26], kind: "disulfide", label: "Cys10–Cys26", detail: "The shared natriuretic-peptide ring, here within a longer chain." },
+    ],
+  },
+  {
+    slug: "alpha-msh",
+    form: "α-MSH",
+    residues: "SYSMEHFRWGKPV",
+    source: "UniProt P01189, melanocyte-stimulating hormone alpha (residues 138–150)",
+    marks: [
+      ...termini(13, "C-terminal valine amide (Val13)."),
+      { at: 1, kind: "modification", label: "N-acetyl-Ser1", detail: "N-terminal serine is acetylated — a hallmark of the mature α-MSH peptide." },
+      { at: 6, kind: "modification", label: "His6-Phe-Arg-Trp9", detail: "The His-Phe-Arg-Trp message motif every melanocortin shares." },
+    ],
+  },
+  {
+    slug: "acth",
+    form: "ACTH (1–39)",
+    residues: "SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF",
+    source: "UniProt P01189, corticotropin (residues 138–176)",
+    marks: [
+      ...termini(39, "Free C-terminus (Phe39)."),
+      { at: 6, kind: "modification", label: "His6-Phe-Arg-Trp9", detail: "The melanocortin message motif; residues 1–13 are the α-MSH sequence." },
+    ],
+  },
+  {
+    slug: "kisspeptin",
+    form: "Kisspeptin-10 (KISS1 112–121)",
+    residues: "YNWNSFGLRF",
+    source: "UniProt Q15726, kisspeptin-10 — the C-terminal receptor-active decapeptide",
+    marks: [
+      ...termini(10, "C-terminal phenylalanine amide (Phe10) — required for receptor activity."),
+    ],
+  },
+  {
+    slug: "apelin",
+    form: "[Pyr1]apelin-13",
+    residues: "QRPRLSHKGPMPF",
+    source: "UniProt Q9ULZ1, apelin-13 (residues 65–77)",
+    marks: [
+      ...termini(13, "Free C-terminal phenylalanine (Phe13)."),
+      { at: 1, kind: "modification", label: "pGlu1", detail: "The dominant circulating form carries an N-terminal pyroglutamate ([Pyr1]apelin-13)." },
+    ],
+  },
+  {
+    slug: "elabela",
+    form: "ELABELA / Toddler (ELA-32)",
+    residues: "QRPVNLTMRRKLRKHNCLQRRCMPLHSRVPFP",
+    source: "UniProt P0DMC3, apelin-receptor early endogenous ligand (residues 23–54)",
+    marks: [
+      ...termini(32, "Free C-terminus (Pro32)."),
+    ],
+  },
+  {
+    slug: "pyy",
+    form: "PYY(3–36)",
+    residues: "IKPEAPREDASPEELNRYYASLRHYLNLVTRQRY",
+    source: "UniProt P10082, peptide YY(3–36) — the DPP-4-truncated active form",
+    marks: [
+      ...termini(34, "C-terminal tyrosine amide (Tyr34)."),
+    ],
+  },
+  {
+    slug: "thymosin-beta-4",
+    form: "Thymosin β4",
+    residues: "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
+    source: "UniProt P62328, thymosin beta-4 (chain, residues 2–44)",
+    marks: [
+      ...termini(43, "Free C-terminus (Ser43)."),
+      { at: 1, kind: "modification", label: "N-acetyl-Ser1", detail: "N-terminal serine is acetylated after the initiator methionine is removed." },
+      { at: 17, kind: "modification", label: "LKKTETQ (17–23)", detail: "The fragment marketed as TB-500 is the N-acetylated form of this stretch." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
