@@ -240,6 +240,64 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 4, kind: "modification", label: "D-Phe4", detail: "X stands in for D-phenylalanine, not the L amino acid." },
     ],
   },
+  {
+    slug: "gnrh",
+    form: "Gonadoliberin / GnRH-I decapeptide",
+    residues: "QHWSYGLRPG",
+    source: "UniProt P01148, Gonadoliberin-1 (residues 24–33)",
+    marks: [
+      ...termini(10, "C-terminal glycine amide (Gly10)."),
+      { at: 1, kind: "modification", label: "pGlu1", detail: "N-terminal glutamine cyclized to pyroglutamate — blocks aminopeptidases." },
+    ],
+  },
+  {
+    slug: "trh",
+    form: "TRH (pGlu-His-Pro amide)",
+    residues: "QHP",
+    source: "UniProt P20396, thyrotropin-releasing hormone (residues 84–86)",
+    marks: [
+      ...termini(3, "C-terminal proline amide (Pro3)."),
+      { at: 1, kind: "modification", label: "pGlu1", detail: "N-terminal glutamine cyclized to pyroglutamate — the defining TRH modification." },
+    ],
+  },
+  {
+    slug: "secretin",
+    form: "Secretin",
+    residues: "HSDGTFTSELSRLREGARLQRLLQGLV",
+    source: "UniProt P09683, secretin (residues 28–54)",
+    marks: [
+      ...termini(27, "C-terminal valine amide (Val27)."),
+    ],
+  },
+  {
+    slug: "motilin",
+    form: "Motilin",
+    residues: "FVPIFTYGELQRMQEKERNKGQ",
+    source: "UniProt P12872, motilin (residues 26–47)",
+    marks: [
+      ...termini(22, "Free C-terminus (Gln22)."),
+    ],
+  },
+  {
+    slug: "cnp",
+    form: "CNP-22",
+    residues: "GLSKGCFGLKLDRIGSMSGLGC",
+    source: "UniProt P23582, CNP-22 (residues 105–126)",
+    marks: [
+      ...termini(22, "Cyclic C-terminus closed by the ring disulfide."),
+      { at: [6, 22], kind: "disulfide", label: "Cys6–Cys22", detail: "The 17-residue ring shared across the natriuretic peptide family." },
+    ],
+  },
+  {
+    slug: "calcitonin",
+    form: "Calcitonin",
+    residues: "CGNLSTCMLGTYTQDFNKFHTFPQTAIGVGAP",
+    source: "UniProt P01258, calcitonin (residues 85–116)",
+    marks: [
+      ...termini(32, "C-terminal proline amide (Pro32)."),
+      { at: [1, 7], kind: "disulfide", label: "Cys1–Cys7", detail: "N-terminal ring required for receptor activity." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
