@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -129,7 +129,7 @@ export default function Article() {
                 Amylin has no receptor gene of its own. It signals through the{" "}
                 <Link href="/hormones/calcitonin" className={LINK}>calcitonin</Link> receptor,
                 CTR, after that receptor has been clamped to one of three accessory
-                proteins, the RAMPs. CTR with RAMP1 is the amylin-1 receptor, AMY1; with
+                proteins, the <Term slug="ramp">RAMPs</Term>. CTR with RAMP1 is the amylin-1 receptor, AMY1; with
                 RAMP2, AMY2; with RAMP3, AMY3. The same core protein, dressed three ways,
                 listens to amylin; undressed, it listens to calcitonin, the thyroid hormone
                 that tells osteoclasts to stop resorbing bone. <Grade g="reference" />
