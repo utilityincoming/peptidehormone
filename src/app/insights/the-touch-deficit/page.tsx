@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -186,7 +186,7 @@ export default function Article() {
                   Lee et&nbsp;al., Molecular Psychiatry, 2018
                 </a>
                 ). The catch is efficiency: rodent pharmacokinetics put nasal
-                bioavailability at roughly <Em>2%</Em>, and only a tiny fraction of an
+                <Term slug="bioavailability">bioavailability</Term> at roughly <Em>2%</Em>, and only a tiny fraction of an
                 applied dose reaches the brain. Leading physiologists still caution
                 that the &ldquo;wish to believe&rdquo; in spray effects must be guarded
                 against with scepticism and rigor (
@@ -341,7 +341,7 @@ export default function Article() {
                 evidence.{" "}
                 <Link href="/hormones/pt-141" className={LINK}>Bremelanotide</Link>{" "}
                 (PT-141, brand name Vyleesi) is a cyclic heptapeptide agonist of
-                melanocortin receptors — principally MC4R, in the potency order MC1R &gt;
+                <Term slug="melanocortin">melanocortin</Term> receptors — principally MC4R, in the potency order MC1R &gt;
                 MC4R &gt; MC3R &gt; MC5R &gt; MC2R per the FDA label — acting{" "}
                 <Em>centrally</Em> on desire pathways rather than on vasculature, which
                 is what separates it from the PDE5 inhibitors (

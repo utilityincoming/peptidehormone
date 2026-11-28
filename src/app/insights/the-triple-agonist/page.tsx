@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, StatusNote, Term } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -165,7 +165,7 @@ export default function Article() {
                 effect on blood sugar, glucagon-receptor activation increases{" "}
                 <Em>energy expenditure</Em> — the body burns more fuel. On its own, that
                 comes packaged with the unwanted glucose-raising effect. But paired with
-                two incretins that drive glucose-dependent insulin release and appetite
+                two <Term slug="incretin">incretins</Term> that drive glucose-dependent insulin release and appetite
                 reduction, the glucose-raising arm is held in check while the
                 energy-expenditure arm is recruited. The incretins cover glucagon&rsquo;s
                 downside; glucagon adds a lever the incretins don&rsquo;t have.

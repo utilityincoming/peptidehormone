@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -144,7 +144,7 @@ export default function Article() {
             <Section title="The numbers, and the asterisks">
               <P>
                 In June 2025 two trials landed together in <Em>The Lancet</Em>. The
-                subcutaneous phase 1b/2a study randomized 125 adults with overweight or
+                <Term slug="subcutaneous">subcutaneous</Term> phase 1b/2a study randomized 125 adults with overweight or
                 obesity; at the top 60 mg weekly dose, mean weight loss reached 24.3% at
                 36 weeks against 1.1% on placebo, and — the detail Novo emphasized — the
                 weight curves had not flattened when the trial stopped (
@@ -197,7 +197,7 @@ export default function Article() {
               </P>
               <P>
                 It is also where the sceptical read stays sharp. The absorption-enhancer
-                route is inefficient by design: oral bioavailability is on the order of a
+                route is inefficient by design: oral <Term slug="bioavailability">bioavailability</Term> is on the order of a
                 percent, so the dose is large and much of it never arrives, and the pill
                 comes with real-world strings — fasting, a fixed sip of water, a wait before
                 eating. The deeper point is the one the{" "}

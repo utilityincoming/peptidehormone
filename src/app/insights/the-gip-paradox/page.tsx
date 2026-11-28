@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -76,7 +76,7 @@ export default function Article() {
             <Section title="What GIP normally does">
               <P>
                 GIP — glucose-dependent insulinotropic polypeptide — is the{" "}
-                <Em>other</Em> incretin, released from gut K-cells after a meal. Like GLP-1,
+                <Em>other</Em> <Term slug="incretin">incretin</Term>, released from gut K-cells after a meal. Like GLP-1,
                 it potentiates glucose-dependent insulin release, which is the
                 straightforward part. Its role in body weight and fat, though, has always
                 been the murkier one: older work tied GIP signaling to fat storage, while
