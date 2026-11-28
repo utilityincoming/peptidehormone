@@ -476,6 +476,61 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 2, kind: "modification", label: "His2 · Cu²⁺", detail: "The histidine imidazole anchors the coordinated copper(II) ion." },
     ],
   },
+  {
+    slug: "growth-hormone",
+    form: "Growth hormone (somatropin, 191 aa)",
+    residues: "FPTIPLSRLFDNAMLRAHRLHQLAFDTYQEFEEAYIPKEQKYSFLQNPQTSLCFSESIPTPSNREETQQKSNLELLRISLLLIQSWLEPVQFLRSVFANSLVYGASDSNVYDLLKDLEEGIQTLMGRLEDGSPRTGQIFKQTYSKFDTNSHNDDALLKNYGLLYCFRKDMDKVETFLRIVQCRSVEGSCGF",
+    source: "UniProt P01241, somatotropin (chain, residues 27–217)",
+    marks: [
+      ...termini(191, "Free C-terminus (Phe191)."),
+      { at: [53, 165], kind: "disulfide", label: "Cys53–Cys165", detail: "The large loop closing the four-helix bundle." },
+      { at: [182, 189], kind: "disulfide", label: "Cys182–Cys189", detail: "The small C-terminal loop." },
+    ],
+  },
+  {
+    slug: "igf-1",
+    form: "IGF-1 (70 aa)",
+    residues: "GPETLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
+    source: "UniProt P05019, insulin-like growth factor 1 (chain, residues 49–118)",
+    marks: [
+      ...termini(70, "Free C-terminus (Ala70)."),
+      { at: [6, 48], kind: "disulfide", label: "Cys6–Cys48", detail: "One of three disulfides holding the insulin-like fold." },
+      { at: [18, 61], kind: "disulfide", label: "Cys18–Cys61", detail: "The interchain-equivalent bridge of the insulin fold." },
+      { at: [47, 52], kind: "disulfide", label: "Cys47–Cys52", detail: "The intrachain A-domain bridge." },
+    ],
+  },
+  {
+    slug: "igf-2",
+    form: "IGF-2 (67 aa)",
+    residues: "AYRPSETLCGGELVDTLQFVCGDRGFYFSRPASRVSRRSRGIVEECCFRSCDLALLETYCATPAKSE",
+    source: "UniProt P01344, insulin-like growth factor 2 (chain, residues 25–91)",
+    marks: [
+      ...termini(67, "Free C-terminus (Glu67)."),
+      { at: [9, 47], kind: "disulfide", label: "Cys9–Cys47", detail: "One of three disulfides of the insulin-like fold." },
+      { at: [21, 60], kind: "disulfide", label: "Cys21–Cys60", detail: "The interchain-equivalent bridge of the insulin fold." },
+      { at: [46, 51], kind: "disulfide", label: "Cys46–Cys51", detail: "The intrachain A-domain bridge." },
+    ],
+  },
+  {
+    slug: "pth",
+    form: "PTH(1–84)",
+    residues: "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNFVALGAPLAPRDAGSQRPRKKEDNVLVESHEKSLGEADKADVNVLTKAKSQ",
+    source: "UniProt P01270, parathyroid hormone (chain, residues 32–115)",
+    marks: [
+      ...termini(84, "Free C-terminus (Gln84)."),
+      { at: 1, kind: "modification", label: "PTH(1–34)", detail: "The N-terminal 34 residues carry the full receptor-activating potency — the teriparatide fragment." },
+    ],
+  },
+  {
+    slug: "leptin",
+    form: "Leptin (146 aa)",
+    residues: "VPIQKVQDDTKTLIKTIVTRINDISHTQSVSSKQKVTGLDFIPGLHPILTLSKMDQTLAVYQQILTSMPSRNVIQISNDLENLRDLLHVLAFSKSCHLPWASGLETLDSLGGVLEASGYSTEVVALSRLQGSLQDMLWQLDLSPGC",
+    source: "UniProt P41159, leptin (chain, residues 22–167)",
+    marks: [
+      ...termini(146, "Cys146 closes the single disulfide."),
+      { at: [96, 146], kind: "disulfide", label: "Cys96–Cys146", detail: "The single disulfide required for the four-helix cytokine fold and receptor binding." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
