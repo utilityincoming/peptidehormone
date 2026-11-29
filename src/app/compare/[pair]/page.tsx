@@ -16,7 +16,7 @@ import {
   compareMetaDescription,
 } from "@/lib/compare";
 import { compareLd } from "@/lib/jsonld";
-import { comparisonEditorial } from "@/lib/compare-editorials";
+import { comparisonEditorial, isIndexableComparePair } from "@/lib/compare-editorials";
 import { BpcTbComparison } from "@/components/compare-bpc-tb";
 import { SemaTirzComparison } from "@/components/compare-sema-tirz";
 
@@ -49,6 +49,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/compare/${comparePairPath(ca, cb)}` },
+    // Template-only pairs: readable and link-following, but kept out of the index.
+    ...(isIndexableComparePair(a.slug, b.slug) ? {} : { robots: { index: false, follow: true } }),
     openGraph: { title: `${title} · Peptide Hormone`, description },
   };
 }
