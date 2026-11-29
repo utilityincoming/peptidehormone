@@ -476,19 +476,32 @@ async function runCheck() {
   // DrugBank (and sometimes CAS) sit behind Cloudflare and 403/429 any automated
   // request regardless of UA — a block, not a dead link. A browser UA + GET clears
   // most hosts (CAS included); the rest we report as SKIPPED, not failed, so the
-  // guard only trips on genuine 404/410/5xx.
+  // guard only trips on genuine 404/410 (persistent 5xx after retries is a warning).
   const BROWSER =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36";
   console.log(`Checking ${urls.length} identifier URLs…`);
   let bad = 0;
   let skipped = 0;
+  let unavailable = 0;
   for (const [slug, k, url] of urls) {
     try {
-      const res = await fetch(url, { method: "GET", headers: { "user-agent": BROWSER }, redirect: "follow" });
+      // A 5xx is usually the host having a bad hour (EBI outages take out every
+      // ChEBI/ChEMBL link at once), so retry with backoff before judging it.
+      let res;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await sleep(1000 * 2 ** attempt);
+        res = await fetch(url, { method: "GET", headers: { "user-agent": BROWSER }, redirect: "follow" });
+        if (res.status < 500) break;
+      }
       if (res.ok) continue;
       if (res.status === 403 || res.status === 429) {
         skipped++;
         continue; // bot-blocked, not dead
+      }
+      if (res.status >= 500) {
+        unavailable++;
+        console.log(`  ▲ ${slug} ${k}: HTTP ${res.status} (host unavailable, not counted) ${url}`);
+        continue;
       }
       bad++;
       console.log(`  ✗ ${slug} ${k}: HTTP ${res.status} ${url}`);
@@ -498,10 +511,13 @@ async function runCheck() {
     }
     await sleep(60);
   }
+  const notes = [skipped && `${skipped} bot-blocked`, unavailable && `${unavailable} host-unavailable (5xx)`]
+    .filter(Boolean)
+    .join(", ");
   console.log(
     bad
-      ? `\n${bad} dead link(s)${skipped ? ` (+${skipped} bot-blocked, skipped)` : ""}.`
-      : `\nAll reachable identifier URLs resolve${skipped ? ` (${skipped} bot-blocked hosts skipped)` : ""}.`,
+      ? `\n${bad} dead link(s)${notes ? ` (+${notes}, skipped)` : ""}.`
+      : `\nAll reachable identifier URLs resolve${notes ? ` (${notes} skipped)` : ""}.`,
   );
   return bad ? 1 : 0;
 }

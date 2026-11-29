@@ -1,0 +1,22 @@
+name: Identifier link check
+
+# Weekly dead-link guard for catalog identifier URLs (UniProt, PubChem, ChEBI,
+# ChEMBL, DrugBank…). Host outages (5xx) are retried and reported as warnings,
+# so only genuine 404/410s fail the job.
+on:
+  schedule:
+    - cron: "43 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identifiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm run check:identifiers
