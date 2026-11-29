@@ -4,6 +4,7 @@ import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 import { VENDORS } from "@/lib/affiliate";
+import { isIndexableComparePair } from "@/lib/compare-editorials";
 
 const BASE = "https://peptidehormone.com";
 
@@ -79,7 +80,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // One direction per pair: the reverse route canonicalises to this one, and a
     // sitemap that lists both tells Search Console we have twice the duplicates.
-    ...uniqueComparePairs().map(([a, b]) => ({
+    // Only pairs with editorial content: template-only pairs are noindex.
+    ...uniqueComparePairs()
+      .filter(([a, b]) => isIndexableComparePair(a, b))
+      .map(([a, b]) => ({
       url: `${BASE}/compare/${comparePairPath(a, b)}`,
       changeFrequency: "monthly" as const,
       priority: 0.65,
