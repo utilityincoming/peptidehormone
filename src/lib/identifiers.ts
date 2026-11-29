@@ -67,7 +67,7 @@ export const IDENTIFIERS: Record<string, ExternalIds> = {
   "cck": { wikipedia: "Cholecystokinin", wikidata: "Q60315441", pubchem: "16129670", uniprot: "P06307" },
   "secretin": { wikipedia: "Secretin", wikidata: "Q422301", pubchem: "71306891", drugbank: "DB00021", chebi: "135913", uniprot: "P09683", chembl: "CHEMBL1201488", cas: "108153-74-8" },
   "motilin": { wikipedia: "Motilin", wikidata: "Q126440", pubchem: "16136567", chebi: "80269", uniprot: "P12872", chembl: "CHEMBL525634", cas: "52906-92-0" },
-  "gnrh": { wikidata: "Q27077828", pubchem: "16132914", chebi: "5520", uniprot: "P01148" },
+  "gnrh": { wikidata: "Q27077828", pubchem: "638793", chebi: "5520", uniprot: "P01148" },
   "lh": { wikipedia: "Luteinizing hormone", wikidata: "Q50265477", drugbank: "DB14741", chebi: "81568", uniprot: "P01229", cas: "9002-67-9" },
   "fsh": { wikipedia: "Follicle-stimulating hormone", wikidata: "Q200774", chebi: "81569", uniprot: "P01225", cas: "9002-68-0" },
   "kisspeptin": { wikipedia: "Kisspeptin", wikidata: "Q909371", pubchem: "71306396", chebi: "758292", uniprot: "Q15726" },
