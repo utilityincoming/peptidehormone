@@ -531,6 +531,57 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: [96, 146], kind: "disulfide", label: "Cys96–Cys146", detail: "The single disulfide required for the four-helix cytokine fold and receptor binding." },
     ],
   },
+  {
+    slug: "lh",
+    form: "Luteinizing hormone (α/β heterodimer)",
+    chains: [
+      { id: "A", name: "α subunit (CGA — shared with FSH, hCG, TSH)", residues: "APDVQDCPECTLQENPFFSQPGAPILQCMGCCFSRAYPTPLRSKKTMLVQKNVTSESTCCVAKSYNRVTVMGGFKVENHTACHCSTCYYHKS" },
+      { id: "B", name: "β subunit (LHB — confers LH identity)", residues: "SREPLRPWCHPINAILAVEKEGCPVCITVNTTICAGYCPTMMRVLQAVLPPLPQVVCTYRDVRFESIRLPGCPRGVDPVVSFPVALSCRCGPCRRSTSDCGGPKDHPLTCDHPQLSGLLFL" },
+    ],
+    source: "UniProt P01215 (α, CGA) + P01229 (β, LHB), mature chains",
+    marks: [
+      { chain: "A", at: 52, kind: "modification", label: "N-glyc Asn52", detail: "N-linked glycan on the shared α chain." },
+      { chain: "A", at: 78, kind: "modification", label: "N-glyc Asn78", detail: "The second α-chain N-glycan." },
+      { chain: "B", at: 30, kind: "modification", label: "N-glyc Asn30", detail: "The single N-glycan on the LH β chain." },
+      { chain: "A", at: [7, 31], kind: "disulfide", label: "α cystine knot", detail: "One of five disulfides; the α chain is held in a cystine knot." },
+      { chain: "B", at: [9, 57], kind: "disulfide", label: "β cystine knot", detail: "One of six disulfides; the β chain carries its own cystine knot." },
+    ],
+  },
+  {
+    slug: "fsh",
+    form: "Follicle-stimulating hormone (α/β heterodimer)",
+    chains: [
+      { id: "A", name: "α subunit (CGA — shared with LH, hCG, TSH)", residues: "APDVQDCPECTLQENPFFSQPGAPILQCMGCCFSRAYPTPLRSKKTMLVQKNVTSESTCCVAKSYNRVTVMGGFKVENHTACHCSTCYYHKS" },
+      { id: "B", name: "β subunit (FSHB — confers FSH identity)", residues: "NSCELTNITIAIEKEECRFCISINTTWCAGYCYTRDLVYKDPARPKIQKTCTFKELVYETVRVPGCAHHADSLYTYPVATQCHCGKCDSDSTDCTVRGLGPSYCSFGEMKE" },
+    ],
+    source: "UniProt P01215 (α, CGA) + P01225 (β, FSHB), mature chains",
+    marks: [
+      { chain: "A", at: 52, kind: "modification", label: "N-glyc Asn52", detail: "N-linked glycan on the shared α chain." },
+      { chain: "A", at: 78, kind: "modification", label: "N-glyc Asn78", detail: "The second α-chain N-glycan." },
+      { chain: "B", at: 7, kind: "modification", label: "N-glyc Asn7", detail: "One of two N-glycans on the FSH β chain." },
+      { chain: "B", at: 24, kind: "modification", label: "N-glyc Asn24", detail: "The second FSH β-chain N-glycan." },
+      { chain: "A", at: [7, 31], kind: "disulfide", label: "α cystine knot", detail: "One of five disulfides; the α chain is held in a cystine knot." },
+      { chain: "B", at: [3, 51], kind: "disulfide", label: "β cystine knot", detail: "One of six disulfides; the β chain carries its own cystine knot." },
+    ],
+  },
+  {
+    slug: "hcg",
+    form: "Human chorionic gonadotropin (α/β heterodimer)",
+    chains: [
+      { id: "A", name: "α subunit (CGA — shared with LH, FSH, TSH)", residues: "APDVQDCPECTLQENPFFSQPGAPILQCMGCCFSRAYPTPLRSKKTMLVQKNVTSESTCCVAKSYNRVTVMGGFKVENHTACHCSTCYYHKS" },
+      { id: "B", name: "β subunit (CGB — adds the glycosylated C-terminal tail)", residues: "SKEPLRPRCRPINATLAVEKEGCPVCITVNTTICAGYCPTMTRVLQGVLPALPQVVCNYRDVRFESIRLPGCPRGVNPVVSYAVALSCQCALCRRSTTDCGGPKDHPLTCDDPRFQDSSSSKAPPPSLPSPSRLPGPSDTPILPQ" },
+    ],
+    source: "UniProt P01215 (α, CGA) + P0DN86 (β, CGB3), mature chains",
+    marks: [
+      { chain: "A", at: 52, kind: "modification", label: "N-glyc Asn52", detail: "N-linked glycan on the shared α chain." },
+      { chain: "A", at: 78, kind: "modification", label: "N-glyc Asn78", detail: "The second α-chain N-glycan." },
+      { chain: "B", at: 13, kind: "modification", label: "N-glyc Asn13", detail: "One of two N-glycans on the hCG β chain." },
+      { chain: "B", at: 30, kind: "modification", label: "N-glyc Asn30", detail: "The second hCG β-chain N-glycan." },
+      { chain: "B", at: 121, kind: "modification", label: "O-glyc CTP (121–165)", detail: "The O-glycosylated C-terminal peptide unique to hCG-β — it slows clearance and gives hCG its long half-life." },
+      { chain: "A", at: [7, 31], kind: "disulfide", label: "α cystine knot", detail: "One of five disulfides; the α chain is held in a cystine knot." },
+      { chain: "B", at: [9, 57], kind: "disulfide", label: "β cystine knot", detail: "One of six disulfides; the β chain carries its own cystine knot." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
