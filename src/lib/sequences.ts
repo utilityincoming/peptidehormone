@@ -680,6 +680,118 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 2, kind: "modification", label: "Dmt2 (X)", detail: "2′,6′-dimethyl-L-tyrosine." },
     ],
   },
+  {
+    slug: "crh",
+    form: "CRH / corticoliberin (41 aa)",
+    residues: "SEEPPISLDLTFHLLREVLEMARAEQLAQQAHSNRKLMEII",
+    source: "UniProt P06850, corticotropin-releasing hormone (residues 154–194)",
+    marks: [
+      ...termini(41, "C-terminal isoleucine amide (Ile41)."),
+    ],
+  },
+  {
+    slug: "cck",
+    form: "CCK-8 (sulfated)",
+    residues: "DYMGWMDF",
+    source: "UniProt P06307, cholecystokinin-8 (residues 96–103)",
+    marks: [
+      ...termini(8, "C-terminal phenylalanine amide (Phe8)."),
+      { at: 2, kind: "modification", label: "sulfo-Tyr2", detail: "Tyrosine O-sulfation is required for high-affinity CCK1-receptor binding." },
+    ],
+  },
+  {
+    slug: "pthrp",
+    form: "PTHrP(1–34)",
+    residues: "AVSEHQLLHDKGKSIQDLRRRFFLHHLIAEIHTA",
+    source: "UniProt P12272, parathyroid hormone-related protein (chain residues 37–70)",
+    marks: [
+      ...termini(34, "The bioactive N-terminal region (the full protein runs ~139–173 aa)."),
+      { at: 1, kind: "modification", label: "PTH-like (1–34)", detail: "Residues 1–34 share PTH's receptor-activating fold — the region abaloparatide is built on." },
+    ],
+  },
+  {
+    slug: "myostatin",
+    form: "Myostatin / GDF-8 (mature, 109 aa)",
+    residues: "DFGLDCDEHSTESRCCRYPLTVDFEAFGWDWIIAPKRYKANYCSGECEFVFLQKYPHTHLVHQANPRGSAGPCCTPTKMSPINMLYFNGKEQIIYGKIPAMVVDRCGCS",
+    source: "UniProt O14793, growth/differentiation factor 8 (chain, residues 267–375)",
+    marks: [
+      ...termini(109, "Free C-terminus (Ser109)."),
+      { at: [6, 16], kind: "disulfide", label: "Cys6–Cys16", detail: "One of four intramolecular disulfides forming the TGF-β cystine knot." },
+      { at: [15, 74], kind: "disulfide", label: "Cys15–Cys74", detail: "The knot-threading disulfide." },
+      { at: 73, kind: "disulfide", label: "Cys73 (interchain)", detail: "Links to the second monomer — myostatin circulates as a disulfide-bonded homodimer." },
+    ],
+  },
+  {
+    slug: "activin-a",
+    form: "Activin A — inhibin βA (mature, 116 aa)",
+    residues: "GLECDGKVNICCKKQFFVSFKDIGWNDWIIAPSGYHANYCEGECPSHIAGTSGSSLSFHSTVINHYRMRGHSPFANLKSCCVPTKLRPMSMLYYDDGQNIIKKDIQNMIVEECGCS",
+    source: "UniProt P08476, inhibin beta A chain (residues 311–426)",
+    marks: [
+      ...termini(116, "Free C-terminus (Ser116)."),
+      { at: [4, 12], kind: "disulfide", label: "Cys4–Cys12", detail: "One of four intramolecular disulfides of the TGF-β cystine knot." },
+      { at: [11, 81], kind: "disulfide", label: "Cys11–Cys81", detail: "The knot-threading disulfide." },
+      { at: 80, kind: "disulfide", label: "Cys80 (interchain)", detail: "Links two βA chains — activin A is the βA–βA homodimer." },
+    ],
+  },
+  {
+    slug: "mots-c",
+    form: "MOTS-c (16 aa)",
+    residues: "MRWQEMGYIFYPRKLR",
+    source: "PubChem CID 146675088; mitochondrial-derived peptide (12S rRNA ORF)",
+    marks: [
+      ...termini(16, "Free C-terminus (Arg16)."),
+    ],
+  },
+  {
+    slug: "humanin",
+    form: "Humanin (24 aa)",
+    residues: "MAPRGFSCLLLLTSEIDLPVKRRA",
+    source: "PubChem CID 16131438; mitochondrial-derived peptide (16S rRNA ORF)",
+    marks: [
+      ...termini(24, "Free C-terminus (Ala24)."),
+    ],
+  },
+  {
+    slug: "selank",
+    form: "Selank (tuftsin analog)",
+    residues: "TKPRPGP",
+    source: "PubChem CID 11765600; Thr-Lys-Pro-Arg-Pro-Gly-Pro",
+    marks: [
+      ...termini(7, "Free C-terminus (Pro7)."),
+      { at: 1, kind: "modification", label: "TKPR (1–4)", detail: "Residues 1–4 are tuftsin; the Pro-Gly-Pro tail is added for stability." },
+    ],
+  },
+  {
+    slug: "ara-290",
+    form: "Cibinetide / ARA-290 (11 aa)",
+    residues: "QEQLERALNSS",
+    source: "PubChem CID 91810664; pyroGlu-Glu-Gln-Leu-Glu-Arg-Ala-Leu-Asn-Ser-Ser",
+    marks: [
+      ...termini(11, "Free C-terminus (Ser11)."),
+      { at: 1, kind: "modification", label: "pGlu1", detail: "N-terminal pyroglutamate; the 11-mer copies erythropoietin's helix-B face." },
+    ],
+  },
+  {
+    slug: "aod-9604",
+    form: "AOD-9604 (Tyr-hGH 177–191)",
+    residues: "YLRIVQCRSVEGSCGF",
+    source: "PubChem CID 71300630; an N-terminal Tyr on human growth hormone residues 177–191 (UniProt P01241)",
+    marks: [
+      ...termini(16, "Free C-terminus (Phe16)."),
+      { at: 1, kind: "modification", label: "Tyr1 (added)", detail: "A tyrosine prepended to the hGH C-terminal fragment; residues 2–16 are hGH(177–191)." },
+      { at: [7, 14], kind: "disulfide", label: "Cys7–Cys14", detail: "The same small loop that closes the C-terminus of growth hormone (its Cys182–Cys189)." },
+    ],
+  },
+  {
+    slug: "glutathione",
+    form: "Glutathione (γ-Glu-Cys-Gly)",
+    residues: "ECG",
+    source: "PubChem CID 124886; γ-L-glutamyl-L-cysteinylglycine",
+    marks: [
+      ...termini(3, "Free C-terminus (Gly3)."),
+      { at: 1, kind: "modification", label: "γ-Glu1", detail: "The glutamate links through its side-chain (γ) carboxyl, not the usual α — which is why peptidases can't cleave it." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
