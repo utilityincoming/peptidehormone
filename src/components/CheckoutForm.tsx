@@ -32,7 +32,10 @@ interface CheckoutForm {
 interface CheckoutSdk {
   createForm(opts: { layout: "expanded" }): CheckoutForm;
   loadActions(): Promise<
-    | { type: "success"; actions: { confirm(opts: { formConfirmEvent: unknown }): Promise<unknown> } }
+    | {
+        type: "success";
+        actions: { confirm(opts: { formConfirmEvent: unknown }): Promise<{ type: "success" | "error"; error?: { message?: string } }> };
+      }
     | { type: "error"; error: unknown }
   >;
 }
@@ -48,6 +51,7 @@ declare global {
 export default function CheckoutForm() {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [paid, setPaid] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
@@ -86,7 +90,13 @@ export default function CheckoutForm() {
         if (loadActionsResult.type === "success") {
           form.on("confirm", async (event) => {
             try {
-              await loadActionsResult.actions.confirm({ formConfirmEvent: event });
+              const result = await loadActionsResult.actions.confirm({ formConfirmEvent: event });
+              if (result?.type === "success") {
+                setError(null);
+                setPaid(true);
+              } else if (result?.error?.message) {
+                setError(result.error.message);
+              }
             } catch (err) {
               console.error("Payment confirmation error:", err);
             }
@@ -102,7 +112,17 @@ export default function CheckoutForm() {
   return (
     <>
       <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" onLoad={() => setReady(true)} />
-      <div id="checkout-form" className="rounded-2xl bg-white p-4" />
+      {paid && (
+        <div role="status" className="mb-4 rounded-2xl border border-ink/10 bg-panel/60 p-4 text-sm leading-6">
+          <p className="font-semibold">Payment received — thank you.</p>
+          <p className="mt-1 text-ink/65">
+            Your Research Pass code is on its way to the email you entered. It usually arrives within a
+            minute; check spam if you don&rsquo;t see it, then enter it on the{" "}
+            <a href="/research" className="underline">research page</a>.
+          </p>
+        </div>
+      )}
+      <div id="checkout-form" className="rounded-2xl bg-white p-4" hidden={paid} />
       {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
     </>
   );

@@ -63,7 +63,7 @@ if (has("STRIPE_PUBLISHABLE_KEY") && !pk) bad("Found STRIPE_PUBLISHABLE_KEY but 
 void (placeholder(pk) ? bad(`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ${mask(pk)} — set the pk_ key; without it /research/pass shows "Checkout is not configured."`) : /^pk_(test|live)_/.test(pk) ? ok(`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ${mask(pk)}`) : bad(`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY doesn't start with pk_test_/pk_live_`));
 void (placeholder(sk) ? bad(`STRIPE_SECRET_KEY ${mask(sk)} — set the sk_ key; /api/create-checkout-session returns 500 without it`) : /^sk_(test|live)_/.test(sk) ? ok(`STRIPE_SECRET_KEY ${mask(sk)}`) : bad("STRIPE_SECRET_KEY doesn't start with sk_test_/sk_live_"));
 if (pk && sk && /^pk_(test|live)_/.test(pk) && /^sk_(test|live)_/.test(sk) && pk.split("_")[1] !== sk.split("_")[1]) bad(`Key mode mismatch: publishable is ${pk.split("_")[1]}, secret is ${sk.split("_")[1]}`);
-void (placeholder(wh) ? warn(`STRIPE_WEBHOOK_SECRET ${mask(wh)} — webhook accepts UNSIGNED events (fine locally, not in production)`) : ok(`STRIPE_WEBHOOK_SECRET ${mask(wh)}`));
+void (placeholder(wh) ? warn(`STRIPE_WEBHOOK_SECRET ${mask(wh)} — the webhook refuses every event with a 500, so no purchase is fulfilled`) : ok(`STRIPE_WEBHOOK_SECRET ${mask(wh)}`));
 
 const routeSrc = readFileSync(resolve(root, "src/app/api/create-checkout-session/route.ts"), "utf8");
 const priceMatch = routeSrc.match(/"(price_[A-Za-z0-9]+)"/);
