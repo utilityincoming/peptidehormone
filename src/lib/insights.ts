@@ -34,6 +34,15 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "the-four-letter-peptide",
+    hormones: ["epitalon"],
+    title: "The four-letter peptide",
+    dek: "Epitalon is four amino acids long — Ala-Glu-Asp-Gly — and it is sold on one of the largest claims in the research-peptide catalog: that it switches on telomerase and slows ageing. It is the synthetic stand-in for epithalamin, a crude extract of calf pineal gland, and nearly everything known about it comes from one St Petersburg group and its collaborators. The proposed mechanisms — telomerase induction in cultured cells, a restored nightly melatonin rhythm, direct binding to DNA — are each interesting and each thin. Why a peptide this short is plausible as a signal but implausible as a hormone, what the cell, mouse and human studies actually measured, why telomerase is a double-edged target, and why a molecule with no receptor, no independent replication and no approval is a research chemical, not a longevity drug.",
+    family: "repair",
+    readingMinutes: 11,
+    reviewed: "November 2026",
+  },
+  {
     slug: "the-residue-argument",
     title: "The residue argument",
     dek: "A Gila monster's venom, a prostate-cancer drug, and a bed-wetting nasal spray have nothing in common except the trick that made each one work: swap a single amino acid for one the body's enzymes don't recognize. Natural GLP-1 dies in two minutes because an enzyme cuts it after the eighth residue; replace that one residue and it survives. The same move — one substitution, one deletion, one mirror-image amino acid — recurs in family after unrelated family, which is the real argument of peptide drug design: a hormone and a billion-dollar drug can differ by a single letter. Why that letter is usually position two or eight, how to read a residue count on a label, and why one changed residue can mean a different molecule entirely.",
