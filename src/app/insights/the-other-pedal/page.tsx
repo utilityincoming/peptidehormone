@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -224,8 +225,8 @@ export default function Article() {
 /* ── The two-pedal set-point: accelerator (IGF-1) vs brake (myostatin) ── */
 function PedalDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11.5}
         viewBox="0 0 560 372"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -278,8 +279,8 @@ function PedalDiagram() {
         <rect x="110" y="290" width="340" height="66" rx="16" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="1.5" />
         <text x="280" y="320" textAnchor="middle" fill="var(--color-ink)" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Skeletal muscle mass</text>
         <text x="280" y="340" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11.5">the number where the two pedals balance</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two opposing inputs set the same number. Myostatin drugs work by easing the brake; the
         IGF-1 peptides work by leaning on the accelerator.
       </figcaption>
@@ -290,8 +291,8 @@ function PedalDiagram() {
 /* ── One gene, two products: alternative splicing of IGF-1 → systemic Ea vs local MGF ── */
 function SpliceDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox="0 0 560 236"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -320,8 +321,8 @@ function SpliceDiagram() {
         <text x="410" y="140" textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">IGF-1Ec — “MGF”</text>
         <text x="410" y="160" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">local · load-triggered</text>
         <text x="410" y="177" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="11.5">a repair pulse</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same IGF-1 core, different C-terminal E-domain. The synthetic &ldquo;MGF&rdquo; peptide
         is that E-domain &mdash; the part the fibre only makes when it is worked.
       </figcaption>

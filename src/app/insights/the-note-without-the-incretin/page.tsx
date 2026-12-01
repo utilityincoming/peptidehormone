@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -509,8 +510,8 @@ function Phase2Figure() {
   ];
   const W = 600, H = 250, left = 92, top = 24, rowH = 28, maxPct = 22, barW = W - left - 70;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent body-weight change at 48 weeks in the eloralintide phase 2 trial: placebo −0.4%, 1 mg −9%, 3 mg −12%, 3 to 9 mg escalation −16%, 6 mg −18%, 6 to 9 mg escalation −20%, 9 mg −20%">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent body-weight change at 48 weeks in the eloralintide phase 2 trial: placebo −0.4%, 1 mg −9%, 3 mg −12%, 3 to 9 mg escalation −16%, 6 mg −18%, 6 to 9 mg escalation −20%, 9 mg −20%">
         {arms.map(([label, pct], i) => {
           const y = top + i * rowH;
           const w = (pct / maxPct) * barW;
@@ -526,8 +527,8 @@ function Phase2Figure() {
         <text x={left} y={H - 10} fill="var(--color-ink)" fillOpacity="0.4" fontSize="10" fontFamily={MONO} style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>
           mean weight change · week 48 · n=263 · no GLP-1 receptor activity
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Eloralintide phase 2, efficacy estimand. The two 20% bars are the number the field noticed.
       </figcaption>
     </figure>
@@ -547,8 +548,8 @@ function ReceptorSelectivityFigure() {
     { cx: 516, label: "AMY3", sub: "CTR + RAMP3", ramp: "RAMP3", rel: 1 / 11, hue: "var(--accent-teal)" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone, and clamped to RAMP1, RAMP2 or RAMP3 to form the amylin-1, amylin-2 and amylin-3 receptors. Eloralintide is about twelve times more potent at the amylin-1 receptor than at the bare calcitonin receptor and about eleven times more potent than at the amylin-3 receptor; the amylin-2 figure was not reported.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone, and clamped to RAMP1, RAMP2 or RAMP3 to form the amylin-1, amylin-2 and amylin-3 receptors. Eloralintide is about twelve times more potent at the amylin-1 receptor than at the bare calcitonin receptor and about eleven times more potent than at the amylin-3 receptor; the amylin-2 figure was not reported.">
         <line x1="20" y1={membraneY} x2={W - 20} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="20" y1={membraneY + 8} x2={W - 20} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         {panels.map((p) => (
@@ -576,8 +577,8 @@ function ReceptorSelectivityFigure() {
         <text x="20" y="178" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10" fontFamily={MONO} style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>
           eloralintide potency · human receptors · cAMP assay
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         One receptor protein, three accessory hats. Eloralintide was tuned to the first hat.
       </figcaption>
     </figure>
@@ -593,8 +594,8 @@ function ChainEditsFigure() {
   const beads = Array.from({ length: n }, (_, i) => ({ i: i + 1, x: x0 + i * step }));
   const bx = (i: number) => x0 + (i - 1) * step;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Schematic of eloralintide's 37-residue chain: a closed loop between residues 2 and 7 held by a methylene-thioacetal bridge instead of a disulfide, backbone-methylated residues in the middle of the chain, a C20 fatty-diacid tail on a lysine at position 26 via two gamma-glutamate spacers, and an amidated tyrosine at the C-terminus">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Schematic of eloralintide's 37-residue chain: a closed loop between residues 2 and 7 held by a methylene-thioacetal bridge instead of a disulfide, backbone-methylated residues in the middle of the chain, a C20 fatty-diacid tail on a lysine at position 26 via two gamma-glutamate spacers, and an amidated tyrosine at the C-terminus">
         {/* backbone */}
         <line x1={bx(1)} y1={y} x2={bx(n)} y2={y} stroke="var(--color-ink)" strokeOpacity="0.2" strokeWidth="2" />
         {/* loop 2–7 */}
@@ -629,8 +630,8 @@ function ChainEditsFigure() {
         <text x={20} y={240} textAnchor="start" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10" fontFamily={MONO} style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>
           37 aa · C201H319N49O65S2 · ~4,526 Da
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Amylin&rsquo;s chain with the drug&rsquo;s four edits. Methyl positions are schematic; the ring, the tail and the terminus are as the registry record reads.
       </figcaption>
     </figure>
@@ -650,8 +651,8 @@ function HalfLifeLadder() {
   const lo = Math.log10(5), hi = Math.log10(60 * 24 * 20);
   const X = (min: number) => left + ((Math.log10(min) - lo) / (hi - lo)) * (W - left - right);
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Circulating half-life of the amylin axis on a logarithmic scale: native amylin about 13 minutes, pramlintide about 48 minutes, cagrilintide about 7 days, eloralintide about 14 days">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Circulating half-life of the amylin axis on a logarithmic scale: native amylin about 13 minutes, pramlintide about 48 minutes, cagrilintide about 7 days, eloralintide about 14 days">
         <line x1={left} y1={railY} x2={W - right} y2={railY} stroke="var(--color-ink)" strokeOpacity="0.15" strokeWidth="2" />
         {[["10 min", 10], ["1 h", 60], ["1 day", 1440], ["1 week", 10080]].map(([l, m]) => (
           <g key={l as string}>
@@ -671,8 +672,8 @@ function HalfLifeLadder() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The amylin axis on a log scale. Three prolines bought nothing in time; one fatty acid bought a week; the full rebuild bought two.
       </figcaption>
     </figure>
@@ -693,8 +694,8 @@ function EloraTzpFigure() {
   ];
   const W = 600, H = 210, left = 150, top = 22, rowH = 30, maxPct = 26, barW = W - left - 80;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent weight change at 48 weeks in the EloraTZP phase 2b trial in obesity with type 2 diabetes: placebo −3.0%, eloralintide 9 mg −11.1%, tirzepatide 15 mg −14.8%, eloralintide 6 mg plus tirzepatide 10 mg −19.9%, eloralintide 9 mg plus tirzepatide 15 mg −23.3%">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent weight change at 48 weeks in the EloraTZP phase 2b trial in obesity with type 2 diabetes: placebo −3.0%, eloralintide 9 mg −11.1%, tirzepatide 15 mg −14.8%, eloralintide 6 mg plus tirzepatide 10 mg −19.9%, eloralintide 9 mg plus tirzepatide 15 mg −23.3%">
         {arms.map(([label, pct, hue], i) => {
           const y = top + i * rowH, w = (pct / maxPct) * barW, placebo = i === 0;
           return (
@@ -705,12 +706,10 @@ function EloraTzpFigure() {
             </g>
           );
         })}
-        <text x={left} y={H - 10} fill="var(--color-ink)" fillOpacity="0.4" fontSize="10" fontFamily={MONO} style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          week 48 · obesity + type 2 diabetes · n=367 · press release, unpublished
-        </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
-        Two receptor families, less than fully additive, and still the largest number yet in type 2 diabetes.
+
+      </EssayDiagram>
+      <figcaption className="figure-caption">
+        Week 48 in 367 participants with obesity and type 2 diabetes (unpublished press release). Two receptor families, less than fully additive, and still the largest number yet in type 2 diabetes.
       </figcaption>
     </figure>
   );

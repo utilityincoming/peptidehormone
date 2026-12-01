@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -220,8 +221,8 @@ function ActivationDiagram() {
   const midY = boxY + boxH / 2;
 
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full min-w-[560px] max-w-2xl"
         role="img"
@@ -282,8 +283,8 @@ function ActivationDiagram() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two cuts in a fixed order arm the brake. Every state before the last is a place a
         drug can intercept - and the earlier the altitude, the more selective the block.
       </figcaption>

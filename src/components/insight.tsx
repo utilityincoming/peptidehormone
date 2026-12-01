@@ -24,7 +24,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 export function P({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] leading-7 text-ink/75">{children}</p>;
+  return <p className="article-prose">{children}</p>;
 }
 
 export function Em({ children }: { children: ReactNode }) {
@@ -44,7 +44,7 @@ export function Bullets({ items }: { items: [string, string][] }) {
   return (
     <ul className="space-y-3">
       {items.map(([head, body]) => (
-        <li key={head} className="flex gap-3 text-[15px] leading-7 text-ink/75">
+        <li key={head} className="flex gap-3 article-prose">
           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
           <span>
             <strong className="font-semibold text-ink">{head}.</strong> {body}

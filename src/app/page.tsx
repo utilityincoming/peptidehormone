@@ -261,7 +261,7 @@ export default function Home() {
         </section>
 
         {/* ── Families ── */}
-        <section id="families" className={`${styles.families} border-b border-ink/[0.06] py-14 md:py-16`}>
+        <section id="families" className={`${styles.families} border-b border-ink/[0.06] editorial-section`}>
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
@@ -272,7 +272,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-px overflow-hidden rounded-[4px] border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
               {FAMILIES.map((f) => (
                 <Link
                   key={f.slug}
@@ -340,7 +340,7 @@ export default function Home() {
         </section>
 
         {/* ── Insights rail ── */}
-        <section id="insights" className="border-b border-ink/[0.06] py-20 md:py-24">
+        <section id="insights" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
@@ -362,7 +362,7 @@ export default function Home() {
             {lead && (
               <Link
                 href={`/insights/${lead.slug}`}
-                className="group mt-12 grid overflow-hidden rounded-[4px] border border-ink/10 bg-surface transition-colors hover:bg-panel md:grid-cols-[1.1fr_1fr]"
+                className="group mt-8 grid overflow-hidden reference-card bg-surface transition-colors hover:bg-panel md:grid-cols-[1.1fr_1fr]"
               >
                 <HomeReadingPlate slug={lead.slug} className="aspect-[16/9] md:aspect-auto md:min-h-72" />
                 <div className="flex flex-col justify-center p-7 md:p-10">
@@ -387,16 +387,16 @@ export default function Home() {
               </Link>
             )}
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {rest.map((post) => {
                 const fam = getFamily(post.family);
                 return (
                   <Link
                     key={post.slug}
                     href={`/insights/${post.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[4px] border border-ink/10 bg-surface transition-colors hover:bg-panel"
+                    className="group flex flex-col overflow-hidden reference-card bg-surface transition-colors hover:bg-panel"
                   >
-                    <HomeReadingPlate slug={post.slug} className="aspect-[16/9]" />
+                    <HomeReadingPlate slug={post.slug} className="aspect-[16/9] sm:max-h-52" />
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span
@@ -422,7 +422,7 @@ export default function Home() {
           </Container>
         </section>
 
-        <section aria-label="Featured explainer" className="bg-panel/40 border-b border-ink/[0.06] py-16 md:py-20">
+        <section aria-label="Featured explainer" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
           <Container>
             {/* ── Lead figure: from a two-minute hormone to three receptors ── */}
             <figure>
@@ -503,7 +503,7 @@ export default function Home() {
         </section>
 
         {/* ── Tools band ── */}
-        <section id="tools" className="bg-panel/40 border-b border-ink/[0.06] py-20 md:py-24">
+        <section id="tools" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
@@ -522,7 +522,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-ink/10 bg-ink/10 sm:grid-cols-3">
+            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
               {HOME_TOOLS.map((t) => (
                 <Link
                   key={t.href}
@@ -554,7 +554,7 @@ export default function Home() {
         </section>
 
         {/* ── Approach ── */}
-        <section id="approach" className="py-20 md:py-24">
+        <section id="approach" className="editorial-section">
           <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
             <div>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
@@ -587,7 +587,7 @@ export default function Home() {
               </div>
             </div>
             <div>
-              <div className="space-y-px overflow-hidden rounded-[4px] border border-ink/10 bg-ink/10">
+              <div className="space-y-px overflow-hidden reference-card bg-ink/10">
                 {PRINCIPLES.map((p) => (
                   <div key={p.title} className="bg-surface p-7">
                     <PrincipleIcon name={p.icon} className="h-6 w-6 text-accent" />

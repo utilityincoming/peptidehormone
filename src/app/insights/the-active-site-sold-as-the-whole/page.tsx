@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -317,8 +318,8 @@ export default function Article() {
 /* ── Keep the active site, drop the rest of the chain ── */
 function FragmentFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 600 232"
         className="w-full"
         role="img"
@@ -347,8 +348,8 @@ function FragmentFigure() {
         {/* outcomes */}
         <text x="300" y="188" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In mice — the 7-mer heals wounds ✓</text>
         <text x="300" y="210" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In humans — no controlled trial ✗</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         TB-500 is seven of thymosin β4&rsquo;s forty-three residues — its actin-binding active site, cut clean and kept.
         The subtraction is real and even works in mice; what it does in a person is the half no trial has tested.
       </figcaption>

@@ -47,26 +47,26 @@ function OxytocinSignalDiagram() {
         Gq signaling indicated below. The traces use PDB 7RYC coordinates.
       </desc>
 
-      <rect width="480" height="176" rx="8" fill="#e8ece5" />
-      <path d="M218 14v148" stroke="#b5c0b9" />
+      <rect width="480" height="176" rx="8" fill="var(--panel)" />
+      <path d="M218 14v148" stroke="var(--card-rule)" />
       <text x="16" y="26" className={styles.svgLabel}>Bound fold</text>
       <g transform="translate(112 96) scale(6)">
-        <path d={peptidePath} fill="none" stroke="#34566a" strokeWidth="1.3" strokeLinejoin="round" />
+        <path d={peptidePath} fill="none" stroke="var(--accent)" strokeWidth="1.3" strokeLinejoin="round" />
         {data.peptide.map(([x, y], index) => (
-          <circle key={index} cx={x} cy={y} r="1.05" fill="#f8fafc" stroke="#34566a" strokeWidth=".45" />
+          <circle key={index} cx={x} cy={y} r="1.05" fill="var(--surface)" stroke="var(--accent)" strokeWidth=".45" />
         ))}
       </g>
       <text x="16" y="156" className={styles.svgNote}>Enlarged trace</text>
 
       <text x="235" y="26" className={styles.svgLabel}>Receptor binding</text>
-      <rect x="235" y="63" width="229" height="57" rx="4" fill="#d9e2da" />
-      <path d="M235 63h229m-229 57h229" stroke="#81968a" strokeDasharray="2 4" />
+      <rect x="235" y="63" width="229" height="57" rx="4" fill="var(--surface-deep)" />
+      <path d="M235 63h229m-229 57h229" stroke="var(--text-muted)" strokeDasharray="2 4" />
       <text x="247" y="96" className={styles.svgNote}>Membrane</text>
       <g transform="translate(376 61) scale(1.44)">
         <ReceptorBindingTraces />
       </g>
       <text x="420" y="95" className={styles.svgLabel}>OXTR</text>
-      <path d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="#34566a" strokeWidth="1.5" />
+      <path d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
       <text x="387" y="155" className={styles.svgNote}>Gq signal</text>
     </svg>
   );
@@ -82,26 +82,26 @@ export function OxytocinBindingPreview() {
         receptor (OXTR). Both backbone traces come from PDB 7RYC. The shaded
         membrane is schematic.
       </desc>
-      <rect width="204" height="112" rx="4" fill="#e8ece5" />
-      <rect x="10" y="41" width="184" height="46" rx="2" fill="#d9e2da" />
-      <path d="M10 41h184m-184 46h184" fill="none" stroke="#81968a" strokeWidth=".6" strokeDasharray="2 3" />
+      <rect width="204" height="112" rx="4" fill="var(--panel)" />
+      <rect x="10" y="41" width="184" height="46" rx="2" fill="var(--surface-deep)" />
+      <path d="M10 41h184m-184 46h184" fill="none" stroke="var(--text-muted)" strokeWidth=".6" strokeDasharray="2 3" />
       <g transform="translate(102 36) scale(1.2)">
-        <ReceptorBindingTraces peptideColor="#86530d" />
+        <ReceptorBindingTraces peptideColor="var(--accent-amber)" />
       </g>
-      <path d="M59 26h20l11 4" fill="none" stroke="#86530d" strokeWidth=".7" />
-      <text x="15" y="29" fill="#86530d" fontSize="10" fontWeight="600">Oxytocin</text>
-      <path d="M119 67h21" fill="none" stroke="#3d555b" strokeWidth=".7" />
-      <text x="144" y="70" fill="#3d555b" fontSize="10" fontWeight="600">OXTR</text>
+      <path d="M59 26h20l11 4" fill="none" stroke="var(--accent-amber)" strokeWidth=".7" />
+      <text x="15" y="29" fill="var(--accent-amber)" fontSize="10" fontWeight="600">Oxytocin</text>
+      <path d="M119 67h21" fill="none" stroke="var(--text-secondary)" strokeWidth=".7" />
+      <text x="144" y="70" fill="var(--text-secondary)" fontSize="10" fontWeight="600">OXTR</text>
     </svg>
   );
 }
 
-function ReceptorBindingTraces({ peptideColor = "#34566a" }: { peptideColor?: string }) {
+function ReceptorBindingTraces({ peptideColor = "var(--accent)" }: { peptideColor?: string }) {
   return (
     <>
       {data.receptor.map(({ points: [[x1, y1], [x2, y2]] }, index) => (
         <line key={index} x1={x1} y1={y1} x2={x2} y2={y2}
-          stroke="#657981" strokeOpacity={.35 + index / data.receptor.length * .6}
+          stroke="var(--text-muted)" strokeOpacity={.35 + index / data.receptor.length * .6}
           strokeWidth="2" strokeLinecap="round" />
       ))}
       <path d={peptidePath} fill="none" stroke={peptideColor} strokeWidth="3" strokeLinejoin="round" />

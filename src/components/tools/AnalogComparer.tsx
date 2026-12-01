@@ -181,13 +181,13 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
 
       {/* Add / picker */}
       <div className="flex flex-wrap items-center gap-3">
-        <label className="text-sm text-ink/55">
+        <label className="grid w-full min-w-0 gap-1 text-sm text-secondary sm:flex sm:w-auto sm:items-center sm:gap-2">
           Add molecule
           <select
             value=""
             onChange={(e) => add(e.target.value)}
             disabled={slugs.length >= MAX}
-            className="ml-2 rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-sm text-ink outline-none focus:border-accent/60 disabled:opacity-40"
+            className="w-full min-w-0 rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-sm text-ink outline-none focus:border-accent/60 disabled:opacity-40 sm:w-auto"
           >
             <option value="" disabled>
               {slugs.length >= MAX ? `Max ${MAX} reached` : "Choose…"}

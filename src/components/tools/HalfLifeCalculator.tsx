@@ -341,7 +341,7 @@ export default function HalfLifeCalculator({
                 <path d={`${chart.multiPath} L${chart.W} ${chart.H} L0 ${chart.H} Z`} fill="var(--accent)" fillOpacity=".07" />
                 <path d={chart.singlePath} fill="none" stroke="var(--accent-teal)" strokeWidth="1.75"
                   strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
-                <path d={chart.multiPath} fill="none" stroke="var(--accent)" strokeWidth="2.25"
+                <path d={chart.multiPath} fill="none" stroke="var(--accent)" strokeWidth="var(--plot-stroke)"
                   strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 {chart.comparePath && (
                   <path d={chart.comparePath} fill="none" stroke="var(--accent-blue)" strokeWidth="2"
@@ -366,9 +366,9 @@ export default function HalfLifeCalculator({
               ].filter(Boolean).join("\n")}
             />
           </div>
-          <figcaption className="mt-3 text-xs leading-5 text-secondary">
+          <figcaption className="figure-caption">
             The plot compares a single dose with the same amount repeated at the modeled interval.
-            Educational concentration model only, not medical or dosing advice.
+            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. <a href="#model-assumptions">Model equations and assumptions</a>
           </figcaption>
         </figure>
       )}

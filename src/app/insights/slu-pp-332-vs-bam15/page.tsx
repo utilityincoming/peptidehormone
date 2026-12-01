@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -188,8 +189,8 @@ function MechanismTable() {
 /* ── Two engines, two places in the cell ── */
 function MechanismFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11}
         viewBox="0 0 600 248"
         className="w-full"
         role="img"
@@ -220,8 +221,8 @@ function MechanismFigure() {
         <line x1="456" y1="150" x2="500" y2="150" stroke="var(--accent-amber)" strokeWidth="2" strokeOpacity="0.8" />
         <polygon points="508,150 496,144 496,156" fill="var(--accent-amber)" />
         <text x="450" y="214" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">proton leak → burn more fuel</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same slogan, different engines — and different addresses in the cell. One rewrites the instructions at the nucleus;
         the other loosens the energy accounting at the mitochondrial membrane. &ldquo;Mitochondrial booster&rdquo; hides the gap.
       </figcaption>

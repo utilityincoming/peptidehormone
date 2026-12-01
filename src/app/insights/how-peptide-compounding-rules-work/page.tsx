@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -440,8 +441,8 @@ function FourGates() {
   const mono = "var(--font-geist-mono), monospace";
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -487,8 +488,8 @@ function FourGates() {
         <text x={railX + 26} y={TOP + gates.length * ROW + 31} fill="var(--accent-teal)" fontSize="14" fontWeight="600" fontFamily={font}>
           May be compounded for that patient
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The pharmacy (503A) path. A molecule must clear every gate; the names on the right are
         where each one stops today.
       </figcaption>

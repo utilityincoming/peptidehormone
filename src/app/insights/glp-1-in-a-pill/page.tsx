@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -297,8 +298,8 @@ function SameLockTwoKeys() {
   ] as const;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="A long peptide and a compact small molecule both dock the same GLP-1 receptor and switch it on — the receptor reads the signal, not the sender">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="A long peptide and a compact small molecule both dock the same GLP-1 receptor and switch it on — the receptor reads the signal, not the sender">
         {/* membrane */}
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="24" y1={membraneY + 8} x2={W - 24} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
@@ -350,8 +351,8 @@ function SameLockTwoKeys() {
         <text x={notchX} y={membraneY + 40} textAnchor="middle" fill="var(--accent-teal)" fontSize="11" fontWeight="600" fontFamily="var(--font-geist-mono), monospace">
           same &ldquo;on&rdquo; ↓
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two keys of completely different make — one a long peptide, one a rugged small molecule — turning the same lock.
       </figcaption>
     </figure>

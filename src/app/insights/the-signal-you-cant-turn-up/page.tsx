@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -265,8 +266,8 @@ export default function Article() {
 /* ── The transport ceiling: blood leptin climbs, the brain's share plateaus ── */
 function LeptinCeilingFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox="0 0 600 246"
         className="w-full"
         role="img"
@@ -296,8 +297,8 @@ function LeptinCeilingFigure() {
         {/* resistance annotation */}
         <text x="476" y="176" textAnchor="middle" fill="var(--accent-amber)" fontSize="11" fontWeight="600" fontFamily="var(--font-geist-mono), monospace">resistance:</text>
         <text x="476" y="190" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">more leptin, no more message</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Transport into the brain saturates: as fat and blood leptin climb, the signal the brain actually receives flattens out.
         That gap is leptin resistance — and it is why adding leptin to an already-high level does so little.
       </figcaption>

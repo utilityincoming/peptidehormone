@@ -1,3 +1,4 @@
+import { TierBadge } from "@/components/evidence";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -63,9 +64,10 @@ const FAQS = [
   },
 ];
 
-const TRIALS: { trial: string; who: string; time: string; top: string; placebo: string }[] = [
+const TRIALS: { trial: string; source: string; who: string; time: string; top: string; placebo: string }[] = [
   {
     trial: "TRIUMPH-1",
+    source: REF.triumph1,
     who: "Obesity, no diabetes (n=2,339)",
     time: "80 weeks",
     top: "−25.0% at 12 mg",
@@ -73,6 +75,7 @@ const TRIALS: { trial: string; who: string; time: string; top: string; placebo: 
   },
   {
     trial: "TRIUMPH-2",
+    source: REF.triumph2,
     who: "Obesity and type 2 diabetes (n=1,152)",
     time: "80 weeks",
     top: "−18.8% at 12 mg",
@@ -80,6 +83,7 @@ const TRIALS: { trial: string; who: string; time: string; top: string; placebo: 
   },
   {
     trial: "TRIUMPH-4",
+    source: REF.triumph4,
     who: "Knee osteoarthritis and obesity (n=445)",
     time: "68 weeks",
     top: "−23.7% at 12 mg",
@@ -390,7 +394,7 @@ export default function Article() {
 /* ── Published phase 3 weight analyses — not the on-treatment headline ── */
 function TrialTable() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <figure className="reference-card my-2 overflow-hidden bg-surface">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">
           <caption className="sr-only">
@@ -408,21 +412,21 @@ function TrialTable() {
           <tbody>
             {TRIALS.map((row) => (
               <tr key={row.trial} className="border-b border-ink/[0.06] align-top last:border-0">
-                <th scope="row" className="px-4 py-3 font-semibold text-ink">{row.trial}</th>
+                <th scope="row" className="px-4 py-3 font-semibold text-ink"><a className="text-accent underline underline-offset-2" href={row.source}>{row.trial}</a></th>
                 <td className="px-4 py-3 text-ink/70">{row.who}</td>
                 <td className="px-4 py-3 text-ink/70">{row.time}</td>
-                <td className="px-4 py-3 text-ink/80">{row.top}</td>
+                <td className="px-4 py-3 text-ink/80">{row.top} <TierBadge tier="clinical" /></td>
                 <td className="px-4 py-3 text-ink/70">{row.placebo}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        Published analyses that count people who stopped the drug. TRIUMPH-1 and
-        TRIUMPH-2 are treatment-regimen; TRIUMPH-4 weight is treatment-policy.
-        Not the sponsor&rsquo;s on-treatment estimand, and not a ranking against
-        tirzepatide.
+      <figcaption className="figure-caption mx-4 pb-3">
+        The trials report weight change at the highest published dose and with placebo.
+        The analyses include participants who stopped treatment. TRIUMPH-1 and TRIUMPH-2 use
+        the treatment-regimen estimand, and TRIUMPH-4 uses the treatment-policy estimand.
+        Each trial name links to its publication.
       </figcaption>
     </figure>
   );
@@ -443,7 +447,9 @@ function AgonismMatrix() {
   const W = 560, colX = [300, 400, 500], headerY = 34, rowY = [90, 140, 190];
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
+    <figure className="diagram-frame diagram-matrix reference-card my-2 overflow-hidden bg-surface p-4">
+      <p className="diagram-hint">Scroll across to read the full diagram.</p>
+      <div className="diagram-window [--diagram-width:35rem]" role="region" aria-label="Receptor activation matrix" tabIndex={0}>
       <svg viewBox={`0 0 ${W} 220`} className="w-full" role="img" aria-label="Receptor activation of single, dual, and triple agonists">
         {/* receptor headers */}
         {receptors.map((r, c) => (
@@ -472,8 +478,9 @@ function AgonismMatrix() {
           </g>
         ))}
       </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
-        Single, dual, and triple: the same drug class, one receptor at a time.
+      </div>
+      <figcaption className="figure-caption">
+        Filled circles mark receptors activated by each molecule. The matrix identifies targets without quantifying relative potency. <Link href="/hormones/retatrutide#mechanism">Retatrutide mechanism and deposited structures</Link>
       </figcaption>
     </figure>
   );

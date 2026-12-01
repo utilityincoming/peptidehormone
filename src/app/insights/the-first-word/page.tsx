@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -300,8 +301,8 @@ export default function Article() {
 /* ── The 1902 loop: acid in, a blood-borne message, bicarbonate back ── */
 function SecretinLoopFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox="0 0 600 212"
         className="w-full"
         role="img"
@@ -325,8 +326,8 @@ function SecretinLoopFigure() {
         <path d="M394,120 C316,156 290,156 206,120" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
         <polygon points="206,120 219,124 215,112" fill="var(--accent)" />
         <text x="300" y="172" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">HCO₃⁻ neutralizes the acid → signal falls</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The 1902 result in one loop: acid in the duodenum, a message carried by blood rather than nerve, bicarbonate back from
         the pancreas. That blood-borne message is what the word &ldquo;hormone&rdquo; was coined to name.
       </figcaption>

@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -308,8 +309,8 @@ function DefenseDiagram() {
   const targetY = 176, targetH = 52, targetW = 300, targetX = (W - targetW) / 2;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="After weight loss the body defends its fat mass three ways - rising hunger, falling fullness signals, and lower energy expenditure - all pushing weight back up">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="After weight loss the body defends its fat mass three ways - rising hunger, falling fullness signals, and lower energy expenditure - all pushing weight back up">
         {arms.map((a, i) => {
           const x = x0 + i * (boxW + gap);
           const cx = x + boxW / 2;
@@ -335,8 +336,8 @@ function DefenseDiagram() {
         <text x={W / 2} y={targetY + 43} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">
           the defended weight, reasserting itself
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         A GLP-1 drug works against all three arms at once. Stop it and the three arms,
         which never went away, are simply unopposed again.
       </figcaption>
@@ -352,8 +353,8 @@ function TrajectoryChart() {
   const grid = [0, -5, -10, -15, -20];
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Schematic weight trajectory: everyone loses weight on the drug, then at the stop point those who keep taking it hold or keep losing while those who stop regain most of it within a year">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Schematic weight trajectory: everyone loses weight on the drug, then at the stop point those who keep taking it hold or keep losing while those who stop regain most of it within a year">
         {/* gridlines + y labels */}
         {grid.map((g) => (
           <g key={g}>
@@ -395,8 +396,8 @@ function TrajectoryChart() {
         <text x={xE} y={H - 14} textAnchor="end" fill="var(--color-ink)" fillOpacity="0.4" fontSize="11">
           about a year later
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Schematic of the randomized-withdrawal pattern, drawn from the trials below. The
         blue lead-in is everyone losing weight on the drug; after the stop point the paths
         split by one variable only - whether the drug stays on board.

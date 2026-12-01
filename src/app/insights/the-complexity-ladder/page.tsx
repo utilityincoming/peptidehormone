@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -414,8 +415,8 @@ function ComplexityLadder() {
   const lx = 210; // label start x
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label="A complexity ladder: short synthetic peptides (TRH, BPC-157, tesamorelin) sit below a roughly fifty-residue solid-phase-synthesis ceiling where the availability layer stops; above it sit folded biologics (insulin, follistatin, a ~150 kDa antibody). As complexity rises, verification shifts from cheap HPLC and mass spectrometry to an expensive cell bioassay, and supply thins from a competitive market to little or none.">
         {/* complexity axis */}
         <text x="26" y="30" fill="var(--color-ink)" fillOpacity="0.4" fontSize="11" fontFamily="var(--font-geist-mono), monospace" style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>Molecular complexity ↑</text>
@@ -440,8 +441,8 @@ function ComplexityLadder() {
             <text x={lx} y={r.y + 14} fill="var(--color-ink)" fillOpacity="0.5" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">{r.note}</text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Length is only a proxy. The real axis is <span className="text-ink/60">verifiability</span>:
         below the line, two instruments and a competitive market settle trust cheaply; above it,
         correctness lives in the fold and has to be imported from an accountable process.

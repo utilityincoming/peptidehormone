@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -386,8 +387,8 @@ function KndyDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -433,8 +434,8 @@ function KndyDiagram() {
         <text x={613} y={164} textAnchor="middle" fill={INK} fillOpacity={0.5} fontSize="10.5">same clock</text>
         <line x1={613} y1={92} x2={613} y2={136} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
         <line x1={613} y1={172} x2={613} y2={216} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         One population of neurons has two outputs. Kisspeptin drives the reproductive
         pulse; neurokinin B reaches the thermostat. Without estrogen to restrain the
         cell, the second output becomes a hot flash.

@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -312,8 +313,8 @@ function ReachableFunnel() {
   const y0 = 14;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={14}
         viewBox={`0 0 ${W} ${y0 * 2 + tiers.length * barH + (tiers.length - 1) * gap}`}
         className="w-full"
         role="img"
@@ -352,8 +353,8 @@ function ReachableFunnel() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Identity is the whole top of the funnel. Availability is only the bottom — and it&rsquo;s
         the tier you actually act on.
       </figcaption>
@@ -376,7 +377,7 @@ const VOTES: { slug: string; name: string; before: string; tally: string }[] = [
 
 function VoteTable() {
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
+    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
       <table className="w-full min-w-[32rem] text-left text-[14px] leading-6">
         <thead className="font-mono text-[11px] uppercase tracking-wide text-ink/45">
           <tr>

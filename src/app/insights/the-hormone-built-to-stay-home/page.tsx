@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -249,8 +250,8 @@ export default function Article() {
 /* ── The PTHrP–Indian Hedgehog loop that paces the growth plate ── */
 function GrowthPlateLoop() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox="0 0 600 214"
         className="w-full"
         role="img"
@@ -277,8 +278,8 @@ function GrowthPlateLoop() {
         <polygon points="404,64 417,71 411,82" fill="var(--accent-amber)" />
         <text x="482" y="111" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">→ more</text>
         <text x="482" y="125" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">PTHrP</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         A self-correcting loop: PTHrP keeps cartilage cells dividing, maturing cells release Indian Hedgehog, and Indian
         Hedgehog raises PTHrP. Its tempo sets how long a bone grows — PTHrP&rsquo;s real day job, far from blood calcium.
       </figcaption>

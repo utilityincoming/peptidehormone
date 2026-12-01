@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -284,8 +285,8 @@ function OutcomeSpectrum() {
     tone === "good" ? "var(--accent-amber)" : tone === "bad" ? "var(--color-ink)" : "var(--accent-amber)";
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -316,8 +317,8 @@ function OutcomeSpectrum() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The same &ldquo;keep one clause&rdquo; cut spans from teriparatide, an approved drug, to
         AOD-9604, a flawless split of an empty clause. The design doesn&rsquo;t set the verdict —
         the evidence for the kept effect does.

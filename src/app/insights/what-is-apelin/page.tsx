@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -473,8 +474,8 @@ function IsoformLadder() {
     { y: 218, name: "[Pyr1]apelin-13", note: "Dominant in blood and heart · strongest quick signal", hot: true },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox="0 0 720 300" className="mx-auto w-full max-w-2xl" role="img" aria-label="Preproapelin, 77 amino acids, is cut at its C-terminus into apelin-36, apelin-17, and pyroglutamyl apelin-13. The 13-residue form is highlighted as the one that dominates in blood and gives the strongest immediate signal. Apelin-36 is labeled as the form that internalizes the receptor.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox="0 0 720 300" className="mx-auto w-full max-w-2xl" role="img" aria-label="Preproapelin, 77 amino acids, is cut at its C-terminus into apelin-36, apelin-17, and pyroglutamyl apelin-13. The 13-residue form is highlighted as the one that dominates in blood and gives the strongest immediate signal. Apelin-36 is labeled as the form that internalizes the receptor.">
         <text x="360" y="28" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           One precursor, three signals
         </text>
@@ -490,8 +491,8 @@ function IsoformLadder() {
             <text x="290" y={f.y + 36} fill="var(--color-ink)" fillOpacity={0.5} fontSize="11">{f.note}</text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The cut is at the C-terminus. Shorter is more potent at the immediate G-protein
         signal. Apelin-36 stays on the receptor long enough to pull it inside. The
         pyroglutamate cap is what lets the 13-residue form persist in blood.
@@ -503,8 +504,8 @@ function IsoformLadder() {
 /** Output up, pressure down — the infusion result drawn as two arrows from one peptide. */
 function BeatAndPressure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox="0 0 720 250" className="mx-auto w-full max-w-2xl" role="img" aria-label="Pyroglutamyl apelin-13 binds the apelin receptor and splits into two effects: cardiac output rises, shown with an upward arrow, and blood pressure and vascular resistance fall, shown with a downward arrow.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox="0 0 720 250" className="mx-auto w-full max-w-2xl" role="img" aria-label="Pyroglutamyl apelin-13 binds the apelin receptor and splits into two effects: cardiac output rises, shown with an upward arrow, and blood pressure and vascular resistance fall, shown with a downward arrow.">
         <text x="360" y="26" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           One peptide, two directions
         </text>
@@ -521,8 +522,8 @@ function BeatAndPressure() {
         <rect x="348" y="158" width="340" height="56" rx="12" fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.55" />
         <text x="368" y="182" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Pressure falls</text>
         <text x="368" y="200" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">vessels widen · peripheral resistance drops</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The infusion result in volunteers and in heart failure: more output against
         less resistance. Most inotropes tighten the circuit they ask the heart to push against.
       </figcaption>
@@ -534,8 +535,8 @@ function BeatAndPressure() {
 function Ace2Clip() {
   const letters = ["Pyr", "R", "P", "R", "L", "S", "H", "K", "G", "P", "M", "P", "F"];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox="0 0 720 168" className="mx-auto w-full max-w-2xl" role="img" aria-label="The thirteen residues of pyroglutamyl apelin-13 in a row. ACE2 is shown cutting between the final proline and the C-terminal phenylalanine. The phenylalanine is marked inactive once removed.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox="0 0 720 168" className="mx-auto w-full max-w-2xl" role="img" aria-label="The thirteen residues of pyroglutamyl apelin-13 in a row. ACE2 is shown cutting between the final proline and the C-terminal phenylalanine. The phenylalanine is marked inactive once removed.">
         <text x="360" y="22" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           ACE2 takes one residue, and the signal stops
         </text>
@@ -552,8 +553,8 @@ function Ace2Clip() {
         <path d="M648 42 v56" stroke="var(--accent-amber)" strokeWidth="1.6" strokeDasharray="3 3" />
         <text x="648" y="40" textAnchor="middle" fill="var(--accent-amber)" fontSize="10" fontWeight="600">ACE2</text>
         <text x="360" y="122" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="12">Phe off · what remains is quiet at the receptor</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same enzyme, same single-residue clip as angiotensin II. The amber residue is
         the one the receptor needs, which is why the native peptide has to be infused.
       </figcaption>

@@ -14,14 +14,10 @@ export interface HormoneFigure {
   caption: ReactNode;
   /** The SVG itself. */
   svg: ReactNode;
+  compact?: ReactNode;
 }
 
-/** Retatrutide: one acylated peptide, three receptor arms, three effects. */
-function RetatrutideTriAgonist(): ReactNode {
-  // Three arms fan from a single peptide to three receptors, each carrying a
-  // distinct physiological contribution. GLP-1 = brand accent, GIP = blue,
-  // glucagon = amber (the energy-expenditure arm the tri-agonist adds).
-  const arms = [
+const RETATRUTIDE_ARMS = [
     {
       color: "var(--accent)",
       receptor: "GLP-1R",
@@ -41,6 +37,13 @@ function RetatrutideTriAgonist(): ReactNode {
       y: 240,
     },
   ];
+
+/** Retatrutide: one acylated peptide, three receptor arms, three effects. */
+function RetatrutideTriAgonist(): ReactNode {
+  // Three arms fan from a single peptide to three receptors, each carrying a
+  // distinct physiological contribution. GLP-1 = brand accent, GIP = blue,
+  // glucagon = amber (the energy-expenditure arm the tri-agonist adds).
+  const arms = RETATRUTIDE_ARMS;
   const startX = 196;
   const startY = 150;
   const recX = 372;
@@ -1209,10 +1212,21 @@ const FIGURES: Record<string, HormoneFigure> = {
     alt: "Retatrutide's single peptide signalling through three receptors",
     caption: (
       <>
-        One acylated peptide, three receptor arms. The GLP-1 and GIP arms are
-        the familiar incretin chord; the glucagon arm is the third note — an
-        energy-expenditure lever the earlier dual agonists never pulled.
+        Retatrutide activates GLP-1R, GIPR, and GCGR. Each branch shows a selected physiological effect. Branch width carries no potency information.
       </>
+    ),
+    compact: (
+      <div>
+        <p className="text-sm font-semibold">Retatrutide activates three receptors</p>
+        <dl className="mt-3 grid gap-3">
+          {RETATRUTIDE_ARMS.map(({ receptor, effect, color }) => (
+            <div key={receptor} className="border-l-2 pl-3" style={{ borderColor: color }}>
+              <dt className="font-semibold">{receptor}</dt>
+              <dd className="text-sm text-secondary">{effect}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     ),
     svg: <RetatrutideTriAgonist />,
   },

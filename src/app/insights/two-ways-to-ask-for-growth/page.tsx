@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -398,8 +399,8 @@ function TwoButtons() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -451,8 +452,8 @@ function TwoButtons() {
         {/* IGF-1 feedback arc (liver → back up, inhibitory, dashed) */}
         <path d={`M ${(PLOT.x0 + PLOT.x1) / 2} ${PLOT.base + 34} C 360 364, 150 360, 110 158`} fill="none" stroke="var(--color-ink)" strokeOpacity={0.28} strokeWidth={1.4} strokeDasharray="4 3" markerEnd="url(#ab-minus)" />
         <text x={360} y={360} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">liver IGF-1 feedback (−) — the loop self-limits</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two separate receptors feed one gland, a brake holds it back, and IGF-1 feedback
         caps how hard it can be driven. A secretagogue presses a button; it does not
         replace the pulse.

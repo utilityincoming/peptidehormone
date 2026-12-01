@@ -90,7 +90,7 @@ export default async function HalfLifePage({
           />
           </div>
 
-          <section className="mt-16 max-w-2xl">
+          <section id="model-assumptions" className="mt-16 max-w-2xl scroll-mt-24">
             <h2 className="font-display text-2xl font-semibold">The pharmacokinetics</h2>
             <div className="mt-5 space-y-4 text-[15px] leading-7 text-ink/70">
               <p>
@@ -99,6 +99,11 @@ export default async function HalfLifePage({
                 remains, after two 25%, and after about five half-lives roughly 97%
                 is gone — the common rule of thumb for when a single dose is
                 effectively cleared.
+              </p>
+              <p>
+                The fraction remaining after time <em>t</em> is 2<sup>−t / t½</sup>, with
+                time and half-life in the same units. For repeated doses, the curve adds
+                the amount remaining from each preceding dose to the current dose at administration.
               </p>
               <p>
                 <strong className="text-ink">Accumulation</strong> happens when the

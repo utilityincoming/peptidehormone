@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -344,8 +345,8 @@ function ReceptorClasses() {
   const memY = top + 70; // membrane line within each card
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={7.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -394,8 +395,8 @@ function ReceptorClasses() {
         <defs>
           <marker id="rc-arrow" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M1 1 L4 6 L7 1" fill="none" stroke="var(--accent)" strokeOpacity="0.7" strokeWidth="1.3" /></marker>
         </defs>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The hormone&rsquo;s name tells you its job; the receptor class tells you its speed, how it
         breaks, and whether it can be drugged.
       </figcaption>

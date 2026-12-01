@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -485,8 +486,8 @@ function StructureFigure() {
   const nativeY = 66, lr3Y = 150;
   const barH = 30;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 560 250"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -524,8 +525,8 @@ function StructureFigure() {
           <line x1="228" y1="0" x2="228" y2="12" stroke="var(--accent-purple)" strokeOpacity="0.9" strokeWidth="2.5" />
           <text x="236" y="10" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11">&ldquo;R3&rdquo;: Glu³ → Arg³</text>
         </g>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same 70-residue core, aligned. LR3 adds the 13-aa &ldquo;Long&rdquo; extension
         and the position-3 swap &mdash; and between them they cut binding-protein
         capture by roughly 100-fold.
@@ -555,8 +556,8 @@ function HalfLifeFigure() {
   const rowH = 64, top = 30, x0 = 168;
   const H = top + rows.length * rowH + 24;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox={`0 0 560 ${H}`}
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -591,8 +592,8 @@ function HalfLifeFigure() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Schematic, not to scale. The binding proteins are what make bound IGF-1 slow;
         strip them and you move <em>toward</em> the fast, free end &mdash; which is why
         LR3 sits down here, not up with the ternary complex.

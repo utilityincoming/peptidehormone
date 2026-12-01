@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -446,8 +447,8 @@ function HumanRecordFigure() {
   const trialRows = rows(60, 10);
   const trialH = trialRows * step;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox={`0 0 560 ${y0 + Math.max(rows(16, 8) * step + 24 + rows(12, 8) * step + 24 + step, trialH * 2 + 40) + 30}`}
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -474,7 +475,7 @@ function HumanRecordFigure() {
         {/* placebo 60 */}
         {grid(60, 10, col2, y0 + trialH + 12, "transparent", "var(--color-ink)", true)}
         <text x={col2 + 10 * step + 6} y={y0 + trialH + 22} fill="var(--color-ink)" fillOpacity="0.6" fontSize="10" fontFamily="var(--font-mono, monospace)">placebo · 60</text>
-      </svg>
+      </EssayDiagram>
       <figcaption className="mt-3 text-center text-xs leading-5 text-ink/50">
         One square per participant. Left: every person in the published human record.
         Right: the first controlled trial, which has enrolled no one whose outcome has

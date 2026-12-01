@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -250,8 +251,8 @@ function SplitDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -281,8 +282,8 @@ function SplitDiagram() {
 
         {/* greyed X over the left arm for ARA-290 */}
         <text x={170} y={258} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10">ARA-290: no effect here</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         EPO branches to two receptors. ARA-290 is built to engage only the injury-induced repair
         receptor — the tissue protection, without the red cells.
       </figcaption>

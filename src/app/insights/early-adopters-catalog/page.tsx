@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -213,8 +214,8 @@ function StackDiagram() {
   const yAt = (i: number) => padTop + i * (layerH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="The foundation-first stack: a regulated hormonal and metabolic base, with goal-specific peptides layered on top">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="The foundation-first stack: a regulated hormonal and metabolic base, with goal-specific peptides layered on top">
         {/* build-order arrow: base upward */}
         <g>
           <line x1={46} y1={yAt(layers.length - 1) + layerH - 6} x2={46} y2={yAt(0) + 10} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
@@ -244,8 +245,8 @@ function StackDiagram() {
             </text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The community&rsquo;s rule of thumb, now the mainstream instinct: get the base
         regulated, and everything layered above it works better — and safer.
       </figcaption>
