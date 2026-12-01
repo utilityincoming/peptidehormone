@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -240,8 +241,8 @@ function Timeline() {
   const yAt = (i: number) => padTop + i * row;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Timeline of peptide medicine from 1922 to 2026">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={15} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Timeline of peptide medicine from 1922 to 2026">
         <line x1={railX} y1={yAt(0)} x2={railX} y2={yAt(items.length - 1)} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="2" />
         {items.map((it, i) => (
           <g key={it.year}>
@@ -255,7 +256,7 @@ function Timeline() {
             </text>
           </g>
         ))}
-      </svg>
+      </EssayDiagram>
     </figure>
   );
 }

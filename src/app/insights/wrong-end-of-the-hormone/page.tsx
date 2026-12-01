@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -312,8 +313,8 @@ function SequenceMap() {
   const isCore = (i: number) => i >= 5 && i <= 8;
   const isTail = (i: number) => i >= 10;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -355,8 +356,8 @@ function SequenceMap() {
         <text x={x0} y={H - 24} fill="var(--color-ink)" fillOpacity="0.6" fontSize="11">
           Lys-Pro-Val enters the cell via PepT1 and quiets NF-κB. It has no receptor to knock on.
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two fragments of one hormone, cut from opposite ends. Bremelanotide is a cyclised,
         seven-residue version of the middle; KPV is the last three residues on the right.
       </figcaption>

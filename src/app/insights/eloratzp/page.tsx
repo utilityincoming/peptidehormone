@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -289,8 +290,8 @@ function EloraTzpFigure() {
   const right = 500;
   const top = 16;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -325,8 +326,8 @@ function EloraTzpFigure() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Mean percent body-weight change at 48 weeks, EloraTZP phase 2b (Lilly release, EASD 2026). Not a published primary analysis.
       </figcaption>
     </figure>

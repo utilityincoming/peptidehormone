@@ -32,10 +32,10 @@ export function StructureHero() {
           const pep = peptidePath(s.peptide);
           const nTerm = s.peptide[0];
           return (
-            <div key={s.id} className="flex flex-col">
+            <div key={s.id} className="group/structure flex min-w-0 flex-col">
               <svg
                 viewBox={`0 0 ${width} ${height}`}
-                className="w-full rounded-md bg-surface"
+                className="w-full rounded-md bg-surface transition-colors group-hover/structure:bg-panel group-focus-within/structure:bg-panel motion-reduce:transition-none"
                 role="img"
                 aria-label={`Retatrutide bound to the ${s.receptor}: backbone trace of the receptor with the peptide inserted from above, from PDB entry ${s.id}.`}
               >
@@ -73,6 +73,7 @@ export function StructureHero() {
                   fill="none"
                   stroke="var(--accent)"
                   strokeWidth="8.5"
+                  className="group-hover/structure:stroke-accent-blue group-focus-within/structure:stroke-accent-blue"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -97,12 +98,7 @@ export function StructureHero() {
       </div>
 
       <figcaption className="figure-caption">
-        <p>Retatrutide <span className="text-accent">(navy)</span> bound to the three receptors it activates.</p>
-        {paper.doi && (
-          <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">
-            Source: {paper.journal} {paper.year}
-          </a>
-        )}
+        <p>The colored trace shows retatrutide bound inside each receptor. Each panel links to its deposited coordinates and lists the experimental resolution.</p>
         <details className="mt-3 text-xs leading-5 text-muted">
           <summary className="cursor-pointer text-secondary">How to read these structures</summary>
           <p className="mt-2">
@@ -112,6 +108,11 @@ export function StructureHero() {
             Its fatty-acid side chain, the G protein, and the stabilizing nanobody are omitted.
           </p>
         </details>
+        {paper.doi && (
+          <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">
+            Source: {paper.journal} {paper.year}
+          </a>
+        )}
       </figcaption>
     </figure>
   );

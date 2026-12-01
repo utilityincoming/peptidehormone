@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -414,8 +415,8 @@ function ChargeWindow() {
     ys.map((y, i) => `${phToX(phs[i])},${base - y * 52}`).join(" ");
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Net charge versus pH for an acidic peptide and a basic peptide. Between their isoelectric points they carry opposite signs, which is the window where they can crash out together.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Net charge versus pH for an acidic peptide and a basic peptide. Between their isoelectric points they carry opposite signs, which is the window where they can crash out together.">
         <text x={x0} y={22} fill="var(--color-ink)" fillOpacity="0.45" fontSize="12">net charge, qualitative</text>
         <rect x={phToX(5.2)} y={48} width={phToX(10.2) - phToX(5.2)} height={200} fill="var(--accent-rose)" fillOpacity="0.08" />
         <line x1={x0} y1={base} x2={x1} y2={base} stroke="var(--color-ink)" strokeOpacity="0.25" />
@@ -438,8 +439,8 @@ function ChargeWindow() {
         <text x={phToX(5.2)} y={292} textAnchor="middle" fill="var(--accent-blue)" fontSize="11">pI</text>
         <text x={phToX(10.2)} y={292} textAnchor="middle" fill="var(--accent-amber)" fontSize="11">pI</text>
         <text x={(phToX(5.2) + phToX(10.2)) / 2} y={268} textAnchor="middle" fill="var(--accent-rose)" fontSize="12" fontFamily="var(--font-space-grotesk), sans-serif">opposite signs — the crash window</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Schematic, not a measured titration. Between the two isoelectric points the
         peptides attract. At each pI, that peptide’s own repulsion is gone and its
         solubility is usually worst.
@@ -470,8 +471,8 @@ function TwoClocks() {
     },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox="0 0 680 340" className="w-full" role="img" aria-label="Two clocks after an incompatible mix: charge-driven precipitation in seconds, fibril gels over minutes to hours, and invisible chemical edits over hours to days.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={12} viewBox="0 0 680 340" className="w-full" role="img" aria-label="Two clocks after an incompatible mix: charge-driven precipitation in seconds, fibril gels over minutes to hours, and invisible chemical edits over hours to days.">
         <text x="64" y="28" fill="var(--color-ink)" fontSize="13" fontFamily="var(--font-space-grotesk), sans-serif" fontWeight="600">What you can see</text>
         <text x="300" y="28" fill="var(--color-ink)" fontSize="13" fontFamily="var(--font-space-grotesk), sans-serif" fontWeight="600">What the receptor still reads</text>
         <line x1="36" y1="46" x2="36" y2="312" stroke="var(--color-ink)" strokeOpacity="0.2" />
@@ -491,8 +492,8 @@ function TwoClocks() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Physical failure scatters light. Chemical failure does not. Both change the
         dose the receptor can respond to. Times are order-of-magnitude, and they
         shorten as concentration, temperature, and a bad pH go up.
@@ -509,7 +510,7 @@ function ReceptorReadout() {
     { h: "Aggregate", s: "Not a ligand. Missing dose, undesigned depot, and a repetitive particle the immune system is better at seeing.", c: "var(--accent-rose)" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         {cols.map((col) => (
           <div key={col.h} className="rounded-xl border border-ink/10 bg-panel/50 p-4">

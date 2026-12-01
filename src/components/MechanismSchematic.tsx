@@ -106,7 +106,9 @@ export function MechanismSchematic({ family }: { family?: string }): ReactNode {
   const spec = FAMILY_COPY[family];
   const height = 80 + spec.arms.length * 72;
   return (
-    <figure className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-panel/30 p-6">
+    <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
+      <p className="diagram-hint">Scroll across to read the full diagram.</p>
+      <div className="diagram-window" role="region" aria-label="Signaling pathway" tabIndex={0}>
       <svg viewBox={`0 0 640 ${height}`} className="w-full" role="img" aria-label={spec.alt}>
         <circle cx="120" cy={height / 2} r="46" fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke="var(--accent)" />
         <text x="120" y={height / 2 + 4} textAnchor="middle" fontSize="13" fill="var(--ink)" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -116,7 +118,7 @@ export function MechanismSchematic({ family }: { family?: string }): ReactNode {
           const y = 56 + i * 72;
           return (
             <g key={arm.receptor}>
-              <path d={`M 166 ${height / 2} C 240 ${height / 2}, 280 ${y}, 360 ${y}`} fill="none" stroke={arm.color} strokeWidth="2" />
+              <path d={`M 166 ${height / 2} C 240 ${height / 2}, 280 ${y}, 360 ${y}`} fill="none" stroke={arm.color} strokeWidth="var(--plot-stroke)" />
               <rect x="360" y={y - 22} width="240" height="44" rx="12" fill="color-mix(in srgb, var(--panel) 70%, transparent)" stroke={arm.color} />
               <text x="380" y={y - 2} fontSize="13" fill="var(--ink)" fontFamily="var(--font-space-grotesk), sans-serif">
                 {arm.receptor}
@@ -128,6 +130,7 @@ export function MechanismSchematic({ family }: { family?: string }): ReactNode {
           );
         })}
       </svg>
+      </div>
       <figcaption className="figure-caption">{spec.caption}</figcaption>
     </figure>
   );

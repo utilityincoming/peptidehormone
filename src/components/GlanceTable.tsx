@@ -52,7 +52,7 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
               </td>
               <td className="max-w-xs p-3 text-ink/65">{row.receptor}</td>
               <td className="p-3">
-                <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${row.evidenceClass}`}>{row.evidence}</span>
+                <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${row.evidenceClass}`}>{row.evidence}</span>
               </td>
               <td className="p-3 font-mono text-xs text-ink/70">
                 {row.mw ? `${row.mwApprox ? "≈" : "~"}${row.mw.toLocaleString()}` : "—"}

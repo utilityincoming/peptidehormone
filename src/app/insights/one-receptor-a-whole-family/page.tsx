@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -212,8 +213,8 @@ function ConvergenceDiagram() {
   const d1y = 74, d2y = 174;
 
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full min-w-[560px] max-w-2xl"
         role="img"
@@ -268,8 +269,8 @@ function ConvergenceDiagram() {
           <text x={dx + dw / 2} y={d2y + 24} textAnchor="middle" fill="var(--color-ink)" fontSize="13.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Muscle growth</text>
           <text x={dx + dw / 2} y={d2y + 42} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5">held in check</text>
         </g>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Several ligands, one shared receptor. Block a single ligand and the rest still
         signal; block the receptor and the whole family is shut out at once.
       </figcaption>

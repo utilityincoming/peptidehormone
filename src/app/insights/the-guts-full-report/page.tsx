@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -423,8 +424,8 @@ function ReportTimeline() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -481,8 +482,8 @@ function ReportTimeline() {
         <text x={180} y={292} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="11">fasting</text>
         <text x={355} y={292} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="11">after the meal →</text>
         <text x={565} y={292} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="11">fasting</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The gut&rsquo;s peptides are sequenced against the meal: CCK and secretin at the
         start, GLP-1 and PYY together from the distal L-cells, motilin between meals. The
         drugs of the incretin era amplify one line of this report.

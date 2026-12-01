@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -304,8 +305,8 @@ function SubtypeMatrix() {
       : `color-mix(in srgb, var(--accent-blue) ${12 + g * 22}%, transparent)`;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -354,8 +355,8 @@ function SubtypeMatrix() {
         <text x={LX} y={H - 2} fill="var(--color-ink)" fillOpacity={0.5} fontSize="9.5">
           SSTR5 → Cushing&rsquo;s disease — and beta-cell hyperglycemia
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The whole clinical difference between these drugs is the shading of two columns.
         Narrow to SSTR2 for acromegaly and tumors; add SSTR5 for Cushing&rsquo;s, and inherit
         its effect on blood sugar.

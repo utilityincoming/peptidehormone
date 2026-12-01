@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -363,8 +364,8 @@ function RoutesDiagram() {
   const yAt = (i: number) => 10 + i * (rowH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Four routes a peptide can take into the body and whether each one works">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Four routes a peptide can take into the body and whether each one works">
         {routes.map((r, i) => (
           <g key={r.route}>
             <rect
@@ -392,8 +393,8 @@ function RoutesDiagram() {
             </text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Four ways in. Two are blocked outright, one is conditional, and one just works —
         which is why the needle is still the default.
       </figcaption>

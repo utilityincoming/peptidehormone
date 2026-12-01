@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -432,8 +433,8 @@ function DiscoveryTimeline() {
   const gap = (W - 2 * x0) / (steps.length - 1);
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -456,8 +457,8 @@ function DiscoveryTimeline() {
           );
         })}
         <text x={W / 2} y={H - 8} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="11">fifteen years of drugs before the hormone they imitate had a name</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The usual order is hormone, receptor, drug. For ghrelin it ran drug, receptor,
         hormone, and the enzyme and the natural antagonist came later still.
       </figcaption>

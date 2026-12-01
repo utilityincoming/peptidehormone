@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -287,8 +288,8 @@ export default function Article() {
 /* ── Same receptor core, one accessory protein changes what it hears ── */
 function ReceptorSwapFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={10.5}
         viewBox="0 0 600 236"
         className="w-full"
         role="img"
@@ -317,8 +318,8 @@ function ReceptorSwapFigure() {
         <polygon points="450,92 444,80 456,80" fill="var(--accent-teal)" />
         <text x="450" y="172" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">reads amylin</text>
         <text x="450" y="190" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">appetite · obesity drugs</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same core receptor, one accessory protein: alone it hears calcitonin; with a RAMP it hears amylin. The amylin receptor
         <Em> is</Em> the calcitonin receptor in a different coat — which is how a faded bone drug ended up inside the obesity agonists.
       </figcaption>

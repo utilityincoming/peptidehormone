@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -269,8 +270,8 @@ function TugOfWar() {
   const axisY = 150;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -313,8 +314,8 @@ function TugOfWar() {
           <marker id="tow-r" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L7 4.5 L0 9 z" fill="var(--accent-blue)" fillOpacity="0.7" /></marker>
           <marker id="tow-l" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L7 4.5 L0 9 z" fill="var(--color-ink)" fillOpacity="0.45" /></marker>
         </defs>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The conflict is encoded as two oppositely imprinted genes: the father&rsquo;s IGF2 makes
         the growth signal, the mother&rsquo;s IGF2R clears it. Growth is where they balance.
       </figcaption>

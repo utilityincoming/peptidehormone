@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -225,8 +226,8 @@ export default function Article() {
 /* ── Distillation: a heterogeneous tissue complex resolved by mass spec down to one tripeptide ── */
 function DistillationDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 560 300"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -262,8 +263,8 @@ function DistillationDiagram() {
           </g>
         ))}
         <text x="466" y="178" textAnchor="middle" fill="var(--accent-blue)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">AED — Cartalax</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The whole-cartilage complex is resolved by mass spec, and one recurring tripeptide
         &mdash; Ala&ndash;Glu&ndash;Asp &mdash; is pulled out and made on its own as Cartalax.
       </figcaption>
@@ -274,8 +275,8 @@ function DistillationDiagram() {
 /* ── Mechanism: in the osteoarthritic chondrocyte, AED is claimed to lower p53 and raise PCNA ── */
 function MechanismDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 560 260"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -311,8 +312,8 @@ function MechanismDiagram() {
         <text x="452" y="153" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10">division resumes</text>
         <text x="452" y="192" textAnchor="middle" fill="var(--accent-blue)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">→ proliferation</text>
         <text x="452" y="210" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">area index +18–38%</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The reported effect, and its claimed route: lower the apoptosis trigger p53, raise
         the proliferation marker PCNA, and quiet chondrocytes divide again. The mechanism
         arrow is the part that still needs independent confirmation.

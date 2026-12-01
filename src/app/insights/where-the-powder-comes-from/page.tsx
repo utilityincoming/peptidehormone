@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -285,8 +286,8 @@ function HandoffPaths() {
     x1 = 540;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Two supply paths from synthesis to your vial: a short direct path with two transfers, and a longer relabeled path with four transfers">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Two supply paths from synthesis to your vial: a short direct path with two transfers, and a longer relabeled path with four transfers">
         {paths.map((path) => {
           const n = path.nodes.length;
           const xs = path.nodes.map((_, i) => (n === 1 ? x0 : x0 + ((x1 - x0) * i) / (n - 1)));
@@ -321,8 +322,8 @@ function HandoffPaths() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Every transfer is a chance for moisture, oxidation, and identity drift — and you
         can&rsquo;t un-degrade a peptide. Fewer hands, purer powder.
       </figcaption>

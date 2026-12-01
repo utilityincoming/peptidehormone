@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -309,8 +310,8 @@ function TwinDiagram() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -340,8 +341,8 @@ function TwinDiagram() {
           <text x={150} y={274} fill="var(--color-ink)" fillOpacity={0.75} fontSize="10.5" fontWeight="700">→ oxytocin receptor</text>
           <text x={150} y={292} fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">labor · milk let-down · bonding</text>
         </g>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The only differences are positions 3 and 8. Those two residues send the two peptides to
         different receptors — and to opposite ends of physiology.
       </figcaption>

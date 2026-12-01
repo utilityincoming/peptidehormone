@@ -6,7 +6,7 @@ import MobileNav from "@/components/MobileNav";
 import SectionNavLink from "@/components/SectionNavLink";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-6 ${className}`}>{children}</div>;
+  return <div className={`page-shell ${className}`}>{children}</div>;
 }
 
 /* Brand mark: a stylized tri-residue peptide. */

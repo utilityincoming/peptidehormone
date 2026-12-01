@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -217,8 +218,8 @@ function GipBothWays() {
   const outcome = { x: 300, y: 208 };
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Tirzepatide activates the GIP receptor and maridebart blocks it, yet both routes lead to weight loss">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Tirzepatide activates the GIP receptor and maridebart blocks it, yet both routes lead to weight loss">
         {/* converging paths */}
         <line x1={left.x} y1={left.y + 22} x2={outcome.x - 10} y2={outcome.y - 18} stroke="var(--accent-blue)" strokeWidth="2" strokeOpacity="0.5" />
         <line x1={right.x} y1={right.y + 22} x2={outcome.x + 10} y2={outcome.y - 18} stroke="var(--accent-amber)" strokeWidth="2" strokeOpacity="0.5" />
@@ -248,8 +249,8 @@ function GipBothWays() {
         {/* outcome */}
         <text x={outcome.x} y={outcome.y + 3} textAnchor="middle" fill="var(--accent-teal)" fontSize="16" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">↓ weight loss</text>
         <text x={outcome.x} y={outcome.y + 22} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="11" fontFamily="var(--font-geist-mono), monospace">either direction</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Activate the receptor or block it — the two roads meet at the same outcome.
       </figcaption>
     </figure>

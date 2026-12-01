@@ -179,13 +179,13 @@ export default function CatalogBrowser() {
                     {SOURCED_SLUGS.has(h.slug) && (
                       <span
                         title="Reachable at research grade through the network"
-                        className="rounded-full border border-accent-teal/40 bg-accent-teal/10 px-2 py-0.5 text-[10px] font-medium text-accent-teal"
+                        className="rounded-full border border-accent-teal/40 bg-accent-teal/10 px-2 py-0.5 text-xs font-medium text-accent-teal"
                       >
                         Reachable
                       </span>
                     )}
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}
+                      className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}
                     >
                       {h.evidence ?? "Established"}
                     </span>

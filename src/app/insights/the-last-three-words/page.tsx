@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -240,8 +241,8 @@ function SequenceDiagram() {
     i >= 5 && i <= 8 ? "core" : i >= 10 ? "kpv" : "context"; // 0-indexed: 5–8 = His-Phe-Arg-Trp, 10–12 = Lys-Pro-Val
   const x = (i: number) => 14 + i * 44;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 600 156"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -276,8 +277,8 @@ function SequenceDiagram() {
         <path d="M 454 104 L 454 110 L 582 110 L 582 104" fill="none" stroke="var(--accent-amber)" strokeOpacity="0.75" strokeWidth="1.5" />
         <text x="518" y="126" textAnchor="middle" fill="var(--accent-amber)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Lys-Pro-Val — KPV</text>
         <text x="518" y="141" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">the tail, kept</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         α-MSH keeps its receptor message in residues 6&ndash;9. KPV is residues 11&ndash;13 — the
         tail, outside the pharmacophore — which is why it neither pigments nor curbs appetite, yet
         keeps the calm.
@@ -289,8 +290,8 @@ function SequenceDiagram() {
 /* ── Gut delivery: PepT1 (induced in inflammation) carries KPV in, where it blocks NF-κB from within ── */
 function TransportDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 520 372"
         className="mx-auto w-full max-w-md"
         role="img"
@@ -347,8 +348,8 @@ function TransportDiagram() {
         <rect x="118" y="302" width="284" height="52" rx="24" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.22" strokeWidth="1.5" />
         <text x="260" y="324" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Nucleus — inflammatory genes stay off</text>
         <text x="260" y="343" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">TNF-α · IL-1β · IL-6 ↓</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         KPV rides PepT1 — a transporter the inflamed colon makes more of — into the cell, then
         works from the inside: block IκB kinase, and NF-κB never reaches the nucleus to switch
         inflammation on.

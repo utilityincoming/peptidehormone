@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -268,8 +269,8 @@ function AuditDiagram() {
   ];
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -281,7 +282,7 @@ function AuditDiagram() {
 
         {/* danger-zone shading: top-left */}
         <rect x={X0} y={YT} width={(X1 - X0) * 0.42} height={(Y0 - YT) * 0.5} fill="color-mix(in srgb, var(--accent-rose) 9%, transparent)" />
-        <text x={X0 + 10} y={YT + 18} fill="var(--accent-rose)" fillOpacity={0.75} fontSize="9.5" fontWeight="600">big claim · little external check</text>
+        <text x={X0 + 10} y={py(0.55)} fill="var(--accent-rose)" fillOpacity={0.75} fontSize="9.5" fontWeight="600">big claim · little external check</text>
 
         {/* axes */}
         <line x1={X0} y1={Y0} x2={X1} y2={Y0} stroke="var(--color-ink)" strokeOpacity={0.18} strokeWidth={1} />
@@ -299,8 +300,8 @@ function AuditDiagram() {
               fontSize={hl ? "11.5" : "10"} fontWeight={hl ? "700" : "500"}>{label}</text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Epitalon&rsquo;s problem isn&rsquo;t the size of its claim — it&rsquo;s that the
         claim lives in the corner where little of it has been checked by anyone outside the
         group that made it.

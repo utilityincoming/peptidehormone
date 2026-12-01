@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -293,8 +294,8 @@ function AxesOfAdvance() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox="0 0 600 350" className="w-full" role="img" aria-label="Four axes of advance branching out from GLP-1: adding new hormone axes like amylin, GIP antagonism, oral or monthly delivery, and muscle-sparing outcomes">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11} viewBox="0 0 600 350" className="w-full" role="img" aria-label="Four axes of advance branching out from GLP-1: adding new hormone axes like amylin, GIP antagonism, oral or monthly delivery, and muscle-sparing outcomes">
         {axes.map((a) => {
           const r = along(a.x, a.y, 44, 12); // start past the center node, stop before the dot
           return (
@@ -335,8 +336,8 @@ function AxesOfAdvance() {
         <text x={cx} y={cy + 15} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="11" fontFamily="var(--font-geist-mono), monospace">
           today
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The next step isn&rsquo;t a higher number on one axis — it&rsquo;s four different axes at once.
       </figcaption>
     </figure>

@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -317,8 +318,8 @@ function UnimolecularDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -353,8 +354,8 @@ function UnimolecularDiagram() {
         <line x1={500} y1={152} x2={582} y2={112} stroke="var(--accent)" strokeOpacity={0.7} strokeWidth={1.8} />
         <line x1={500} y1={178} x2={582} y2={208} stroke="var(--accent)" strokeOpacity={0.7} strokeWidth={1.8} />
         <text x={544} y={286} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.45} fontSize="9.5">ratio welded — one dose, one PK</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Both approaches land on the same two receptors. The combination keeps the GLP-1-to-amylin
         ratio adjustable; the single molecule trades that knob for one dose and one pharmacokinetic
         profile.

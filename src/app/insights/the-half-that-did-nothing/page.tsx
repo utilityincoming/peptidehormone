@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -203,8 +204,8 @@ export default function Article() {
 /* ── Keep one clause: isolate the GH tail, lose the payoff ── */
 function ClauseFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox="0 0 600 236"
         className="w-full"
         role="img"
@@ -235,8 +236,8 @@ function ClauseFigure() {
         {/* outcomes */}
         <text x="300" y="192" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In mice — lipolysis works ✓</text>
         <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In humans — no weight loss ✗</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The subtraction is the easy, verifiable half: the tail really does drop GH&rsquo;s growth, IGF-1 and glucose clauses.
         The hard half is whether the kept clause still speaks in a person — and here it didn&rsquo;t.
       </figcaption>

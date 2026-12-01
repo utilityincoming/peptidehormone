@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -366,8 +367,8 @@ function CascadeFigure() {
   const H = 40;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox="0 0 640 508"
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -475,8 +476,8 @@ function CascadeFigure() {
         {/* legend */}
         <text x={40} y={494} fill="var(--accent-rose)" fontSize="11">✦</text>
         <text x={54} y={494} fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5" fontFamily="var(--font-space-grotesk), sans-serif">precursor to a brain-active neurosteroid</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Under an LH or hCG signal, the Leydig cell runs the whole chain (rose). Exogenous
         testosterone supplies only the end product and, out in the periphery, some
         estradiol (ink bracket) &ndash; leaving the upstream steroids, and the testis&rsquo;s
@@ -492,8 +493,8 @@ function CascadeFigure() {
       GnRH act higher, at the pituitary. ── */
 function TwoArmFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox="0 0 640 352"
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -556,8 +557,8 @@ function TwoArmFigure() {
         {/* hMG-carries-both bracket */}
         <path d="M 170 312 L 170 318 L 470 318 L 470 312" fill="none" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
         <text x="320" y="335" textAnchor="middle" fill="var(--accent)" fillOpacity="0.9" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">hMG carries both arms</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Two signals, two cells. LH (and its stand-in hCG) drive the Leydig cell and the
         steroid arm where most of the mood story lives; FSH (and hMG or recombinant FSH)
         drive the Sertoli cell and fertility. hMG carries both; SERMs and pulsatile GnRH

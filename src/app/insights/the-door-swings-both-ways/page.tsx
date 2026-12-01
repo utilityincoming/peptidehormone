@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -315,8 +316,8 @@ function RegulatoryTimeline() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -346,8 +347,8 @@ function RegulatoryTimeline() {
         {["2024", "2025", "2026", "2027"].map((yr, i) => (
           <text key={yr} x={px(i / 3)} y={H - 6} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.35} fontSize="9">{yr}</text>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         One lane closing, one cracking open, in the same year. The hollow dot is the step that
         has not happened yet — a recommendation still waiting on a rule.
       </figcaption>

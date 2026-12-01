@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -285,8 +286,8 @@ export default function Article() {
 /* ── One peptide, two readings: intracellular Bax brake vs secreted receptor → STAT3 ── */
 function TwoRoomsDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox="0 0 620 372"
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -358,8 +359,8 @@ function TwoRoomsDiagram() {
 
         <text x="465" y="308" textAnchor="middle" fill="var(--accent-blue)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Pro-survival genes</text>
         <text x="465" y="326" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">also via FPR2 / FPRL1</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         One peptide, two readings. Kept inside, humanin clamps the apoptosis trigger Bax before it
         reaches the mitochondrion. Secreted, it works a borrowed three-part cytokine receptor into
         STAT3 &mdash; a genuine mitochondrial hormone. Both endings read &ldquo;survive.&rdquo;

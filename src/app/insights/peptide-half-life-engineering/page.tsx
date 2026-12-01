@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -326,8 +327,8 @@ function HalfLifeLadder() {
   const TOP = 44, ROW = 42, H = TOP + rows.length * ROW + 8;
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -389,8 +390,8 @@ function HalfLifeLadder() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Logarithmic scale — each step right is ten times longer. Every rung above the first
         is a way of borrowing something the body keeps.
       </figcaption>
@@ -417,7 +418,7 @@ function Albumin({ x, y }: { x: number; y: number }) {
         fill="var(--accent)" fillOpacity="0.18" stroke="var(--accent)" strokeOpacity="0.65" strokeWidth="1.3"
       />
       <text
-        x={x} y={y + 3} textAnchor="middle" fontSize="7.5" fontWeight="600"
+        x={x} y={y + 3} textAnchor="middle" fontSize="8.5" fontWeight="600"
         fill="var(--accent)" fillOpacity="0.9" fontFamily="var(--font-geist-mono), monospace"
       >
         ALB
@@ -460,8 +461,8 @@ function SalvageLoop() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -537,8 +538,8 @@ function SalvageLoop() {
           fill="var(--color-ink)" fillOpacity="0.4" fontFamily="var(--font-geist-mono), monospace">
           → amino acids
         </text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Everything in plasma gets sampled into the cell. FcRn rescues only what it
         recognizes — albumin, antibodies, and whatever is hitched to them — and returns it
         to the blood. A fatty-acid chain buys the peptide a seat on that rescue; a naked one

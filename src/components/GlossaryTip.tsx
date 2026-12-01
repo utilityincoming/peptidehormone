@@ -36,7 +36,7 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
       <span
         role="tooltip"
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-64 max-w-[min(16rem,80vw)] -translate-x-1/2 rounded-xl border border-ink/10 bg-surface p-3 text-left text-xs font-normal normal-case leading-5 tracking-normal text-ink/70 opacity-0 shadow-lg transition-opacity duration-150 peer-hover:opacity-100 peer-focus-visible:opacity-100"
+        className="pointer-events-none fixed bottom-4 left-1/2 sm:absolute sm:bottom-auto sm:top-full z-30 mt-2 w-64 max-w-[min(16rem,80vw)] -translate-x-1/2 rounded-xl border border-ink/10 bg-surface p-3 text-left text-xs font-normal normal-case leading-5 tracking-normal text-ink/70 hidden shadow-lg peer-hover:block peer-focus-visible:block"
       >
         <span className="font-display text-[13px] font-semibold text-ink">{term.term}</span>
         {term.abbr ? <span className="text-ink/40"> · {term.abbr}</span> : null}

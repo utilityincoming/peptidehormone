@@ -25,10 +25,10 @@ export function SequenceViewer({ slug }: { slug: string }) {
   if (!seq) return null;
   const chains = seq.chains ?? [{ id: "", name: "", residues: seq.residues ?? "" }];
   const cell = 28;
-  const cols = 20;
+  const cols = 12;
 
   return (
-    <figure className="mt-8 overflow-x-auto rounded-2xl border border-ink/10 bg-panel/30 p-5">
+    <figure className="reference-card mt-8 bg-panel/30 p-3 sm:p-5">
       <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-display text-base font-semibold text-ink">Sequence</span>
         <span className="text-xs text-ink/45">{seq.form}</span>
@@ -45,7 +45,8 @@ export function SequenceViewer({ slug }: { slug: string }) {
             {chain.name && <p className="mb-1 font-mono text-[11px] uppercase tracking-wide text-ink/45">{chain.name}</p>}
             <svg
               viewBox={`0 0 ${width} ${height}`}
-              className="w-full max-w-3xl text-ink"
+              className="h-auto w-full text-ink"
+              style={{ maxWidth: width }}
               role="img"
               aria-label={`${chain.name || seq.form}: ${letters.length} residues. ${seq.source}`}
             >
@@ -68,16 +69,13 @@ export function SequenceViewer({ slug }: { slug: string }) {
                     tabIndex={note ? 0 : undefined}
                     role={note ? "img" : undefined}
                     aria-label={note}
-                    className={note ? "cursor-help outline-none [&:focus-visible>rect]:stroke-[2.5] [&:focus-visible>rect]:[stroke-opacity:1]" : undefined}
+                    className={note ? "cursor-help outline-none [&:hover>rect]:stroke-[2.5] [&:focus-visible>rect]:stroke-[2.5] [&:focus-visible>rect]:[stroke-opacity:1]" : undefined}
                   >
                     <rect x={x} y={y} width={cell - 4} height={cell - 4} rx={4} fill={fill} stroke={stroke} strokeOpacity={primary ? 0.8 : 0.15} />
                     <text x={x + (cell - 4) / 2} y={y + 16} textAnchor="middle" fontSize="12" fontFamily="ui-monospace, monospace" fill="currentColor">
                       {aa}
                     </text>
-                    <title>
-                      {`${chain.name ? chain.name + " " : ""}${i + 1} ${aa}`}
-                      {hits.map((m) => ` — ${m.label}: ${m.detail}`).join("")}
-                    </title>
+                    <title>{note ?? `${chain.name ? chain.name + " " : ""}${i + 1} ${aa}`}</title>
                   </g>
                 );
               })}

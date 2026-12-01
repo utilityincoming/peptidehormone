@@ -1,3 +1,4 @@
+import { StructureHero } from "@/components/StructureHero";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
 import type { Metadata } from "next";
@@ -128,15 +129,15 @@ export default async function HormonePage({
                 {typeLabel}
               </span>
               <span className={`rounded-full border px-3 py-1 font-medium ${compoundTierClasses(evidence)}`}>
-                {evidence}
+                Evidence · {evidence}
               </span>
               {regMeta && (
                 <a
                   href="#regulatory"
                   title={`Regulatory status (US): ${regMeta.clause}`}
-                  className={`rounded-full border px-3 py-1 font-medium transition-opacity hover:opacity-80 ${regulatoryClasses(regMeta.hue)}`}
+                  className={`rounded-sm border px-3 py-1 font-medium underline-offset-2 hover:underline ${regulatoryClasses(regMeta.hue)}`}
                 >
-                  {regMeta.label}
+                  US status · {regMeta.label}
                 </a>
               )}
             </div>
@@ -294,17 +295,27 @@ export default async function HormonePage({
             )}
 
             <section className="mt-12">
-              <h2 className="font-display text-2xl font-semibold">Mechanism</h2>
-              <p className="mt-5 text-[15px] leading-7 text-ink/70">{h.mechanism}</p>
+              <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Mechanism</h2>
+              <p className="article-prose mt-5">{h.mechanism}</p>
               {figure ? (
-                <figure className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-panel/30 p-6">
-                  {figure.svg}
-                  <figcaption className="mt-4 border-t border-ink/[0.06] pt-4 text-sm leading-6 text-ink/55">
+                <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
+                  {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
+                  <div className={figure.compact ? "wide-pathway" : undefined}>
+                    <p className="diagram-hint">Scroll across to read the full diagram.</p>
+                    <div className="diagram-window" role="region" aria-label="Mechanism diagram" tabIndex={0}>{figure.svg}</div>
+                  </div>
+                  <figcaption className="figure-caption">
                     {figure.caption}
                   </figcaption>
                 </figure>
               ) : h.slug !== "thymosin-alpha-1" && (
                 <MechanismSchematic family={h.family} />
+              )}
+              {h.slug === "retatrutide" && (
+                <details className="reference-card mt-4 p-4">
+                  <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>
+                  <div className="mt-4"><StructureHero /></div>
+                </details>
               )}
             </section>
 
@@ -348,9 +359,9 @@ export default async function HormonePage({
                 <div className="mt-5 rounded-2xl border border-ink/10 bg-panel/30 p-5">
                   <div className="flex flex-wrap items-center gap-3">
                     <span
-                      className={`rounded-full border px-3 py-1 text-xs font-medium ${regulatoryClasses(regMeta.hue)}`}
+                      className={`rounded-sm border px-3 py-1 text-xs font-medium ${regulatoryClasses(regMeta.hue)}`}
                     >
-                      {regMeta.label}
+                      US status · {regMeta.label}
                     </span>
                     <span className="text-sm leading-6 text-ink/70">
                       {h.abbr ?? h.name} is {regMeta.clause}.

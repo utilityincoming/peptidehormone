@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -322,8 +323,8 @@ function SignalFlow() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Signal flow: training and energy stress activate AMPK, which drives MOTS-c expression and its AMPK-dependent entry into the nucleus, switching on an NRF2 and antioxidant-response-element adaptive gene program. The peptide is a relay downstream of the exercise stimulus.">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Signal flow: training and energy stress activate AMPK, which drives MOTS-c expression and its AMPK-dependent entry into the nucleus, switching on an NRF2 and antioxidant-response-element adaptive gene program. The peptide is a relay downstream of the exercise stimulus.">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
           const y2 = yAt(i + 1);
@@ -355,8 +356,8 @@ function SignalFlow() {
             </text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The stimulus is at the top. MOTS-c is a relay in the middle — which is why it is
         induced by training, not a substitute for the input that starts the chain.
       </figcaption>

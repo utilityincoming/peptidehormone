@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -201,8 +202,8 @@ export default function Article() {
       vs a continuous signal held in perpetual, never-resolving remodel. ── */
 function ProgramCurve() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={9.5}
         viewBox="0 0 640 340"
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -254,8 +255,8 @@ function ProgramCurve() {
         <text x="158" y="326" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="9.5" fontFamily="var(--font-mono, monospace)">on</text>
         <text x="336" y="326" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="9.5" fontFamily="var(--font-mono, monospace)">on</text>
         <text x="512" y="326" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="9.5" fontFamily="var(--font-mono, monospace)">on</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Cycled dosing (rose) lets each remodeling program reach resolution during the off-weeks
         and reset, so every cycle starts on rested tissue at full effect. A continuous signal
         (dashed) holds the tissue in perpetual build-and-remodel that never returns to baseline.

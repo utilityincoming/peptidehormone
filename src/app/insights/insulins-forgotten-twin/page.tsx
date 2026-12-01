@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -250,8 +251,8 @@ function AmylinReceptor() {
   ];
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone responds to calcitonin; adding a RAMP accessory protein re-tunes the same receptor to respond to amylin">
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone responds to calcitonin; adding a RAMP accessory protein re-tunes the same receptor to respond to amylin">
         {/* membrane */}
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="24" y1={membraneY + 8} x2={W - 24} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
@@ -288,13 +289,13 @@ function AmylinReceptor() {
             </text>
 
             {/* panel caption */}
-            <text x={p.cx + (p.ramp ? 10 : 0)} y="204" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="12" fontFamily="var(--font-geist-mono), monospace">
+            <text x={p.cx + (p.ramp ? 10 : 0)} y="222" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="12" fontFamily="var(--font-geist-mono), monospace">
               {p.label}
             </text>
           </g>
         ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         One core receptor. Add a RAMP accessory and it stops listening for calcitonin and starts listening for amylin.
       </figcaption>
     </figure>

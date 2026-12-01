@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -365,8 +366,8 @@ function GapChart() {
   const mono = "var(--font-geist-mono), monospace";
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -422,8 +423,8 @@ function GapChart() {
             </g>
           );
         })}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Mean % body-weight loss at the top dose, both analyses of the same participants.
         Different trials, populations and durations: read each row&rsquo;s gap, not the order
         of the rows.

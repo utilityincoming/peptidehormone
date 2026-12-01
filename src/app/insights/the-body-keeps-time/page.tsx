@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -334,8 +335,8 @@ function TimeReader() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -363,9 +364,9 @@ function TimeReader() {
         <Verdict cy={R[1].out} label="OFF" on={false} />
 
         <line x1={PL} y1={288} x2={PR} y2={288} stroke="var(--color-ink)" strokeOpacity={0.15} strokeWidth={1} />
-        <text x={PR} y={300} textAnchor="end" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10">time →</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+        <text x={PR} y={294} textAnchor="end" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10">time →</text>
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         The gaps are the signal. Spaced pulses let the receptor recover and answer each beat; a
         continuous level erases the pattern and the receptor goes quiet — the shared mechanism
         under every pulsatile axis.

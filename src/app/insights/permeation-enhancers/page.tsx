@@ -1,3 +1,4 @@
+import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -163,8 +164,8 @@ export default function Article() {
 /* ── Two helpers, two doors across the epithelium ── */
 function RouteFigure() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
+    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+      <EssayDiagram smallestLabel={11}
         viewBox="0 0 600 236"
         className="w-full"
         role="img"
@@ -194,8 +195,8 @@ function RouteFigure() {
         <polygon points="451,192 444,178 458,178" fill="var(--accent-amber)" />
         <circle cx="451" cy="60" r="4.5" fill="var(--accent-amber)" />
         <text x="451" y="212" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">paracellular — between the cells</text>
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
+      </EssayDiagram>
+      <figcaption className="figure-caption">
         Same job title, different doors: SNAC ushers semaglutide through the stomach cell itself; C10 loosens the junction
         between intestinal cells. Different routes raise different safety questions — and neither result transfers to the other.
       </figcaption>

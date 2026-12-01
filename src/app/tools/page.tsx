@@ -106,12 +106,12 @@ export default function ToolsIndex() {
         </section>
 
         <Container className="py-8 sm:py-10 lg:py-14">
-          <ul className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {TOOLS.map((tool) => (
               <li key={tool.href} className="min-w-0">
                 <Link
                   href={tool.href}
-                  className="group grid h-full min-w-0 gap-4 rounded-xl border border-ink/15 bg-surface p-4 transition-colors hover:border-accent/45 hover:bg-panel/40 sm:grid-cols-2 sm:items-center sm:p-5 lg:flex lg:flex-col lg:items-stretch lg:gap-5"
+                  className="group grid h-full min-w-0 gap-4 reference-card bg-surface p-4 transition-colors hover:border-accent/45 hover:bg-panel/40 sm:p-5 lg:flex lg:flex-col lg:items-stretch lg:gap-5"
                 >
                   <div className="min-w-0 lg:flex-1">
                     <div className="mb-4">
