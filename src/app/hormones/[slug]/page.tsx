@@ -1,4 +1,4 @@
-import { ThymosinClinicalEvidence } from "@/components/ThymosinClinicalEvidence";
+import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -146,6 +146,7 @@ export default async function HormonePage({
                 Also known as {aliasesFor(h.slug).join(", ")}.
               </p>
             )}
+            {h.slug === "thymosin-alpha-1" && <ThymosinVialGuide />}
             {(parent || lineageSlugs.length > 1) && (
               <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
                 {parent && (
@@ -285,7 +286,12 @@ export default async function HormonePage({
               </section>
             )}
 
-            {h.slug === "thymosin-alpha-1" && <ThymosinClinicalEvidence />}
+            {h.slug === "thymosin-alpha-1" && (
+              <>
+                <ThymosinClinicalEvidence />
+                <ThymosinPharmacistQuestions />
+              </>
+            )}
 
             <section className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Mechanism</h2>
