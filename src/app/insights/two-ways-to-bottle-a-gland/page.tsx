@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -18,10 +18,12 @@ export const metadata: Metadata = {
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
-  ta1Review:
-    "https://www.mdpi.com/1420-3049/28/8/3539", // King & Tuthill / Camerini-style review, "Thymosin α1 and Its Role in Viral Infectious Diseases: The Mechanism and Clinical Application", Molecules 2023 — TLR mechanism + clinical map
-  ta1Pmc:
-    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10144173/", // same review, PMC mirror
+  lab: "https://pubmed.ncbi.nlm.nih.gov/14982877/",
+  sepsis: "https://www.bmj.com/content/388/bmj-2024-082583",
+  sepsisCorrection: "https://www.bmj.com/content/389/bmj.r1098",
+  hepatitisB: "https://pubmed.ncbi.nlm.nih.gov/9581695/",
+  fdaReview: "https://www.fda.gov/media/183820/download",
+  fdaCompounding: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
   longevity:
     "https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf", // Khavinson & Morozov, "Peptides of pineal gland and thymus prolong human life", 2003 — the 266-patient mortality figures
 } as const;
@@ -54,6 +56,13 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
+            <Callout label="What the phase 3 sepsis trial found">
+              Thymosin α1 is a defined 28-amino-acid peptide. Its synthetic drug form is
+              called thymalfasin. In the randomized phase 3 TESTS trial, 28-day mortality
+              was similar in the thymosin α1 and placebo groups.{" "}
+              <a href="#thymosin-alpha-1-evidence" className={LINK}>Read the results and their limits</a>.
+            </Callout>
+
             <Section title="The gland that dissolves itself">
               <P>
                 Start with the organ, because both of these compounds are really arguments
@@ -143,7 +152,7 @@ export default function Article() {
                 28-amino-acid, N-terminally acetylated sequence that turns out to be the
                 front end of a larger precursor protein, prothymosin α. It is fully defined:
                 one sequence, one mass near 3,108 daltons, made now by chemical synthesis
-                rather than pulled from tissue, so every vial is the same molecule.
+                rather than extracted from tissue. A defined sequence identifies the active ingredient. Product quality depends on manufacturing and testing.
               </P>
               <Callout label="A footnote worth keeping">
                 The very same fraction 5 is where{" "}
@@ -154,76 +163,74 @@ export default function Article() {
                 β4 rearranges the cytoskeleton. Same extract, different jobs.
               </Callout>
               <P>
-                Being defined is what let it become a drug. As <Em>thymalfasin</Em>, thymosin
-                α1 is marketed as <Em>Zadaxin</Em> and approved in{" "}
-                <a href={REF.ta1Review} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  more than thirty countries
-                </a>
-                , principally as an adjuvant in chronic hepatitis B and C, with a four-decade
-                trail of clinical trials and a low adverse-event burden. It has been studied
-                in sepsis &mdash; where the problem is precisely a collapsed, exhausted T-cell
-                compartment &mdash; and was used during COVID-19 in China on the same
-                rationale. Whatever one concludes about effect size, this is a molecule that
-                has been through the machinery: named structure, defined dose, registered
-                indication, published randomised trials.
+                Laboratory studies have implicated Toll-like receptor signaling in some of
+                thymosin α1&rsquo;s observed effects. The{" "}
+                <a href={REF.lab} className={LINK}>dendritic-cell and animal experiments</a>{" "}
+                establish pathway involvement under the conditions studied. Direct binding
+                to TLR9 was outside what those experiments established.
               </P>
-              <P>
-                And it has a mechanism you can point at. Thymosin α1 acts largely as an
-                agonist at <Em>Toll-like receptor 9</Em> (with reported activity at TLR2 and
-                TLR4) on dendritic cells and other immune cells &mdash; the pattern-recognition
-                receptors that read &ldquo;danger&rdquo; signals. Through them it drives the{" "}
-                <a href={REF.ta1Pmc} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  IRF3 and NF-κB pathways
-                </a>
-                , pushing dendritic-cell maturation and a T-helper-1 program: more IL-2 and
-                interferon-γ, restored T-cell maturation, sharper natural-killer activity.
-                That is a defined surface receptor and a traceable signal &mdash; the thing
-                the bioregulator hypothesis, for all its elegance, does not yet have.
-              </P>
-              <MechanismDiagram />
             </Section>
 
-            <Section title="Black box, white box">
+            <div id="thymosin-alpha-1-evidence" className="scroll-mt-24">
+              <Section title="What happened in the phase 3 sepsis trial?">
+                <P>
+                  In the randomized, double-blind TESTS trial, investigators compared
+                  thymosin α1 with placebo in adults with sepsis. The primary outcome
+                  was death from any cause within 28 days. Among 1,089 adults in the
+                  modified intention-to-treat analysis, the trial found no statistically
+                  significant difference on that outcome.
+                </P>
+                <figure className="rounded-lg border border-ink/10 bg-panel/40 p-5">
+                  <figcaption className="font-semibold">28-day all-cause mortality in TESTS</figcaption>
+                  <dl className="mt-3 grid grid-cols-2 gap-4 text-sm">
+                    <div><dt>Thymosin α1</dt><dd className="mt-1 text-2xl font-semibold">23.4%</dd><dd>127 of 542</dd></div>
+                    <div><dt>Placebo</dt><dd className="mt-1 text-2xl font-semibold">24.1%</dd><dd>132 of 547</dd></div>
+                  </dl>
+                  <p className="mt-4 text-sm leading-6 text-secondary">
+                    Corrected hazard ratio 0.97 (95% confidence interval 0.76–1.24). The
+                    interval includes the possibility of lower or higher mortality with thymosin α1.
+                  </p>
+                  <p className="mt-2 text-sm">
+                    <a href={REF.sepsis} className={LINK}>Published trial</a>{" · "}
+                    <a href={REF.sepsisCorrection} className={LINK}>BMJ correction</a>
+                  </p>
+                </figure>
+              </Section>
+            </div>
+
+            <Section title="Hepatitis B and regulatory status">
               <P>
-                Lay the two side by side and the contrast is almost clinical. Both begin at
-                the same gland and, in effect, the same crude extract. One programme stopped
-                there and defended the mixture; the other kept cutting until it held a single
-                sequence. Everything downstream &mdash; whether you get a drug label, a named
-                receptor, an independent trial &mdash; follows from that one fork.
+                An older <a href={REF.hepatitisB} className={LINK}>randomized chronic hepatitis B trial</a>{" "}
+                reported a delayed virologic response in one treatment group compared with
+                its control group. That endpoint measured viral markers. Clinical outcomes
+                such as cirrhosis and survival require separate evidence.
               </P>
-              <Bullets
-                items={[
-                  ["Thymalin is a mixture; thymosin α1 is a molecule", "One is a polypeptide fraction of calf thymus with no single defined structure or standardised dose; the other is a synthesised 28-residue sequence identical vial to vial. You can write thymosin α1 on a certificate of analysis. You cannot do the same for an extract in the same way."],
-                  ["One has a receptor, the other has a hypothesis", "Thymosin α1's effects trace to TLR9 on dendritic cells and a Th1 program you can measure. Thymalin's are attributed to the broad 'short peptide enters the nucleus and tunes genes' model that remains largely single-source and unreplicated."],
-                  ["The evidence lives at different grades", "Thymosin α1 carries decades of randomised, published hepatitis-B and sepsis trials and a registered indication in dozens of countries. Thymalin's signature result is an open, single-institute mortality study — striking, but not the kind of evidence that earns a drug label anywhere it would have to be audited."],
-                  ["Neither result is dismissed here", "The point isn't that the extract is fake and the peptide is proven. It's that a defined molecule can be interrogated — dose, receptor, blinded trial — and a mixture largely has to be taken on trust. Bullish on the science in both; sceptical, on the page, in proportion to what each can show."],
-                ]}
-              />
               <P>
-                It is tempting to read this as West-beats-East, and that would be the wrong
-                lesson. The Leningrad school&rsquo;s instinct &mdash; that a whole tissue
-                encodes recoverable instructions, and that the smallest active fragment might
-                carry them &mdash; is the <Em>same</Em> instinct that produced thymosin α1,
-                just stopped one step earlier. What separates the two is not nation or era
-                but how far each was willing to run the purification, and therefore how much
-                of each can be checked. The defined peptide got a receptor and a label because
-                someone finished distilling it. The extract kept its most extraordinary claim
-                and its black box together.
+                The <a href={REF.fdaReview} className={LINK}>FDA’s 2024 review</a> describes
+                Zadaxin authorization in Italy as an adjunct to influenza vaccination for
+                immunocompromised people and registration in Indonesia for selected adults
+                with chronic hepatitis B. The review reports no FDA-approved U.S. product
+                containing thymosin α1. In its separate{" "}
+                <a href={REF.fdaCompounding} className={LINK}>compounding safety listing</a>,
+                FDA flags potential immunogenicity and difficulties characterizing the
+                active ingredient and peptide-related impurities.
               </P>
-              <Callout label="How to hold both at once">
-                Treat thymosin α1 as what it is: a real, approved immunomodulator with a
-                traceable mechanism and a modest, well-mapped clinical role &mdash; not a
-                longevity drug, whatever the surrounding marketing says. Treat thymalin&rsquo;s
-                two-fold mortality figure as a hypothesis-generating result from one group,
-                worth watching for independent replication and worth nothing as a purchase
-                decision until it arrives. Same gland, two epistemics; keep them separate.
-              </Callout>
+            </Section>
+
+            <Section title="What a defined molecule lets us ask">
+              <P>
+                Thymalin is a mixture of peptides extracted from calf thymus. Thymosin α1 is
+                one defined peptide. Knowing its identity lets investigators compare
+                experiments and test specific clinical claims. The next step is to read
+                each claim alongside its population, comparator, and measured outcome.
+              </P>
             </Section>
 
             {/* Cross-links */}
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+                <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism Is Not Proof — from lab findings to human outcomes" />
                 <CrossLink href="/hormones/thymosin-beta-4" label="Thymosin β4 — the other peptide pulled from fraction 5" />
                 <CrossLink href="/insights/distilled-to-three-letters" label="Cartalax — the same school's boldest 'short peptide tunes genes' claim, in full" />
                 <CrossLink href="/families/repair" label="Repair & regenerative — where the biology meets the most-hyped corner of the field" />
@@ -256,7 +263,7 @@ function TwoRoutesDiagram() {
         viewBox="0 0 560 320"
         className="mx-auto w-full max-w-lg"
         role="img"
-        aria-label="A crude thymic extract forks two ways. One route keeps it as thymalin, an uncharacterised polypeptide mixture with a broad bioregulator hypothesis. The other purifies it all the way to thymosin alpha-1, a single defined 28-amino-acid sequence with a TLR9 receptor and a drug label."
+        aria-label="A crude thymic extract forks two ways. One route keeps it as thymalin, an uncharacterised polypeptide mixture with a broad bioregulator hypothesis. The other purifies it all the way to thymosin alpha-1, a single defined 28-amino-acid sequence that can be identified and studied across experiments."
       >
         {/* source extract */}
         <rect x="18" y="120" width="132" height="80" rx="14" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.12" />
@@ -284,72 +291,14 @@ function TwoRoutesDiagram() {
         {/* bottom route: thymosin alpha1 (fully resolved) */}
         <rect x="208" y="208" width="336" height="86" rx="14" fill="color-mix(in srgb, var(--accent-rose) 10%, transparent)" stroke="var(--accent-rose)" strokeWidth="2" />
         <text x="228" y="232" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Thymosin α1</text>
-        {Array.from({ length: 14 }).map((_, i) => (
-          <rect key={i} x={228 + i * 21} y="242" width="16" height="12" rx="3" fill="var(--surface)" stroke="var(--accent-rose)" strokeOpacity="0.7" strokeWidth="1" />
+        {Array.from({ length: 28 }).map((_, i) => (
+          <rect key={i} x={228 + i * 10} y="242" width="7" height="12" rx="3" fill="var(--surface)" stroke="var(--accent-rose)" strokeOpacity="0.7" strokeWidth="1" />
         ))}
-        <text x="228" y="284" fill="var(--accent-rose)" fillOpacity="0.9" fontSize="10.5" fontFamily="var(--font-mono, monospace)">28 aa · defined · TLR9 · Zadaxin</text>
+        <text x="228" y="284" fill="var(--accent-rose)" fillOpacity="0.9" fontSize="10.5" fontFamily="var(--font-mono, monospace)">28 residues · defined peptide</text>
         <text x="524" y="224" textAnchor="end" fill="var(--accent-rose)" fontSize="9.5" fontFamily="var(--font-mono, monospace)" letterSpacing="0.06em">WHITE BOX</text>
       </svg>
       <figcaption className="mt-2 text-center text-xs text-ink/40">
-        Same gland, same crude starting extract. One route stops at a mixture you cannot fully
-        audit; the other runs the purification to a single 28-residue sequence you can.
-      </figcaption>
-    </figure>
-  );
-}
-
-/* ── Mechanism: thymosin α1 as a TLR9 agonist on the dendritic cell, driving a Th1 program ── */
-function MechanismDiagram() {
-  return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <svg
-        viewBox="0 0 560 250"
-        className="mx-auto w-full max-w-lg"
-        role="img"
-        aria-label="Thymosin alpha-1 acts as an agonist at Toll-like receptor 9 on a dendritic cell, driving IRF3 and NF-kappaB signalling, which matures the dendritic cell and pushes a T-helper-1 program: more interferon-gamma and interleukin-2, sharper natural-killer activity."
-      >
-        {/* ligand */}
-        <rect x="16" y="98" width="96" height="54" rx="12" fill="color-mix(in srgb, var(--accent-rose) 14%, transparent)" stroke="var(--accent-rose)" strokeWidth="2" />
-        <text x="64" y="120" textAnchor="middle" fill="var(--color-ink)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Thymosin α1</text>
-        <text x="64" y="136" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10">28-aa agonist</text>
-
-        <line x1="114" y1="125" x2="150" y2="125" stroke="var(--accent-rose)" strokeOpacity="0.5" strokeWidth="2" />
-        <path d="M 144 120 L 150 125 L 144 130" fill="none" stroke="var(--accent-rose)" strokeOpacity="0.7" strokeWidth="2" />
-
-        {/* dendritic cell */}
-        <rect x="152" y="40" width="200" height="170" rx="18" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.12" />
-        <text x="252" y="62" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5" fontFamily="var(--font-mono, monospace)" letterSpacing="0.07em">DENDRITIC CELL</text>
-        {/* TLR9 */}
-        <rect x="176" y="104" width="72" height="42" rx="10" fill="var(--surface)" stroke="var(--accent-rose)" strokeOpacity="0.6" strokeWidth="1.5" />
-        <text x="212" y="123" textAnchor="middle" fill="var(--color-ink)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">TLR9</text>
-        <text x="212" y="138" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="9">(TLR2 / TLR4)</text>
-        {/* signal */}
-        <line x1="250" y1="125" x2="286" y2="125" stroke="var(--color-ink)" strokeOpacity="0.3" strokeWidth="2" />
-        <path d="M 280 120 L 286 125 L 280 130" fill="none" stroke="var(--color-ink)" strokeOpacity="0.45" strokeWidth="2" />
-        <rect x="288" y="102" width="52" height="46" rx="10" fill="color-mix(in srgb, var(--color-ink) 6%, transparent)" stroke="var(--color-ink)" strokeOpacity="0.18" />
-        <text x="314" y="120" textAnchor="middle" fill="var(--color-ink)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">IRF3</text>
-        <text x="314" y="136" textAnchor="middle" fill="var(--color-ink)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">NF-κB</text>
-
-        {/* output arrow */}
-        <line x1="354" y1="125" x2="392" y2="125" stroke="var(--accent-rose)" strokeOpacity="0.5" strokeWidth="2" />
-        <path d="M 386 120 L 392 125 L 386 130" fill="none" stroke="var(--accent-rose)" strokeOpacity="0.7" strokeWidth="2" />
-
-        {/* Th1 outcomes */}
-        <rect x="394" y="52" width="152" height="146" rx="14" fill="color-mix(in srgb, var(--accent-rose) 8%, transparent)" stroke="var(--accent-rose)" strokeOpacity="0.4" />
-        <text x="470" y="74" textAnchor="middle" fill="var(--accent-rose)" fontSize="10.5" fontFamily="var(--font-mono, monospace)" letterSpacing="0.07em">Th1 PROGRAM</text>
-        {[
-          ["DC maturation", 96],
-          ["IFN-γ ↑ · IL-2 ↑", 122],
-          ["T-cell maturation ↑", 148],
-          ["NK activity ↑", 174],
-        ].map(([label, y]) => (
-          <text key={label as string} x="470" y={y as number} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="11" fontFamily="var(--font-space-grotesk), sans-serif">{label}</text>
-        ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-xs text-ink/40">
-        The defined peptide&rsquo;s advantage in one picture: a named surface receptor (TLR9)
-        and a traceable signal out to a measurable T-helper-1 response &mdash; the part the
-        extract&rsquo;s story is still missing.
+        Two research approaches to the thymus: a peptide mixture and a single defined peptide.
       </figcaption>
     </figure>
   );
