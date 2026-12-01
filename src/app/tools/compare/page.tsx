@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import AnalogComparer from "@/components/tools/AnalogComparer";
 import { JsonLd } from "@/components/JsonLd";
@@ -53,35 +54,57 @@ export default async function ComparePage({
             Analog comparison
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
-            Put a native hormone next to the analogs engineered from it — or compare
-            any molecules in the catalog. The same receptor, a different half-life:
-            see how protease resistance and acylation stretch a peptide&rsquo;s
-            duration from minutes to days while the underlying mechanism stays the
-            same.
+            Put two or more peptides side by side. Compare which receptors they act on, how long
+            they persist, and what studies have measured about each one.
           </p>
 
           <div className="mt-10">
             <AnalogComparer initialSlugs={initialSlugs} />
           </div>
 
+          <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">
+            <div className="flex items-center gap-4">
+              <Image src="/artwork/compare-chains.webp" alt="" width={64} height={64} className="rounded-sm" />
+              <h2 id="comparison-example" className="font-display text-2xl font-semibold">What changed, and how do we know?</h2>
+            </div>
+            <figure className="mt-5 rounded-lg border border-ink/10 bg-panel/40 p-5">
+              <figcaption className="font-semibold">Oxytocin and vasopressin have distinct roles</figcaption>
+              <dl className="mt-4 grid gap-5 text-sm leading-6 sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold">Oxytocin</dt>
+                  <dd>Oxytocin receptor activity supports uterine contraction and milk ejection.</dd>
+                  <dd><a href="https://www.uniprot.org/uniprotkb/P01178/entry" className="text-accent underline">UniProt oxytocin record</a></dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Vasopressin</dt>
+                  <dd>V2 receptor activity in the kidney supports water reabsorption.</dd>
+                  <dd><a href="https://www.uniprot.org/uniprotkb/P01185/entry" className="text-accent underline">UniProt vasopressin record</a></dd>
+                </div>
+              </dl>
+              <p className="mt-4 text-sm leading-6 text-secondary">
+                When comparing half-life, check which form was measured and how it was given.
+                A half-life describes persistence under those conditions, while an outcome study
+                measures what happened to participants.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-accent">
+                <Link href="/tools/compare?ids=oxytocin,vasopressin" className="underline">Compare these hormones</Link>
+                <Link href="/insights/two-residues-apart" className="underline">Read Two Residues Apart</Link>
+              </div>
+            </figure>
+          </section>
+
           <section className="mt-16 max-w-2xl">
             <h2 className="font-display text-2xl font-semibold">How to read a lineage</h2>
             <div className="mt-5 space-y-4 text-[15px] leading-7 text-ink/70">
               <p>
-                Most engineered peptides are not new mechanisms — they are durability
-                solutions. An analog usually binds the{" "}
-                <strong className="text-ink">same receptor</strong> as its native
-                hormone; what changes is how long it survives in circulation. Native
-                GLP-1 is cleared by DPP-4 in a minute or two, while its acylated
-                analogs bind albumin and persist for days.
+                Start with the receptor to see where the molecules act. Then check which
+                responses researchers measured. Molecules that share a receptor can still differ
+                in signaling, persistence, and clinical outcomes.
               </p>
               <p>
-                Reading left to right along a lineage, watch three columns:{" "}
-                <strong className="text-ink">receptor</strong> (often identical —
-                the mechanism is conserved), <strong className="text-ink">molecular
-                weight</strong> (analogs are deliberately larger, carrying fatty-acid
-                chains), and <strong className="text-ink">half-life</strong> (the
-                payoff — the engineering target).
+                Molecular weight describes the size of the molecule. Half-life describes how
+                quickly it is eliminated in a particular study. For clinical comparisons,
+                look for studies that measured the outcome directly.
               </p>
               <p>
                 Want the dosing consequences of those half-lives? Each molecule links

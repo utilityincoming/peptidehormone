@@ -241,6 +241,25 @@ export default function Home() {
           </Container>
         </section>
 
+        <section className="border-b border-ink/10 bg-panel/30" aria-labelledby="explore-peptide-science">
+          <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center">
+            <div className="grow">
+              <h2 id="explore-peptide-science" className="font-display text-2xl font-semibold sm:text-3xl">
+                See what a small molecule can do
+              </h2>
+              <p className="mt-3 max-w-xl leading-7 text-secondary">
+                A short chain of amino acids can carry a signal across the body. Follow that
+                signal from the receptor to the experiments that reveal what it does.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent">
+                <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
+                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
+              </div>
+            </div>
+            <Image src="/artwork/peptide-signal-ripples.webp" alt="" width={144} height={144} className="rounded-sm" />
+          </Container>
+        </section>
+
         {/* ── Families ── */}
         <section id="families" className={`${styles.families} border-b border-ink/[0.06] py-14 md:py-16`}>
           <Container>

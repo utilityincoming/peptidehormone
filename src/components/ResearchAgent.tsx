@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -23,7 +26,7 @@ const SUGGESTIONS = [
   "What is the incretin effect, and why is it blunted in type 2 diabetes?",
   "How do oxytocin and vasopressin differ despite near-identical sequences?",
   "Why does pulsatile vs continuous GnRH exposure have opposite effects?",
-  "What doses of semaglutide were studied in STEP 1, and what were the risks?",
+  "What can a receptor-binding experiment tell us, and what takes a human study to answer?",
 ];
 
 export default function ResearchAgent() {
@@ -69,6 +72,7 @@ export default function ResearchAgent() {
   async function send(text: string) {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
+    track("research_question_submitted");
     setError(null);
     setInput("");
 
@@ -122,11 +126,10 @@ export default function ResearchAgent() {
               <h1 className="font-display text-3xl font-semibold sm:text-4xl">
                 Research agent
               </h1>
-              <p className="mt-4 max-w-xl text-ink/60">
-                Ask about any peptide hormone — mechanism, identity, receptors, or
-                the state of the evidence, including published dosing regimens.
-                The agent checks PubChem, UniProt, ClinicalTrials.gov, and PubMed
-                and links its sources. Study doses are not personal prescriptions.
+              <p className="mt-4 text-lg text-ink">Follow a peptide claim back to the evidence.</p>
+              <p className="mt-2 max-w-xl text-ink/60">
+                Ask about a molecule, its receptors, or what researchers measured. Open the
+                linked sources to see where each finding came from.
               </p>
               <div className="mt-8 grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
@@ -138,6 +141,13 @@ export default function ResearchAgent() {
                     {s}
                   </button>
                 ))}
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+                <Image src="/artwork/research-evidence.webp" alt="" width={112} height={112} className="rounded-sm" />
+                <div className="min-w-0 space-y-2">
+                  <Link href="/insights/two-residues-apart" className="block text-accent hover:underline">Read Two Residues Apart</Link>
+                  <Link href="/insights/mechanism-is-not-proof#what-did-the-experiment-measure" className="block text-accent hover:underline">See what each experiment measured</Link>
+                </div>
               </div>
               <p className="mt-8 text-xs leading-5 text-ink/40">
                 Educational reference only — not medical advice. The agent can be
@@ -321,6 +331,7 @@ const MD = {
   a: (props: ComponentProps<"a">) => (
     <a
       {...props}
+      onClick={() => { if (/^https?:\/\//i.test(props.href ?? "")) track("research_source_opened"); }}
       target="_blank"
       rel="noopener noreferrer"
       className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"

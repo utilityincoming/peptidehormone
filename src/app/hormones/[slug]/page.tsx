@@ -392,6 +392,28 @@ export default async function HormonePage({
               </section>
             )}
 
+            {h.slug === "eloralintide" && (
+              <section className="rounded-lg border border-ink/10 bg-panel/40 p-5" aria-labelledby="eloralintide-evidence-watch">
+                <h2 id="eloralintide-evidence-watch" className="font-display text-xl font-semibold">What would change our mind?</h2>
+                <p className="mt-2 text-sm text-secondary">
+                  Evidence update · <time dateTime="2026-12-01">December 1, 2026</time>
+                </p>
+                <p className="mt-4 text-sm leading-6 text-secondary">
+                  <strong className="text-ink">What we know.</strong> In a 48-week randomized phase 2 trial
+                  with 263 adults with obesity or overweight without type 2 diabetes, eloralintide
+                  reduced body weight more than placebo. The study also reported gastrointestinal
+                  adverse events. <a href="https://pubmed.ncbi.nlm.nih.gov/41207310/" className="text-accent underline">Read the peer-reviewed trial</a>.
+                </p>
+                <p className="mt-3 text-sm leading-6 text-secondary">
+                  <strong className="text-ink">What to watch.</strong> Can a larger, longer trial confirm
+                  the effect and show how many participants stay on treatment? Look for discontinuation
+                  rates and how the analysis handles outcomes after people stop treatment.
+                </p>
+                <Link href="/insights/the-note-without-the-incretin" className="mt-3 inline-block text-sm text-accent underline">
+                  Read the eloralintide evidence story
+                </Link>
+              </section>
+            )}
             <LiveEvidenceBlock slug={h.slug} label={h.abbr ?? h.name} />
 
             {references.length > 0 && (
