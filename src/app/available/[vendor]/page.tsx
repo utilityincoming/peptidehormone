@@ -105,7 +105,7 @@ export default async function VendorPage({ params }: Props) {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {/* ── Hero ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="relative py-16 md:py-20">
+          <Container className="page-intro">
             <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/available" className="hover:text-ink">Availability</Link>
               <span aria-hidden>/</span>
@@ -137,13 +137,13 @@ export default async function VendorPage({ params }: Props) {
 
         {/* ── What's visible ── */}
         <section className="border-b border-ink/[0.06]">
-          <Container className="py-12 md:py-14">
+          <Container className="editorial-section">
             <h2 className="font-display text-sm font-medium uppercase tracking-wide text-ink/40">
               What&rsquo;s visible from the outside
             </h2>
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
               {facts.map((f) => (
-                <div key={f.label} className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
+                <div key={f.label} className="source-utility">
                   <dt className="font-mono text-[11px] uppercase tracking-wide text-ink/40">{f.label}</dt>
                   <dd className="mt-2 text-sm leading-6 text-ink/70">{f.value}.</dd>
                 </div>
@@ -161,7 +161,7 @@ export default async function VendorPage({ params }: Props) {
         </section>
 
         {/* ── The shelf ── */}
-        <Container className="py-14 md:py-18">
+        <Container className="editorial-section">
           <h2 className="font-display text-2xl font-semibold">
             From this catalog, at {v.name}
           </h2>
@@ -170,7 +170,7 @@ export default async function VendorPage({ params }: Props) {
             {!v.code && !v.ref ? " The browse link above is the affiliate entry." : ""}
             Read the monograph first if you haven&rsquo;t — that&rsquo;s the whole point of the site.
           </p>
-          <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10">
+          <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10">
             {items.map((h) => {
               const fam = getFamily(h.family);
               const label = h.abbr ?? h.name;
@@ -211,11 +211,11 @@ export default async function VendorPage({ params }: Props) {
 
         {/* ── FAQ ── */}
         <section className="border-t border-ink/[0.06]">
-          <Container className="py-14 md:py-18">
+          <Container className="editorial-section">
             <h2 className="font-display text-2xl font-semibold">Before you click through</h2>
             <dl className="mt-8 grid gap-6 md:grid-cols-2">
               {faqs.map((f) => (
-                <div key={f.q} className="rounded-2xl border border-ink/10 bg-panel/30 p-6">
+                <div key={f.q} className="source-utility">
                   <dt className="font-display text-base font-semibold">{f.q}</dt>
                   <dd className="mt-2 text-sm leading-6 text-ink/65">{f.a}</dd>
                 </div>

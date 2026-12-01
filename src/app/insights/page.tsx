@@ -5,8 +5,7 @@ import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { INSIGHTS, recentInsights } from "@/lib/insights";
-import { InsightCard } from "@/components/InsightCard";
+import { INSIGHTS } from "@/lib/insights";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
@@ -56,16 +55,6 @@ export default async function InsightsIndex() {
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
           <AtlasArticleArt className="mb-8" />
-          <section className="mb-8">
-            <h2 className="font-display text-lg font-semibold">Recently added</h2>
-            <ul className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
-              {recentInsights(4).map((item) => (
-                <li key={item.slug}>
-                  <InsightCard post={item} />
-                </li>
-              ))}
-            </ul>
-          </section>
           <InsightsBrowser />
         </Container>
       </main>

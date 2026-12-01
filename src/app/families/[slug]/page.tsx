@@ -142,7 +142,7 @@ export default async function FamilyHub({
 
             <section className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Key signals</h2>
-              <div className="mt-5 overflow-hidden rounded-2xl border border-ink/10">
+              <div className="mt-5 overflow-hidden reference-card">
                 {family.signals.map((s, i) => {
                   const slug = hormoneSlugFor(s.name, famHormones);
                   return (
@@ -170,10 +170,9 @@ export default async function FamilyHub({
 
             <section className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Reference notes</h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-5 divide-y divide-ink/10">
                 {family.notes.map((n, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] leading-7 text-ink/70">
-                    <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current ${family.accent}`} aria-hidden />
+                  <li key={i} className="py-3 text-sm leading-6 text-secondary">
                     <span>{n}</span>
                   </li>
                 ))}
@@ -229,7 +228,7 @@ export default async function FamilyHub({
                   Engineered molecules built on this family&rsquo;s biology — same
                   receptors, re-tuned for stability and duration.
                 </p>
-                <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
+                <div className="mt-5 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2">
                   {analogs.map((a) => (
                     <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-surface p-5 transition-colors hover:bg-panel">
                       <div className="flex items-center justify-between gap-2">
@@ -246,7 +245,7 @@ export default async function FamilyHub({
 
           {/* ── Sidebar ── */}
           <aside className="space-y-8">
-            <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
+            <div className="reference-card bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Ask the research agent</h3>
               <p className="mt-2 text-sm leading-6 text-ink/55">
                 Grounded answers with citations from PubChem, UniProt,
@@ -267,7 +266,7 @@ export default async function FamilyHub({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-ink/10 p-6">
+            <div className="reference-card p-6">
               <h3 className="font-display text-base font-semibold">Other families</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {others.map((f) => (
