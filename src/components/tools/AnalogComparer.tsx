@@ -211,7 +211,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
           Pick a lineage above, or add at least two molecules to compare.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-ink/10">
+        <div className="overflow-x-auto reference-card">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr>

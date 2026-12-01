@@ -46,15 +46,9 @@ export default function AvailablePage() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {/* ── Hero ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="relative py-16 md:py-20">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-panel/60 px-3 py-1 text-xs font-medium text-ink/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Availability
-            </span>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              What&rsquo;s actually reachable
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/65">
+          <Container className="page-intro">
+            <h1 className="page-title">Research-use availability</h1>
+            <p className="page-summary">
               Find molecules with research-use-only supplier listings. Open a molecule
               for the scientific reference or follow a listing for product and lot details.
             </p>
@@ -69,7 +63,7 @@ export default function AvailablePage() {
             </h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {SOURCING_STANDARD.map((c) => (
-                <div key={c.title} className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
+                <div key={c.title} className="source-utility">
                   <h3 className="font-display text-base font-semibold text-ink">{c.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink/60">{c.body}</p>
                 </div>
@@ -109,7 +103,7 @@ export default function AvailablePage() {
             </div>
           ) : (
             <>
-              <div className="grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10">
+              <div className="grid gap-px overflow-hidden reference-card bg-ink/10">
                 {items.map((h) => {
                   const fam = getFamily(h.family);
                   const carriers = vendorsFor(h.slug);
@@ -117,7 +111,7 @@ export default function AvailablePage() {
                     <div
                       id={h.slug}
                       key={h.slug}
-                      className="flex scroll-mt-24 flex-col gap-4 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex scroll-mt-24 flex-col gap-4 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2.5">

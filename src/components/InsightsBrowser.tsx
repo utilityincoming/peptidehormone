@@ -2,7 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { InsightCard } from "@/components/InsightCard";
 import { SearchIcon } from "@/components/SearchPresentation";
 import { INSIGHTS, featuredInsights, type Insight } from "@/lib/insights";
 import { FAMILIES, getFamily } from "@/lib/families";
@@ -101,7 +101,7 @@ export default function InsightsBrowser() {
             <SectionLabel>Featured — start here</SectionLabel>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
               {FEATURED.map((post) => (
-                <FeaturedCard key={post.slug} post={post} />
+                <InsightCard key={post.slug} post={post} />
               ))}
             </div>
           </section>
@@ -130,93 +130,15 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
-function FeaturedCard({ post }: { post: Insight }) {
-  const fam = getFamily(post.family);
-  const accent = fam?.accent ?? "text-accent";
-  return (
-    <Link
-      href={`/insights/${post.slug}`}
-      className="group relative flex flex-col overflow-hidden reference-card bg-panel/40 p-5 transition-colors sm:p-6 hover:border-accent/30 hover:bg-panel"
-    >
-      {/* Family colour bar — bg-current reads the family accent text colour. */}
-      <span className={`absolute inset-x-0 top-0 h-[3px] bg-current ${accent}`} aria-hidden />
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <FamilyLabel accent={accent}>{fam?.name ?? "Peptide science"}</FamilyLabel>
-        <Meta post={post} />
-      </div>
-      <h3 className="mt-3 font-display text-2xl font-semibold leading-snug">{post.title}</h3>
-      <p className="mt-2.5 line-clamp-3 text-[15px] leading-7 text-ink/60">{post.dek}</p>
-      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform group-hover:translate-x-0.5">
-        Read the deep-dive <span aria-hidden>→</span>
-      </span>
-    </Link>
-  );
-}
-
 function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
   return (
     <div
-      className={`grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3 ${className}`}
+      className={`grid gap-3 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     >
       {items.map((post) => (
-        <ArchiveCard key={post.slug} post={post} />
+        <InsightCard key={post.slug} post={post} />
       ))}
     </div>
-  );
-}
-
-function ArchiveCard({ post }: { post: Insight }) {
-  const fam = getFamily(post.family);
-  const accent = fam?.accent ?? "text-accent";
-  return (
-    <Link
-      href={`/insights/${post.slug}`}
-      className="group flex flex-col bg-surface p-6 transition-colors hover:bg-panel"
-    >
-      <FamilyLabel accent={accent} dot>
-        {fam?.name ?? "Peptide science"}
-      </FamilyLabel>
-      <h3 className="mt-3 font-display text-lg font-semibold leading-snug">{post.title}</h3>
-      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-ink/60">{post.dek}</p>
-      <div className="mt-4 flex items-center justify-between border-t border-ink/[0.06] pt-3">
-        <Meta post={post} />
-        <span
-          className="text-accent opacity-0 transition-opacity group-hover:opacity-100"
-          aria-hidden
-        >
-          →
-        </span>
-      </div>
-    </Link>
-  );
-}
-
-/* ── Bits ──────────────────────────────────────────────────────────────── */
-
-function FamilyLabel({
-  accent,
-  dot = false,
-  children,
-}: {
-  accent: string;
-  dot?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide ${accent}`}
-    >
-      {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />}
-      {children}
-    </span>
-  );
-}
-
-function Meta({ post }: { post: Insight }) {
-  return (
-    <span className="shrink-0 font-mono text-[11px] text-ink/40">
-      {post.readingMinutes} min · {post.reviewed}
-    </span>
   );
 }
 

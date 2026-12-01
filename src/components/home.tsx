@@ -56,10 +56,10 @@ function PreviewFrame({
   note: string;
 }) {
   return (
-    <div className="grid min-w-0 grid-rows-[auto_7rem_1fr] gap-3 rounded-lg border border-ink/10 bg-panel/55 p-3">
+    <div className="grid min-w-0 grid-rows-[auto_7rem_1fr] gap-3 scientific-frame">
       <p className="text-xs font-semibold text-secondary">{label}</p>
       <div className="flex min-w-0 items-center">{children}</div>
-      <p className="border-t border-ink/10 pt-2 text-xs leading-5 text-secondary">{note}</p>
+      <p className="figure-caption">{note}</p>
     </div>
   );
 }
@@ -98,7 +98,7 @@ function AccumulationPreview() {
           </g>
         ))}
         <path d={`${line} L${right} ${yFor(0)} Z`} fill="var(--accent)" fillOpacity=".09" />
-        <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="var(--accent)" strokeWidth="var(--plot-stroke)" strokeLinejoin="round" />
         <text x={right} y="97" textAnchor="end" fill="var(--text-secondary)" fontSize="11">Time →</text>
       </svg>
     </PreviewFrame>

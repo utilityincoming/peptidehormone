@@ -1,10 +1,12 @@
+import Link from "next/link";
+import { referenceCounts } from "@/lib/reference-counts";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { INSIGHTS, recentInsights } from "@/lib/insights";
-import Link from "next/link";
+import { InsightCard } from "@/components/InsightCard";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
@@ -18,7 +20,6 @@ export const metadata: Metadata = {
 export default async function InsightsIndex() {
   // Render shared filters on the first request as well as after hydration.
   await connection();
-  const familyCount = new Set(INSIGHTS.map((i) => i.family)).size;
   return (
     <>
       <JsonLd
@@ -47,7 +48,8 @@ export default async function InsightsIndex() {
               </p>
             </div>
             <p className="mt-3 text-sm text-secondary">
-              {INSIGHTS.length} articles <span aria-hidden>·</span> {familyCount} signaling families
+              {referenceCounts.essays} essays <span aria-hidden>·</span> {referenceCounts.families} signaling families <span aria-hidden>·</span>{" "}
+              <Link href="/catalog" className="underline underline-offset-2">{referenceCounts.molecules} catalog molecules</Link>
             </p>
           </Container>
         </section>
@@ -56,13 +58,10 @@ export default async function InsightsIndex() {
           <AtlasArticleArt className="mb-8" />
           <section className="mb-8">
             <h2 className="font-display text-lg font-semibold">Recently added</h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
               {recentInsights(4).map((item) => (
                 <li key={item.slug}>
-                  <Link href={`/insights/${item.slug}`} className="reference-card block p-4 transition-colors hover:border-accent/40 hover:bg-panel">
-                    <span className="font-display text-base font-semibold text-ink">{item.title}</span>
-                    <span className="mt-1 block text-sm leading-6 text-secondary">{item.readingMinutes} min · {item.reviewed}</span>
-                  </Link>
+                  <InsightCard post={item} />
                 </li>
               ))}
             </ul>

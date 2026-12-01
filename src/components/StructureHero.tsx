@@ -26,7 +26,7 @@ export function StructureHero() {
   const hi = Math.max(...counts);
 
   return (
-    <figure>
+    <figure className="scientific-frame">
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {structures.map((s) => {
           const pep = peptidePath(s.peptide);

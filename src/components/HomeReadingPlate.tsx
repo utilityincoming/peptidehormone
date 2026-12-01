@@ -86,7 +86,7 @@ function FatHormone() {
         <rect key={i} x={48 + i * 110} y={300 - h} width="36" height={h} fill={LINE} opacity="0.55" />
       ))}
       <path d="M40 300 H600" stroke={LINE} strokeOpacity="0.5" />
-      <polyline points={line} fill="none" stroke={GOLD} strokeWidth="3" />
+      <polyline points={line} fill="none" stroke={GOLD} strokeWidth="var(--stroke-emphasis)" />
       {adipo.map((y, i) => (
         <circle key={i} cx={80 + i * 110} cy={y} r="5" fill={GOLD} />
       ))}
@@ -104,7 +104,7 @@ function HotFlash() {
     <g>
       {cells.map((c) => (
         <g key={c.label}>
-          <circle cx={c.x} cy="118" r="36" fill={FILL} stroke={ACCENT} strokeWidth="1.5" />
+          <circle cx={c.x} cy="118" r="36" fill={FILL} stroke={ACCENT} strokeWidth="var(--stroke-fine)" />
           <text x={c.x} y="178" textAnchor="middle" fill={INK} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
             {c.label}
           </text>
@@ -133,7 +133,7 @@ function ImprintedGene() {
         IGF2 on
       </text>
       <rect x="370" y="120" width="200" height="28" rx="2" fill={FILL} stroke={LINE} />
-      <path d="M370 120 L570 148" stroke={GOLD} strokeWidth="2" />
+      <path d="M370 120 L570 148" stroke={GOLD} strokeWidth="var(--plot-stroke)" />
       <text x="470" y="180" textAnchor="middle" fill={GOLD} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
         IGF2 silenced
       </text>
@@ -164,9 +164,9 @@ function GlpSignal() {
       {steps.map((s, i) => (
         <g key={s.t}>
           {i < steps.length - 1 && (
-            <path d={`M${s.x + 54} 168 H${steps[i + 1].x - 54}`} stroke={ACCENT} strokeWidth="2" />
+            <path d={`M${s.x + 54} 168 H${steps[i + 1].x - 54}`} stroke={ACCENT} strokeWidth="var(--plot-stroke)" />
           )}
-          <circle cx={s.x} cy="168" r="48" fill={i === 1 ? "var(--surface-deep)" : FILL} stroke={i === steps.length - 1 ? GOLD : ACCENT} strokeWidth="1.5" />
+          <circle cx={s.x} cy="168" r="48" fill={i === 1 ? "var(--surface-deep)" : FILL} stroke={i === steps.length - 1 ? GOLD : ACCENT} strokeWidth="var(--stroke-fine)" />
           <text x={s.x} y="174" textAnchor="middle" fill={i === steps.length - 1 ? GOLD : INK} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
             {s.t}
           </text>

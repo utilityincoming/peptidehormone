@@ -23,6 +23,9 @@
   --section-space: clamp(2.5rem, 5vw, 4rem);
   --card-rule: color-mix(in srgb, var(--ink) 18%, var(--surface));
   --card-radius: 0.5rem;
+  --figure-inset: clamp(.75rem, 2vw, 1.25rem);
+  --stroke-fine: 1.5;
+  --stroke-emphasis: 3;
   --plot-stroke: 2;
   --background: var(--surface);
   --foreground: var(--ink);
@@ -152,6 +155,9 @@ body {
 }
 
 @layer components {
+  .insight-card { @apply flex h-full min-w-0 flex-col bg-surface p-4 transition-colors hover:bg-panel sm:p-5; border: 1px solid var(--card-rule); border-radius: var(--card-radius); }
+  .scientific-frame, main figure:has(> .essay-diagram), main figure.diagram-frame { min-width: 0; padding: var(--figure-inset); border: 1px solid var(--card-rule); border-radius: var(--card-radius); background: var(--surface); }
+  .source-utility { border-top: 1px solid var(--card-rule); background: var(--panel); padding: var(--figure-inset); }
   .page-shell { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-gutter); }
   .editorial-section { padding-block: var(--section-space); }
   .article-prose { max-width: 68ch; font-size: 1rem; line-height: 1.75; color: var(--ink); }
