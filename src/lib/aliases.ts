@@ -2,7 +2,7 @@
 // into search. Used in <title>, meta description, JSON-LD alternateName, and
 // a matching FAQ so schema and visible copy stay identical.
 //
-// Only FDA/EMA brand names and official INNs that resolve to this molecule.
+// Only regulator-documented brand names and official INNs that resolve to this molecule.
 // Investigational compounds with no marketed brand are intentionally absent.
 // A wrong alias is worse than none.
 //
@@ -16,6 +16,7 @@ import { composeMetaDescription } from "./meta";
 
 export const ALIASES: Record<string, string[]> = {
   retatrutide: ["GLP-3"],
+  "thymosin-alpha-1": ["thymalfasin", "Zadaxin"],
   semaglutide: ["Ozempic", "Wegovy", "Rybelsus"],
   tirzepatide: ["Mounjaro", "Zepbound"],
   liraglutide: ["Victoza", "Saxenda"],
@@ -64,6 +65,12 @@ export function aliasFaq(h: Hormone): { q: string; a: string } | null {
     return {
       q: "Why is retatrutide called GLP-3?",
       a: "GLP-3 is a media nickname, not a hormone or an official drug class — Lilly itself calls the label scientifically inaccurate. It stuck because retatrutide is a triple agonist of the GLP-1, GIP, and glucagon receptors (\"three receptors,\" hence the 3). There is a genuine GLP-3 peptide fragment of proglucagon, but no drug bears that name. Searching \"GLP-3\" almost always means this molecule.",
+    };
+  }
+  if (h.slug === "thymosin-alpha-1") {
+    return {
+      q: "How are thymosin α1, thymalfasin, and Zadaxin related?",
+      a: "Thymosin α1 is the peptide. Thymalfasin is the name for the synthetic drug form, and Zadaxin is a brand name used in some jurisdictions.",
     };
   }
   const list =

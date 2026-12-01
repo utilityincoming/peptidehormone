@@ -423,7 +423,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "two-ways-to-bottle-a-gland",
-    hormones: ["thymosin-beta-4"],
+    hormones: ["thymosin-alpha-1", "thymosin-beta-4"],
     title: "Two ways to bottle a gland",
     dek: "Thymalin is a tissue extract. Thymosin α1 is a defined peptide studied as thymalfasin. Follow the two approaches from the thymus to the evidence, including what a large phase 3 sepsis trial found and why laboratory signals and patient outcomes answer different questions.",
     family: "repair",

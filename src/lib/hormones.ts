@@ -1458,6 +1458,27 @@ const BASE: Hormone[] = [
 
   // ── Repair & regenerative ───────────────────────────────────────────────
   {
+    slug: "thymosin-alpha-1",
+    name: "Thymosin α1",
+    abbr: "Tα1",
+    family: "repair",
+    type: "endogenous",
+    evidence: "Clinical",
+    summary: "A defined thymic peptide studied as thymalfasin. A large phase 3 sepsis trial found no significant difference in 28-day mortality.",
+    class: "N-terminally acetylated peptide (28 residues)",
+    source: "Originally isolated from thymic extracts; thymalfasin is the synthetic drug form",
+    receptor: "No direct receptor target established by the cited experiments",
+    mechanism: "Laboratory studies have implicated Toll-like receptor signaling in some effects observed in experimental models. Those findings establish pathway involvement under the conditions studied. Direct binding to TLR9 was outside what those experiments established.",
+    facts: [
+      "Thymalfasin is the drug name for synthetic thymosin α1. Zadaxin is a brand name used in some jurisdictions.",
+      "Thymalin is a thymic peptide mixture. Thymosin β4 is a distinct actin-binding peptide.",
+    ],
+    questions: [
+      "What did the corrected TESTS phase 3 sepsis trial find about 28-day mortality?",
+      "What did the older hepatitis B trial measure, and what can it tell us about patient outcomes?",
+    ],
+  },
+  {
     slug: "thymosin-beta-4",
     name: "Thymosin β4",
     abbr: "Tβ4",
@@ -2431,7 +2452,9 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
     },
     {
       q: `How strong is the evidence for ${label}?`,
-      a: `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`,
+      a: h.slug === "thymosin-alpha-1"
+        ? "Thymosin α1 has been studied in human clinical trials. The phase 3 TESTS sepsis trial found no statistically significant difference in 28-day mortality. An older chronic hepatitis B trial reported a virologic response, which measures viral markers."
+        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`,
     },
   ];
   if (h.halfLife) {

@@ -80,6 +80,7 @@ export function buildSearchIndex(): SearchRecord[] {
 // combination — associated with the molecule, so it should find this page.
 const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
   eloralintide: ["LY3841136", "EloraTZP"],
+  "thymosin-alpha-1": ["thymosin alpha-1", "thymosin alpha 1", "TA1"],
 };
 
   for (const h of HORMONES) {

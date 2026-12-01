@@ -1,3 +1,4 @@
+import { ThymosinSepsisFigure } from "@/components/ThymosinClinicalEvidence";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -19,8 +20,6 @@ export const metadata: Metadata = {
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
   lab: "https://pubmed.ncbi.nlm.nih.gov/14982877/",
-  sepsis: "https://www.bmj.com/content/388/bmj-2024-082583",
-  sepsisCorrection: "https://www.bmj.com/content/389/bmj.r1098",
   hepatitisB: "https://pubmed.ncbi.nlm.nih.gov/9581695/",
   fdaReview: "https://www.fda.gov/media/183820/download",
   fdaCompounding: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
@@ -180,21 +179,7 @@ export default function Article() {
                   modified intention-to-treat analysis, the trial found no statistically
                   significant difference on that outcome.
                 </P>
-                <figure className="rounded-lg border border-ink/10 bg-panel/40 p-5">
-                  <figcaption className="font-semibold">28-day all-cause mortality in TESTS</figcaption>
-                  <dl className="mt-3 grid grid-cols-2 gap-4 text-sm">
-                    <div><dt>Thymosin α1</dt><dd className="mt-1 text-2xl font-semibold">23.4%</dd><dd>127 of 542</dd></div>
-                    <div><dt>Placebo</dt><dd className="mt-1 text-2xl font-semibold">24.1%</dd><dd>132 of 547</dd></div>
-                  </dl>
-                  <p className="mt-4 text-sm leading-6 text-secondary">
-                    Corrected hazard ratio 0.97 (95% confidence interval 0.76–1.24). The
-                    interval includes the possibility of lower or higher mortality with thymosin α1.
-                  </p>
-                  <p className="mt-2 text-sm">
-                    <a href={REF.sepsis} className={LINK}>Published trial</a>{" · "}
-                    <a href={REF.sepsisCorrection} className={LINK}>BMJ correction</a>
-                  </p>
-                </figure>
+                <ThymosinSepsisFigure />
               </Section>
             </div>
 
@@ -230,6 +215,7 @@ export default function Article() {
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+                <CrossLink href="/hormones/thymosin-alpha-1" label="Thymosin α1 (thymalfasin) monograph" />
                 <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism Is Not Proof — from lab findings to human outcomes" />
                 <CrossLink href="/hormones/thymosin-beta-4" label="Thymosin β4 — the other peptide pulled from fraction 5" />
                 <CrossLink href="/insights/distilled-to-three-letters" label="Cartalax — the same school's boldest 'short peptide tunes genes' claim, in full" />
