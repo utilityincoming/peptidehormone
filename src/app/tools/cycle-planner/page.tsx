@@ -67,7 +67,7 @@ function seedFromParams(sp: Record<string, string | string[] | undefined>): Plan
     active = pRaw.split(",").map((s) => s.trim()).filter((id) => PEPTIDES[id]);
     goal = gValid ?? "custom";
   } else {
-    goal = gValid ?? "injury";
+    goal = gValid ?? (g === "immune" ? "custom" : "injury");
     active = goal === "custom" ? [] : GOALS.find((x) => x.id === goal)?.stack ?? [];
   }
   active = Array.from(new Set(active)).slice(0, MAX_PEPTIDES);
@@ -118,6 +118,13 @@ export default async function CyclePlannerPage({
             convention. Length, reference range, and a supply estimate update together.
             The URL holds the list. Educational only — most of these compounds are
             research-use, not approved for human use.
+          </p>
+
+          <p className="cp-no-print mt-5 text-sm text-secondary">
+            Looking for the thymosin α1 research?{" "}
+            <Link href="/insights/two-ways-to-bottle-a-gland#thymosin-alpha-1-evidence" className="text-accent underline underline-offset-2">
+              Read the clinical evidence
+            </Link>.
           </p>
 
           <div id="planner" className="mt-10 scroll-mt-20">

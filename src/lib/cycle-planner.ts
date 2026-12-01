@@ -322,7 +322,6 @@ export const GOALS: Goal[] = [
   { id: "cognitive", label: "Cognitive", blurb: "Semax and selank are registered medicines in Russia. Pinealon is not that evidence.", stack: ["semax", "selank", "pinealon"] },
   { id: "sleep", label: "Sleep", blurb: "A bedtime label is not a half-life. DSIP’s sleep effect never reliably replicated.", stack: ["dsip", "selank"] },
   { id: "aesthetic", label: "Aesthetic", blurb: "A copper tripeptide and a melanocortin agonist. Different receptors, different rungs.", stack: ["ghk-cu", "melanotan-2"] },
-  { id: "immune", label: "Immune", blurb: "Thymosin α1 has human trials. LL-37 and thymalin are not on that rung.", stack: ["thymosin-alpha-1", "ll-37", "thymalin"] },
   { id: "libido", label: "Libido", blurb: "PT-141 is the labeled melanocortin. Melanotan II and kisspeptin-10 are not that label.", stack: ["pt-141", "kisspeptin-10", "melanotan-2"] },
   { id: "gut", label: "Gut health", blurb: "Larazotide has an oral celiac trial. BPC-157 and KPV do not.", stack: ["bpc-157", "kpv", "larazotide"] },
   { id: "anti-aging", label: "Anti-aging", blurb: "Sermorelin is a short GHRH pulse. Epitalon and GHK-Cu are different claims, lower rungs.", stack: ["sermorelin", "epitalon", "ghk-cu"] },
