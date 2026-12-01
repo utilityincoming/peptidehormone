@@ -65,7 +65,7 @@ function RetatrutideTriAgonist(): ReactNode {
               fill="none"
               stroke={a.color}
               strokeOpacity="0.55"
-              strokeWidth="2"
+              strokeWidth="var(--plot-stroke)"
             />
             <circle cx={recX - 6} cy={a.y} r="3" fill={a.color} />
           </g>
@@ -81,7 +81,7 @@ function RetatrutideTriAgonist(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text
           x={startX - 96}
@@ -118,7 +118,7 @@ function RetatrutideTriAgonist(): ReactNode {
             fill="var(--panel)"
             stroke={a.color}
             strokeOpacity="0.5"
-            strokeWidth="1.5"
+            strokeWidth="var(--stroke-fine)"
           />
           <text
             x={recX + 16}
@@ -165,7 +165,7 @@ function TirzepatideDualAgonist(): ReactNode {
             fill="none"
             stroke={a.color}
             strokeOpacity="0.55"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
           />
           <circle cx={recX - 6} cy={a.y} r="3" fill={a.color} />
         </g>
@@ -178,7 +178,7 @@ function TirzepatideDualAgonist(): ReactNode {
           fill="none"
           stroke="var(--color-ink)"
           strokeOpacity="0.14"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
           strokeDasharray="2 6"
         />
         <rect
@@ -190,7 +190,7 @@ function TirzepatideDualAgonist(): ReactNode {
           fill="none"
           stroke="var(--color-ink)"
           strokeOpacity="0.14"
-          strokeWidth="1.5"
+          strokeWidth="var(--stroke-fine)"
           strokeDasharray="4 5"
         />
         <text x={recX + 16} y={258} fill="var(--color-ink)" fillOpacity="0.3" fontSize="13" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -210,7 +210,7 @@ function TirzepatideDualAgonist(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={startX - 96} y={startY - 6} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Tirzepatide
@@ -222,7 +222,7 @@ function TirzepatideDualAgonist(): ReactNode {
 
       {arms.map((a) => (
         <g key={a.receptor}>
-          <rect x={recX} y={a.y - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke={a.color} strokeOpacity="0.5" strokeWidth="1.5" />
+          <rect x={recX} y={a.y - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke={a.color} strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
           <text x={recX + 16} y={a.y - 4} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
             {a.receptor}
           </text>
@@ -260,7 +260,7 @@ function SemaglutideSingleAgonist(): ReactNode {
         fill="none"
         stroke="var(--accent)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <circle cx={recX - 6} cy={100} r="3" fill="var(--accent)" />
 
@@ -272,7 +272,7 @@ function SemaglutideSingleAgonist(): ReactNode {
             fill="none"
             stroke="var(--color-ink)"
             strokeOpacity="0.14"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
             strokeDasharray="2 6"
           />
           <rect
@@ -284,7 +284,7 @@ function SemaglutideSingleAgonist(): ReactNode {
             fill="none"
             stroke="var(--color-ink)"
             strokeOpacity="0.14"
-            strokeWidth="1.5"
+            strokeWidth="var(--stroke-fine)"
             strokeDasharray="4 5"
           />
           <text x={recX + 16} y={g.y + 18} fill="var(--color-ink)" fillOpacity="0.32" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -305,7 +305,7 @@ function SemaglutideSingleAgonist(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={startX - 96} y={startY - 6} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Semaglutide
@@ -317,7 +317,7 @@ function SemaglutideSingleAgonist(): ReactNode {
 
       {/* the live receptor */}
       <g>
-        <rect x={recX} y={74} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={74} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 16} y={96} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1R
         </text>
@@ -366,7 +366,7 @@ function BrenipatideRewardArm(): ReactNode {
             fill="none"
             stroke={a.color}
             strokeOpacity="0.55"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
           />
           <circle cx={chipX - 6} cy={a.y} r="3" fill={a.color} />
         </g>
@@ -380,7 +380,7 @@ function BrenipatideRewardArm(): ReactNode {
             fill="none"
             stroke="var(--accent-amber)"
             strokeOpacity="0.5"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
           />
           <circle cx={rewX - 6} cy={150} r="3" fill="var(--accent-amber)" />
         </g>
@@ -395,7 +395,7 @@ function BrenipatideRewardArm(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={pepX} y={pepY - 5} textAnchor="middle" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Brenipatide
@@ -411,7 +411,7 @@ function BrenipatideRewardArm(): ReactNode {
         { y: gipY, label: "GIPR", color: "var(--accent-blue)" },
       ].map((c) => (
         <g key={c.label}>
-          <rect x={chipX} y={c.y - 22} width={chipW} height={44} rx={11} fill="var(--panel)" stroke={c.color} strokeOpacity="0.5" strokeWidth="1.5" />
+          <rect x={chipX} y={c.y - 22} width={chipW} height={44} rx={11} fill="var(--panel)" stroke={c.color} strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
           <text x={chipX + 14} y={c.y - 1} fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
             {c.label}
           </text>
@@ -423,7 +423,7 @@ function BrenipatideRewardArm(): ReactNode {
 
       {/* the brain reward node — the destination that sets brenipatide apart */}
       <g>
-        <rect x={rewX} y={94} width={rewW} height={112} rx={16} fill="color-mix(in srgb, var(--accent-amber) 9%, var(--panel))" stroke="var(--accent-amber)" strokeOpacity="0.55" strokeWidth="1.5" />
+        <rect x={rewX} y={94} width={rewW} height={112} rx={16} fill="color-mix(in srgb, var(--accent-amber) 9%, var(--panel))" stroke="var(--accent-amber)" strokeOpacity="0.55" strokeWidth="var(--stroke-fine)" />
         <text x={rewX + 20} y={136} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Reward circuitry
         </text>
@@ -465,7 +465,7 @@ function MaridebartInvertedArm(): ReactNode {
         fill="none"
         stroke="var(--accent)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <circle cx={recX - 6} cy={glpY} r="3" fill="var(--accent)" />
 
@@ -477,7 +477,7 @@ function MaridebartInvertedArm(): ReactNode {
         fill="none"
         stroke="var(--accent-blue)"
         strokeOpacity="0.5"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
         strokeDasharray="6 4"
       />
       {/* the ⊣ stop-bar — antagonism, drawn as a blockade cap */}
@@ -503,7 +503,7 @@ function MaridebartInvertedArm(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text
           x={startX - 96}
@@ -530,7 +530,7 @@ function MaridebartInvertedArm(): ReactNode {
 
       {/* live GLP-1R */}
       <g>
-        <rect x={recX} y={glpY - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={glpY - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 16} y={glpY - 4} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1R
         </text>
@@ -541,7 +541,7 @@ function MaridebartInvertedArm(): ReactNode {
 
       {/* blocked GIPR — blue outline, but a "blocked" note; the twist */}
       <g>
-        <rect x={recX} y={gipY - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="6 4" />
+        <rect x={recX} y={gipY - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" strokeDasharray="6 4" />
         <text x={recX + 16} y={gipY - 4} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GIPR
         </text>
@@ -578,7 +578,7 @@ function CagrilintideStackedAxes(): ReactNode {
         fill="none"
         stroke="var(--accent-blue)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <circle cx={recX - 6} cy={cagY} r="3" fill="var(--accent-blue)" />
 
@@ -588,7 +588,7 @@ function CagrilintideStackedAxes(): ReactNode {
         fill="none"
         stroke="var(--accent)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <circle cx={recX - 6} cy={semY} r="3" fill="var(--accent)" />
 
@@ -600,7 +600,7 @@ function CagrilintideStackedAxes(): ReactNode {
             fill="none"
             stroke="var(--accent-amber)"
             strokeOpacity="0.5"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
           />
           <circle cx={outX - 6} cy={outY} r="3" fill="var(--accent-amber)" />
         </g>
@@ -615,7 +615,7 @@ function CagrilintideStackedAxes(): ReactNode {
           fill="color-mix(in srgb, var(--accent-blue) 12%, transparent)"
           stroke="var(--accent-blue)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={pepX} y={cagY - 4} textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Cagrilintide
@@ -634,7 +634,7 @@ function CagrilintideStackedAxes(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={pepX} y={semY - 4} textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Semaglutide
@@ -646,7 +646,7 @@ function CagrilintideStackedAxes(): ReactNode {
 
       {/* amylin receptor chip */}
       <g>
-        <rect x={recX} y={cagY - 22} width={132} height={44} rx={11} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={cagY - 22} width={132} height={44} rx={11} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 14} y={cagY - 1} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           AMYR
         </text>
@@ -657,7 +657,7 @@ function CagrilintideStackedAxes(): ReactNode {
 
       {/* GLP-1 receptor chip */}
       <g>
-        <rect x={recX} y={semY - 22} width={132} height={44} rx={11} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={semY - 22} width={132} height={44} rx={11} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 14} y={semY - 1} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1R
         </text>
@@ -668,7 +668,7 @@ function CagrilintideStackedAxes(): ReactNode {
 
       {/* shared satiety outcome node */}
       <g>
-        <rect x={outX} y={outY - 26} width={152} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-amber)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={outX} y={outY - 26} width={152} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-amber)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={outX + 14} y={outY - 3} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Satiety
         </text>
@@ -707,7 +707,7 @@ function AmycretinUnimolecular(): ReactNode {
             fill="none"
             stroke={a.color}
             strokeOpacity="0.55"
-            strokeWidth="2"
+            strokeWidth="var(--plot-stroke)"
           />
           <circle cx={recX - 6} cy={a.y} r="3" fill={a.color} />
         </g>
@@ -722,7 +722,7 @@ function AmycretinUnimolecular(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text x={startX - 96} y={startY - 6} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Amycretin
@@ -734,7 +734,7 @@ function AmycretinUnimolecular(): ReactNode {
 
       {arms.map((a) => (
         <g key={a.receptor}>
-          <rect x={recX} y={a.y - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke={a.color} strokeOpacity="0.5" strokeWidth="1.5" />
+          <rect x={recX} y={a.y - 26} width={244} height={52} rx={12} fill="var(--panel)" stroke={a.color} strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
           <text x={recX + 16} y={a.y - 4} fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
             {a.receptor}
           </text>
@@ -770,14 +770,14 @@ function ExenatideScissorproof(): ReactNode {
         fill="none"
         stroke="var(--color-ink)"
         strokeOpacity="0.35"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <path
         d={`M ${enzX + 14} ${glpY - 5} l 14 -9 M ${enzX + 14} ${glpY + 5} l 18 7`}
         fill="none"
         stroke="var(--color-ink)"
         strokeOpacity="0.2"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
         strokeLinecap="round"
       />
       {/* severed label */}
@@ -791,13 +791,13 @@ function ExenatideScissorproof(): ReactNode {
         fill="none"
         stroke="var(--accent)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       <circle cx={recX - 6} cy={exeY} r="3" fill="var(--accent)" />
 
       {/* the two peptides */}
       <g>
-        <circle cx={96} cy={glpY} r="44" fill="none" stroke="var(--color-ink)" strokeOpacity="0.3" strokeWidth="2" strokeDasharray="4 5" />
+        <circle cx={96} cy={glpY} r="44" fill="none" stroke="var(--color-ink)" strokeOpacity="0.3" strokeWidth="var(--plot-stroke)" strokeDasharray="4 5" />
         <text x={96} y={glpY - 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1
         </text>
@@ -806,7 +806,7 @@ function ExenatideScissorproof(): ReactNode {
         </text>
       </g>
       <g>
-        <circle cx={96} cy={exeY} r="44" fill="color-mix(in srgb, var(--accent) 12%, transparent)" stroke="var(--accent)" strokeOpacity="0.65" strokeWidth="2" />
+        <circle cx={96} cy={exeY} r="44" fill="color-mix(in srgb, var(--accent) 12%, transparent)" stroke="var(--accent)" strokeOpacity="0.65" strokeWidth="var(--plot-stroke)" />
         <text x={96} y={exeY - 4} textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Exendin-4
         </text>
@@ -817,12 +817,12 @@ function ExenatideScissorproof(): ReactNode {
 
       {/* DPP-4 scissors */}
       <g>
-        <circle cx={enzX} cy={exeY} r="16" fill="var(--panel)" stroke="var(--accent-amber)" strokeOpacity="0.6" strokeWidth="1.5" />
+        <circle cx={enzX} cy={exeY} r="16" fill="var(--panel)" stroke="var(--accent-amber)" strokeOpacity="0.6" strokeWidth="var(--stroke-fine)" />
         <path
           d={`M ${enzX - 6} ${exeY - 6} l 12 12 M ${enzX + 6} ${exeY - 6} l -12 12`}
           stroke="var(--accent-amber)"
           strokeOpacity="0.6"
-          strokeWidth="1.5"
+          strokeWidth="var(--stroke-fine)"
           strokeLinecap="round"
         />
         <text x={enzX} y={exeY + 34} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -835,7 +835,7 @@ function ExenatideScissorproof(): ReactNode {
 
       {/* the live receptor */}
       <g>
-        <rect x={recX} y={exeY - 26} width={120} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={exeY - 26} width={120} height={52} rx={12} fill="var(--panel)" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 14} y={exeY - 3} fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1R
         </text>
@@ -892,7 +892,7 @@ function LiraglutideDurabilityLadder(): ReactNode {
         fill="none"
         stroke="var(--color-ink)"
         strokeOpacity="0.2"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
         strokeDasharray="3 5"
       />
 
@@ -957,7 +957,7 @@ function PramlintideFibrilEdit(): ReactNode {
     >
       {/* native amylin — the tangle */}
       <g>
-        <circle cx={88} cy={natY} r="42" fill="none" stroke="var(--color-ink)" strokeOpacity="0.3" strokeWidth="2" strokeDasharray="4 5" />
+        <circle cx={88} cy={natY} r="42" fill="none" stroke="var(--color-ink)" strokeOpacity="0.3" strokeWidth="var(--plot-stroke)" strokeDasharray="4 5" />
         <text x={88} y={natY - 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Amylin
         </text>
@@ -971,7 +971,7 @@ function PramlintideFibrilEdit(): ReactNode {
         fill="none"
         stroke="var(--color-ink)"
         strokeOpacity="0.3"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
         strokeLinecap="round"
       />
       <text x={200} y={natY + 34} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.35" fontSize="11">
@@ -980,7 +980,7 @@ function PramlintideFibrilEdit(): ReactNode {
 
       {/* pramlintide — straight through */}
       <g>
-        <circle cx={88} cy={praY} r="42" fill="color-mix(in srgb, var(--accent-blue) 12%, transparent)" stroke="var(--accent-blue)" strokeOpacity="0.65" strokeWidth="2" />
+        <circle cx={88} cy={praY} r="42" fill="color-mix(in srgb, var(--accent-blue) 12%, transparent)" stroke="var(--accent-blue)" strokeOpacity="0.65" strokeWidth="var(--plot-stroke)" />
         <text x={88} y={praY - 4} textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           Pramlintide
         </text>
@@ -994,7 +994,7 @@ function PramlintideFibrilEdit(): ReactNode {
         fill="none"
         stroke="var(--accent-blue)"
         strokeOpacity="0.55"
-        strokeWidth="2"
+        strokeWidth="var(--plot-stroke)"
       />
       {[220, 290, 360].map((x) => (
         <line
@@ -1015,7 +1015,7 @@ function PramlintideFibrilEdit(): ReactNode {
 
       {/* amylin receptor */}
       <g>
-        <rect x={recX} y={praY - 26} width={100} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="1.5" />
+        <rect x={recX} y={praY - 26} width={100} height={52} rx={12} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="var(--stroke-fine)" />
         <text x={recX + 14} y={praY - 3} fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           AMYR
         </text>
@@ -1067,7 +1067,7 @@ function SurvodutideDualAgonist(): ReactNode {
               fill="none"
               stroke={a.color}
               strokeOpacity="0.55"
-              strokeWidth="2"
+              strokeWidth="var(--plot-stroke)"
             />
             <circle cx={recX - 6} cy={a.y} r="3" fill={a.color} />
           </g>
@@ -1081,7 +1081,7 @@ function SurvodutideDualAgonist(): ReactNode {
           fill="none"
           stroke="var(--accent-blue)"
           strokeOpacity="0.3"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
           strokeDasharray="4 5"
         />
         <rect
@@ -1093,7 +1093,7 @@ function SurvodutideDualAgonist(): ReactNode {
           fill="none"
           stroke="var(--accent-blue)"
           strokeOpacity="0.3"
-          strokeWidth="1.5"
+          strokeWidth="var(--stroke-fine)"
           strokeDasharray="4 5"
         />
         <text x={recX + 16} y={266} fill="var(--color-ink)" fillOpacity="0.4" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -1113,7 +1113,7 @@ function SurvodutideDualAgonist(): ReactNode {
           fill="color-mix(in srgb, var(--accent) 12%, transparent)"
           stroke="var(--accent)"
           strokeOpacity="0.65"
-          strokeWidth="2"
+          strokeWidth="var(--plot-stroke)"
         />
         <text
           x={startX - 96}
@@ -1150,7 +1150,7 @@ function SurvodutideDualAgonist(): ReactNode {
             fill="var(--panel)"
             stroke={a.color}
             strokeOpacity="0.5"
-            strokeWidth="1.5"
+            strokeWidth="var(--stroke-fine)"
           />
           <text
             x={recX + 16}
@@ -1186,9 +1186,9 @@ function ApelinTwoDirections(): ReactNode {
       <circle cx="392" cy="140" r="52" fill="color-mix(in srgb, var(--accent-teal) 12%, transparent)" stroke="var(--accent-teal)" strokeOpacity="0.6" />
       <text x="392" y="136" textAnchor="middle" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">APJ</text>
       <text x="392" y="154" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">one receptor</text>
-      <path d="M444 118 C 490 90, 500 70, 520 62" fill="none" stroke="var(--accent-teal)" strokeWidth="2" />
+      <path d="M444 118 C 490 90, 500 70, 520 62" fill="none" stroke="var(--accent-teal)" strokeWidth="var(--plot-stroke)" />
       <path d="M520 62 l -9 2 4 8 z" fill="var(--accent-teal)" />
-      <path d="M444 162 C 490 190, 500 214, 520 222" fill="none" stroke="var(--accent-blue)" strokeWidth="2" />
+      <path d="M444 162 C 490 190, 500 214, 520 222" fill="none" stroke="var(--accent-blue)" strokeWidth="var(--plot-stroke)" />
       <path d="M520 222 l -9 -2 4 -8 z" fill="var(--accent-blue)" />
       <text x="534" y="66" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Output rises</text>
       <text x="534" y="228" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Pressure falls</text>

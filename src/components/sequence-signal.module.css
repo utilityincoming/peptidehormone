@@ -13,12 +13,12 @@
   display: grid;
   place-items: center;
   min-height: 26px;
-  border: 1px solid #aebbb8;
+  border: 1px solid var(--card-rule);
   border-radius: 4px;
   background: var(--surface);
   font: 500 14px var(--font-geist-mono), monospace;
 }
-.residues .cysteine { border-color: #ad956d; background: #ede5d4; color: #182b37; }
+.residues .cysteine { border-color: var(--plate-gold); background: color-mix(in srgb, var(--plate-gold) 15%, var(--surface)); color: var(--ink); }
 .chemistry {
   display: flex;
   justify-content: space-between;

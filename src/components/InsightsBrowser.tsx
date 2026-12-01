@@ -4,10 +4,12 @@ import { useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { InsightCard } from "@/components/InsightCard";
 import { SearchIcon } from "@/components/SearchPresentation";
-import { INSIGHTS, featuredInsights, type Insight } from "@/lib/insights";
+import { INSIGHTS, recentInsights, featuredInsights, type Insight } from "@/lib/insights";
 import { FAMILIES, getFamily } from "@/lib/families";
 
-const FEATURED = featuredInsights();
+const RECENT = recentInsights();
+const recentSlugs = new Set(RECENT.map((post) => post.slug));
+const FEATURED = featuredInsights().filter((post) => !recentSlugs.has(post.slug));
 const FEATURED_SLUGS = new Set(FEATURED.map((i) => i.slug));
 
 // Only the families that actually carry a deep-dive, in canonical FAMILIES order,
@@ -18,7 +20,7 @@ const PRESENT_FAMILIES = FAMILIES.filter((f) =>
 
 // Unfiltered view lists the featured picks in their own band; the archive grid
 // holds everything else so nothing is shown twice.
-const ARCHIVE = INSIGHTS.filter((i) => !FEATURED_SLUGS.has(i.slug));
+const ARCHIVE = INSIGHTS.filter((i) => !recentSlugs.has(i.slug) && !FEATURED_SLUGS.has(i.slug));
 
 const FILTERS_CHANGED = "insights-filters-changed";
 
@@ -98,13 +100,25 @@ export default function InsightsBrowser() {
       ) : (
         <>
           <section className="mt-6">
-            <SectionLabel>Featured — start here</SectionLabel>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              {FEATURED.map((post) => (
-                <InsightCard key={post.slug} post={post} />
+            <SectionLabel>Recently added</SectionLabel>
+            <ul className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
+              {RECENT.map((item) => (
+                <li key={item.slug}>
+                  <InsightCard post={item} />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
+          {FEATURED.length > 0 && (
+            <section className="mt-10">
+              <SectionLabel>Featured — start here</SectionLabel>
+              <div className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
+                {FEATURED.map((post) => (
+                  <InsightCard key={post.slug} post={post} />
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mt-14">
             <SectionLabel>More deep-dives</SectionLabel>
