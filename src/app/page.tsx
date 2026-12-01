@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { INSIGHTS } from "@/lib/insights";
 import { homeReading } from "@/lib/home-reading";
@@ -7,10 +8,10 @@ import { HORMONES, getHormone, halfLifeForLink } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
-import { ToolPreview, shortHalfLife, type ToolPreviewKind } from "@/components/home";
+import { SignalToolArtwork, shortHalfLife, type ToolPreviewKind } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { StructureHero } from "@/components/StructureHero";
-import { OxytocinBindingPreview, SequenceSignalHero } from "@/components/SequenceSignalHero";
+import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
 import { regulatoryFor, regulatoryMeta, REGULATORY_AS_OF, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
@@ -208,13 +209,24 @@ export default function Home() {
               </p>
             </div>
 
-            <figure className={`${styles.specimen} hidden lg:block`}>
-              <figcaption className="mb-3 font-display text-xl font-medium">Oxytocin, from sequence to signal</figcaption>
-              <OxytocinBindingPreview />
-              <a href="#oxytocin-figure" className={styles.specimenLink}>
-                See the sequence and sources <span aria-hidden>↓</span>
+            <div>
+              <picture className="block aspect-[2/1] overflow-hidden rounded-sm border border-ink/10">
+                <source media="(max-width: 1023px)" srcSet="/artwork/atlas-hero-mobile.webp" />
+                <Image
+                  unoptimized
+                  src="/artwork/atlas-hero-desktop.webp"
+                  alt=""
+                  width={1200}
+                  height={600}
+                  fetchPriority="high"
+                  loading="eager"
+                  className="block size-full object-cover"
+                />
+              </picture>
+              <a href="#oxytocin-figure" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+                See oxytocin from sequence to signal <span aria-hidden>↓</span>
               </a>
-            </figure>
+            </div>
           </Container>
         </section>
 
@@ -501,7 +513,7 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="mt-4">
-                    <ToolPreview kind={t.preview} />
+                    <SignalToolArtwork kind={t.preview} />
                   </div>
                   <h3 className="mt-5 font-display text-lg font-semibold">{t.name}</h3>
                   <p className="mt-2 text-sm leading-6 text-secondary">{t.blurb}</p>

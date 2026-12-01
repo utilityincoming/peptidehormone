@@ -102,11 +102,8 @@ export function SiteFooter() {
           </div>
         </div>
       </Container>
-      <Container className="flex flex-col items-start gap-3 border-t border-ink/[0.06] py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted">© {new Date().getFullYear()} Peptide Hormone</p>
-        <Link href="/methodology" className="text-secondary hover:text-ink hover:underline">
-          Evidence standards
-        </Link>
+      <Container className="border-t border-ink/[0.06] py-6 text-xs">
+        <p className="text-muted">© 2026 PeptideHormone.com</p>
       </Container>
     </footer>
   );

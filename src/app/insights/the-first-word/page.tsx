@@ -1,3 +1,4 @@
+import AtlasArticleArt from "@/components/AtlasArticleArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -89,6 +90,7 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
+            <AtlasArticleArt />
             <Section title="The experiment that invented a word">
               <P>
                 Before 1902, the body&rsquo;s long-distance signalling was assumed to run on

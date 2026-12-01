@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { INSIGHTS, recentInsights } from "@/lib/insights";
 import Link from "next/link";
+import AtlasArticleArt from "@/components/AtlasArticleArt";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
+          <AtlasArticleArt className="mb-8" />
           <section className="mb-8">
             <h2 className="font-display text-lg font-semibold">Recently added</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
