@@ -293,7 +293,7 @@ export default function HalfLifeCalculator({
 
       {/* Chart */}
       {chart && (
-        <figure className="rounded-xl border border-ink/15 bg-surface p-4 sm:p-6">
+        <figure className="scientific-frame">
           <h3 className="font-display text-lg font-semibold">Modeled concentration over time</h3>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-secondary">
             <li className="flex items-center gap-2">
@@ -344,7 +344,7 @@ export default function HalfLifeCalculator({
                 <path d={chart.multiPath} fill="none" stroke="var(--accent)" strokeWidth="var(--plot-stroke)"
                   strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 {chart.comparePath && (
-                  <path d={chart.comparePath} fill="none" stroke="var(--accent-blue)" strokeWidth="2"
+                  <path d={chart.comparePath} fill="none" stroke="var(--accent-blue)" strokeWidth="var(--plot-stroke)"
                     strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 )}
               </svg>

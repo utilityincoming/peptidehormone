@@ -1,10 +1,10 @@
+import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
 import Image from "next/image";
 import { FAMILIES, getFamily } from "@/lib/families";
-import { INSIGHTS } from "@/lib/insights";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
-import { HORMONES, getHormone, halfLifeForLink } from "@/lib/hormones";
+import { getHormone, halfLifeForLink } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
@@ -95,9 +95,9 @@ const HOME_TOOLS: {
 // At-a-glance coverage — counts driven from the data so they never drift.
 // The page is a server component, so the large HORMONES array stays server-side.
 const STATS: { n: string; label: string }[] = [
-  { n: `${HORMONES.length}`, label: "molecules in the catalog" },
-  { n: `${FAMILIES.length}`, label: "signaling families" },
-  { n: `${INSIGHTS.length}`, label: "essays" },
+  { n: `${referenceCounts.molecules}`, label: "molecules in the catalog" },
+  { n: `${referenceCounts.families}`, label: "signaling families" },
+  { n: `${referenceCounts.essays}`, label: "essays" },
   { n: "3", label: "calculators" },
 ];
 
@@ -309,7 +309,7 @@ export default function Home() {
           </Container>
         </section>
 
-        <section id="oxytocin-figure" aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] py-12">
+        <section id="oxytocin-figure" aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className={`${styles.specimen} mx-auto max-w-2xl`}>
               <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
@@ -502,6 +502,54 @@ export default function Home() {
           </Container>
         </section>
 
+        {/* ── Approach ── */}
+        <section id="approach" className="editorial-section">
+          <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <h2 className="font-display text-3xl font-semibold sm:text-4xl">
+                Follow the mechanism.
+                <span className="text-accent"> Question the claim.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-lg leading-8 text-secondary">
+                Peptide engineering is changing what a hormone can do and how long
+                it can last. That deserves attention, not a free pass. Our evidence
+                labels distinguish established findings from investigational and
+                preclinical work; approval status is tracked separately. A receptor
+                mechanism can explain a hypothesis. It cannot, by itself, prove a
+                clinical benefit.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link
+                  href="/methodology"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
+                >
+                  How we grade
+                  <span aria-hidden>→</span>
+                </Link>
+                <Link
+                  href="/why-peptides"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary transition-colors hover:text-ink"
+                >
+                  Why this exists
+                  <span aria-hidden>→</span>
+                </Link>
+              </div>
+            </div>
+            <div>
+              <div className="space-y-px overflow-hidden reference-card bg-ink/10">
+                {PRINCIPLES.map((p) => (
+                  <div key={p.title} className="bg-surface p-7">
+                    <PrincipleIcon name={p.icon} className="h-6 w-6 text-accent" />
+                    <h3 className="mt-4 font-display text-lg font-semibold">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-secondary">{p.body}</p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </Container>
+        </section>
+
         {/* ── Tools band ── */}
         <section id="tools" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
           <Container>
@@ -553,53 +601,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* ── Approach ── */}
-        <section id="approach" className="editorial-section">
-          <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Follow the mechanism.
-                <span className="text-accent"> Question the claim.</span>
-              </h2>
-              <p className="mt-4 max-w-md text-lg leading-8 text-secondary">
-                Peptide engineering is changing what a hormone can do and how long
-                it can last. That deserves attention, not a free pass. Our evidence
-                labels distinguish established findings from investigational and
-                preclinical work; approval status is tracked separately. A receptor
-                mechanism can explain a hypothesis. It cannot, by itself, prove a
-                clinical benefit.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link
-                  href="/methodology"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
-                >
-                  How we grade
-                  <span aria-hidden>→</span>
-                </Link>
-                <Link
-                  href="/why-peptides"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary transition-colors hover:text-ink"
-                >
-                  Why this exists
-                  <span aria-hidden>→</span>
-                </Link>
-              </div>
-            </div>
-            <div>
-              <div className="space-y-px overflow-hidden reference-card bg-ink/10">
-                {PRINCIPLES.map((p) => (
-                  <div key={p.title} className="bg-surface p-7">
-                    <PrincipleIcon name={p.icon} className="h-6 w-6 text-accent" />
-                    <h3 className="mt-4 font-display text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-secondary">{p.body}</p>
-                  </div>
-                ))}
-              </div>
 
-            </div>
-          </Container>
-        </section>
       </main>
 
       <SiteFooter />

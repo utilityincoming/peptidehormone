@@ -19,7 +19,7 @@ const AFF_LINK =
   "text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent";
 
 export const CTA_PILL =
-  "inline-flex items-center justify-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/15";
+  "inline-flex items-center justify-center gap-1.5 rounded-sm border border-ink/20 bg-surface px-3 py-2 text-sm text-secondary underline-offset-2 hover:text-ink hover:underline";
 
 const PRIMARY = VENDORS.filter(isPrimaryVendor);
 const PRIMARY_COUNT_WORDS = ["zero", "one", "two", "three", "four"];
@@ -120,7 +120,7 @@ export function SourcingNote({ slug, molecule }: { slug?: string; molecule?: str
   const vendors = slug ? vendorsFor(slug) : [...VENDORS];
   const list = vendors.length ? vendors : [...VENDORS];
   return (
-    <aside className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
+    <aside className="source-utility">
       <div className="mb-1.5 font-mono text-[11px] uppercase tracking-wide text-ink/40">
         Where to source
       </div>

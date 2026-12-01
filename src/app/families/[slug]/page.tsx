@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FAMILIES, getFamily } from "@/lib/families";
-import { hormonesByFamily, type Hormone } from "@/lib/hormones";
+import { getHormone, hormonesByFamily, type Hormone } from "@/lib/hormones";
 import { insightsForFamily } from "@/lib/insights";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -64,6 +64,14 @@ export default async function FamilyHub({
   const famHormones = hormonesByFamily(family.slug);
   const analogs = famHormones.filter((x) => x.type === "analog");
   const deepDives = insightsForFamily(family.slug);
+  const readingGroups = new Map<string, typeof deepDives>();
+  for (const essay of deepDives) {
+    const subject = essay.hormones?.[0];
+    const heading = (subject && getHormone(subject)?.name) || "Family overview";
+    const entries = readingGroups.get(heading);
+    if (entries) entries.push(essay);
+    else readingGroups.set(heading, [essay]);
+  }
 
   return (
     <>
@@ -179,20 +187,21 @@ export default async function FamilyHub({
                   Long-form articles on how these molecules actually work — mechanism,
                   evidence, and the state of the science.
                 </p>
-                <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
-                  {deepDives.map((d) => (
-                    <Link
-                      key={d.slug}
-                      href={`/insights/${d.slug}`}
-                      className="group bg-surface p-5 transition-colors hover:bg-panel"
-                    >
-                      <span className="font-display text-base font-semibold leading-snug transition-colors group-hover:text-accent">
-                        {d.title}
-                      </span>
-                      <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wide text-ink/40">
-                        {d.readingMinutes} min read
-                      </p>
-                    </Link>
+                <div className="mt-6 space-y-5">
+                  {Array.from(readingGroups, ([subject, entries]) => (
+                    <div key={subject}>
+                      <h3 className="border-b border-ink/15 pb-2 text-sm font-semibold text-secondary">{subject}</h3>
+                      <ul className="divide-y divide-ink/10">
+                        {entries.map((essay) => (
+                          <li key={essay.slug}>
+                            <Link href={`/insights/${essay.slug}`} className="group grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+                              <span className="font-medium text-ink group-hover:text-accent">{essay.title}</span>
+                              <span className="text-xs leading-6 tabular-nums text-muted">{essay.readingMinutes} min read</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
                 </div>
               </section>

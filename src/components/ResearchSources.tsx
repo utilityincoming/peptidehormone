@@ -9,14 +9,15 @@ const CRITERIA = [
 /** Editorial handoff. Stays on this site. Vendor buttons live only on /available. */
 export function ResearchSources({ slug, name, listed }: { slug: string; name: string; listed: boolean }) {
   return (
-    <section className="rounded-2xl border border-accent/25 bg-accent/[0.04] p-6">
+    <section className="source-utility">
       <h2 className="font-display text-base font-semibold">Where {name} is reachable</h2>
       <p className="mt-3 text-sm leading-6 text-ink/60">
         {listed
           ? `${name} appears on this site’s availability index. The index is a list of research-use sources the editors track, not a store and not a recommendation to use the molecule.`
           : `${name} is not on the availability index. That is a sourcing note, not a judgment of the biology.`}
       </p>
-      <ul className="mt-4 space-y-3">
+      <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-secondary">Supplier listing criteria</summary>
+      <ul className="mt-3 space-y-2">
         {CRITERIA.map((item) => (
           <li key={item.title}>
             <p className="text-sm font-medium text-ink">{item.title}</p>
@@ -24,6 +25,7 @@ export function ResearchSources({ slug, name, listed }: { slug: string; name: st
           </li>
         ))}
       </ul>
+      </details>
       <div className="mt-5 flex flex-col gap-2 text-sm">
         <Link href={listed ? `/available#${slug}` : "/available"} className="text-accent hover:underline">
           {listed ? `Open ${name} on the availability index` : "Read the availability index"} →

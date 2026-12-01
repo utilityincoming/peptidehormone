@@ -98,7 +98,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
   return (
     <div>
       {/* ── Plot ── */}
-      <div className="relative pl-9 sm:pl-11">
+      <div className="scientific-frame relative pl-10 sm:pl-12">
         <div
           ref={plotRef}
           className="relative h-52 cursor-ew-resize touch-pan-y select-none sm:h-72"
@@ -162,7 +162,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
                   d={curvePath(s.halfLifeMin)}
                   fill="none"
                   stroke={s.color}
-                  strokeWidth={s.lead ? 3.5 : 2.25}
+                  strokeWidth={s.lead ? "var(--stroke-emphasis)" : "var(--plot-stroke)"}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"

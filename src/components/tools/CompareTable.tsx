@@ -118,7 +118,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
   ];
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-ink/10">
+    <div className="overflow-x-auto reference-card">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr>

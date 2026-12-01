@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { referenceCounts } from "@/lib/reference-counts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -6,12 +8,11 @@ import { SourcingLine } from "@/components/Sourcing";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { HORMONES } from "@/lib/hormones";
-import { FAMILIES } from "@/lib/families";
 
 export const metadata: Metadata = {
   title: "Catalog — every peptide hormone, one index",
   alternates: { canonical: "/catalog" },
-  description: `Browse and search the full catalog of ${HORMONES.length} peptide hormones across ${FAMILIES.length} signaling families — by molecule, receptor, source, or class. Research-grade and independent.`,
+  description: `Browse and search the full catalog of ${referenceCounts.molecules} peptide hormones across ${referenceCounts.families} signaling families — by molecule, receptor, source, or class. Research-grade and independent.`,
 };
 
 export default function CatalogPage() {
@@ -21,7 +22,7 @@ export default function CatalogPage() {
         data={collectionLd({
           path: "/catalog",
           name: "The catalog — every peptide hormone",
-          description: `The full catalog of ${HORMONES.length} peptide hormones across ${FAMILIES.length} signaling families.`,
+          description: `The full catalog of ${referenceCounts.molecules} peptide hormones across ${referenceCounts.families} signaling families.`,
           items: HORMONES.map((h) => ({ name: h.name, path: `/hormones/${h.slug}` })),
           crumbs: [
             { name: "Home", path: "/" },
@@ -38,10 +39,11 @@ export default function CatalogPage() {
                 The catalog
               </h1>
               <p className="page-summary">
-                Browse {HORMONES.length} molecules across {FAMILIES.length} signaling families. Search by molecule, receptor,
+                Browse {referenceCounts.molecules} molecules across {referenceCounts.families} signaling families. Search by molecule, receptor,
                 source, class, alias, or development code, filter by signaling family, and open any entry for
                 the full reference — identity, mechanism, and the evidence behind it.
               </p>
+              <Link href="/insights" className="mt-3 inline-block text-sm text-secondary underline underline-offset-2">Explore {referenceCounts.essays} essays</Link>
               <div className="mt-6">
                 <SourcingLine />
               </div>

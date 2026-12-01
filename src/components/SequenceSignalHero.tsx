@@ -6,7 +6,7 @@ const sequence = data.sequence.split("");
 
 export function SequenceSignalHero() {
   return (
-    <figure className={styles.plate}>
+    <figure className={`scientific-frame ${styles.plate}`}>
       <div className={styles.sequence}>
         <p className={styles.label}>Mature oxytocin</p>
         <ol className={styles.residues} aria-label="Oxytocin amino acid sequence">
@@ -66,7 +66,7 @@ function OxytocinSignalDiagram() {
         <ReceptorBindingTraces />
       </g>
       <text x="420" y="95" className={styles.svgLabel}>OXTR</text>
-      <path d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+      <path d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="var(--accent)" strokeWidth="var(--stroke-fine)" />
       <text x="387" y="155" className={styles.svgNote}>Gq signal</text>
     </svg>
   );
@@ -102,9 +102,9 @@ function ReceptorBindingTraces({ peptideColor = "var(--accent)" }: { peptideColo
       {data.receptor.map(({ points: [[x1, y1], [x2, y2]] }, index) => (
         <line key={index} x1={x1} y1={y1} x2={x2} y2={y2}
           stroke="var(--text-muted)" strokeOpacity={.35 + index / data.receptor.length * .6}
-          strokeWidth="2" strokeLinecap="round" />
+          strokeWidth="var(--plot-stroke)" strokeLinecap="round" />
       ))}
-      <path d={peptidePath} fill="none" stroke={peptideColor} strokeWidth="3" strokeLinejoin="round" />
+      <path d={peptidePath} fill="none" stroke={peptideColor} strokeWidth="var(--stroke-emphasis)" strokeLinejoin="round" />
     </>
   );
 }
