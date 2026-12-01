@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { SEARCH_INDEX, searchRecords } from "@/lib/search";
 import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult } from "@/components/SearchPresentation";
 
 /**
@@ -63,13 +62,26 @@ function Palette({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [search, setSearch] = useState<typeof import("@/lib/search") | "unavailable" | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
+  // Start loading on open so the input can take focus while the index downloads.
+  useEffect(() => {
+    let mounted = true;
+    import("@/lib/search").then(
+      (module) => { if (mounted) setSearch(module); },
+      () => { if (mounted) setSearch("unavailable"); },
+    );
+    return () => { mounted = false; };
+  }, []);
+
   const results = useMemo(
-    () => searchRecords(query, SEARCH_INDEX, { limit: 24 }),
-    [query],
+    () => search && search !== "unavailable"
+      ? search.searchRecords(query, search.SEARCH_INDEX, { limit: 24 })
+      : [],
+    [query, search],
   );
 
   function changeQuery(value: string) {
@@ -173,6 +185,12 @@ function Palette({ onClose }: { onClose: () => void }) {
               ))}
             </div>
           </div>
+        ) : !search || search === "unavailable" ? (
+          <p role="status" className="border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
+            {search === "unavailable"
+              ? "Quick search is unavailable. Open the full results below."
+              : "Loading search results…"}
+          </p>
         ) : results.length === 0 ? (
           <p role="status" className="overflow-y-auto wrap-break-word border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
             No matches for “{q}”. Try a shorter term or a different spelling.
@@ -196,7 +214,9 @@ function Palette({ onClose }: { onClose: () => void }) {
 
         {q !== "" && (
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-4 py-3 text-sm sm:px-5">
-            <span className="hidden text-secondary sm:inline">↑ ↓ Navigate · Enter to open</span>
+            {results.length > 0 && (
+              <span className="hidden text-secondary sm:inline">↑ ↓ Navigate · Enter to open</span>
+            )}
             <Link href={`/search?q=${encodeURIComponent(q)}`} onClick={close} className="font-semibold text-accent hover:underline">
               View all results <span aria-hidden>→</span>
             </Link>

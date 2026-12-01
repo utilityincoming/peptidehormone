@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import { SourcingLine } from "@/components/Sourcing";
@@ -31,17 +32,32 @@ export default function CatalogPage() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="page-intro">
-            <h1 className="page-title">
-              The catalog
-            </h1>
-            <p className="page-summary">
-              Browse {HORMONES.length} molecules across {FAMILIES.length} signaling families. Search by molecule, receptor,
-              source, class, alias, or development code, filter by signaling family, and open any entry for
-              the full reference — identity, mechanism, and the evidence behind it.
-            </p>
-            <div className="mt-6">
-              <SourcingLine />
+          <Container className="page-intro grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div>
+              <h1 className="page-title">
+                The catalog
+              </h1>
+              <p className="page-summary">
+                Browse {HORMONES.length} molecules across {FAMILIES.length} signaling families. Search by molecule, receptor,
+                source, class, alias, or development code, filter by signaling family, and open any entry for
+                the full reference — identity, mechanism, and the evidence behind it.
+              </p>
+              <div className="mt-6">
+                <SourcingLine />
+              </div>
+            </div>
+            <div className="grid max-w-md grid-cols-4 gap-1 overflow-hidden rounded-sm bg-panel lg:justify-self-end">
+              {["sage", "teal", "ochre", "indigo"].map((tone) => (
+                <Image
+                  key={tone}
+                  src={`/artwork/atlas-catalog-${tone}.webp`}
+                  alt=""
+                  width={560}
+                  height={560}
+                  sizes="(min-width: 1024px) 110px, 25vw"
+                  className="aspect-square size-full object-cover"
+                />
+              ))}
             </div>
           </Container>
         </section>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
-import { ToolPreview, type ToolPreviewKind } from "@/components/home";
+import { SignalToolArtwork, ToolPreview, type ToolPreviewKind } from "@/components/home";
 import { collectionLd } from "@/lib/jsonld";
 
 const DESCRIPTION =
@@ -114,6 +114,9 @@ export default function ToolsIndex() {
                   className="group grid h-full min-w-0 gap-4 rounded-xl border border-ink/15 bg-surface p-4 transition-colors hover:border-accent/45 hover:bg-panel/40 sm:grid-cols-2 sm:items-center sm:p-5 lg:flex lg:flex-col lg:items-stretch lg:gap-5"
                 >
                   <div className="min-w-0 lg:flex-1">
+                    <div className="mb-4">
+                      <SignalToolArtwork kind={tool.preview} />
+                    </div>
                     <p className={`text-sm font-medium ${tool.accent}`}>{tool.tag}</p>
                     <h2 className="mt-1.5 font-display text-xl font-semibold leading-snug">
                       {tool.name}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getHormone } from "@/lib/hormones";
 
 /* ── Homepage graphics ───────────────────────────────────────────────────────
@@ -17,6 +18,27 @@ export function shortHalfLife(min: number): string {
    One small picture per tool card, each showing what the tool actually draws. */
 
 export type ToolPreviewKind = "half-life" | "compare" | "cycle";
+
+const SIGNAL_ARTWORK = {
+  "half-life": "rays",
+  compare: "arcs",
+  cycle: "matrix",
+} satisfies Record<ToolPreviewKind, string>;
+
+export function SignalToolArtwork({ kind }: { kind: ToolPreviewKind }) {
+  return (
+    <div className="flex aspect-[2/1] justify-center overflow-hidden rounded-sm bg-[#060b25]">
+      <Image
+        unoptimized
+        src={`/artwork/signal-tool-${SIGNAL_ARTWORK[kind]}.webp`}
+        alt=""
+        width={384}
+        height={384}
+        className="h-full w-auto object-contain"
+      />
+    </div>
+  );
+}
 
 export function ToolPreview({ kind }: { kind: ToolPreviewKind }) {
   if (kind === "half-life") return <AccumulationPreview />;
