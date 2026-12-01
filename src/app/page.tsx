@@ -211,7 +211,18 @@ export default function Home() {
 
             <div>
               <picture className="block aspect-[2/1] overflow-hidden rounded-sm border border-ink/10">
-                <source media="(max-width: 1023px)" srcSet="/artwork/atlas-hero-mobile.webp" />
+                <source
+                  media="(width < 64rem)"
+                  type="image/avif"
+                  srcSet="/artwork/atlas-hero-mobile-400.avif 400w, /artwork/atlas-hero-mobile-720.avif 720w"
+                  sizes="calc(100vw - 3rem)"
+                />
+                <source
+                  media="(width < 64rem)"
+                  type="image/webp"
+                  srcSet="/artwork/atlas-hero-mobile-400.webp 400w, /artwork/atlas-hero-mobile.webp 720w"
+                  sizes="calc(100vw - 3rem)"
+                />
                 <Image
                   unoptimized
                   src="/artwork/atlas-hero-desktop.webp"
