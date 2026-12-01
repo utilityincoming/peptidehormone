@@ -4,6 +4,7 @@ import type { Hormone } from "./hormones";
 type NameMatch = { label: string; note?: string };
 
 const catalogLabels: Record<string, NameMatch[]> = {
+  "thymosin-alpha-1": [{ label: "Thymosin alpha-1" }, { label: "TA1" }],
   // LY3437943 is documented in PMID 35985340. American Peptides lists it as AP-RTA-3.
   retatrutide: [{ label: "LY3437943" }, { label: "AP-RTA-3", note: "Vendor label" }],
   // The monograph covers both forms and keeps their evidence distinct.

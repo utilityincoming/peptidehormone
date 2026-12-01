@@ -1,3 +1,4 @@
+import { ThymosinClinicalEvidence } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -284,6 +285,8 @@ export default async function HormonePage({
               </section>
             )}
 
+            {h.slug === "thymosin-alpha-1" && <ThymosinClinicalEvidence />}
+
             <section className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Mechanism</h2>
               <p className="mt-5 text-[15px] leading-7 text-ink/70">{h.mechanism}</p>
@@ -294,7 +297,7 @@ export default async function HormonePage({
                     {figure.caption}
                   </figcaption>
                 </figure>
-              ) : (
+              ) : h.slug !== "thymosin-alpha-1" && (
                 <MechanismSchematic family={h.family} />
               )}
             </section>

@@ -382,6 +382,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
 
   // ── Repair & tissue ──
+  "thymosin-alpha-1": {
+    status: "unapproved",
+    basis: "FDA’s review reports no approved U.S. drug product containing thymosin α1. FDA separately flags potential immunogenicity and concerns about impurities and active ingredient characterization in compounding.",
+  },
   "thymosin-beta-4": {
     status: "unapproved",
     basis: "No approved product; RGN-259 (Tβ4 eye drops) has completed Phase 3 trials in dry eye without approval.",
@@ -531,6 +535,7 @@ const TRIAL_TERM: Record<string, string> = {
 
 /** Rows whose source is not the default for their status. */
 const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
+  "thymosin-alpha-1": { label: "FDA review", url: "https://www.fda.gov/media/183820/download" },
   myostatin: dailymed("apitegromab"),
   "ghk-cu": FDA_SAFETY_RISKS,
 };
@@ -549,7 +554,7 @@ function sourceFor(slug: string, status: RegulatoryStatus): RegulatorySource | u
 // withdrawn rows for the absence of a label. Endogenous and unapproved rows
 // were not rechecked, apart from the two named here, and keep the baseline.
 const RECHECKED_STATUSES: RegulatoryStatus[] = ["approved", "investigational", "restricted", "withdrawn"];
-const RECHECKED_ROWS = new Set(["myostatin", "ghk-cu", "glutathione"]);
+const RECHECKED_ROWS = new Set(["myostatin", "ghk-cu", "glutathione", "thymosin-alpha-1"]);
 
 // One entry per catalog slug: the row above plus its check month and source.
 export const REGULATORY: Record<string, RegulatoryEntry> = Object.fromEntries(

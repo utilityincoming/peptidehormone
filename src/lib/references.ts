@@ -230,6 +230,12 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "9785474", title: "Follistatin", source: "The international journal of biochemistry & cell biology", year: "1998" },
     { pmid: "37739334", title: "Follistatin and follistatin-like 3 in metabolic disorders", source: "Prostaglandins & other lipid mediators", year: "2023" },
   ],
+  "thymosin-alpha-1": [
+    { pmid: "39814420", title: "The efficacy and safety of thymosin α1 for sepsis (TESTS): multicentre, double blinded, randomised, placebo controlled, phase 3 trial", source: "BMJ", year: "2025" },
+    { pmid: "40447307", title: "Correction to the TESTS phase 3 sepsis trial", source: "BMJ", year: "2025" },
+    { pmid: "9581695", title: "Efficacy of thymosin alpha1 in patients with chronic hepatitis B: a randomized, controlled trial", source: "Hepatology", year: "1998" },
+    { pmid: "14982877", title: "Thymosin alpha 1 activates dendritic cells for antifungal Th1 resistance through toll-like receptor signaling", source: "Blood", year: "2004" },
+  ],
   "thymosin-beta-4": [
     { pmid: "17468232", title: "beta-Thymosins", source: "Annals of the New York Academy of Sciences", year: "2007" },
     { pmid: "38994967", title: "Thymosin β(4) and β(10) Expression in Human Organs during Development: A Review", source: "Cells", year: "2024" },
