@@ -82,6 +82,19 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
+            <aside className="rounded-lg border border-ink/10 bg-panel/40 p-5">
+              <p className="font-semibold">Two residues, two signals</p>
+              <p className="mt-2 text-sm leading-6 text-secondary">
+                Oxytocin and vasopressin differ at two of nine positions. Start with the sequence
+                comparison below, then trace how receptor activity in different tissues gives each
+                hormone its characteristic effects.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-4 text-sm">
+                <Link href="/tools/compare?ids=oxytocin,vasopressin" className={LINK}>Compare the two hormones</Link>
+                <a href="https://www.uniprot.org/uniprotkb/P01178/entry" className={LINK}>Oxytocin record</a>
+                <a href="https://www.uniprot.org/uniprotkb/P01185/entry" className={LINK}>Vasopressin record</a>
+              </div>
+            </aside>
             <Section title="Two residues apart">
               <P>
                 In 1953 Vincent du Vigneaud synthesized{" "}

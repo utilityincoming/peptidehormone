@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@vercel/analytics";
+
 import { useEffect, useMemo, useState } from "react";
 import { ShareableToolControls } from "@/components/ShareableToolControls";
 import Link from "next/link";
@@ -62,10 +64,16 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
     window.history.replaceState(null, "", `?${params.toString()}`);
   }, [slugs]);
 
+  function select(next: string[]) {
+    if (next.join(",") === slugs.join(",")) return;
+    setSlugs(next);
+    if (next.length >= 2) track("analog_comparison_changed");
+  }
+
   const add = (slug: string) => {
-    if (slug && slugs.length < MAX && !slugs.includes(slug)) setSlugs([...slugs, slug]);
+    if (slug && slugs.length < MAX && !slugs.includes(slug)) select([...slugs, slug]);
   };
-  const remove = (slug: string) => setSlugs(slugs.filter((s) => s !== slug));
+  const remove = (slug: string) => select(slugs.filter((s) => s !== slug));
 
   const rows: { label: string; render: (h: Hormone) => React.ReactNode }[] = [
     {
@@ -161,7 +169,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
             <button
               key={l.parent.slug}
               type="button"
-              onClick={() => setSlugs(l.slugs.slice(0, MAX))}
+              onClick={() => select(l.slugs.slice(0, MAX))}
               className="rounded-full border border-ink/12 bg-panel/40 px-3 py-1.5 text-xs text-ink/65 transition-colors hover:border-accent/50 hover:text-ink"
             >
               {l.parent.abbr ?? l.parent.name}

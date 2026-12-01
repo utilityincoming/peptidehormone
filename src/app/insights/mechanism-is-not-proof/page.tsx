@@ -104,6 +104,27 @@ export default function Article() {
               </P>
             </Section>
 
+            <figure id="what-did-the-experiment-measure" className="scroll-mt-24">
+              <figcaption className="font-display text-2xl font-semibold">What did the experiment measure?</figcaption>
+              <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+                <li className="rounded-lg border border-ink/10 bg-panel/40 p-4">
+                  <p className="text-sm font-semibold text-accent">01 · Binding</p>
+                  <p className="mt-2 font-semibold">Does it bind?</p>
+                  <p className="mt-2 text-sm leading-6 text-secondary">A binding assay measures how readily the molecule associates with a receptor under the assay conditions.</p>
+                </li>
+                <li className="rounded-lg border border-ink/10 bg-panel/40 p-4">
+                  <p className="text-sm font-semibold text-accent">02 · Signaling</p>
+                  <p className="mt-2 font-semibold">Does the cell respond?</p>
+                  <p className="mt-2 text-sm leading-6 text-secondary">A functional assay measures a response such as a change in a cellular signal. The result depends on the cells and readout used.</p>
+                </li>
+                <li className="rounded-lg border border-ink/10 bg-panel/40 p-4">
+                  <p className="text-sm font-semibold text-accent">03 · Human outcomes</p>
+                  <p className="mt-2 font-semibold">What happened in people?</p>
+                  <p className="mt-2 text-sm leading-6 text-secondary">A controlled study compares a defined outcome between groups. The population, comparator, and follow-up determine how far you can generalize.</p>
+                </li>
+              </ol>
+            </figure>
+
             <Section title="The ladder">
               <P>
                 Evidence is not one thing. It comes in rungs, and each rung up is dramatically
