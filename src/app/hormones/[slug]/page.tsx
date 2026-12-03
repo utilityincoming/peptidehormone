@@ -22,10 +22,17 @@ import LiveEvidenceBlock from "@/components/LiveEvidence";
 import { SequenceViewer } from "@/components/SequenceViewer";
 import { MechanismSchematic } from "@/components/MechanismSchematic";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
+import { SupplierBlock } from "@/components/SupplierBlock";
+import { supplierNote } from "@/lib/supplier-notes";
 import { ResearchSources } from "@/components/ResearchSources";
 import { GlossaryTip } from "@/components/GlossaryTip";
 import { relatedMolecules } from "@/lib/related";
 import { SOURCED_SLUGS } from "@/lib/affiliate";
+
+const essayLinkLabels: Readonly<Record<string, string>> = {
+  "when-the-drug-works-too-well": "Stopping Ozempic and the return of appetite",
+  "the-clock-you-cant-audit": "Epitalon and the evidence for longevity",
+};
 
 export function generateStaticParams() {
   return HORMONES.map((h) => ({ slug: h.slug }));
@@ -89,7 +96,8 @@ export default async function HormonePage({
 
   const figure = hormoneFigure(h.slug);
 
-  // Network sources that carry this molecule — gates the sidebar Availability card.
+  const note = supplierNote(h);
+  const bridge = note && <p className="article-prose mt-5">{note.bridge}</p>;
   const neighbors = relatedMolecules(h);
 
   const identity = [
@@ -321,20 +329,23 @@ export default async function HormonePage({
 
             <RelatedMolecules items={neighbors} />
 
-            {h.slug === "bpc-157" && <BpcHumanEvidence />}
+            {h.slug === "bpc-157" && <BpcHumanEvidence>{!h.narrative?.length && bridge}</BpcHumanEvidence>}
 
-            {h.narrative && h.narrative.length > 0 && (
+            {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
               <section className="mt-12">
                 <h2 className="font-display text-2xl font-semibold">In depth</h2>
                 <div className="mt-5 space-y-5">
-                  {h.narrative.map((para, i) => (
+                  {h.narrative?.map((para, i) => (
                     <p key={i} className="text-[15px] leading-7 text-ink/70">
                       {para}
                     </p>
                   ))}
+                  {bridge}
                 </div>
               </section>
             )}
+
+            {note && <SupplierBlock note={note} endogenous={h.type === "endogenous"} />}
 
             <section className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Reference notes</h2>
@@ -372,7 +383,7 @@ export default async function HormonePage({
                     <dd className="mt-1 text-[15px] leading-7 text-ink/70">{regulatory.basis}</dd>
                     {regulatory.source && (
                       <>
-                        <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">Check it yourself</dt>
+                        <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">Source record</dt>
                         <dd className="mt-1 text-[15px] leading-7">
                           <a
                             href={regulatory.source.url}
@@ -498,7 +509,7 @@ export default async function HormonePage({
 
           {/* ── Sidebar ── */}
           <aside className="space-y-8">
-            <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />
+            {!note && <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />}
 
             {deepDives.length > 0 && (
               <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
@@ -513,7 +524,7 @@ export default async function HormonePage({
                     <li key={ins.slug}>
                       <Link href={`/insights/${ins.slug}`} className="group block">
                         <span className="font-display text-[15px] font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
-                          {ins.title}
+                          {essayLinkLabels[ins.slug] ?? ins.title}
                         </span>
                         <span className="mt-1 flex items-center gap-1.5 text-[13px] leading-5 text-ink/45">
                           {ins.readingMinutes} min read

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 const studies = [
@@ -23,7 +24,7 @@ const studies = [
   },
 ];
 
-export function BpcHumanEvidence() {
+export function BpcHumanEvidence({ children }: { children?: ReactNode }) {
   return (
     <section id="human-evidence" className="mt-12 scroll-mt-24" aria-labelledby="human-evidence-heading">
       <h2 id="human-evidence-heading" className="font-display text-2xl font-semibold">
@@ -49,6 +50,7 @@ export function BpcHumanEvidence() {
         </Link>
         .
       </p>
+      {children}
     </section>
   );
 }

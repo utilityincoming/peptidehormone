@@ -258,6 +258,10 @@ export default function Methodology() {
                 would be the actual betrayal.
               </P>
               <P>
+                Supplier blocks appear on research-peptide monographs when a listed supplier carries the molecule.
+                The editors set each evidence tier before any supplier relationship. Placement has no bearing on that tier.
+              </P>
+              <P>
                 What stays walled off is the science. No evidence tier, no molecule&rsquo;s
                 grading, and no line of mechanism is ever softened, promoted, or reordered to
                 move product — and a sourcing note only appears on molecules a vendor
