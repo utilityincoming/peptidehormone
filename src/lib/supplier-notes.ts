@@ -37,8 +37,8 @@ const notes: Partial<Record<string, Note>> = {
   oxytocin: {
     bridge: "Two residues separate the uterine signal from its neighbor vasopressin.",
     gap: "The pharmacology is settled and the open question is the lot.",
-    check: "Match the identity result to cyclic oxytocin and the measured content to the amount on the label.",
-    anchor: SEQUENCE,
+    check: "Match the oxytocin identity result to the lot number and compare the measured content with the vial label.",
+    anchor: REPORT,
   },
   dsip: {
     bridge: "The name preserves a sleep effect that later studies struggled to reproduce.",
@@ -46,10 +46,10 @@ const notes: Partial<Record<string, Note>> = {
     check: "Match the DSIP lot to the assay and compare the measured content in each vial with the label claim.",
     anchor: LABEL,
   },
-  "tb-500": {
-    bridge: "The fragment and its parent share seven residues and very different bodies of evidence.",
-    gap: "The repair record for the fragment still lacks controlled human evidence.",
-    check: "The assay for lot TB0002 names thymosin β4 and leaves the seven-residue sequence Ac-LKKTETQ unconfirmed.",
+  "thymosin-beta-4": {
+    bridge: "Seven of the parent’s 43 residues also circulate under a name used for the whole chain.",
+    gap: "The actin-binding role is settled, but the name on the vial leaves the length open.",
+    check: "Check the LC-MS identity against thymosin β4, the analyte reported for lot TB5-10-006.",
     anchor: BATCH,
   },
   "ghk-cu": {
@@ -175,7 +175,14 @@ const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
   "mots-c": "MOTS-C",
   selank: "Selank",
   semax: "Semax",
-  "tb-500": "TB-500",
+};
+
+// These anchors identify product rows, which include the current and historical lots.
+const peptiraReports: Readonly<Partial<Record<string, { id: string; title: string }>>> = {
+  "cjc-1295": { id: "coa-121486", title: "CJC-1295 (NoDAC) Vial · 10 mg" },
+  oxytocin: { id: "coa-121594", title: "Oxytocin Vial · 2 mg" },
+  survodutide: { id: "coa-121454", title: "Survo Vial · 10 mg" },
+  "thymosin-beta-4": { id: "coa-121659", title: "TB-500 Vial · 10 mg" },
 };
 
 export function supplierNote(h: Hormone) {
@@ -195,6 +202,14 @@ export function supplierNote(h: Hormone) {
     if (heading) {
       // Hyphens are delimiters in text fragments, including inside compound names.
       url.hash = `:~:text=${encodeURIComponent(heading).replaceAll("-", "%2D")}`;
+    }
+  }
+  if (supplier.key === "peptira") {
+    const report = peptiraReports[h.slug];
+    if (report) {
+      url.pathname = "/coa-library";
+      url.hash = report.id;
+      destination = `${supplier.name} · public lot reports · listed as ${report.title}`;
     }
   }
   url.searchParams.set("utm_content", `supplier-${h.slug}`);

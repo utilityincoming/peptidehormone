@@ -89,7 +89,6 @@ const AMINOCLUB = vendor({
   shipping: "orders processed in 0–2 business days; free US shipping over $100",
   products: {
     "bpc-157": "/us/products/bpc-157",
-    "tb-500": "/us/products/tb-500",
     "ghk-cu": "/us/products/ghk-cu",
     dsip: "/us/products/dsip",
     semaglutide: "/us/products/glp-1",
@@ -149,7 +148,8 @@ const PEPTIRA = vendor({
     semax: "/product/semax-2",
     sermorelin: "/product/sermorelin-2",
     "ss-31": "/product/ss-31-5",
-    "tb-500": "/product/tb-500-2",
+    // The LC-MS identity for lot TB5-10-006 is thymosin beta-4.
+    "thymosin-beta-4": "/product/tb-500-2",
     tesamorelin: "/product/tesamorelin-2",
     retatrutide: "/product/reta3-9",
     tirzepatide: "/product/tirz2-13",

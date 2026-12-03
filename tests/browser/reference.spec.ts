@@ -73,7 +73,8 @@ test("monographs identify the supplier destination before the report link", asyn
   for (const [slug, destination] of [
     ["retatrutide", "AminoClub · public lot reports · listed as AMP-3 (RT)"],
     ["dsip", "AminoClub · public lot reports · search for DSIP"],
-    ["oxytocin", "Peptira · product page · a research account sign-in"],
+    ["thymosin-beta-4", "Peptira · public lot reports · listed as TB-500 Vial · 10 mg"],
+    ["oxytocin", "Peptira · public lot reports · listed as Oxytocin Vial · 2 mg"],
   ]) {
     await page.goto(`/hormones/${slug}`);
     const block = page.getByRole("region", { name: /^(Sourcing|Where it comes from)$/ });
