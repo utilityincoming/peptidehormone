@@ -72,7 +72,7 @@ test("each listing has a primary supplier link and the molecule carries into the
 test("monographs identify the supplier destination before the report link", async ({ page }) => {
   for (const [slug, destination] of [
     ["retatrutide", "AminoClub · public lot reports · listed as AMP-3 (RT)"],
-    ["dsip", "AminoClub · product page · an age and researcher check (21+)"],
+    ["dsip", "AminoClub · public lot reports · search for DSIP"],
     ["oxytocin", "Peptira · product page · a research account sign-in"],
   ]) {
     await page.goto(`/hormones/${slug}`);

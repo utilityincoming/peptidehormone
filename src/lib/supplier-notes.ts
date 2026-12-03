@@ -43,20 +43,20 @@ const notes: Partial<Record<string, Note>> = {
   dsip: {
     bridge: "The name preserves a sleep effect that later studies struggled to reproduce.",
     gap: "With the receptor still unknown, the report can identify the material while the sleep question stays open.",
-    check: "Read the nine-residue sequence from the opening tryptophan to the terminal glutamate.",
+    check: "Match the DSIP lot to the assay and compare the measured content in each vial with the label claim.",
     anchor: LABEL,
   },
   "tb-500": {
     bridge: "The fragment and its parent share seven residues and very different bodies of evidence.",
     gap: "The repair record for the fragment still lacks controlled human evidence.",
-    check: "Look for the acetylated seven-residue fragment Ac-LKKTETQ in the identity result.",
+    check: "The assay for lot TB0002 names thymosin β4 and leaves the seven-residue sequence Ac-LKKTETQ unconfirmed.",
     anchor: BATCH,
   },
   "ghk-cu": {
     bridge: "Three residues name the peptide, but the name on the complex carries a fourth piece of information.",
     gap: "The skin literature leaves the copper content of any particular batch an open question.",
     check: "Check whether the report identifies copper bound to Gly-His-Lys and gives the content of that complex.",
-    anchor: SEQUENCE,
+    anchor: BATCH,
   },
   semaglutide: {
     bridge: "The single note lasts a week on the strength of a change to the chain.",
@@ -74,25 +74,25 @@ const notes: Partial<Record<string, Note>> = {
     bridge: "The mitochondrial sequence is known more precisely than its role in human metabolism.",
     gap: "The animal exercise findings still lack a corresponding account in humans.",
     check: "Compare the identity result with the 16-residue mitochondrial peptide.",
-    anchor: SEQUENCE,
+    anchor: REPORT,
   },
   kisspeptin: {
     bridge: "The pulse has one name, although more than one length of peptide can carry it.",
     gap: "The upstream signal is established and the remaining question is which form the lot contains.",
-    check: "Check the reported sequence length against the stated kisspeptin form.",
+    check: "The library lists kisspeptin-10, so check whether the assay itself identifies the ten-residue form.",
     anchor: LABEL,
   },
   ipamorelin: {
     bridge: "The ghrelin receptor explains the growth hormone pulse more fully than it explains a clinical outcome.",
     gap: "The human ileus program ended, leaving the rodent findings without a further readout here.",
-    check: "Compare the measured mass with the stated identity of the synthetic pentapeptide.",
+    check: "Read the ipamorelin identity result alongside the measured content for each vial in the lot.",
     anchor: REPORT,
   },
   "igf-1-lr3": {
     bridge: "The extension changes how much of the signal reaches the receptor.",
     gap: "The binding data leave the human consequences of that free signal unresolved.",
     check: "Check for the 13-residue extension and the arginine at position three of the IGF-1 sequence.",
-    anchor: SEQUENCE,
+    anchor: LABEL,
   },
   cagrilintide: {
     bridge: "The 26-week result belongs to one drug and the 68-week result to a pair.",
@@ -109,25 +109,25 @@ const notes: Partial<Record<string, Note>> = {
   kpv: {
     bridge: "The anti-inflammatory argument comes down to the last three residues of a longer hormone.",
     gap: "A lot can establish the identity of that fragment while its effects in humans remain unresolved.",
-    check: "Read the sequence in order from lysine through proline to valine.",
+    check: "Check which reference standard the assay uses to identify KPV and how much tripeptide it reports per vial.",
     anchor: REPORT,
   },
   epitalon: {
     bridge: "Four residues make a short entry in the ledger for a claim measured in years.",
     gap: "Independent human evidence for longevity is thin, and a lot report reaches only as far as the four residues.",
-    check: "Compare the sequence with Ala-Glu-Asp-Gly and read the content recorded for that lot.",
+    check: "Match the lot under the supplier’s spelling, Epithalon, to the measured tetrapeptide content.",
     anchor: BATCH,
   },
   semax: {
     bridge: "The ACTH fragment is only part of the chain under discussion.",
     gap: "The limited clinical record leaves a separate question about the material carrying the name.",
-    check: "Look for the Pro-Gly-Pro extension on the ACTH fragment in the reported sequence.",
-    anchor: SEQUENCE,
+    check: "Check which standard the assay uses for Semax and compare the content figures across the tested vials.",
+    anchor: BATCH,
   },
   selank: {
     bridge: "The tuftsin ancestry is clearer than the receptor through which the proposed effect travels.",
     gap: "Independent human evidence is limited, and the lot report can settle only the identity and content of the material.",
-    check: "Match the measured mass to the seven-residue tuftsin analog.",
+    check: "Check the lot number against the Selank assay and read the content measured in each vial.",
     anchor: REPORT,
   },
   "ara-290": {
@@ -162,20 +162,41 @@ const aminoReportHeadings: Readonly<Partial<Record<string, string>>> = {
   tirzepatide: "AMP-2 (TR)",
 };
 
+// These exact card headings are available through the library’s compound search.
+const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
+  dsip: "DSIP",
+  epitalon: "Epithalon",
+  "ghk-cu": "GHK-Cu",
+  glutathione: "Glutathione",
+  "igf-1-lr3": "IGF-1 LR3",
+  ipamorelin: "Ipamorelin",
+  kisspeptin: "Kisspeptin-10",
+  kpv: "KPV",
+  "mots-c": "MOTS-C",
+  selank: "Selank",
+  semax: "Semax",
+  "tb-500": "TB-500",
+};
+
 export function supplierNote(h: Hormone) {
   const note = notes[h.slug];
   const supplier = vendorsFor(h.slug)[0];
   if (!note || !supplier || h.evidence === "Clinical") return;
   const url = new URL(productUrl(supplier, h.slug));
-  const heading = supplier.key === "aminoclub" && aminoReportHeadings[h.slug];
-  if (heading) {
-    url.pathname = "/us/coa";
-    // Hyphens are delimiters in text fragments, including inside compound names.
-    url.hash = `:~:text=${encodeURIComponent(heading).replaceAll("-", "%2D")}`;
+  let destination = [supplier.name, "product page", supplier.gate].filter(Boolean).join(" · ");
+  if (supplier.key === "aminoclub") {
+    const heading = aminoReportHeadings[h.slug];
+    const searchTerm = aminoReportSearchTerms[h.slug];
+    if (heading || searchTerm) {
+      url.pathname = "/us/coa";
+      const instruction = heading ? `listed as ${heading}` : `search for ${searchTerm}`;
+      destination = `${supplier.name} · public lot reports · ${instruction}`;
+    }
+    if (heading) {
+      // Hyphens are delimiters in text fragments, including inside compound names.
+      url.hash = `:~:text=${encodeURIComponent(heading).replaceAll("-", "%2D")}`;
+    }
   }
   url.searchParams.set("utm_content", `supplier-${h.slug}`);
-  const destination = heading
-    ? `${supplier.name} · public lot reports · listed as ${heading}`
-    : [supplier.name, "product page", supplier.gate].filter(Boolean).join(" · ");
   return { ...note, href: url.href, destination };
 }
