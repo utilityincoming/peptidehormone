@@ -28,6 +28,12 @@ const notes: Partial<Record<string, Note>> = {
     check: "Look for the mass of the 39-residue chain with its C20 tether attached.",
     anchor: BATCH,
   },
+  survodutide: {
+    bridge: "The trial ledger follows two receptor signals carried on a single chain.",
+    gap: "The cardiovascular safety trial reported in November 2026, and the regulatory submission still lay ahead at that readout.",
+    check: "Match the lot number to the identity assay for acylated survodutide and the measured content to the amount on the vial.",
+    anchor: BATCH,
+  },
   oxytocin: {
     bridge: "Two residues separate the uterine signal from its neighbor vasopressin.",
     gap: "The pharmacology is settled and the open question is the lot.",
@@ -144,11 +150,28 @@ const notes: Partial<Record<string, Note>> = {
   },
 };
 
+// Exact headings on the first page of AminoClub’s public certificate library.
+// The heading stays with the compound as individual lots turn over.
+const aminoReportHeadings: Readonly<Partial<Record<string, string>>> = {
+  "aod-9604": "AOD-9604",
+  "ara-290": "ARA-290",
+  "bpc-157": "BPC-157",
+  cagrilintide: "Cagrilintide",
+  retatrutide: "AMP-3 (RT)",
+  semaglutide: "AMP-1 (SM)",
+  tirzepatide: "AMP-2 (TR)",
+};
+
 export function supplierNote(h: Hormone) {
   const note = notes[h.slug];
   const supplier = vendorsFor(h.slug)[0];
   if (!note || !supplier || h.evidence === "Clinical") return;
   const url = new URL(productUrl(supplier, h.slug));
+  const heading = supplier.key === "aminoclub" && aminoReportHeadings[h.slug];
+  if (heading) {
+    url.pathname = "/us/coa";
+    url.hash = `:~:text=${encodeURIComponent(heading)}`;
+  }
   url.searchParams.set("utm_content", `supplier-${h.slug}`);
   return { ...note, href: url.href };
 }

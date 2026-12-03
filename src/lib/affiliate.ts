@@ -127,8 +127,8 @@ const PEPTIRA = vendor({
   coa: "states third-party testing with a COA on every batch",
   shipping: "states same-day fulfillment and 2-day shipping on all orders",
   // Paths checked against peptira.com/sitemap.xml on 2026-11-19. Blends, raws,
-  // bacteriostatic water, and non-catalog SKUs are left out. Ambiguous handles
-  // (cag-4, survo) are omitted rather than mapped to the wrong molecule.
+  // bacteriostatic water, and non-catalog SKUs are left out. The current Survo listing and the earlier
+  // /product/survodutide-2/ listing share the SURVO-10 SKU.
   products: {
     "aod-9604": "/product/aod-9604-2",
     "ara-290": "/product/ara-290-2",
@@ -143,6 +143,7 @@ const PEPTIRA = vendor({
     kpv: "/product/kpv-2",
     "mots-c": "/product/mots-c-2",
     oxytocin: "/product/oxytocin-2",
+    survodutide: "/product/survo",
     "pt-141": "/product/pt-141-2",
     selank: "/product/selank-2",
     semax: "/product/semax-2",
