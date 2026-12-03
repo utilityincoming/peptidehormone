@@ -68,3 +68,21 @@ test("each listing has a primary supplier link and the molecule carries into the
   await expect(page.getByRole("table").getByRole("link", { name: /SS-31/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });
+
+test("monographs identify the supplier destination before the report link", async ({ page }) => {
+  for (const [slug, destination] of [
+    ["retatrutide", "AminoClub · public lot reports · listed as AMP-3 (RT)"],
+    ["dsip", "AminoClub · product page · an age and researcher check (21+)"],
+    ["oxytocin", "Peptira · product page · a research account sign-in"],
+  ]) {
+    await page.goto(`/hormones/${slug}`);
+    const block = page.getByRole("region", { name: /^(Sourcing|Where it comes from)$/ });
+    const link = block.getByRole("link");
+    await expect(block.getByText(destination, { exact: true })).toBeVisible();
+    await expect(link).toHaveAccessibleDescription(destination);
+    await expect(link).toHaveAttribute("rel", "sponsored noopener");
+    expect(new URL((await link.getAttribute("href"))!).searchParams.get("utm_content")).toBe(`supplier-${slug}`);
+    expect((await page.locator("body").innerText()).match(/\byou\b/gi)).toHaveLength(1);
+    expect((await block.boundingBox())!.y).toBeGreaterThan(page.viewportSize()!.height);
+  }
+});

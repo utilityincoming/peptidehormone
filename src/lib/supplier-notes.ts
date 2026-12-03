@@ -174,5 +174,8 @@ export function supplierNote(h: Hormone) {
     url.hash = `:~:text=${encodeURIComponent(heading).replaceAll("-", "%2D")}`;
   }
   url.searchParams.set("utm_content", `supplier-${h.slug}`);
-  return { ...note, href: url.href };
+  const destination = heading
+    ? `${supplier.name} · public lot reports · listed as ${heading}`
+    : [supplier.name, "product page", supplier.gate].filter(Boolean).join(" · ");
+  return { ...note, href: url.href, destination };
 }
