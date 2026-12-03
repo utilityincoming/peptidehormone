@@ -203,7 +203,7 @@ const BASE: Hormone[] = [
       "What does the clinical trial evidence show for semaglutide in weight management?",
     ],
     narrative: [
-      "Semaglutide is the single note the whole metabolic chord is built out from. At the receptor it is not a new molecule — it drives the same GLP-1 biology as the hormone your gut releases after a meal: glucose-dependent insulin, slowed gastric emptying, central satiety. What makes it a drug rather than a curiosity is durability. Native GLP-1 is gone in about two minutes; semaglutide lasts about a week.",
+      "Semaglutide is the single note the whole metabolic chord is built out from. At the receptor it is not a new molecule — it drives the same GLP-1 biology as the hormone the gut releases after a meal: glucose-dependent insulin, slowed gastric emptying, central satiety. What makes it a drug rather than a curiosity is durability. Native GLP-1 is gone in about two minutes; semaglutide lasts about a week.",
       "That week is bought by engineering, not biology. Two amino-acid substitutions shield the peptide from DPP-4, the enzyme that clears the native hormone, and a long fatty-diacid chain latches it onto circulating albumin so the kidney cannot flush it quickly. The result is a molecule that holds a steady signal from a single weekly dose — the delivery problem solved, the mechanism left untouched. An oral form clears the stomach with an absorption enhancer, trading a needle for a strict empty-stomach ritual.",
       "The clinical readouts are what turned a good diabetes drug into a cultural event: mid-teens percentage weight loss in STEP-1, then a cardiovascular-event reduction in SELECT that pointed past the scale. Semaglutide proved how far one well-delivered incretin note could go — which is exactly what set the field asking whether a second note (tirzepatide) or a third (retatrutide) could go further still. The empty GIP and glucagon slots in the figure above are the sequel the co-agonists were written to answer.",
     ],
@@ -264,7 +264,7 @@ const BASE: Hormone[] = [
     narrative: [
       "Where exenatide borrowed its durability from a lizard, liraglutide built its own from chemistry. The molecule is nearly native GLP-1 — about 97% sequence identity, a single amino-acid swap — with a C16 fatty-acid chain grafted on. The chain does two jobs at once: it latches the peptide onto circulating albumin, sheltering it from the kidney, and it makes the peptides self-associate into slow-dissolving heaps at the injection site. Together those tricks stretch a two-minute hormone into a thirteen-hour drug — once-daily dosing from a molecule that still looks, to the receptor, like the hormone itself.",
       "As Victoza in 2010 it was the first human-sequence GLP-1 analog, and for years it set the bar: better glucose control than anything before it, then a cardiovascular-outcome win in LEADER that first proved the class could protect the heart, not just the pancreas. As Saxenda it became the first GLP-1 approved for weight management — at a higher daily dose, in a population that had never had a pharmacological answer worth the name.",
-      "Its position now is the pioneer left holding the middle. Semaglutide kept liraglutide's human-sequence playbook and swapped the C16 chain for a C18 plus a DPP-4-shielding substitution, stretching thirteen hours into a week. The daily pen was beaten by its own student. But liraglutide remains the proof of concept for everything after: that you could keep the native hormone's face, change only its lifespan, and turn two minutes of biology into a decade of medicine.",
+      "Its position now is the pioneer left holding the middle. Semaglutide kept liraglutide's human-sequence playbook and swapped the C16 chain for a C18 plus a DPP-4-shielding substitution, stretching thirteen hours into a week. The daily pen was beaten by its own student. But liraglutide remains the proof of concept for everything after: that a chemist could keep the native hormone's face, change only its lifespan, and turn two minutes of biology into a decade of medicine.",
     ],
     questions: [
       "How does liraglutide's half-life compare to native GLP-1 and to weekly analogs?",
@@ -331,7 +331,7 @@ const BASE: Hormone[] = [
     ],
     narrative: [
       "Metabolic peptides started as a single note. A GLP-1 agonist activates one receptor; tirzepatide added a second, the GIP receptor, from one molecule. Retatrutide adds a third — the glucagon receptor — turning the chord into a triad. All three signals travel on one acylated peptide, engineered like its predecessors to resist the enzymes that clear the native hormones in minutes so a weekly dose can hold.",
-      "The third note is the interesting one. Glucagon on its own raises blood glucose — the opposite of what a diabetes drug wants — but it also spends energy, nudging the body's resting burn upward, and pushes the liver to oxidize its own stored fat. The design bet is that the GLP-1 and GIP arms supply enough glucose-dependent insulin to hold blood sugar in check while the glucagon arm quietly turns up expenditure. Balance the three and you recruit weight loss from both sides of the ledger: less taken in, more spent. The ledger's second column is where the clearest proof sits — in a phase 2 substudy the top dose cut liver fat by more than four-fifths in 24 weeks, emptying the organ faster than any scale reading could show.",
+      "The third note is the interesting one. Glucagon on its own raises blood glucose — the opposite of what a diabetes drug wants — but it also spends energy, nudging the body's resting burn upward, and pushes the liver to oxidize its own stored fat. The design bet is that the GLP-1 and GIP arms supply enough glucose-dependent insulin to hold blood sugar in check while the glucagon arm quietly turns up expenditure. Together the three recruit weight loss from both sides of the ledger: less taken in, more spent. The ledger's second column is where the clearest proof sits — in a phase 2 substudy the top dose cut liver fat by more than four-fifths in 24 weeks, emptying the organ faster than any scale reading could show.",
       "The phase 2 lead held at phase 3 scale, with a caveat the headlines skip. In the published obesity trial, people assigned 12 mg lost 25.0% of body weight at 80 weeks against 3.9% on placebo — the analysis that counts everyone, not only those who stayed on the drug. The sponsor's on-treatment figure is larger, and diabetes and knee-pain trials have published too. Lilly has said it plans a U.S. filing in early 2027. That is not an approval, and it is not a head-to-head against tirzepatide. Retatrutide is no longer a wager that phase 3 might fail to show weight loss. It is a wager that a filing becomes a medicine, and that the third receptor — not just a stronger incretin — is what the extra loss is made of.",
     ],
     questions: [
@@ -369,7 +369,7 @@ const BASE: Hormone[] = [
     ],
     narrative: [
       "Survodutide is the co-agonist that made a different bet. Tirzepatide reads two receptors, GLP-1 and GIP; retatrutide reads three, adding glucagon. Survodutide drops GIP entirely and pairs GLP-1 with glucagon alone — two notes, but not the two everyone else plays. The whole molecule is a wager that the glucagon receptor, not the second incretin, is the arm worth adding to GLP-1.",
-      "The reason is the liver. Glucagon on its own is a diabetes drug's enemy — it raises blood glucose — but it also turns up the body's resting burn and, crucially, pushes the liver to oxidize its own stored fat. Balance it against a GLP-1 arm strong enough to keep glucose in line and you get a molecule pointed at hepatic fat as much as body weight. That is why survodutide's most striking result is not its weight-loss number — 14.9% at 4.8 mg on the planned-treatment analysis, with a ~19% actual-treatment figure from the same trial — but its MASH data: in phase 2 the great majority of participants cleared steatohepatitis without their fibrosis worsening, a class-leading liver signal that earned an FDA Breakthrough Therapy tag. The cost of the glucagon arm is the thing to respect — it can nudge glucose and heart rate the wrong way, which is exactly why the dose is titrated slowly rather than started where it lands.",
+      "The reason is the liver. Glucagon on its own is a diabetes drug's enemy — it raises blood glucose — but it also turns up the body's resting burn and, crucially, pushes the liver to oxidize its own stored fat. Paired with a GLP-1 arm strong enough to keep glucose in line, it becomes a molecule pointed at hepatic fat as much as body weight. That is why survodutide's most striking result is not its weight-loss number — 14.9% at 4.8 mg on the planned-treatment analysis, with a ~19% actual-treatment figure from the same trial — but its MASH data: in phase 2 the great majority of participants cleared steatohepatitis without their fibrosis worsening, a class-leading liver signal that earned an FDA Breakthrough Therapy tag. The cost of the glucagon arm is the thing to respect — it can nudge glucose and heart rate the wrong way, which is exactly why the dose is titrated slowly rather than started where it lands.",
       "For the near-future marketplace the honest read is the same one this site keeps returning to: cataloged is not the same as proven. Survodutide is arriving on the grey market ahead of its phase 3 verdict, so a buyer is reaching a molecule whose obesity and MASH promise rests on phase 2 and whose long-horizon safety simply has not been measured — on top of the usual unknowns of an unapproved, self-sourced peptide (identity, purity, and dose). Bullish on the biology, sceptical on the page. What is reachable this month is real information; it is not the same information as what works.",
     ],
     questions: [
@@ -532,7 +532,7 @@ const BASE: Hormone[] = [
     ],
     narrative: [
       "CagriSema proved the GLP-1-plus-amylin bet with two molecules in two pens. Amycretin asks the obvious next question: why two? It is a single peptide engineered to agonize both the GLP-1 receptor and the amylin receptors — the same two satiety pathways cagrilintide and semaglutide play separately, collapsed into one molecule. If the stack works as a combination, the argument runs, it should work unimolecular, with one injection, one pharmacokinetic profile, one manufacturing line.",
-      "The ambition does not stop at the syringe. Amycretin is being developed in both subcutaneous and oral forms — the oral version riding the absorption-enhancer playbook that made Rybelsus possible, the injectable aiming for weekly dosing. A dual agonist you could take as a daily pill would sit at the far end of the convenience spectrum from where this class began: a twice-daily injection derived from lizard venom.",
+      "The ambition does not stop at the syringe. Amycretin is being developed in both subcutaneous and oral forms — the oral version riding the absorption-enhancer playbook that made Rybelsus possible, the injectable aiming for weekly dosing. A dual agonist in a daily pill would sit at the far end of the convenience spectrum from where this class began: a twice-daily injection derived from lizard venom.",
       "What exists so far is early. First-in-human and phase 1b/2a data have shown the class-typical weight-loss trajectory and a tolerability profile consistent with the GLP-1 family, but the sample sizes are small and the follow-up short. Amycretin is a promising sketch of where unimolecular multi-agonism goes next — not yet the evidence that it gets there.",
     ],
     questions: [
@@ -2220,7 +2220,7 @@ const THREADS: Record<string, string> = {
   retatrutide:
     "Three receptors from one chain. The open question on this frontier is no longer whether signals can be combined, but how many.",
   survodutide:
-    "Not more receptors, but a different pair — GLP-1 and glucagon — chosen so the second note is aimed at the liver. Which signals you combine turns out to matter as much as how many.",
+    "Not more receptors, but a different pair — GLP-1 and glucagon — chosen so the second note is aimed at the liver. Which signals the molecule combines matters as much as how many it carries.",
   brenipatide:
     "The same two-receptor sentence tirzepatide speaks, pointed at the brain instead of the scale — a gut signal being read for what it might say about craving.",
   pramlintide:
@@ -2248,7 +2248,7 @@ const THREADS: Record<string, string> = {
   ghrh:
     "One rung up the axis — the signal that asks for a signal, and the point at which the pituitary reveals itself as a relay rather than a source.",
   ghrelin:
-    "The only well-established hormone that makes you hungry rather than full — the counterweight that keeps appetite a balance.",
+    "The only well-established hormone that stimulates hunger rather than fullness — the counterweight that keeps appetite a balance.",
   somatostatin:
     "The system's brake. A growth axis with no off-switch would not be a physiology; it would be a tumour.",
   octreotide:
@@ -2296,7 +2296,7 @@ const THREADS: Record<string, string> = {
 
   // ── Gut & appetite ──
   pyy:
-    "Secreted in proportion to how much you ate, not merely that you ate — the gut reports quantity, and the brain reads it as fullness.",
+    "Secreted in proportion to the size of a meal, not merely its arrival — the gut reports quantity, and the brain reads it as fullness.",
   cck:
     "One signal coordinating gallbladder, pancreas, and appetite at once. Economy, not specialisation, is the organising principle here.",
   secretin:
