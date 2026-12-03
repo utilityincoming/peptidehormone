@@ -1598,7 +1598,7 @@ const BASE: Hormone[] = [
     facts: [
       "TB-500 is derived from thymosin β4 but is not identical to the full endogenous peptide.",
       "Its claims lean on thymosin β4 biology; direct human evidence for TB-500 is limited.",
-      "It is a 'research peptide' product — read the evidence honestly.",
+      "AminoClub’s lot TB0002 names thymosin β4 without specifying the seven-residue sequence. Peptira’s lot TB5-10-006 identifies thymosin β4 by LC-MS. Neither report establishes Ac-LKKTETQ.",
     ],
     questions: [
       "How does TB-500 relate to endogenous thymosin β4?",
