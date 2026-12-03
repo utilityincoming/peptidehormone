@@ -170,7 +170,8 @@ export function supplierNote(h: Hormone) {
   const heading = supplier.key === "aminoclub" && aminoReportHeadings[h.slug];
   if (heading) {
     url.pathname = "/us/coa";
-    url.hash = `:~:text=${encodeURIComponent(heading)}`;
+    // Hyphens are delimiters in text fragments, including inside compound names.
+    url.hash = `:~:text=${encodeURIComponent(heading).replaceAll("-", "%2D")}`;
   }
   url.searchParams.set("utm_content", `supplier-${h.slug}`);
   return { ...note, href: url.href };

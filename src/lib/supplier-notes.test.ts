@@ -17,7 +17,7 @@ test("each sourced monograph in scope has one attributed molecule-specific link"
     assert.equal(url.origin, vendor.base);
     if (url.pathname === "/us/coa") {
       assert.equal(vendor.key, "aminoclub");
-      assert.match(url.hash, /^#:~:text=.+$/);
+      assert.match(url.hash, /^#:~:text=[^-]+$/);
     } else {
       assert.equal(url.pathname, vendor.products[hormone.slug]);
     }
