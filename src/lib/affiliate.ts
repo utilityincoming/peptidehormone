@@ -84,7 +84,7 @@ const AMINOCLUB = vendor({
   ref: "utm_source=affiliate_marketing&code=AMERICANPEPTIDE",
   code: "AMERICANPEPTIDE",
   blurb: "a research-use-only supplier with provenance you can reason about",
-  gate: "a 21+ researcher attestation, then you land on the product",
+  gate: "an age and researcher check (21+)",
   coa: "states an ISO 17025 third-party COA per product (purity, identity, sterility, heavy metals)",
   shipping: "orders processed in 0–2 business days; free US shipping over $100",
   products: {
@@ -123,7 +123,7 @@ const PEPTIRA = vendor({
   base: "https://peptira.com",
   ref: "",
   blurb: "a research-use-only supplier that states a third-party COA on every batch",
-  gate: "a sign-in wall before pricing and the shelf",
+  gate: "a research account sign-in",
   coa: "states third-party testing with a COA on every batch",
   shipping: "states same-day fulfillment and 2-day shipping on all orders",
   // Paths checked against peptira.com/sitemap.xml on 2026-11-19. Blends, raws,
