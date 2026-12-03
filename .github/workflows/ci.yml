@@ -1,6 +1,6 @@
 name: CI
 
-# Type check, lint and unit tests on every PR and push to main.
+# Verify source checks and production browser journeys on PRs and pushes to main.
 on:
   pull_request:
   push:
@@ -22,3 +22,12 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: test-results/**/*.png
+          if-no-files-found: ignore

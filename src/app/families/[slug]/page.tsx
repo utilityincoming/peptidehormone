@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { getHormone, hormonesByFamily, type Hormone } from "@/lib/hormones";
+import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { insightsForFamily } from "@/lib/insights";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -62,15 +63,15 @@ export default async function FamilyHub({
 
   const others = FAMILIES.filter((f) => f.slug !== family.slug);
   const famHormones = hormonesByFamily(family.slug);
+  const comparisons = uniqueComparePairs().filter((pair) => pair.some((slug) => getHormone(slug)?.family === family.slug));
   const analogs = famHormones.filter((x) => x.type === "analog");
   const deepDives = insightsForFamily(family.slug);
   const readingGroups = new Map<string, typeof deepDives>();
   for (const essay of deepDives) {
-    const subject = essay.hormones?.[0];
-    const heading = (subject && getHormone(subject)?.name) || "Family overview";
-    const entries = readingGroups.get(heading);
+    const key = essay.hormones?.[0] ?? "";
+    const entries = readingGroups.get(key);
     if (entries) entries.push(essay);
-    else readingGroups.set(heading, [essay]);
+    else readingGroups.set(key, [essay]);
   }
 
   return (
@@ -186,22 +187,33 @@ export default async function FamilyHub({
                   Long-form articles on how these molecules actually work — mechanism,
                   evidence, and the state of the science.
                 </p>
-                <div className="mt-6 space-y-5">
-                  {Array.from(readingGroups, ([subject, entries]) => (
-                    <div key={subject}>
-                      <h3 className="border-b border-ink/15 pb-2 text-sm font-semibold text-secondary">{subject}</h3>
-                      <ul className="divide-y divide-ink/10">
-                        {entries.map((essay) => (
-                          <li key={essay.slug}>
-                            <Link href={`/insights/${essay.slug}`} className="group grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
-                              <span className="font-medium text-ink group-hover:text-accent">{essay.title}</span>
-                              <span className="text-xs leading-6 tabular-nums text-muted">{essay.readingMinutes} min read</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                <div className="mt-6 grid items-start gap-3">
+                  {Array.from(readingGroups, ([subject, entries], index) => {
+                    const molecule = getHormone(subject);
+                    return (
+                      <details key={subject} open={index === 0} className="reference-card bg-surface">
+                        <summary className="cursor-pointer px-4 py-3 font-display font-semibold">
+                          {molecule?.name ?? "Family overview"}
+                          <span className="ml-2 text-xs font-normal text-muted">{entries.length} {entries.length === 1 ? "essay" : "essays"}</span>
+                          {molecule && (
+                            <span className="mt-2 block w-fit rounded-sm bg-panel px-2 py-1 font-sans text-xs font-normal text-secondary">
+                              {molecule.receptor}
+                            </span>
+                          )}
+                        </summary>
+                        <ul className="divide-y divide-ink/10 border-t border-ink/10">
+                          {entries.map((essay) => (
+                            <li key={essay.slug}>
+                              <Link href={`/insights/${essay.slug}`} className="group grid gap-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+                                <span className="font-medium group-hover:text-accent">{essay.title}</span>
+                                <span className="text-xs leading-6 tabular-nums text-muted">{essay.readingMinutes} min read</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -233,7 +245,7 @@ export default async function FamilyHub({
                     <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-surface p-5 transition-colors hover:bg-panel">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-base font-semibold">{a.name}</span>
-                        <span className="font-mono text-[10px] uppercase tracking-wide text-ink/40">{a.evidence}</span>
+                        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(a.evidence ?? "Established")}`}>{a.evidence ?? "Established"}</span>
                       </div>
                       <p className="mt-1.5 text-sm leading-6 text-ink/60">{a.summary}</p>
                     </Link>
@@ -244,7 +256,25 @@ export default async function FamilyHub({
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="space-y-8">
+          <aside className="min-w-0 space-y-8">
+            <section className="reference-card p-5">
+              <h2 className="font-display text-lg font-semibold">Comparisons &amp; tools</h2>
+              <Link href="/tools/half-life" className="mt-3 block text-sm text-accent hover:underline">Half-life calculator</Link>
+              {comparisons.length > 0 && (
+                <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
+                  <summary className="cursor-pointer font-medium">Family comparisons ({comparisons.length})</summary>
+                  <ul className="mt-2 divide-y divide-ink/10">
+                    {comparisons.map(([a, b]) => (
+                      <li key={comparePairPath(a, b)}>
+                        <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
+                          {getHormone(a)?.name} vs {getHormone(b)?.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </section>
             <div className="reference-card bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Ask the research agent</h3>
               <p className="mt-2 text-sm leading-6 text-ink/55">

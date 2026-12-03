@@ -31,11 +31,19 @@ export function Wordmark({ className = "" }: { className?: string }) {
     <Link href="/" className={`flex items-center gap-2.5 ${className}`}>
       <PeptideMark className="h-6 w-6 text-accent" />
       <span className="font-display text-[15px] font-semibold tracking-tight">
-        Peptide<span className="text-muted">Hormone</span>
+        Peptide <span className="text-muted">Hormone</span>
       </span>
     </Link>
   );
 }
+
+const PRIMARY_LINKS = [
+  { href: "/catalog", label: "Catalog" },
+  { href: "/insights", label: "Insights" },
+  { href: "/compare", label: "Compare" },
+  { href: "/tools", label: "Tools" },
+  { href: "/available", label: "Availability" },
+];
 
 export function SiteHeader() {
   return (
@@ -44,12 +52,7 @@ export function SiteHeader() {
         <Wordmark />
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
           <nav aria-label="Site" className="hidden items-center gap-6 text-sm text-secondary lg:flex lg:gap-8">
-            {[
-              { href: "/catalog", label: "Catalog" },
-              { href: "/insights", label: "Insights" },
-              { href: "/tools", label: "Tools" },
-              { href: "/available", label: "Availability" },
-            ].map(({ href, label }) => (
+            {PRIMARY_LINKS.map(({ href, label }) => (
               <SectionNavLink
                 key={href}
                 href={href}
@@ -62,7 +65,7 @@ export function SiteHeader() {
           <div className="lg:border-l lg:border-ink/10 lg:pl-5">
             <SearchDialog />
           </div>
-          <MobileNav />
+          <MobileNav primaryLinks={PRIMARY_LINKS} />
         </div>
       </Container>
     </header>

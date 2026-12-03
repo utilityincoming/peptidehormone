@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
-import { SignalToolArtwork, ToolPreview, type ToolPreviewKind } from "@/components/home";
+import { SignalToolArtwork, ToolPreview } from "@/components/home";
 import { collectionLd } from "@/lib/jsonld";
+import { TOOLS } from "@/lib/tools";
 
 const DESCRIPTION =
   "Explore free peptide research tools for modeling half-life, comparing hormone analogs, and reviewing research timelines.";
@@ -13,44 +14,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools" },
   description: DESCRIPTION,
 };
-
-const TOOLS: {
-  href: string;
-  name: string;
-  blurb: string;
-  tag: string;
-  accent: string;
-  preview: ToolPreviewKind;
-  action: string;
-}[] = [
-  {
-    href: "/tools/half-life",
-    name: "Half-life & dosing calculator",
-    blurb: "Model elimination from a half-life and dose interval, and watch repeated doses accumulate. An estimate of concentration over time — not of how long an effect lasts.",
-    tag: "Pharmacokinetics",
-    accent: "text-accent",
-    preview: "half-life",
-    action: "Model half-life",
-  },
-  {
-    href: "/tools/compare",
-    name: "Analog comparison",
-    blurb: "Put a native hormone beside the analogs engineered from it — receptor, half-life, molecular weight, and evidence tier on one axis.",
-    tag: "Structure–activity",
-    accent: "text-accent-teal",
-    preview: "compare",
-    action: "Compare analogs",
-  },
-  {
-    href: "/tools/cycle-planner",
-    name: "Cycle planner",
-    blurb: "Lay a research timeline beside each compound’s receptor, half-life evidence, and reference range. A reading aid, not a recommendation.",
-    tag: "Research timelines",
-    accent: "text-accent-amber",
-    preview: "cycle",
-    action: "Open cycle planner",
-  },
-];
 
 // Questions a reader (or an answer engine) asks before opening a tool. Rendered
 // visibly below the grid AND emitted as FAQPage structured data from the same

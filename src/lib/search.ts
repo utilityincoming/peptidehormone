@@ -5,6 +5,7 @@
 // client command palette (SearchDialog) and the server-rendered /search page,
 // so results are identical whether or not JavaScript runs.
 
+import { TOOLS } from "@/lib/tools";
 import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
 import { FAMILIES, getFamily } from "@/lib/families";
@@ -33,24 +34,6 @@ export interface SearchRecord {
    */
   weight: number;
 }
-
-const TOOLS: { title: string; subtitle: string; href: string }[] = [
-  {
-    title: "Half-life & dosing calculator",
-    subtitle: "Model peptide clearance and steady-state from half-life and dose interval.",
-    href: "/tools/half-life",
-  },
-  {
-    title: "Analog comparison",
-    subtitle: "Put two analogs side by side on structure, kinetics, and evidence.",
-    href: "/tools/compare",
-  },
-  {
-    title: "Cycle planner",
-    subtitle: "Sketch a research cycle and visualise dose timing across weeks.",
-    href: "/tools/cycle-planner",
-  },
-];
 
 const STATIC_PAGES: { title: string; subtitle: string; href: string }[] = [
   { title: "Catalog", subtitle: "Every molecule, filterable by family and evidence tier.", href: "/catalog" },
@@ -151,8 +134,8 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
     records.push({
       id: `tool:${t.href}`,
       kind: "Tool",
-      title: t.title,
-      subtitle: t.subtitle,
+      title: t.name,
+      subtitle: truncate(t.blurb),
       href: t.href,
       keywords: "tool calculator",
       weight: 3,

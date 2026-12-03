@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { getHormone } from "@/lib/hormones";
 import { getFamily } from "@/lib/families";
-import { sourcedSlugs, vendorsFor, isPrimaryVendor, SOURCING_STANDARD, productUrl } from "@/lib/affiliate";
+import { sourcedSlugs, vendorsFor, SOURCING_STANDARD, productUrl } from "@/lib/affiliate";
 import { AffiliateLink } from "@/components/AffiliateLink";
 import { CTA_PILL, Disclosure } from "@/components/Sourcing";
 
@@ -122,12 +122,12 @@ export default function AvailablePage() {
                             {h.name}
                             {h.abbr && <span className="text-ink/40"> · {h.abbr}</span>}
                           </Link>
-                          {carriers.map((v) => (
+                          {carriers.map((v, index) => (
                             <Link
                               key={v.key}
                               href={`/available/${v.key}`}
                               className={
-                                isPrimaryVendor(v)
+                                index === 0
                                   ? "shrink-0 rounded-full border border-accent-teal/40 bg-accent-teal/10 px-2 py-0.5 text-[11px] font-medium text-accent-teal hover:bg-accent-teal/20"
                                   : "shrink-0 rounded-full border border-ink/10 px-2 py-0.5 text-[11px] font-medium text-ink/40 hover:text-ink/60"
                               }
@@ -143,28 +143,16 @@ export default function AvailablePage() {
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-                        {carriers.filter(isPrimaryVendor).map((v) => (
+                        {carriers.map((v, index) => (
                           <AffiliateLink
                             key={v.key}
                             href={productUrl(v, h.slug)}
                             vendor={v.key}
                             slug={h.slug}
                             surface="available"
-                            className={`${CTA_PILL} shrink-0`}
+                            className={index === 0 ? CTA_PILL : "text-xs text-muted underline underline-offset-2 hover:text-accent"}
                           >
-                            Get {h.abbr ?? h.name} at {v.name} <span aria-hidden>→</span>
-                          </AffiliateLink>
-                        ))}
-                        {carriers.filter((v) => !isPrimaryVendor(v)).map((v) => (
-                          <AffiliateLink
-                            key={v.key}
-                            href={productUrl(v, h.slug)}
-                            vendor={v.key}
-                            slug={h.slug}
-                            surface="available"
-                            className="text-xs text-ink/45 underline decoration-ink/15 underline-offset-2 hover:text-accent"
-                          >
-                            Also at {v.name}
+                            {index === 0 ? <>Get {h.abbr ?? h.name} at {v.name} <span aria-hidden>→</span></> : <>Also at {v.name}</>}
                           </AffiliateLink>
                         ))}
                       </div>

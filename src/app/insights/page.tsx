@@ -46,9 +46,12 @@ export default async function InsightsIndex() {
                 Research essays on peptide hormones, their receptors, and how they signal.
               </p>
             </div>
-            <p className="mt-3 text-sm text-secondary">
-              {referenceCounts.essays} essays <span aria-hidden>·</span> {referenceCounts.families} signaling families <span aria-hidden>·</span>{" "}
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
+              <span>{referenceCounts.essays} essays</span>
+              <span>{referenceCounts.families} signaling families</span>
               <Link href="/catalog" className="underline underline-offset-2">{referenceCounts.molecules} catalog molecules</Link>
+              <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparisons</Link>
+              <Link href="/tools" className="underline underline-offset-2">{referenceCounts.tools} tools</Link>
             </p>
           </Container>
         </section>

@@ -17,7 +17,8 @@
     "check:pass": "node scripts/check-pass-config.mjs",
     "structure:build": "node scripts/build-structure-figure.mjs",
     "check:structure": "node scripts/build-structure-figure.mjs --check",
-    "indexnow:ping": "node scripts/ping-indexnow.mjs"
+    "indexnow:ping": "node scripts/ping-indexnow.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -33,6 +34,7 @@
     "braces": "3.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
