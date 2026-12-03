@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HORMONES, getHormone, hormonesByFamily, halfLifeForLink, hormoneFaq } from "@/lib/hormones";
 import { hormoneMetaTitle, hormoneMetaDescription, aliasesFor } from "@/lib/aliases";
-import { comparePairPath } from "@/lib/compare";
+import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { referencesFor } from "@/lib/references";
 import { getFamily } from "@/lib/families";
 import { insightsForHormone } from "@/lib/insights";
@@ -81,6 +81,7 @@ export default async function HormonePage({
     ? [lineageRoot, ...HORMONES.filter((x) => x.parent === lineageRoot).map((x) => x.slug)]
     : [];
 
+  const comparisons = uniqueComparePairs().filter((pair) => pair.includes(h.slug));
   const references = referencesFor(h.slug);
   const extRefs = externalRefs(h.slug);
   const faqs = hormoneFaq(h);
@@ -165,14 +166,6 @@ export default async function HormonePage({
                       {parent.name}
                     </Link>
                   </span>
-                )}
-                {parent && (
-                  <Link
-                    href={`/compare/${comparePairPath(parent.slug, h.slug)}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/70 transition-colors hover:border-accent/50 hover:text-accent"
-                  >
-                    Compare with {parent.abbr ?? parent.name} <span aria-hidden>→</span>
-                  </Link>
                 )}
                 {lineageSlugs.length > 1 && (
                   <Link
@@ -508,7 +501,23 @@ export default async function HormonePage({
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="space-y-8">
+          <aside className="min-w-0 space-y-8">
+            <section className="reference-card p-5">
+              <h2 className="font-display text-lg font-semibold">Compare {h.abbr ?? h.name}</h2>
+              <ul className="mt-2 divide-y divide-ink/10 text-sm">
+                {comparisons.map(([a, b]) => {
+                  const other = getHormone(a === h.slug ? b : a);
+                  return (
+                    <li key={comparePairPath(a, b)}>
+                      <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
+                        {h.abbr ?? h.name} vs {other?.abbr ?? other?.name}
+                      </Link>
+                    </li>
+                  );
+                })}
+                <li><Link href={`/tools/compare?ids=${h.slug}`} className="block py-2 text-accent hover:underline">Choose a comparison molecule</Link></li>
+              </ul>
+            </section>
             {!note && <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />}
 
             {deepDives.length > 0 && (

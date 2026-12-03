@@ -40,7 +40,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
   const validInitial = (initialSlugs ?? []).filter((s) => getHormone(s)).slice(0, MAX);
   const defaultLineage = LINEAGES[0]?.slugs.slice(0, MAX) ?? [];
   const [slugs, setSlugs] = useState<string[]>(
-    validInitial.length >= 2 ? validInitial : defaultLineage,
+    validInitial.length > 0 ? validInitial : defaultLineage,
   );
 
   const selected = slugs.map((s) => getHormone(s)).filter(Boolean) as Hormone[];
@@ -208,7 +208,9 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
       {/* Comparison table */}
       {selected.length < 2 ? (
         <div className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
-          Pick a lineage above, or add at least two molecules to compare.
+          {selected.length === 1
+            ? `${selected[0].abbr ?? selected[0].name} selected. Add a second molecule to compare.`
+            : "Pick a lineage above, or add two molecules to compare."}
         </div>
       ) : (
         <div className="overflow-x-auto reference-card">

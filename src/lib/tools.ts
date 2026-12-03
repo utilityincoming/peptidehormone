@@ -1,0 +1,39 @@
+import type { ToolPreviewKind } from "@/components/home";
+
+export const TOOLS: {
+  href: string;
+  name: string;
+  blurb: string;
+  tag: string;
+  accent: string;
+  preview: ToolPreviewKind;
+  action: string;
+}[] = [
+  {
+    href: "/tools/half-life",
+    name: "Half-life & dosing calculator",
+    blurb: "Model elimination from a half-life and dose interval, and watch repeated doses accumulate. An estimate of concentration over time — not of how long an effect lasts.",
+    tag: "Pharmacokinetics",
+    accent: "text-accent",
+    preview: "half-life",
+    action: "Model half-life",
+  },
+  {
+    href: "/tools/compare",
+    name: "Analog comparison",
+    blurb: "Put a native hormone beside the analogs engineered from it — receptor, half-life, molecular weight, and evidence tier on one axis.",
+    tag: "Structure–activity",
+    accent: "text-accent-teal",
+    preview: "compare",
+    action: "Compare analogs",
+  },
+  {
+    href: "/tools/cycle-planner",
+    name: "Cycle planner",
+    blurb: "Lay a research timeline beside each compound’s receptor, half-life evidence, and reference range. A reading aid, not a recommendation.",
+    tag: "Research timelines",
+    accent: "text-accent-amber",
+    preview: "cycle",
+    action: "Open cycle planner",
+  },
+];

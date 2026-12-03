@@ -47,7 +47,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
     {
       label: "Evidence",
       render: (h) => (
-        <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}>
+        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}>
           {h.evidence ?? "Established"}
         </span>
       ),
@@ -138,7 +138,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-t border-ink/[0.06]">
-              <th className="sticky left-0 z-10 bg-surface p-4 align-top text-xs font-medium uppercase tracking-wide text-ink/40">
+              <th className="sticky left-0 z-10 bg-surface p-4 align-top text-xs font-medium uppercase tracking-wide text-muted">
                 {row.label}
               </th>
               {hormones.map((h) => (

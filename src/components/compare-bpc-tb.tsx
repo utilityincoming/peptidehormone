@@ -68,7 +68,7 @@ export function BpcTbComparison() {
             The evidence badge above describes the predominantly preclinical repair evidence; it does <Em>not</Em> mean that no human BPC-157 reports exist. Study design and outcome matter more than the badge.
           </P>
           <div className="space-y-5">
-            <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
+            <div className="reference-card bg-panel/30 p-5">
               <h3 className="font-display text-lg font-semibold">BPC-157: a small knee-pain signal, not proof of tissue repair</h3>
               <P>
                 In <Source id="knee">Lee and Padgett’s 2021 retrospective report</Source>, 16 of 17 patients were reached by telephone. Twelve had received BPC-157 alone; four had received BPC-157 plus a product described as TB4. Eleven of the twelve in the BPC-157-only group and three of the four in the combination group reported significant pain improvement.
@@ -77,13 +77,13 @@ export function BpcTbComparison() {
                 There was no randomized assignment, placebo group, or standardized functional outcome instrument. Diagnoses and follow-up varied. Pain relief was not imaging-confirmed tendon or cartilage regeneration. Natural recovery, other care, expectations, and selection bias cannot be separated from a drug effect. The different response proportions do not establish that either regimen is better.
               </P>
             </div>
-            <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
+            <div className="reference-card bg-panel/30 p-5">
               <h3 className="font-display text-lg font-semibold">BPC-157: two infusion participants cannot establish safety</h3>
               <P>
                 A <Source id="pilot">2025 pilot</Source> followed two adults across a short infusion and laboratory-assessment schedule. Both had previously received intravenous BPC-157. No side effects or measured biomarker changes were reported. That is a limited observation in previously exposed participants, not evidence that repeated use is safe, and not an injury-healing trial.
               </P>
             </div>
-            <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
+            <div className="reference-card bg-panel/30 p-5">
               <h3 className="font-display text-lg font-semibold">TB-500: keep exact-molecule evidence separate</h3>
               <P>
                 In its <Source id="fdaTb">2026 compounding evaluation</Source>, FDA reported finding no clinical studies or human exposure data for the defined TB-500 substances. This is a dated finding from that review, not a claim that a trial could never be registered later. It also is not a finding about every formulation of full-length thymosin β4.

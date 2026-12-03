@@ -4,12 +4,8 @@ import { useEffect, useState } from "react";
 import SectionNavLink from "@/components/SectionNavLink";
 import { usePathname } from "next/navigation";
 
-const LINKS: { href: string; label: string }[] = [
-  { href: "/catalog", label: "Catalog" },
-  { href: "/insights", label: "Insights" },
-  { href: "/tools", label: "Tools & calculators" },
+const MORE_LINKS: { href: string; label: string }[] = [
   { href: "/research", label: "Research agent" },
-  { href: "/available", label: "Availability" },
   { href: "/glossary", label: "Glossary" },
   { href: "/methodology", label: "Methodology" },
 ];
@@ -19,7 +15,7 @@ const LINKS: { href: string; label: string }[] = [
  * nav takes over) that drops a panel under the sticky header. Closes on Escape,
  * on navigation, and when a link is chosen.
  */
-export default function MobileNav() {
+export default function MobileNav({ primaryLinks }: { primaryLinks: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -65,7 +61,7 @@ export default function MobileNav() {
           className="absolute inset-x-0 top-full border-b border-ink/10 bg-surface shadow-lg shadow-ink/15"
         >
           <ul className="mx-auto max-w-6xl px-6 py-3">
-            {LINKS.map((l) => (
+            {[...primaryLinks, ...MORE_LINKS].map((l) => (
               <li key={l.href} className="border-b border-ink/[0.06] last:border-b-0">
                 <SectionNavLink
                   href={l.href}

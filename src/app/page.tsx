@@ -1,3 +1,4 @@
+import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +9,7 @@ import { getHormone, halfLifeForLink } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
-import { SignalToolArtwork, shortHalfLife, type ToolPreviewKind } from "@/components/home";
+import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { StructureHero } from "@/components/StructureHero";
 import { SequenceSignalHero } from "@/components/SequenceSignalHero";
@@ -53,52 +54,14 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   },
 ];
 
-// Homepage tools band — a compact echo of the canonical registry in
-// src/app/tools/page.tsx, with shorter blurbs sized for the landing page.
-const HOME_TOOLS: {
-  href: string;
-  tag: string;
-  name: string;
-  blurb: string;
-  accent: string;
-  preview: ToolPreviewKind;
-}[] = [
-  {
-    href: "/tools/half-life",
-    tag: "Pharmacokinetics",
-    name: "Half-life & dosing",
-    blurb:
-      "Model elimination from a half-life and a dose interval. An estimate of concentration, not of how long an effect lasts.",
-    accent: "text-accent",
-    preview: "half-life",
-  },
-  {
-    href: "/tools/compare",
-    tag: "Structure–activity",
-    name: "Analog comparison",
-    blurb:
-      "Put a native hormone beside the analogs engineered from it — receptor, weight, half-life, and evidence tier on one axis.",
-    accent: "text-accent",
-    preview: "compare",
-  },
-  {
-    href: "/tools/cycle-planner",
-    tag: "Protocol planning",
-    name: "Cycle planner",
-    blurb:
-      "Lay out a week-by-week research timeline from a goal. Doses are the monograph figures, not a protocol.",
-    accent: "text-accent",
-    preview: "cycle",
-  },
-];
-
 // At-a-glance coverage — counts driven from the data so they never drift.
 // The page is a server component, so the large HORMONES array stays server-side.
 const STATS: { n: string; label: string }[] = [
   { n: `${referenceCounts.molecules}`, label: "molecules in the catalog" },
   { n: `${referenceCounts.families}`, label: "signaling families" },
   { n: `${referenceCounts.essays}`, label: "essays" },
-  { n: "3", label: "calculators" },
+  { n: `${referenceCounts.comparisons}`, label: "comparisons" },
+  { n: `${referenceCounts.tools}`, label: "tools" },
 ];
 
 // The hero's lineage: native GLP-1 and the three molecules engineered from it,
@@ -325,7 +288,7 @@ export default function Home() {
 
         {/* ── At a glance ── */}
         <section className="border-b border-ink/[0.06]">
-          <Container className="grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-4">
+          <Container className="grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-5">
             {STATS.map((s) => (
               <div key={s.label} className="px-3 text-center">
                 <div className="font-display text-3xl font-semibold text-accent sm:text-4xl">
@@ -571,7 +534,7 @@ export default function Home() {
             </div>
 
             <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
-              {HOME_TOOLS.map((t) => (
+              {TOOLS.map((t) => (
                 <Link
                   key={t.href}
                   href={t.href}

@@ -48,12 +48,12 @@ function SearchTrigger({ onClick, open }: { onClick: () => void; open: boolean }
       aria-label="Search the reference"
       aria-haspopup="dialog"
       aria-expanded={open}
-      title="Search the reference (Ctrl+K or Command+K)"
+      title="Search the reference (⌘K, Ctrl+K, or /)"
       className="inline-flex h-10 items-center gap-2 rounded-sm border border-accent/40 bg-panel px-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:bg-surface-deep aria-expanded:border-accent min-[360px]:px-3 xl:min-w-36"
     >
       <SearchIcon className="h-4 w-4 shrink-0 text-accent" />
       <span className="hidden min-[360px]:inline">Search</span>
-      <kbd aria-hidden className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline">/</kbd>
+      <kbd aria-hidden className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline">⌘K /</kbd>
     </button>
   );
 }

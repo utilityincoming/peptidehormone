@@ -43,7 +43,11 @@ export default function CatalogPage() {
                 source, class, alias, or development code, filter by signaling family, and open any entry for
                 the full reference — identity, mechanism, and the evidence behind it.
               </p>
-              <Link href="/insights" className="mt-3 inline-block text-sm text-secondary underline underline-offset-2">Explore {referenceCounts.essays} essays</Link>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
+                <Link href="/insights" className="underline underline-offset-2">{referenceCounts.essays} essays</Link>
+                <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparisons</Link>
+                <Link href="/tools" className="underline underline-offset-2">{referenceCounts.tools} tools</Link>
+              </div>
               <div className="mt-6">
                 <SourcingLine />
               </div>

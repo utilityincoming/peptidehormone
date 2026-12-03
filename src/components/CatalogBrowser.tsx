@@ -169,7 +169,7 @@ export default function CatalogBrowser() {
               <Link
                 key={h.slug}
                 href={`/hormones/${h.slug}`}
-                className="group flex min-w-0 flex-col bg-surface p-4 sm:p-6 transition-colors hover:bg-panel"
+                className="group flex min-w-0 flex-col bg-surface p-4 sm:p-5 transition-colors hover:bg-panel"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className={`font-mono text-[11px] uppercase tracking-wide ${fam?.accent ?? "text-accent"}`}>
@@ -179,7 +179,7 @@ export default function CatalogBrowser() {
                     {SOURCED_SLUGS.has(h.slug) && (
                       <span
                         title="Reachable at research grade through the network"
-                        className="rounded-full border border-accent-teal/40 bg-accent-teal/10 px-2 py-0.5 text-xs font-medium text-accent-teal"
+                        className="rounded-full border border-ink/15 bg-panel px-2 py-0.5 text-xs font-medium text-secondary"
                       >
                         Reachable
                       </span>
