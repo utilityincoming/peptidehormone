@@ -792,6 +792,71 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 1, kind: "modification", label: "γ-Glu1", detail: "The glutamate links through its side-chain (γ) carboxyl, not the usual α — which is why peptidases can't cleave it." },
     ],
   },
+  {
+    slug: "cagrilintide",
+    form: "Cagrilintide (37 aa)",
+    residues: "KCNTATCATQRLAEFLRHSSNNFGPILPPTNVGSNTP",
+    source: "FDA G-SRS (UNII AO43BIF1U8) and Cayman 41329: N-terminal Lys acylated with γ-Glu–C20 diacid, Cys2–Cys7 disulfide, Pro37 amide",
+    marks: [
+      ...termini(37, "C-terminal proline amide."),
+      { at: 1, kind: "acylation", label: "Lys1", detail: "The N-terminal lysine carries a γ-glutamyl C20 fatty diacid." },
+      { at: [2, 7], kind: "disulfide", label: "Cys2–Cys7", detail: "The amylin-style N-terminal disulfide." },
+    ],
+  },
+  {
+    slug: "survodutide",
+    form: "Survodutide (29 aa)",
+    residues: "HXQGTFTSDYSKYLDERAAKDFIKWLESA",
+    source: "USAN statement (28 Feb 2024): Ac4c at position 2, C18 diacid on Lys24 through a Gly–Ser linker, Ala29 amide",
+    marks: [
+      ...termini(29, "C-terminal alanine amide."),
+      { at: 2, kind: "modification", label: "Ac4c2", detail: "X is 1-aminocyclobutane-1-carboxylic acid, not aminoisobutyric acid." },
+      { at: 24, kind: "acylation", label: "Lys24", detail: "A C18 fatty diacid is attached through a γ-Glu–Gly–Ser–Gly–Ser–Gly–Gly linker." },
+    ],
+  },
+  {
+    slug: "eloralintide",
+    form: "Eloralintide (37 aa)",
+    residues: "XCNTATCATGXLAEXLVRSSNXFGPKLPPTEVGSNTY",
+    source: "USAN statement (31 Jan 2024): γ-Glu1, ornithine 11, α-methylphenylalanine 15, N-methylasparagine 22, methylene thioacetal between positions 2 and 7, C20 diacid on Lys26, Tyr37 amide",
+    marks: [
+      ...termini(37, "C-terminal tyrosine amide."),
+      { at: 1, kind: "modification", label: "γ-Glu1", detail: "X is an N-terminal γ-glutamate, not α-linked glutamic acid." },
+      { at: [2, 7], kind: "modification", label: "Cys2–Cys7", detail: "A methylene thioacetal (S–CH2–S), not a disulfide." },
+      { at: 11, kind: "modification", label: "Orn11", detail: "X is ornithine." },
+      { at: 15, kind: "modification", label: "αMePhe15", detail: "X is α-methylphenylalanine." },
+      { at: 22, kind: "modification", label: "NMeAsn22", detail: "X is N-methylasparagine." },
+      { at: 26, kind: "acylation", label: "Lys26", detail: "A C20 fatty diacid is attached through two γ-glutamates." },
+    ],
+  },
+  {
+    slug: "brenipatide",
+    form: "Brenipatide (39 aa)",
+    residues: "YXEGTFTSDYSIXLDKKAQXEFIEXLIAGGPSSGAPPPS",
+    source: "USAN statement (28 May 2025): D-Tyr1, Aib at 2 and 20, α-methylleucine 13, α-methyltyrosine 25, C20 diacid on Lys17, Ser39 amide",
+    marks: [
+      ...termini(39, "C-terminal serine amide."),
+      { at: 1, kind: "modification", label: "D-Tyr1", detail: "The letter is tyrosine, in the D configuration." },
+      { at: 2, kind: "modification", label: "Aib2", detail: "X is aminoisobutyric acid." },
+      { at: 13, kind: "modification", label: "αMeLeu13", detail: "X is α-methylleucine." },
+      { at: 17, kind: "acylation", label: "Lys17", detail: "A C20 fatty diacid is attached through γ-Glu and two AEEA units." },
+      { at: 20, kind: "modification", label: "Aib20", detail: "X is aminoisobutyric acid." },
+      { at: 25, kind: "modification", label: "αMeTyr25", detail: "X is α-methyltyrosine." },
+    ],
+  },
+  {
+    slug: "amycretin",
+    form: "Amycretin / zenagamtide (68 aa)",
+    residues: "HXEGTFTSDVSSYLEEQAAREFIAWLVRGRKGGGGEASELSTAALGRLSAELHELATLPRTETGSGSP",
+    source: "WHO INN Proposed List 133 spells the GLP-1(7–37) substitutions (Aib2, Glu16, Arg20, Arg28, Lys31), the G4 linker at 32–35, Lys31 acylation, and the 68-amide. The 33-residue amylin-receptor moiety (36–68) is the CAS 3005889-81-3 string that matches that formula; the INN does not print those letters",
+    marks: [
+      ...termini(68, "C-terminal proline amide."),
+      { at: 2, kind: "modification", label: "Aib2", detail: "X is aminoisobutyric acid, in place of Ala8 of GLP-1(7–37)." },
+      { at: 31, kind: "acylation", label: "Lys31", detail: "A C18 fatty diacid is attached through γ-Glu and two AEEA units. This is Lys37 in GLP-1(7–37) numbering." },
+      { at: 32, kind: "modification", label: "Linker 32–35", detail: "Four glycines join the GLP-1 half to the amylin-receptor half." },
+      { at: 36, kind: "modification", label: "Amylin-receptor half", detail: "Residues 36–68 are the disulfide-free amylin-receptor moiety. The INN calls it a 33-peptide and does not spell it." },
+    ],
+  },
 ];
 
 export function sequenceFor(slug: string): PeptideSequence | undefined {
