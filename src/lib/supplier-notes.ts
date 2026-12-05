@@ -148,6 +148,30 @@ const notes: Partial<Record<string, Note>> = {
     check: "Check the mass against the stated no-DAC form of the 29-residue analog.",
     anchor: LABEL,
   },
+  tesamorelin: {
+    bridge: "The labeled use is a daily GHRH analog aimed at visceral fat.",
+    gap: "The approval names one modified chain, and a lot report is what shows whether the vial carries it.",
+    check: "Match the identity result to the 44-residue analog with the hexenoyl group on Tyr1.",
+    anchor: LABEL,
+  },
+  sermorelin: {
+    bridge: "Full growth-hormone release fits in the first 29 residues of GHRH.",
+    gap: "The old approval was withdrawn, so the length of material under the name is a lot question.",
+    check: "Check the assay against the 29-residue GHRH fragment.",
+    anchor: REPORT,
+  },
+  "pt-141": {
+    bridge: "The labeled melanocortin is one cyclic heptapeptide.",
+    gap: "Approval covers that sequence, and the lot report is where a vial is matched to it.",
+    check: "Match the identity result to cyclic bremelanotide.",
+    anchor: BATCH,
+  },
+  "ss-31": {
+    bridge: "The mitochondria-targeting peptide that reached approval is four residues long.",
+    gap: "The label names elamipretide. The lot still has to show that tetrapeptide.",
+    check: "Match the identity result to D-Arg, dimethyltyrosine, Lys, and Phe.",
+    anchor: REPORT,
+  },
 };
 
 // Exact headings on the first page of AminoClub’s public certificate library.
@@ -170,6 +194,9 @@ const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
   glutathione: "Glutathione",
   "igf-1-lr3": "IGF-1 LR3",
   ipamorelin: "Ipamorelin",
+  "pt-141": "PT-141",
+  sermorelin: "Sermorelin",
+  tesamorelin: "Tesamorlin",
   kisspeptin: "Kisspeptin-10",
   kpv: "KPV",
   "mots-c": "MOTS-C",
@@ -182,13 +209,14 @@ const peptiraReports: Readonly<Partial<Record<string, { id: string; title: strin
   "cjc-1295": { id: "coa-121486", title: "CJC-1295 (NoDAC) Vial · 10 mg" },
   oxytocin: { id: "coa-121594", title: "Oxytocin Vial · 2 mg" },
   survodutide: { id: "coa-121454", title: "Survo Vial · 10 mg" },
+  "ss-31": { id: "coa-121631", title: "SS-31 Vial · 10 mg" },
   "thymosin-beta-4": { id: "coa-121659", title: "TB-500 Vial · 10 mg" },
 };
 
 export function supplierNote(h: Hormone) {
   const note = notes[h.slug];
   const supplier = vendorsFor(h.slug)[0];
-  if (!note || !supplier || h.evidence === "Clinical") return;
+  if (!note || !supplier) return;
   const url = new URL(productUrl(supplier, h.slug));
   let destination = [supplier.name, "product page", supplier.gate].filter(Boolean).join(" · ");
   if (supplier.key === "aminoclub") {
