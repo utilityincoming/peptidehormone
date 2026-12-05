@@ -8,7 +8,7 @@ test("each sourced monograph in scope has one attributed molecule-specific link"
   for (const hormone of HORMONES) {
     const [vendor] = vendorsFor(hormone.slug);
     const note = supplierNote(hormone);
-    if (!vendor || hormone.evidence === "Clinical") {
+    if (!vendor) {
       assert.equal(note, undefined, hormone.slug);
       continue;
     }
