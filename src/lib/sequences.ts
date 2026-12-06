@@ -36,6 +36,7 @@ export interface PeptideSequence {
   chains?: SequenceChain[];
   /** Where the string was taken from. */
   source: string;
+  sourceUrl?: string;
   marks: SequenceMark[];
 }
 
@@ -99,7 +100,8 @@ export const SEQUENCES: PeptideSequence[] = [
     slug: "oxytocin",
     form: "Oxytocin",
     residues: "CYIQNCPLG",
-    source: "UniProt P01178",
+    source: "UniProt P01178, mature oxytocin (precursor residues 20–28)",
+    sourceUrl: "https://www.uniprot.org/uniprotkb/P01178/entry#ptm_processing",
     marks: [
       ...termini(9, "C-terminal glycine amide."),
       { at: [1, 6], kind: "disulfide", label: "Cys1–Cys6", detail: "The ring disulfide shared with vasopressin." },
@@ -170,7 +172,8 @@ export const SEQUENCES: PeptideSequence[] = [
       { id: "A", name: "A chain", residues: "GIVEQCCTSICSLYQLENYCN" },
       { id: "B", name: "B chain", residues: "FVNQHLCGSHLVEALYLVCGERGFFYTPKT" },
     ],
-    source: "UniProt P01308",
+    source: "UniProt P01308, mature A chain (precursor residues 90–110) and B chain (25–54)",
+    sourceUrl: "https://www.uniprot.org/uniprotkb/P01308/entry#ptm_processing",
     marks: [
       { chain: "A", at: 1, kind: "terminus", label: "A1", detail: "N-terminus of the A chain." },
       { chain: "A", at: 21, kind: "terminus", label: "A21", detail: "C-terminus of the A chain." },
@@ -848,13 +851,14 @@ export const SEQUENCES: PeptideSequence[] = [
     slug: "amycretin",
     form: "Amycretin / zenagamtide (68 aa)",
     residues: "HXEGTFTSDVSSYLEEQAAREFIAWLVRGRKGGGGEASELSTAALGRLSAELHELATLPRTETGSGSP",
-    source: "WHO INN Proposed List 133 spells the GLP-1(7–37) substitutions (Aib2, Glu16, Arg20, Arg28, Lys31), the G4 linker at 32–35, Lys31 acylation, and the 68-amide. The 33-residue amylin-receptor moiety (36–68) is the CAS 3005889-81-3 string that matches that formula; the INN does not print those letters",
+    source: "WHO Proposed INN List 133, zenagamtide, p. 707 (68-residue sequence, linker and modifications)",
+    sourceUrl: "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl133.pdf#page=257",
     marks: [
       ...termini(68, "C-terminal proline amide."),
       { at: 2, kind: "modification", label: "Aib2", detail: "X is aminoisobutyric acid, in place of Ala8 of GLP-1(7–37)." },
       { at: 31, kind: "acylation", label: "Lys31", detail: "A C18 fatty diacid is attached through γ-Glu and two AEEA units. This is Lys37 in GLP-1(7–37) numbering." },
       { at: 32, kind: "modification", label: "Linker 32–35", detail: "Four glycines join the GLP-1 half to the amylin-receptor half." },
-      { at: 36, kind: "modification", label: "Amylin-receptor half", detail: "Residues 36–68 are the disulfide-free amylin-receptor moiety. The INN calls it a 33-peptide and does not spell it." },
+      { at: 36, kind: "modification", label: "Amylin-receptor half", detail: "Residues 36–68 are the disulfide-free amylin-receptor moiety." },
     ],
   },
   {
