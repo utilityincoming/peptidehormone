@@ -176,7 +176,7 @@ const notes: Partial<Record<string, Note>> = {
 
 // Exact headings on the first page of AminoClub’s public certificate library.
 // The heading stays with the compound as individual lots turn over.
-const aminoReportHeadings: Readonly<Partial<Record<string, string>>> = {
+export const aminoReportHeadings: Readonly<Partial<Record<string, string>>> = {
   "aod-9604": "AOD-9604",
   "ara-290": "ARA-290",
   "bpc-157": "BPC-157",
@@ -187,7 +187,7 @@ const aminoReportHeadings: Readonly<Partial<Record<string, string>>> = {
 };
 
 // These exact card headings are available through the library’s compound search.
-const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
+export const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
   dsip: "DSIP",
   epitalon: "Epithalon",
   "ghk-cu": "GHK-Cu",
@@ -196,7 +196,7 @@ const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
   ipamorelin: "Ipamorelin",
   "pt-141": "PT-141",
   sermorelin: "Sermorelin",
-  tesamorelin: "Tesamorlin",
+  tesamorelin: "Tesamorelin",
   kisspeptin: "Kisspeptin-10",
   kpv: "KPV",
   "mots-c": "MOTS-C",
@@ -205,7 +205,7 @@ const aminoReportSearchTerms: Readonly<Partial<Record<string, string>>> = {
 };
 
 // These anchors identify product rows, which include the current and historical lots.
-const peptiraReports: Readonly<Partial<Record<string, { id: string; title: string }>>> = {
+export const peptiraReports: Readonly<Partial<Record<string, { id: string; title: string }>>> = {
   "cjc-1295": { id: "coa-121486", title: "CJC-1295 (NoDAC) Vial · 10 mg" },
   oxytocin: { id: "coa-121594", title: "Oxytocin Vial · 2 mg" },
   survodutide: { id: "coa-121454", title: "Survo Vial · 10 mg" },
