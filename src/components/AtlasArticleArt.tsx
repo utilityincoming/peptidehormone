@@ -9,7 +9,7 @@ export default function AtlasArticleArt({ className = "" }: { className?: string
         src="/artwork/atlas-article-header.webp"
         alt=""
         width={1440}
-        height={720}
+        height={480}
         className="block size-full object-cover"
       />
     </picture>
