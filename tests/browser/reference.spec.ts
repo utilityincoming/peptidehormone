@@ -87,3 +87,17 @@ test("monographs identify the supplier destination before the report link", asyn
     expect((await block.boundingBox())!.y).toBeGreaterThan(page.viewportSize()!.height);
   }
 });
+
+test("sequence figures cite the records for the displayed molecular form", async ({ page }) => {
+  for (const [slug, label, href] of [
+    ["insulin", "mature A chain", "https://www.uniprot.org/uniprotkb/P01308/entry#ptm_processing"],
+    ["oxytocin", "mature oxytocin", "https://www.uniprot.org/uniprotkb/P01178/entry#ptm_processing"],
+    ["amycretin", "p. 707", "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl133.pdf#page=257"],
+  ]) {
+    await page.goto(`/hormones/${slug}`);
+    const figure = page.locator("figure").filter({ has: page.locator('figcaption', { hasText: "Sequence" }) });
+    const citation = figure.getByRole("link", { name: new RegExp(label) });
+    await expect(citation).toBeVisible();
+    await expect(citation).toHaveAttribute("href", href);
+  }
+});

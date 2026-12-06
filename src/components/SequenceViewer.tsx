@@ -97,7 +97,9 @@ export function SequenceViewer({ slug }: { slug: string }) {
           ))}
       </ul>
       <p className="mt-3 text-xs leading-5 text-ink/40">
-        {seq.source}. One-letter code. Highlighted sites are the modifications this reference tracks, not a full structural map.
+        {seq.sourceUrl ? (
+          <a className="text-accent underline underline-offset-2" href={seq.sourceUrl}>{seq.source}</a>
+        ) : seq.source}. One-letter code. Highlighted sites are the modifications this reference tracks, not a full structural map.
       </p>
     </figure>
   );
