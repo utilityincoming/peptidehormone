@@ -132,7 +132,10 @@ function Palette({ onClose }: { onClose: () => void }) {
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.nativeEvent.isComposing) return;
-      if (e.key === "ArrowDown") {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "ArrowDown") {
         e.preventDefault();
         setActive((i) => Math.min(i + 1, Math.max((results?.length ?? 0) - 1, 0)));
       } else if (e.key === "ArrowUp") {
@@ -145,7 +148,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         else if (query.trim()) go(searchHref(query, type));
       }
     },
-    [active, results, go, query, type],
+    [active, results, go, query, type, close],
   );
 
   // Keep the highlighted row scrolled into view.
@@ -211,7 +214,10 @@ function Palette({ onClose }: { onClose: () => void }) {
         ) : (results?.length ?? 0) === 0 ? (
           <div className="overflow-y-auto wrap-break-word border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
             {matches && matches.counts.all > 0
-              ? <MatchingSearchTypes query={q} selected={type} counts={matches.counts} onSelect={selectType} />
+              ? <MatchingSearchTypes query={q} selected={type} counts={matches.counts} onSelect={next => {
+                  selectType(next);
+                  inputRef.current?.focus();
+                }} />
               : <p role="status">No matches for “{q}”. Try a shorter term or a different spelling.</p>}
           </div>
         ) : (

@@ -51,7 +51,7 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
-          <nav aria-label="Site" className="hidden items-center gap-6 text-sm text-secondary lg:flex lg:gap-8">
+          <nav id="primary-nav" aria-label="Site" className="hidden items-center gap-6 text-sm text-secondary lg:flex lg:gap-8">
             {PRIMARY_LINKS.map(({ href, label }) => (
               <SectionNavLink
                 key={href}

@@ -157,7 +157,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
             <th className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
             {hormones.map((h) => (
               <th key={h.slug} className="min-w-[200px] border-l border-ink/[0.06] bg-surface p-4 align-bottom">
-                <Link href={`/hormones/${h.slug}`} className="group">
+                <Link href={`/hormones/${h.slug}`} className="group block">
                   <div className="font-display text-base font-semibold leading-snug text-ink group-hover:text-accent">
                     {h.name}
                   </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SequenceAnchor } from "./SequenceAnchor";
 import Link from "next/link";
 import { HORMONES, EVIDENCE_TIERS } from "@/lib/hormones";
@@ -31,6 +31,7 @@ const receptorOptions = comparedReceptors(HORMONES.map(h => h.receptorActions))
 const catalogTargets = new Map(HORMONES.map(h => [h.slug, comparedReceptors([h.receptorActions])]));
 
 export default function CatalogBrowser() {
+  const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState<string>("all");
   const [evidence, setEvidence] = useState<string>("all");
@@ -92,6 +93,7 @@ export default function CatalogBrowser() {
       <div className="catalog-controls flex flex-col gap-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="catalog-search"><SearchIcon className="size-5 shrink-0" /><input
+            ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -139,6 +141,7 @@ export default function CatalogBrowser() {
         {(query || sourced || [family, evidence, receptor, action, availability].some(v => v !== "all")) &&
           <button className="text-sm font-medium text-accent underline" onClick={() => {
             setQuery(""); setFamily("all"); setEvidence("all"); setReceptor("all"); setAction("all"); setAvailability("all"); setSourced(false);
+            searchRef.current?.focus();
           }}>Clear filters</button>}
       </div>
 
