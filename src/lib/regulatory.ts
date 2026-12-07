@@ -168,7 +168,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   tirzepatide: {
     status: "approved",
-    basis: "Mounjaro (2022) and Zepbound (2023) approved for type 2 diabetes, obesity and obstructive sleep apnea.",
+    basis: "The FDA approved Mounjaro for type 2 diabetes in 2022 and Zepbound for chronic weight management in 2023. On December 20, 2024, the FDA approved Zepbound for moderate to severe obstructive sleep apnea in adults with obesity.",
   },
   liraglutide: {
     status: "approved",
@@ -214,7 +214,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   // ── Growth & somatotropic ──
   "growth-hormone": {
     status: "approved",
-    basis: "Recombinant somatropin approved since 1985 for growth-hormone deficiency and related indications.",
+    basis: "The FDA approved Protropin (somatrem) in 1985 and Humatrope (somatropin) in 1987 for children with growth hormone deficiency.",
   },
   "igf-1": {
     status: "approved",
@@ -536,6 +536,14 @@ const TRIAL_TERM: Record<string, string> = {
 
 /** Rows whose source is not the default for their status. */
 const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
+  "growth-hormone": {
+    label: "FDA approval record for Humatrope",
+    url: "https://www.accessdata.fda.gov/scripts/purplebooksearch/index.cfm?blaNo=019640&event=productdetails",
+  },
+  tirzepatide: {
+    label: "FDA approval of Zepbound for sleep apnea",
+    url: "https://www.fda.gov/news-events/press-announcements/fda-approves-first-medication-obstructive-sleep-apnea",
+  },
   "ss-31": {
     label: "FDA accelerated approval letter (NDA 215244)",
     url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf",
