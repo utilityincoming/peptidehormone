@@ -294,3 +294,24 @@ body {
   .action-matrix th, .action-matrix td { padding: .7rem .55rem; }
   .matrix-values th { min-width: 7.4rem; max-width: 8rem; }
 }
+
+/* Profile navigation and evidence use the same visual vocabulary as the comparer. */
+.profile-hero { grid-template-columns: minmax(0, 1fr) auto; scroll-margin-top: 6rem; }
+.profile-hero h1 { overflow-wrap: anywhere; }
+.profile-hero h1 small { display: inline-block; margin-left: .6em; font-size: .4em; letter-spacing: 0; color: #c6ddd8; }
+.profile-hero p { max-width: 68ch; }
+.profile-compare { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: .35rem; background: #e3eee5; color: #183631; font-weight: 600; }
+.profile-compare:hover { background: white; }
+.profile-sections { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-top: 1.5rem; border-top: 1px solid var(--card-rule); padding-top: .65rem; }
+.profile-sections a { display: inline-block; padding: .5rem 0; text-decoration: underline; text-underline-offset: .25em; }
+.profile-actions { border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .55rem; background: var(--panel); padding: clamp(1rem, 2.5vw, 1.75rem); }
+.profile-actions h2 { scroll-margin-top: 6rem; }
+.profile-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .55rem 1rem; padding-block: .85rem; border-top: 1px solid var(--card-rule); }
+.profile-target dt { font-weight: 600; }
+.profile-finding, .profile-empty p { font-size: .9rem; line-height: 1.6; color: var(--text-secondary); }
+.profile-finding { grid-column: 1 / -1; }
+.profile-finding a { color: var(--accent-teal); text-decoration: underline; text-underline-offset: .18em; }
+.profile-empty { margin-top: 1rem; }
+@media (max-width: 700px) {
+  .compare-hero.profile-hero { grid-template-columns: 1fr; }
+}
