@@ -9,6 +9,7 @@ export function GlossaryDisclosure({ children }: { children: ReactNode }) {
     function dismiss(event: KeyboardEvent) {
       const wrapper = ref.current;
       if (event.key === "Escape" && wrapper?.matches(":hover, :focus-within")) {
+        wrapper.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
         wrapper.dataset.dismissed = "true";
       }
     }

@@ -43,8 +43,18 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
     };
   }, [open]);
 
+  const links = [...primaryLinks, ...MORE_LINKS];
   return (
     <div className="lg:hidden">
+      <noscript>
+        <style>{".mobile-menu-trigger { display: none; }"}</style>
+        <details>
+          <summary>Menu</summary>
+          <nav aria-label="Site" className="absolute inset-x-0 top-full bg-surface p-4">
+            {links.map(link => <a className="block py-2" key={link.href} href={link.href}>{link.label}</a>)}
+          </nav>
+        </details>
+      </noscript>
       <button
         ref={triggerRef}
         aria-haspopup="dialog"
@@ -53,7 +63,7 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="flex size-10 items-center justify-center rounded-full border border-ink/12 bg-panel/40 text-ink/70 transition-colors hover:border-ink/25 hover:text-ink"
+        className="mobile-menu-trigger flex size-10 items-center justify-center rounded-full border border-ink/12 bg-panel/40 text-ink/70 transition-colors hover:border-ink/25 hover:text-ink"
       >
         <svg
           viewBox="0 0 24 24"
@@ -86,7 +96,7 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
           className="border-b border-ink/10 bg-surface shadow-lg shadow-ink/15"
         >
           <ul className="mx-auto max-w-6xl px-6 py-3">
-            {[...primaryLinks, ...MORE_LINKS].map((l) => (
+            {links.map((l) => (
               <li key={l.href} className="border-b border-ink/[0.06] last:border-b-0">
                 <SectionNavLink
                   href={l.href}

@@ -25,7 +25,7 @@ export default function SearchDialog() {
         !e.metaKey &&
         !e.ctrlKey &&
         !isTypingTarget(e.target);
-      if (cmdK || slash) {
+      if ((cmdK || slash) && !document.querySelector("dialog:modal")) {
         e.preventDefault();
         setOpen(true);
       }

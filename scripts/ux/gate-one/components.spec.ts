@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { inspectRing } from "../focus.mjs";
 import { build } from "esbuild";
 import { PEPTIDES, MAX_PEPTIDES } from "../../../src/lib/cycle-planner";
 
@@ -21,6 +22,8 @@ test("focus rings on paper, dark plates and search inputs", async ({
       await expect(el).toHaveCSS("outline-style", "solid");
       await expect(el).toHaveCSS("outline-width", "3px");
       await expect(el).toHaveCSS("outline-offset", "2px");
+      const measurement = await page.evaluate(inspectRing);
+      expect(measurement?.ratio, route + " " + scheme).toBeGreaterThanOrEqual(3);
     }
   }
 });
@@ -88,6 +91,12 @@ test("glossary target names the term, meets touch size and dismisses with Escape
   expect(box!.width).toBeGreaterThanOrEqual(44);
   expect(box!.height).toBeGreaterThanOrEqual(44);
   await term.press("Escape");
+  await expect(tip).toBeHidden();
+  await expect(term).toBeFocused();
+  await term.press("Tab");
+  await term.hover();
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(tip).toBeHidden();
   await expect(term).toBeFocused();
 });
