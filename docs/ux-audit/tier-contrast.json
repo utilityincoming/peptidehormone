@@ -1,0 +1,114 @@
+[
+  {
+    "theme": "light",
+    "label": "REFERENCE",
+    "normal": 5.06,
+    "protanopia": 4.82,
+    "deuteranopia": 5.24
+  },
+  {
+    "theme": "light",
+    "label": "CLINICAL",
+    "normal": 5.06,
+    "protanopia": 4.82,
+    "deuteranopia": 5.24
+  },
+  {
+    "theme": "light",
+    "label": "PRECLINICAL",
+    "normal": 5.94,
+    "protanopia": 5.81,
+    "deuteranopia": 6.03
+  },
+  {
+    "theme": "light",
+    "label": "THIRD-PARTY",
+    "normal": 5.94,
+    "protanopia": 5.81,
+    "deuteranopia": 6.03
+  },
+  {
+    "theme": "light",
+    "label": "VENDOR-REPORTED",
+    "normal": 5.14,
+    "protanopia": 5.6,
+    "deuteranopia": 4.88
+  },
+  {
+    "theme": "light",
+    "label": "COMMUNITY",
+    "normal": 5.14,
+    "protanopia": 5.6,
+    "deuteranopia": 4.88
+  },
+  {
+    "theme": "light",
+    "label": "THIRD-PARTY",
+    "normal": 5.94,
+    "protanopia": 5.81,
+    "deuteranopia": 6.03
+  },
+  {
+    "theme": "light",
+    "label": "THIRD-PARTY",
+    "normal": 5.94,
+    "protanopia": 5.81,
+    "deuteranopia": 6.03
+  },
+  {
+    "theme": "dark",
+    "label": "REFERENCE",
+    "normal": 6.47,
+    "protanopia": 6.73,
+    "deuteranopia": 6.28
+  },
+  {
+    "theme": "dark",
+    "label": "CLINICAL",
+    "normal": 6.47,
+    "protanopia": 6.73,
+    "deuteranopia": 6.28
+  },
+  {
+    "theme": "dark",
+    "label": "PRECLINICAL",
+    "normal": 8.13,
+    "protanopia": 8.02,
+    "deuteranopia": 8.19
+  },
+  {
+    "theme": "dark",
+    "label": "THIRD-PARTY",
+    "normal": 8.13,
+    "protanopia": 8.02,
+    "deuteranopia": 8.19
+  },
+  {
+    "theme": "dark",
+    "label": "VENDOR-REPORTED",
+    "normal": 7.29,
+    "protanopia": 6.78,
+    "deuteranopia": 7.61
+  },
+  {
+    "theme": "dark",
+    "label": "COMMUNITY",
+    "normal": 7.29,
+    "protanopia": 6.78,
+    "deuteranopia": 7.61
+  },
+  {
+    "theme": "dark",
+    "label": "THIRD-PARTY",
+    "normal": 8.13,
+    "protanopia": 8.02,
+    "deuteranopia": 8.19
+  },
+  {
+    "theme": "dark",
+    "label": "THIRD-PARTY",
+    "normal": 8.13,
+    "protanopia": 8.02,
+    "deuteranopia": 8.19
+  }
+]

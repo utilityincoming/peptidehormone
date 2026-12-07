@@ -1,0 +1,42 @@
+severity,baseline rows,file,change
+Blocker,"S09, S16",src/components/SequenceViewer.tsx,Expose every residue annotation in a server-rendered disclosure.
+Major,"S01, G001-320",src/app/page.tsx,Place molecule lookup before the mobile chart and move supplementary links and artwork after it.
+Major,S03,src/components/GlossaryTip.tsx,Dismiss the visible definition with Escape while preserving focus and the native glossary link.
+Major,S03,src/components/GlossaryDisclosure.tsx,Dismiss the visible definition with Escape while preserving focus and the native glossary link.
+Major,"S05, S07, S12, S13, S28",src/components/ComparisonScroll.tsx,"Support eight distinct selections, horizontal keyboard navigation and pinned field labels."
+Major,"S05, S07, S12, S13, S28",src/components/ReceptorMatrix.tsx,"Support eight distinct selections, horizontal keyboard navigation and pinned field labels."
+Major,"S05, S07, S12, S13, S28",src/components/tools/CompareTable.tsx,"Support eight distinct selections, horizontal keyboard navigation and pinned field labels."
+Major,"S05, S07, S12, S13, S28",src/components/tools/AnalogComparer.tsx,"Support eight distinct selections, horizontal keyboard navigation and pinned field labels."
+Major,"S04, S18, S19",src/components/tools/HalfLifeCalculator.tsx,"Explain invalid values, unsupported URL units and numeric overflow. Announce slider values with units."
+Major,"S04, S18, S19",src/components/tools/CatalogHalfLife.tsx,"Explain invalid values, unsupported URL units and numeric overflow. Announce slider values with units."
+Major,"S10, S11, G195-320",src/components/tools/CyclePlanner.tsx,"Make the week timeline keyboard reachable, report corrected lengths and capacity, and label missing half-lives."
+Major,"S10, S11, G195-320",src/app/tools/cycle-planner/page.tsx,"Make the week timeline keyboard reachable, report corrected lengths and capacity, and label missing half-lives."
+Major,"S06, S14, S21, S29",src/app/api/chat/route.ts,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,"S06, S14, S21, S29",src/lib/research-llm.ts,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,"S06, S14, S21, S29",src/lib/response-lines.ts,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,"S06, S14, S21, S29",src/lib/research-route.test.ts,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,"S06, S14, S21, S29",src/components/ResearchAgent.tsx,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,"S06, S14, S21, S29",src/app/research/page.tsx,"Stream eligible final responses, preserve drafts on errors, distinguish source lookup outcomes and provide a main landmark."
+Major,S20,src/app/insights/wrong-end-of-the-hormone/page.tsx,Contain both evidence tables and provide named focusable scroll regions.
+Major,S23,src/components/ShareableToolControls.tsx,Handle clipboard denial and failed image export and announce completion.
+Major,"S15, G009-320",src/components/evidence/TierBadge.tsx,Expose the full grade name and restore contrast to evidence-ladder labels.
+Major,"S15, G009-320",src/app/methodology/page.tsx,Expose the full grade name and restore contrast to evidence-ladder labels.
+Major,"G002-320, G113-320, S03, S05",src/app/globals.css,"Use shared muted-text and focus tokens, restore inline-link distinction and preserve table layout on small screens."
+Major,"G002-320, S23",src/components/AffiliateLink.tsx,Improve copy-label contrast and recover when clipboard access fails.
+Major,"G003-320, G106-320",src/components/AtlasArticleArt.tsx,Offer responsive AVIF and WebP. Prioritize the index LCP image and lazy-load the essay illustration.
+Major,"G003-320, G106-320",src/app/insights/page.tsx,Offer responsive AVIF and WebP. Prioritize the index LCP image and lazy-load the essay illustration.
+Major,"G003-320, G106-320",public/artwork/atlas-article-header-360.avif,Offer responsive AVIF and WebP. Prioritize the index LCP image and lazy-load the essay illustration.
+Major,"G003-320, G106-320",public/artwork/atlas-article-header-720.avif,Offer responsive AVIF and WebP. Prioritize the index LCP image and lazy-load the essay illustration.
+Major,"G003-320, G106-320",public/artwork/atlas-article-header-1440.avif,Offer responsive AVIF and WebP. Prioritize the index LCP image and lazy-load the essay illustration.
+Major,G027-320,src/app/insights/the-residue-argument/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G031-320,src/app/insights/how-to-read-peptide-dosing/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G037-320,src/app/insights/glp-3-bull-case/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G038-320,src/app/insights/not-two-drugs-in-one/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G039-320,src/app/insights/the-fat-hormone-that-falls-as-fat-rises/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G040-320,src/app/insights/the-hormone-we-tried-to-block/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G043-320,src/app/insights/how-to-read-a-peptide-coa/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G073-320,src/app/insights/slu-pp-332-vs-bam15/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Major,G083-320,src/app/insights/the-peptide-exercise-writes/page.tsx,Make the scrollable reference table focusable and give it the existing table caption as its accessible name.
+Minor,"G002-320, G118-320",src/components/CatalogBrowser.tsx,Tighten catalog cards. Use the existing reading measure for narrative text and underline citation links.
+Minor,"G002-320, G118-320",src/app/hormones/[slug]/page.tsx,Tighten catalog cards. Use the existing reading measure for narrative text and underline citation links.
+Minor,S26,src/components/site.tsx,Set the shared footer to PeptideHormone.com © 2027.
