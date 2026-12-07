@@ -17,7 +17,7 @@ import { AFFILIATE_REL } from "@/lib/affiliate";
 // checkout step ("did it apply?") — and it survives a reader who opens the vendor
 // in a fresh tab later.
 
-type Surface = "monograph" | "available" | "vendor" | "note" | "line" | "catalog" | "home";
+type Surface = "available" | "vendor";
 
 export function AffiliateLink({
   href,

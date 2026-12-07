@@ -6,9 +6,7 @@
 // /methodology. Every outbound link is
 // research-use-only and we describe each source only by what's visible from the
 // outside, never asserting a per-lot COA we can't see. Where a vendor surfaces a
-// reader code it rides in the link. Placement stays an output of the standard, not a
-// banner — a sourcing note appears only where it earns its place, on molecules a
-// vendor actually carries, never as a blanket pitch.
+// reader code it rides in the link. Outbound vendor links belong on /available and /available/[vendor].
 //
 // Links are per-product where the vendor has a stable product URL (verified against
 // each storefront's sitemap / collection index, 2026-09-20) so a reader lands on the

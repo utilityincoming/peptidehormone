@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { getHormone } from "@/lib/hormones";
 import { toolLd } from "@/lib/jsonld";
 import CyclePlanner, { type PlannerInit } from "@/components/tools/CyclePlanner";
-import { SourcingNote } from "@/components/Sourcing";
 import {
   GOALS,
   PEPTIDES,
@@ -173,9 +172,6 @@ export default async function CyclePlannerPage({
             </div>
           </section>
 
-          <div className="cp-no-print mt-12 max-w-2xl">
-            <SourcingNote />
-          </div>
         </Container>
       </main>
       <SiteFooter />

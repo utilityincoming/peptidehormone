@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CatalogBrowser from "@/components/CatalogBrowser";
-import { SourcingLine } from "@/components/Sourcing";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { HORMONES } from "@/lib/hormones";
@@ -44,7 +43,6 @@ export default function CatalogPage() {
                 <Link href="/tools">{referenceCounts.tools} tools</Link>
               </nav>
             </header>
-            <div className="mt-4"><SourcingLine /></div>
           </Container>
         </section>
 

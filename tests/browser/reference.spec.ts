@@ -79,23 +79,13 @@ test("each listing has a primary supplier link and the molecule carries into the
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });
 
-test("monographs identify the supplier destination before the report link", async ({ page }) => {
-  for (const [slug, destination] of [
-    ["retatrutide", "AminoClub · public lot reports · listed as AMP-3 (RT)"],
-    ["dsip", "AminoClub · public lot reports · search for DSIP"],
-    ["thymosin-beta-4", "Peptira · public lot reports · listed as TB-500 Vial · 10 mg"],
-    ["oxytocin", "Peptira · public lot reports · listed as Oxytocin Vial · 2 mg"],
-  ]) {
-    await page.goto(`/hormones/${slug}`);
-    const block = page.getByRole("region", { name: /^(Sourcing|Where it comes from)$/ });
-    const link = block.getByRole("link");
-    await expect(block.getByText(destination, { exact: true })).toBeVisible();
-    await expect(link).toHaveAccessibleDescription(destination);
-    await expect(link).toHaveAttribute("rel", "sponsored noopener");
-    expect(new URL((await link.getAttribute("href"))!).searchParams.get("utm_content")).toBe(`supplier-${slug}`);
-    expect((await page.locator("body").innerText()).match(/\byou\b/gi)).toHaveLength(1);
-    expect((await block.boundingBox())!.y).toBeGreaterThan(page.viewportSize()!.height);
+test("editorial and tool pages keep outbound vendor links in the directory", async ({ page }) => {
+  for (const path of ["/", "/catalog", "/tools/cycle-planner", "/tools/half-life", "/insights/where-the-powder-comes-from", "/hormones/retatrutide", "/hormones/oxytocin", "/research"]) {
+    await page.goto(path);
+    await expect(page.locator('a[rel~="sponsored"], a[href*="aminoclub.com"], a[href*="peptira.com"]')).toHaveCount(0);
   }
+  await page.goto("/available/peptira");
+  await expect(page.getByRole("link", {name:/public lot reports · listed as Oxytocin/})).toHaveAttribute("rel", /sponsored/);
 });
 
 test("sequence figures cite the records for the displayed molecular form", async ({ page }) => {
