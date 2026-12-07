@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
+      budgets: ${{ steps.monograph-budgets.outcome }}
       routes: ${{ steps.gate-routes.outcome }}
       journeys: ${{ steps.gate-journeys.outcome }}
     steps:
@@ -63,10 +64,12 @@ jobs:
         working-directory: candidate
         run: node scripts/ux/contracts.mjs
       - name: Measure mobile monograph budgets
+        id: monograph-budgets
         if: "!cancelled()"
         working-directory: candidate
         run: |
           export CHROMIUM_EXECUTABLE_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          AUDIT_URL=http://127.0.0.1:3100 npx playwright test tests/browser/monograph-payload.spec.ts --output=test-results/monograph-payload
           scripts/ux/node_modules/.bin/lhci collect --config=scripts/ux/lighthouserc.cjs
           scripts/ux/node_modules/.bin/lhci assert --config=scripts/ux/lighthouserc.cjs
       - name: Write route report
@@ -93,3 +96,14 @@ jobs:
           ROUTES: ${{ needs.baseline.outputs.routes }}
           JOURNEYS: ${{ needs.baseline.outputs.journeys }}
         run: test "$ROUTES" = success && test "$JOURNEYS" = success
+
+  gate-three:
+    name: Gate 3
+    needs: baseline
+    if: "!cancelled()"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require stable media dimensions and five mobile LCP and CLS budgets
+        env:
+          BUDGETS: ${{ needs.baseline.outputs.budgets }}
+        run: test "$BUDGETS" = success

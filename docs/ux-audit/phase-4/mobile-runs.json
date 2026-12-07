@@ -1,0 +1,246 @@
+{
+  "baseline": [
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1210.26,
+      "cls": 0,
+      "total_transfer_bytes": 318573,
+      "document_transfer_bytes": 49217,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1214.52,
+      "cls": 0,
+      "total_transfer_bytes": 317033,
+      "document_transfer_bytes": 49217,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1213.4,
+      "cls": 0,
+      "total_transfer_bytes": 318410,
+      "document_transfer_bytes": 49220,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1209.04,
+      "cls": 0,
+      "total_transfer_bytes": 324906,
+      "document_transfer_bytes": 52902,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1211.6,
+      "cls": 0,
+      "total_transfer_bytes": 326715,
+      "document_transfer_bytes": 52901,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1218.72,
+      "cls": 0,
+      "total_transfer_bytes": 324697,
+      "document_transfer_bytes": 52899,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1062.11,
+      "cls": 0,
+      "total_transfer_bytes": 304622,
+      "document_transfer_bytes": 31772,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1063.0,
+      "cls": 0,
+      "total_transfer_bytes": 304389,
+      "document_transfer_bytes": 31777,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1064.03,
+      "cls": 0,
+      "total_transfer_bytes": 303399,
+      "document_transfer_bytes": 31763,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1063.65,
+      "cls": 0,
+      "total_transfer_bytes": 301057,
+      "document_transfer_bytes": 31418,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1063.02,
+      "cls": 0,
+      "total_transfer_bytes": 301633,
+      "document_transfer_bytes": 31415,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1063.57,
+      "cls": 0,
+      "total_transfer_bytes": 303157,
+      "document_transfer_bytes": 31407,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1061.81,
+      "cls": 0,
+      "total_transfer_bytes": 300472,
+      "document_transfer_bytes": 29583,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1063.74,
+      "cls": 0,
+      "total_transfer_bytes": 300981,
+      "document_transfer_bytes": 29579,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1063.97,
+      "cls": 0,
+      "total_transfer_bytes": 301419,
+      "document_transfer_bytes": 29583,
+      "plate_transfer_bytes": 0
+    }
+  ],
+  "candidate": [
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1069.62,
+      "cls": 0,
+      "total_transfer_bytes": 313535,
+      "document_transfer_bytes": 29996,
+      "plate_transfer_bytes": 15506
+    },
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1088.4,
+      "cls": 0,
+      "total_transfer_bytes": 312758,
+      "document_transfer_bytes": 30002,
+      "plate_transfer_bytes": 15506
+    },
+    {
+      "slug": "oxytocin",
+      "lcp_ms": 1066.86,
+      "cls": 0,
+      "total_transfer_bytes": 312175,
+      "document_transfer_bytes": 29998,
+      "plate_transfer_bytes": 15506
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1062.2,
+      "cls": 0,
+      "total_transfer_bytes": 313607,
+      "document_transfer_bytes": 40856,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1065.82,
+      "cls": 0,
+      "total_transfer_bytes": 311774,
+      "document_transfer_bytes": 40854,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "retatrutide",
+      "lcp_ms": 1066.32,
+      "cls": 0,
+      "total_transfer_bytes": 313834,
+      "document_transfer_bytes": 40851,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1177.35,
+      "cls": 0,
+      "total_transfer_bytes": 302119,
+      "document_transfer_bytes": 31772,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1059.38,
+      "cls": 0,
+      "total_transfer_bytes": 304739,
+      "document_transfer_bytes": 31781,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "maridebart-cafraglutide",
+      "lcp_ms": 1063.71,
+      "cls": 0,
+      "total_transfer_bytes": 304929,
+      "document_transfer_bytes": 31784,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1059.83,
+      "cls": 0,
+      "total_transfer_bytes": 301837,
+      "document_transfer_bytes": 30179,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1077.02,
+      "cls": 0,
+      "total_transfer_bytes": 301757,
+      "document_transfer_bytes": 30184,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "lcp_ms": 1070.58,
+      "cls": 0,
+      "total_transfer_bytes": 301612,
+      "document_transfer_bytes": 30187,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1064.21,
+      "cls": 0,
+      "total_transfer_bytes": 300142,
+      "document_transfer_bytes": 29149,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1060.77,
+      "cls": 0,
+      "total_transfer_bytes": 300486,
+      "document_transfer_bytes": 29149,
+      "plate_transfer_bytes": 0
+    },
+    {
+      "slug": "mgf",
+      "lcp_ms": 1061.91,
+      "cls": 0,
+      "total_transfer_bytes": 300259,
+      "document_transfer_bytes": 29151,
+      "plate_transfer_bytes": 0
+    }
+  ]
+}

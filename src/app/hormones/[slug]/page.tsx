@@ -206,7 +206,7 @@ export default async function HormonePage({
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} />
-              {h.slug === "oxytocin" && <SequenceSignalHero />}
+              {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
               {figure ? (
                 <figure className="diagram-frame scientific-frame mt-8">
                   {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
@@ -222,7 +222,7 @@ export default async function HormonePage({
               {h.slug === "retatrutide" && (
                 <details className="reference-card mt-4 p-4">
                   <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>
-                  <div className="mt-4"><StructureHero /></div>
+                  <div className="mt-4"><StructureHero compactPayload /></div>
                 </details>
               )}
             </section>
@@ -510,8 +510,8 @@ export default async function HormonePage({
             )}
 
             {extRefs.length > 0 && (
-              <section className="profile-section">
-                <h2 className="font-display text-2xl font-semibold">External references</h2>
+              <details className="profile-section">
+                <summary className="cursor-pointer font-display text-2xl font-semibold">External references</summary>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   {h.abbr ?? h.name} in the public knowledge graph — the same entity
                   resolved across the authoritative chemistry and protein databases.
@@ -531,7 +531,7 @@ export default async function HormonePage({
                     </li>
                   ))}
                 </ul>
-              </section>
+              </details>
             )}
 
           </div>
