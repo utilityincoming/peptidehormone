@@ -1,3 +1,4 @@
+import { supplierNote } from "@/lib/supplier-notes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -174,6 +175,7 @@ export default async function VendorPage({ params }: Props) {
             {items.map((h) => {
               const fam = getFamily(h.family);
               const label = h.abbr ?? h.name;
+              const report = supplierNote(h);
               return (
                 <div
                   key={h.slug}
@@ -192,6 +194,11 @@ export default async function VendorPage({ params }: Props) {
                       <span className="text-ink/30"> · </span>
                       {h.summary}
                     </p>
+                    {report && new URL(report.href).origin === v.base && (
+                      <AffiliateLink href={report.href} vendor={v.key} slug={h.slug} surface="vendor" className="mt-2 inline-block text-sm text-accent underline">
+                        {report.destination}
+                      </AffiliateLink>
+                    )}
                   </div>
                   <AffiliateLink
                     href={productUrl(v, h.slug)}

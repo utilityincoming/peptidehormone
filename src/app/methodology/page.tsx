@@ -252,13 +252,13 @@ export default function Methodology() {
                 pretending to be a lone island, either. It is part of the{" "}
                 <Em>American Peptide</Em> network, and that network holds disclosed
                 affiliate relationships with {SUPPLIER_COUNT} research-peptide suppliers —{" "}
-                {SUPPLIER_NAMES}: buy through a sourcing link here and we may earn a commission, at
+                {SUPPLIER_NAMES}: buy through a link in our vendor directory and we may earn a commission, at
                 no extra cost to you. Peptira is listed with less prominence than AminoClub.
                 We&rsquo;re open about the connection because hiding it
                 would be the actual betrayal.
               </P>
               <P>
-                Supplier blocks appear on research-peptide monographs when a listed supplier carries the molecule.
+                Supplier links appear in the availability directory and on its vendor pages.
                 The editors set each evidence tier before any supplier relationship. Placement has no bearing on that tier.
               </P>
               <P>
