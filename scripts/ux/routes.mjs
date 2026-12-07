@@ -1,3 +1,4 @@
+import { inspectRing } from "./focus.mjs";
 import { chromium } from "playwright";
 import axe from "axe-core";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
@@ -27,51 +28,6 @@ const browser = await chromium.launch({
 });
 const rows = [];
 const queue = [...routes];
-
-function inspectRing() {
-  const el = document.activeElement;
-  if (el === document.body) return null;
-  const style = getComputedStyle(el);
-  const ctx = document
-    .createElement("canvas")
-    .getContext("2d", { willReadFrequently: true });
-  // Composite transparent ancestor surfaces in paint order.
-  const chain = [];
-  for (let p = el.parentElement; p; p = p.parentElement)
-    chain.unshift(getComputedStyle(p));
-  const complex = chain.some(
-    (s) => s.backgroundImage !== "none" || Number(s.opacity) < 1,
-  );
-  ctx.fillStyle = "white";
-  ctx.fillRect(0, 0, 1, 1);
-  const luminance = () =>
-    Array.from(ctx.getImageData(0, 0, 1, 1).data)
-      .slice(0, 3)
-      .map((c) => c / 255)
-      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-      .reduce((v, c, i) => v + c * [0.2126, 0.7152, 0.0722][i], 0);
-  for (const s of chain) {
-    ctx.fillStyle = s.backgroundColor;
-    ctx.fillRect(0, 0, 1, 1);
-  }
-  const bg = luminance();
-  ctx.fillStyle = style.outlineColor;
-  ctx.fillRect(0, 0, 1, 1);
-  const fg = luminance();
-  window.uxVisited ??= new Set();
-  if (window.uxVisited.has(el)) return { cycle: true };
-  window.uxVisited.add(el);
-  return {
-    label: (el.getAttribute("aria-label") || el.textContent || el.tagName)
-      .trim()
-      .slice(0, 80),
-    visible:
-      style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0,
-    ratio: complex
-      ? null
-      : (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05),
-  };
-}
 
 async function audit(path) {
   const file = encodeURIComponent(path) + ".png";

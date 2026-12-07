@@ -87,7 +87,6 @@ export function CopyCode({
         }
       }}
       title="Copy code"
-      aria-label={`Copy code ${code}`}
       className={`inline-flex items-center tracking-wide transition-colors ${
         comfortable
           ? "w-full justify-between gap-3 rounded-md border border-accent/40 bg-accent/[0.08] px-3.5 py-2.5 font-mono text-sm text-accent hover:bg-accent/[0.14]"
@@ -96,7 +95,6 @@ export function CopyCode({
     >
       {code}
       <span
-        aria-hidden
         className={`font-sans font-medium uppercase ${
           comfortable ? "text-xs tracking-[0.12em] text-accent" : "text-[10px] text-accent-teal"
         }`}

@@ -22,7 +22,7 @@
   --page-gutter: clamp(1rem, 3vw, 2rem);
   --section-space: clamp(2.5rem, 5vw, 4rem);
   --card-rule: color-mix(in srgb, var(--ink) 18%, var(--surface));
-  --focus-ring: #164e70;
+  --focus-ring: #697e8a;
   --focus-halo: #fff;
   --card-radius: 0.5rem;
   --figure-inset: clamp(.75rem, 2vw, 1.25rem);
@@ -37,7 +37,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --focus-ring: #a7d6eb;
+    --focus-ring: #8599a5;
     --focus-halo: #121a20;
     --text-secondary: #C5D0D6;
     --text-muted: #A8B6BF;
@@ -90,11 +90,6 @@ body {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 6px var(--focus-halo);
-}
-
-/* Search fields draw their focus indicator on the surrounding control. */
-.search-field-input:focus-visible {
-  outline: none;
 }
 
 /* Display typeface for headings, site-wide. */
@@ -251,7 +246,8 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .residue-strip { display: flex; flex-wrap: wrap; gap: .22rem; padding-block: .4rem; }
 .residue-strip > * { display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; font: .8rem var(--font-geist-mono), monospace; }
 .residue-strip button { border: 1px solid var(--ligand, var(--accent)); color: var(--ligand, var(--accent)); border-radius: .2rem; cursor: pointer; }
-.residue-strip button[aria-pressed="true"] { background: var(--ligand, var(--accent)); color: var(--surface); }
+.residue-strip button[data-marked="false"] { border-color: transparent; color: inherit; }
+.residue-strip button:focus { background: var(--ligand, var(--accent)); color: var(--surface); }
 
 /* Comparer: a compact selection strip and a receptor-first evidence table. */
 .compare-hero {
@@ -342,7 +338,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
 .lookup-bar input { width: 0; }
 .lookup-bar button { border-radius: .4rem; }
-.lookup-bar:focus-within, .catalog-search:focus-within, :has(> .search-field-input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus-halo); }
 .catalog-links { display: grid; gap: .5rem; padding-inline-start: 1.25rem; border-left: 1px solid #607778; }
 .catalog-links a { text-decoration: underline; text-underline-offset: .2em; }
 .catalog-controls { background: var(--panel); padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .6rem; }
@@ -378,3 +373,9 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 }
 
 :where(main p) a:not([class*="inline-flex"]) { text-decoration-line: underline; text-underline-offset: .16em; }
+
+.figure-note > summary, .figure-caption summary, .figure-caption > a[target="_blank"] {
+  min-height: 24px;
+}
+.figure-caption > a[target="_blank"] { display: inline-flex; align-items: center; }
+.glossary-trigger { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }

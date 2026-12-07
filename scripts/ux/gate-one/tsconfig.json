@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.json",
+  "include": ["./*.ts", "../gate-one.config.ts"],
+  "exclude": ["node_modules"]
+}

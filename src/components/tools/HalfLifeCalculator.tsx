@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useState } from "react";
 import { ShareableToolControls } from "@/components/ShareableToolControls";
 
@@ -270,7 +271,7 @@ export default function HalfLifeCalculator({
           <NumberField label="Dose (relative units)" value={dose} onChange={setDose} />
           <NumberField label={`Dosing interval, in ${UNIT_LABEL[unit]}`} value={interval} onChange={setInterval} />
           <label className="block text-sm text-secondary">Explore interval in half-lives
-            <input aria-label="Interval in half-lives" aria-valuetext={Number.isFinite(tau / t12) ? `${fmt(Math.max(0.25, Math.min(8, tau / t12)))} half-lives` : undefined} type="range" min="0.25" max="8" step="0.25"
+            <input data-half-life-slider aria-label="Interval in half-lives" aria-valuetext={Number.isFinite(tau / t12) ? `${fmt(Math.max(0.25, Math.min(8, tau / t12)))} half-lives` : undefined} type="range" min="0.25" max="8" step="0.25"
               disabled={!Number.isFinite(t12)} value={Number.isFinite(tau/t12) ? Math.max(0.25, Math.min(8,tau/t12)) : 1}
               onChange={e => setInterval(String(Number((Number(e.target.value) * t12).toPrecision(8))))}
               className="mt-2 block w-full accent-accent" />
@@ -309,7 +310,7 @@ export default function HalfLifeCalculator({
         </div>
       </div>
 
-      <p role="status" className="figure-note">{chart ? "" : ready
+      <p data-half-life-empty={chart ? undefined : true} role="status" className="figure-note">{chart ? "" : ready
         ? "The model exceeds its numeric range. Reduce the dose or use a shorter time span."
         : "Enter a positive half-life, interval and dose. Leave the second half-life blank for a single curve."}</p>
       {/* Chart */}
@@ -430,3 +431,5 @@ function Stat({ label, value, sub, highlight }: { label: string; value: string; 
     </div>
   );
 }
+
+HalfLifeCalculator.states = controlStates("[data-half-life-slider]", "[data-half-life-empty]");
