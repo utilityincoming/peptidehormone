@@ -58,6 +58,7 @@ export default function TierBadge({
   return (
     <span className={`inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 ${className}`}>
       <span
+        data-claim-tier={tier}
         title={tooltip}
         className={[
           "inline-flex items-center rounded-full border px-1.5 py-0.5",

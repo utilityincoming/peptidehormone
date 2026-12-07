@@ -71,6 +71,10 @@ export default async function ComparePairPage({
 
   const faqs = compareFaq(a, b);
   const editorial = comparisonEditorial(a.slug, b.slug);
+  const pairs = uniqueComparePairs();
+  const relatedEditorials = editorial ? [] : pairs.filter(([left, right]) =>
+    (parsed.includes(left) || parsed.includes(right)) && comparisonEditorial(left, right)
+  );
   const timelines = [a, b].flatMap(h => {
     const row = regulatoryFor(h.slug);
     if (!row) return [];
@@ -109,11 +113,17 @@ export default async function ComparePairPage({
           <h1 className="mt-5 font-display text-3xl font-semibold sm:text-4xl">
             {a.name} vs {b.name}
           </h1>
+          {!editorial && <div className="compare-origin">
+            <span>Auto-generated comparison</span>
+            {relatedEditorials.map(([left, right]) => <Link key={left + right} href={`/compare/${comparePairPath(left, right)}`}>
+              Related editorial · {getHormone(left)!.name} vs {getHormone(right)!.name}
+            </Link>)}
+          </div>}
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
             {editorial?.intro ?? `${a.summary} ${b.summary} Side by side: type, evidence tier, receptor, molecular weight, and half-life — the same fields as each monograph, rearranged so the engineering difference is visible.`}
           </p>
 
-          <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={uniqueComparePairs()} initial={[a.slug,b.slug]} />
+          <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
           <div className="mt-6">
             <CompareTable hormones={[a, b]} />
           </div>

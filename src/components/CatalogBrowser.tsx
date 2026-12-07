@@ -163,7 +163,7 @@ export default function CatalogBrowser() {
           />
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((h) => {
             const fam = FAMILY_MAP[h.family];
             const match = catalogNameMatch(h, query);
@@ -172,7 +172,7 @@ export default function CatalogBrowser() {
               <Link
                 key={h.slug}
                 href={`/hormones/${h.slug}`}
-                className="group flex min-w-0 flex-col bg-surface p-4 focus-visible:-outline-offset-4 transition-colors hover:bg-panel"
+                className="catalog-card group flex min-w-0 flex-col bg-surface focus-visible:-outline-offset-4 transition-colors hover:bg-panel"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className={`font-mono text-[11px] uppercase tracking-wide ${fam?.accent ?? "text-accent"}`}>
@@ -194,7 +194,7 @@ export default function CatalogBrowser() {
                     </span>
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug">
+                <h3 className="mt-2 font-display text-base font-semibold leading-tight group-hover:underline group-focus-visible:underline">
                   {h.name}
                   {h.abbr && <span className="font-mono text-sm font-normal text-ink/40"> · {h.abbr}</span>}
                 </h3>
@@ -204,13 +204,13 @@ export default function CatalogBrowser() {
                   </p>
                 )}
                 <p className="mt-2 flex-1 text-sm leading-5 text-secondary">{h.card}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
                   {targets.length ? targets.map(id => {
                     const value = documentedAction(h, id);
                     return <span key={id} className="action-label" data-action={value}>{RECEPTORS[id]} · {ACTION_LABELS[value]}</span>;
                   }) : <span className="action-label" data-action="unknown">Direct receptor action · Unknown</span>}
                 </div>
-                <div className="mt-4 border-t border-ink/[0.06] pt-3">
+                <div className="mt-2 border-t border-ink/[0.06] pt-2">
                   <SequenceAnchor hormone={h} />
                   <div className="mt-1 text-xs leading-5 text-muted">{h.class}</div>
                   {(h.mw || h.halfLife) && (

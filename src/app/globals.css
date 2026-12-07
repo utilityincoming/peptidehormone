@@ -18,6 +18,11 @@
   --accent-rose: #885768;
   --plate-gold: #876332;
 
+  --space-inline: calc(var(--spacing) * 2);
+  --space-card: calc(var(--spacing) * 3);
+  --space-group: calc(var(--spacing) * 4);
+  --reading-measure: 60ch;
+  --reading-measure-wide: 76ch;
   --page-width: 72rem;
   --page-gutter: clamp(1rem, 3vw, 2rem);
   --section-space: clamp(2.5rem, 5vw, 4rem);
@@ -252,13 +257,13 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 /* Comparer: a compact selection strip and a receptor-first evidence table. */
 .compare-hero {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .48fr);
-  align-items: center; gap: 2rem; margin-top: 1rem;
+  align-items: center; gap: calc(2 * var(--space-group)); margin-top: var(--space-group);
   padding: clamp(1.35rem, 4vw, 3rem); border-radius: .75rem;
   background: #172e36; color: #f3f5ed;
 }
 .compare-hero h1, .matrix-heading, .sequence-heading { font-family: var(--font-display), sans-serif; }
 .compare-hero h1 { font-size: clamp(2.35rem, 5vw, 4.1rem); letter-spacing: -.055em; line-height: 1.04; font-weight: 600; }
-.compare-hero p { margin-top: .85rem; max-width: 51ch; color: #d0dedd; line-height: 1.55; }
+.compare-hero p { margin-top: var(--space-card); max-width: 51ch; color: #d0dedd; line-height: 1.55; }
 .sequence-example { padding: 1rem 1.15rem; border: 1px solid #587075; border-radius: .4rem; background: #203b43; }
 .sequence-example > span:first-child { display: flex; justify-content: space-between; margin-bottom: .75rem; color: #e1e8df; font-size: .85rem; }
 .example-chain { display: grid; grid-template-columns: repeat(9,1fr); gap: .18rem; margin-top: .24rem; }
@@ -316,11 +321,11 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .profile-hero p { max-width: 68ch; }
 .profile-compare { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: .35rem; background: #e3eee5; color: #183631; font-weight: 600; }
 .profile-compare:hover { background: white; }
-.profile-sections { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-top: 1.5rem; border-top: 1px solid var(--card-rule); padding-top: .65rem; }
-.profile-sections a { display: inline-block; padding: .5rem 0; text-decoration: underline; text-underline-offset: .25em; }
+.profile-sections { display: flex; flex-wrap: wrap; gap: var(--space-inline) var(--space-group); margin-top: calc(2 * var(--space-card)); border-top: 1px solid var(--card-rule); padding-top: var(--space-card); }
+.profile-sections a { display: inline-block; padding: var(--space-inline) 0; text-decoration: underline; text-underline-offset: .25em; }
 .profile-actions { border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .55rem; background: var(--panel); padding: clamp(1rem, 2.5vw, 1.75rem); }
 .profile-actions h2 { scroll-margin-top: 6rem; }
-.profile-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .55rem 1rem; padding-block: .85rem; border-top: 1px solid var(--card-rule); }
+.profile-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-inline) var(--space-group); padding-block: var(--space-card); border-top: 1px solid var(--card-rule); }
 .profile-target dt { font-weight: 600; }
 .profile-finding, .profile-empty p { font-size: .9rem; line-height: 1.6; color: var(--text-secondary); }
 .profile-finding { grid-column: 1 / -1; }
@@ -334,15 +339,15 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .structure-cover img { width: 100%; }
 .structure-cover figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; padding: .85rem 1.05rem; border-top: 1px solid #46605f; font-size: .9rem; }
 .structure-cover figcaption a { color: #d2e6d9; font-size: .8rem; text-decoration: underline; }
-.lookup-bar, .catalog-search { display: flex; align-items: center; gap: .5rem; padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
+.lookup-bar, .catalog-search { display: flex; align-items: center; gap: var(--space-inline); padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
 .lookup-bar input { width: 0; }
 .lookup-bar button { border-radius: .4rem; }
-.catalog-links { display: grid; gap: .5rem; padding-inline-start: 1.25rem; border-left: 1px solid #607778; }
+.catalog-links { display: grid; gap: var(--space-inline); padding-inline-start: 1.25rem; border-left: 1px solid #607778; }
 .catalog-links a { text-decoration: underline; text-underline-offset: .2em; }
 .catalog-controls { background: var(--panel); padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .6rem; }
 .catalog-search { flex: 1; min-width: 0; padding-left: .9rem; color: var(--accent-teal); }
-.catalog-facets { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.catalog-facets { display: grid; gap: var(--space-card); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 .catalog-facets label { font-weight: 600; font-size: .85rem; }
 .catalog-facets select { display: block; margin-top: .35rem; width: 100%; padding: .55rem; font-weight: 400; background: var(--surface); border: 1px solid var(--card-rule); border-radius: .35rem; }
 .search-masthead { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: .75rem; background: #172e36; color: #f3f5ed; }
@@ -379,3 +384,27 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 }
 .figure-caption > a[target="_blank"] { display: inline-flex; align-items: center; }
 .glossary-trigger { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+/* Phase 3: catalog scanning and monograph reading share spacing primitives. */
+.catalog-card { padding: var(--space-card); }
+.profile-section { margin-block-start: var(--section-space); }
+.profile-reading:has(input[value="wide"]:checked) { --reading-measure: var(--reading-measure-wide); }
+.profile-reading :is(.article-prose, section > p, .profile-finding, #evidence + ul, dl dd > p) {
+  max-inline-size: var(--reading-measure);
+}
+.profile-reading :is(.article-prose, .article-prose p, .profile-finding, #evidence + ul > li) { line-height: 1.85; }
+.reading-width label { display: inline-flex; align-items: center; gap: var(--space-inline); min-height: 2.75rem; cursor: pointer; }
+.reading-width input { accent-color: var(--accent); }
+.compare-origin { display: flex; flex-wrap: wrap; gap: var(--space-inline) var(--space-card); margin-block-start: var(--space-inline); color: var(--text-secondary); font-size: .875rem; }
+.compare-origin a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Use silhouette as well as the printed grade. Empty generated content keeps
+   the accessible grade identical to its text in the catalog and comparer. */
+.compound-tier::before {
+  content: ""; display: inline-block; width: .55em; height: .55em;
+  margin-inline-end: .4em; background: currentColor; vertical-align: .08em;
+}
+.tier-teal::before { border-radius: 50%; }
+.tier-purple::before { transform: rotate(45deg); }
+.tier-slate::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.tier-amber::before { height: .2em; vertical-align: .21em; }
