@@ -49,8 +49,8 @@ export default function AvailablePage() {
           <Container className="page-intro">
             <h1 className="page-title">Research-use availability</h1>
             <p className="page-summary">
-              Find molecules with research-use-only supplier listings. Open a molecule
-              for the scientific reference or follow a listing for product and lot details.
+              The catalog lists research-use suppliers for {items.length} molecules. Read the evidence here,
+              then check the supplier’s product and lot details.
             </p>
           </Container>
         </section>
@@ -139,7 +139,7 @@ export default function AvailablePage() {
                         <p className="mt-1.5 text-sm text-ink/55">
                           <span className={fam?.accent ?? "text-accent"}>{fam?.name ?? "Peptide"}</span>
                           <span className="text-ink/30"> · </span>
-                          {h.summary}
+                          {h.lead ?? h.summary}
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-col gap-2 sm:items-end">
@@ -152,7 +152,7 @@ export default function AvailablePage() {
                             surface="available"
                             className={index === 0 ? CTA_PILL : "text-xs text-muted underline underline-offset-2 hover:text-accent"}
                           >
-                            {index === 0 ? <>Get {h.abbr ?? h.name} at {v.name} <span aria-hidden>→</span></> : <>Also at {v.name}</>}
+                            {index === 0 ? <>Check {h.abbr ?? h.name} lot details at {v.name} <span aria-hidden>→</span></> : <>Also at {v.name}</>}
                           </AffiliateLink>
                         ))}
                       </div>

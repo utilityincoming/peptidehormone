@@ -203,7 +203,7 @@ export default function CatalogBrowser() {
                     Matched {match.label}{match.note && ` · ${match.note}`}
                   </p>
                 )}
-                <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.summary}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.lead ?? h.summary}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
                   {targets.length ? targets.map(id => {
                     const value = documentedAction(h, id);

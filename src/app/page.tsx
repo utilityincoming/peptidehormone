@@ -133,16 +133,17 @@ export default function Home() {
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>
         {/* ── Hero ── */}
         <section className={styles.hero} aria-labelledby="atlas-title">
-          <Container className="grid items-center gap-8 py-9 md:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-            <div>
+          <Container className="grid items-start gap-6 py-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+            <div className="lg:col-start-1 lg:row-start-1">
               <h1 id="atlas-title" className={styles.title}>
-                Peptide hormones, from sequence to evidence.
+                Nine amino acids can make a uterus contract.
               </h1>
               <p className="mt-4 max-w-xl text-lg leading-7 text-secondary">
-                Find native peptide hormones and their analogs. See which receptors
-                they act on and what human studies have found.
+                Oxytocin carries that instruction. For a peptide drug, the next question is how long the signal lasts.
               </p>
-              <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="mt-6 max-w-lg">
+            </div>
+            <div className="order-3 lg:col-start-1 lg:row-start-2 lg:self-start">
+              <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
                   Look up a molecule
                 </label>
@@ -167,16 +168,17 @@ export default function Home() {
               <p className="mt-4 text-sm text-secondary">
                 New to the subject?{" "}
                 <Link href="/what-is-a-peptide-hormone" className="underline underline-offset-2 hover:text-accent">
-                  What is a peptide hormone?
+                  How peptide hormones work
                 </Link>
               </p>
             </div>
 
-            <figure className="structure-cover">
-              <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 500px, 95vw" preload />
-              <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the nine-residue sequence ↓</a>
-              <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
-            </figure>
+            <div className="order-2 min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+              <h2 className="font-display text-2xl font-semibold">Extending the half-life of a peptide</h2>
+              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 clears in minutes. Semaglutide lasts about a week.
+                Compare how much of one modeled dose remains over two weeks, from native GLP-1 to investigational retatrutide.</p>
+              <HeroTimeline series={series} />
+            </div>
           </Container>
         </section>
 
@@ -210,7 +212,7 @@ export default function Home() {
                 {referenceCounts.families} signaling families
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                Browse by biological system to find related hormones and their analogs.
+                The gut signals a meal, the kidneys conserve water, and the pituitary sets the timing of growth and reproduction.
               </p>
             </div>
 
@@ -251,13 +253,18 @@ export default function Home() {
           </Container>
         </section>
 
-        <section id="oxytocin-figure" aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
+        <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className={`${styles.specimen} mx-auto max-w-2xl`}>
               <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
                 Oxytocin, from sequence to signal
               </h2>
-              <SequenceSignalHero />
+              <figure className="structure-cover">
+                <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 672px, 95vw" />
+                <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Inspect the nine-residue sequence ↓</a>
+                <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
+              </figure>
+              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><SequenceSignalHero /></div>
               <Link href="/hormones/oxytocin" className={styles.specimenLink}>
                 Explore oxytocin <span aria-hidden>→</span>
               </Link>
@@ -376,18 +383,15 @@ export default function Home() {
                   From minutes to days. From one receptor to three.
                 </h2>
                 <p className="mt-3 text-base leading-7 text-secondary">
-                  Native GLP-1 clears in minutes. Semaglutide lasts about a week.
-                  Tirzepatide adds the GIP receptor; retatrutide also activates
-                  glucagon. Drag across two weeks to compare one modeled dose.
+                  Tirzepatide activates the GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor. Each structure below shows where the peptide binds.
                 </p>
               </figcaption>
 
-              <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+              <div className="mx-auto mt-8 max-w-2xl">
                 <div>
                   <p className="text-sm text-plate-gold">Retatrutide at three receptors</p>
                   <StructureHero />
                 </div>
-                <HeroTimeline series={series} />
               </div>
 
               {frontier && frontierReg && (
