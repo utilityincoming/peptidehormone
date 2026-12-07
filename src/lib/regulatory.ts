@@ -39,6 +39,8 @@ export type RegulatoryStatus = (typeof REGULATORY_STATUSES)[number];
 /** Month of the most recent review pass. Each row carries its own `verified` month. */
 export const REGULATORY_AS_OF = "2026-11";
 
+export const FORZINITY_FDA_APPROVAL_DATE = "September 19, 2025";
+
 /** Rows not rechecked in the latest pass keep the month of the last full-table review. */
 const BASELINE = "2026-09";
 
@@ -464,7 +466,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   "ss-31": {
     status: "approved",
-    basis: "Elamipretide (Forzinity) received FDA accelerated approval for Barth syndrome in September 2025.",
+    basis: `On ${FORZINITY_FDA_APPROVAL_DATE}, the FDA granted accelerated approval to Forzinity (elamipretide) to improve muscle strength in adult and pediatric patients with Barth syndrome weighing at least 30 kg.`,
   },
   "aod-9604": {
     status: "restricted",
@@ -524,7 +526,6 @@ const LABEL_NAME: Record<string, string> = {
   leptin: "metreleptin",
   pth: "teriparatide",
   "pt-141": "bremelanotide",
-  "ss-31": "elamipretide",
 };
 
 const TRIAL_TERM: Record<string, string> = {
@@ -535,6 +536,10 @@ const TRIAL_TERM: Record<string, string> = {
 
 /** Rows whose source is not the default for their status. */
 const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
+  "ss-31": {
+    label: "FDA accelerated approval letter (NDA 215244)",
+    url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf",
+  },
   "thymosin-alpha-1": { label: "FDA review", url: "https://www.fda.gov/media/183820/download" },
   myostatin: dailymed("apitegromab"),
   "ghk-cu": FDA_SAFETY_RISKS,
