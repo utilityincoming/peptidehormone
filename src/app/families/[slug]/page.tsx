@@ -248,12 +248,12 @@ export default async function FamilyHub({
                   Engineered molecules built on this family&rsquo;s biology — same
                   receptors, re-tuned for stability and duration.
                 </p>
-                <div className="mt-5 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2">
+                <div className="mt-5 grid gap-px overflow-hidden reference-card bg-ink/10 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
                   {analogs.map((a) => (
                     <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-surface p-5 transition-colors hover:bg-panel">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-display text-base font-semibold">{a.name}</span>
-                        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(a.evidence ?? "Established")}`}>{a.evidence ?? "Established"}</span>
+                        <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(a.evidence ?? "Established")}`}>{a.evidence ?? "Established"}</span>
                       </div>
                       <p className="mt-1.5 text-sm leading-6 text-ink/60">{a.summary}</p>
                     </Link>

@@ -229,7 +229,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
       </div>
 
       {/* ── What is left, molecule by molecule ── */}
-      <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-7 grid gap-3 sm:grid-cols-2">
         {series.map((s) => (
           <li key={s.slug}>
             <Link
@@ -238,7 +238,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
                 s.lead ? "border-accent/50 bg-panel/70" : "border-ink/10 bg-surface/70"
               }`}
             >
-              <div className="flex items-baseline justify-between gap-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="flex items-center gap-2 font-display text-base font-semibold">
                   <span
                     className="h-2.5 w-2.5 shrink-0 rounded-full"

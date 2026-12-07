@@ -92,3 +92,39 @@ test("tier text stays legible across both palettes and simulated color vision", 
     }
   }
 });
+
+test("family analog cards keep molecule names and evidence badges inside the card", async ({ page }) => {
+  await page.goto("/families/incretins-metabolic");
+  await page.evaluate(() => document.fonts.ready);
+  const cards = page.getByRole("heading", { name: "Analogs & therapeutics" })
+    .locator("..").getByRole("link");
+  await expect(cards.first()).toBeVisible();
+  for (const width of [320, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overflow = await cards.evaluateAll(links => links.filter(link => {
+      const bounds = link.getBoundingClientRect();
+      return Array.from(link.querySelectorAll("span")).some(label => {
+        const rect = label.getBoundingClientRect();
+        return rect.left < bounds.left - 1 || rect.right > bounds.right + 1;
+      });
+    }).map(link => link.getAttribute("href")));
+    expect(overflow, `card labels at ${width}px`).toEqual([]);
+  }
+});
+
+test("homepage half-life readouts fit their molecule cards", async ({ page }) => {
+  await page.goto("/");
+  const timeline = page.getByRole("list").filter({
+    has: page.getByRole("link", { name: /Native GLP-1/ }),
+  });
+  const cards = timeline.getByRole("link");
+  await expect(cards).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overflow = await cards.evaluateAll(links => links
+      .filter(link => link.scrollWidth > link.clientWidth + 1)
+      .map(link => link.getAttribute("href")));
+    expect(overflow, `half-life readouts at ${width}px`).toEqual([]);
+  }
+});
