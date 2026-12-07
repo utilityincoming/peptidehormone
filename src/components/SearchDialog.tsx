@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
+import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
 
 import { searchHref, type ResultType } from "@/lib/search-types";
 
@@ -88,6 +88,12 @@ function Palette({ onClose }: { onClose: () => void }) {
   );
 
   const results = matches?.results;
+
+  function selectType(next: ResultType) {
+    setType(next);
+    setActive(0);
+    listRef.current?.scrollTo({ top: 0 });
+  }
 
   function changeQuery(value: string) {
     setQuery(value);
@@ -179,11 +185,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="mx-4 mb-3 sm:mx-5">
-          <SearchTypeFilters selected={type} counts={q ? matches?.counts : undefined} onSelect={next => {
-            setType(next);
-            setActive(0);
-            listRef.current?.scrollTo({ top: 0 });
-          }} />
+          <SearchTypeFilters selected={type} counts={q ? matches?.counts : undefined} onSelect={selectType} />
         </div>
         {q === "" ? (
           <div className="overflow-y-auto border-t border-ink/10 bg-panel/60 px-4 py-4 sm:px-5">
@@ -204,9 +206,11 @@ function Palette({ onClose }: { onClose: () => void }) {
               : "Loading search results…"}
           </p>
         ) : (results?.length ?? 0) === 0 ? (
-          <p role="status" className="overflow-y-auto wrap-break-word border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
-            No matches for “{q}”. Try a shorter term or a different spelling.
-          </p>
+          <div className="overflow-y-auto wrap-break-word border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
+            {matches && matches.counts.all > 0
+              ? <MatchingSearchTypes query={q} selected={type} counts={matches.counts} onSelect={selectType} />
+              : <p role="status">No matches for “{q}”. Try a shorter term or a different spelling.</p>}
+          </div>
         ) : (
           <ul ref={listRef} className="min-h-0 divide-y divide-ink/10 overflow-y-auto overscroll-contain border-t border-ink/10">
             {results?.map((result, index) => (

@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { SearchKind, SearchRecord } from "@/lib/search";
 
-import { SEARCH_TYPES, type ResultType, type SearchCounts } from "@/lib/search-types";
+import { searchHref, SEARCH_TYPES, type ResultType, type SearchCounts } from "@/lib/search-types";
 
 const KIND_LABEL: Record<SearchKind, string> = {
   Hormone: "Molecule",
@@ -65,4 +66,25 @@ export function SearchTypeFilters({ selected, counts, onSelect }: {
       </button>
     ))}
   </div>;
+}
+
+export function MatchingSearchTypes({ query, selected, counts, onSelect }: {
+  query: string;
+  selected: ResultType;
+  counts: SearchCounts;
+  onSelect?: (type: ResultType) => void;
+}) {
+  const options: ResultType[] = ["molecule", "family", "article", "all"];
+  return <>
+    <p role="status">No {selected} results for “{query}”. Try a filter with matches.</p>
+    <div role="group" aria-label="Filters with matches" className="mt-3 flex flex-wrap gap-2">
+      {options.filter(type => type !== selected && counts[type] > 0).map(type => {
+        const label = <>{type === "all" ? "All results" : SEARCH_TYPES[type]} <span className="search-count">{counts[type]}</span></>;
+        const style = "inline-flex min-h-11 items-center rounded-md border border-ink/20 bg-surface px-3 font-medium text-accent hover:bg-panel";
+        return onSelect
+          ? <button key={type} type="button" className={style} onClick={() => onSelect(type)}>{label}</button>
+          : <Link key={type} href={searchHref(query, type)} scroll={false} className={style}>{label}</Link>;
+      })}
+    </div>
+  </>;
 }

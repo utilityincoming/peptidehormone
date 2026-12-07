@@ -59,3 +59,25 @@ test("counts cover every match and stay consistent across search surfaces", asyn
   await page.getByRole("searchbox").fill("zzzznomatches");
   await expect(filters.locator(".search-count")).toHaveText(["0", "0", "0", "0"]);
 });
+
+test("empty filters offer one-tap switches on both search surfaces", async ({ page }) => {
+  await page.goto("/search?q=tirzepatide&type=family");
+  const alternatives = page.getByRole("group", { name: "Filters with matches" });
+  await expect(alternatives.getByRole("link", { name: /^Articles/ })).toBeVisible();
+  await expect(alternatives.getByRole("link", { name: /^Families/ })).toHaveCount(0);
+  await alternatives.getByRole("link", { name: /^Molecules/ }).click();
+  await expect(page).toHaveURL(/q=tirzepatide&type=molecule$/);
+  await expect(page.locator('main li a[href="/hormones/tirzepatide"]')).toBeVisible();
+
+  await page.getByRole("button", { name: "Search the reference" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("searchbox").fill("tirzepatide");
+  await dialog.getByRole("button", { name: "Families", exact: true }).click();
+  await alternatives.getByRole("button", { name: /^Articles/ }).click();
+  await expect(dialog.getByRole("button", { name: "Articles", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.locator("li").first()).toContainText("Article");
+  await expect(dialog.getByRole("searchbox")).toHaveValue("tirzepatide");
+  await dialog.getByRole("searchbox").fill("zzzznomatches");
+  await expect(dialog.getByRole("status")).toContainText("No matches");
+  await expect(alternatives).toHaveCount(0);
+});

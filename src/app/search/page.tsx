@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { searchWithCounts } from "@/lib/search";
-import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
+import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
 import { resultType, searchHref } from "@/lib/search-types";
 import SearchPageInput from "@/components/SearchPageInput";
 
@@ -59,12 +59,10 @@ export default async function SearchPage({
               </p>
               {results.length === 0 ? (
                 <div className="mt-4 rounded-lg border border-ink/10 bg-panel/40 px-4 py-5 text-sm text-secondary">
-                  {type !== "all" ? <>No {type} results. <Link href={searchHref(query, "all")} className="font-medium text-accent underline">Search all types</Link> or browse the{" "}</> :
-                    <>Nothing matched. Check the spelling, or browse the{" "}</>}
-                  <Link href="/catalog" className="font-medium text-accent hover:underline">
-                    full catalog
-                  </Link>
-                  .
+                  {counts.all > 0 ? <MatchingSearchTypes selected={type} counts={counts} query={query} /> : <>
+                    Nothing matched. Check the spelling, or browse the{" "}
+                    <Link href="/catalog" className="font-medium text-accent hover:underline">full catalog</Link>.
+                  </>}
                 </div>
               ) : (
                 <ul className="mt-4 divide-y divide-ink/10 overflow-hidden rounded-lg border border-ink/10">
