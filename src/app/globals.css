@@ -336,3 +336,9 @@ body {
 .search-submit { border-radius: .35rem; background: var(--ink); color: var(--surface); padding: .45rem .9rem; font-weight: 600; }
 .search-dialog-heading { margin-bottom: 1rem; background: #172e36; color: #f3f5ed; }
 .search-match { color: inherit; background: color-mix(in srgb, var(--accent-teal) 20%, transparent); border-radius: .15em; }
+
+.search-types { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .6rem; }
+.search-types button { min-height: 44px; min-width: 44px; padding: .4rem .65rem; border-radius: .4rem; border: 1px solid var(--card-rule); color: var(--ink); background: var(--surface); font-size: .875rem; }
+.search-types button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 650; }
+.search-masthead .search-types button { color: #e1eeea; background: transparent; border-color: #708784; }
+.search-masthead .search-types button[aria-pressed="true"] { background: #dbede6; color: #153431; border-color: #dbede6; }

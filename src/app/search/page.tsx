@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { searchRecords } from "@/lib/search";
 import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
+import { resultType, searchHref, SEARCH_KIND } from "@/lib/search-types";
 import SearchPageInput from "@/components/SearchPageInput";
 
 export const metadata: Metadata = {
@@ -16,12 +17,13 @@ export const metadata: Metadata = {
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; type?: string | string[] }>;
 }) {
   const params = await searchParams;
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = (raw ?? "").trim();
-  const results = query ? searchRecords(query, undefined, { limit: 50 }) : [];
+  const type = resultType(params.type);
+  const results = query ? searchRecords(query, undefined, { limit: 50, kind: SEARCH_KIND[type] }) : [];
 
   return (
     <>
@@ -36,7 +38,7 @@ export default async function SearchPage({
           </p>
 
           <div className="mt-6">
-            <SearchPageInput initialQuery={query} />
+            <SearchPageInput initialQuery={query} type={type} />
           </div></header>
 
           {query === "" ? (
@@ -44,7 +46,7 @@ export default async function SearchPage({
               <p className="mb-2 text-sm font-medium text-secondary">Try a search</p>
               <div className="flex flex-wrap gap-2">
                 {SEARCH_EXAMPLES.map((example) => (
-                  <Link key={example} href={`/search?q=${encodeURIComponent(example)}`} className={SEARCH_EXAMPLE_CLASS}>
+                  <Link key={example} href={searchHref(example, type)} className={SEARCH_EXAMPLE_CLASS}>
                     {example}
                   </Link>
                 ))}
@@ -57,7 +59,8 @@ export default async function SearchPage({
               </p>
               {results.length === 0 ? (
                 <div className="mt-4 rounded-lg border border-ink/10 bg-panel/40 px-4 py-5 text-sm text-secondary">
-                  Nothing matched. Check the spelling, or browse the{" "}
+                  {type !== "all" ? <>No {type} results. <Link href={searchHref(query, "all")} className="font-medium text-accent underline">Search all types</Link> or browse the{" "}</> :
+                    <>Nothing matched. Check the spelling, or browse the{" "}</>}
                   <Link href="/catalog" className="font-medium text-accent hover:underline">
                     full catalog
                   </Link>

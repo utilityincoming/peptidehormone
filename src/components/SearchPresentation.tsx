@@ -1,8 +1,10 @@
 import type { SearchKind, SearchRecord } from "@/lib/search";
 
+import { SEARCH_TYPES, type ResultType } from "@/lib/search-types";
+
 const KIND_LABEL: Record<SearchKind, string> = {
   Hormone: "Molecule",
-  Insight: "Insight",
+  Insight: "Article",
   Family: "Family",
   Term: "Glossary",
   Tool: "Page",
@@ -47,4 +49,17 @@ export function SearchResult({ result, query, compact = false }: { result: Searc
       <span className="shrink-0 self-center text-accent" aria-hidden>→</span>
     </>
   );
+}
+
+export function SearchTypeFilters({ selected, onSelect }: {
+  selected: ResultType;
+  onSelect: (type: ResultType) => void;
+}) {
+  return <div role="group" aria-label="Result type" className="search-types">
+    {(Object.keys(SEARCH_TYPES) as ResultType[]).map(type => (
+      <button key={type} type="button" aria-pressed={selected === type} onClick={() => onSelect(type)}>
+        {SEARCH_TYPES[type]}
+      </button>
+    ))}
+  </div>;
 }
