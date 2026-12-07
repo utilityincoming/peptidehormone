@@ -119,7 +119,16 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   }, [waiting]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const transcript = scrollRef.current;
+    if (!transcript) return;
+    if (!messages.length) {
+      transcript.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    transcript.scrollTo({
+      top: transcript.scrollHeight,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }, [messages, loading]);
 
   async function send(text: string) {
