@@ -1,3 +1,4 @@
+import { controlStates } from "@/lib/interaction-states";
 import Link from "next/link";
 import type { SearchKind, SearchRecord } from "@/lib/search";
 
@@ -52,14 +53,15 @@ export function SearchResult({ result, query, compact = false }: { result: Searc
   );
 }
 
-export function SearchTypeFilters({ selected, counts, onSelect }: {
+export function SearchTypeFilters({ selected, counts, onSelect, disabled = false }: {
+  disabled?: boolean;
   selected: ResultType;
   counts?: SearchCounts;
   onSelect: (type: ResultType) => void;
 }) {
-  return <div role="group" aria-label="Result type" className="search-types">
+  return <div role="group" aria-label="Result type" data-search-types-empty={counts?.all === 0 || undefined} className="search-types">
     {(Object.keys(SEARCH_TYPES) as ResultType[]).map(type => (
-      <button key={type} type="button" aria-label={SEARCH_TYPES[type]}
+      <button disabled={disabled} key={type} type="button" aria-label={SEARCH_TYPES[type]}
         title={counts ? `${counts[type]} ${counts[type] === 1 ? "match" : "matches"}` : undefined}
         aria-pressed={selected === type} onClick={() => onSelect(type)}>
         {SEARCH_TYPES[type]}{counts && <span className="search-count" aria-hidden="true">{counts[type]}</span>}
@@ -68,13 +70,15 @@ export function SearchTypeFilters({ selected, counts, onSelect }: {
   </div>;
 }
 
-export function MatchingSearchTypes({ query, selected, counts, onSelect }: {
+export function MatchingSearchTypes({ query, selected, counts, onSelect, disabled = false }: {
+  disabled?: boolean;
   query: string;
   selected: ResultType;
   counts: SearchCounts;
   onSelect?: (type: ResultType) => void;
 }) {
   const options: ResultType[] = ["molecule", "family", "article", "all"];
+  if (!counts.all) return <p data-search-alternatives-empty role="status">No filter has matches. Try a shorter molecule name or a different search term.</p>;
   return <>
     <p role="status">No {selected} results for “{query}”. Try a filter with matches.</p>
     <div role="group" aria-label="Filters with matches" className="mt-3 flex flex-wrap gap-2">
@@ -82,9 +86,16 @@ export function MatchingSearchTypes({ query, selected, counts, onSelect }: {
         const label = <>{type === "all" ? "All results" : SEARCH_TYPES[type]} <span className="search-count">{counts[type]}</span></>;
         const style = "inline-flex min-h-11 items-center rounded-md border border-ink/20 bg-surface px-3 font-medium text-accent hover:bg-panel";
         return onSelect
-          ? <button key={type} type="button" className={style} onClick={() => onSelect(type)}>{label}</button>
-          : <Link key={type} href={searchHref(query, type)} scroll={false} className={style}>{label}</Link>;
+          ? <button disabled={disabled} key={type} type="button" className={style} onClick={() => onSelect(type)}>{label}</button>
+          : disabled ? <span key={type} aria-disabled="true" className={style}>{label}</span> : <Link key={type} href={searchHref(query, type)} scroll={false} className={style}>{label}</Link>;
       })}
     </div>
   </>;
 }
+
+
+SearchTypeFilters.states = controlStates(".search-types button", "[data-search-types-empty]");
+MatchingSearchTypes.states = {
+  ...controlStates('[aria-label="Filters with matches"] :is(button,a)', "[data-search-alternatives-empty]"),
+  disabled: '[aria-label="Filters with matches"] :is(button:disabled,[aria-disabled=true])',
+};

@@ -455,7 +455,7 @@ function PassPanel({
             Get a Research Pass
           </a>
         )}
-        <form onSubmit={redeem} className="flex flex-1 items-center gap-2">
+        <form data-pass-code aria-busy={busy} onSubmit={redeem} className="flex flex-1 items-center gap-2">
           <input
             value={code}
             onChange={(e) => setCode(e.target.value)}
@@ -470,11 +470,11 @@ function PassPanel({
             disabled={busy || !code.trim()}
             className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border border-accent/50 px-4 text-sm font-medium text-accent transition-opacity disabled:opacity-40"
           >
-            Unlock
+            {busy ? "Checking code…" : "Unlock"}
           </button>
         </form>
       </div>
-      {err && <p role="alert" className="mt-3 text-sm text-red-700">{err}</p>}
+      {err && <p data-pass-code-error role="alert" className="mt-3 text-sm text-red-700">{err}</p>}
     </div>
   );
 }
@@ -502,3 +502,5 @@ const MD = {
     <code {...props} className="rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[13px]" />
   ),
 };
+
+PassPanel.states = { ...controlStates("[data-pass-code] button", "[data-pass-code] input:placeholder-shown"), loading: "[data-pass-code][aria-busy=true]", error: "[data-pass-code-error]" };

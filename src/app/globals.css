@@ -408,3 +408,11 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .tier-purple::before { transform: rotate(45deg); }
 .tier-slate::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .tier-amber::before { height: .2em; vertical-align: .21em; }
+
+/* Fallback fonts can make 60ch wider than the reading column. Leave a
+   measurable difference between settings even when both measures are capped. */
+@media (min-width: 40rem) {
+  .profile-reading:not(:has(input[value="wide"]:checked)) {
+    --reading-measure: min(60ch, 90%);
+  }
+}

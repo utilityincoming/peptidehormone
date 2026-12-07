@@ -19,6 +19,7 @@ test("a keyboard reader can widen profile prose with JavaScript disabled", async
     await page.goto("/hormones/oxytocin");
     const prose = page.locator(".profile-reading .article-prose").first();
     const width = () => prose.evaluate(el => el.getBoundingClientRect().width);
+    await page.evaluate(() => document.fonts.ready);
     const standard = await width();
     await page.getByRole("radio", {name:"Standard"}).focus();
     await page.keyboard.press("ArrowRight");

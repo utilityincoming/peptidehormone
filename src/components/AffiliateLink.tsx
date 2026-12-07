@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { AFFILIATE_REL } from "@/lib/affiliate";
@@ -26,9 +27,11 @@ export function AffiliateLink({
   surface,
   className,
   describedBy,
+  disabled = false,
   children,
 }: {
   href: string;
+  disabled?: boolean;
   vendor: string;
   slug?: string;
   surface: Surface;
@@ -36,8 +39,9 @@ export function AffiliateLink({
   describedBy?: string;
   children: ReactNode;
 }) {
+  if (!href || disabled) return <span data-vendor-unavailable={!href || undefined} role="link" aria-disabled="true" className={className}>{children}</span>;
   return (
-    <a
+    <a data-vendor-destination
       href={href}
       target="_blank"
       rel={AFFILIATE_REL}
@@ -71,7 +75,7 @@ export function CopyCode({
   const comfortable = size === "comfortable";
   return (
     <>
-    <button disabled={copying}
+    <button data-copy-code data-copy-empty={!code || undefined} disabled={copying || !code}
       type="button"
       onClick={async () => {
         try {
@@ -93,7 +97,7 @@ export function CopyCode({
           : "gap-1.5 rounded-md border border-dashed border-accent-teal/50 bg-accent-teal/[0.08] px-2 py-0.5 font-mono text-[12px] text-accent-teal hover:bg-accent-teal/[0.14]"
       } ${className}`}
     >
-      {code}
+      {code || "No code available"}
       <span
         className={`font-sans font-medium uppercase ${
           comfortable ? "text-xs tracking-[0.12em] text-accent" : "text-[10px] text-accent-teal"
@@ -108,3 +112,7 @@ export function CopyCode({
     </>
   );
 }
+
+CopyCode.states = controlStates("[data-copy-code]", "[data-copy-empty]");
+
+AffiliateLink.states = { ...controlStates("[data-vendor-destination]", "[data-vendor-unavailable]"), disabled: 'span[role="link"][aria-disabled="true"]' };

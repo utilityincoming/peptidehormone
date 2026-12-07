@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { Fragment, useId, useState } from "react";
 import { MechanismEvidence } from "./MechanismEvidence";
 import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
@@ -9,7 +10,7 @@ import Link from "next/link";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
 
-export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormone[]; diffOnly?: boolean }) {
+export function ReceptorMatrix({ hormones, diffOnly = false, disabled = false }: { hormones: Hormone[]; disabled?: boolean; diffOnly?: boolean }) {
   const [expanded, setExpanded] = useState<ReceptorId | null>(null);
   const detailId = useId();
   const receptors = comparisonTargets(hormones);
@@ -20,7 +21,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
   })).size > 1;
   const visible = diffOnly ? receptors.filter(differs) : receptors;
 
-  return <section className="receptor-panel">
+  return <section data-receptor-empty={!visible.length || undefined} className="receptor-panel">
     <h3 className="matrix-heading">Direct receptor actions</h3>
     <p className="figure-note mt-1">Select a receptor to inspect the action evidence. Affinity values link to the binding assay for the tested molecular form. Unknown marks a field without a verified measurement or action.</p>
     {hormones.length === 2 && hormones[0].family !== hormones[1].family &&
@@ -39,7 +40,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
           <tbody>{visible.map(id => <Fragment key={id}>
             <tr className={`matrix-values ${differs(id) ? "bg-accent/5" : ""}`}>
               <th scope="row">
-                <button type="button" aria-expanded={expanded === id}
+                <button type="button" disabled={disabled} aria-expanded={expanded === id}
                   aria-controls={`${detailId}-${id}`} onClick={() => setExpanded(expanded === id ? null : id)}>
                   {RECEPTORS[id]}<i aria-hidden="true" />
                 </button>
@@ -86,3 +87,5 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
     </ul>
   </section>;
 }
+
+ReceptorMatrix.states = controlStates(".receptor-panel button", "[data-receptor-empty]");

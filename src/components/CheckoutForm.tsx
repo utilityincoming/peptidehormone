@@ -52,6 +52,7 @@ export default function CheckoutForm() {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [paid, setPaid] = useState(false);
+  const [available, setAvailable] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
@@ -88,6 +89,7 @@ export default function CheckoutForm() {
 
         const loadActionsResult = await checkout.loadActions();
         if (loadActionsResult.type === "success") {
+          setAvailable(true);
           form.on("confirm", async (event) => {
             try {
               const result = await loadActionsResult.actions.confirm({ formConfirmEvent: event });
@@ -99,8 +101,11 @@ export default function CheckoutForm() {
               }
             } catch (err) {
               console.error("Payment confirmation error:", err);
+              setError("Payment status could not be confirmed. Check your receipt before trying again.");
             }
           });
+        } else {
+          setError("Could not load the payment form. Reload this page to try again.");
         }
       } catch (err) {
         console.error(err);
@@ -111,7 +116,7 @@ export default function CheckoutForm() {
 
   return (
     <>
-      <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" onLoad={() => setReady(true)} />
+      <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" onLoad={() => setReady(true)} onError={() => setError("The payment form could not load. Check your connection and reload this page.")} />
       {paid && (
         <div role="status" className="mb-4 rounded-2xl border border-ink/10 bg-panel/60 p-4 text-sm leading-6">
           <p className="font-semibold">Payment received — thank you.</p>
@@ -122,8 +127,19 @@ export default function CheckoutForm() {
           </p>
         </div>
       )}
-      <div id="checkout-form" className="rounded-2xl bg-white p-4" hidden={paid} />
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {!paid && !available && !error && <p role="status" data-checkout-loading>Loading payment form…</p>}
+      <div id="checkout-form" aria-disabled={!available || paid} inert={!available || paid} className="rounded-2xl bg-white p-4" hidden={paid} />
+      {error && <p data-checkout-error role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </>
   );
 }
+
+CheckoutForm.states = {
+  default: "#checkout-form",
+  hover: "#checkout-form:hover",
+  "focus-visible": "#checkout-form:focus-within",
+  disabled: "#checkout-form[inert]",
+  empty: "#checkout-form:empty",
+  loading: "[data-checkout-loading]",
+  error: "[data-checkout-error]",
+};

@@ -37,8 +37,31 @@ function stateNames(type, names = new Set()) {
   return names;
 }
 
+const nativeControls = new Set(["button", "input", "select", "textarea", "summary", "dialog", "a", "Link"]);
+function inspectBody(body) {
+  const tags = new Set();
+  let events = false;
+  let fetches = false;
+  function visit(node) {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      tags.add(node.tagName.getText());
+      events ||= node.attributes.properties.some(prop => ts.isJsxAttribute(prop) && /^on[A-Z]/.test(prop.name.getText()));
+    }
+    if (ts.isCallExpression(node) && node.expression.getText() === "fetch") fetches = true;
+    ts.forEachChild(node, visit);
+  }
+  if (body) visit(body);
+  return { tags, events, fetches };
+}
+
 for (const source of program.getSourceFiles()) {
   if (!files.includes(source.fileName)) continue;
+  // Local helpers such as Palette and Th are exercised through the public
+  // widget that renders them. Keep them in the inventory with that owner.
+  const moduleSymbol = checker.getSymbolAtLocation(source);
+  const exported = new Set(moduleSymbol ? checker.getExportsOfModule(moduleSymbol).flatMap(symbol =>
+    symbol.declarations ?? []
+  ) : []);
   function visit(node) {
     if (
       ts.isFunctionDeclaration(node) ||
@@ -50,19 +73,15 @@ for (const source of program.getSourceFiles()) {
         (ts.isVariableDeclaration(node.parent)
           ? node.parent.name.getText(source)
           : "");
-      const body = node.body?.getText(source) || "";
-      const ownsControl =
-        /<(?:button|input|select|textarea|summary|dialog|GlossaryDisclosure)\b|\bon(?:Click|Change|KeyDown|Submit|PointerEnter|Focus)=/.test(
-          body,
-        );
-      const fetches = /\bfetch\s*\(/.test(body);
-      const rendersLink =
-        source.fileName.includes("/src/components/") &&
-        /<(?:Link|a)\b/.test(body);
-      if (
-        /^[A-Z]/.test(name) &&
-        (ownsControl || rendersLink || fetches || phaseOne.has(name))
-      ) {
+      if (!/^[A-Z]/.test(name)) {
+        ts.forEachChild(node, visit);
+        return;
+      }
+      const binding = ts.isVariableDeclaration(node.parent) ? node.parent : node;
+      const component = binding.name && checker.getTypeAtLocation(binding.name);
+      const selectors = component?.getProperty("states");
+      const { tags, events, fetches } = inspectBody(node.body);
+      if (events || fetches || selectors || phaseOne.has(name) || [...tags].some(tag => nativeControls.has(tag))) {
         const props = node.parameters[0];
         const api = new Set();
         if (props) {
@@ -75,8 +94,6 @@ for (const source of program.getSourceFiles()) {
         }
         // A component can publish selectors for its native DOM states as well
         // as controlled React props. The browser contracts exercise these selectors.
-        const component = node.name && checker.getTypeAtLocation(node.name);
-        const selectors = component?.getProperty("states");
         if (selectors) {
           for (const slot of checker
             .getTypeOfSymbolAtLocation(selectors, node)
@@ -88,21 +105,40 @@ for (const source of program.getSourceFiles()) {
               api.add(slot.name);
           }
         }
+        const behavior = events || fetches || selectors || phaseOne.has(name);
+        const publicWidget = exported.has(binding) || selectors;
         const required =
           fetches || name === "SearchDialog"
             ? [...states, "loading", "error"]
             : states;
+        const kind = behavior && publicWidget ? "widget" : behavior ? "helper" : "native markup";
         rows.push({
           file: relative(process.cwd(), source.fileName),
           name,
-          required,
-          missing: required.filter((s) => !api.has(s)),
+          children: [...tags].filter(tag => /^[A-Z]/.test(tag)),
+          kind,
+          required: kind === "native markup" ? [] : required,
+          missing: kind === "native markup" ? [] : required.filter((s) => !api.has(s)),
         });
       }
     }
     ts.forEachChild(node, visit);
   }
   visit(source);
+}
+// Each private control must have an owning widget with the required states.
+function widgetOwners(child, visited = new Set()) {
+  if (visited.has(child)) return [];
+  visited.add(child);
+  const parents = rows.filter(r => r.file === child.file && r.children.includes(child.name));
+  return parents.flatMap(r => r.kind === "widget" ? [r] : widgetOwners(r, visited));
+}
+for (const row of rows.filter(r => r.kind === "helper")) {
+  const owners = widgetOwners(row);
+  if (owners.length) {
+    row.owner = owners.map(r => r.name).join(", ");
+    row.missing = row.required.filter(s => owners.some(r => !r.required.includes(s) || r.missing.includes(s)));
+  }
 }
 if (gateOne) {
   const scoped = rows.filter((row) => phaseOne.has(row.name));
@@ -121,6 +157,7 @@ if (gateOne) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "contracts.json"), JSON.stringify(rows, null, 2));
   console.log(rows.length + " interactive component APIs inspected");
-  if (!rows.length || rows.some((row) => row.missing.length))
-    process.exitCode = 1;
+  const failures = rows.filter(row => row.missing.length);
+  for (const row of failures) console.error(row.file, row.name, row.missing.join(", "));
+  if (!rows.length || failures.length) process.exitCode = 1;
 }

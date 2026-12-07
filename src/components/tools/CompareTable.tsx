@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
 import { HalfLifeOverlay } from "./HalfLifeOverlay";
 import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
@@ -145,8 +146,9 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
     </div>
     {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} />}
     <label className="my-4 flex items-center gap-2 font-medium">
-      <input type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
+      <input data-compare-differences disabled={hormones.length < 2} type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
     </label>
+    {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
     <MolecularComparison hormones={hormones} diffOnly={diffOnly} />
     <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
@@ -185,3 +187,5 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
     </>
   );
 }
+
+CompareTable.states = controlStates("[data-compare-differences]", "[data-compare-empty]");

@@ -9,3 +9,5 @@ Lighthouse CI runs three cold mobile navigations per monograph, using the five m
 The first baseline was collected against the local production build of b7577a9. Same-revision repeat captures identify nondeterministic screenshot changes. Browser and build activity shared a machine. These are lab observations. Search traffic, affiliate revenue, free-question usage and real-device performance were not measured.
 
 [First observed route and component results](../../docs/ux-audit/phase-0.md)
+
+The contract report distinguishes native markup, private controls and public widgets. Native links and disclosures are included in the route measurements. Widgets with JavaScript event handlers or fetches must publish the required typed state props or DOM selectors. A private helper can share the contract of a widget that actually renders it. Missing widget states, missing helper owners, missing async states and missing Phase 1 contracts fail CI. The report includes the owner of each helper.

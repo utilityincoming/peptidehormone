@@ -68,9 +68,9 @@ for (const [i, r] of routes.entries()) {
   );
 }
 console.log(
-  "\n## Component API baseline\n\n| Owner | Component | Missing declared states |\n|---|---|---|",
+  "\n## Component API baseline\n\n| File | Component | Interaction owner | Missing declared states |\n|---|---|---|---|",
 );
 for (const c of contracts)
   console.log(
-    "| " + [c.file, c.name, c.missing.join(", ") || "Green"].join(" | ") + " |",
+    "| " + [c.file, c.name, c.owner ?? c.kind ?? c.name, c.missing.join(", ") || "—"].join(" | ") + " |",
   );

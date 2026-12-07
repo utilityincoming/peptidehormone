@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useState } from "react";
 import { SequenceAnchor } from "./SequenceAnchor";
 import Link from "next/link";
@@ -102,6 +103,7 @@ export default function CatalogBrowser() {
             {(["family", "name", "mw", "halflife"] as Sort[]).map((s) => (
               <button
                 key={s}
+                disabled={results.length < 2}
                 type="button"
                 onClick={() => setSort(s)}
                 aria-pressed={sort === s}
@@ -142,7 +144,7 @@ export default function CatalogBrowser() {
 
       {/* Grid */}
       {results.length === 0 ? (
-        <div className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/50">
+        <div data-catalog-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/50">
           No molecules match. Try a broader search or clear the filters.
         </div>
       ) : asTable ? (
@@ -249,3 +251,5 @@ function Facet({ label, value, change, options }: {
     </select>
   </label>;
 }
+
+CatalogBrowser.states = controlStates(".catalog-controls button[aria-pressed]", "[data-catalog-empty]");

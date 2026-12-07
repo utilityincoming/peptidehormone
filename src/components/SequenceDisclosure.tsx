@@ -1,10 +1,11 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useRef, useState } from "react";
 import type { PeptideSequence } from "@/lib/sequences";
 import type { SequenceViewer } from "./SequenceViewer";
 
-export function SequenceDisclosure({ seq }: { seq: PeptideSequence }) {
+export function SequenceDisclosure({ seq, disabled = false }: { seq: PeptideSequence; disabled?: boolean }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const [Viewer, setViewer] = useState<typeof SequenceViewer | null>(null);
   const chains = seq.chains ?? [{name: "", residues: seq.residues ?? ""}];
@@ -21,8 +22,9 @@ export function SequenceDisclosure({ seq }: { seq: PeptideSequence }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <details ref={disclosure} className="mt-2" onToggle={enhance}>
-    <summary>Inspect sequence and chemical features</summary>
+  if (!chains.some(c => c.residues)) return <p data-disclosure-empty>No sequence is documented for this form. Check the source record.</p>;
+  return <details data-sequence-disclosure ref={disclosure} className="mt-2" onToggle={enhance}>
+    <summary aria-disabled={disabled || undefined} onClick={disabled ? event => event.preventDefault() : undefined}>Inspect sequence and chemical features</summary>
     {Viewer ? <Viewer seq={seq} /> : <div>
       <p className="font-semibold">{seq.form}</p>
       {chains.map((c, i) => <div key={i}>
@@ -36,3 +38,5 @@ export function SequenceDisclosure({ seq }: { seq: PeptideSequence }) {
     </div>}
   </details>;
 }
+
+SequenceDisclosure.states = { ...controlStates("[data-sequence-disclosure] > summary", "[data-disclosure-empty]"), disabled: "[data-sequence-disclosure] > summary[aria-disabled=true]" };

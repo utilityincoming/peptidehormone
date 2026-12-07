@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -30,18 +31,19 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
   }, [rows, sort]);
 
   return (
-    <div className="overflow-x-auto reference-card">
+    <div data-glance-table className="overflow-x-auto reference-card">
       <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-ink/10 text-xs uppercase tracking-wide text-muted">
-            <Th onClick={() => setSort("name")} active={sort === "name"}>Molecule</Th>
+            <Th disabled={rows.length < 2} onClick={() => setSort("name")} active={sort === "name"}>Molecule</Th>
             <th className="p-4 font-medium">Receptor</th>
-            <Th onClick={() => setSort("evidence")} active={sort === "evidence"}>Evidence</Th>
-            <Th onClick={() => setSort("mw")} active={sort === "mw"}>MW</Th>
-            <Th onClick={() => setSort("halflife")} active={sort === "halflife"}>Half-life</Th>
+            <Th disabled={rows.length < 2} onClick={() => setSort("evidence")} active={sort === "evidence"}>Evidence</Th>
+            <Th disabled={rows.length < 2} onClick={() => setSort("mw")} active={sort === "mw"}>MW</Th>
+            <Th disabled={rows.length < 2} onClick={() => setSort("halflife")} active={sort === "halflife"}>Half-life</Th>
           </tr>
         </thead>
         <tbody>
+          {!rows.length && <tr data-glance-empty><td colSpan={5}>No molecules match. Clear a filter to see more records.</td></tr>}
           {ordered.map((row) => (
             <tr key={row.slug} className="border-t border-ink/[0.06]">
               <td className="p-4">
@@ -66,12 +68,14 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
   );
 }
 
-function Th({ children, onClick, active }: { children: string; onClick: () => void; active: boolean }) {
+function Th({ children, onClick, active, disabled }: { disabled?: boolean; children: string; onClick: () => void; active: boolean }) {
   return (
     <th className="p-4 font-medium">
-      <button type="button" onClick={onClick} className={active ? "text-accent" : "hover:text-ink"}>
+      <button type="button" disabled={disabled} onClick={onClick} className={active ? "text-accent" : "hover:text-ink"}>
         {children}
       </button>
     </th>
   );
 }
+
+GlanceTable.states = controlStates("[data-glance-table] th button", "[data-glance-empty]");
