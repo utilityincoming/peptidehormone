@@ -22,8 +22,6 @@ import Link from "next/link";
 export interface TimelineSeries {
   slug: string;
   name: string;
-  /** Market nickname, shown quoted (e.g. "GLP-3"). */
-  alias?: string;
   /** Representative half-life in minutes. */
   halfLifeMin: number;
   /** Short display half-life, e.g. "~6 days". */
@@ -258,7 +256,6 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
               </div>
 
               <p className="mt-1 text-xs text-ink/60">
-                {s.alias ? <>Sold informally as &ldquo;{s.alias}&rdquo; · </> : null}
                 half-life {s.halfLifeLabel}
               </p>
 

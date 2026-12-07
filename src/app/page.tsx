@@ -20,15 +20,15 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   description:
-    "Look up a peptide hormone, follow its receptor, and see how far the human evidence goes. Native hormones, engineered analogs, and the papers behind them. Not medical advice.",
+    "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
 };
 
 // Short card copy; article introductions remain unchanged.
 const HOME_SUMMARIES: Record<string, string> = {
   "two-residues-apart": "Oxytocin and vasopressin differ by just two amino acids. How small sequence changes separate reproductive signaling from water balance — and why their clinical evidence differs.",
   "the-fat-hormone-that-falls-as-fat-rises": "Adiponectin links fat tissue to metabolism. Why a strong disease association has not translated into a replacement medicine.",
-  "the-neuron-behind-the-hot-flash": "Kisspeptin, neurokinin B, and dynorphin connect reproductive pulses to temperature regulation. Follow the mechanism from neuron to clinical test.",
-  "the-gene-the-parents-fight-over": "IGF-2 and genomic imprinting: how parental gene expression shapes growth, and what happens when that regulation changes.",
+  "the-neuron-behind-the-hot-flash": "Kisspeptin, neurokinin B, and dynorphin connect reproductive pulses to temperature regulation. Clinical studies have tested what happens when one of those signals is blocked.",
+  "the-gene-the-parents-fight-over": "In most tissues, only the copy of IGF2 inherited from the father is active. What does that mean for fetal growth?",
   "glp-1-signaling": "How GLP-1 links a meal to insulin release: the receptor, the intracellular signal, and why glucose matters.",
   "the-note-without-the-incretin": "Eloralintide targets amylin receptors rather than GLP-1. What its molecular design and human trials show — and what tolerability claims still need to prove.",
   "glp-1-in-a-pill": "Two routes to an oral GLP-1 drug: help a peptide cross the gut barrier, or activate the receptor with a small molecule.",
@@ -39,13 +39,13 @@ const HOME_SUMMARIES: Record<string, string> = {
 const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "sourced",
-    title: "Sourced, not asserted",
+    title: "Where the evidence comes from",
     body: "Monographs and explainers link to primary literature, structural data, and trial records so you can check the evidence and its limits.",
   },
   {
     icon: "research",
-    title: "Research-grade, not medical",
-    body: "Reference material for understanding the biology. Nothing here is medical advice, a recommendation, or a substitute for a clinician.",
+    title: "Using this reference",
+    body: "These profiles explain the biology and summarize research findings. For advice about your own care, consult a clinician.",
   },
   {
     icon: "independent",
@@ -71,7 +71,6 @@ const STATS: { n: string; label: string }[] = [
 const LINEAGE: {
   slug: string;
   name: string;
-  alias?: string;
   receptors: string[];
   color: string;
   lead?: boolean;
@@ -87,7 +86,6 @@ const LINEAGE: {
   {
     slug: "retatrutide",
     name: "Retatrutide",
-    alias: "GLP-3",
     receptors: ["GIP", "GLP-1", "glucagon"],
     color: "var(--accent)",
     lead: true,
@@ -136,16 +134,16 @@ export default function Home() {
           <Container className="grid items-start gap-4 py-6 sm:gap-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
             <div className="lg:col-start-1 lg:row-start-1">
               <h1 id="atlas-title" className={styles.title}>
-                Nine amino acids can make a uterus contract.
+                How peptide hormones carry a signal
               </h1>
               <p className="mt-4 max-w-xl text-lg leading-7 text-secondary">
-                Oxytocin acts in brief pulses during labor, while incretin drugs for diabetes extend a meal signal across days.
+                After a meal, the gut releases GLP-1. This hormone circulates for only a few minutes. In that time, it helps the pancreas release insulin when blood glucose is elevated.
               </p>
             </div>
             <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
-                  Look up a molecule
+                  Find a molecule
                 </label>
                 <div className="lookup-bar">
                   <input
@@ -164,9 +162,8 @@ export default function Home() {
             </div>
 
             <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-2xl font-semibold">An incretin can last minutes or days</h2>
-              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 clears in minutes. Semaglutide lasts about a week.
-                Compare how much of one modeled dose remains over two weeks, from native GLP-1 to investigational retatrutide.</p>
+              <h2 className="font-display text-2xl font-semibold">How long does a molecule stay in circulation?</h2>
+              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 has a half-life of about two minutes. For semaglutide, it’s about a week. Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
               <HeroTimeline series={series} />
             </div>
             <div className="lg:col-start-1 lg:row-start-3">
@@ -176,7 +173,7 @@ export default function Home() {
               </figure>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
                 <Link href="/catalog" className="hover:underline">Browse all molecules <span aria-hidden>→</span></Link>
-                <a href="#families" className="hover:underline">Browse signaling families <span aria-hidden>↓</span></a>
+                <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
                 <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
                 <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
               </div>
@@ -198,7 +195,7 @@ export default function Home() {
                 {referenceCounts.families} signaling families
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                The gut signals a meal, the kidneys conserve water, and the pituitary sets the timing of growth and reproduction.
+                Peptide hormones help the body respond to a meal, conserve water, and coordinate growth and reproduction. Browse the families to see which molecules share a role.
               </p>
             </div>
 
@@ -243,11 +240,14 @@ export default function Home() {
           <Container>
             <div className={`${styles.specimen} mx-auto max-w-2xl`}>
               <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
-                Oxytocin, from sequence to signal
+                How oxytocin fits its receptor
               </h2>
+              <p className="mb-4 leading-7 text-secondary">
+                Oxytocin is nine amino acids long. A bond between two cysteines holds part of the molecule in a ring. The structure below shows how that ring sits in the receptor’s binding pocket.
+              </p>
               <figure className="structure-cover">
                 <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 672px, 95vw" />
-                <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Inspect the nine-residue sequence ↓</a>
+                <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
                 <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
               </figure>
               <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><SequenceSignalHero /></div>
@@ -279,11 +279,10 @@ export default function Home() {
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Essays that start from the paper
+                Questions from the research
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                Each essay follows one molecule or one question back to the receptor,
-                the signal, and the human evidence.
+                Why do two similar hormones have different effects? What changes during a hot flash? Each essay follows a question through the studies that examined it.
               </p>
               <Link
                 href="/insights"
@@ -316,7 +315,7 @@ export default function Home() {
                   </h3>
                   <p className="mt-3 leading-7 text-secondary">{HOME_SUMMARIES[lead.slug] ?? lead.dek}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform group-hover:translate-x-0.5">
-                    Read the deep-dive <span aria-hidden>→</span>
+                    Read the essay <span aria-hidden>→</span>
                   </span>
                 </div>
               </Link>
@@ -344,7 +343,7 @@ export default function Home() {
                         </span>
                       </div>
                       <h3 className="mt-3 font-display text-lg font-semibold leading-snug">
-                        {post.title}
+                        {post.slug === "the-gene-the-parents-fight-over" ? "Why it matters which parent passes on IGF2" : post.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-secondary">
                         {HOME_SUMMARIES[post.slug] ?? post.dek}
@@ -366,10 +365,10 @@ export default function Home() {
                   Featured explainer
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                  From minutes to days. From one receptor to three.
+                  One peptide, three receptors
                 </h2>
                 <p className="mt-3 text-base leading-7 text-secondary">
-                  Tirzepatide activates the GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor. Each structure below shows where the peptide binds.
+                  Retatrutide activates the GLP-1, GIP, and glucagon receptors. Look for the same peptide in the binding pocket of each receptor below.
                 </p>
               </figcaption>
 
@@ -384,16 +383,13 @@ export default function Home() {
                 <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
                   <p>
                     <span className="font-medium text-plate-gold">
-                      Retatrutide is not an approved medicine.
+                      U.S. regulatory status
                     </span>{" "}
-                    {frontierReg.basis} &ldquo;GLP-3&rdquo; is a market nickname
-                    for it, not a hormone — there is no GLP-3 — and material sold
-                    under that name is research-use-only, outside the approved-drug
-                    system.
+                    {frontierReg.basis}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                     {[
-                      { href: "/insights/the-triple-agonist", label: "What the triple agonist is" },
+                      { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
                       { href: "/insights/is-there-a-glp-4", label: "Is there a GLP-4?" },
                       ...(frontierLink
                         ? [
@@ -439,23 +435,17 @@ export default function Home() {
           <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
             <div>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Follow the mechanism.
-                <span className="text-accent"> Question the claim.</span>
+                How we grade evidence
               </h2>
               <p className="mt-4 max-w-md text-lg leading-8 text-secondary">
-                Peptide engineering is changing what a hormone can do and how long
-                it can last. That deserves attention, not a free pass. Our evidence
-                labels distinguish established findings from investigational and
-                preclinical work; approval status is tracked separately. A receptor
-                mechanism can explain a hypothesis. It cannot, by itself, prove a
-                clinical benefit.
+                A receptor study can show where a peptide binds. A clinical trial can test whether that finding matters to patients. Each profile identifies the evidence behind its claims and lists the molecule’s regulatory status separately.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link
                   href="/methodology"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
                 >
-                  How we grade
+                  Read our methodology
                   <span aria-hidden>→</span>
                 </Link>
                 <Link
@@ -487,11 +477,10 @@ export default function Home() {
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Check a half-life before you trust a claim
+                Explore a peptide’s half-life
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                In-browser estimates from the numbers on each monograph. No account.
-                Not dosing advice.
+                Choose a molecule and follow how its modeled concentration changes over time. The calculators use values from the linked profiles.
               </p>
               <Link
                 href="/tools"

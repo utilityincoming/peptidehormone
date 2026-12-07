@@ -20,7 +20,7 @@ test("catalog matches evidence and action on the selected receptor", async ({ pa
 
 test("homepage lookup opens a shareable search result", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "Look up a molecule" }).fill("oxytocin");
+  await page.getByRole("searchbox", { name: "Find a molecule" }).fill("oxytocin");
   await page.getByRole("search", { name: "Molecule lookup" }).getByRole("button").click();
   await expect(page).toHaveURL(/search\?q=oxytocin$/);
   await expect(page.getByRole("main").locator('a[href="/hormones/oxytocin"]')).toBeVisible();
