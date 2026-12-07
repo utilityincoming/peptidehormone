@@ -36,15 +36,18 @@ export default async function CatalogHalfLife({ searchParams }: { searchParams: 
     });
   const selected = compounds.find(c => c.slug === field("molecule"));
   return (
+    <>
+    {unit && !initialUnit && <p role="alert" className="figure-note">The linked time unit is unsupported. Select minutes, hours or days and re-enter the time values.</p>}
     <HalfLifeCalculator
-      initialHalfLife={t12 ?? selected?.value}
+      initialHalfLife={unit && !initialUnit ? "" : t12 ?? selected?.value}
       initialLogTime={scale === "log"}
       initialUnit={initialUnit ?? selected?.unit}
       initialCompound={selected?.slug}
-      initialInterval={interval}
+      initialInterval={unit && !initialUnit ? "" : interval}
       initialDose={dose}
-      initialCompare={t12b}
+      initialCompare={unit && !initialUnit ? "" : t12b}
       compounds={compounds}
     />
+    </>
   );
 }

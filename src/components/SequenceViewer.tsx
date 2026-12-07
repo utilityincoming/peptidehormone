@@ -28,7 +28,14 @@ export function SequenceViewer({ seq }: { seq: PeptideSequence }) {
           </div>
         </div>
       ))}
-      <p className="figure-note" aria-live="polite">{selected.description || "Select an outlined residue to inspect its annotation."}</p>
+      {seq.marks.length > 0 && <>
+        <p className="figure-note" aria-live="polite">{selected.description || "Select an outlined residue to inspect its annotation."}</p>
+        <details className="figure-note">
+          <summary>All sequence annotations</summary>
+          <ul>{seq.marks.map((mark, index) =>
+            <li key={index}><strong>{mark.label}</strong> · {mark.detail}</li>)}</ul>
+        </details>
+      </>}
     </div>
   );
 }

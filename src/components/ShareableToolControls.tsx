@@ -12,15 +12,18 @@ export function ShareableToolControls({
 }) {
   const [note, setNote] = useState<string | null>(null);
 
-  async function copyLink() {
-    const url = window.location.href;
-    await navigator.clipboard.writeText(url);
-    setNote("Link copied.");
-  }
+  const [busy, setBusy] = useState(false);
 
-  async function copyData() {
-    await navigator.clipboard.writeText(dataText);
-    setNote("Data copied.");
+  async function copy(text: string, success: string, fallback: string) {
+    setBusy(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setNote(success);
+    } catch {
+      setNote(fallback);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function exportPng() {
@@ -33,42 +36,49 @@ export function ShareableToolControls({
     const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const image = new Image();
-    image.onload = () => {
+    setBusy(true);
+    setNote("Preparing chart…");
+    try {
+      image.src = url;
+      await image.decode();
       const canvas = document.createElement("canvas");
       canvas.width = 1200;
       canvas.height = Math.round(1200 * (image.height / image.width || 0.4));
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) throw new Error("Canvas unavailable");
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((png) => {
-        if (!png) return;
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(png);
-        a.download = "peptide-half-life.png";
-        a.click();
-      });
+      const png = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve));
+      if (!png) throw new Error("PNG unavailable");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(png);
+      a.download = "peptide-half-life.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setNote("PNG download started.");
+    } catch {
+      setNote("Chart export failed. Copy the data or share the link instead.");
+    } finally {
       URL.revokeObjectURL(url);
-    };
-    image.src = url;
-    setNote("PNG download started.");
+      setBusy(false);
+    }
   }
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={copyLink} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
+      <button type="button" disabled={busy} onClick={() => copy(window.location.href, "Link copied.", "Clipboard unavailable. Copy the URL from your address bar.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
         Copy shareable link
       </button>
-      <button type="button" onClick={copyData} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
+      <button type="button" disabled={busy || !dataText} onClick={() => copy(dataText, "Data copied.", "Clipboard unavailable. Select and copy the displayed values.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
         Copy data
       </button>
       {chartId && (
-        <button type="button" onClick={exportPng} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
+        <button type="button" disabled={busy} onClick={exportPng} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
           Export chart as PNG
         </button>
       )}
-      {note && <span className="text-xs text-ink/45">{note}</span>}
+      <span role="status" className="text-xs text-muted">{note}</span>
     </div>
   );
 }

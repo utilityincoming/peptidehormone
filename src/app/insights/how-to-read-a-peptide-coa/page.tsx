@@ -424,9 +424,9 @@ export default function Article() {
 function CoaAnatomy() {
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">
-          <caption className="sr-only">
+          <caption id="scroll-table-caption" className="sr-only">
             The lines of a typical peptide certificate of analysis, what each one measures, and what each one cannot detect.
           </caption>
           <thead>

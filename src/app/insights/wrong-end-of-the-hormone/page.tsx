@@ -380,7 +380,8 @@ function Numbers() {
   ];
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <table className="w-full text-left text-[14px]">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="RECONNECT trial outcomes">
+        <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
             <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">RECONNECT, 24 weeks</th>
@@ -399,7 +400,8 @@ function Numbers() {
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
       <figcaption className="px-4 py-3 text-xs text-ink/40">
         Rounded from the pooled phase-3 publication and the FDA label; the two trials differed
         slightly and are given here as ranges. Every efficacy row is a questionnaire score.
@@ -420,7 +422,8 @@ function Ledger() {
   ];
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <table className="w-full text-left text-[14px]">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Evidence comparison">
+        <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
             <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">An HSDD claim needs</th>
@@ -437,7 +440,8 @@ function Ledger() {
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
       <figcaption className="px-4 py-3 text-xs text-ink/40">
         Same parent hormone, opposite ends, no overlap on any row that matters for desire.
       </figcaption>

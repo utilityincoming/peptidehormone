@@ -5,6 +5,7 @@ import { HalfLifeOverlay } from "./HalfLifeOverlay";
 import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
 import { regulatoryClasses } from "@/components/evidence";
 import { MolecularComparison } from "../MolecularComparison";
+import { ComparisonScroll } from "../ComparisonScroll";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getHormone, halfLifeForLink, type Hormone } from "@/lib/hormones";
@@ -147,8 +148,8 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       <input type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
     </label>
     <MolecularComparison hormones={hormones} diffOnly={diffOnly} />
-    <div className="mt-4 overflow-x-auto reference-card">
-      <table className={`w-full border-collapse text-left ${hormones.length === 2 ? "pair-fields" : ""}`}>
+    <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
+      <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>
           <tr>
             <th className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
@@ -180,7 +181,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
           ))}
         </tbody>
       </table>
-    </div>
+    </ComparisonScroll>
     </>
   );
 }

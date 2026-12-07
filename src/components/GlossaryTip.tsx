@@ -1,3 +1,4 @@
+import { GlossaryDisclosure } from "./GlossaryDisclosure";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { termBySlug } from "@/lib/glossary";
@@ -26,7 +27,7 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
     );
   }
   return (
-    <span className="relative inline-block">
+    <GlossaryDisclosure>
       <Link
         href={`/glossary#${slug}`}
         className="peer cursor-help text-accent underline decoration-dotted decoration-accent/40 underline-offset-2 outline-none transition-colors hover:decoration-accent focus-visible:decoration-accent"
@@ -42,6 +43,6 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
         {term.abbr ? <span className="text-ink/40"> · {term.abbr}</span> : null}
         <span className="mt-1 block">{term.def}</span>
       </span>
-    </span>
+    </GlossaryDisclosure>
   );
 }

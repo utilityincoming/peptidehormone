@@ -20,11 +20,11 @@ const LINEAGES = HORMONES.filter((h) => h.type !== "analog" && h.type !== "resea
   .filter((l) => l.slugs.length > 1)
   .sort((a, b) => b.slugs.length - a.slugs.length);
 
-const MAX = 4;
+const MAX = 8;
 
 export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string[] }) {
-  const validInitial = (initialSlugs ?? []).filter((s) => getHormone(s)).slice(0, MAX);
-  const defaultLineage = LINEAGES[0]?.slugs.slice(0, MAX) ?? [];
+  const validInitial = Array.from(new Set(initialSlugs ?? [])).filter((s) => getHormone(s)).slice(0, MAX);
+  const defaultLineage = LINEAGES[0]?.slugs.slice(0, 4) ?? [];
   const [slugs, setSlugs] = useState<string[]>(
     validInitial.length > 0 ? validInitial : defaultLineage,
   );

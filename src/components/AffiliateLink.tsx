@@ -66,17 +66,24 @@ export function CopyCode({
   size?: "compact" | "comfortable";
 }) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const [copying, setCopying] = useState(false);
   const comfortable = size === "comfortable";
   return (
-    <button
+    <>
+    <button disabled={copying}
       type="button"
       onClick={async () => {
         try {
+          setCopying(true);
+          setCopyError(false);
           await navigator.clipboard.writeText(code);
           setCopied(true);
           setTimeout(() => setCopied(false), 1800);
         } catch {
-          /* clipboard unavailable — the code is still visible to select */
+          setCopyError(true);
+        } finally {
+          setCopying(false);
         }
       }}
       title="Copy code"
@@ -91,11 +98,15 @@ export function CopyCode({
       <span
         aria-hidden
         className={`font-sans font-medium uppercase ${
-          comfortable ? "text-xs tracking-[0.12em] text-accent" : "text-[10px] text-accent-teal/70"
+          comfortable ? "text-xs tracking-[0.12em] text-accent" : "text-[10px] text-accent-teal"
         }`}
       >
         {copied ? "copied" : "copy"}
       </span>
     </button>
+    <span aria-live="polite" className={copyError ? "text-xs text-muted" : "sr-only"}>
+      {copyError ? "Select the code to copy it manually." : copied ? "Code copied." : ""}
+    </span>
+    </>
   );
 }

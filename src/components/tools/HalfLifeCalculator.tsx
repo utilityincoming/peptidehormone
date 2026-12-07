@@ -13,7 +13,7 @@ function axisNumber(value: number): string {
 }
 
 function num(v: string): number {
-  const n = parseFloat(v);
+  const n = Number(v);
   return Number.isFinite(n) && n > 0 ? n : NaN;
 }
 
@@ -119,7 +119,7 @@ export default function HalfLifeCalculator({
     window.history.replaceState(null, "", `?${params.toString()}${window.location.hash}`);
   }, [halfLife, unit, interval, dose, compare, logTime, slug]);
   const tau = num(interval);
-  const ready = Number.isFinite(t12) && Number.isFinite(tau) && Number.isFinite(d);
+  const ready = Number.isFinite(t12) && Number.isFinite(tau) && Number.isFinite(d) && (!compare.trim() || Number.isFinite(t12b));
 
   const k = LN2 / t12;
 
@@ -134,7 +134,7 @@ export default function HalfLifeCalculator({
   ];
 
   // ── Repeated dosing → steady state ──
-  const accumulation = 1 / (1 - Math.exp(-k * tau)); // peak multiple vs one dose
+  const accumulation = 1 / -Math.expm1(-k * tau); // peak multiple vs one dose
   const fluctuation = Math.exp(k * tau); // peak / trough at steady state
   const timeToSteady = t12 * Math.log2(20); // ~95% of steady state (~4.3 × t½)
   const peakSS = d * accumulation;
@@ -253,7 +253,7 @@ export default function HalfLifeCalculator({
                   aria-pressed={unit === u}
                   onClick={() => {
                     const minutes = { min: 1, h: 60, d: 1440 };
-                    const convert = (v: string) => v ? String(Number((Number(v) * minutes[unit] / minutes[u]).toPrecision(12))) : "";
+                    const convert = (v: string) => v ? String(Number((Number(v) * (minutes[unit] / minutes[u])).toPrecision(12))) : "";
                     setHalfLife(convert(halfLife)); setCompare(convert(compare)); setInterval(convert(interval)); setUnit(u);
                   }}
                   className={`flex-1 px-3 py-2 text-sm transition-colors ${
@@ -270,7 +270,7 @@ export default function HalfLifeCalculator({
           <NumberField label="Dose (relative units)" value={dose} onChange={setDose} />
           <NumberField label={`Dosing interval, in ${UNIT_LABEL[unit]}`} value={interval} onChange={setInterval} />
           <label className="block text-sm text-secondary">Explore interval in half-lives
-            <input aria-label="Interval in half-lives" type="range" min="0.25" max="8" step="0.25"
+            <input aria-label="Interval in half-lives" aria-valuetext={Number.isFinite(tau / t12) ? `${fmt(Math.max(0.25, Math.min(8, tau / t12)))} half-lives` : undefined} type="range" min="0.25" max="8" step="0.25"
               disabled={!Number.isFinite(t12)} value={Number.isFinite(tau/t12) ? Math.max(0.25, Math.min(8,tau/t12)) : 1}
               onChange={e => setInterval(String(Number((Number(e.target.value) * t12).toPrecision(8))))}
               className="mt-2 block w-full accent-accent" />
@@ -309,6 +309,9 @@ export default function HalfLifeCalculator({
         </div>
       </div>
 
+      <p role="status" className="figure-note">{chart ? "" : ready
+        ? "The model exceeds its numeric range. Reduce the dose or use a shorter time span."
+        : "Enter a positive half-life, interval and dose. Leave the second half-life blank for a single curve."}</p>
       {/* Chart */}
       {chart && (
         <figure className="scientific-frame">
@@ -408,6 +411,7 @@ function NumberField({ label, value, onChange }: { label: string; value: string;
         type="number"
         inputMode="decimal"
         min="0"
+        aria-invalid={value !== "" && !Number.isFinite(num(value))}
         step="any"
         value={value}
         onChange={(e) => onChange(e.target.value)}

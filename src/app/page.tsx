@@ -133,20 +133,16 @@ export default function Home() {
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>
         {/* ── Hero ── */}
         <section className={styles.hero} aria-labelledby="atlas-title">
-          <Container className="grid items-start gap-6 py-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <Container className="grid items-start gap-4 py-6 sm:gap-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
             <div className="lg:col-start-1 lg:row-start-1">
               <h1 id="atlas-title" className={styles.title}>
                 Nine amino acids can make a uterus contract.
               </h1>
-              <figure className="mt-4 flex items-center gap-3">
-                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="120px" className="w-24 rounded-md sm:w-32" />
-                <figcaption className="text-xs text-secondary">Oxytocin bound to its receptor · PDB 7RYC</figcaption>
-              </figure>
               <p className="mt-4 max-w-xl text-lg leading-7 text-secondary">
                 Oxytocin acts in brief pulses during labor, while incretin drugs for diabetes extend a meal signal across days.
               </p>
             </div>
-            <div className="order-3 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
                   Look up a molecule
@@ -165,6 +161,19 @@ export default function Home() {
                   </button>
                 </div>
               </form>
+            </div>
+
+            <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+              <h2 className="font-display text-2xl font-semibold">An incretin can last minutes or days</h2>
+              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 clears in minutes. Semaglutide lasts about a week.
+                Compare how much of one modeled dose remains over two weeks, from native GLP-1 to investigational retatrutide.</p>
+              <HeroTimeline series={series} />
+            </div>
+            <div className="lg:col-start-1 lg:row-start-3">
+              <figure className="flex items-center gap-3">
+                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="(min-width: 640px) 128px, 96px" loading="eager" className="w-24 rounded-md sm:w-32" />
+                <figcaption className="text-xs text-secondary">Oxytocin bound to its receptor · PDB 7RYC</figcaption>
+              </figure>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
                 <Link href="/catalog" className="hover:underline">Browse all molecules <span aria-hidden>→</span></Link>
                 <a href="#families" className="hover:underline">Browse signaling families <span aria-hidden>↓</span></a>
@@ -177,13 +186,6 @@ export default function Home() {
                   How peptide hormones work
                 </Link>
               </p>
-            </div>
-
-            <div className="order-2 min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-2xl font-semibold">An incretin can last minutes or days</h2>
-              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 clears in minutes. Semaglutide lasts about a week.
-                Compare how much of one modeled dose remains over two weeks, from native GLP-1 to investigational retatrutide.</p>
-              <HeroTimeline series={series} />
             </div>
           </Container>
         </section>

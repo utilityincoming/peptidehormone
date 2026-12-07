@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { responseLines } from "@/lib/response-lines";
 import { track } from "@vercel/analytics";
 import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -11,6 +12,7 @@ import remarkGfm from "remark-gfm";
 interface Msg {
   role: "user" | "assistant";
   content: string;
+  sourceNote?: string;
 }
 
 /** What /api/pass reports: whether metering is on, and where this reader stands. */
@@ -33,6 +35,7 @@ export default function ResearchAgent() {
   const searchParams = useSearchParams();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
+  const [partial, setPartial] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<PassStatus | null>(null);
@@ -66,12 +69,12 @@ export default function ResearchAgent() {
   }, [searchParams]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }, [messages, loading]);
 
   async function send(text: string) {
     const trimmed = text.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || loading || exhausted) return;
     track("research_question_submitted");
     setError(null);
     setInput("");
@@ -83,10 +86,22 @@ export default function ResearchAgent() {
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+        headers: { "Content-Type": "application/json", Accept: "application/x-ndjson, application/json" },
+        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
       });
-      const data = await res.json();
+      let data;
+      if (res.ok && res.body && res.headers.get("content-type")?.includes("application/x-ndjson")) {
+        for await (const line of responseLines(res.body)) {
+          if (!line) continue;
+          const event = JSON.parse(line);
+          if (event.reset) setPartial("");
+          if (typeof event.delta === "string") setPartial(previous => previous + event.delta);
+          if (event.result) data = event.result;
+        }
+        if (!data) throw new Error("Incomplete answer");
+      } else {
+        data = await res.json();
+      }
       if (res.status === 402) {
         // Out of free questions — drop the unsent turn and show the panel.
         setMessages(messages);
@@ -94,16 +109,25 @@ export default function ResearchAgent() {
         setExhausted(true);
         setStatus((s) => (s ? { ...s, remaining: 0 } : s));
       } else if (!res.ok) {
-        setError(data?.error ?? "Something went wrong. Please try again.");
+        setMessages(messages);
+        setInput(trimmed);
+        setError(data?.error ?? "The answer could not be loaded. Try sending your question again.");
       } else {
-        setMessages((m) => [...m, { role: "assistant", content: data.content }]);
+        let sourceNote: string | undefined;
+        if (data.grounding === "failed") sourceNote = "Source lookup failed. Retry the question to check the references.";
+        else if (data.grounding === "empty") sourceNote = "The lookup returned no records. Try a molecule name or study identifier.";
+        else if (!data.citesRecord) sourceNote = "This answer cites no record from a source lookup. Ask for a specific study or label.";
+        setMessages((m) => [...m, { role: "assistant", content: data.content, sourceNote }]);
         if (data.quota && typeof data.quota.remaining === "number") {
           setStatus((s) => (s ? { ...s, remaining: data.quota.remaining } : s));
         }
       }
     } catch {
+      setMessages(messages);
+      setInput(trimmed);
       setError("Network error. Please check your connection and try again.");
     } finally {
+      setPartial("");
       setLoading(false);
     }
   }
@@ -168,22 +192,21 @@ export default function ResearchAgent() {
                     <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>
                       {m.content}
                     </ReactMarkdown>
+                    {m.sourceNote && <p className="figure-note mt-3">{m.sourceNote}</p>}
                   </div>
                 ),
               )}
+              {partial && <div className="whitespace-pre-wrap text-[15px] leading-7" aria-busy="true">{partial}</div>}
               {loading && (
-                <div className="flex items-center gap-2 text-sm text-ink/45">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-                  Researching — checking sources…
+                <div role="status" className="flex items-center gap-2 text-sm text-secondary">
+                  <span className="h-2 w-2 motion-safe:animate-pulse rounded-full bg-accent" />
+                  {partial ? "Receiving answer…" : "Researching — checking sources…"}
                 </div>
               )}
-              {error && (
-                <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-700">
-                  {error}
-                </div>
-              )}
+
             </div>
           )}
+          {error && <p role="alert" className="mt-3 rounded-xl border border-accent-rose p-4 text-sm text-accent-rose">{error}</p>}
           {exhausted && status && (
             <PassPanel status={status} onRedeemed={onRedeemed} className="mt-8" />
           )}
@@ -208,9 +231,11 @@ export default function ResearchAgent() {
                 void send(input);
               }
             }}
+            aria-label="Research question"
+            readOnly={loading}
             rows={1}
             placeholder="Ask about a peptide hormone…"
-            className="max-h-40 min-h-[2.75rem] flex-1 resize-none rounded-xl border border-ink/15 bg-panel/40 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 focus:border-accent/60 focus:outline-none"
+            className="max-h-40 min-h-[2.75rem] min-w-0 flex-1 resize-none rounded-xl border border-ink/15 bg-panel/40 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 focus:border-accent/60 focus:outline-none"
           />
           <button
             type="submit"
@@ -321,7 +346,7 @@ function PassPanel({
           </button>
         </form>
       </div>
-      {err && <p className="mt-3 text-sm text-red-700">{err}</p>}
+      {err && <p role="alert" className="mt-3 text-sm text-red-700">{err}</p>}
     </div>
   );
 }
