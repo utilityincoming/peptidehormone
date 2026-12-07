@@ -75,3 +75,17 @@ test("binding-only receptor rows keep action and missing measurements independen
   await page.goto("/compare/bpc-157-vs-tb-500");
   await expect(page.getByText("Receptor affinity · Unknown for each selected molecule.")).toBeVisible();
 });
+
+test("full-length thymosin binding values stay with the assayed form", async ({ page }) => {
+  await page.goto("/compare/thymosin-beta-4-vs-tb-500");
+  const matrix = page.getByRole("table", {name: "Direct receptor actions by molecule"});
+  for (const [target, value] of [
+    ["VSIG4 complement receptor", "Kd 3.56 µM"],
+    ["IL-22 binding protein", "Kd 9.69 µM"],
+  ]) {
+    const row = matrix.getByRole("row", {name: new RegExp("^" + target)});
+    await expect(row.getByRole("cell").first().getByRole("link", {name: value})).toHaveAttribute("href", /41467542/);
+    await expect(row.getByRole("cell").last()).toContainText("Affinity · Unknown");
+    await expect(row.locator(".action-label")).toHaveText(["Unknown", "Unknown"]);
+  }
+});
