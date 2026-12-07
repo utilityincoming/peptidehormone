@@ -1,5 +1,9 @@
 "use client";
 
+import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
+import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
+import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
+import { MolecularComparison } from "../MolecularComparison";
 import { track } from "@vercel/analytics";
 
 import { useEffect, useMemo, useState } from "react";
@@ -159,11 +163,9 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
 
   return (
     <div className="space-y-8">
-      {/* Lineage presets */}
-      <div>
-        <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-ink/35">
-          Lineages — a native hormone and the analogs engineered from it
-        </span>
+      <div className="comparison-controls">
+      <details className="lineage-presets">
+        <summary>Choose a lineage</summary>
         <div className="flex flex-wrap gap-2">
           {LINEAGES.map((l) => (
             <button
@@ -177,7 +179,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
             </button>
           ))}
         </div>
-      </div>
+      </details>
 
       {/* Add / picker */}
       <div className="flex flex-wrap items-center gap-3">
@@ -200,11 +202,14 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
             ))}
           </select>
         </label>
-        <span className="text-xs text-ink/35">
+        <span className="text-xs text-muted">
           {selected.length} of {MAX} selected
         </span>
       </div>
 
+      </div>
+
+      <MolecularComparison hormones={selected} />
       {/* Comparison table */}
       {selected.length < 2 ? (
         <div className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
@@ -259,7 +264,22 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
       )}
 
       <ShareableToolControls
-        dataText={selected.map((h) => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`).join("\n")}
+        dataText={[
+          ...selected.map(h => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`),
+          "",
+          ["Direct receptor actions", ...selected.map(h => h.name)].join("\t"),
+          ...comparedReceptors(selected.map(h => h.receptorActions)).map(id =>
+            [RECEPTORS[id], ...selected.map(h => ACTION_LABELS[documentedAction(h, id)])].join("\t")),
+          ...selected.flatMap(h => comparedReceptors([h.receptorActions]).flatMap(id => {
+            const source = sourceForAction(h, id);
+            return source ? [[h.name, RECEPTORS[id], ACTION_LABELS[documentedAction(h, id)], source.url].join("\t")] : [];
+          })),
+          ...selected.flatMap(h => {
+            const context = MECHANISM_SOURCES[h.slug];
+            return context ? [[h.name, "Mechanism evidence", context.finding, context.url].join("\t")] : [];
+          }),
+          "Unknown = no documented direction for this pairing in the catalog.",
+        ].join("\n")}
       />
       <p className="text-xs leading-5 text-ink/40">
         Half-life bars are on a logarithmic scale across the molecules shown, so a

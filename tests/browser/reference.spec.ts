@@ -101,3 +101,60 @@ test("sequence figures cite the records for the displayed molecular form", async
     await expect(citation).toHaveAttribute("href", href);
   }
 });
+
+test("inspect a residue, compare the nine-residue hormones, and share a time scale", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.goto("/hormones/oxytocin");
+  const plate = page.locator(".signal-plate");
+  await plate.getByText("Inspect sequence and chemical features").press("Enter");
+  await plate.getByRole("button", { name: /C1 ·/ }).press("Enter");
+  await expect(plate.locator("[aria-live]")).toContainText("ring disulfide");
+
+  await page.goto("/tools/compare?ids=oxytocin,vasopressin");
+  const comparison = page.locator(".signal-plate");
+  await expect(comparison).toContainText("3 · I → F");
+  await expect(comparison).toContainText("8 · L → R");
+
+  await page.goto("/tools/half-life");
+  const chart = page.locator("#half-life-chart");
+  const trace = chart.locator("path").first();
+  const linear = await trace.getAttribute("d");
+  await page.getByLabel("Time scale").selectOption("log");
+  await expect(trace).not.toHaveAttribute("d", linear!);
+  await expect(page).toHaveURL(/scale=log/);
+  await page.reload();
+  await expect(page.getByLabel("Time scale")).toHaveValue("log");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+});
+
+test("compares direct receptor actions and explains unknown targets", async ({ page }) => {
+  await page.goto("/tools/compare?ids=tirzepatide,maridebart-cafraglutide,bpc-157");
+  const matrix = page.getByRole("table", { name: "Direct receptor actions by molecule" });
+  const gip = matrix.getByRole("row", { name: /^GIP receptor / });
+  await expect(gip.getByRole("cell")).toHaveText(["Activates", "Blocks", "Unknown"]);
+  await expect(gip.getByRole("link", { name: /Blocks/ })).toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/38316982/");
+  await expect(gip.getByRole("cell").last().getByRole("link")).toHaveCount(0);
+  const glp = matrix.getByRole("row", { name: /^GLP-1 receptor / });
+  await expect(glp.getByRole("cell")).toHaveText(["Activates", "Activates", "Unknown"]);
+  await page.goto("/compare/bpc-157-vs-tb-500");
+  await expect(page.locator(".signal-plate li").filter({ hasText: "Direct receptor unknown." })).toHaveCount(2);
+});
+
+test("shows separate IGF-II sources for signaling and clearance", async ({ page }) => {
+  await page.goto("/tools/compare?ids=igf-2,igf-1");
+  const matrix = page.getByRole("table", { name: "Direct receptor actions by molecule" });
+  const clearance = matrix.getByRole("row", { name: /^IGF-2 \/ M6P receptor/ });
+  await expect(clearance.getByRole("cell")).toHaveText(["Clearance", "Unknown"]);
+  await expect(clearance.getByRole("link")).toHaveAttribute("href", /31388182/);
+  await page.getByText("Receptor evidence for IGF-2", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "IGF-II signaling through IR-A", exact: true })).toBeVisible();
+});
+
+test("distinguishes contextual mechanism evidence from a tested inactive receptor", async ({ page }) => {
+  await page.goto("/tools/compare?ids=aod-9604,bpc-157,kpv");
+  const row = page.getByRole("row", { name: /^Growth hormone receptor / });
+  await expect(row.getByRole("cell")).toHaveText(["Reported inactive", "Unknown", "Unknown"]);
+  await expect(row.getByRole("link")).toHaveAttribute("href", /11673763/);
+  await page.getByText("Mechanism evidence for KPV", { exact: true }).press("Enter");
+  await expect(page.getByRole("link", { name: "PepT1-mediated uptake of KPV" })).toHaveAttribute("href", /18061177/);
+});

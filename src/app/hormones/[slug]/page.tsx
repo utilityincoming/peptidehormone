@@ -19,8 +19,8 @@ import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import { hormoneFigure } from "@/components/hormone-figures";
 import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
 import LiveEvidenceBlock from "@/components/LiveEvidence";
-import { SequenceViewer } from "@/components/SequenceViewer";
-import { MechanismSchematic } from "@/components/MechanismSchematic";
+import { SignalPlate } from "@/components/SignalPlate";
+import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
 import { SupplierBlock } from "@/components/SupplierBlock";
 import { supplierNote } from "@/lib/supplier-notes";
@@ -205,7 +205,6 @@ export default async function HormonePage({
                   </div>
                 ))}
               </dl>
-              <SequenceViewer slug={h.slug} />
               <p className="mt-4 text-xs leading-5 text-ink/45">
                 Terms:{" "}
                 <GlossaryTip slug="prohormone" />
@@ -297,7 +296,8 @@ export default async function HormonePage({
 
             <section className="mt-12">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Mechanism</h2>
-              <p className="article-prose mt-5">{h.mechanism}</p>
+              <SignalPlate hormone={h} />
+              {h.slug === "oxytocin" && <SequenceSignalHero />}
               {figure ? (
                 <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
                   {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
@@ -309,9 +309,7 @@ export default async function HormonePage({
                     {figure.caption}
                   </figcaption>
                 </figure>
-              ) : h.slug !== "thymosin-alpha-1" && (
-                <MechanismSchematic family={h.family} />
-              )}
+              ) : null}
               {h.slug === "retatrutide" && (
                 <details className="reference-card mt-4 p-4">
                   <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>

@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { getHormone, HORMONES } from "./hormones";
+import { comparedReceptors, receptorAction } from "./receptor-actions";
+
+test("all catalog entries have a receptor assessment", () => {
+  for (const h of HORMONES) {
+    const profile = h.receptorActions;
+    assert.ok(profile === "unidentified" || profile === "indirect" || comparedReceptors([profile]).length, h.slug);
+  }
+});
+
+test("receptor actions preserve complexes, clearance, ligand traps, and missing evidence", () => {
+  const profile = (slug: string) => getHormone(slug)!.receptorActions;
+  assert.deepEqual(comparedReceptors([profile("amylin")]), ["AMY"]);
+  assert.equal(receptorAction(profile("igf-2"), "IGF2R"), "clearance");
+  assert.equal(profile("follistatin"), "indirect");
+  assert.equal(receptorAction(profile("mgf"), "IGF1R"), "inactive");
+  assert.equal(receptorAction(profile("goserelin"), "GNRHR"), "agonist");
+  assert.equal(receptorAction(profile("cetrorelix"), "GNRHR"), "antagonist");
+  assert.equal(receptorAction(profile("semaglutide"), "GIPR"), "unknown");
+});
+
+test("each cited source matches the catalog molecule, target and direction", async () => {
+  const { RECEPTOR_SOURCES, documentedAction, sourceForAction } = await import("./receptor-sources");
+  for (const [slug, sources] of Object.entries(RECEPTOR_SOURCES)) {
+    const hormone = getHormone(slug);
+    assert.ok(hormone && sources);
+    for (const source of sources) {
+      for (const target of comparedReceptors([source.actions])) {
+        assert.equal(sourceForAction(hormone, target), source);
+      }
+    }
+  }
+  assert.equal(documentedAction(getHormone("eloralintide")!, "GLP1R"), "unknown");
+  assert.equal(documentedAction(getHormone("igf-2")!, "IGF2R"), "clearance");
+  const eloralintide = getHormone("eloralintide")!;
+  assert.equal(documentedAction({ ...eloralintide, receptorActions: { GLP1R: "inactive" } }, "GLP1R"), "unknown");
+  assert.equal(documentedAction(getHormone("humanin")!, "HN_COMPLEX"), "cellActivation");
+  const tirzepatide = getHormone("tirzepatide")!;
+  assert.equal(sourceForAction(tirzepatide, "GCGR"), undefined);
+  assert.equal(sourceForAction({ ...tirzepatide, receptorActions: { GIPR: "antagonist" } }, "GIPR"), undefined);
+});
+
+test("context-only citations preserve unknown receptor pairings", async () => {
+  const { MECHANISM_SOURCES } = await import("./mechanism-sources");
+  const { RECEPTOR_SOURCES, documentedAction } = await import("./receptor-sources");
+  for (const hormone of HORMONES) {
+    assert.ok(RECEPTOR_SOURCES[hormone.slug]?.length || MECHANISM_SOURCES[hormone.slug], hormone.slug);
+  }
+  for (const slug of Object.keys(MECHANISM_SOURCES)) {
+    const hormone = getHormone(slug)!;
+    assert.ok(hormone.receptorActions === "unidentified" || hormone.receptorActions === "indirect", slug);
+    assert.equal(documentedAction(hormone, "GHR"), "unknown");
+  }
+  assert.equal(documentedAction(getHormone("aod-9604")!, "GHR"), "inactive");
+});
