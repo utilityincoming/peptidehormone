@@ -1,3 +1,4 @@
+import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,6 +44,7 @@ export default function Article() {
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
               {insight.title}
             </h1>
+            <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
               {insight.readingMinutes} min read · reviewed {insight.reviewed}

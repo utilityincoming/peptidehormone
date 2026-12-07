@@ -1,3 +1,4 @@
+import { sequenceFor } from "@/lib/sequences";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,16 +51,25 @@ export default async function ComparePage({
             <span aria-hidden>/</span>
             <span className="text-ink/70">Analog comparison</span>
           </nav>
-          <h1 className="mt-5 font-display text-3xl font-semibold sm:text-4xl">
-            Analog comparison
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
-            Put two or more peptides side by side. Compare which receptors they act on, how long
-            they persist, and what studies have measured about each one.
-          </p>
+          <header className="compare-hero">
+            <div>
+              <h1>Analog comparison</h1>
+              <p>Compare receptor actions, sequence changes and half-lives across native peptides and engineered analogs.</p>
+            </div>
+            <Link className="sequence-example" href="/tools/compare?ids=oxytocin,vasopressin">
+              <span>Oxytocin / vasopressin <span aria-hidden="true">↗</span></span>
+              {["oxytocin", "vasopressin"].map(slug => {
+                const residues = sequenceFor(slug)?.residues ?? "";
+                const reference = sequenceFor(slug === "oxytocin" ? "vasopressin" : "oxytocin")?.residues;
+                return <span className="example-chain" key={slug} aria-label={`${slug}: ${residues}`}>
+                  {Array.from(residues, (aa, i) => <span aria-hidden="true" key={i} data-diff={aa !== reference?.[i]}>{aa}</span>)}
+                </span>;
+              })}
+            </Link>
+          </header>
 
-          <div className="mt-10">
-            <AnalogComparer initialSlugs={initialSlugs} />
+          <div className="mt-5">
+            <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} />
           </div>
 
           <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">

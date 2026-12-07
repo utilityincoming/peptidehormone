@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SequenceAnchor } from "./SequenceAnchor";
 import Link from "next/link";
 import { HORMONES, EVIDENCE_TIERS } from "@/lib/hormones";
 import { catalogNameMatch } from "@/lib/catalog-search";
@@ -202,7 +203,8 @@ export default function CatalogBrowser() {
                 )}
                 <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.summary}</p>
                 <div className="mt-4 border-t border-ink/[0.06] pt-3">
-                  <div className="text-xs leading-5 text-ink/40">{h.class}</div>
+                  <SequenceAnchor hormone={h} />
+                  <div className="mt-1 text-xs leading-5 text-muted">{h.class}</div>
                   {(h.mw || h.halfLife) && (
                     <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-ink/50">
                       {h.mw && (

@@ -1,3 +1,4 @@
+import { MolecularComparison } from "../MolecularComparison";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getHormone, halfLifeForLink, type Hormone } from "@/lib/hormones";
@@ -118,7 +119,9 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
   ];
 
   return (
-    <div className="overflow-x-auto reference-card">
+    <>
+    <MolecularComparison hormones={hormones} />
+    <div className="mt-4 overflow-x-auto reference-card">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr>
@@ -151,5 +154,6 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
         </tbody>
       </table>
     </div>
+    </>
   );
 }

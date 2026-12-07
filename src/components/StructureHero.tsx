@@ -51,7 +51,7 @@ export function StructureHero() {
                     <path
                       d={d}
                       fill="none"
-                      stroke="var(--ink)"
+                      stroke="var(--figure-receptor)"
                       strokeOpacity={0.2 + (i / NEAR) * 0.5}
                       strokeWidth="6.5"
                       strokeLinecap="round"
@@ -71,14 +71,13 @@ export function StructureHero() {
                 <path
                   d={pep}
                   fill="none"
-                  stroke="var(--accent)"
+                  stroke="var(--figure-analog)"
                   strokeWidth="8.5"
-                  className="group-hover/structure:stroke-accent-blue group-focus-within/structure:stroke-accent-blue"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <circle cx={nTerm[0]} cy={nTerm[1]} r="6.5" fill="var(--ink)" />
-                <circle cx={nTerm[0]} cy={nTerm[1]} r="3" fill="var(--accent)" />
+                <circle cx={nTerm[0]} cy={nTerm[1]} r="3" fill="var(--figure-analog)" />
               </svg>
               <p className="mt-2 text-center font-display text-sm font-semibold sm:text-base">
                 <span className="sm:hidden">{s.short}</span>

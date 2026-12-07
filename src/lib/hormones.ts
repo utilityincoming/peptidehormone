@@ -3,6 +3,7 @@
 // educational, not medical advice. Mechanisms summarize public scientific
 // literature and may simplify active research.
 
+import type { ReceptorProfile } from "./receptor-actions";
 import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
 import { aliasFaq } from "@/lib/aliases";
 import { regulatoryFaq } from "@/lib/regulatory";
@@ -21,6 +22,8 @@ export interface Hormone {
   source: string;
   /** Primary receptor target(s). */
   receptor: string;
+  /** Direct target actions for the form described by this record. */
+  receptorActions: ReceptorProfile;
   /** 2–3 sentence mechanism. */
   mechanism: string;
   /** Reference notes — settled facts, studied uses, open questions. */
@@ -71,6 +74,7 @@ const BASE: Hormone[] = [
     class: "Proglucagon-derived peptide (~30–31 aa)",
     source: "Intestinal L-cells (and some CNS neurons)",
     receptor: "GLP-1 receptor (GLP-1R), a class B GPCR",
+    receptorActions: { GLP1R: "agonist" },
     mechanism:
       "Released from gut L-cells in response to nutrients, GLP-1 binds GLP-1R on pancreatic beta cells to amplify glucose-dependent insulin secretion. It also slows gastric emptying and signals satiety centrally. Native GLP-1 is degraded within minutes by DPP-4, which is why long-acting receptor agonists are engineered for protease resistance.",
     facts: [
@@ -96,6 +100,7 @@ const BASE: Hormone[] = [
     class: "Incretin peptide (42 aa)",
     source: "Intestinal K-cells (duodenum/jejunum)",
     receptor: "GIP receptor (GIPR), a class B GPCR",
+    receptorActions: { GIPR: "agonist" },
     mechanism:
       "GIP is secreted from K-cells after a meal and, like GLP-1, potentiates glucose-dependent insulin release. Beyond the islet it has actions on adipose tissue and the CNS that differ from GLP-1, which is why GIP/GLP-1 co-agonism is studied for effects neither achieves alone.",
     facts: [
@@ -118,6 +123,7 @@ const BASE: Hormone[] = [
     class: "Proglucagon-derived peptide (29 aa)",
     source: "Pancreatic islet alpha cells",
     receptor: "Glucagon receptor (GCGR), a class B GPCR",
+    receptorActions: { GCGR: "agonist" },
     mechanism:
       "Glucagon opposes insulin: in fasting or hypoglycemia it drives hepatic glycogenolysis and gluconeogenesis to raise blood glucose. It also increases energy expenditure, which is why glucagon agonism is explored as a component of triple co-agonists.",
     facts: [
@@ -140,6 +146,7 @@ const BASE: Hormone[] = [
     class: "Islet amyloid polypeptide (37 aa)",
     source: "Pancreatic islet beta cells (with insulin)",
     receptor: "Amylin receptors (calcitonin receptor + RAMP complexes)",
+    receptorActions: { AMY: "agonist" },
     mechanism:
       "Amylin is released alongside insulin and complements it: it slows gastric emptying, suppresses inappropriate glucagon secretion, and promotes satiety. Together with insulin it shapes the post-meal glucose excursion.",
     facts: [
@@ -163,6 +170,7 @@ const BASE: Hormone[] = [
     class: "Two-chain peptide hormone (51 aa, A+B chains)",
     source: "Pancreatic islet beta cells",
     receptor: "Insulin receptor (a receptor tyrosine kinase)",
+    receptorActions: { INSR: "agonist" },
     mechanism:
       "Secreted in response to rising glucose, insulin binds its receptor tyrosine kinase to drive glucose uptake in muscle and fat (via GLUT4) and storage as glycogen and lipid. It is the dominant anabolic signal of the fed state.",
     facts: [
@@ -189,6 +197,7 @@ const BASE: Hormone[] = [
     class: "GLP-1 receptor agonist (acylated peptide, 31 aa)",
     source: "Synthetic analog of human GLP-1",
     receptor: "GLP-1 receptor (GLP-1R)",
+    receptorActions: { GLP1R: "agonist" },
     mechanism:
       "Semaglutide is a GLP-1 analog modified to resist DPP-4 and to bind albumin via a C18 fatty-diacid chain, stretching its half-life from GLP-1's ~2 minutes to roughly a week. At the receptor it is the same molecule as native GLP-1 — driving glucose-dependent insulin secretion, slowed gastric emptying, and central satiety. The engineering is entirely about durability and delivery, not a new mechanism.",
     facts: [
@@ -222,6 +231,7 @@ const BASE: Hormone[] = [
     class: "Dual GIP/GLP-1 receptor agonist (39 aa, acylated)",
     source: "Synthetic; engineered on a GIP backbone",
     receptor: "GIP receptor + GLP-1 receptor",
+    receptorActions: { GLP1R: "agonist", GIPR: "agonist" },
     mechanism:
       "Tirzepatide activates both the GIP and GLP-1 receptors from a single GIP-based, acylated peptide, with a half-life of about five days. Engaging two incretin pathways at once is studied for metabolic effects beyond either alone — the rationale behind incretin co-agonism.",
     facts: [
@@ -254,6 +264,7 @@ const BASE: Hormone[] = [
     class: "GLP-1 receptor agonist (acylated, 31 aa)",
     source: "Synthetic analog of human GLP-1",
     receptor: "GLP-1 receptor (GLP-1R)",
+    receptorActions: { GLP1R: "agonist" },
     mechanism:
       "Liraglutide is a GLP-1 analog with a C16 fatty-acid acylation that promotes albumin binding and self-association, giving a ~13-hour half-life suited to once-daily dosing. It signals through the same GLP-1R cascade as native GLP-1.",
     facts: [
@@ -284,6 +295,7 @@ const BASE: Hormone[] = [
     class: "GLP-1 receptor agonist (exendin-4, 39 aa)",
     source: "Synthetic exendin-4; originally from Gila monster venom",
     receptor: "GLP-1 receptor (GLP-1R)",
+    receptorActions: { GLP1R: "agonist" },
     mechanism:
       "Exenatide is the synthetic form of exendin-4, a peptide from Gila monster venom that fully activates GLP-1R but — unlike human GLP-1 — is naturally resistant to DPP-4. That built-in resistance gives a far longer half-life than native GLP-1 without any acylation.",
     facts: [
@@ -316,6 +328,7 @@ const BASE: Hormone[] = [
       "GIP/GLP-1/glucagon triple agonist (39-residue acylated peptide, LY3437943)",
     source: "Synthetic; engineered tri-agonist (Eli Lilly)",
     receptor: "GIP + GLP-1 + glucagon receptors",
+    receptorActions: { GLP1R: "agonist", GIPR: "agonist", GCGR: "agonist" },
     mechanism:
       "Retatrutide (LY3437943) engages three receptors — GIP, GLP-1, and glucagon — from a single 39-residue acylated peptide injected once weekly. The GLP-1 and GIP arms do the familiar incretin work: satiety, slowed gastric emptying, glucose-dependent insulin. The glucagon arm adds what the earlier dual agonists never had — energy expenditure and hepatic fat oxidation — spending calories rather than only reducing intake. Its in vitro activity is deliberately balanced between the glucagon and GLP-1 receptors, with extra GIP activity — a tuning choice so the glucose-raising edge of glucagon stays covered by incretin insulin. Like the rest of the class, the dose is titrated slowly over weeks rather than started where it lands. Phase 3 results are published; it is not approved.",
     facts: [
@@ -357,6 +370,7 @@ const BASE: Hormone[] = [
     class: "Glucagon/GLP-1 dual receptor agonist (acylated peptide)",
     source: "Synthetic; engineered dual agonist (Boehringer Ingelheim / Zealand Pharma)",
     receptor: "Glucagon receptor (GCGR) + GLP-1 receptor",
+    receptorActions: { GCGR: "agonist", GLP1R: "agonist" },
     mechanism:
       "Survodutide activates two receptors from one acylated, once-weekly peptide — but a different pair than tirzepatide's. It keeps the GLP-1 arm for appetite and glucose-dependent insulin, and adds the glucagon receptor rather than GIP. Glucagon-receptor agonism raises energy expenditure and drives hepatic fat oxidation, which points the molecule at the liver as much as the scale. The GLP-1 arm is what keeps glucagon's tendency to raise blood glucose in check.",
     facts: [
@@ -394,6 +408,7 @@ const BASE: Hormone[] = [
     class: "GIP/GLP-1 dual agonist (acylated peptide)",
     source: "Synthetic; engineered long-acting dual agonist (Eli Lilly)",
     receptor: "GIP + GLP-1 receptors",
+    receptorActions: { GLP1R: "agonist", GIPR: "agonist" },
     mechanism:
       "Brenipatide engages the same two receptors as tirzepatide — GIP and GLP-1 — from a single acylated peptide, but is engineered for a far longer duration; Lilly’s 2026 Phase 1 poster supports weekly maintenance dosing. Its development is unusual for the class: the lead RENEW program studies neuropsychiatric and addiction indications, betting that incretin co-agonism modulates the dopamine reward pathways behind craving and mood, not only appetite. It is investigational.",
     facts: [
@@ -426,6 +441,7 @@ const BASE: Hormone[] = [
     class: "Amylin analog (synthetic 37 aa peptide)",
     source: "Synthetic analog of human amylin",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
+    receptorActions: { AMY: "agonist" },
     mechanism:
       "Pramlintide is a synthetic amylin analog carrying three proline substitutions — borrowed from non-aggregating rodent amylin — that prevent the fibril formation which makes native human amylin undruggable. At amylin receptors it reproduces amylin's biology: slowing gastric emptying, suppressing post-meal glucagon, and promoting satiety. It is approved as an adjunct to mealtime insulin, the two hormones' natural partnership rebuilt as a drug.",
     facts: [
@@ -457,6 +473,7 @@ const BASE: Hormone[] = [
     class: "Long-acting amylin analog (acylated peptide)",
     source: "Synthetic; engineered long-acting amylin analog",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
+    receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
     mechanism:
       "Cagrilintide is an acylated amylin analog engineered for once-weekly dosing. It agonizes amylin receptors to drive satiety and slow gastric emptying, and is studied both on its own and — as the combination known as CagriSema — alongside semaglutide, stacking an amylin axis onto a GLP-1 axis for additive appetite suppression. It is investigational.",
     facts: [
@@ -489,8 +506,9 @@ const BASE: Hormone[] = [
     class: "Selective long-acting amylin analog (acylated 37 aa peptide)",
     source: "Synthetic; engineered amylin analog (Eli Lilly, LY3841136)",
     receptor: "Amylin receptors (calcitonin receptor + RAMP), AMY1-selective",
+    receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist", GLP1R: "unknown" },
     mechanism:
-      "Eloralintide is a 37-residue amylin analog engineered for selectivity at the amylin receptor over the bare calcitonin receptor, stabilised against aggregation, and carrying a C20 fatty-diacid chain that binds albumin for a roughly two-week half-life. At the receptor it reproduces amylin's biology — slowed gastric emptying, suppressed post-meal glucagon, central satiety — without any GLP-1 receptor activity. It is the cleanest test yet of how far the amylin axis can go on its own, and is also being paired with tirzepatide. It is investigational.",
+      "Eloralintide is a 37-residue amylin analog engineered for selectivity at the amylin receptor over the bare calcitonin receptor, stabilised against aggregation, and carrying a C20 fatty-diacid chain that binds albumin for a roughly two-week half-life. Cell assays found stronger activation at human AMY1 than at the calcitonin receptor. The cited study did not establish an action at GLP-1R. It is the cleanest test yet of how far the amylin axis can go on its own, and is also being paired with tirzepatide. It is investigational.",
     facts: [
       "Receptor-selective by design: the earlier long-acting amylin analog cagrilintide also activates the calcitonin receptor; eloralintide was built to spare it.",
       "In the 48-week phase 2 obesity trial, weekly doses from 1 to 9 mg cut body weight by about 9.5% to 20.1% versus 0.4% on placebo — a GLP-1-class result from a non-incretin pathway.",
@@ -523,6 +541,7 @@ const BASE: Hormone[] = [
     class: "Unimolecular GLP-1 + amylin receptor agonist (peptide)",
     source: "Synthetic; engineered unimolecular dual agonist",
     receptor: "GLP-1 receptor + amylin receptors",
+    receptorActions: { GLP1R: "agonist", AMY: "agonist", CALCR: "agonist" },
     mechanism:
       "Amycretin is a single molecule that agonizes both the GLP-1 receptor and amylin receptors — two appetite-suppressing pathways combined in one agent rather than as a two-drug combination. Developed in both subcutaneous and oral forms, it is an early-stage attempt to capture the additive GLP-1-plus-amylin effect from a single molecule. It is investigational.",
     facts: [
@@ -555,6 +574,7 @@ const BASE: Hormone[] = [
     class: "GLP-1 agonist–GIP-antagonist peptide–antibody conjugate",
     source: "Synthetic; anti-GIP-receptor antibody conjugated to GLP-1 peptides",
     receptor: "GLP-1 receptor (agonist) + GIP receptor (antagonist)",
+    receptorActions: { GLP1R: "agonist", GIPR: "antagonist" },
     mechanism:
       "Maridebart cafraglutide pairs GLP-1 receptor agonism with GIP receptor antagonism on a single peptide–antibody conjugate — an anti-GIP-receptor antibody carrying GLP-1 peptides. It blocks the very GIP receptor that tirzepatide activates, yet also drives weight loss, and its antibody scaffold gives a long half-life that enables once-monthly dosing. It is investigational.",
     facts: [
@@ -587,6 +607,7 @@ const BASE: Hormone[] = [
     class: "Single-chain protein hormone (191 aa)",
     source: "Anterior pituitary somatotrophs",
     receptor: "Growth hormone receptor (GHR, JAK2/STAT signaling)",
+    receptorActions: { GHR: "agonist" },
     mechanism:
       "GH is released in pulses set by the balance of hypothalamic GHRH (stimulatory) and somatostatin (inhibitory). Much of its anabolic effect is indirect, mediated by IGF-1 produced in the liver, while it also exerts direct metabolic actions such as lipolysis.",
     facts: [
@@ -610,6 +631,7 @@ const BASE: Hormone[] = [
     class: "Single-chain growth factor (70 aa)",
     source: "Liver (GH-stimulated) and local tissues",
     receptor: "IGF-1 receptor (IGF-1R, a receptor tyrosine kinase)",
+    receptorActions: { IGF1R: "agonist" },
     mechanism:
       "GH stimulates hepatic IGF-1, which carries out much of GH's tissue-growth effect and feeds back negatively on the pituitary and hypothalamus to restrain further GH release. IGF-1 circulates bound to IGF-binding proteins that modulate its availability.",
     facts: [
@@ -633,6 +655,7 @@ const BASE: Hormone[] = [
     class: "Single-chain growth factor (67 aa)",
     source: "Liver and many tissues; highly expressed in fetal life",
     receptor: "IGF-1R and insulin receptor isoform A (IR-A); cleared by the IGF-2/M6P receptor",
+    receptorActions: { IGF1R: "agonist", INSR_A: "agonist", IGF2R: "clearance" },
     mechanism:
       "IGF-2 is the principal driver of fetal growth and is the more abundant of the two IGFs in adult human serum. It signals for growth through IGF-1R and, distinctively, through the insulin receptor's A isoform. A third receptor — the IGF-2/mannose-6-phosphate receptor — does not signal at all: it binds IGF-2 and routes it for degradation, acting as a clearance valve on how much is available.",
     facts: [
@@ -659,6 +682,7 @@ const BASE: Hormone[] = [
     class: "IGF-1 splice variant (IGF-1Ec); the research peptide is its C-terminal E-domain (~24 aa)",
     source: "Made locally in muscle after mechanical overload or damage",
     receptor: "The IGF-1 core acts at IGF-1R; the distinct E-domain peptide's receptor is unidentified",
+    receptorActions: { IGF1R: "inactive" },
     mechanism:
       "Mechanical loading of muscle switches the IGF-1 gene's splicing toward the Ec exon, producing MGF — the same IGF-1 core carried on a different C-terminal E-domain. The mature E-domain peptide appears to act on its own, activating and proliferating satellite cells to seed repair, and it does so even in cells lacking the IGF-1 receptor — so it is not simply local IGF-1. The synthetic 'MGF' sold for research is that E-domain peptide.",
     facts: [
@@ -684,6 +708,7 @@ const BASE: Hormone[] = [
     class: "83-aa IGF-1 analog (Arg³ substitution + 13-aa N-terminal extension)",
     source: "Synthetic analog of IGF-1",
     receptor: "IGF-1 receptor (IGF-1R), a receptor tyrosine kinase",
+    receptorActions: { IGF1R: "agonist" },
     mechanism:
       "Native IGF-1 travels almost entirely bound to IGF-binding proteins, which buffer its activity and clear it within minutes. LR3 carries two changes — arginine for glutamate at position 3, and a 13-residue N-terminal extension — that together cripple that binding. The analog stays free, delivers the same message to IGF-1R with far more of it reaching the receptor, and — in preclinical and cell-culture work — outlasts free native IGF-1.",
     facts: [
@@ -709,6 +734,7 @@ const BASE: Hormone[] = [
     class: "Hypothalamic releasing peptide (44 aa)",
     source: "Hypothalamus (arcuate nucleus)",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
+    receptorActions: { GHRHR: "agonist" },
     mechanism:
       "GHRH from the hypothalamus stimulates pituitary somatotrophs to synthesize and secrete GH, opposed by somatostatin. GHRH analogs are studied as a way to amplify endogenous, still-pulsatile GH rather than supplying GH exogenously.",
     facts: [
@@ -730,6 +756,7 @@ const BASE: Hormone[] = [
     class: "Acylated peptide hormone (28 aa)",
     source: "Stomach (X/A-like cells)",
     receptor: "Growth hormone secretagogue receptor (GHS-R1a)",
+    receptorActions: { GHSR: "agonist" },
     mechanism:
       "Ghrelin acts at GHS-R1a — a different receptor from GHRH — to amplify GH secretion, and centrally to drive appetite. Its activity depends on a unique acyl modification, making the acylating enzyme GOAT part of its biology.",
     facts: [
@@ -753,6 +780,7 @@ const BASE: Hormone[] = [
     class: "Cyclic peptide (14 and 28 aa forms)",
     source: "Hypothalamus, pancreatic delta cells, GI tract",
     receptor: "Somatostatin receptors SSTR1–SSTR5",
+    receptorActions: { SSTR1: "agonist", SSTR2: "agonist", SSTR3: "agonist", SSTR4: "agonist", SSTR5: "agonist" },
     mechanism:
       "Somatostatin inhibits GH (and TSH) release from the pituitary and broadly suppresses endocrine and exocrine secretion across the GI tract and pancreas. It is the inhibitory counterweight that, opposing GHRH, sculpts GH pulses.",
     facts: [
@@ -779,6 +807,7 @@ const BASE: Hormone[] = [
     class: "POMC-derived peptide (13 aa)",
     source: "Pituitary and hypothalamic POMC neurons; skin",
     receptor: "Melanocortin receptors MC1R, MC3R, MC4R, MC5R",
+    receptorActions: { MC1R: "agonist", MC3R: "agonist", MC4R: "agonist", MC5R: "agonist" },
     mechanism:
       "Cleaved from pro-opiomelanocortin (POMC), α-MSH activates several melanocortin receptors with strikingly different physiology by tissue: pigmentation via MC1R on melanocytes, energy balance via hypothalamic MC4R, and anti-inflammatory signaling more broadly.",
     facts: [
@@ -801,6 +830,7 @@ const BASE: Hormone[] = [
     class: "POMC-derived peptide (39 aa)",
     source: "Anterior pituitary corticotrophs",
     receptor: "Melanocortin-2 receptor (MC2R)",
+    receptorActions: { MC2R: "agonist" },
     mechanism:
       "ACTH, another POMC product, acts selectively at MC2R on the adrenal cortex to stimulate cortisol synthesis — the endocrine arm of the melanocortin family and the output of the HPA stress axis below CRH.",
     facts: [
@@ -824,6 +854,7 @@ const BASE: Hormone[] = [
     class: "Cyclic nonapeptide (9 aa)",
     source: "Hypothalamus (PVN/SON); released from the posterior pituitary",
     receptor: "Oxytocin receptor (OXTR), a class A GPCR",
+    receptorActions: { OXTR: "agonist" },
     mechanism:
       "Synthesized in the hypothalamus and released from the posterior pituitary, oxytocin drives uterine contraction in labor and milk ejection in lactation, and acts centrally in social and affiliative behavior. It differs from vasopressin by only two amino acids.",
     facts: [
@@ -848,6 +879,7 @@ const BASE: Hormone[] = [
     class: "Cyclic nonapeptide (9 aa)",
     source: "Hypothalamus; released from the posterior pituitary",
     receptor: "V1a, V1b, and V2 receptors",
+    receptorActions: { AVPR1A: "agonist", AVPR1B: "agonist", AVPR2: "agonist" },
     mechanism:
       "Released in response to rising plasma osmolality, vasopressin acts at renal V2 receptors to promote water reabsorption and at V1 receptors to cause vasoconstriction. It is the primary hormonal regulator of water balance.",
     facts: [
@@ -872,6 +904,7 @@ const BASE: Hormone[] = [
     class: "Hypothalamic releasing peptide (41 aa)",
     source: "Hypothalamus (paraventricular nucleus)",
     receptor: "CRH receptors CRHR1 and CRHR2",
+    receptorActions: { CRHR1: "agonist", CRHR2: "agonist" },
     mechanism:
       "CRH from the hypothalamus drives pituitary release of ACTH, which in turn stimulates adrenal cortisol — making CRH the top of the hypothalamic–pituitary–adrenal (HPA) stress axis. Cortisol feeds back to restrain CRH and ACTH.",
     facts: [
@@ -895,6 +928,7 @@ const BASE: Hormone[] = [
     class: "Tripeptide (3 aa) — the smallest peptide hormone here",
     source: "Hypothalamus",
     receptor: "TRH receptor (TRHR), a class A GPCR",
+    receptorActions: { TRHR: "agonist" },
     mechanism:
       "TRH stimulates the anterior pituitary to release TSH (and prolactin), setting the tone of the thyroid axis. At just three residues it is among the smallest peptide hormones, showing that potency does not require length.",
     facts: [
@@ -919,6 +953,7 @@ const BASE: Hormone[] = [
     class: "PP-fold peptide (36 aa); active PYY3-36 form",
     source: "Intestinal L-cells (with GLP-1)",
     receptor: "Y2 receptor (for the circulating PYY3-36 form)",
+    receptorActions: { NPY2R: "agonist" },
     mechanism:
       "Released after meals from the same L-cells that produce GLP-1, PYY (as PYY3-36) acts at Y2 receptors to reduce appetite. It is one of several converging gut signals that report fullness to the brain.",
     facts: [
@@ -942,6 +977,7 @@ const BASE: Hormone[] = [
     class: "Gut peptide (multiple active lengths, e.g. CCK-8)",
     source: "Duodenal I-cells (and CNS neurons)",
     receptor: "CCK1 (gut) and CCK2 (CNS) receptors",
+    receptorActions: { CCK1R: "agonist", CCK2R: "agonist" },
     mechanism:
       "Released in response to dietary fat and protein, CCK stimulates gallbladder contraction and pancreatic enzyme secretion and signals satiety. Its peripheral (CCK1) and central (CCK2) receptors separate its digestive and neural roles.",
     facts: [
@@ -962,6 +998,7 @@ const BASE: Hormone[] = [
     class: "Secretin-family peptide (27 aa)",
     source: "Duodenal S-cells",
     receptor: "Secretin receptor (a class B GPCR)",
+    receptorActions: { SCTR: "agonist" },
     mechanism:
       "When acidic chyme enters the duodenum, S-cells release secretin, which stimulates the pancreas and bile ducts to secrete bicarbonate-rich fluid, neutralizing acid to protect the mucosa and create the pH range digestive enzymes need.",
     facts: [
@@ -982,6 +1019,7 @@ const BASE: Hormone[] = [
     class: "Gut peptide (22 aa)",
     source: "Endocrine cells of the small intestine",
     receptor: "Motilin receptor (a class A GPCR)",
+    receptorActions: { MLNR: "agonist" },
     mechanism:
       "Motilin is released cyclically in the fasting state and drives the migrating motor complex — the rhythmic 'housekeeping' contractions that sweep residual contents through the gut between meals. Its role is timing, distinct from the post-meal satiety peptides.",
     facts: [
@@ -1007,6 +1045,7 @@ const BASE: Hormone[] = [
     class: "Decapeptide (10 aa)",
     source: "Hypothalamus (GnRH neurons)",
     receptor: "GnRH receptor (GnRHR), a class A GPCR",
+    receptorActions: { GNRHR: "agonist" },
     mechanism:
       "GnRH is released in pulses that drive the anterior pituitary to secrete LH and FSH. Pulse frequency encodes the signal: pulsatile delivery stimulates the axis, while continuous exposure desensitizes the receptor and paradoxically suppresses it.",
     facts: [
@@ -1031,6 +1070,7 @@ const BASE: Hormone[] = [
     class: "Glycoprotein hormone (α/β heterodimer)",
     source: "Anterior pituitary gonadotrophs",
     receptor: "LH/choriogonadotropin receptor (LHCGR)",
+    receptorActions: { LHCGR: "agonist" },
     mechanism:
       "Driven by GnRH pulses, LH triggers ovulation in females and stimulates gonadal steroid (testosterone, estrogen) production in both sexes. It shares an alpha subunit with FSH, TSH, and hCG; its beta subunit confers specificity.",
     facts: [
@@ -1052,6 +1092,7 @@ const BASE: Hormone[] = [
     class: "Glycoprotein hormone (α/β heterodimer)",
     source: "Anterior pituitary gonadotrophs",
     receptor: "FSH receptor (FSHR)",
+    receptorActions: { FSHR: "agonist" },
     mechanism:
       "FSH promotes ovarian follicle maturation in females and supports spermatogenesis via Sertoli cells in males. With LH it forms the two-gonadotropin output of the pituitary under pulsatile GnRH control.",
     facts: [
@@ -1072,6 +1113,7 @@ const BASE: Hormone[] = [
     class: "RF-amide peptide (KISS1 products, e.g. kisspeptin-54/10)",
     source: "Hypothalamus (KNDy and AVPV neurons)",
     receptor: "KISS1R (formerly GPR54)",
+    receptorActions: { KISS1R: "agonist" },
     mechanism:
       "Kisspeptin neurons act upstream of GnRH, providing the excitatory drive that gates GnRH pulse generation. Their discovery reframed how the reproductive axis is switched on at puberty and tuned across the cycle.",
     facts: [
@@ -1095,6 +1137,7 @@ const BASE: Hormone[] = [
     class: "Glycoprotein hormone (α/β heterodimer)",
     source: "Placental syncytiotrophoblast",
     receptor: "LH/choriogonadotropin receptor (LHCGR)",
+    receptorActions: { LHCGR: "agonist" },
     mechanism:
       "Produced by the placenta in early pregnancy, hCG acts on the same LHCGR receptor as LH to maintain the corpus luteum and its progesterone output until the placenta takes over. Its presence is the basis of pregnancy testing. Because it reads as an LH signal at the gonad, hCG is also given therapeutically to drive it directly: in men on testosterone therapy it keeps the Leydig cells producing the intratesticular testosterone — and the wider steroid output — that exogenous testosterone suppresses, preserving testis size and, with added FSH activity from hMG or recombinant FSH, fertility.",
     facts: [
@@ -1122,6 +1165,7 @@ const BASE: Hormone[] = [
     class: "Adipokine (167 aa, four-helix-bundle cytokine fold)",
     source: "Adipocytes (white adipose tissue)",
     receptor: "Leptin receptor (LepR / ObR; JAK2-STAT3 signaling)",
+    receptorActions: { LEPR: "agonist" },
     mechanism:
       "Leptin is secreted from fat in proportion to fat mass and acts on hypothalamic neurons to suppress appetite and permit energy expenditure — a signal of energy sufficiency. In common obesity the signal is high but the response is blunted (leptin resistance), so more leptin does not restore appetite control.",
     facts: [
@@ -1148,6 +1192,7 @@ const BASE: Hormone[] = [
     class: "Adipokine (circulates as trimers, hexamers, and HMW multimers)",
     source: "Adipocytes",
     receptor: "Adiponectin receptors AdipoR1 and AdipoR2",
+    receptorActions: { ADIPOR1: "agonist", ADIPOR2: "agonist" },
     mechanism:
       "Adiponectin enhances insulin sensitivity and fatty-acid oxidation, acting in part through AMPK. Unusually among adipokines, its circulating level is inversely related to fat mass — it falls in obesity and rises with metabolic improvement.",
     facts: [
@@ -1176,6 +1221,7 @@ const BASE: Hormone[] = [
     class: "Peptide hormone (84 aa)",
     source: "Parathyroid glands",
     receptor: "PTH1 receptor (PTH1R), a class B GPCR",
+    receptorActions: { PTH1R: "agonist" },
     mechanism:
       "Released within minutes of a fall in blood calcium, PTH acts on bone and kidney to raise it — mobilizing calcium from bone, increasing renal reabsorption, and stimulating activation of vitamin D. Its effect on bone is paradoxically dual: continuous exposure is catabolic, but intermittent exposure is anabolic.",
     facts: [
@@ -1201,6 +1247,7 @@ const BASE: Hormone[] = [
     class: "Peptide hormone (32 aa)",
     source: "Thyroid parafollicular (C) cells",
     receptor: "Calcitonin receptor, a class B GPCR",
+    receptorActions: { CALCR: "agonist" },
     mechanism:
       "Calcitonin lowers blood calcium chiefly by inhibiting osteoclast-mediated bone resorption, opposing PTH. Its physiological role in adult humans is comparatively modest, but the pathway is pharmacologically useful.",
     facts: [
@@ -1227,6 +1274,7 @@ const BASE: Hormone[] = [
     class: "Peptide hormone (multiple isoforms, ~139–173 aa)",
     source: "Many tissues (paracrine); some tumors",
     receptor: "PTH1 receptor (PTH1R) — shared with PTH",
+    receptorActions: { PTH1R: "agonist" },
     mechanism:
       "PTHrP shares PTH's N-terminus and acts on the same PTH1 receptor, but functions largely as a local (paracrine) signal in development — notably in cartilage and bone growth. When tumors secrete it systemically, it drives the most common form of malignancy-associated hypercalcemia.",
     facts: [
@@ -1255,6 +1303,7 @@ const BASE: Hormone[] = [
     class: "Natriuretic peptide (28 aa, ring-structured)",
     source: "Atrial cardiomyocytes",
     receptor: "Natriuretic peptide receptor A (NPR-A, a guanylyl cyclase)",
+    receptorActions: { NPR1: "agonist" },
     mechanism:
       "Atrial stretch from volume overload releases ANP, which binds NPR-A to raise cGMP, promoting sodium and water excretion and vasodilation — reducing the blood volume and pressure that triggered it. It is a direct negative-feedback brake on cardiac load.",
     facts: [
@@ -1281,6 +1330,7 @@ const BASE: Hormone[] = [
     class: "Natriuretic peptide (32 aa)",
     source: "Ventricular cardiomyocytes",
     receptor: "Natriuretic peptide receptor A (NPR-A)",
+    receptorActions: { NPR1: "agonist" },
     mechanism:
       "BNP is released from the ventricles under pressure or volume load and, like ANP, raises cGMP via NPR-A to promote natriuresis and vasodilation. Because its level rises with ventricular wall stress, BNP (and its NT-proBNP fragment) is widely measured to assess heart failure.",
     facts: [
@@ -1307,6 +1357,7 @@ const BASE: Hormone[] = [
     class: "Natriuretic peptide (22 aa, CNP-22)",
     source: "Vascular endothelium, CNS, and growth plate",
     receptor: "Natriuretic peptide receptor B (NPR-B)",
+    receptorActions: { NPR2: "agonist" },
     mechanism:
       "Unlike ANP and BNP, CNP acts mainly locally through NPR-B, influencing vascular tone and — importantly — endochondral bone growth at the growth plate, where its pathway is a target in some skeletal disorders.",
     facts: [
@@ -1332,6 +1383,7 @@ const BASE: Hormone[] = [
     class: "Preproapelin-derived peptide; circulating form is [Pyr1]apelin-13",
     source: "Endothelium, heart, fat, and hypothalamic neurons",
     receptor: "Apelin receptor (APLNR, also called APJ), a class A GPCR",
+    receptorActions: { APLNR: "agonist" },
     mechanism:
       "Apelin is cut from a 77-amino-acid precursor into several active lengths. The dominant circulating form, [Pyr1]apelin-13, binds the apelin receptor and, through Gi, strengthens cardiac contraction while dilating vessels, so output rises as pressure falls. Longer forms such as apelin-36 lean more on β-arrestin and pull the receptor inside the cell. A second endogenous ligand, elabela, uses the same receptor.",
     facts: [
@@ -1361,6 +1413,7 @@ const BASE: Hormone[] = [
     class: "APELA-derived peptide (mature form ~32 aa)",
     source: "Embryo; adult endothelium, kidney, and prostate",
     receptor: "Apelin receptor (APLNR / APJ)",
+    receptorActions: { APLNR: "agonist" },
     mechanism:
       "Elabela, also called Toddler, is encoded by APELA, a gene once annotated as non-coding. It shares little sequence with apelin and still activates the same receptor. In the embryo it is required for heart formation at a stage when apelin is dispensable for that step. In adults it can dilate vessels and support cardiac contraction, the same hemodynamic direction as apelin.",
     facts: [
@@ -1390,6 +1443,7 @@ const BASE: Hormone[] = [
     class: "TGF-β superfamily growth/differentiation factor (secreted dimer)",
     source: "Skeletal muscle",
     receptor: "Activin type II receptors (ActRIIB) → Smad2/3",
+    receptorActions: { ACVR2B: "agonist" },
     mechanism:
       "Myostatin signals through activin type II receptors and the Smad2/3 pathway to restrain muscle growth — a negative regulator. Animals and rare humans lacking functional myostatin develop pronounced muscle hypertrophy, which is why blocking it is pursued therapeutically.",
     facts: [
@@ -1415,6 +1469,7 @@ const BASE: Hormone[] = [
     class: "TGF-β superfamily dimer (βA–βA)",
     source: "Many tissues (gonads, muscle, immune cells)",
     receptor: "Activin type II receptors (ActRIIA/B) → Smad2/3",
+    receptorActions: { ACVR2A: "agonist", ACVR2B: "agonist" },
     mechanism:
       "Activin A signals through the same activin type II receptors as myostatin, contributing to muscle wasting, fibrosis, inflammation, and reproductive signaling depending on context. Its overlap with myostatin is why receptor-level blockade affects both.",
     facts: [
@@ -1440,6 +1495,7 @@ const BASE: Hormone[] = [
     class: "Secreted glycoprotein (multiple isoforms)",
     source: "Many tissues",
     receptor: "Ligand trap — binds activin/myostatin, no signaling receptor of its own",
+    receptorActions: "indirect",
     mechanism:
       "Follistatin does not signal through a receptor; it binds activin and myostatin directly and neutralizes them. By removing the brake, raising follistatin increases muscle mass — making it a focus of gene-therapy and muscle-disease research.",
     facts: [
@@ -1468,6 +1524,7 @@ const BASE: Hormone[] = [
     class: "N-terminally acetylated peptide (28 residues)",
     source: "Originally isolated from thymic extracts; thymalfasin is the synthetic drug form",
     receptor: "No direct receptor target established by the cited experiments",
+    receptorActions: "unidentified",
     mechanism: "Laboratory studies have implicated Toll-like receptor signaling in some effects observed in experimental models. Those findings establish pathway involvement under the conditions studied. Direct binding to TLR9 was outside what those experiments established.",
     facts: [
       "Thymalfasin is the drug name for synthetic thymosin α1. Zadaxin is a brand name used in some jurisdictions.",
@@ -1489,6 +1546,7 @@ const BASE: Hormone[] = [
     class: "Actin-binding peptide (43 aa)",
     source: "Widespread; abundant intracellularly",
     receptor: "No classical receptor; sequesters monomeric (G-)actin",
+    receptorActions: "indirect",
     mechanism:
       "Thymosin β4 is the major intracellular store of monomeric actin, buffering the actin available for cytoskeletal remodeling. Through effects on cell migration, angiogenesis, and inflammation it supports tissue repair, which underlies its study in wound healing and the existence of fragment-based research compounds.",
     facts: [
@@ -1513,6 +1571,7 @@ const BASE: Hormone[] = [
     class: "Copper-binding tripeptide (Gly-His-Lys, with Cu²⁺)",
     source: "Endogenous; declines with age in plasma",
     receptor: "No classical receptor; acts via copper delivery and gene-expression effects",
+    receptorActions: "indirect",
     mechanism:
       "GHK is a naturally occurring tripeptide that avidly binds copper. The GHK-Cu complex influences skin remodeling, collagen synthesis, and antioxidant gene expression, giving it a real role in dermatology — though many broader, systemic claims rest on limited human evidence.",
     facts: [
@@ -1540,6 +1599,7 @@ const BASE: Hormone[] = [
     class: "Tripeptide (γ-L-glutamyl-L-cysteinylglycine)",
     source: "Synthesized in the cytosol of nearly every cell by glutamate-cysteine ligase and glutathione synthetase",
     receptor: "No hormone receptor; functions as a cofactor and as a substrate for glutathione peroxidases, transferases, and reductases",
+    receptorActions: "indirect",
     mechanism:
       "Glutathione is kept at millimolar concentrations inside cells, mostly in the reduced form (GSH). Its cysteine thiol donates electrons to peroxides through the glutathione peroxidases, conjugates electrophiles through the glutathione S-transferases, and is restored from the oxidized dimer (GSSG) by glutathione reductase at the expense of NADPH. Two ATP-dependent enzymes build it: glutamate-cysteine ligase, which is rate-limiting, and glutathione synthetase. The unusual γ-glutamyl bond is what keeps ordinary peptidases from cutting it; outside the cell, γ-glutamyl transpeptidase breaks that bond and clears circulating GSH within minutes. That intracellular redox job is settled biochemistry. It is not a secreted signal, and claims that an injected or oral dose reproduces the intracellular pool are a separate, much thinner question.",
     facts: [
@@ -1566,6 +1626,7 @@ const BASE: Hormone[] = [
     class: "Synthetic pentadecapeptide (15 aa)",
     source: "Synthetic; sequence derived from a gastric protein",
     receptor: "No established receptor; proposed effects on angiogenesis and growth-factor pathways",
+    receptorActions: "unidentified",
     mechanism:
       "BPC-157 is a stable synthetic peptide whose sequence comes from a fragment of a gastric protein. Animal studies report effects on angiogenesis, tendon and gut healing, and nitric-oxide pathways, but its mechanism is not well defined and rigorous human clinical evidence is absent. As of October 2026 the published human record is three small uncontrolled reports from one clinic (knee pain, interstitial cystitis, a two-person infusion safety pilot); the first randomized, placebo-controlled trial (NCT07437547, acute hamstring strain) is recruiting with primary completion expected in 2027.",
     facts: [
@@ -1593,6 +1654,7 @@ const BASE: Hormone[] = [
     class: "N-acetylated thymosin β4 fragment (7 aa; Ac-LKKTETQ)",
     source: "Synthetic; based on thymosin β4",
     receptor: "No established receptor; fragment effects cannot be assumed equivalent to thymosin β4",
+    receptorActions: "unidentified",
     mechanism:
       "FDA's 2026 evaluation describes TB-500 as Ac-LKKTETQ, the N-acetylated fragment corresponding to residues 17–23 of thymosin β4. Commercial naming is inconsistent. Findings for the full-length 43-amino-acid peptide or unacetylated LKKTETQ cannot establish the fragment's clinical effects. Human recovery benefits are not established.",
     facts: [
@@ -1620,6 +1682,7 @@ const BASE: Hormone[] = [
     class: "GnRH receptor agonist (nonapeptide analog)",
     source: "Synthetic analog of GnRH",
     receptor: "GnRH receptor (GnRHR)",
+    receptorActions: { GNRHR: "agonist" },
     mechanism:
       "Leuprolide is a long-acting GnRH agonist. Because GnRH normally signals in pulses, continuous agonist exposure first causes a transient surge ('flare') and then desensitizes the receptor — paradoxically shutting the axis down. Depot formulations exploit this to maintain chronic suppression.",
     facts: [
@@ -1646,6 +1709,7 @@ const BASE: Hormone[] = [
     class: "GnRH receptor agonist (decapeptide analog)",
     source: "Synthetic analog of GnRH",
     receptor: "GnRH receptor (GnRHR)",
+    receptorActions: { GNRHR: "agonist" },
     mechanism:
       "Goserelin is a GnRH agonist delivered as a slow-release implant. Like other agonists, continuous exposure desensitizes the GnRH receptor after an initial flare, producing sustained suppression of the gonadotropins and downstream sex steroids.",
     facts: [
@@ -1671,6 +1735,7 @@ const BASE: Hormone[] = [
     class: "GnRH receptor antagonist (decapeptide)",
     source: "Synthetic GnRH antagonist",
     receptor: "GnRH receptor (GnRHR) — competitive antagonist",
+    receptorActions: { GNRHR: "antagonist" },
     mechanism:
       "Cetrorelix blocks the GnRH receptor directly, so it suppresses gonadotropin release immediately and without the initial flare that agonists cause. This clean, rapid suppression is the key mechanistic contrast with agonists like leuprolide.",
     facts: [
@@ -1699,6 +1764,7 @@ const BASE: Hormone[] = [
     class: "Somatostatin analog (cyclic octapeptide)",
     source: "Synthetic analog of somatostatin",
     receptor: "Somatostatin receptors (SSTR2 and SSTR5 preferential)",
+    receptorActions: { SSTR2: "agonist", SSTR5: "agonist" },
     mechanism:
       "Octreotide reproduces somatostatin's inhibitory action but with a far longer half-life than the native peptide's ~2 minutes. By preferentially engaging SSTR2/SSTR5 it suppresses growth hormone and several gut hormones, which is why it is used in acromegaly and neuroendocrine tumors.",
     facts: [
@@ -1725,6 +1791,7 @@ const BASE: Hormone[] = [
     class: "Somatostatin analog (cyclic octapeptide)",
     source: "Synthetic analog of somatostatin",
     receptor: "Somatostatin receptors (SSTR2 and SSTR5 preferential)",
+    receptorActions: { SSTR2: "agonist", SSTR5: "agonist" },
     mechanism:
       "Lanreotide is a somatostatin analog formulated as a long-acting depot (autogel) that releases over weeks, suppressing growth hormone and neuroendocrine secretion much like octreotide. Its prolonged depot kinetics are the practical contrast with the native peptide's minutes-long half-life.",
     facts: [
@@ -1749,6 +1816,7 @@ const BASE: Hormone[] = [
     class: "Somatostatin analog (cyclic hexapeptide)",
     source: "Synthetic analog of somatostatin",
     receptor: "Somatostatin receptors (SSTR1, 2, 3, and 5)",
+    receptorActions: { SSTR1: "agonist", SSTR2: "agonist", SSTR3: "agonist", SSTR5: "agonist" },
     mechanism:
       "Pasireotide binds a wider range of somatostatin receptor subtypes than octreotide — including SSTR1, 2, 3, and 5 — giving it a different activity profile, notably more SSTR5 engagement that underlies its use in conditions octreotide addresses less well.",
     facts: [
@@ -1776,6 +1844,7 @@ const BASE: Hormone[] = [
     class: "Stabilized GHRH(1-44) analog",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
+    receptorActions: { GHRHR: "agonist" },
     mechanism:
       "Tesamorelin is a stabilized analog of human GHRH(1-44) that stimulates pituitary GH secretion and raises IGF-1 while retaining the endogenous pulsatile pattern. In randomized trials it selectively reduced visceral adipose tissue, which is the basis of its approval for HIV-associated lipodystrophy.",
     facts: [
@@ -1803,6 +1872,7 @@ const BASE: Hormone[] = [
     class: "GHRH(1-29) analog (with or without a drug-affinity complex)",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
+    receptorActions: { GHRHR: "agonist" },
     mechanism:
       "CJC-1295 is a modified GHRH(1-29) that resists DPP-4 degradation and, in its drug-affinity-complex (DAC) form, binds circulating albumin to extend its half-life from minutes to days — sustaining GHRH-receptor stimulation and elevating GH and IGF-1 over a prolonged window. Because it drives the pituitary rather than replacing GH, secretion stays broadly pulsatile and feedback-regulated.",
     facts: [
@@ -1829,6 +1899,7 @@ const BASE: Hormone[] = [
     class: "GHRH(1-29) analog — the shortest fully active GHRH fragment",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
+    receptorActions: { GHRHR: "agonist" },
     mechanism:
       "Sermorelin is GHRH(1-29), the minimal N-terminal fragment that retains full GHRH activity, stimulating pituitary GH release. Formerly approved (as Geref) for assessing and treating growth hormone deficiency, it drives endogenous, feedback-regulated GH rather than supplying it directly; it was later withdrawn from the US market for commercial rather than safety reasons.",
     facts: [
@@ -1856,6 +1927,7 @@ const BASE: Hormone[] = [
     class: "Synthetic pentapeptide GH secretagogue (GHRP)",
     source: "Synthetic ghrelin-receptor agonist",
     receptor: "Growth hormone secretagogue receptor (GHS-R1a)",
+    receptorActions: { GHSR: "agonist" },
     mechanism:
       "Ipamorelin is a synthetic pentapeptide that activates the ghrelin receptor GHS-R1a to trigger GH release, working through the secretagogue pathway rather than the GHRH receptor. It was engineered for selectivity — releasing GH with little effect on cortisol or prolactin, unlike earlier GHRPs — which is why it is often paired with a GHRH analog for additive, still-pulsatile GH output.",
     facts: [
@@ -1885,6 +1957,7 @@ const BASE: Hormone[] = [
     class: "Cyclic heptapeptide melanocortin agonist (α-MSH analog)",
     source: "Synthetic melanocortin-receptor agonist",
     receptor: "Melanocortin receptors (MC4R, with MC1R activity)",
+    receptorActions: { MC4R: "agonist", MC1R: "agonist", MC3R: "agonist", MC5R: "agonist", MC2R: "agonist" },
     mechanism:
       "Bremelanotide is a cyclic analog of α-MSH that activates central melanocortin receptors — principally MC4R — to engage sexual-desire pathways in the brain, a mechanism distinct from the vascular route of PDE5 inhibitors. It is dosed on demand and was approved for premenopausal hypoactive sexual desire disorder.",
     facts: [
@@ -1912,6 +1985,7 @@ const BASE: Hormone[] = [
     class: "Mitochondrial-derived peptide (16 aa, encoded in 12S rRNA)",
     source: "Encoded in mitochondrial DNA",
     receptor: "No classical receptor; acts via AMPK and metabolic signaling",
+    receptorActions: "unidentified",
     mechanism:
       "MOTS-c is a short peptide encoded within mitochondrial DNA that signals to the rest of the cell, acting partly through AMPK to influence glucose metabolism and insulin sensitivity. In animal studies it behaves as an exercise-mimetic, though human evidence remains early.",
     facts: [
@@ -1936,6 +2010,7 @@ const BASE: Hormone[] = [
     class: "Mitochondrial-derived peptide (24 aa, encoded in 16S rRNA)",
     source: "Encoded in mitochondrial DNA",
     receptor: "Proposed receptors incl. a trimeric receptor and intracellular targets",
+    receptorActions: { HN_COMPLEX: "cellActivation" },
     mechanism:
       "Humanin is a mitochondrial-encoded peptide with broad cytoprotective and anti-apoptotic effects, studied in neuroprotection, metabolic stress, and ageing. Several signaling routes have been proposed, but its full mechanism and human physiology are still being characterized.",
     facts: [
@@ -1962,6 +2037,7 @@ const BASE: Hormone[] = [
     class: "Synthetic tetrapeptide (Ala-Glu-Asp-Gly)",
     source: "Synthetic; modeled on a pineal peptide preparation",
     receptor: "No established receptor; proposed effects on telomerase and pineal signaling",
+    receptorActions: "unidentified",
     mechanism:
       "Epitalon is a synthetic tetrapeptide promoted for anti-ageing effects, with proposed influence on telomerase activity and pineal/melatonin signaling. Much of the supporting work comes from a small number of research groups, and rigorous, independent human evidence is limited.",
     facts: [
@@ -1986,6 +2062,7 @@ const BASE: Hormone[] = [
     class: "Synthetic heptapeptide (tuftsin analog)",
     source: "Synthetic; based on the immunopeptide tuftsin",
     receptor: "No single established receptor; effects on GABA/serotonin and immune signaling proposed",
+    receptorActions: "unidentified",
     mechanism:
       "Selank is a synthetic heptapeptide based on the immune-active fragment tuftsin, developed (largely in Russia) as an anxiolytic and nootropic. Proposed effects touch GABAergic, serotonergic, and immune signaling, but well-controlled independent human evidence is limited.",
     facts: [
@@ -2012,6 +2089,7 @@ const BASE: Hormone[] = [
     class: "Synthetic mitochondria-targeting tetrapeptide (Szeto-Schiller)",
     source: "Synthetic; not derived from an endogenous hormone",
     receptor: "No cell-surface receptor; binds cardiolipin in the inner mitochondrial membrane",
+    receptorActions: "indirect",
     mechanism:
       "SS-31 concentrates in the inner mitochondrial membrane and binds cardiolipin, helping preserve cristae structure and electron-transport efficiency while reducing reactive oxygen species. Because it protects mitochondrial energetics rather than acting on a surface receptor, it is studied wherever mitochondrial dysfunction is central — cardiomyopathy, mitochondrial myopathy, and neurodegeneration.",
     facts: [
@@ -2037,6 +2115,7 @@ const BASE: Hormone[] = [
     class: "Modified hGH(176-191) C-terminal fragment",
     source: "Synthetic fragment of human growth hormone",
     receptor: "No established receptor; a proposed lipolytic action separate from GH's growth effects",
+    receptorActions: { GHR: "inactive" },
     mechanism:
       "AOD-9604 is a synthetic analog of growth hormone's C-terminal region (residues 176-191, plus an added tyrosine) — the fragment linked to GH's lipolytic activity but not its growth-promoting or glucose effects. The design aim was to isolate fat metabolism from the rest of GH biology, but controlled human obesity trials did not show a significant weight benefit.",
     facts: [
@@ -2062,6 +2141,7 @@ const BASE: Hormone[] = [
     class: "Tripeptide (Lys-Pro-Val) — α-MSH(11-13)",
     source: "Synthetic; the C-terminal fragment of α-MSH",
     receptor: "Anti-inflammatory action largely receptor-independent; gut uptake via the PepT1 transporter",
+    receptorActions: "indirect",
     mechanism:
       "KPV is the C-terminal tripeptide of α-MSH (residues 11-13) and carries much of α-MSH's anti-inflammatory activity without its pigmentation or appetite effects. In cell and animal models it dampens NF-κB signaling and pro-inflammatory cytokines, and in the gut it is taken up intact via the PepT1 transporter — an effect that appears largely independent of the classical melanocortin receptors.",
     facts: [
@@ -2087,6 +2167,7 @@ const BASE: Hormone[] = [
     class: "Endogenous nonapeptide (Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu)",
     source: "Isolated from mammalian brain and blood; distribution poorly mapped",
     receptor: "No established receptor; no defined signaling pathway",
+    receptorActions: "unidentified",
     mechanism:
       "DSIP was isolated in the 1970s from the cerebral venous blood of sleeping rabbits and named for the delta-wave sleep it appeared to induce. Decades later it remains, in the words of its own review literature, an 'unresolved riddle': it is genuinely endogenous, yet no receptor, no biosynthetic gene, and no consistent physiological role have been pinned down, and the original sleep effect has proven hard to reproduce.",
     facts: [
@@ -2112,6 +2193,7 @@ const BASE: Hormone[] = [
     class: "Synthetic heptapeptide — ACTH(4-7) extended with Pro-Gly-Pro",
     source: "Synthetic; based on the melanocortin fragment ACTH(4-10)",
     receptor: "No classical melanocortin-receptor role; drives BDNF/neurotrophin signaling centrally",
+    receptorActions: "unidentified",
     mechanism:
       "Semax is an engineered fragment of ACTH(4-10) — the melanocortin sequence stripped of its cortisol-releasing hormone activity and capped with a C-terminal Pro-Gly-Pro that resists peptidase cleavage. Rather than acting as a melanocortin hormone, it upregulates BDNF and its receptor TrkB and shifts dopaminergic and serotonergic tone, the basis of the nootropic and neuroprotective effects studied largely in Russian programs, where it is a registered drug.",
     facts: [
@@ -2137,6 +2219,7 @@ const BASE: Hormone[] = [
     class: "Synthetic 11-mer from erythropoietin's helix-B domain",
     source: "Synthetic; models the helix-B surface of erythropoietin",
     receptor: "Innate repair receptor — the EPOR/β-common (CD131) heteroreceptor",
+    receptorActions: { IRR: "agonist" },
     mechanism:
       "Erythropoietin protects tissue through a receptor distinct from the one that raises red cells: the innate repair receptor, an EPOR/β-common-chain heteromer that appears on injured and inflamed tissue. ARA-290 is a short peptide reproducing only the helix-B face of EPO that engages this receptor — delivering EPO's anti-inflammatory, tissue-protective signaling with no erythropoietic (hematocrit-raising) action, and therefore none of EPO's thrombotic liability.",
     facts: [

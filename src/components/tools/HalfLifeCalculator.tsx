@@ -55,6 +55,7 @@ export type CompoundPreset = {
 const DEFAULT_INTERVAL: Record<Unit, string> = { min: "60", h: "24", d: "1" };
 
 export default function HalfLifeCalculator({
+  initialLogTime = false,
   initialHalfLife,
   initialUnit,
   initialInterval,
@@ -62,6 +63,7 @@ export default function HalfLifeCalculator({
   initialCompare,
   compounds = [],
 }: {
+  initialLogTime?: boolean;
   initialHalfLife?: string;
   initialUnit?: Unit;
   initialInterval?: string;
@@ -69,6 +71,7 @@ export default function HalfLifeCalculator({
   initialCompare?: string;
   compounds?: CompoundPreset[];
 }) {
+  const [logTime, setLogTime] = useState(initialLogTime);
   const [unit, setUnit] = useState<Unit>(initialUnit ?? "h");
   const [halfLife, setHalfLife] = useState(initialHalfLife ?? "6");
   const [compare, setCompare] = useState(initialCompare ?? "");
@@ -109,9 +112,10 @@ export default function HalfLifeCalculator({
     params.set("unit", unit);
     params.set("interval", interval);
     params.set("dose", dose);
+    if (logTime) params.set("scale", "log");
     if (compare.trim()) params.set("t12b", compare.trim());
     window.history.replaceState(null, "", `?${params.toString()}`);
-  }, [halfLife, unit, interval, dose, compare]);
+  }, [halfLife, unit, interval, dose, compare, logTime]);
   const tau = num(interval);
   const ready = Number.isFinite(t12) && Number.isFinite(tau) && Number.isFinite(d);
 
@@ -140,29 +144,30 @@ export default function HalfLifeCalculator({
     const nDoses = 8;
     const T = nDoses * tau;
     if (!Number.isFinite(T)) return null;
-    const N = 300;
+    // The shifted logarithm includes time zero and is invariant to unit changes.
+    const project = (u: number) => logTime ? Math.log1p(99 * u) / Math.log(100) : u;
+    const inverse = (u: number) => logTime ? Math.expm1(u * Math.log(100)) / 99 : u;
+    const positions: number[] = [];
     const single: number[] = [];
     const multi: number[] = [];
     const compared: number[] = [];
     const second = Number.isFinite(t12b);
-    let yMax = 0;
-    for (let i = 0; i <= N; i++) {
-      const t = T * (i / N);
-      const s = d * Math.pow(0.5, t / t12);
-      let m = 0;
-      let m2 = 0;
-      for (let j = 0; j < nDoses; j++) {
-        const td = j * tau;
-        if (td <= t) {
-          m += d * Math.pow(0.5, (t - td) / t12);
-          if (second) m2 += d * Math.pow(0.5, (t - td) / t12b);
-        }
+    let peak = d;
+    let secondPeak = d;
+    let yMax = d;
+    // Include both sides of each instantaneous dose at the same x coordinate.
+    for (let j = 0; j < nDoses; j++) {
+      for (let i = 0; i <= 64; i++) {
+        const fraction = (i / 64) ** 2;
+        const elapsed = fraction * tau;
+        positions.push(project((j + fraction) / nDoses));
+        single.push(d * Math.pow(0.5, (j * tau + elapsed) / t12));
+        multi.push(peak * Math.pow(0.5, elapsed / t12));
+        compared.push(second ? secondPeak * Math.pow(0.5, elapsed / t12b) : 0);
       }
-      single.push(s);
-      multi.push(m);
-      compared.push(m2);
-      if (m > yMax) yMax = m;
-      if (m2 > yMax) yMax = m2;
+      yMax = Math.max(yMax, peak, second ? secondPeak : 0);
+      peak = d + peak * Math.pow(0.5, tau / t12);
+      if (second) secondPeak = d + secondPeak * Math.pow(0.5, tau / t12b);
     }
     if (!Number.isFinite(yMax)) return null;
     const W = 600;
@@ -171,17 +176,17 @@ export default function HalfLifeCalculator({
     const x = (progress: number) => W * progress;
     const y = (value: number) => H * (1 - value / upper);
     const toPath = (values: number[]) =>
-      values.map((value, i) => `${i === 0 ? "M" : "L"} ${x(i / N).toFixed(1)} ${y(value).toFixed(1)}`).join(" ");
-    const doseMarks = Array.from({ length: nDoses }, (_, j) => x(j / nDoses));
+      values.map((value, i) => `${i === 0 ? "M" : "L"} ${x(positions[i]).toFixed(1)} ${y(value).toFixed(1)}`).join(" ");
+    const doseMarks = Array.from({ length: nDoses }, (_, j) => x(project(j / nDoses)));
     const steadyPeak = Number.isFinite(peakSS) && peakSS <= upper ? y(peakSS) : null;
     return {
       W, H, multiPath: toPath(multi), singlePath: toPath(single),
       comparePath: second ? toPath(compared) : null,
       doseMarks, steadyPeak,
       amountTicks: [upper, upper / 2, 0],
-      timeTicks: [0, T / 2, T],
+      timeTicks: [0, T * inverse(0.5), T],
     };
-  }, [ready, d, t12, t12b, tau, peakSS]);
+  }, [ready, d, t12, t12b, tau, peakSS, logTime]);
 
   return (
     <div className="space-y-8">
@@ -295,6 +300,11 @@ export default function HalfLifeCalculator({
       {chart && (
         <figure className="scientific-frame">
           <h3 className="font-display text-lg font-semibold">Modeled concentration over time</h3>
+          <label className="figure-note mt-2 flex items-center gap-2">Time scale
+            <select className="rounded border bg-surface p-1" value={logTime ? "log" : "linear"} onChange={e => setLogTime(e.target.value === "log")}>
+              <option value="linear">Linear</option><option value="log">Logarithmic (shifted to include zero)</option>
+            </select>
+          </label>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-secondary">
             <li className="flex items-center gap-2">
               <span aria-hidden className="w-5 border-t-2 border-accent" /> Repeated doses
@@ -304,7 +314,7 @@ export default function HalfLifeCalculator({
             </li>
             {chart.comparePath && (
               <li className="flex items-center gap-2">
-                <span aria-hidden className="w-5 border-t-2 border-accent-blue" /> Second half-life
+                <span aria-hidden className="w-5 border-t-2 border-accent-blue" /> Repeated doses, second half-life
               </li>
             )}
             {chart.steadyPeak !== null && (
@@ -326,7 +336,7 @@ export default function HalfLifeCalculator({
                 preserveAspectRatio="none"
                 className="h-44 w-full overflow-visible sm:h-64"
                 role="img"
-                aria-label={`Modeled concentration for repeated and single doses over ${axisNumber(chart.timeTicks[2])} ${UNIT_LABEL[unit]}. Concentration scale runs from 0 to ${axisNumber(chart.amountTicks[0])} in your units.`}
+                aria-label={`Modeled concentration on a ${logTime ? "shifted logarithmic" : "linear"} time axis for repeated and single doses over ${axisNumber(chart.timeTicks[2])} ${UNIT_LABEL[unit]}. Concentration scale runs from 0 to ${axisNumber(chart.amountTicks[0])} in your units.`}
               >
                 {[0, chart.H / 2, chart.H].map((y) => (
                   <line key={y} x1="0" y1={y} x2={chart.W} y2={y} stroke="currentColor" strokeOpacity=".22" />
@@ -358,6 +368,7 @@ export default function HalfLifeCalculator({
             <ShareableToolControls
               chartId="half-life-chart"
               dataText={[
+                `time scale ${logTime ? "shifted logarithmic" : "linear"}`,
                 `half-life ${halfLife} ${unit}`,
                 compare.trim() ? `compare ${compare} ${unit}` : "",
                 `dose ${dose}`,
@@ -368,7 +379,7 @@ export default function HalfLifeCalculator({
           </div>
           <figcaption className="figure-caption">
             The plot compares a single dose with the same amount repeated at the modeled interval.
-            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. <a href="#model-assumptions">Model equations and assumptions</a>
+            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="#model-assumptions">Model equations and assumptions</a>
           </figcaption>
         </figure>
       )}

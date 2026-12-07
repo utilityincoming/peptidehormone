@@ -51,22 +51,22 @@ function OxytocinSignalDiagram() {
       <path d="M218 14v148" stroke="var(--card-rule)" />
       <text x="16" y="26" className={styles.svgLabel}>Bound fold</text>
       <g transform="translate(112 96) scale(6)">
-        <path d={peptidePath} fill="none" stroke="var(--accent)" strokeWidth="1.3" strokeLinejoin="round" />
+        <path d={peptidePath} fill="none" stroke="var(--figure-native)" strokeWidth="1.3" strokeLinejoin="round" />
         {data.peptide.map(([x, y], index) => (
-          <circle key={index} cx={x} cy={y} r="1.05" fill="var(--surface)" stroke="var(--accent)" strokeWidth=".45" />
+          <circle key={index} cx={x} cy={y} r="1.05" fill="var(--surface)" stroke="var(--figure-native)" strokeWidth=".45" />
         ))}
       </g>
       <text x="16" y="156" className={styles.svgNote}>Enlarged trace</text>
 
       <text x="235" y="26" className={styles.svgLabel}>Receptor binding</text>
-      <rect x="235" y="63" width="229" height="57" rx="4" fill="var(--surface-deep)" />
+      <rect x="235" y="63" width="229" height="57" rx="4" fill="var(--figure-membrane)" />
       <path d="M235 63h229m-229 57h229" stroke="var(--text-muted)" strokeDasharray="2 4" />
       <text x="247" y="96" className={styles.svgNote}>Membrane</text>
       <g transform="translate(376 61) scale(1.44)">
         <ReceptorBindingTraces />
       </g>
       <text x="420" y="95" className={styles.svgLabel}>OXTR</text>
-      <path d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="var(--accent)" strokeWidth="var(--stroke-fine)" />
+      <path strokeDasharray="3 2" d="M374 133v12m-4-4 4 4 4-4" fill="none" stroke="var(--figure-signal)" strokeWidth="var(--stroke-fine)" />
       <text x="387" y="155" className={styles.svgNote}>Gq signal</text>
     </svg>
   );
@@ -78,30 +78,30 @@ export function OxytocinBindingPreview() {
       aria-labelledby="oxytocin-preview-title" aria-describedby="oxytocin-preview-description">
       <title id="oxytocin-preview-title">Oxytocin bound to its receptor</title>
       <desc id="oxytocin-preview-description">
-        The gold oxytocin trace sits in the binding pocket of the gray oxytocin
+        The oxytocin trace sits in the binding pocket of the gray oxytocin
         receptor (OXTR). Both backbone traces come from PDB 7RYC. The shaded
         membrane is schematic.
       </desc>
       <rect width="204" height="112" rx="4" fill="var(--panel)" />
-      <rect x="10" y="41" width="184" height="46" rx="2" fill="var(--surface-deep)" />
+      <rect x="10" y="41" width="184" height="46" rx="2" fill="var(--figure-membrane)" />
       <path d="M10 41h184m-184 46h184" fill="none" stroke="var(--text-muted)" strokeWidth=".6" strokeDasharray="2 3" />
       <g transform="translate(102 36) scale(1.2)">
-        <ReceptorBindingTraces peptideColor="var(--accent-amber)" />
+        <ReceptorBindingTraces peptideColor="var(--figure-native)" />
       </g>
-      <path d="M59 26h20l11 4" fill="none" stroke="var(--accent-amber)" strokeWidth=".7" />
-      <text x="15" y="29" fill="var(--accent-amber)" fontSize="10" fontWeight="600">Oxytocin</text>
+      <path d="M59 26h20l11 4" fill="none" stroke="var(--figure-native)" strokeWidth=".7" />
+      <text x="15" y="29" fill="var(--figure-native)" fontSize="10" fontWeight="600">Oxytocin</text>
       <path d="M119 67h21" fill="none" stroke="var(--text-secondary)" strokeWidth=".7" />
       <text x="144" y="70" fill="var(--text-secondary)" fontSize="10" fontWeight="600">OXTR</text>
     </svg>
   );
 }
 
-function ReceptorBindingTraces({ peptideColor = "var(--accent)" }: { peptideColor?: string }) {
+function ReceptorBindingTraces({ peptideColor = "var(--figure-native)" }: { peptideColor?: string }) {
   return (
     <>
       {data.receptor.map(({ points: [[x1, y1], [x2, y2]] }, index) => (
         <line key={index} x1={x1} y1={y1} x2={x2} y2={y2}
-          stroke="var(--text-muted)" strokeOpacity={.35 + index / data.receptor.length * .6}
+          stroke="var(--figure-receptor)" strokeOpacity={.35 + index / data.receptor.length * .6}
           strokeWidth="var(--plot-stroke)" strokeLinecap="round" />
       ))}
       <path d={peptidePath} fill="none" stroke={peptideColor} strokeWidth="var(--stroke-emphasis)" strokeLinejoin="round" />

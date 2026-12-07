@@ -1,3 +1,4 @@
+import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
 import { StructureHero } from "@/components/StructureHero";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
@@ -19,8 +20,8 @@ import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import { hormoneFigure } from "@/components/hormone-figures";
 import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
 import LiveEvidenceBlock from "@/components/LiveEvidence";
-import { SequenceViewer } from "@/components/SequenceViewer";
-import { MechanismSchematic } from "@/components/MechanismSchematic";
+import { SignalPlate } from "@/components/SignalPlate";
+import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
 import { SupplierBlock } from "@/components/SupplierBlock";
 import { supplierNote } from "@/lib/supplier-notes";
@@ -104,7 +105,6 @@ export default async function HormonePage({
   const identity = [
     { label: "Class", value: h.class },
     { label: "Source", value: h.source },
-    { label: "Receptor", value: h.receptor },
   ];
 
   return (
@@ -129,10 +129,15 @@ export default async function HormonePage({
               <span aria-hidden>/</span>
               <span className="text-ink/70">{h.abbr ?? h.name}</span>
             </nav>
-            <h1 className="page-title mt-4">
-              {h.name}
-              {h.abbr && <span className={`ml-3 text-2xl font-medium ${accent}`}>{h.abbr}</span>}
-            </h1>
+            <div className="compare-hero profile-hero" id="overview">
+              <div>
+                <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
+                <p>{h.summary}</p>
+              </div>
+              <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
+                Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
             <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
               <span className="rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/65">
                 {typeLabel}
@@ -150,7 +155,6 @@ export default async function HormonePage({
                 </a>
               )}
             </div>
-            <p className="page-summary">{h.summary}</p>
             {aliasesFor(h.slug).length > 0 && (
               <p className="mt-3 text-sm text-secondary">
                 Also known as {aliasesFor(h.slug).join(", ")}.
@@ -177,18 +181,49 @@ export default async function HormonePage({
                 )}
               </div>
             )}
+            <nav className="profile-sections" aria-label="Profile sections">
+              <a href="#overview">Overview</a>
+              <a href="#receptor-actions">Receptor actions</a>
+              <a href="#mechanism">Sequence and mechanism</a>
+              <a href="#evidence">Evidence</a>
+            </nav>
           </Container>
         </section>
 
-        <Container className="grid gap-16 py-14 md:grid-cols-[1.6fr_1fr] md:py-18">
+        <Container className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] lg:gap-16">
           {/* ── Main column ── */}
           <div className="min-w-0">
+            <ProfileReceptorActions hormone={h} />
+            <section className="mt-12">
+              <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
+              <SignalPlate hormone={h} />
+              {h.slug === "oxytocin" && <SequenceSignalHero />}
+              {figure ? (
+                <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
+                  {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
+                  <div className={figure.compact ? "wide-pathway" : undefined}>
+                    <p className="diagram-hint">Scroll across to read the full diagram.</p>
+                    <div className="diagram-window" role="region" aria-label="Mechanism diagram" tabIndex={0}>{figure.svg}</div>
+                  </div>
+                  <figcaption className="figure-caption">
+                    {figure.caption}
+                  </figcaption>
+                </figure>
+              ) : null}
+              {h.slug === "retatrutide" && (
+                <details className="reference-card mt-4 p-4">
+                  <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>
+                  <div className="mt-4"><StructureHero /></div>
+                </details>
+              )}
+            </section>
+
             {h.thread && (
-              <p className="mb-12 border-l-2 border-accent/50 pl-5 text-lg leading-8 text-ink/60">
+              <p className="my-8 border-l-2 border-accent/50 pl-5 text-lg leading-8 text-ink/60">
                 {h.thread}
               </p>
             )}
-            <section>
+            <section className="mt-10">
               <h2 className="font-display text-2xl font-semibold">Identity</h2>
               <dl className="mt-5 overflow-hidden rounded-2xl border border-ink/10">
                 {identity.map((row, i) => (
@@ -205,7 +240,6 @@ export default async function HormonePage({
                   </div>
                 ))}
               </dl>
-              <SequenceViewer slug={h.slug} />
               <p className="mt-4 text-xs leading-5 text-ink/45">
                 Terms:{" "}
                 <GlossaryTip slug="prohormone" />
@@ -295,31 +329,6 @@ export default async function HormonePage({
               </>
             )}
 
-            <section className="mt-12">
-              <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Mechanism</h2>
-              <p className="article-prose mt-5">{h.mechanism}</p>
-              {figure ? (
-                <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
-                  {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
-                  <div className={figure.compact ? "wide-pathway" : undefined}>
-                    <p className="diagram-hint">Scroll across to read the full diagram.</p>
-                    <div className="diagram-window" role="region" aria-label="Mechanism diagram" tabIndex={0}>{figure.svg}</div>
-                  </div>
-                  <figcaption className="figure-caption">
-                    {figure.caption}
-                  </figcaption>
-                </figure>
-              ) : h.slug !== "thymosin-alpha-1" && (
-                <MechanismSchematic family={h.family} />
-              )}
-              {h.slug === "retatrutide" && (
-                <details className="reference-card mt-4 p-4">
-                  <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>
-                  <div className="mt-4"><StructureHero /></div>
-                </details>
-              )}
-            </section>
-
             <RelatedMolecules items={neighbors} />
 
             {h.slug === "bpc-157" && <BpcHumanEvidence>{!h.narrative?.length && bridge}</BpcHumanEvidence>}
@@ -341,7 +350,7 @@ export default async function HormonePage({
             {note && <SupplierBlock note={note} endogenous={h.type === "endogenous"} />}
 
             <section className="mt-12">
-              <h2 className="font-display text-2xl font-semibold">Reference notes</h2>
+              <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>
               <ul className="mt-5 space-y-3">
                 {h.facts.map((f, i) => (
                   <li key={i} className="flex gap-3 text-[15px] leading-7 text-ink/70">
