@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult } from "@/components/SearchPresentation";
+import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
+
+import { searchHref, SEARCH_KIND, type ResultType } from "@/lib/search-types";
 
 /**
  * Site-wide search: a header trigger plus a command-palette dialog. Opens on
@@ -61,6 +63,7 @@ function SearchTrigger({ onClick, open }: { onClick: () => void; open: boolean }
 function Palette({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [type, setType] = useState<ResultType>("all");
   const [active, setActive] = useState(0);
   const [search, setSearch] = useState<typeof import("@/lib/search") | "unavailable" | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -79,9 +82,9 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const results = useMemo(
     () => search && search !== "unavailable"
-      ? search.searchRecords(query, search.SEARCH_INDEX, { limit: 24 })
+      ? search.searchRecords(query, search.SEARCH_INDEX, { limit: 24, kind: SEARCH_KIND[type] })
       : [],
-    [query, search],
+    [query, search, type],
   );
 
   function changeQuery(value: string) {
@@ -128,10 +131,10 @@ function Palette({ onClose }: { onClose: () => void }) {
         e.preventDefault();
         const hit = results[active];
         if (hit) go(hit.href);
-        else if (query.trim()) go(`/search?q=${encodeURIComponent(query.trim())}`);
+        else if (query.trim()) go(searchHref(query, type));
       }
     },
-    [active, results, go, query],
+    [active, results, go, query, type],
   );
 
   // Keep the highlighted row scrolled into view.
@@ -159,7 +162,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             </svg>
           </button>
         </div>
-        <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-ink/20 bg-surface px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:mx-5">
+        <div className="mx-4 flex items-center gap-3 rounded-lg border border-ink/20 bg-surface px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:mx-5">
           <SearchIcon className="size-5 shrink-0 text-accent" />
           <input
             ref={inputRef}
@@ -173,6 +176,13 @@ function Palette({ onClose }: { onClose: () => void }) {
           />
         </div>
 
+        <div className="mx-4 mb-3 sm:mx-5">
+          <SearchTypeFilters selected={type} onSelect={next => {
+            setType(next);
+            setActive(0);
+            listRef.current?.scrollTo({ top: 0 });
+          }} />
+        </div>
         {q === "" ? (
           <div className="overflow-y-auto border-t border-ink/10 bg-panel/60 px-4 py-4 sm:px-5">
             <p className="mb-2 text-sm font-medium text-secondary">Try a search</p>
@@ -217,8 +227,8 @@ function Palette({ onClose }: { onClose: () => void }) {
             {results.length > 0 && (
               <span className="hidden text-secondary sm:inline">↑ ↓ Navigate · Enter to open</span>
             )}
-            <Link href={`/search?q=${encodeURIComponent(q)}`} onClick={close} className="font-semibold text-accent hover:underline">
-              View all results <span aria-hidden>→</span>
+            <Link href={searchHref(q, type)} onClick={close} className="font-semibold text-accent hover:underline">
+              View full results <span aria-hidden>→</span>
             </Link>
           </div>
         )}

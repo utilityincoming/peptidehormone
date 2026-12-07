@@ -198,6 +198,7 @@ function escapeRegExp(s: string): string {
 export interface SearchOptions {
   /** Max results to return. Default 20. */
   limit?: number;
+  kind?: SearchKind;
 }
 
 /**
@@ -207,7 +208,7 @@ export interface SearchOptions {
 export function searchRecords(
   query: string,
   index: SearchRecord[] = SEARCH_INDEX,
-  { limit = 20 }: SearchOptions = {},
+  { limit = 20, kind }: SearchOptions = {},
 ): SearchRecord[] {
   const tokens = query
     .toLowerCase()
@@ -219,6 +220,7 @@ export function searchRecords(
 
   const scored: { record: SearchRecord; score: number }[] = [];
   for (const record of index) {
+    if (kind && record.kind !== kind) continue;
     const score = scoreRecord(record, tokens);
     if (score > 0) scored.push({ record, score });
   }
