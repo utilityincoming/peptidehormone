@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
 import { ShareableToolControls } from "../ShareableToolControls";
 
@@ -22,7 +23,7 @@ export default function ConcentrationCalculator({ query }: { query: Record<strin
   const aliquot = Number(fields.sample) / (fields.sampleUnit === "µg" ? 1000 : 1) / concentration;
   const format = (v: number) => Number.isFinite(v) && v > 0 ? String(Number(v.toPrecision(5))) : "—";
   const inputClass = "w-full rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-ink";
-  return <section id="concentration" className="reference-card mb-12 scroll-mt-20 p-5 sm:p-7">
+  return <section data-concentration-empty={!fields.mass || !fields.volume || !fields.sample || undefined} id="concentration" className="reference-card mb-12 scroll-mt-20 p-5 sm:p-7">
     <h2 className="font-display text-2xl font-semibold">Concentration &amp; unit conversion</h2>
     <p className="figure-note mt-2">Use the final solution volume after reconstitution. Enter a target mass to calculate its sample volume.</p>
     <div className="my-5 grid gap-4 sm:grid-cols-3">
@@ -39,7 +40,10 @@ export default function ConcentrationCalculator({ query }: { query: Record<strin
       Concentration · {format(concentration)} mg/mL<br />Sample volume · {format(aliquot)} mL
     </output>
     {aliquot > Number(fields.volume) && <p className="figure-note mt-2">The target exceeds the mass in this solution.</p>}
-    <div className="mt-4"><ShareableToolControls dataText={`Concentration ${format(concentration)} mg/mL. Sample volume ${format(aliquot)} mL.`} /></div>
+    {(!fields.mass || !fields.volume || !fields.sample) && <p>Enter mass, volume and target mass to calculate a sample.</p>}
+    <div className="mt-4"><ShareableToolControls dataText={!(aliquot > 0 && Number.isFinite(aliquot)) ? "" : `Concentration ${format(concentration)} mg/mL. Sample volume ${format(aliquot)} mL.`} /></div>
     <a href="/insights/how-to-reconstitute-peptides" className="mt-4 inline-block text-sm text-accent underline">Read the concentration and reconstitution guide</a>
   </section>;
 }
+
+ConcentrationCalculator.states = controlStates("#concentration [data-share-controls] button", "[data-concentration-empty]");

@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { InsightCard } from "@/components/InsightCard";
@@ -74,6 +75,7 @@ export default function InsightsBrowser() {
         <select
           value={family}
           onChange={(event) => updateFilters({ family: event.target.value === "all" ? "" : event.target.value })}
+          disabled={PRESENT_FAMILIES.length === 0}
           aria-label="Filter by signaling family"
           className="w-full min-w-0 rounded-lg border border-ink/20 bg-surface px-3 py-2.5 text-base text-ink"
         >
@@ -166,7 +168,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function EmptyState({ onClear }: { onClear: () => void }) {
   return (
-    <div className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/55">
+    <div data-insights-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/55">
       No deep-dives match that filter.{" "}
       <button type="button" onClick={onClear} className="font-medium text-accent hover:underline">
         Clear filters
@@ -174,3 +176,5 @@ function EmptyState({ onClear }: { onClear: () => void }) {
     </div>
   );
 }
+
+InsightsBrowser.states = controlStates('select[aria-label="Filter by signaling family"]', "[data-insights-empty]");

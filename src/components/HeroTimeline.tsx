@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useId, useRef, useState } from "react";
 import Link from "next/link";
 
@@ -82,11 +83,12 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
   const sliderId = useId();
 
   const scrubTo = useCallback((clientX: number) => {
+    if (!series.length) return;
     const box = plotRef.current?.getBoundingClientRect();
     if (!box || box.width === 0) return;
     const raw = ((clientX - box.left) / box.width) * DAYS;
     setDay(Math.min(DAYS, Math.max(0, Math.round(raw * 4) / 4)));
-  }, []);
+  }, [series.length]);
 
   const cursorPct = (day / DAYS) * 100;
   // The shortest-lived series is the cliff at the left edge.
@@ -96,7 +98,8 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
   );
 
   return (
-    <div>
+    <div data-timeline-empty={series.length === 0 || undefined}>
+      {series.length === 0 && <p>No half-life records are available. Open a molecule profile to check its evidence.</p>}
       {/* scrubber */}
       <p className="mb-2 text-sm text-secondary">Drag to compare · or focus the slider and use arrow keys.</p>
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
@@ -105,7 +108,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
         </label>
         <input
           id={sliderId}
-          type="range"
+          data-timeline-slider disabled={!series.length} type="range"
           min={0}
           max={DAYS}
           step={0.25}
@@ -297,3 +300,5 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
     </div>
   );
 }
+
+HeroTimeline.states = controlStates("[data-timeline-slider]", "[data-timeline-empty]");

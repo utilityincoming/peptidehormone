@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
 
 /** Copy the current URL, copy a text snapshot, or rasterize an SVG chart. */
@@ -66,7 +67,7 @@ export function ShareableToolControls({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div data-share-controls data-share-empty={!dataText || undefined} className="flex flex-wrap items-center gap-2">
       <button type="button" disabled={busy} onClick={() => copy(window.location.href, "Link copied.", "Clipboard unavailable. Copy the URL from your address bar.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
         Copy shareable link
       </button>
@@ -82,3 +83,5 @@ export function ShareableToolControls({
     </div>
   );
 }
+
+ShareableToolControls.states = controlStates("[data-share-controls] button", "[data-share-empty]");

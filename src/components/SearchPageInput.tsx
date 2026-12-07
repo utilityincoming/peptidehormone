@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SEARCH_PLACEHOLDER, SearchIcon, SearchTypeFilters } from "@/components/SearchPresentation";
@@ -11,7 +12,7 @@ import { searchHref, type SearchCounts, type ResultType } from "@/lib/search-typ
  * server-rendered and shareable; a short debounce keeps the URL in step while
  * typing without a request per keystroke.
  */
-export default function SearchPageInput({ initialQuery, type, counts }: { initialQuery: string; type: ResultType; counts: SearchCounts }) {
+export default function SearchPageInput({ initialQuery, type, counts, disabled = false }: { disabled?: boolean; initialQuery: string; type: ResultType; counts: SearchCounts }) {
   const router = useRouter();
   const [value, setValue] = useState(initialQuery);
 
@@ -32,7 +33,7 @@ export default function SearchPageInput({ initialQuery, type, counts }: { initia
 
   return (<>
     <form
-      role="search"
+      data-page-search role="search"
       action="/search"
       className="flex items-center gap-3 rounded-lg border border-ink/20 bg-surface px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:px-4"
       onSubmit={(e) => {
@@ -44,6 +45,7 @@ export default function SearchPageInput({ initialQuery, type, counts }: { initia
       <SearchIcon className="size-5 shrink-0 text-accent" />
       <input
         name="q"
+        disabled={disabled}
         type="search"
         value={value}
         onChange={(e) => {
@@ -56,9 +58,11 @@ export default function SearchPageInput({ initialQuery, type, counts }: { initia
         aria-label="Search the reference"
         className="search-field-input min-w-0 flex-1 bg-transparent py-3 text-base text-ink placeholder:text-muted"
       />
-      <button className="search-submit" type="submit">Search</button>
+      <button disabled={disabled} className="search-submit" type="submit">Search</button>
     </form>
-    <SearchTypeFilters selected={type} counts={initialQuery && initialQuery === value.trim() ? counts : undefined} onSelect={next => submit(value, next)} />
+    <SearchTypeFilters disabled={disabled} selected={type} counts={initialQuery && initialQuery === value.trim() ? counts : undefined} onSelect={next => submit(value, next)} />
   </>
   );
 }
+
+SearchPageInput.states = controlStates("[data-page-search] button", "[data-page-search] input:placeholder-shown");
