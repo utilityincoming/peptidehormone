@@ -1,3 +1,4 @@
+import { controlStates } from "@/lib/interaction-states";
 import { GlossaryDisclosure } from "./GlossaryDisclosure";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -15,13 +16,14 @@ import { termBySlug } from "@/lib/glossary";
  * reach the same definition by following the link, which carries the term as
  * its accessible name.
  */
-export function GlossaryTip({ slug, children }: { slug: string; children?: ReactNode }) {
+export function GlossaryTip({ slug, children, disabled = false }: { slug: string; children?: ReactNode; disabled?: boolean }) {
   const term = termBySlug(slug);
+  if (disabled) return <span role="link" className="glossary-trigger" aria-disabled="true">{children ?? term?.term ?? slug}</span>;
   // Unknown slug: keep a working link rather than dropping to bare text, so a
   // typo degrades to the glossary index instead of a dead end.
   if (!term) {
     return (
-      <Link href={`/glossary#${slug}`} className="text-accent hover:underline">
+      <Link data-glossary-empty href="/glossary" className="text-accent hover:underline">
         {children ?? slug}
       </Link>
     );
@@ -30,10 +32,10 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
     <GlossaryDisclosure>
       <Link
         href={`/glossary#${slug}`}
-        aria-label={typeof children === "string" && children !== term.term ? `${children} · ${term.term}` : term.term}
         className="glossary-trigger peer cursor-help text-accent underline decoration-dotted decoration-accent/40 underline-offset-2 outline-none transition-colors hover:decoration-accent focus-visible:decoration-accent"
       >
         {children ?? term.term}
+        {children != null && children !== term.term && <span className="sr-only"> · {term.term}</span>}
       </Link>
       <span
         role="tooltip"
@@ -47,3 +49,5 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
     </GlossaryDisclosure>
   );
 }
+
+GlossaryTip.states = { ...controlStates(".glossary-trigger", "[data-glossary-empty]"), disabled: ".glossary-trigger[aria-disabled=true]" };

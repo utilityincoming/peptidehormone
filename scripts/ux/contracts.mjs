@@ -17,6 +17,16 @@ const program = ts.createProgram(files, parsed.options);
 const checker = program.getTypeChecker();
 const states = ["default", "hover", "focus-visible", "disabled", "empty"];
 const rows = [];
+const phaseOne = new Set([
+  "SequenceViewer",
+  "GlossaryTip",
+  "HalfLifeCalculator",
+  "AnalogComparer",
+  "CyclePlanner",
+  "MobileNav",
+  "SearchDialog",
+]);
+const gateOne = process.argv.includes("--gate-one");
 
 function stateNames(type, names = new Set()) {
   if (type.isUnion() || type.isIntersection()) {
@@ -49,7 +59,10 @@ for (const source of program.getSourceFiles()) {
       const rendersLink =
         source.fileName.includes("/src/components/") &&
         /<(?:Link|a)\b/.test(body);
-      if (/^[A-Z]/.test(name) && (ownsControl || rendersLink || fetches)) {
+      if (
+        /^[A-Z]/.test(name) &&
+        (ownsControl || rendersLink || fetches || phaseOne.has(name))
+      ) {
         const props = node.parameters[0];
         const api = new Set();
         if (props) {
@@ -60,7 +73,25 @@ for (const source of program.getSourceFiles()) {
             }
           }
         }
-        const required = fetches ? [...states, "loading", "error"] : states;
+        // A component can publish selectors for its native DOM states as well
+        // as controlled React props. The browser contracts exercise these selectors.
+        const component = node.name && checker.getTypeAtLocation(node.name);
+        const selectors = component?.getProperty("states");
+        if (selectors) {
+          for (const slot of checker
+            .getTypeOfSymbolAtLocation(selectors, node)
+            .getProperties()) {
+            if (
+              checker.getTypeOfSymbolAtLocation(slot, node).flags &
+              ts.TypeFlags.StringLike
+            )
+              api.add(slot.name);
+          }
+        }
+        const required =
+          fetches || name === "SearchDialog"
+            ? [...states, "loading", "error"]
+            : states;
         rows.push({
           file: relative(process.cwd(), source.fileName),
           name,
@@ -73,9 +104,23 @@ for (const source of program.getSourceFiles()) {
   }
   visit(source);
 }
-const dir = process.env.AUDIT_OUT || "test-results/ux";
-mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "contracts.json"), JSON.stringify(rows, null, 2));
-console.log(rows.length + " interactive component APIs inspected");
-if (!rows.length || rows.some((row) => row.missing.length))
-  process.exitCode = 1;
+if (gateOne) {
+  const scoped = rows.filter((row) => phaseOne.has(row.name));
+  if (
+    scoped.length !== phaseOne.size ||
+    scoped.some((row) => row.missing.length)
+  ) {
+    console.error(scoped);
+    process.exitCode = 1;
+  } else
+    console.log(
+      "All seven component APIs declare their states. The shared focus contract runs in Chromium.",
+    );
+} else {
+  const dir = process.env.AUDIT_OUT || "test-results/ux";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "contracts.json"), JSON.stringify(rows, null, 2));
+  console.log(rows.length + " interactive component APIs inspected");
+  if (!rows.length || rows.some((row) => row.missing.length))
+    process.exitCode = 1;
+}

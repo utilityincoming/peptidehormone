@@ -54,7 +54,10 @@ jobs:
         id: gate-journeys
         if: "!cancelled()"
         working-directory: candidate
-        run: npx playwright test -c scripts/ux/gate-one.config.ts
+        run: |
+          npx tsc --noEmit -p scripts/ux/gate-one
+          node scripts/ux/contracts.mjs --gate-one
+          npx playwright test -c scripts/ux/gate-one.config.ts
       - name: Check component APIs
         if: "!cancelled()"
         working-directory: candidate

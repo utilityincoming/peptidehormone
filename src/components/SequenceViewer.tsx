@@ -1,9 +1,10 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState, type KeyboardEvent } from "react";
 import type { PeptideSequence } from "@/lib/sequences";
 
-export function SequenceViewer({ seq }: { seq: PeptideSequence }) {
+export function SequenceViewer({ seq, disabled = false }: { seq: PeptideSequence; disabled?: boolean }) {
   const [description, setDescription] = useState("");
   const [positions, setPositions] = useState<Record<string, number>>({});
   const chains = seq.chains ?? [{ id: undefined, name: "", residues: seq.residues ?? "" }];
@@ -18,6 +19,9 @@ export function SequenceViewer({ seq }: { seq: PeptideSequence }) {
     buttons[Math.max(0, Math.min(buttons.length - 1, next[event.key as keyof typeof next]))].focus();
   }
 
+  if (!chains.some(chain => chain.residues.length)) {
+    return <p data-sequence-empty>No sequence is documented for this form. Check the linked reference record.</p>;
+  }
   return (
     <div>
       <p className="font-semibold">{seq.form}</p>
@@ -40,7 +44,7 @@ export function SequenceViewer({ seq }: { seq: PeptideSequence }) {
                 setPositions(previous => ({ ...previous, [key]: i }));
                 setDescription([label, ...hits.map(m => m.detail)].join(". "));
               }
-              return <button key={pos} type="button" aria-label={label} title={label}
+              return <button key={pos} type="button" disabled={disabled} aria-label={label} title={label}
                 data-marked={hits.length > 0} tabIndex={(positions[key] ?? 0) === i ? 0 : -1}
                 onFocus={inspect} onClick={inspect}>{aa}</button>;
             })}
@@ -56,3 +60,5 @@ export function SequenceViewer({ seq }: { seq: PeptideSequence }) {
     </div>
   );
 }
+
+SequenceViewer.states = controlStates(".residue-strip button", "[data-sequence-empty]");

@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useRef, useState } from "react";
 import SectionNavLink from "@/components/SectionNavLink";
 import { usePathname } from "next/navigation";
@@ -15,21 +16,23 @@ const MORE_LINKS: { href: string; label: string }[] = [
  * nav takes over) that drops a panel under the sticky header. Closes on Escape,
  * on navigation, and when a link is chosen.
  */
-export default function MobileNav({ primaryLinks }: { primaryLinks: { href: string; label: string }[] }) {
+export default function MobileNav({ primaryLinks, moreLinks = MORE_LINKS, disabled = false }: { primaryLinks: { href: string; label: string }[]; moreLinks?: typeof MORE_LINKS; disabled?: boolean }) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const links = [...primaryLinks, ...moreLinks];
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [pathname, disabled, links.length]);
 
   useEffect(() => {
     if (!open) return;
     const dialog = dialogRef.current;
     if (!dialog) return;
     dialog.showModal();
+    const trigger = triggerRef.current;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const desktop = window.matchMedia("(min-width: 64rem)");
@@ -39,11 +42,11 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
       desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = overflow;
       dialog.close();
-      triggerRef.current?.focus({ preventScroll: true });
+      trigger?.focus({ preventScroll: true });
     };
   }, [open]);
 
-  const links = [...primaryLinks, ...MORE_LINKS];
+  if (!links.length) return <a data-menu-empty href="/catalog" className="lg:hidden">Browse catalog</a>;
   return (
     <div className="lg:hidden">
       <noscript>
@@ -57,6 +60,7 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
       </noscript>
       <button
         ref={triggerRef}
+        disabled={disabled}
         aria-haspopup="dialog"
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -117,3 +121,5 @@ export default function MobileNav({ primaryLinks }: { primaryLinks: { href: stri
     </div>
   );
 }
+
+MobileNav.states = controlStates(".mobile-menu-trigger", "[data-menu-empty]");

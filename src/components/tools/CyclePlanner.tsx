@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -299,7 +300,7 @@ export default function CyclePlanner({
           Week timeline
         </h2>
         {peptides.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-ink/15 bg-panel/20 p-10 text-center text-ink/45">
+          <div data-plan-empty className="rounded-2xl border border-dashed border-ink/15 bg-panel/20 p-10 text-center text-ink/45">
             Open a list above, or add a peptide. The line under the list says whether the clocks match.
           </div>
         ) : (
@@ -386,34 +387,33 @@ export default function CyclePlanner({
           All {MAX_PEPTIDES} places are in use. Remove a peptide to add another.
         </p>}
         {/* Add peptide */}
-        {peptides.length < MAX_PEPTIDES && (
-          <div className="cp-no-print mt-4">
-            {!adderOpen ? (
-              <button
-                type="button"
-                onClick={() => setAdderOpen(true)}
-                className="rounded-full border border-ink/15 bg-panel/40 px-4 py-1.5 text-sm text-ink/70 transition-colors hover:border-[var(--accent-amber)]/50 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber)]"
+        <div className="cp-no-print mt-4">
+          {!adderOpen || peptides.length >= MAX_PEPTIDES ? (
+            <button
+              type="button"
+              data-plan-add disabled={peptides.length >= MAX_PEPTIDES}
+              onClick={() => setAdderOpen(true)}
+              className="disabled:opacity-50 rounded-full border border-ink/15 bg-panel/40 px-4 py-1.5 text-sm text-ink/70 transition-colors hover:border-[var(--accent-amber)]/50 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber)]"
+            >
+              + Add peptide
+            </button>
+          ) : (
+            <label className="inline-flex items-center gap-2 text-sm text-ink/55">
+              Add peptide
+              <select
+                autoFocus
+                value=""
+                onChange={(e) => addPeptide(e.target.value)}
+                className="rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-sm text-ink outline-none focus:border-[var(--accent-amber)]/60"
               >
-                + Add peptide
-              </button>
-            ) : (
-              <label className="inline-flex items-center gap-2 text-sm text-ink/55">
-                Add peptide
-                <select
-                  autoFocus
-                  value=""
-                  onChange={(e) => addPeptide(e.target.value)}
-                  className="rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-sm text-ink outline-none focus:border-[var(--accent-amber)]/60"
-                >
-                  <option value="" disabled>Choose a peptide…</option>
-                  {addable.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
-        )}
+                <option value="" disabled>Choose a peptide…</option>
+                {addable.map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
       </section>
 
       {/* ── Reference dosing table ── */}
@@ -737,3 +737,5 @@ function PlanColumn({
     </div>
   );
 }
+
+CyclePlanner.states = controlStates("[data-plan-add]", "[data-plan-empty]");

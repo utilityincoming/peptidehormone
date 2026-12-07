@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
 import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
@@ -80,7 +81,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
       <div className="flex flex-wrap items-center gap-3">
         <label className="grid w-full min-w-0 gap-1 text-sm text-secondary sm:flex sm:w-auto sm:items-center sm:gap-2">
           Add molecule
-          <select
+          <select data-compare-picker
             value=""
             onChange={(e) => add(e.target.value)}
             disabled={slugs.length >= MAX}
@@ -107,7 +108,7 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
 
       {/* Comparison table */}
       {selected.length < 2 ? (
-        <div className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
+        <div data-compare-empty className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
           {selected.length === 1
             ? `${selected[0].abbr ?? selected[0].name} selected. Add a second molecule to compare.`
             : "Pick a lineage above, or add two molecules to compare."}
@@ -148,3 +149,5 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
     </div>
   );
 }
+
+AnalogComparer.states = controlStates("[data-compare-picker]", "[data-compare-empty]");

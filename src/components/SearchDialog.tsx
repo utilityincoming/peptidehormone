@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -13,11 +14,12 @@ import { searchHref, type ResultType } from "@/lib/search-types";
  * navigation; results are the shared, dependency-free index so they match the
  * server-rendered /search page.
  */
-export default function SearchDialog() {
+export default function SearchDialog({ disabled = false }: { disabled?: boolean } = {}) {
   const [open, setOpen] = useState(false);
 
   // Global shortcuts to open the palette.
   useEffect(() => {
+    if (disabled) { setOpen(false); return; }
     function onKey(e: KeyboardEvent) {
       const cmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
       const slash =
@@ -32,20 +34,21 @@ export default function SearchDialog() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [disabled]);
 
   return (
     <>
-      <SearchTrigger open={open} onClick={() => setOpen(true)} />
-      {open && <Palette onClose={() => setOpen(false)} />}
+      <SearchTrigger disabled={disabled} open={open} onClick={() => setOpen(true)} />
+      {open && !disabled && <Palette onClose={() => setOpen(false)} />}
     </>
   );
 }
 
-function SearchTrigger({ onClick, open }: { onClick: () => void; open: boolean }) {
+function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open: boolean; disabled: boolean }) {
   return (
     <button
       type="button"
+      data-search-trigger disabled={disabled}
       onClick={onClick}
       aria-label="Search the reference"
       aria-haspopup="dialog"
@@ -188,7 +191,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <SearchTypeFilters selected={type} counts={q ? matches?.counts : undefined} onSelect={selectType} />
         </div>
         {q === "" ? (
-          <div className="overflow-y-auto border-t border-ink/10 bg-panel/60 px-4 py-4 sm:px-5">
+          <div data-search-empty className="overflow-y-auto border-t border-ink/10 bg-panel/60 px-4 py-4 sm:px-5">
             <p className="mb-2 text-sm font-medium text-secondary">Try a search</p>
             <div className="flex flex-wrap gap-2">
               {SEARCH_EXAMPLES.map((example) => (
@@ -200,7 +203,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             </div>
           </div>
         ) : !search || search === "unavailable" ? (
-          <p role="status" className="border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
+          <p data-search-status={search === "unavailable" ? "error" : "loading"} role="status" className="border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
             {search === "unavailable"
               ? "Quick search is unavailable. Open the full results below."
               : "Loading search results…"}
@@ -253,3 +256,5 @@ function isTypingTarget(target: EventTarget | null): boolean {
     target.isContentEditable
   );
 }
+
+SearchDialog.states = { ...controlStates("[data-search-trigger]", "[data-search-empty]"), loading: "[data-search-status=loading]", error: "[data-search-status=error]" };
