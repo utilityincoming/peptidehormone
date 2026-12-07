@@ -58,7 +58,8 @@ describe("regulatory table", () => {
     const date = "September 19, 2025";
     assert.ok(getHormone("ss-31")?.facts.some(note => note.includes(date)));
     const row = regulatoryFor("ss-31");
-    assert.ok(row?.basis.includes(date));
+    assert.ok(row);
+    assert.ok(row.basis.includes(date));
     assert.match(row.source?.url ?? "", /215244Orig1s000Approv\.pdf$/);
   });
 

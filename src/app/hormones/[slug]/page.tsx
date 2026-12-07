@@ -404,6 +404,20 @@ export default async function HormonePage({
                         </dd>
                       </>
                     )}
+                    {regulatory.approvalRecords && (
+                      <>
+                        <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">FDA approval history</dt>
+                        <dd className="mt-1">
+                          <ul className="space-y-1 text-sm">
+                            {regulatory.approvalRecords.map(record => (
+                              <li key={record.url}>
+                                <a href={record.url} className="text-accent underline underline-offset-2">{record.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </>
+                    )}
                   </dl>
                 </div>
                 <p className="mt-3 text-xs leading-5 text-ink/40">

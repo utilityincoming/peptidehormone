@@ -1907,7 +1907,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "Sermorelin is GHRH(1-29), the minimal N-terminal fragment that retains full GHRH activity, stimulating pituitary GH release. Formerly approved (as Geref) for assessing and treating growth hormone deficiency, it drives endogenous, feedback-regulated GH rather than supplying it directly; it was later withdrawn from the US market for commercial rather than safety reasons.",
     facts: [
       "GHRH(1-29) is the shortest fragment that keeps full GH-releasing potency — the basis of sermorelin's design.",
-      "It was FDA-approved for pediatric GH-deficiency diagnosis and therapy before being commercially withdrawn (~2008).",
+      "The FDA approved diagnostic Geref in 1990 and a separate product for pediatric growth hormone deficiency in 1997. Marketing ended in 2008 before formal withdrawal in 2009.",
       "Its very short half-life produces a brief, physiologic GH pulse.",
     ],
     questions: [

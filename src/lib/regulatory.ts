@@ -97,6 +97,8 @@ interface RegulatoryRow {
   status: RegulatoryStatus;
   /** What the status rests on: product name, trial stage, FDA list. One line. */
   basis: string;
+  /** Product-specific FDA records for dated approvals and indication changes. */
+  approvalRecords?: RegulatorySource[];
 }
 
 export interface RegulatoryEntry extends RegulatoryRow {
@@ -164,7 +166,13 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   semaglutide: {
     status: "approved",
-    basis: "Ozempic (2017), Rybelsus (2019) and Wegovy (2021) approved for type 2 diabetes and chronic weight management; a once-daily Wegovy tablet followed in December 2025.",
+    basis: "For type 2 diabetes, the FDA approved Ozempic injection in 2017 and Rybelsus tablets in 2019. For chronic weight management, Wegovy injection was approved in 2021 and the once-daily Wegovy tablet on December 22, 2025.",
+    approvalRecords: [
+      { label: "Ozempic injection", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637" },
+      { label: "Original Rybelsus tablet approval", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051" },
+      { label: "Wegovy injection", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256" },
+      { label: "Wegovy tablet approval letter", url: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/218316Orig1s000ltr.pdf" },
+    ],
   },
   tirzepatide: {
     status: "approved",
@@ -172,7 +180,13 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   liraglutide: {
     status: "approved",
-    basis: "Victoza (2010) and Saxenda (2014) approved; generic liraglutide followed in 2024.",
+    basis: "Victoza was approved for type 2 diabetes in 2010 and Saxenda for chronic weight management in 2014. The first FDA-approved generic referencing Victoza followed in 2024. The first referencing Saxenda followed in 2025.",
+    approvalRecords: [
+      { label: "Victoza", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341" },
+      { label: "Saxenda", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321" },
+      { label: "Generic referencing Victoza", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215503" },
+      { label: "Generic referencing Saxenda", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214568" },
+    ],
   },
   exenatide: {
     status: "approved",
@@ -312,7 +326,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   leuprolide: {
     status: "approved",
-    basis: "Lupron and its depot formulations approved for prostate cancer, endometriosis and central precocious puberty.",
+    basis: "Lupron injection was approved for advanced prostate cancer in 1985. Lupron Depot 7.5 mg followed for that indication in 1989, and Lupron Depot 3.75 mg for endometriosis in 1990. The pediatric Lupron injection and Lupron Depot-Ped approvals for central precocious puberty followed in 1993.",
+    approvalRecords: [
+      { label: "FDA review of Lupron formulations and indications", url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/020517_S000_Lupron_Depot.PDF#page=37" },
+    ],
   },
   goserelin: {
     status: "approved",
@@ -344,7 +361,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   pthrp: {
     status: "endogenous",
-    basis: "No PTHrP product; its analog abaloparatide (Tymlos, 2017) is approved for osteoporosis.",
+    basis: "The approved product is abaloparatide (Tymlos), a PTHrP analog. Its 2017 osteoporosis approval covered postmenopausal women at high fracture risk. In 2022 the FDA added an indication to increase bone density in men with osteoporosis at high fracture risk.",
+    approvalRecords: [
+      { label: "Tymlos original and supplemental approvals", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208743" },
+    ],
   },
 
   // ── Cardiovascular ──
@@ -358,7 +378,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   cnp: {
     status: "endogenous",
-    basis: "No CNP product; its analog vosoritide (Voxzogo, 2021) is approved for achondroplasia.",
+    basis: "Vosoritide (Voxzogo), a CNP analog, received accelerated approval in 2021 to increase linear growth in children aged 5 years and older with achondroplasia and open growth plates. In 2023 the FDA expanded the indication to younger children with open growth plates.",
+    approvalRecords: [
+      { label: "Voxzogo indications and marketing approval dates", url: "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=386012" },
+    ],
   },
   apelin: {
     status: "endogenous",
@@ -412,19 +435,34 @@ const ROWS: Record<string, RegulatoryRow> = {
   // ── Analogs: somatostatin & GHRH ──
   octreotide: {
     status: "approved",
-    basis: "Sandostatin (1988) and its LAR depot approved for acromegaly and neuroendocrine tumours.",
+    basis: "Sandostatin injection was approved in 1988 to control severe diarrhea and flushing from metastatic carcinoid tumors and profuse watery diarrhea from VIPomas. The acromegaly indication followed in 1994. The long-acting Sandostatin LAR Depot formulation was approved in 1998.",
+    approvalRecords: [
+      { label: "Sandostatin injection indication history", url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/021008a_admindocs_corres_P2.pdf#page=19" },
+      { label: "Sandostatin LAR Depot", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021008" },
+    ],
   },
   lanreotide: {
     status: "approved",
-    basis: "Somatuline Depot approved for acromegaly and gastroenteropancreatic neuroendocrine tumours.",
+    basis: "Somatuline Depot was approved for acromegaly in 2007. The FDA added an indication for certain advanced gastroenteropancreatic neuroendocrine tumors in 2014 and for carcinoid syndrome in 2017.",
+    approvalRecords: [
+      { label: "Somatuline Depot original and supplemental approvals", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022074" },
+    ],
   },
   pasireotide: {
     status: "approved",
-    basis: "Signifor (2012) and Signifor LAR approved for Cushing's disease and acromegaly.",
+    basis: "Signifor subcutaneous injection was approved in 2012 for Cushing’s disease. Signifor LAR, the long-acting intramuscular formulation, was approved for acromegaly in 2014 and for Cushing’s disease in 2018.",
+    approvalRecords: [
+      { label: "Signifor injection", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=200677" },
+      { label: "Signifor LAR original and supplemental approvals", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203255" },
+    ],
   },
   tesamorelin: {
     status: "approved",
-    basis: "Egrifta (2010) approved for HIV-associated lipodystrophy.",
+    basis: "The FDA approved Egrifta in 2010 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. Egrifta WR, a later formulation for the same indication, was approved in 2025.",
+    approvalRecords: [
+      { label: "Egrifta original and supplemental approvals", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505" },
+      { label: "Egrifta WR prescribing information (2025)", url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf" },
+    ],
   },
   "cjc-1295": {
     status: "restricted",
@@ -432,7 +470,12 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   sermorelin: {
     status: "withdrawn",
-    basis: "Geref was approved as a diagnostic and for paediatric GH deficiency, then discontinued in 2008; now compounded under 503A nomination.",
+    basis: "Geref was approved for diagnostic testing of pituitary growth hormone reserve in 1990 and for treatment of children with growth failure due to growth hormone deficiency in 1997. The sponsor discontinued marketing in 2008. FDA withdrawal of both approvals took effect June 18, 2009.",
+    approvalRecords: [
+      { label: "Diagnostic product", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863" },
+      { label: "Pediatric treatment product", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020443" },
+      { label: "FDA withdrawal determination", url: "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm" },
+    ],
   },
   ipamorelin: {
     status: "restricted",
