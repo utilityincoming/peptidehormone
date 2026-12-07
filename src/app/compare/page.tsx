@@ -7,11 +7,21 @@ import { getHormone } from "@/lib/hormones";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 import { aliasesFor } from "@/lib/aliases";
 
+const DESCRIPTION =
+  "Static side-by-side comparisons of peptide hormones and their engineered analogs — receptor, half-life, evidence tier, and molecular weight. Educational only.";
+
 export const metadata: Metadata = {
   title: "Peptide comparisons",
   alternates: { canonical: "/compare" },
-  description:
-    "Static side-by-side comparisons of peptide hormones and their engineered analogs — receptor, half-life, evidence tier, and molecular weight. Educational only.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Peptide comparisons · Peptide Hormone",
+    description: DESCRIPTION,
+    url: "/compare",
+    type: "website",
+    siteName: "Peptide Hormone",
+    images: ["/opengraph-image"],
+  },
 };
 
 function pairLabel(slug: string): string {

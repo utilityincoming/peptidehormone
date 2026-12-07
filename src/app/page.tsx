@@ -207,7 +207,7 @@ export default function Home() {
           <Container>
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Twelve signaling families
+                {referenceCounts.families} signaling families
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
                 Browse by biological system to find related hormones and their analogs.
@@ -382,7 +382,7 @@ export default function Home() {
                 </p>
               </figcaption>
 
-              <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+              <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
                 <div>
                   <p className="text-sm text-plate-gold">Retatrutide at three receptors</p>
                   <StructureHero />
@@ -427,7 +427,7 @@ export default function Home() {
                 </div>
               )}
 
-              <p className="mt-4 text-xs leading-5 text-secondary">
+              <p className="figure-caption">
                 Half-lives are the representative values on each linked monograph.
                 Curves show first-order elimination of one dose — a simplification
                 with no absorption phase or accumulation, and not dosing guidance.

@@ -349,7 +349,7 @@ export default function HalfLifeCalculator({
                     stroke="var(--accent)" strokeDasharray="2 4" strokeOpacity=".55" vectorEffect="non-scaling-stroke" />
                 )}
                 <path d={`${chart.multiPath} L${chart.W} ${chart.H} L0 ${chart.H} Z`} fill="var(--accent)" fillOpacity=".07" />
-                <path d={chart.singlePath} fill="none" stroke="var(--accent-teal)" strokeWidth="1.75"
+                <path d={chart.singlePath} fill="none" stroke="var(--accent-teal)" strokeWidth="var(--stroke-fine)"
                   strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
                 <path d={chart.multiPath} fill="none" stroke="var(--accent)" strokeWidth="var(--plot-stroke)"
                   strokeLinejoin="round" vectorEffect="non-scaling-stroke" />

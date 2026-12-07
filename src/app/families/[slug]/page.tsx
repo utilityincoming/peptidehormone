@@ -64,11 +64,19 @@ export default async function FamilyHub({
   const others = FAMILIES.filter((f) => f.slug !== family.slug);
   const famHormones = hormonesByFamily(family.slug);
   const comparisons = uniqueComparePairs().filter((pair) => pair.some((slug) => getHormone(slug)?.family === family.slug));
+  const familyPair = comparisons.find(pair => pair.every(slug => getHormone(slug)?.family === family.slug));
+  const matchupGroups = new Map<string, typeof comparisons>();
+  for (const pair of comparisons) {
+    const subject = getHormone(pair[0])?.family === family.slug ? pair[0] : pair[1];
+    const entries = matchupGroups.get(subject);
+    if (entries) entries.push(pair);
+    else matchupGroups.set(subject, [pair]);
+  }
   const analogs = famHormones.filter((x) => x.type === "analog");
   const deepDives = insightsForFamily(family.slug);
   const readingGroups = new Map<string, typeof deepDives>();
   for (const essay of deepDives) {
-    const key = essay.hormones?.[0] ?? "";
+    const key = essay.hormones?.find(slug => getHormone(slug)?.family === family.slug) ?? "";
     const entries = readingGroups.get(key);
     if (entries) entries.push(essay);
     else readingGroups.set(key, [essay]);
@@ -259,19 +267,27 @@ export default async function FamilyHub({
           <aside className="min-w-0 space-y-8">
             <section className="reference-card p-5">
               <h2 className="font-display text-lg font-semibold">Comparisons &amp; tools</h2>
+              {familyPair && <Link href={`/compare/${comparePairPath(...familyPair)}`} className="mt-3 block text-sm text-accent hover:underline">
+                Compare {getHormone(familyPair[0])?.name} and {getHormone(familyPair[1])?.name}
+              </Link>}
               <Link href="/tools/half-life" className="mt-3 block text-sm text-accent hover:underline">Half-life calculator</Link>
               {comparisons.length > 0 && (
                 <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
                   <summary className="cursor-pointer font-medium">Family comparisons ({comparisons.length})</summary>
-                  <ul className="mt-2 divide-y divide-ink/10">
-                    {comparisons.map(([a, b]) => (
-                      <li key={comparePairPath(a, b)}>
-                        <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
-                          {getHormone(a)?.name} vs {getHormone(b)?.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  {Array.from(matchupGroups, ([subject, pairs]) => (
+                    <div key={subject} className="mt-4">
+                      <h3 className="font-semibold">{getHormone(subject)?.name}</h3>
+                      <ul className="mt-1 divide-y divide-ink/10">
+                        {pairs.map(([a, b]) => (
+                          <li key={comparePairPath(a, b)}>
+                            <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
+                              {getHormone(a)?.name} vs {getHormone(b)?.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </details>
               )}
             </section>

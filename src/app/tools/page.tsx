@@ -13,6 +13,14 @@ export const metadata: Metadata = {
   title: "Research tools & calculators",
   alternates: { canonical: "/tools" },
   description: DESCRIPTION,
+  openGraph: {
+    title: "Research tools & calculators · Peptide Hormone",
+    description: DESCRIPTION,
+    url: "/tools",
+    type: "website",
+    siteName: "Peptide Hormone",
+    images: ["/opengraph-image"],
+  },
 };
 
 // Questions a reader (or an answer engine) asks before opening a tool. Rendered

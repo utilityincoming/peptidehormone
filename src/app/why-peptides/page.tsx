@@ -211,7 +211,7 @@ function SignalLadder() {
   const maxLog = Math.max(...rows.map((r) => Math.log10(r.minutes)));
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-surface-deep/60 p-6">
+    <figure className="scientific-frame">
       <figcaption className="font-mono text-[11px] uppercase tracking-wide text-ink/40">
         One signal, three ways to say it
       </figcaption>
@@ -246,7 +246,7 @@ function SignalLadder() {
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-xs leading-5 text-ink/40">
+      <p className="figure-caption">
         Circulating half-life on a logarithmic scale, read from the catalog. On a linear
         axis the native peptide would be a fraction of a pixel beside semaglutide — which
         is precisely the gap the engineering had to close. A fourth route drops the

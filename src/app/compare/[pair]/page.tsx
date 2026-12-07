@@ -16,7 +16,7 @@ import {
   compareMetaDescription,
 } from "@/lib/compare";
 import { compareLd } from "@/lib/jsonld";
-import { comparisonEditorial, isIndexableComparePair } from "@/lib/compare-editorials";
+import { comparisonEditorial } from "@/lib/compare-editorials";
 import { BpcTbComparison } from "@/components/compare-bpc-tb";
 import { SemaTirzComparison } from "@/components/compare-sema-tirz";
 
@@ -45,13 +45,12 @@ export async function generateMetadata({
   // The reverse order of a pair is the same page; both directions declare the
   // canonical direction so Google consolidates them instead of flagging a duplicate.
   const [ca, cb] = canonicalComparePair(a.slug, b.slug);
+  const canonical = `/compare/${comparePairPath(ca, cb)}`;
   return {
     title,
     description,
-    alternates: { canonical: `/compare/${comparePairPath(ca, cb)}` },
-    // Template-only pairs: readable and link-following, but kept out of the index.
-    ...(isIndexableComparePair(a.slug, b.slug) ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title: `${title} · Peptide Hormone`, description },
+    alternates: { canonical },
+    openGraph: { title: `${title} · Peptide Hormone`, description, url: canonical, type: "website", siteName: "Peptide Hormone" },
   };
 }
 

@@ -34,11 +34,11 @@ test("semaglutide/tirzepatide comparison supplies GI-specific FAQs and metadata 
   assert.deepEqual(compareFaq(sema, tirz), compareFaq(tirz, sema));
 });
 
-test("only editorial comparison pairs are indexable", async () => {
-  const { isIndexableComparePair } = await import("./compare-editorials");
-  const { uniqueComparePairs } = await import("./compare");
-  assert.ok(isIndexableComparePair("bpc-157", "tb-500"));
-  assert.ok(isIndexableComparePair("tirzepatide", "semaglutide"));
-  const indexable = uniqueComparePairs().filter(([a, b]) => isIndexableComparePair(a, b));
-  assert.equal(indexable.length, 2);
+test("the sitemap includes each registered comparison once in its canonical direction", async () => {
+  const { default: sitemap } = await import("../app/sitemap");
+  const { uniqueComparePairs, comparePairPath } = await import("./compare");
+  const published = sitemap().map(entry => new URL(entry.url).pathname)
+    .filter(path => path.startsWith("/compare/")).sort();
+  const canonical = uniqueComparePairs().map(pair => `/compare/${comparePairPath(...pair)}`).sort();
+  assert.deepEqual(published, canonical);
 });
