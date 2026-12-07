@@ -247,11 +247,15 @@ function Facet({ label, value, change, options }: {
   change: (value: string) => void;
   options: [string, string][];
 }) {
+  const selected = options.find(([id]) => id === value);
   return <label>{label}
-    <select value={value} onChange={event => change(event.target.value)}>
-      <option value="all">Any</option>
-      {options.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
-    </select>
+    <span className="catalog-facet-value">
+      <select value={value} onChange={event => change(event.target.value)}>
+        <option value="all">Any</option>
+        {options.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+      </select>
+      {selected && <span className="catalog-facet-selection" aria-hidden="true">{selected[1]}</span>}
+    </span>
   </label>;
 }
 

@@ -107,6 +107,12 @@ for (const width of [320, 768, 1280, 1920]) {
       await page.keyboard.press("Enter");
       await expect(receptor).not.toHaveValue("all");
       await fitsHorizontally(receptor, width);
+      const longName = "Amylin receptors (calcitonin receptor–RAMP complexes)";
+      await receptor.selectOption({ label: longName });
+      const selection = page.locator(".catalog-facet-selection");
+      await expect(selection).toHaveText(longName);
+      await fitsHorizontally(selection, width);
+      expect(await selection.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
       const clear = page.getByRole("button", { name: "Clear filters" });
       await receptor.scrollIntoViewIfNeeded();
       await page.screenshot({ path: info.outputPath("filters.png") });
