@@ -22,5 +22,5 @@ test("homepage leads with the half-life comparison and retains the sourced struc
   assert.match(hero, /SequenceSignalHero/);
   assert.match(home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families')), /<HeroTimeline series=\{series\}/);
   assert.ok(existsSync("src/components/StructureHero.tsx"));
-  assert.match(home, /Retatrutide is not an approved medicine/);
+  assert.match(home, /frontierReg\.basis/);
 });
