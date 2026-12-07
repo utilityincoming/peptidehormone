@@ -80,16 +80,6 @@ export function comparisonEditorial(a: string, b: string) {
   return undefined;
 }
 
-/**
- * Whether a comparison page has hand-written editorial content. Only these are
- * indexed and listed in the sitemap; the template-only pairs stay reachable for
- * readers but carry `noindex, follow` so near-duplicate pages don't drag down
- * how Google rates the site. Write an editorial to promote a pair.
- */
-export function isIndexableComparePair(a: string, b: string): boolean {
-  return comparisonEditorial(a, b) !== undefined;
-}
-
 // External primary sources for the semaglutide/tirzepatide GI comparison.
 export const SEMA_TIRZ_SOURCES = {
   surmount5: { title: "Aronne et al. Tirzepatide as Compared with Semaglutide for the Treatment of Obesity (SURMOUNT-5). N Engl J Med, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/40353578/" },

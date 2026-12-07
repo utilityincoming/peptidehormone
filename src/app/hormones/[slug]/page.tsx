@@ -49,11 +49,12 @@ export async function generateMetadata({
   if (!h) return { title: "Not found" };
   const title = hormoneMetaTitle(h);
   const description = hormoneMetaDescription(h);
+  const canonical = `/hormones/${h.slug}`;
   return {
     title,
     description,
-    alternates: { canonical: `/hormones/${h.slug}` },
-    openGraph: { title: `${title} · Peptide Hormone`, description },
+    alternates: { canonical },
+    openGraph: { title: `${title} · Peptide Hormone`, description, url: canonical, type: "website", siteName: "Peptide Hormone" },
   };
 }
 
@@ -199,7 +200,7 @@ export default async function HormonePage({
               <SignalPlate hormone={h} />
               {h.slug === "oxytocin" && <SequenceSignalHero />}
               {figure ? (
-                <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
+                <figure className="diagram-frame scientific-frame mt-8">
                   {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
                   <div className={figure.compact ? "wide-pathway" : undefined}>
                     <p className="diagram-hint">Scroll across to read the full diagram.</p>
@@ -300,7 +301,7 @@ export default async function HormonePage({
                               href={`/tools/half-life?t12=${value}&unit=${unit}`}
                               className="mt-3 inline-flex items-center gap-1 text-sm text-accent transition-transform hover:translate-x-0.5"
                             >
-                              Model dosing <span aria-hidden>→</span>
+                              Model this half-life <span aria-hidden>→</span>
                             </Link>
                           );
                         })()}

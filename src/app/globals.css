@@ -156,7 +156,7 @@ body {
 
 @layer components {
   .insight-card { @apply flex h-full min-w-0 flex-col bg-surface p-4 transition-colors hover:bg-panel sm:p-5; border: 1px solid var(--card-rule); border-radius: var(--card-radius); }
-  .scientific-frame, main figure:has(> .essay-diagram), main figure.diagram-frame { min-width: 0; padding: var(--figure-inset); border: 1px solid var(--card-rule); border-radius: var(--card-radius); background: var(--surface); }
+  .scientific-frame { min-width: 0; padding: var(--figure-inset); border: 1px solid var(--card-rule); border-radius: var(--card-radius); background: var(--surface); }
   .source-utility { border-top: 1px solid var(--card-rule); background: var(--panel); padding: var(--figure-inset); }
   .page-shell { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-gutter); }
   .editorial-section { padding-block: var(--section-space); }
@@ -201,12 +201,22 @@ body {
   }
 
   .figure-caption {
-    @apply mt-3 border-t border-ink/15 pt-3 text-sm leading-6 text-secondary;
+    @apply mt-3 border-t pt-3 text-sm leading-6 text-secondary;
+    border-color: var(--card-rule);
   }
 
   .figure-caption a {
     @apply text-accent underline underline-offset-2;
   }
+}
+
+/* Authored diagrams keep their viewBox and scroll window inside the shared frame. */
+main figure:has(> .essay-diagram), main figure.diagram-frame {
+  min-width: 0;
+  padding: var(--figure-inset);
+  border: 1px solid var(--card-rule);
+  border-radius: var(--card-radius);
+  background: var(--surface);
 }
 
 :root {

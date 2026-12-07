@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { TOOLS } from "@/lib/tools";
 import { FAMILIES } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 import { VENDORS } from "@/lib/affiliate";
-import { isIndexableComparePair } from "@/lib/compare-editorials";
 
 const BASE = "https://peptidehormone.com";
 
@@ -44,7 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research",
     "/compare",
   ];
-  const toolPages = ["/tools/half-life", "/tools/compare", "/tools/cycle-planner"];
 
   const entries: Entry[] = [
     ...hubs.map((path) => ({
@@ -73,17 +72,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...toolPages.map((path) => ({
-      url: `${BASE}${path}`,
+    ...TOOLS.map((tool) => ({
+      url: `${BASE}${tool.href}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     // One direction per pair: the reverse route canonicalises to this one, and a
     // sitemap that lists both tells Search Console we have twice the duplicates.
-    // Only pairs with editorial content: template-only pairs are noindex.
-    ...uniqueComparePairs()
-      .filter(([a, b]) => isIndexableComparePair(a, b))
-      .map(([a, b]) => ({
+    ...uniqueComparePairs().map(([a, b]) => ({
       url: `${BASE}/compare/${comparePairPath(a, b)}`,
       changeFrequency: "monthly" as const,
       priority: 0.65,

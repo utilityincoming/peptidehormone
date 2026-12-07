@@ -7,11 +7,21 @@ import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
 import { HORMONES, halfLifeForLink } from "@/lib/hormones";
 
+const DESCRIPTION =
+  "Model how long a peptide stays bioactive, and how dose frequency vs half-life builds to steady state — accumulation, peak-to-trough swing, time to steady state, and a concentration-over-time chart. Educational only.";
+
 export const metadata: Metadata = {
   title: "Peptide half-life & dosing calculator",
   alternates: { canonical: "/tools/half-life" },
-  description:
-    "Model how long a peptide stays bioactive, and how dose frequency vs half-life builds to steady state — accumulation, peak-to-trough swing, time to steady state, and a concentration-over-time chart. Educational only.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Peptide half-life & dosing calculator · Peptide Hormone",
+    description: DESCRIPTION,
+    url: "/tools/half-life",
+    type: "website",
+    siteName: "Peptide Hormone",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default async function HalfLifePage({

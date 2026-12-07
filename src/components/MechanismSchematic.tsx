@@ -106,7 +106,7 @@ export function MechanismSchematic({ family }: { family?: string }): ReactNode {
   const spec = FAMILY_COPY[family];
   const height = 80 + spec.arms.length * 72;
   return (
-    <figure className="diagram-frame reference-card mt-8 min-w-0 bg-panel/30 p-3 sm:p-5">
+    <figure className="diagram-frame scientific-frame mt-8">
       <p className="diagram-hint">Scroll across to read the full diagram.</p>
       <div className="diagram-window" role="region" aria-label="Signaling pathway" tabIndex={0}>
       <svg viewBox={`0 0 640 ${height}`} className="w-full" role="img" aria-label={spec.alt}>

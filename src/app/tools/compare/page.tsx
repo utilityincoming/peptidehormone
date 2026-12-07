@@ -18,11 +18,21 @@ const FEATURED: [string, string][] = [
   ["bpc-157", "tb-500"],
 ];
 
+const DESCRIPTION =
+  "Compare peptide hormones and their engineered analogs side by side — type, evidence tier, receptor, molecular weight, and half-life on one log-scaled axis. See how an analog's half-life jumps from minutes to days versus its native hormone. Educational only.";
+
 export const metadata: Metadata = {
   title: "Analog comparison tool",
   alternates: { canonical: "/tools/compare" },
-  description:
-    "Compare peptide hormones and their engineered analogs side by side — type, evidence tier, receptor, molecular weight, and half-life on one log-scaled axis. See how an analog's half-life jumps from minutes to days versus its native hormone. Educational only.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Analog comparison tool · Peptide Hormone",
+    description: DESCRIPTION,
+    url: "/tools/compare",
+    type: "website",
+    siteName: "Peptide Hormone",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default async function ComparePage({

@@ -158,3 +158,21 @@ test("distinguishes contextual mechanism evidence from a tested inactive recepto
   await page.getByText("Mechanism evidence for KPV", { exact: true }).press("Enter");
   await expect(page.getByRole("link", { name: "PepT1-mediated uptake of KPV" })).toHaveAttribute("href", /18061177/);
 });
+
+test("reference pages share their canonical URL and page metadata", async ({ page }) => {
+  for (const [route, canonical] of [
+    ["/tools", "/tools"],
+    ["/compare", "/compare"],
+    ["/hormones/ss-31", "/hormones/ss-31"],
+    ["/compare/tb-500-vs-bpc-157", "/compare/bpc-157-vs-tb-500"],
+  ]) {
+    await page.goto(route);
+    const url = `https://peptidehormone.com${canonical}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
+    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /^https:\/\//);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect(description?.trim()).toBeTruthy();
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description!);
+  }
+});
