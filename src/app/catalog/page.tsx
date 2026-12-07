@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { referenceCounts } from "@/lib/reference-counts";
 import type { Metadata } from "next";
-import Image from "next/image";
+
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import { SourcingLine } from "@/components/Sourcing";
@@ -33,42 +33,22 @@ export default function CatalogPage() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="page-intro grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div>
-              <h1 className="page-title">
-                The catalog
-              </h1>
-              <p className="page-summary">
-                Browse {referenceCounts.molecules} molecules across {referenceCounts.families} signaling families. Search by molecule, receptor,
-                source, class, alias, or development code, filter by signaling family, and open any entry for
-                the full reference — identity, mechanism, and the evidence behind it.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
-                <Link href="/insights" className="underline underline-offset-2">{referenceCounts.essays} essays</Link>
-                <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparisons</Link>
-                <Link href="/tools" className="underline underline-offset-2">{referenceCounts.tools} tools</Link>
+          <Container className="py-6">
+            <header className="compare-hero catalog-hero">
+              <div><h1>The catalog</h1>
+                <p>Explore {referenceCounts.molecules} molecules across {referenceCounts.families} signaling families. Find peptides by receptor, action, and supporting evidence.</p>
               </div>
-              <div className="mt-6">
-                <SourcingLine />
-              </div>
-            </div>
-            <div className="grid max-w-md grid-cols-4 gap-1 overflow-hidden rounded-sm bg-panel lg:justify-self-end">
-              {["sage", "teal", "ochre", "indigo"].map((tone) => (
-                <Image
-                  key={tone}
-                  src={`/artwork/atlas-catalog-${tone}.webp`}
-                  alt=""
-                  width={560}
-                  height={560}
-                  sizes="(min-width: 1024px) 110px, 25vw"
-                  className="aspect-square size-full object-cover"
-                />
-              ))}
-            </div>
+              <nav aria-label="Related indexes" className="catalog-links">
+                <Link href="/insights">{referenceCounts.essays} essays</Link>
+                <Link href="/compare">{referenceCounts.comparisons} comparisons</Link>
+                <Link href="/tools">{referenceCounts.tools} tools</Link>
+              </nav>
+            </header>
+            <div className="mt-4"><SourcingLine /></div>
           </Container>
         </section>
 
-        <Container className="py-12 md:py-16">
+        <Container className="py-6 md:py-8">
           <CatalogBrowser />
         </Container>
       </main>

@@ -146,7 +146,7 @@ export default function Home() {
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
                   Look up a molecule
                 </label>
-                <div className="flex gap-2">
+                <div className="lookup-bar">
                   <input
                     id="home-molecule-query"
                     name="q"
@@ -172,35 +172,11 @@ export default function Home() {
               </p>
             </div>
 
-            <div>
-              <picture className="block aspect-[2/1] overflow-hidden rounded-sm border border-ink/10">
-                <source
-                  media="(width < 64rem)"
-                  type="image/avif"
-                  srcSet="/artwork/atlas-hero-mobile-400.avif 400w, /artwork/atlas-hero-mobile-720.avif 720w"
-                  sizes="calc(100vw - 3rem)"
-                />
-                <source
-                  media="(width < 64rem)"
-                  type="image/webp"
-                  srcSet="/artwork/atlas-hero-mobile-400.webp 400w, /artwork/atlas-hero-mobile.webp 720w"
-                  sizes="calc(100vw - 3rem)"
-                />
-                <Image
-                  unoptimized
-                  src="/artwork/atlas-hero-desktop.webp"
-                  alt=""
-                  width={1200}
-                  height={600}
-                  fetchPriority="high"
-                  loading="eager"
-                  className="block size-full object-cover"
-                />
-              </picture>
-              <a href="#oxytocin-figure" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
-                See oxytocin from sequence to signal <span aria-hidden>↓</span>
-              </a>
-            </div>
+            <figure className="structure-cover">
+              <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 500px, 95vw" preload />
+              <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the nine-residue sequence ↓</a>
+              <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
+            </figure>
           </Container>
         </section>
 
@@ -219,7 +195,10 @@ export default function Home() {
                 <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
               </div>
             </div>
-            <Image src="/artwork/peptide-signal-ripples.webp" alt="" width={144} height={144} className="rounded-sm" />
+            <figure className="max-w-xs shrink-0 overflow-hidden rounded-lg sm:w-1/3">
+              <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin and the atoms lining its receptor pocket" width={960} height={640} sizes="320px" />
+              <figcaption className="mt-1 text-xs text-secondary">The binding pocket in detail · PDB 7RYC</figcaption>
+            </figure>
           </Container>
         </section>
 

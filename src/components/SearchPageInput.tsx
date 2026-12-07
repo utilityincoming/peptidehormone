@@ -49,6 +49,7 @@ export default function SearchPageInput({ initialQuery }: { initialQuery: string
         aria-label="Search the reference"
         className="search-field-input min-w-0 flex-1 bg-transparent py-3 text-base text-ink placeholder:text-muted"
       />
+      <button className="search-submit" type="submit">Search</button>
     </form>
   );
 }

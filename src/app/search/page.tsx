@@ -28,16 +28,16 @@ export default async function SearchPage({
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Container className="max-w-4xl py-10 md:py-16">
-          <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
+          <header className="search-masthead"><h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
             Search
           </h1>
-          <p className="mt-3 max-w-2xl text-ink/60">
+          <p className="mt-2">
             Find molecules, Insights articles, signaling families, and glossary terms.
           </p>
 
           <div className="mt-6">
             <SearchPageInput initialQuery={query} />
-          </div>
+          </div></header>
 
           {query === "" ? (
             <div className="mt-5">
@@ -53,7 +53,7 @@ export default async function SearchPage({
           ) : (
             <>
               <p className="mt-7 wrap-break-word text-sm text-secondary" aria-live="polite">
-                {results.length} {results.length === 1 ? "result" : "results"} for “{query}”
+                {results.length === 50 ? "First 50" : results.length} {results.length === 1 ? "result" : "results"} for “{query}”
               </p>
               {results.length === 0 ? (
                 <div className="mt-4 rounded-lg border border-ink/10 bg-panel/40 px-4 py-5 text-sm text-secondary">
@@ -71,7 +71,7 @@ export default async function SearchPage({
                         href={r.href}
                         className="flex items-center gap-4 bg-surface px-4 py-4 transition-colors hover:bg-panel focus-visible:outline-offset-[-2px] sm:px-5"
                       >
-                        <SearchResult result={r} />
+                        <SearchResult result={r} query={query} />
                       </Link>
                     </li>
                   ))}

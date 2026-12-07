@@ -315,3 +315,24 @@ body {
 @media (max-width: 700px) {
   .compare-hero.profile-hero { grid-template-columns: 1fr; }
 }
+
+.structure-cover { overflow: hidden; border-radius: .65rem; background: #10272d; color: #f0f4e9; }
+.structure-cover img { width: 100%; }
+.structure-cover figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; padding: .85rem 1.05rem; border-top: 1px solid #46605f; font-size: .9rem; }
+.structure-cover figcaption a { color: #d2e6d9; font-size: .8rem; text-decoration: underline; }
+.lookup-bar, .catalog-search { display: flex; align-items: center; gap: .5rem; padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
+.lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
+.lookup-bar input { width: 0; }
+.lookup-bar button { border-radius: .4rem; }
+.lookup-bar:focus-within, .catalog-search:focus-within { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
+.catalog-links { display: grid; gap: .5rem; padding-inline-start: 1.25rem; border-left: 1px solid #607778; }
+.catalog-links a { text-decoration: underline; text-underline-offset: .2em; }
+.catalog-controls { background: var(--panel); padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .6rem; }
+.catalog-search { flex: 1; min-width: 0; padding-left: .9rem; color: var(--accent-teal); }
+.catalog-facets { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.catalog-facets label { font-weight: 600; font-size: .85rem; }
+.catalog-facets select { display: block; margin-top: .35rem; width: 100%; padding: .55rem; font-weight: 400; background: var(--surface); border: 1px solid var(--card-rule); border-radius: .35rem; }
+.search-masthead { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: .75rem; background: #172e36; color: #f3f5ed; }
+.search-submit { border-radius: .35rem; background: var(--ink); color: var(--surface); padding: .45rem .9rem; font-weight: 600; }
+.search-dialog-heading { margin-bottom: 1rem; background: #172e36; color: #f3f5ed; }
+.search-match { color: inherit; background: color-mix(in srgb, var(--accent-teal) 20%, transparent); border-radius: .15em; }

@@ -151,7 +151,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       className="fixed inset-x-0 top-3 mx-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden rounded-xl border border-ink/15 bg-surface text-ink shadow-xl shadow-ink/15 backdrop:bg-ink/25 backdrop:backdrop-blur-[2px] sm:top-[10dvh]"
     >
       <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col sm:max-h-[80dvh]">
-        <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
+        <div className="search-dialog-heading flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
           <h2 id="palette-title" className="font-display text-lg font-semibold">Search the reference</h2>
           <button type="button" onClick={close} aria-label="Close search" className="grid size-9 shrink-0 place-items-center rounded-md bg-panel text-secondary hover:bg-surface-deep">
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
@@ -205,7 +205,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                   onMouseMove={() => setActive(index)}
                   className={`flex w-full items-center gap-3 border-l-2 px-3.5 py-3 text-left focus-visible:outline-offset-[-2px] sm:px-[18px] ${index === active ? "border-accent bg-panel" : "border-transparent hover:bg-panel/50"}`}
                 >
-                  <SearchResult result={result} compact />
+                  <SearchResult result={result} query={q} compact />
                 </button>
               </li>
             ))}

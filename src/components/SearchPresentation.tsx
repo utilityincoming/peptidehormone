@@ -21,16 +21,23 @@ export function SearchIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export function SearchResult({ result, compact = false }: { result: SearchRecord; compact?: boolean }) {
+function MatchedText({ text, query }: { text: string; query: string }) {
+  const index = text.toLowerCase().indexOf(query.toLowerCase());
+  if (!query || index < 0) return <>{text}</>;
+  const end = index + query.length;
+  return <>{text.slice(0, index)}<mark className="search-match">{text.slice(index, end)}</mark>{text.slice(end)}</>;
+}
+
+export function SearchResult({ result, query, compact = false }: { result: SearchRecord; query: string; compact?: boolean }) {
   return (
     <>
       <span className="grid min-w-0 flex-1 grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
         <span className="min-w-0">
           <span className="block wrap-break-word text-[15px] font-semibold leading-snug text-ink">
-            {result.title}
+            <MatchedText text={result.title} query={query} />
           </span>
           <span className={`mt-1 block wrap-break-word text-sm leading-snug text-secondary ${compact ? "line-clamp-2" : ""}`}>
-            {result.subtitle}
+            <MatchedText text={result.subtitle} query={query} />
           </span>
         </span>
         <span className="w-fit self-start rounded-sm bg-surface-deep px-2 py-0.5 text-xs font-medium text-secondary">
