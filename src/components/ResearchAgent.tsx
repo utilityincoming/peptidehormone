@@ -9,10 +9,20 @@ import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { controlStates } from "@/lib/interaction-states";
+import { TIERS, type Tier } from "@/lib/evidence/types";
+import type { Citation, SearchLog } from "@/lib/research-sources";
+
+type AnswerState = "complete" | "no-grounding" | "citation-failed" | "stopped";
+const storageKey = "research-transcript-v1";
+
 interface Msg {
+  state?: AnswerState;
+  searches?: SearchLog[];
+  citations?: Citation[];
+  weakest?: Tier | null;
   role: "user" | "assistant";
   content: string;
-  sourceNote?: string;
 }
 
 /** What /api/pass reports: whether metering is on, and where this reader stands. */
@@ -50,7 +60,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     fetch("/api/pass")
       .then((r) => (r.ok ? r.json() : null))
       .then((s: PassStatus | null) => {
-        if (!cancelled && s) setStatus(s);
+        if (!cancelled && s) setStatus(current => current ?? s);
       })
       .catch(() => {});
     return () => {
@@ -58,15 +68,55 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     };
   }, []);
 
-  // Prefill / auto-send from a ?q= seed (used by the family hub pages).
+  const [ready, setReady] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const active = useRef<AbortController | null>(null);
+  const fragment = useRef("");
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
+      if (Array.isArray(saved) && saved.every(m => m && ["assistant", "user"].includes(m.role) && typeof m.content === "string")) setMessages(saved);
+    } catch { /* Browser storage can be unavailable. */ }
+    setReady(true);
+    const connectivity = () => setOffline(!navigator.onLine);
+    connectivity();
+    window.addEventListener("online", connectivity);
+    window.addEventListener("offline", connectivity);
+    return () => {
+      active.current?.abort();
+      active.current = null;
+      window.removeEventListener("online", connectivity);
+      window.removeEventListener("offline", connectivity);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const snapshot = loading ? [...messages, {role: "assistant", state: "stopped", content: partial}] : messages;
+    try {
+      if (snapshot.length) sessionStorage.setItem(storageKey, JSON.stringify(snapshot.slice(-80)));
+      else sessionStorage.removeItem(storageKey);
+    } catch { /* Chat remains usable without storage. */ }
+  }, [ready, loading, messages, partial]);
+
   useEffect(() => {
     const q = searchParams.get("q");
-    if (q && !sentInitial.current) {
-      sentInitial.current = true;
-      void send(q);
-    }
+    if (!ready || !q || sentInitial.current) return;
+    sentInitial.current = true;
+    if (!messages.some(m => m.role === "user" && m.content === q)) void send(q);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [ready, searchParams]);
+
+  const waiting = loading && !partial;
+  useEffect(() => {
+    if (!waiting) return;
+    const start = Date.now();
+    const timer = window.setInterval(() => setElapsed(Date.now() - start), 250);
+    return () => clearInterval(timer);
+  }, [waiting]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
@@ -74,7 +124,13 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
 
   async function send(text: string) {
     const trimmed = text.trim();
-    if (!trimmed || loading || exhausted) return;
+    if (!trimmed || active.current || exhausted) return;
+    if (!navigator.onLine) { setInput(trimmed); setOffline(true); return; }
+    const controller = new AbortController();
+    active.current = controller;
+    fragment.current = "";
+    setElapsed(0);
+    setRateLimited(false);
     track("research_question_submitted");
     setError(null);
     setInput("");
@@ -86,6 +142,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/x-ndjson, application/json" },
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
       });
@@ -94,41 +151,79 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
         for await (const line of responseLines(res.body)) {
           if (!line) continue;
           const event = JSON.parse(line);
-          if (event.reset) setPartial("");
-          if (typeof event.delta === "string") setPartial(previous => previous + event.delta);
+          controller.signal.throwIfAborted();
+          if (event.error) throw new Error("Interrupted response");
+          if (event.reset) fragment.current = "";
+          if (typeof event.delta === "string") fragment.current += event.delta;
+          setPartial(fragment.current);
           if (event.result) data = event.result;
         }
         if (!data) throw new Error("Incomplete answer");
       } else {
         data = await res.json();
       }
+      controller.signal.throwIfAborted();
       if (res.status === 402) {
         // Out of free questions — drop the unsent turn and show the panel.
         setMessages(messages);
         setInput(trimmed);
         setExhausted(true);
-        setStatus((s) => (s ? { ...s, remaining: 0 } : s));
+        setStatus(s => ({
+          enabled: true, pass: false, remaining: 0,
+          limit: data.quota?.limit ?? s?.limit ?? null,
+          checkoutUrl: data.checkoutUrl ?? s?.checkoutUrl ?? null,
+        }));
       } else if (!res.ok) {
         setMessages(messages);
         setInput(trimmed);
-        setError(data?.error ?? "The answer could not be loaded. Try sending your question again.");
+        setRateLimited(res.status === 429);
+        setError(res.status === 429 ? "Too many questions at once. Wait a moment, then send this question again." : data?.error ?? "The answer could not be loaded. Try sending your question again.");
       } else {
-        let sourceNote: string | undefined;
-        if (data.grounding === "failed") sourceNote = "Source lookup failed. Retry the question to check the references.";
-        else if (data.grounding === "empty") sourceNote = "The lookup returned no records. Try a molecule name or study identifier.";
-        else if (!data.citesRecord) sourceNote = "This answer cites no record from a source lookup. Ask for a specific study or label.";
-        setMessages((m) => [...m, { role: "assistant", content: data.content, sourceNote }]);
+        if (typeof data.content !== "string" || !data.content.trim()) throw new Error("Incomplete answer");
+        const state: AnswerState = data.grounding === "failed" ? "citation-failed"
+          : data.grounding === "empty" || data.grounding === "unsearched" ? "no-grounding"
+          : !data.citesRecord || data.citations?.some((c: Citation) => !c.resolved) ? "citation-failed" : "complete";
+        setMessages([...next, {
+          role: "assistant", content: data.content, state, searches: data.searches,
+          citations: data.citations, weakest: data.weakest,
+        }]);
         if (data.quota && typeof data.quota.remaining === "number") {
           setStatus((s) => (s ? { ...s, remaining: data.quota.remaining } : s));
         }
       }
     } catch {
-      setMessages(messages);
-      setInput(trimmed);
-      setError("Network error. Please check your connection and try again.");
+      if (active.current !== controller) return;
+      if (controller.signal.aborted || fragment.current) {
+        setMessages([...next, { role: "assistant", content: fragment.current, state: "stopped" }]);
+      } else {
+        setMessages(messages);
+      }
+      if (!controller.signal.aborted) {
+        setInput(trimmed);
+        setError("The answer was interrupted. Check your connection and send the question again.");
+      }
     } finally {
-      setPartial("");
-      setLoading(false);
+      if (active.current === controller) {
+        active.current = null;
+        setPartial("");
+        setLoading(false);
+      }
+    }
+  }
+
+  function clearTranscript() {
+    active.current?.abort();
+    active.current = null;
+    setLoading(false);
+    setPartial("");
+    setMessages([]);
+    setRateLimited(false);
+    setError(null);
+    setInput("");
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("q")) {
+      url.searchParams.delete("q");
+      window.history.replaceState(window.history.state, "", url);
     }
   }
 
@@ -140,7 +235,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     setStatus((s) => (s ? { ...s, pass: true, remaining: null } : s));
   }
 
-  const markdown = {
+  const markdown = (citations?: Citation[]) => ({
     ...MD,
     a: (props: ComponentProps<"a">) => {
       const href = props.href ?? "";
@@ -149,12 +244,17 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
       if (url && vendorHosts.some(host => url.hostname === host || url.hostname.endsWith("." + host))) {
         return <>{props.children}</>;
       }
-      return MD.a(props);
+      const citation = citations?.find(c => c.url === href);
+      return <>{MD.a(props)}{citation && !citation.resolved && <small> (unresolved)</small>}</>;
     },
-  };
+  });
+  const last = messages.at(-1);
+  const state = offline ? "offline" : loading ? (partial ? "streaming" : "composing")
+    : exhausted ? "quota-exhausted" : rateLimited ? "rate-limited" : error ? "error"
+    : last?.state ?? "idle";
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col">
+    <div data-agent-state={state} className="flex h-[calc(100dvh-4rem)] flex-col">
       {/* Transcript */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-3xl px-6 py-10">
@@ -201,24 +301,38 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className="prose-agent text-[15px] leading-7 text-ink/80">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown}>
+                  <div key={i} className="prose-agent min-w-0 break-words text-[15px] leading-7 text-ink/80">
+                    {m.state === "no-grounding" && <div className="rounded-xl border border-ink/20 bg-panel p-4">
+                      <h2 className="font-semibold">No grounding found</h2>
+                      <p>Try a specific molecule, registry identifier, or study title.</p>
+                      {m.searches?.length ? <ul>{m.searches.map((q, n) => <li key={n}>{q.source} · {q.query} · {q.outcome}</li>)}</ul> : <p>No source search ran.</p>}
+                    </div>}
+                    {m.state === "citation-failed" && <p className="font-semibold">Citation verification incomplete</p>}
+                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown(m.citations)}>
                       {m.content}
                     </ReactMarkdown>
-                    {m.sourceNote && <p className="figure-note mt-3">{m.sourceNote}</p>}
+                    {m.state === "stopped" && <p className="figure-note">Answer stopped.</p>}
+                    {m.state === "citation-failed" && !m.citations?.length && <p>No retrieved record was cited. Try a study identifier.</p>}
+                    {Boolean(m.citations?.length) && <div className="mt-3">
+                      <h3 className="font-semibold">Cited sources</h3>
+                      <ol className="list-inside list-decimal">{m.citations?.map(c =>
+                        <li key={c.url}>{markdown().a({ href: c.url, children: c.url })} · {c.resolved ? "Retrieved" : "Unresolved"}</li>)}</ol>
+                    </div>}
+                    <p className="figure-note mt-3">Weakest cited source tier · {m.weakest ? TIERS[m.weakest]?.label ?? "Unknown" : "Unknown"}</p>
                   </div>
                 ),
               )}
               {partial && <div className="whitespace-pre-wrap text-[15px] leading-7" aria-busy="true">{partial}</div>}
               {loading && (
                 <div role="status" className="flex items-center gap-2 text-sm text-secondary">
-                  <span className="h-2 w-2 motion-safe:animate-pulse rounded-full bg-accent" />
-                  {partial ? "Receiving answer…" : "Researching — checking sources…"}
+                  <span aria-hidden="true" className="h-2 w-12 motion-safe:animate-pulse rounded-full bg-accent" />
+                  {partial ? "Receiving answer…" : elapsed >= 1500 ? `Still working · ${Math.floor(elapsed / 1000)}s elapsed` : "Researching — checking sources…"}
                 </div>
               )}
 
             </div>
           )}
+          {offline && <p role="status">You’re offline. Reconnect to send your question.</p>}
           {error && <p role="alert" className="mt-3 rounded-xl border border-accent-rose p-4 text-sm text-accent-rose">{error}</p>}
           {exhausted && status && (
             <PassPanel status={status} onRedeemed={onRedeemed} className="mt-8" />
@@ -228,6 +342,9 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
 
       {/* Composer */}
       <div className="border-t border-ink/[0.06] bg-surface/80 backdrop-blur">
+        {!empty && <div className="mx-auto flex max-w-3xl justify-end px-6">
+          <button type="button" onClick={clearTranscript} className="min-h-11 text-sm text-secondary underline">Clear transcript</button>
+        </div>}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -247,16 +364,16 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
             aria-label="Research question"
             readOnly={loading}
             rows={1}
-            placeholder="Ask about a peptide hormone…"
+            placeholder="Ask a question…"
             className="max-h-40 min-h-[2.75rem] min-w-0 flex-1 resize-none rounded-xl border border-ink/15 bg-panel/40 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 focus:border-accent/60 focus:outline-none"
           />
-          <button
+          {loading ? <button type="button" onClick={() => active.current?.abort()} className="min-h-11 rounded-xl border border-ink/30 px-4">Stop</button> : <button
             type="submit"
-            disabled={loading || !input.trim() || exhausted}
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 font-medium text-surface-deep transition-opacity disabled:opacity-40"
+            disabled={offline || !input.trim() || exhausted}
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 hover:brightness-110 font-medium text-surface-deep transition-opacity disabled:opacity-40"
           >
             Ask
-          </button>
+          </button>}
         </form>
         {metered && status && typeof status.remaining === "number" && (
           <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-ink/40">
@@ -272,6 +389,12 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     </div>
   );
 }
+
+ResearchAgent.states = {
+  ...controlStates('[data-agent-state] button[type="submit"]', '[data-agent-state="idle"]'),
+  loading: '[data-agent-state="composing"], [data-agent-state="streaming"]',
+  error: '[data-agent-state] [role="alert"]',
+};
 
 /**
  * Shown once the day's free questions are spent. Two ways forward, both

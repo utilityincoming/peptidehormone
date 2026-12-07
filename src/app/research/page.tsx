@@ -16,6 +16,7 @@ export default function ResearchPage() {
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
+        <noscript><p className="p-6">Sending a research question requires JavaScript. <a className="text-accent underline" href="/catalog">Browse the molecule catalog</a> or <a className="text-accent underline" href="/insights">read the research essays</a>.</p></noscript>
         <Suspense fallback={<p role="status" className="p-6 text-secondary">Loading research agent…</p>}>
           <ResearchAgent vendorHosts={VENDORS.map(v => new URL(v.base).hostname.replace(/^www\./, ""))} />
         </Suspense>
