@@ -4,6 +4,7 @@ import { receptorAction, type ReceptorId, type ACTION_LABELS } from "./receptor-
 type SupportedAction = Exclude<keyof typeof ACTION_LABELS, "unknown">;
 interface ReceptorSource {
   actions: Partial<Record<ReceptorId, SupportedAction>>;
+  affinity?: Partial<Record<ReceptorId, string>>;
   title: string;
   url: string;
   finding: string;
@@ -19,6 +20,19 @@ function curated(target: ReceptorId, gene: string, accession: string): ReceptorS
     finding: "The reviewed human receptor record describes the ligand and its signaling function.",
   };
 }
+
+const SIGNIFOR_BINDING = {
+  title: "Signifor prescribing information, §12.1, Table 2",
+  url: label("a09a25fc-a5a3-0c82-e053-2995a90a5d74"),
+  finding: "Binding to human SSTR subtypes in the same assay. Values are mean IC50 in nM.",
+};
+const HIGH_SSTR2: ReceptorSource = {
+  actions: { SSTR2: "agonist" },
+  affinity: { SSTR2: "High" },
+  title: "Somatostatin analog receptor pharmacology",
+  url: "https://pubmed.ncbi.nlm.nih.gov/39733775/",
+  finding: "The article describes octreotide and lanreotide as activating somatostatin analogs with high affinity for SSTR2.",
+};
 
 // Attach a citation only when both the target and the reported direction match.
 export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[] | undefined>> = {
@@ -85,7 +99,10 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   "igf-1": [curated("IGF1R", "IGF1R", "P08069")],
   "ghrh": [curated("GHRHR", "GHRHR", "Q02643")],
   "ghrelin": [curated("GHSR", "GHSR", "Q92847")],
-  "somatostatin": [curated("SSTR1", "SSTR1", "P30872"), curated("SSTR2", "SSTR2", "P30874"), curated("SSTR3", "SSTR3", "P32745"), curated("SSTR4", "SSTR4", "P31391"), curated("SSTR5", "SSTR5", "P35346")],
+  "somatostatin": [{
+    ...SIGNIFOR_BINDING, actions: {},
+    affinity: { SSTR1: "IC50 0.93 nM", SSTR2: "IC50 0.15 nM", SSTR3: "IC50 0.56 nM", SSTR4: "IC50 1.5 nM", SSTR5: "IC50 0.29 nM" },
+  }, curated("SSTR1", "SSTR1", "P30872"), curated("SSTR2", "SSTR2", "P30874"), curated("SSTR3", "SSTR3", "P32745"), curated("SSTR4", "SSTR4", "P31391"), curated("SSTR5", "SSTR5", "P35346")],
   "alpha-msh": [curated("MC1R", "MC1R", "Q01726"), curated("MC3R", "MC3R", "P41968"), curated("MC4R", "MC4R", "P32245"), curated("MC5R", "MC5R", "P33032")],
   "acth": [curated("MC2R", "MC2R", "Q01718")],
   "oxytocin": [curated("OXTR", "OXTR", "P30559")],
@@ -213,16 +230,11 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     title: "Octreotide-bound active SSTR5",
     url: "https://pubmed.ncbi.nlm.nih.gov/38885377/",
     finding: "Cryo-EM and functional analysis characterized the octreotide–SSTR5–Gi complex.",
-  }, {
-    actions: { SSTR2: "agonist" },
-    title: "Somatostatin analog receptor pharmacology",
-    url: "https://pubmed.ncbi.nlm.nih.gov/39733775/",
-    finding: "The article describes octreotide and lanreotide as activating somatostatin analogs with high affinity for SSTR2.",
-  }],
+  }, HIGH_SSTR2],
   "pasireotide": [{
     actions: { SSTR1: "agonist", SSTR2: "agonist", SSTR3: "agonist", SSTR5: "agonist" },
-    title: "Signifor prescribing information, §12.1",
-    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74",
+    ...SIGNIFOR_BINDING,
+    affinity: { SSTR1: "IC50 9.3 nM", SSTR2: "IC50 1.0 nM", SSTR3: "IC50 1.5 nM", SSTR4: "IC50 >100 nM", SSTR5: "IC50 0.16 nM" },
     finding: "The label describes SSTR activation and reports subtype-specific binding data. Affinity varies across subtypes.",
   }],
   "myostatin": [{
@@ -243,8 +255,8 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132413#section=Mechanism-of-Action",
     finding: "The record describes GHRH receptor binding and stimulation of growth hormone secretion.",
   }],
-  "lanreotide": [{
-    actions: { SSTR2: "agonist", SSTR5: "agonist" },
+  "lanreotide": [HIGH_SSTR2, {
+    actions: { SSTR5: "agonist" },
     title: "PubChem · lanreotide mechanism of action",
     url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918011#section=Mechanism-of-Action",
     finding: "The mechanism record identifies SSTR2 and SSTR5 as mediators of lanreotide action.",
@@ -277,4 +289,8 @@ export function sourceForAction(h: Hormone, target: ReceptorId) {
 // Both comparer views and the clipboard export use the same evidence boundary.
 export function documentedAction(h: Hormone, target: ReceptorId) {
   return sourceForAction(h, target)?.actions[target] ?? "unknown";
+}
+
+export function sourceForAffinity(h: Hormone, target: ReceptorId) {
+  return RECEPTOR_SOURCES[h.slug]?.find(source => source.affinity?.[target]);
 }

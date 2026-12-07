@@ -5,9 +5,11 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { CompareTable } from "@/components/tools/CompareTable";
 import { regulatoryFor } from "@/lib/regulatory";
-import { getHormone } from "@/lib/hormones";
+import PairPicker from "@/components/tools/PairPicker";
+import { HORMONES, getHormone } from "@/lib/hormones";
 import { insightsForHormone } from "@/lib/insights";
 import {
+  uniqueComparePairs,
   comparePairPath,
   canonicalComparePair,
   parseComparePair,
@@ -111,7 +113,8 @@ export default async function ComparePairPage({
             {editorial?.intro ?? `${a.summary} ${b.summary} Side by side: type, evidence tier, receptor, molecular weight, and half-life — the same fields as each monograph, rearranged so the engineering difference is visible.`}
           </p>
 
-          <div className="mt-10">
+          <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={uniqueComparePairs()} initial={[a.slug,b.slug]} />
+          <div className="mt-6">
             <CompareTable hormones={[a, b]} />
           </div>
 

@@ -1,3 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import { HalfLifeOverlay } from "./HalfLifeOverlay";
+import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
+import { regulatoryClasses } from "@/components/evidence";
 import { MolecularComparison } from "../MolecularComparison";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -20,14 +26,15 @@ function logBar(min: number, lo: number, hi: number): number {
   return 0.06 + 0.94 * Math.max(0, Math.min(1, f));
 }
 
-export function CompareTable({ hormones }: { hormones: Hormone[] }) {
+export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRemove?: (slug: string) => void }) {
+  const [diffOnly, setDiffOnly] = useState(false);
   const hlValues = hormones.map((h) => h.halfLifeMin).filter((v): v is number => v != null);
   const hlLo = hlValues.length ? Math.min(...hlValues) : 1;
   const hlHi = hlValues.length ? Math.max(...hlValues) : 1;
 
-  const rows: { label: string; render: (h: Hormone) => ReactNode }[] = [
+  const rows: { label: string; value: (h: Hormone) => unknown; render: (h: Hormone) => ReactNode }[] = [
     {
-      label: "Also known as",
+      label: "Also known as", value: h => aliasesFor(h.slug).join(", "),
       render: (h) => {
         const aliases = aliasesFor(h.slug);
         return aliases.length ? (
@@ -38,7 +45,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
       },
     },
     {
-      label: "Type",
+      label: "Type", value: h => typeLabel(h.type),
       render: (h) => (
         <span className="rounded-full border border-ink/15 bg-panel/50 px-2.5 py-0.5 text-xs font-medium text-ink/70">
           {typeLabel(h.type)}
@@ -46,7 +53,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
       ),
     },
     {
-      label: "Evidence",
+      label: "Evidence", value: h => h.evidence ?? "Established",
       render: (h) => (
         <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}>
           {h.evidence ?? "Established"}
@@ -54,17 +61,17 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
       ),
     },
     {
-      label: "Family",
+      label: "Family", value: h => h.family,
       render: (h) => (
         <Link href={`/families/${h.family}`} className={`text-sm hover:underline ${FAMILY_MAP[h.family]?.accent ?? "text-accent"}`}>
           {FAMILY_MAP[h.family]?.name ?? h.family}
         </Link>
       ),
     },
-    { label: "Class", render: (h) => <span className="text-sm leading-6 text-ink/75">{h.class}</span> },
-    { label: "Receptor / target", render: (h) => <span className="text-sm leading-6 text-ink/75">{h.receptor}</span> },
+    { label: "Class", value: h => h.class, render: (h) => <span className="text-sm leading-6 text-ink/75">{h.class}</span> },
+    { label: "Receptor / target", value: h => h.receptor, render: (h) => <span className="text-sm leading-6 text-ink/75">{h.receptor}</span> },
     {
-      label: "Molecular weight",
+      label: "Molecular weight", value: h => [h.mw,h.mwApprox].join("/"),
       render: (h) =>
         h.mw ? (
           <span className="font-mono text-sm text-ink/80">
@@ -76,7 +83,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
         ),
     },
     {
-      label: "Half-life",
+      label: "Half-life", value: h => [h.halfLife,h.halfLifeMin].join("/"),
       render: (h) =>
         h.halfLifeMin != null ? (
           <div>
@@ -91,7 +98,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
               const { value, unit } = halfLifeForLink(h.halfLifeMin);
               return (
                 <Link
-                  href={`/tools/half-life?t12=${value}&unit=${unit}`}
+                  href={`/tools?molecule=${h.slug}&t12=${value}&unit=${unit}#half-life`}
                   className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-transform hover:translate-x-0.5"
                 >
                   Model dosing <span aria-hidden>→</span>
@@ -104,7 +111,7 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
         ),
     },
     {
-      label: "Based on",
+      label: "Based on", value: h => h.parent ?? typeLabel(h.type === "analog" ? "research" : h.type),
       render: (h) => {
         const parent = h.parent ? getHormone(h.parent) : undefined;
         return parent ? (
@@ -120,9 +127,28 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
 
   return (
     <>
-    <MolecularComparison hormones={hormones} />
+    <div className="grid grid-cols-2 gap-2 sm:gap-4">
+      {hormones.map(h => {
+        const row = regulatoryFor(h.slug);
+        const status = row && regulatoryMeta(row.status);
+        return <section className="reference-card min-w-0 p-3 sm:p-5" key={h.slug}>
+          <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="hover:underline">{h.name}</Link></h2>
+          <Link href={`/families/${h.family}`} className="text-xs text-secondary underline">{FAMILY_MAP[h.family]?.name}</Link>
+          <div className="my-3 flex flex-wrap gap-2 text-xs">
+            <span className={`rounded-lg border px-2 py-1 ${compoundTierClasses(h.evidence ?? "Established")}`}>{h.evidence ?? "Established"}</span>
+            <span className={`rounded-lg border px-2 py-1 ${status ? regulatoryClasses(status.hue) : ""}`}>{status?.label ?? "Unknown"}</span>
+          </div>
+          <Link className="text-sm text-accent underline" href={`/tools?molecule=${h.slug}#half-life`}>Model half-life</Link>
+        </section>;
+      })}
+    </div>
+    {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} />}
+    <label className="my-4 flex items-center gap-2 font-medium">
+      <input type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
+    </label>
+    <MolecularComparison hormones={hormones} diffOnly={diffOnly} />
     <div className="mt-4 overflow-x-auto reference-card">
-      <table className="w-full border-collapse text-left">
+      <table className={`w-full border-collapse text-left ${hormones.length === 2 ? "pair-fields" : ""}`}>
         <thead>
           <tr>
             <th className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
@@ -134,14 +160,15 @@ export function CompareTable({ hormones }: { hormones: Hormone[] }) {
                   </div>
                   {h.abbr && <div className="font-mono text-xs text-ink/40">{h.abbr}</div>}
                 </Link>
+                {onRemove && <button className="mt-2 text-xs text-secondary underline" onClick={() => onRemove(h.slug)} aria-label={`Remove ${h.name}`}>Remove</button>}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {rows.filter(row => !diffOnly || new Set(hormones.map(row.value)).size > 1).map((row) => (
             <tr key={row.label} className="border-t border-ink/[0.06]">
-              <th className="sticky left-0 z-10 bg-surface p-4 align-top text-xs font-medium uppercase tracking-wide text-muted">
+              <th scope="row" className="sticky left-0 z-10 bg-surface p-4 align-top text-xs font-medium uppercase tracking-wide text-muted">
                 {row.label}
               </th>
               {hormones.map((h) => (

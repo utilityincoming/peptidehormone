@@ -99,6 +99,7 @@ export function SiteFooter() {
               <li><Link href="/research" className="hover:text-ink">Research agent</Link></li>
               <li><Link href="/catalog" className="hover:text-ink">Catalog</Link></li>
               <li><Link href="/insights" className="hover:text-ink">Insights</Link></li>
+              <li><Link href="/compare" className="hover:text-ink">Compare</Link></li>
               <li><Link href="/tools" className="hover:text-ink">Tools &amp; calculators</Link></li>
               <li><Link href="/glossary" className="hover:text-ink">Glossary</Link></li>
             </ul>

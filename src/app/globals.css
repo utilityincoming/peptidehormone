@@ -357,3 +357,11 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   .search-types:has(.search-count) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-types:has(.search-count) button { display: flex; align-items: center; justify-content: space-between; }
 }
+
+@media (max-width: 639px) {
+  .pair-fields :is(thead, tbody) { display: block; }
+  .pair-fields tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair-fields thead tr > :first-child { display: none; }
+  .pair-fields :is(th, td) { min-width: 0; padding: .75rem; overflow-wrap: anywhere; }
+  .pair-fields th[scope="row"] { grid-column: 1 / -1; background: var(--panel); }
+}

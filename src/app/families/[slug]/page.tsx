@@ -270,7 +270,10 @@ export default async function FamilyHub({
               {familyPair && <Link href={`/compare/${comparePairPath(...familyPair)}`} className="mt-3 block text-sm text-accent hover:underline">
                 Compare {getHormone(familyPair[0])?.name} and {getHormone(familyPair[1])?.name}
               </Link>}
-              <Link href="/tools/half-life" className="mt-3 block text-sm text-accent hover:underline">Half-life calculator</Link>
+              <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
+                <summary className="cursor-pointer font-medium">Model a family member’s half-life</summary>
+                {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLifeMin == null ? "Unknown" : h.halfLife}</Link>)}
+              </details>
               {comparisons.length > 0 && (
                 <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
                   <summary className="cursor-pointer font-medium">Family comparisons ({comparisons.length})</summary>
