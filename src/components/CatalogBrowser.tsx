@@ -172,7 +172,7 @@ export default function CatalogBrowser() {
               <Link
                 key={h.slug}
                 href={`/hormones/${h.slug}`}
-                className="group flex min-w-0 flex-col bg-surface p-4 sm:p-5 transition-colors hover:bg-panel"
+                className="group flex min-w-0 flex-col bg-surface p-4 focus-visible:-outline-offset-4 transition-colors hover:bg-panel"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className={`font-mono text-[11px] uppercase tracking-wide ${fam?.accent ?? "text-accent"}`}>
@@ -203,7 +203,7 @@ export default function CatalogBrowser() {
                     Matched {match.label}{match.note && ` · ${match.note}`}
                   </p>
                 )}
-                <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.card}</p>
+                <p className="mt-2 flex-1 text-sm leading-5 text-secondary">{h.card}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
                   {targets.length ? targets.map(id => {
                     const value = documentedAction(h, id);

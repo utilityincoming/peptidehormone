@@ -395,9 +395,9 @@ function MitoTable() {
   ];
 
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
+    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
       <table className="w-full border-collapse text-left text-sm">
-        <caption className="sr-only">
+        <caption id="scroll-table-caption" className="sr-only">
           Comparison of three mitochondria-associated peptides — MOTS-c, SS-31/elamipretide, and humanin — by origin, molecular target, function, and relevance to exercise timing
         </caption>
         <thead className="font-mono text-[10px] uppercase tracking-wide text-ink/40">

@@ -69,7 +69,8 @@ export default function TierBadge({
           superseded || retracted ? "line-through" : "",
         ].join(" ")}
       >
-        {t.short}
+        <span aria-hidden="true">{t.short}</span>
+        <span className="sr-only">{t.label}</span>
       </span>
 
       {dateVisible && retrievedAt && (

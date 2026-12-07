@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01/S26 homepage order and footer",
+    "pass": true
+  },
+  {
+    "id": "S05 compare horizontal keyboard and pin",
+    "pass": true
+  },
+  {
+    "id": "S07 eight distinct molecules",
+    "pass": true
+  },
+  {
+    "id": "S03 Escape and reentry",
+    "pass": true
+  },
+  {
+    "id": "S09 no-script all annotations",
+    "pass": true
+  },
+  {
+    "id": "S04/S18/S19 half-life recovery and keyboard",
+    "pass": true
+  },
+  {
+    "id": "S06/S14/S21 retry and evidence states",
+    "pass": true
+  },
+  {
+    "id": "S20/S10 contained region and cycle timeline",
+    "pass": true
+  },
+  {
+    "id": "S23 clipboard recovery",
+    "pass": true
+  }
+]

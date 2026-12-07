@@ -14,9 +14,11 @@ export default function ResearchPage() {
   return (
     <>
       <SiteHeader />
-      <Suspense fallback={<div className="flex-1" />}>
-        <ResearchAgent />
-      </Suspense>
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
+        <Suspense fallback={<p role="status" className="p-6 text-secondary">Loading research agent…</p>}>
+          <ResearchAgent />
+        </Suspense>
+      </main>
     </>
   );
 }

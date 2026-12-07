@@ -1,5 +1,6 @@
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
+import { responseLines } from "./response-lines";
 import { NextRequest } from "next/server";
 import { POST } from "../app/api/chat/route";
 
@@ -12,9 +13,9 @@ afterEach(() => {
     else process.env[key] = originalEnv[key];
   }
 });
-function request() {
+function request(accept = "application/json") {
   return new NextRequest("https://peptidehormone.com/api/chat", {
-    method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": "test-research" },
+    method: "POST", headers: { accept, "Content-Type": "application/json", "x-forwarded-for": "test-research" },
     body: JSON.stringify({ messages: [{ role: "user", content: "What doses were studied in humans?" }] }),
   });
 }
@@ -40,6 +41,8 @@ test("research route hands the research draft to most_uncensored for final synth
   assert.equal(calls[1].model, "most_uncensored");
   assert.equal(calls[1].tool_choice, "none");
   assert.equal(body.content, "Final evidence answer");
+  assert.equal(body.grounding, "unsearched");
+  assert.equal(body.citesRecord, false);
   assert.match(JSON.stringify(calls[1].messages), /No verified dose/);
   assert.match(JSON.stringify(calls[1].messages), /Do not invent doses/);
 });
@@ -114,4 +117,41 @@ test("a failed final answer returns 502 without charging the reader's quota", as
   const response = await POST(request());
   assert.equal(response.status, 502);
   assert.equal(response.headers.get("set-cookie"), null);
+});
+
+
+test("a streamed final answer sends partial text before the completion and preserves UTF-8", async () => {
+  process.env.VENICE_API_KEY = "test-key";
+  delete process.env.PASS_SECRET;
+  delete process.env.ANTHROPIC_API_KEY;
+  let finish!: () => void;
+  const encoder = new TextEncoder();
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(String(init?.body));
+    if (!body.stream) return Response.json({ choices: [{ message: { content: "Draft" }, finish_reason: "stop" }] });
+    const stream = new ReadableStream({
+      start(controller) {
+        const first = encoder.encode('data: {"choices":[{"delta":{"content":"β"}}]}\n\n');
+        const split = first.indexOf(0xce) + 1;
+        controller.enqueue(first.slice(0, split));
+        controller.enqueue(first.slice(split));
+        finish = () => {
+          controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"content":" signal"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'));
+          controller.close();
+        };
+      },
+    });
+    return new Response(stream, { headers: { "Content-Type": "text/event-stream" } });
+  };
+
+  const response = await POST(request("application/x-ndjson"));
+  assert.match(response.headers.get("content-type") ?? "", /ndjson/);
+  const lines = responseLines(response.body!);
+  assert.deepEqual(JSON.parse((await lines.next()).value!), { delta: "β" });
+  finish();
+  assert.deepEqual(JSON.parse((await lines.next()).value!), { delta: " signal" });
+  const { result } = JSON.parse((await lines.next()).value!);
+  assert.equal(result.content, "β signal");
+  assert.equal(result.grounding, "unsearched");
+  assert.equal((await lines.next()).done, true);
 });

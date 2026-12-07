@@ -13,6 +13,7 @@
 // disabled (`include_venice_system_prompt: false`) so the educational,
 // evidence-literacy positioning in route.ts stays authoritative.
 
+import { responseLines } from "./response-lines";
 import type { AgentTool } from "@/lib/agent-tools";
 
 export type Msg = { role: "user" | "assistant"; content: unknown };
@@ -34,6 +35,7 @@ export interface ModelCallConfig {
   timeoutMs: number;
   /** Forbid tool calls so the model must answer in text (final round). */
   forceText?: boolean;
+  onText?: (text: string) => void;
   debug?: boolean;
 }
 
@@ -210,6 +212,7 @@ async function callVenice(
       },
       body: JSON.stringify({
         model,
+        ...(cfg.onText ? { stream: true } : {}),
         max_tokens: cfg.maxTokens,
         messages: toOpenAIMessages(cfg.system, messages),
         tools: toOpenAITools(cfg.tools),
@@ -219,6 +222,26 @@ async function callVenice(
       }),
       signal: AbortSignal.timeout(cfg.timeoutMs),
     });
+    if (cfg.onText && res.ok && res.body && res.headers.get("content-type")?.includes("text/event-stream")) {
+      let answer = "";
+      let stop: string | undefined;
+      for await (const line of responseLines(res.body)) {
+        if (!line.startsWith("data:")) continue;
+        const payload = line.slice(5).trim();
+        if (payload === "[DONE]") break;
+        const event = JSON.parse(payload);
+        if (event.error) throw new Error("Completion stream interrupted");
+        const choice = event.choices?.[0];
+        if (typeof choice?.delta?.content === "string") {
+          answer += choice.delta.content;
+          cfg.onText(answer);
+        }
+        if (choice?.finish_reason) stop = choice.finish_reason;
+      }
+      if (!answer || !stop) throw new Error("Incomplete streamed answer");
+      return { ok: true, status: 200, provider: "venice",
+        data: { content: [{ type: "text", text: answer }], stop_reason: toStopReason(stop, false) } };
+    }
     text = await res.text();
   } catch (err) {
     const msg = err instanceof Error ? err.message : "network error";
@@ -313,6 +336,7 @@ export async function callResearchModel(messages: Msg[], cfg: ModelCallConfig): 
   for (const run of providers) {
     const result = await run();
     if (result.ok) return result;
+    cfg.onText?.("");
     last = result;
     if (cfg.debug) {
       console.error(

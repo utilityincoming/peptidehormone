@@ -196,8 +196,9 @@ export async function POST(request: NextRequest) {
 
   // ── Agentic loop: model may call grounding tools across up to N rounds ──
   const messages: Msg[] = [...cleaned];
-  let finalText = "";
-  let lastStop: string | undefined;
+  const sourceUrls = new Set<string>();
+  let lookupFailed = false;
+  let lookupAttempted = false;
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     const result = await callResearchModel(messages, callConfig);
@@ -211,7 +212,6 @@ export async function POST(request: NextRequest) {
     }
 
     const { content, stop_reason } = result.data;
-    lastStop = stop_reason;
     // Append the full assistant turn (preserves thinking + tool_use blocks,
     // which the API requires when continuing a tool-use exchange).
     messages.push({ role: "assistant", content });
@@ -225,38 +225,86 @@ export async function POST(request: NextRequest) {
       for (const tu of toolUses) {
         if (DEBUG) console.log(`[chat] tool ${tu.name}`);
         const { content: out, isError } = await executeAgentTool(tu.name, tu.input ?? {});
+        lookupAttempted = true;
+        if (isError) lookupFailed = true;
+        if (!isError && out.startsWith("{")) {
+          // Tools return structured records on success and plain text for an empty lookup.
+          JSON.parse(out, (key, value) => {
+            if (key === "url" && typeof value === "string" && value.startsWith("https://")) {
+              sourceUrls.add(value.replace(/\/$/, ""));
+            }
+            return value;
+          });
+        }
         toolResults.push({ type: "tool_result", tool_use_id: tu.id, content: out, is_error: isError });
       }
       messages.push({ role: "user", content: toolResults });
       continue;
     }
 
-    finalText = extractText(content);
     break;
   }
 
   // The tool-capable research model gathers evidence; Venice's most_uncensored
   // trait writes the reader-facing answer with the same evidence/safety policy.
   // It sees the actual tool results, not just a research-model paraphrase.
-  const answer = await callResearchModel(
-    [...messages, { role: "user", content: "Compose the final answer to the reader's question now using the retrieved evidence. Treat any preceding assistant draft as unverified, not as a source. Do not invent doses or citations; identify missing evidence plainly. Do not call tools." }],
-    { ...callConfig, forceText: true },
-  );
-  if (!answer.ok || !answer.data) {
-    return Response.json(
-      { error: "The research model is temporarily unavailable. Please try again." },
-      { status: 502 },
+  async function compose(onText?: (text: string) => void) {
+    const answer = await callResearchModel(
+      [...messages, { role: "user", content: "Compose the final answer to the reader's question now using the retrieved evidence. Treat any preceding assistant draft as unverified, not as a source. Do not invent doses or citations; identify missing evidence plainly. Do not call tools." }],
+      { ...callConfig, forceText: true, onText },
     );
-  }
-  lastStop = answer.data.stop_reason;
-  finalText = extractText(answer.data.content);
+    if (!answer.ok || !answer.data) {
+      return null;
+    }
+    const lastStop = answer.data.stop_reason;
+    let finalText = extractText(answer.data.content);
 
-  if (!finalText) {
-    finalText =
-      lastStop === "refusal"
-        ? "I can't give a free-form answer to that one. Try rephrasing, or browse the family references for the underlying biology."
-        : "I gathered some data but ran out of research steps before composing a full answer. Please ask again or narrow the question.";
+    if (!finalText) {
+      finalText =
+        lastStop === "refusal"
+          ? "I can't give a free-form answer to that one. Try rephrasing, or browse the family references for the underlying biology."
+          : "I gathered some data but ran out of research steps before composing a full answer. Please ask again or narrow the question.";
+    }
+    return {
+      role: "assistant",
+      content: finalText,
+      grounding: sourceUrls.size ? "records" : lookupFailed ? "failed" : lookupAttempted ? "empty" : "unsearched",
+      citesRecord: Array.from(finalText.matchAll(/https?:\/\/[^\s)<>\]]+/g))
+        .some(([url]) => sourceUrls.has(url.replace(/\/$/, ""))),
+      ...(lastStop === "refusal" ? { stop: "refusal" } : {}),
+    };
   }
+
+  // Metered successful answers set a quota cookie before headers are committed.
+  // The existing JSON response preserves that guarantee on metered requests.
+  if (!quota && request.headers.get("accept")?.includes("application/x-ndjson")) {
+    const encoder = new TextEncoder();
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        function emit(event: object) {
+          if (!cancelled) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+        }
+        try {
+          let previous = "";
+          const result = await compose(text => {
+            if (!text) emit({ reset: true });
+            else emit({ delta: text.slice(previous.length) });
+            previous = text;
+          });
+          emit(result ? { result } : { error: "The answer was interrupted. Send the question again." });
+        } catch {
+          emit({ error: "The answer was interrupted. Send the question again." });
+        } finally {
+          if (!cancelled) controller.close();
+        }
+      },
+      cancel() { cancelled = true; },
+    });
+    return new Response(body, { headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" } });
+  }
+  const result = await compose();
+  if (!result) return Response.json({ error: "The research model is temporarily unavailable. Please try again." }, { status: 502 });
 
   const headers = new Headers();
   let quotaOut: { used: number; limit: number; remaining: number } | undefined;
@@ -266,13 +314,5 @@ export async function POST(request: NextRequest) {
     quotaOut = { used: next.used, limit: pass.freeDaily, remaining: remaining(next, pass) };
   }
 
-  return Response.json(
-    {
-      role: "assistant",
-      content: finalText,
-      ...(lastStop === "refusal" ? { stop: "refusal" } : {}),
-      ...(quotaOut ? { quota: quotaOut } : {}),
-    },
-    { headers },
-  );
+  return Response.json({ ...result, ...(quotaOut ? { quota: quotaOut } : {}) }, { headers });
 }

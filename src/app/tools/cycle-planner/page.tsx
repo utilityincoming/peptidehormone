@@ -3,6 +3,7 @@ import Link from "next/link";
 import { IBM_Plex_Mono } from "next/font/google";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
+import { getHormone } from "@/lib/hormones";
 import { toolLd } from "@/lib/jsonld";
 import CyclePlanner, { type PlannerInit } from "@/components/tools/CyclePlanner";
 import { SourcingNote } from "@/components/Sourcing";
@@ -51,8 +52,8 @@ function seedFromParams(sp: Record<string, string | string[] | undefined>): Plan
   const g = str(sp.g);
   const gValid = g && (g === "custom" || GOALS.some((x) => x.id === g)) ? g : null;
 
-  const wRaw = parseInt(str(sp.w) ?? "", 10);
-  const weeks = Number.isFinite(wRaw) ? Math.min(WEEKS_MAX, Math.max(WEEKS_MIN, wRaw)) : WEEKS_DEFAULT;
+  const wRaw = Number(str(sp.w) ?? NaN);
+  const weeks = Number.isFinite(wRaw) ? Math.min(WEEKS_MAX, Math.max(WEEKS_MIN, Math.round(wRaw))) : WEEKS_DEFAULT;
 
   const l = str(sp.l);
   const level: Level = (LEVELS as readonly string[]).includes(l ?? "") ? (l as Level) : "beginner";
@@ -72,7 +73,7 @@ function seedFromParams(sp: Record<string, string | string[] | undefined>): Plan
   }
   active = Array.from(new Set(active)).slice(0, MAX_PEPTIDES);
 
-  return { goal, weeks, level, active };
+  return { goal, weeks, level, active, correctedWeeks: sp.w !== undefined && weeks !== wRaw };
 }
 
 export default async function CyclePlannerPage({
@@ -128,7 +129,12 @@ export default async function CyclePlannerPage({
           </p>
 
           <div id="planner" className="mt-10 scroll-mt-20">
-            <CyclePlanner init={init} compareInit={compareInit} />
+            <CyclePlanner init={init} compareInit={compareInit} catalogHalfLives={Object.fromEntries(
+              Object.keys(PEPTIDES).map(id => {
+                const hormone = getHormone(id);
+                return [id, hormone?.halfLifeMin != null ? hormone.halfLife ?? "Unknown" : "Unknown"];
+              }),
+            )} />
           </div>
 
           <section className="cp-no-print mt-16 max-w-2xl">

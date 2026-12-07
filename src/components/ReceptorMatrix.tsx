@@ -4,6 +4,7 @@ import { Fragment, useId, useState } from "react";
 import { MechanismEvidence } from "./MechanismEvidence";
 import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
+import { ComparisonScroll } from "./ComparisonScroll";
 import Link from "next/link";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
@@ -25,7 +26,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
     {!receptors.length && <p className="figure-note mt-2">Receptor affinity · Unknown for each selected molecule.</p>}
     {diffOnly && receptors.length > 0 && !visible.length && <p className="figure-note">No differing receptor rows.</p>}
     {visible.length > 0 && (
-      <div className="matrix-scroll" role="region" aria-label="Receptor comparison" tabIndex={0}>
+      <ComparisonScroll label="Receptor comparison" className="matrix-scroll">
         <table className="action-matrix">
           <caption className="sr-only">Direct receptor actions by molecule</caption>
           <thead><tr>
@@ -69,7 +70,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
             </tr>
           </Fragment>)}</tbody>
         </table>
-      </div>
+      </ComparisonScroll>
     )}
     <ul className="molecule-notes">
       {hormones.map(h => <li key={h.slug}>

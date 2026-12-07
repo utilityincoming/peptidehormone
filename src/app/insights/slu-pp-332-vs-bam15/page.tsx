@@ -177,9 +177,9 @@ function MechanismTable() {
   ];
   return <section aria-labelledby="comparison-title">
     <h2 id="comparison-title" className="font-display text-2xl font-semibold">SLU-PP-332 vs BAM15 at a glance</h2>
-    <div className="mt-5 overflow-x-auto rounded-2xl border border-ink/10">
+    <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="mt-5 overflow-x-auto rounded-2xl border border-ink/10">
       <table className="w-full min-w-[560px] text-left text-sm leading-6">
-        <caption className="sr-only">Mechanism and evidence comparison, not a head-to-head trial</caption>
+        <caption id="scroll-table-caption" className="sr-only">Mechanism and evidence comparison, not a head-to-head trial</caption>
         <thead className="bg-panel/60"><tr>{["Question", "SLU-PP-332 and SLU-PP-915", "BAM15"].map(h => <th key={h} scope="col" className="p-4 font-semibold">{h}</th>)}</tr></thead>
         <tbody>{rows.map(([label, slu, bam]) => <tr key={label} className="border-t border-ink/10"><th scope="row" className="p-4 font-medium">{label}</th><td className="p-4 text-ink/70">{slu}</td><td className="p-4 text-ink/70">{bam}</td></tr>)}</tbody>
       </table>

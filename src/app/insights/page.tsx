@@ -57,7 +57,7 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
-          <AtlasArticleArt className="mb-8" />
+          <AtlasArticleArt priority className="mb-8" />
           <InsightsBrowser />
         </Container>
       </main>

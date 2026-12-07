@@ -37,6 +37,7 @@ export interface PlannerInit {
   weeks: number;
   level: Level;
   active: string[];
+  correctedWeeks?: boolean;
 }
 
 function clampWeeks(n: number): number {
@@ -63,9 +64,11 @@ function evidenceClass(e: Evidence): string {
 export default function CyclePlanner({
   init,
   compareInit = null,
+  catalogHalfLives,
 }: {
   init: PlannerInit;
   compareInit?: PlanSnapshot | null;
+  catalogHalfLives: Record<string, string>;
 }) {
   const [goal, setGoal] = useState<string>(init.goal);
   const [weeks, setWeeks] = useState<number>(clampWeeks(init.weeks));
@@ -249,6 +252,7 @@ export default function CyclePlanner({
             max={WEEKS_MAX}
             step={1}
             value={weeks}
+            aria-valuetext={`${weeks} weeks`}
             onChange={(e) => setWeeks(clampWeeks(Number(e.target.value)))}
             className="w-full accent-[var(--accent-amber)]"
           />
@@ -286,6 +290,9 @@ export default function CyclePlanner({
         </div>
       </section>
 
+      {init.correctedWeeks && <p className="figure-note" role="status">
+        The shared plan length was outside the supported range of {WEEKS_MIN}–{WEEKS_MAX} whole weeks. It opened at {init.weeks} weeks.
+      </p>}
       {/* ── Timeline ── */}
       <section aria-labelledby="timeline-h">
         <h2 id="timeline-h" className="mb-4 font-display text-xl font-semibold">
@@ -296,7 +303,7 @@ export default function CyclePlanner({
             Open a list above, or add a peptide. The line under the list says whether the clocks match.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-5">
+          <div role="region" aria-label="Scrollable week timeline" tabIndex={0} className="overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-5">
             <div className="min-w-[560px]">
               {/* Week header */}
               <div
@@ -375,6 +382,9 @@ export default function CyclePlanner({
           </div>
         )}
 
+        {peptides.length === MAX_PEPTIDES && <p role="status" className="figure-note mt-4">
+          All {MAX_PEPTIDES} places are in use. Remove a peptide to add another.
+        </p>}
         {/* Add peptide */}
         {peptides.length < MAX_PEPTIDES && (
           <div className="cp-no-print mt-4">
@@ -444,6 +454,7 @@ export default function CyclePlanner({
                           <span className="text-ink/90">{p.name}</span>
                         </span>
                         <span className="mt-1 block max-w-[26ch] text-xs leading-5 text-ink/45">{p.note}</span>
+                        <span className="mt-1 block text-xs text-secondary">Catalog half-life · {catalogHalfLives[p.id] ?? "Unknown"}</span>
                       </th>
                       <td className="p-3 font-[family-name:var(--font-plex-mono)] text-ink/70">
                         {p.doseLow === p.doseHigh ? `${p.doseLow}` : `${p.doseLow}–${p.doseHigh}`} mcg

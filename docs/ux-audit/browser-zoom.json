@@ -1,0 +1,28 @@
+[
+  {
+    "stage": "before",
+    "layout": {
+      "innerWidth": 640,
+      "outerWidth": 1280,
+      "dpr": 2,
+      "docWidth": 640,
+      "stripWidth": 574,
+      "stripScroll": 574,
+      "selected": "true",
+      "reducedMotion": true
+    }
+  },
+  {
+    "stage": "after",
+    "layout": {
+      "innerWidth": 640,
+      "outerWidth": 1280,
+      "dpr": 2,
+      "docWidth": 640,
+      "stripWidth": 574,
+      "stripScroll": 574,
+      "selected": "true",
+      "reducedMotion": true
+    }
+  }
+]

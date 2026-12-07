@@ -421,9 +421,9 @@ export default function Article() {
 function CeilingTable() {
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
-          <caption className="sr-only">
+          <caption id="scroll-table-caption" className="sr-only">
             Published primary-analysis mean weight loss at the top dose of each pivotal trial, on the analysis counting everyone randomized.
           </caption>
           <thead>

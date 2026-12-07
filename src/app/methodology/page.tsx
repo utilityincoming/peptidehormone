@@ -338,7 +338,7 @@ function EvidenceLadder() {
                 )}
               </div>
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-wide text-accent" style={{ opacity: Math.max(opacity, 0.55) }}>
+                <h3 className="font-mono text-[11px] uppercase tracking-wide text-accent">
                   {tier.name}
                 </h3>
                 <p className="mt-1.5 text-[15px] leading-7 text-ink/75">{tier.body}</p>

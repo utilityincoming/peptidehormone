@@ -381,9 +381,9 @@ export default function Article() {
 
 function KindTable() {
   return (
-    <figure className="my-2 overflow-x-auto overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface">
       <table className="w-full min-w-[36rem] text-left text-[13px] leading-6">
-        <caption className="sr-only">
+        <caption id="scroll-table-caption" className="sr-only">
           Four kinds of peptide milligram: label, trial protocol, preclinical experiment, and community convention
         </caption>
         <thead>

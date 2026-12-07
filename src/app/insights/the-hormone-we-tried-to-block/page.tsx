@@ -420,9 +420,9 @@ export default function Article() {
 function MirrorTable() {
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
-          <caption className="sr-only">
+          <caption id="scroll-table-caption" className="sr-only">
             What was observed when the glucagon receptor was blocked, compared with when it was activated together with the GLP-1 receptor.
           </caption>
           <thead>

@@ -402,9 +402,9 @@ export default function Article() {
 function FatSignals() {
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
-          <caption className="sr-only">
+          <caption id="scroll-table-caption" className="sr-only">
             Leptin and adiponectin compared: both are made by fat cells, but they respond in opposite directions as fat mass rises and report different things.
           </caption>
           <thead>

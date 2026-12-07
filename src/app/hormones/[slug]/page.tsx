@@ -168,7 +168,7 @@ export default async function HormonePage({
                 {parent && (
                   <span className="text-secondary">
                     Based on{" "}
-                    <Link href={`/hormones/${parent.slug}`} className="text-accent hover:underline">
+                    <Link href={`/hormones/${parent.slug}`} className="text-accent underline underline-offset-2">
                       {parent.name}
                     </Link>
                   </span>
@@ -340,9 +340,9 @@ export default async function HormonePage({
                 {(h.narrative?.length ?? 0) + Number(Boolean(bridge)) >= 2 && (
                   <h2 className="font-display text-2xl font-semibold">In depth</h2>
                 )}
-                <div className="mt-5 space-y-5">
+                <div className="article-prose mt-5 space-y-5">
                   {h.narrative?.map((para, i) => (
-                    <p key={i} className="text-[15px] leading-7 text-ink/70">
+                    <p key={i} className="text-base leading-8 text-secondary">
                       {para}
                     </p>
                   ))}
@@ -486,7 +486,7 @@ export default async function HormonePage({
                           href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-ink transition-colors hover:text-accent"
+                          className="text-ink underline underline-offset-2 transition-colors hover:text-accent"
                         >
                           {r.title}
                         </a>

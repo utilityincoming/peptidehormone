@@ -351,9 +351,9 @@ export default function Article() {
 function ResidueTable() {
   const font = "var(--font-space-grotesk), sans-serif";
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
+    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
       <table className="w-full border-collapse text-left text-[13px]">
-        <caption className="sr-only">
+        <caption id="scroll-table-caption" className="sr-only">
           Four peptide drugs and the single residue-level change that separates each from its parent
           hormone: exenatide from GLP-1 (His-Gly not His-Ala at residue 2), semaglutide from GLP-1
           (alanine to Aib at residue 8), leuprolide from GnRH (L-glycine to D-leucine at residue 6),
