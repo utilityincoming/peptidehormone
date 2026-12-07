@@ -9,6 +9,9 @@ jobs:
   baseline:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      routes: ${{ steps.gate-routes.outcome }}
+      journeys: ${{ steps.gate-journeys.outcome }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,6 +45,16 @@ jobs:
       - name: Compare mobile screenshots and test keyboard and axe
         working-directory: candidate
         run: UX_REFERENCE=test-results/reference node scripts/ux/routes.mjs
+      - name: Verify Gate 1 route coverage, focus and axe results
+        id: gate-routes
+        if: "!cancelled()"
+        working-directory: candidate
+        run: node scripts/ux/gate-one.mjs
+      - name: Exercise the eight Gate 1 component contracts
+        id: gate-journeys
+        if: "!cancelled()"
+        working-directory: candidate
+        run: npx playwright test -c scripts/ux/gate-one.config.ts
       - name: Check component APIs
         if: "!cancelled()"
         working-directory: candidate
@@ -65,3 +78,15 @@ jobs:
           path: |
             candidate/test-results
             candidate/.lighthouseci
+
+  gate-one:
+    name: Gate 1
+    needs: baseline
+    if: "!cancelled()"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both Phase 1 measurements
+        env:
+          ROUTES: ${{ needs.baseline.outputs.routes }}
+          JOURNEYS: ${{ needs.baseline.outputs.journeys }}
+        run: test "$ROUTES" = success && test "$JOURNEYS" = success

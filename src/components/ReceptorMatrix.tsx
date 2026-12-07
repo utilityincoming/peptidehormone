@@ -23,6 +23,9 @@ export function ReceptorMatrix({ hormones, diffOnly = false }: { hormones: Hormo
   return <section className="receptor-panel">
     <h3 className="matrix-heading">Direct receptor actions</h3>
     <p className="figure-note mt-1">Select a receptor to inspect the action evidence. Affinity values link to the binding assay for the tested molecular form. Unknown marks a field without a verified measurement or action.</p>
+    {hormones.length === 2 && hormones[0].family !== hormones[1].family &&
+      !receptors.some(id => hormones.every(h => documentedAction(h, id) !== "unknown")) &&
+      <p className="figure-note mt-2">This pair has no shared documented receptor action to compare. Review the individual receptor records below or choose another molecule.</p>}
     {!receptors.length && <p className="figure-note mt-2">Receptor affinity · Unknown for each selected molecule.</p>}
     {diffOnly && receptors.length > 0 && !visible.length && <p className="figure-note">No differing receptor rows.</p>}
     {visible.length > 0 && (

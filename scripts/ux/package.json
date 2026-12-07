@@ -2,6 +2,7 @@
   "dependencies": {
     "@lhci/cli": "0.16.1",
     "axe-core": "4.14.0",
+    "esbuild": "0.27.4",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0"
   }

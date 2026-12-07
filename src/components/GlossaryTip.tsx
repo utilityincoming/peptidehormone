@@ -30,7 +30,8 @@ export function GlossaryTip({ slug, children }: { slug: string; children?: React
     <GlossaryDisclosure>
       <Link
         href={`/glossary#${slug}`}
-        className="peer cursor-help text-accent underline decoration-dotted decoration-accent/40 underline-offset-2 outline-none transition-colors hover:decoration-accent focus-visible:decoration-accent"
+        aria-label={typeof children === "string" && children !== term.term ? `${children} · ${term.term}` : term.term}
+        className="glossary-trigger peer cursor-help text-accent underline decoration-dotted decoration-accent/40 underline-offset-2 outline-none transition-colors hover:decoration-accent focus-visible:decoration-accent"
       >
         {children ?? term.term}
       </Link>
