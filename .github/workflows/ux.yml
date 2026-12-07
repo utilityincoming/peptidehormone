@@ -1,0 +1,67 @@
+name: UX gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: candidate
+      - uses: actions/checkout@v7
+        with:
+          path: reference
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            candidate/package-lock.json
+            candidate/scripts/ux/package-lock.json
+            reference/package-lock.json
+      - name: Build both revisions
+        run: |
+          (cd reference && npm ci && npm run build)
+          (cd candidate && npm ci && npm ci --prefix scripts/ux && npm run build && npx playwright install --with-deps chromium)
+      - name: Start production servers
+        run: |
+          (cd reference && npm start -- --port 3101) > "$RUNNER_TEMP/reference.log" 2>&1 &
+          (cd candidate && npm start -- --port 3100) > "$RUNNER_TEMP/candidate.log" 2>&1 &
+          for port in 3101 3100; do
+            curl --fail --retry 20 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$port/sitemap.xml" -o /dev/null
+          done
+      - name: Capture reference revision
+        working-directory: candidate
+        run: UX_CAPTURE_ONLY=1 AUDIT_URL=http://127.0.0.1:3101 AUDIT_OUT=test-results/reference node scripts/ux/routes.mjs
+      - name: Compare mobile screenshots and test keyboard and axe
+        working-directory: candidate
+        run: UX_REFERENCE=test-results/reference node scripts/ux/routes.mjs
+      - name: Check component APIs
+        if: "!cancelled()"
+        working-directory: candidate
+        run: node scripts/ux/contracts.mjs
+      - name: Measure mobile monograph budgets
+        if: "!cancelled()"
+        working-directory: candidate
+        run: |
+          export CHROMIUM_EXECUTABLE_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          scripts/ux/node_modules/.bin/lhci collect --config=scripts/ux/lighthouserc.cjs
+          scripts/ux/node_modules/.bin/lhci assert --config=scripts/ux/lighthouserc.cjs
+      - name: Write route report
+        if: "!cancelled()"
+        working-directory: candidate
+        run: node scripts/ux/report.mjs >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: "!cancelled()"
+        with:
+          name: ux-baseline
+          include-hidden-files: true
+          path: |
+            candidate/test-results
+            candidate/.lighthouseci

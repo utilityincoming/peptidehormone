@@ -1,0 +1,11 @@
+# Phase 0 instrumentation
+
+The UX gates workflow builds the base revision and candidate separately. Playwright captures each sitemap path at 320 × 568 using the same browser and fonts. It also visits the search and research pass templates. It compares above-the-fold pixels, runs axe on the default document, and follows actual Tab stops until traversal wraps. The route artifact contains rule IDs, affected selectors, focus failures, screenshot pairs and pixel differences. Complex compositing is reported as unverified and fails the focus check.
+
+The component contract inspects local interactive component definitions for a declared state union or a named component state list. A red contract means the API did not declare all required states in the recognized form. It does not establish that a reader cannot reach a state. The existing Playwright journeys exercise behavior separately. Imported type declarations, delegated control trees and interactions reached only after opening a dialog still require review.
+
+Lighthouse CI runs three cold mobile navigations per monograph, using the five measured routes in the previous transfer audit. It asserts median LCP of 2,000 ms or less and median CLS of 0.05 or less. CI uploads the Lighthouse reports and publishes a route table even when an assertion fails. The reference screenshot comes from the base commit on a PR and the previous commit on a push to main.
+
+The first baseline was collected against the local production build of b7577a9. Same-revision repeat captures identify nondeterministic screenshot changes. Browser and build activity shared a machine. These are lab observations. Search traffic, affiliate revenue, free-question usage and real-device performance were not measured.
+
+[First observed route and component results](../../docs/ux-audit/phase-0.md)

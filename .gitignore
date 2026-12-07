@@ -53,3 +53,7 @@ next-env.d.ts
 
 # next dev auto-generates this agent-rules file; not source
 /AGENTS.md
+
+# Isolated CI-only accessibility and performance tools
+/scripts/ux/node_modules/
+/.lighthouseci/
