@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SEARCH_PLACEHOLDER, SearchIcon, SearchTypeFilters } from "@/components/SearchPresentation";
 
-import { searchHref, type ResultType } from "@/lib/search-types";
+import { searchHref, type SearchCounts, type ResultType } from "@/lib/search-types";
 
 /**
  * The search field on the /search page. Submits to /search?q=… so results are
  * server-rendered and shareable; a short debounce keeps the URL in step while
  * typing without a request per keystroke.
  */
-export default function SearchPageInput({ initialQuery, type }: { initialQuery: string; type: ResultType }) {
+export default function SearchPageInput({ initialQuery, type, counts }: { initialQuery: string; type: ResultType; counts: SearchCounts }) {
   const router = useRouter();
   const [value, setValue] = useState(initialQuery);
 
@@ -58,7 +58,7 @@ export default function SearchPageInput({ initialQuery, type }: { initialQuery: 
       />
       <button className="search-submit" type="submit">Search</button>
     </form>
-    <SearchTypeFilters selected={type} onSelect={next => submit(value, next)} />
+    <SearchTypeFilters selected={type} counts={initialQuery && initialQuery === value.trim() ? counts : undefined} onSelect={next => submit(value, next)} />
   </>
   );
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
 
-import { searchHref, SEARCH_KIND, type ResultType } from "@/lib/search-types";
+import { searchHref, type ResultType } from "@/lib/search-types";
 
 /**
  * Site-wide search: a header trigger plus a command-palette dialog. Opens on
@@ -80,12 +80,14 @@ function Palette({ onClose }: { onClose: () => void }) {
     return () => { mounted = false; };
   }, []);
 
-  const results = useMemo(
+  const matches = useMemo(
     () => search && search !== "unavailable"
-      ? search.searchRecords(query, search.SEARCH_INDEX, { limit: 24, kind: SEARCH_KIND[type] })
-      : [],
+      ? search.searchWithCounts(query, type, 24)
+      : undefined,
     [query, search, type],
   );
+
+  const results = matches?.results;
 
   function changeQuery(value: string) {
     setQuery(value);
@@ -123,13 +125,13 @@ function Palette({ onClose }: { onClose: () => void }) {
       if (e.nativeEvent.isComposing) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setActive((i) => Math.min(i + 1, Math.max(results.length - 1, 0)));
+        setActive((i) => Math.min(i + 1, Math.max((results?.length ?? 0) - 1, 0)));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActive((i) => Math.max(i - 1, 0));
       } else if (e.key === "Enter") {
         e.preventDefault();
-        const hit = results[active];
+        const hit = results?.[active];
         if (hit) go(hit.href);
         else if (query.trim()) go(searchHref(query, type));
       }
@@ -177,7 +179,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="mx-4 mb-3 sm:mx-5">
-          <SearchTypeFilters selected={type} onSelect={next => {
+          <SearchTypeFilters selected={type} counts={q ? matches?.counts : undefined} onSelect={next => {
             setType(next);
             setActive(0);
             listRef.current?.scrollTo({ top: 0 });
@@ -201,13 +203,13 @@ function Palette({ onClose }: { onClose: () => void }) {
               ? "Quick search is unavailable. Open the full results below."
               : "Loading search results…"}
           </p>
-        ) : results.length === 0 ? (
+        ) : (results?.length ?? 0) === 0 ? (
           <p role="status" className="overflow-y-auto wrap-break-word border-t border-ink/10 px-4 py-5 text-sm text-secondary sm:px-5">
             No matches for “{q}”. Try a shorter term or a different spelling.
           </p>
         ) : (
           <ul ref={listRef} className="min-h-0 divide-y divide-ink/10 overflow-y-auto overscroll-contain border-t border-ink/10">
-            {results.map((result, index) => (
+            {results?.map((result, index) => (
               <li key={result.id} data-index={index}>
                 <button
                   type="button"
@@ -224,7 +226,7 @@ function Palette({ onClose }: { onClose: () => void }) {
 
         {q !== "" && (
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-4 py-3 text-sm sm:px-5">
-            {results.length > 0 && (
+            {(results?.length ?? 0) > 0 && (
               <span className="hidden text-secondary sm:inline">↑ ↓ Navigate · Enter to open</span>
             )}
             <Link href={searchHref(q, type)} onClick={close} className="font-semibold text-accent hover:underline">

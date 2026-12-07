@@ -1,6 +1,6 @@
 import type { SearchKind, SearchRecord } from "@/lib/search";
 
-import { SEARCH_TYPES, type ResultType } from "@/lib/search-types";
+import { SEARCH_TYPES, type ResultType, type SearchCounts } from "@/lib/search-types";
 
 const KIND_LABEL: Record<SearchKind, string> = {
   Hormone: "Molecule",
@@ -51,14 +51,17 @@ export function SearchResult({ result, query, compact = false }: { result: Searc
   );
 }
 
-export function SearchTypeFilters({ selected, onSelect }: {
+export function SearchTypeFilters({ selected, counts, onSelect }: {
   selected: ResultType;
+  counts?: SearchCounts;
   onSelect: (type: ResultType) => void;
 }) {
   return <div role="group" aria-label="Result type" className="search-types">
     {(Object.keys(SEARCH_TYPES) as ResultType[]).map(type => (
-      <button key={type} type="button" aria-pressed={selected === type} onClick={() => onSelect(type)}>
-        {SEARCH_TYPES[type]}
+      <button key={type} type="button" aria-label={SEARCH_TYPES[type]}
+        title={counts ? `${counts[type]} ${counts[type] === 1 ? "match" : "matches"}` : undefined}
+        aria-pressed={selected === type} onClick={() => onSelect(type)}>
+        {SEARCH_TYPES[type]}{counts && <span className="search-count" aria-hidden="true">{counts[type]}</span>}
       </button>
     ))}
   </div>;

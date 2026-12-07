@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { searchRecords } from "@/lib/search";
+import { searchWithCounts } from "@/lib/search";
 import { SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
-import { resultType, searchHref, SEARCH_KIND } from "@/lib/search-types";
+import { resultType, searchHref } from "@/lib/search-types";
 import SearchPageInput from "@/components/SearchPageInput";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default async function SearchPage({
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = (raw ?? "").trim();
   const type = resultType(params.type);
-  const results = query ? searchRecords(query, undefined, { limit: 50, kind: SEARCH_KIND[type] }) : [];
+  const { results, counts } = searchWithCounts(query, type, 50);
 
   return (
     <>
@@ -38,7 +38,7 @@ export default async function SearchPage({
           </p>
 
           <div className="mt-6">
-            <SearchPageInput initialQuery={query} type={type} />
+            <SearchPageInput initialQuery={query} type={type} counts={counts} />
           </div></header>
 
           {query === "" ? (
@@ -55,7 +55,7 @@ export default async function SearchPage({
           ) : (
             <>
               <p className="mt-7 wrap-break-word text-sm text-secondary" aria-live="polite">
-                {results.length === 50 ? "First 50" : results.length} {results.length === 1 ? "result" : "results"} for “{query}”
+                {counts[type] > results.length ? `First ${results.length} of ${counts[type]}` : results.length} {results.length === 1 ? "result" : "results"} for “{query}”
               </p>
               {results.length === 0 ? (
                 <div className="mt-4 rounded-lg border border-ink/10 bg-panel/40 px-4 py-5 text-sm text-secondary">

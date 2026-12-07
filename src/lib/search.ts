@@ -5,6 +5,7 @@
 // client command palette (SearchDialog) and the server-rendered /search page,
 // so results are identical whether or not JavaScript runs.
 
+import { SEARCH_KIND, type ResultType } from "./search-types";
 import { TOOLS } from "@/lib/tools";
 import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
@@ -231,4 +232,20 @@ export function searchRecords(
   });
 
   return scored.slice(0, limit).map((s) => s.record);
+}
+
+/** Count the complete set of matches before applying the view's result limit. */
+export function searchWithCounts(query: string, type: ResultType, limit: number) {
+  const matches = searchRecords(query, SEARCH_INDEX, { limit: SEARCH_INDEX.length });
+  const totals: Partial<Record<SearchKind, number>> = {};
+  for (const record of matches) totals[record.kind] = (totals[record.kind] ?? 0) + 1;
+  const counts = {
+    all: matches.length,
+    molecule: totals[SEARCH_KIND.molecule] ?? 0,
+    family: totals[SEARCH_KIND.family] ?? 0,
+    article: totals[SEARCH_KIND.article] ?? 0,
+  };
+  const kind = SEARCH_KIND[type];
+  const results = kind ? matches.filter(record => record.kind === kind) : matches;
+  return { counts, results: results.slice(0, limit) };
 }
