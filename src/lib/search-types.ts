@@ -9,12 +9,14 @@ export const SEARCH_TYPES = {
 
 export type ResultType = keyof typeof SEARCH_TYPES;
 
-export const SEARCH_KIND: Record<ResultType, SearchKind | undefined> = {
+export type SearchCounts = Record<ResultType, number>;
+
+export const SEARCH_KIND = {
   all: undefined,
   molecule: "Hormone",
   family: "Family",
   article: "Insight",
-};
+} as const satisfies Record<ResultType, SearchKind | undefined>;
 
 export function resultType(value: string | string[] | undefined): ResultType {
   const type = Array.isArray(value) ? value[0] : value;

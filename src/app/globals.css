@@ -342,3 +342,8 @@ body {
 .search-types button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 650; }
 .search-masthead .search-types button { color: #e1eeea; background: transparent; border-color: #708784; }
 .search-masthead .search-types button[aria-pressed="true"] { background: #dbede6; color: #153431; border-color: #dbede6; }
+.search-count { display: inline-block; margin-inline-start: .35em; padding-inline: .4em; border-radius: .35em; background: color-mix(in srgb, currentColor 12%, transparent); font-variant-numeric: tabular-nums; }
+@media (max-width: 28rem) {
+  .search-types:has(.search-count) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-types:has(.search-count) button { display: flex; align-items: center; justify-content: space-between; }
+}
