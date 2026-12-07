@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { CompareTable } from "@/components/tools/CompareTable";
+import { regulatoryFor } from "@/lib/regulatory";
 import { getHormone } from "@/lib/hormones";
 import { insightsForHormone } from "@/lib/insights";
 import {
@@ -68,6 +69,15 @@ export default async function ComparePairPage({
 
   const faqs = compareFaq(a, b);
   const editorial = comparisonEditorial(a.slug, b.slug);
+  const timelines = [a, b].flatMap(h => {
+    const row = regulatoryFor(h.slug);
+    if (!row) return [];
+    const records = row.approvalRecords ?? (
+      row.status === "approved" && row.source && new URL(row.source.url).hostname.endsWith(".fda.gov")
+        ? [row.source] : []
+    );
+    return records.length ? [{ hormone: h, basis: row.basis, records }] : [];
+  });
   const reverse = comparePairPath(b.slug, a.slug);
   // Deep-dives that treat either molecule — closes the compare ↔ insights loop.
   // Molecule a's pieces first, then b's, deduped; primary-subject order preserved.
@@ -110,6 +120,23 @@ export default async function ComparePairPage({
             Reference values for the native or representative form — educational
             only, not medical or dosing advice.
           </p>
+
+          {timelines.length > 0 && (
+            <details className="reference-card mt-6 max-w-3xl p-4">
+              <summary className="cursor-pointer font-medium">FDA approval history</summary>
+              {timelines.map(({ hormone, basis, records }) => (
+                <section key={hormone.slug} className="mt-4">
+                  <h2 className="font-semibold">{hormone.name}</h2>
+                  <p className="mt-1 text-sm leading-6">{basis}</p>
+                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    {records.map(record => (
+                      <li key={record.url}><a className="text-accent underline" href={record.url}>{record.label}</a></li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </details>
+          )}
 
           {editorial?.id === "bpc-tb" && <BpcTbComparison />}
           {editorial?.id === "sema-tirz" && <SemaTirzComparison />}

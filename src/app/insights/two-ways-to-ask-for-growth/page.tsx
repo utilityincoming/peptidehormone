@@ -52,7 +52,7 @@ const FAQS = [
   },
   {
     q: "Is any growth-hormone secretagogue actually FDA-approved?",
-    a: "One, for one thing. Tesamorelin (Egrifta), a stabilized GHRH analog, is approved to reduce excess visceral abdominal fat in people with HIV-associated lipodystrophy, on the strength of a randomized trial in which 2 mg subcutaneously once daily cut visceral fat about 15% versus a rise on placebo. Egrifta WR is a later formulation labeled at 1.28 mg daily — same active, different product, not an interchangeable milligram. No GHRP and no ghrelin mimetic has an approval for body composition, recovery, or anti-aging; ipamorelin's one completed human efficacy trial (for post-operative ileus) failed, and MK-677 remains investigational. All of these compounds are prohibited in sport by WADA.",
+    a: "Macimorelin is approved as a diagnostic test for adult growth hormone deficiency. For a body-composition indication, FDA approved tesamorelin (Egrifta) in 2010 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy, on the strength of a randomized trial in which 2 mg subcutaneously once daily cut visceral fat about 15% versus a rise on placebo. Egrifta WR is a formulation approved in 2025 and labeled at 1.28 mg daily — same active, different product, not an interchangeable milligram. No GHRP and no ghrelin mimetic has an approval for body composition, recovery, or anti-aging; ipamorelin's one completed human efficacy trial (for post-operative ileus) failed, and MK-677 remains investigational. All of these compounds are prohibited in sport by WADA.",
   },
   {
     q: "What dose of tesamorelin was studied?",
@@ -163,16 +163,17 @@ export default function Article() {
                 activity. Nearly every GHRH drug is that fragment, re-engineered for
                 survival in the blood.{" "}
                 <Link href="/hormones/sermorelin" className={LINK}>Sermorelin</Link>{" "}
-                is GRF(1&ndash;29) essentially unmodified; it was once an approved
-                product (Geref) for diagnosing and treating childhood GH deficiency
-                and was withdrawn from the US market for commercial, not safety,
-                reasons. It works, but it clears in minutes.
+                is GRF(1&ndash;29) essentially unmodified. FDA approved diagnostic Geref in 1990
+                and a separate product for pediatric growth hormone deficiency in 1997. Marketing
+                ended in 2008. The <a href="https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm" className={LINK}>FDA withdrawal determination</a> dates
+                formal withdrawal of both approvals to June 18, 2009. It works, but it clears in minutes.
               </P>
               <P>
                 <Link href="/hormones/tesamorelin" className={LINK}>Tesamorelin</Link>{" "}
                 is the same fragment with a stabilizing group on the N-terminus, and
-                it is the one GHRH analog that carries a real outcome trial and an
-                FDA label. In a randomized study of 412 people with HIV-associated
+                the FDA approved <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505" className={LINK}>Egrifta in 2010</a>
+                to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. The
+                ghrelin receptor agonist <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/205598s000lbl.pdf" className={LINK}>Macrilen</a> has a separate diagnostic indication. In a randomized study of 412 people with HIV-associated
                 abdominal fat accumulation, 2&nbsp;mg of tesamorelin subcutaneously
                 once daily cut visceral adipose tissue by about 15% while placebo
                 rose (
@@ -181,7 +182,7 @@ export default function Article() {
                 </a>
                 ). That is the high-water mark for evidence in this entire family —
                 one molecule, one population, one body-composition endpoint, one
-                reported milligram. Egrifta WR, a later formulation, is labeled at
+                reported milligram. Egrifta WR, a formulation approved in 2025, is labeled at
                 1.28&nbsp;mg once daily (
                 <a href={REF.egriftaWr} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Egrifta WR prescribing information

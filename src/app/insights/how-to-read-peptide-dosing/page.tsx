@@ -37,7 +37,7 @@ const REF = {
 const FAQS = [
   {
     q: "What dose of semaglutide is used for weight loss?",
-    a: "On the Wegovy label, titration starts at 0.25 mg once weekly for four weeks and the usual recommended maintenance dose is 2.4 mg once weekly, with 1.7 mg as an alternative. That is not the Ozempic diabetes label (0.5, 1, or 2 mg) and not the oral tablet. STEP 1 judged 2.4 mg, not the 0.25 mg start. The documented-range box on this site for semaglutide is Wegovy's 1.7–2.4 mg maintenance span.",
+    a: "On the cited Wegovy injection label, titration starts at 0.25 mg once weekly for four weeks and the usual recommended maintenance dose is 2.4 mg once weekly, with 1.7 mg as an alternative. That is not the Ozempic diabetes label (0.5, 1, or 2 mg) and not the oral tablet. STEP 1 judged 2.4 mg, not the 0.25 mg start. The documented-range box on this site for semaglutide is Wegovy's 1.7–2.4 mg maintenance span.",
   },
   {
     q: "Is a trial protocol the same as a safe dose?",
@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Why do documented ranges skip the starting dose?",
-    a: "Because the number people quote from a trial is almost always the maintenance or assigned target, and the number that actually starts in a pen is almost always lower. Wegovy starts at 0.25 mg; Zepbound at 2.5 mg; survodutide's phase 2 spent 20 of 46 weeks escalating; cagrilintide's phase 2 spent up to six of 26. The box reports the published target span. The note carries the start.",
+    a: "Because the number people quote from a trial is almost always the maintenance or assigned target, and the number that actually starts in a pen is almost always lower. Wegovy injection starts at 0.25 mg; Zepbound at 2.5 mg; survodutide's phase 2 spent 20 of 46 weeks escalating; cagrilintide's phase 2 spent up to six of 26. The box reports the published target span. The note carries the start.",
   },
   {
     q: "What went wrong in the compounded semaglutide dosing errors?",
@@ -162,7 +162,7 @@ export default function Article() {
               <DocumentedRange id="semaglutide" />
             </Section>
 
-            <Section title="Same molecule, three products">
+            <Section title="Semaglutide across products and indications">
               <P>
                 Semaglutide is the cleanest demonstration that the milligram is not
                 portable. Injectable Wegovy for chronic weight management titrates from
@@ -174,7 +174,8 @@ export default function Article() {
                 <Link href="/insights/glp-1-in-a-pill" className={LINK}>
                   oral GLP-1 story
                 </Link>
-                . One sequence. Three labeled objects.
+                . The FDA also approved a <a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/218316Orig1s000ltr.pdf" className={LINK}>Wegovy tablet in December 2025</a>.
+                The route and indication identify which label applies.
               </P>
               <P>
                 STEP 1, the trial that turned 2.4 mg into a cultural event, judged
@@ -190,10 +191,10 @@ export default function Article() {
                 <a href={REF.surmount1} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Jastreboff et al., NEJM 2022
                 </a>
-                ); the Zepbound label&rsquo;s recommended maintenance dosages are those
+                ); the 2023 Zepbound weight-management label lists those
                 same three strengths, and 2.5 mg is the start, not the target (
                 <a href={REF.zepbound} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Zepbound prescribing information
+                  Zepbound weight-management prescribing information
                 </a>
                 ).
               </P>

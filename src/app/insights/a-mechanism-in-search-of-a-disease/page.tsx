@@ -42,11 +42,11 @@ const FAQS = [
   },
   {
     q: "What is elamipretide approved for?",
-    a: "For Barth syndrome, a rare inherited disorder. Barth is caused by mutations in the TAZ gene that disrupt cardiolipin remodeling — so it is, at the molecular level, a cardiolipin disease, which is precisely the lipid elamipretide stabilizes. Its broader trials in mitochondrial myopathy and dry age-related macular degeneration did not meet their primary endpoints.",
+    a: "On September 19, 2025, FDA granted accelerated approval to Forzinity (elamipretide) to improve muscle strength in adults and children with Barth syndrome weighing at least 30 kg. Barth is caused by mutations in the TAZ gene that disrupt cardiolipin remodeling — so it is, at the molecular level, a cardiolipin disease, which is precisely the lipid elamipretide stabilizes. Its broader trials in mitochondrial myopathy and dry age-related macular degeneration did not meet their primary endpoints.",
   },
   {
     q: "How strong is the evidence in Barth syndrome?",
-    a: "It is promising but limited and mechanism-weighted. The most cited supportive data is a 168-week open-label extension in ten patients, showing sustained improvement in walking distance and in the cardiolipin ratio — but open-label, without a concurrent placebo group. Barth is rare enough that a large controlled trial is extremely hard to run, so the approval rests heavily on mechanistic fit plus uncontrolled improvement.",
+    a: "FDA based accelerated approval on improved knee extensor strength, an intermediate clinical endpoint. The most cited supportive data is a 168-week open-label extension in ten patients, showing sustained improvement in walking distance and in the cardiolipin ratio — but open-label, without a concurrent placebo group. FDA requires a randomized, placebo-controlled trial to confirm clinical benefit.",
   },
 ];
 
@@ -170,8 +170,7 @@ export default function Article() {
 
             <Section title="And the evidence is the honest part">
               <P>
-                This is where the story earns its keep. The supportive data in Barth is real but
-                <Em> mechanism-weighted</Em>, not trial-weighted. The most-cited result is a
+                One source of supportive evidence in Barth syndrome is a
                 168-week <Em>open-label extension</Em> of the TAZPOWER study in just ten
                 patients: sustained improvement in six-minute walk distance (a cumulative gain of
                 about 96&nbsp;metres), lower fatigue, improving cardiac measures, and a better
@@ -184,19 +183,15 @@ export default function Article() {
                 of people.
               </P>
               <P>
-                That is not a knock; it is the nature of the disease. Barth is rare enough that
-                the large, clean, placebo-controlled trial you would want is nearly impossible to
-                run. So elamipretide reached <Em>approval for Barth syndrome</Em> on an evidence
-                base that is as much about mechanistic fit and uncontrolled improvement as about
-                a decisive controlled win — a legitimate but different bar, and one worth naming
-                plainly rather than rounding up to &ldquo;proven.&rdquo;
+                On September 19, 2025, the FDA granted Forzinity accelerated approval to improve
+                muscle strength in adults and children with Barth syndrome weighing at least 30 kg.
+                The <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>FDA approval letter</a> identifies the
+                improvement in knee extensor strength measured by handheld dynamometry as the
+                intermediate endpoint. A randomized, placebo-controlled trial must confirm clinical benefit.
               </P>
               <Callout label="The shape of the lesson">
-                A mechanism this clean reads like a guarantee, and for a decade it was treated as
-                one. The molecule didn&rsquo;t fail because the biology was wrong — the biology is
-                lovely. It narrowed because efficacy, not elegance, is the test, and it passed
-                that test only where the disease&rsquo;s defect <Em>was</Em> its mechanism. Even
-                there, the evidence is honest about what it is.
+                The molecular target helped explain why researchers studied Barth syndrome.
+                The next test is whether the measured strength gain improves how patients function.
               </Callout>
               <Bullets
                 items={[
@@ -214,7 +209,7 @@ export default function Article() {
                   ],
                   [
                     "The evidence",
-                    "Approval rests largely on a ten-patient open-label extension plus mechanistic fit — promising, uncontrolled, and rare-disease-constrained.",
+                    "Accelerated approval rested on improved knee extensor strength. Clinical benefit requires confirmation.",
                   ],
                 ]}
               />

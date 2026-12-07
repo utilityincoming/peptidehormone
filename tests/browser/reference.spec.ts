@@ -186,3 +186,14 @@ test("reference pages share their canonical URL and page metadata", async ({ pag
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description!);
   }
 });
+
+test("FDA timelines follow the product in either comparison order", async ({ page }) => {
+  for (const pair of ["sermorelin-vs-ipamorelin", "ipamorelin-vs-sermorelin"]) {
+    await page.goto(`/compare/${pair}`);
+    const timeline = page.locator("details").filter({ has: page.getByText("FDA approval history", { exact: true }) });
+    await timeline.locator("summary").click();
+    await expect(timeline).toContainText("June 18, 2009");
+    await expect(timeline.getByRole("link", { name: "Diagnostic product" })).toHaveAttribute("href", /ApplNo=019863$/);
+    await expect(timeline.getByRole("link", { name: "Pediatric treatment product" })).toHaveAttribute("href", /ApplNo=020443$/);
+  }
+});
