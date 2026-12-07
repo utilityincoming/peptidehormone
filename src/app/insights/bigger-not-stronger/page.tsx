@@ -181,8 +181,10 @@ export default function Article() {
               <P>
                 Trapping this family of signals nudges red-blood-cell production, so a
                 close relative of ACE-031 became{" "}
-                <Em>luspatercept</Em> (Reblozyl), approved in 2019 for the anemias of
-                myelodysplastic syndrome and beta-thalassemia. Trapping a slightly
+                <Em>luspatercept</Em> (Reblozyl). The 2019 approval covered anemia in adults
+                with beta-thalassemia requiring regular transfusions. The
+                {' '}<a className={LINK} href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761136orig2lbl.pdf">April 2020 FDA label</a> added anemia
+                in specified myelodysplastic syndromes after failure of an erythropoiesis-stimulating agent. Trapping a slightly
                 different member calms the overgrowth of small blood vessels in the lung,
                 so another became <Em>sotatercept</Em> (Winrevair), approved in 2024 for
                 pulmonary arterial hypertension. The molecules that reached the market were
@@ -398,7 +400,7 @@ function SizeVsFunction() {
 function PlatformFates() {
   const rows: { code: string; where: string; fate: string; won: boolean }[] = [
     { code: "Sotatercept", where: "Pulmonary arterial hypertension", fate: "Approved 2024", won: true },
-    { code: "Luspatercept", where: "Anemia (MDS, β-thalassemia)", fate: "Approved 2019", won: true },
+    { code: "Luspatercept", where: "Anemia indications", fate: "β-thalassemia 2019 · MDS 2020", won: true },
     { code: "ACE-031", where: "Duchenne muscular dystrophy", fate: "Halted — vascular safety", won: false },
     { code: "ACE-083", where: "FSHD (follistatin-based)", fate: "Dropped — no function gain", won: false },
   ];

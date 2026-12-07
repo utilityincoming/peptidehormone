@@ -234,7 +234,8 @@ export default function Article() {
                 <a href={REF.mmpower3} target="_blank" rel="noopener noreferrer" className={LINK}>
                   MMPOWER-3 primary-mitochondrial-myopathy trial
                 </a>
-                , and a first regulatory approval — as elamipretide, for Barth syndrome. If
+                , and <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>FDA accelerated approval in 2025</a>
+                to improve muscle strength in patients with Barth syndrome weighing at least 30 kg. If
                 MOTS-c is the receipt the working muscle prints, SS-31 is closer to a
                 repair crew for power plants that are failing for reasons that have nothing
                 to do with your last workout.

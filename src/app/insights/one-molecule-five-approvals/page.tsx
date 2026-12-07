@@ -34,36 +34,41 @@ const REF = {
 
 // One row per claim. Each was a separate FDA decision resting on a separate
 // trial with a different thing measured.
-const CLAIMS: { claim: string; measured: string; kind: string; example: string }[] = [
+const CLAIMS: { claim: string; measured: string; kind: string; example: string; record: string }[] = [
   {
     claim: "Lowers blood sugar",
     measured: "HbA1c, a blood marker of average glucose",
     kind: "Validated surrogate",
     example: "Ozempic, 2017",
+    record: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/209637s000ltr.pdf",
   },
   {
     claim: "Reduces body weight",
     measured: "Percent change in weight against placebo, over at least a year",
     kind: "Direct measurement",
     example: "Wegovy, 2021 · STEP 1",
+    record: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/215256Orig1s000ltr.pdf",
   },
   {
-    claim: "Prevents heart attack and stroke",
+    claim: "Reduces cardiovascular risk in adults with established cardiovascular disease and overweight or obesity",
     measured: "Counted events: cardiovascular death, heart attack, stroke",
     kind: "Clinical outcome",
     example: "Wegovy, March 2024 · SELECT",
+    record: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215256Orig1s011ltr.pdf",
   },
   {
-    claim: "Slows kidney disease",
+    claim: "Reduces kidney and cardiovascular risks in adults with type 2 diabetes and chronic kidney disease",
     measured: "Counted events: kidney failure, steep loss of function, death",
     kind: "Clinical outcome",
     example: "Ozempic, January 2025 · FLOW",
+    record: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/209637Orig1s025ltr.pdf",
   },
   {
-    claim: "Treats fatty-liver inflammation (MASH)",
+    claim: "Treats noncirrhotic MASH in adults with moderate to advanced fibrosis",
     measured: "Liver biopsy findings",
     kind: "Surrogate, accelerated approval",
     example: "Wegovy, August 2025 · ESSENCE",
+    record: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215256Orig1s024ltr.pdf",
   },
 ];
 
@@ -127,8 +132,8 @@ export default function Article() {
             <Section title="An approval is for a claim, not a molecule">
               <P>
                 <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link> was
-                approved in 2017. It was approved again in 2021, again in 2024, and twice
-                more in 2025, to count only five of its approvals. The molecule did not change between those dates. What
+                first approved in the United States as Ozempic injection for type 2 diabetes in 2017.
+                The table follows five selected decisions for injectable Ozempic and Wegovy. The molecule did not change between those dates. What
                 changed each time was a sentence on the label: a new thing the
                 manufacturer was allowed to say the drug does.
               </P>
@@ -292,7 +297,7 @@ export default function Article() {
                 ).
               </P>
               <P>
-                Semaglutide&rsquo;s fifth approval is of this kind. In August 2025
+                The fifth example in the table is an accelerated approval. In August 2025
                 Wegovy was cleared for MASH, a form of fatty-liver disease with
                 inflammation and scarring, on the basis of liver biopsies: more people
                 on the drug saw the inflammation resolve without the scarring getting
@@ -300,7 +305,7 @@ export default function Article() {
                 to have less cirrhosis and liver failure is what the continuing part of
                 the trial has to show. The same pathway is how{" "}
                 <Link href="/hormones/ss-31" className={LINK}>elamipretide</Link> reached
-                its first approval.
+                its <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>2025 muscle-strength indication in Barth syndrome</a>.
               </P>
               <P>
                 An accelerated approval is a real approval. The drug can be prescribed
@@ -411,7 +416,7 @@ function ClaimTable() {
               <th scope="row" className="py-2.5 pr-4 font-semibold text-ink">{c.claim}</th>
               <td className="py-2.5 pr-4 text-ink/70">{c.measured}</td>
               <td className="py-2.5 pr-4 text-ink/70">{c.kind}</td>
-              <td className="py-2.5 font-mono text-[12.5px] text-ink/60">{c.example}</td>
+              <td className="py-2.5 font-mono text-[12.5px] text-ink/60"><a className={LINK} href={c.record}>{c.example}</a></td>
             </tr>
           ))}
         </tbody>

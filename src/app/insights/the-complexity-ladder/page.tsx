@@ -27,7 +27,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is any myostatin- or activin-pathway drug FDA-approved?",
-    a: "Yes — three. Sotatercept (Merck's Winrevair), an ActRII ligand trap that dampens activin signaling, was approved in 2024 for pulmonary arterial hypertension; it was the first approved member of the axis. Apitegromab (Scholar Rock's Isembyld) followed in September 2026 for spinal muscular atrophy. Garetosmab (Regeneron's Pasatru, filed for fibrodysplasia ossificans progressiva) now carries a US label too. Still investigational: trevogrumab (Regeneron, in Phase 2 as a lean-mass-preserving add-on to GLP-1 agonists) and bimagrumab (a Lilly obesity asset). All are complex recombinant biologics, not synthetic peptides.",
+    a: "Yes. Sotatercept (Merck's Winrevair), an ActRII ligand trap that dampens activin signaling, was approved in 2024 for pulmonary arterial hypertension; an earlier ActRIIB ligand trap, luspatercept, was approved for beta-thalassemia anemia in 2019. Apitegromab (Scholar Rock's Isembyld) followed in September 2026 for spinal muscular atrophy. Garetosmab (Regeneron's Pasatru, filed for fibrodysplasia ossificans progressiva) now carries a US label too. Still investigational: trevogrumab (Regeneron, in Phase 2 as a lean-mass-preserving add-on to GLP-1 agonists) and bimagrumab (a Lilly obesity asset). All are complex recombinant biologics, not synthetic peptides.",
   },
   {
     q: "What is the difference between a peptide and a peptide-hormone antibody?",
@@ -232,8 +232,9 @@ export default function Article() {
                 ossificans progressiva and now labelled in the US as Pasatru) and bimagrumab (a Lilly obesity asset that blocks the ActRII
                 receptor itself — mechanistically distinct from the ligand-neutralizers, inhibiting
                 myostatin and activin signaling at once). <Em>Fc-fusion ligand traps</Em>: sotatercept
-                (Winrevair, Merck), the first approved, marketed member of the axis, cleared in
-                2024 for pulmonary arterial hypertension. Every antibody here is a roughly 150 kDa,
+                (Winrevair, Merck) was <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761363" className={LINK}>approved in 2024 for pulmonary arterial hypertension</a>.
+                Another ligand trap, <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761136orig2lbl.pdf" className={LINK}>luspatercept</a>,
+                had received approval for beta-thalassemia anemia in 2019. Every antibody here is a roughly 150 kDa,
                 multi-chain, disulfide-linked, glycosylated recombinant protein — categorically
                 outside synthesis and outside cheap self-verification.
               </P>
