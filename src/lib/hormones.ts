@@ -6,7 +6,7 @@
 import type { ReceptorProfile } from "./receptor-actions";
 import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
 import { aliasFaq } from "@/lib/aliases";
-import { regulatoryFaq } from "@/lib/regulatory";
+import { FORZINITY_FDA_APPROVAL_DATE, regulatoryFaq } from "@/lib/regulatory";
 
 export interface Hormone {
   slug: string;
@@ -2096,7 +2096,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     mechanism:
       "SS-31 concentrates in the inner mitochondrial membrane and binds cardiolipin, helping preserve cristae structure and electron-transport efficiency while reducing reactive oxygen species. Because it protects mitochondrial energetics rather than acting on a surface receptor, it is studied wherever mitochondrial dysfunction is central — cardiomyopathy, mitochondrial myopathy, and neurodegeneration.",
     facts: [
-      "As elamipretide, it received its first regulatory approval in 2026 — for the rare mitochondrial disease Barth syndrome — after roughly a decade of clinical development.",
+      `After roughly a decade of clinical development, elamipretide received FDA accelerated approval as Forzinity on ${FORZINITY_FDA_APPROVAL_DATE} for muscle strength in patients with Barth syndrome weighing at least 30 kg.`,
       "Its molecular target is cardiolipin, a lipid unique to the inner mitochondrial membrane, rather than a classical receptor.",
       "It is sold in the research-peptide market as 'SS-31', though the underlying molecule now also exists in an approved, trial-backed form.",
     ],

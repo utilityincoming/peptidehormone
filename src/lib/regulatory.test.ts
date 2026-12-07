@@ -49,9 +49,17 @@ describe("regulatory table", () => {
     for (const [slug, row] of Object.entries(REGULATORY)) {
       if (!["approved", "investigational", "restricted"].includes(row.status)) continue;
       assert.ok(row.source, `${slug}: no source`);
-      assert.match(row.source.url, /^https:\/\/(dailymed\.nlm\.nih\.gov|clinicaltrials\.gov|www\.fda\.gov)\//, slug);
+      assert.match(row.source.url, /^https:\/\/(dailymed\.nlm\.nih\.gov|clinicaltrials\.gov|www\.fda\.gov|www\.accessdata\.fda\.gov)\//, slug);
       assert.ok(row.source.label.length > 5, slug);
     }
+  });
+
+  it("reports the original FDA approval date in both SS-31 records", () => {
+    const date = "September 19, 2025";
+    assert.ok(getHormone("ss-31")?.facts.some(note => note.includes(date)));
+    const row = regulatoryFor("ss-31");
+    assert.ok(row?.basis.includes(date));
+    assert.match(row.source?.url ?? "", /215244Orig1s000Approv\.pdf$/);
   });
 
   it("answers the FAQ with the row's own check month", () => {
