@@ -40,6 +40,7 @@ async function audit(path) {
   try {
     const response = await page.goto(origin + path, { waitUntil: "load" });
     if (response.status() !== 200) throw Error("HTTP " + response.status());
+    if (path === "/research") await page.locator('[data-agent-state="idle"]').waitFor();
     await page.evaluate(() => document.fonts.ready);
     const shot = await page.screenshot({
       path: target + "/" + file,
@@ -62,6 +63,7 @@ async function audit(path) {
           await writeFile(target + "/diff-" + file, PNG.sync.write(diff));
       }
     }
+    if (reference && row.image !== 0) console.error(path, "changed viewport pixels:", row.image);
     if (!process.env.UX_CAPTURE_ONLY) {
       await page.addScriptTag({ content: axe.source });
       const failures = await page.evaluate(async () =>

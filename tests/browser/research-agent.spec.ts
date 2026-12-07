@@ -14,9 +14,11 @@ test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local h
     { grounding: "records", content: `See [unmatched study](${url}).`, citesRecord: false, citations: [{ url, tier: null, resolved: false }], weakest: null },
   ];
   await page.route("**/api/chat", route => route.fulfill({ json: answers.shift() }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/research");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "idle");
+  await expect(page.getByRole("heading", { name: "Research agent", exact: true })).toBeInViewport();
   await ask(page, "Search for fixture");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "no-grounding");
   await expect(page.getByText("PubMed · fixture · empty")).toBeVisible();
@@ -40,6 +42,7 @@ test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local h
   await page.goto("/research");
   await expect(page.getByText("Check another reference", {exact:true})).toBeVisible();
   await page.getByRole("button", { name: "Clear transcript" }).click();
+  await expect(page.getByRole("heading", { name: "Research agent", exact: true })).toBeInViewport();
   await page.reload();
   await expect(agent(page)).toHaveAttribute("data-agent-state", "idle");
   await expect(page.getByText("Check another reference")).toHaveCount(0);
