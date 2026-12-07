@@ -38,6 +38,13 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4600334/#Tab1",
     },
   },
+  "adiponectin": {
+    CDH13: {
+      value: "Apparent Kd 1.0 nM",
+      assay: "Surface plasmon resonance with captured mouse T-cadherin–Fc and purified multimeric adiponectin. Concentrations are expressed in trimer equivalents (Fig. 4D).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5427265/",
+    },
+  },
   "alpha-msh": {
     MC3R: {
       value: "IC50 30 nM",
@@ -588,6 +595,18 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
       value: "IC50 0.069 nM",
       assay: "Labeled ligand displacement at recombinant human GHRHR in BHK cells",
       url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/022505Orig1s000PharmR.pdf#page=22",
+    },
+  },
+  "thymosin-beta-4": {
+    VSIG4: {
+      value: "Kd 3.56 µM",
+      assay: "Full-length thymosin β4 binding to immobilized VSIG4 by surface plasmon resonance, fitted with a 1:1 Langmuir model (Fig. 9g).",
+      url: "https://pubmed.ncbi.nlm.nih.gov/41467542/",
+    },
+    IL22RA2: {
+      value: "Kd 9.69 µM",
+      assay: "Full-length thymosin β4 binding to immobilized soluble IL-22Rα2 by surface plasmon resonance, fitted with a 1:1 Langmuir model (Fig. 9g).",
+      url: "https://pubmed.ncbi.nlm.nih.gov/41467542/",
     },
   },
   "tirzepatide": {

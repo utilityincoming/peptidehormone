@@ -14,10 +14,11 @@ export const RECEPTORS = {
   NPY2R: "Y2 receptor", CCK1R: "CCK1 receptor", CCK2R: "CCK2 receptor",
   SCTR: "Secretin receptor", MLNR: "Motilin receptor", LHCGR: "LH / hCG receptor",
   FSHR: "FSH receptor", KISS1R: "Kisspeptin receptor", LEPR: "Leptin receptor",
-  ADIPOR1: "AdipoR1", ADIPOR2: "AdipoR2", PTH1R: "PTH1 receptor",
+  ADIPOR1: "AdipoR1", ADIPOR2: "AdipoR2", CDH13: "T-cadherin (CDH13)", PTH1R: "PTH1 receptor",
   NPR1: "Natriuretic peptide receptor A", NPR2: "Natriuretic peptide receptor B", NPR3: "Natriuretic peptide receptor C",
   APLNR: "Apelin receptor (APJ)", ACVR2A: "Activin type IIA receptor", ACVR2B: "Activin type IIB receptor",
   HN_COMPLEX: "CNTFRα–WSX-1–gp130 complex",
+  VSIG4: "VSIG4 complement receptor", IL22RA2: "IL-22 binding protein (soluble IL-22Rα2)",
   IRR: "EPOR–CD131 heteroreceptor",
 } as const;
 
