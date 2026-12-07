@@ -1,10 +1,11 @@
+import { ProfilePlateImage } from "./ProfilePlateImage";
 import data from "@/lib/structures/oxytocin-signal.json";
 import styles from "./sequence-signal.module.css";
 
 const peptidePath = `M${data.peptide.map(([x, y]) => `${x},${y}`).join("L")}`;
 const sequence = data.sequence.split("");
 
-export function SequenceSignalHero() {
+export function SequenceSignalHero({ compactPayload = false }: { compactPayload?: boolean }) {
   return (
     <figure className={`scientific-frame ${styles.plate}`}>
       <div className={styles.sequence}>
@@ -19,7 +20,8 @@ export function SequenceSignalHero() {
         <p className={styles.chemistry}>Cys1–Cys6 disulfide <span>Gly9–NH₂</span></p>
       </div>
 
-      <OxytocinSignalDiagram />
+      {compactPayload ? <ProfilePlateImage id="7RYC" width={480} height={176}
+        alt="The receptor-bound oxytocin fold enlarged at left, and oxytocin bound to OXTR across a schematic membrane with Gq signaling at right. Backbone traces from PDB 7RYC." /> : <OxytocinSignalDiagram />}
 
       <figcaption className="figure-caption">
         <p>Backbone traces from <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC</a>. Membrane and signaling are schematic.</p>

@@ -1,3 +1,4 @@
+import { ProfilePlateImage } from "./ProfilePlateImage";
 import figure from "@/lib/structures/retatrutide-receptors.json";
 
 /* ── Structure hero ──────────────────────────────────────────────────────────
@@ -18,7 +19,7 @@ function peptidePath(points: number[][]): string {
   return `M${points.map((p) => `${p[0]} ${p[1]}`).join("L")}`;
 }
 
-export function StructureHero() {
+export function StructureHero({ compactPayload = false }: { compactPayload?: boolean }) {
   const { width, height, structures } = figure;
   const paper = structures[0];
   const counts = structures.map((s) => s.peptideResiduesModelled);
@@ -33,7 +34,8 @@ export function StructureHero() {
           const nTerm = s.peptide[0];
           return (
             <div key={s.id} className="group/structure flex min-w-0 flex-col">
-              <svg
+              {compactPayload ? <ProfilePlateImage id={s.id} width={width} height={height}
+                alt={`Retatrutide inserted into the ${s.receptor} binding pocket, from PDB entry ${s.id}.`} /> : <svg
                 viewBox={`0 0 ${width} ${height}`}
                 className="w-full rounded-md bg-surface transition-colors group-hover/structure:bg-panel group-focus-within/structure:bg-panel motion-reduce:transition-none"
                 role="img"
@@ -78,7 +80,7 @@ export function StructureHero() {
                 />
                 <circle cx={nTerm[0]} cy={nTerm[1]} r="6.5" fill="var(--ink)" />
                 <circle cx={nTerm[0]} cy={nTerm[1]} r="3" fill="var(--figure-analog)" />
-              </svg>
+              </svg>}
               <p className="mt-2 text-center font-display text-sm font-semibold sm:text-base">
                 <span className="sm:hidden">{s.short}</span>
                 <span className="hidden sm:inline">{s.receptor}</span>
