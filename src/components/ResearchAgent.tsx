@@ -31,7 +31,7 @@ const SUGGESTIONS = [
   "What can a receptor-binding experiment tell us, and what takes a human study to answer?",
 ];
 
-export default function ResearchAgent() {
+export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }) {
   const searchParams = useSearchParams();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -140,6 +140,19 @@ export default function ResearchAgent() {
     setStatus((s) => (s ? { ...s, pass: true, remaining: null } : s));
   }
 
+  const markdown = {
+    ...MD,
+    a: (props: ComponentProps<"a">) => {
+      const href = props.href ?? "";
+      const origin = "https://peptidehormone.com";
+      const url = URL.canParse(href, origin) ? new URL(href, origin) : null;
+      if (url && vendorHosts.some(host => url.hostname === host || url.hostname.endsWith("." + host))) {
+        return <>{props.children}</>;
+      }
+      return MD.a(props);
+    },
+  };
+
   return (
     <div className="flex h-[calc(100vh-4rem)] flex-col">
       {/* Transcript */}
@@ -189,7 +202,7 @@ export default function ResearchAgent() {
                   </div>
                 ) : (
                   <div key={i} className="prose-agent text-[15px] leading-7 text-ink/80">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown}>
                       {m.content}
                     </ReactMarkdown>
                     {m.sourceNote && <p className="figure-note mt-3">{m.sourceNote}</p>}
@@ -248,14 +261,6 @@ export default function ResearchAgent() {
         {metered && status && typeof status.remaining === "number" && (
           <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-ink/40">
             {status.remaining} of {status.limit} free questions left today
-            {status.checkoutUrl && (
-              <>
-                {" · "}
-                <a href={status.checkoutUrl} className="text-accent/80 hover:underline">
-                  Get a Research Pass
-                </a>
-              </>
-            )}
           </p>
         )}
         {status?.enabled && status.pass && (

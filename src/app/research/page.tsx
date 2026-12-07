@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site";
+import { VENDORS } from "@/lib/affiliate";
 import ResearchAgent from "@/components/ResearchAgent";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function ResearchPage() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
         <Suspense fallback={<p role="status" className="p-6 text-secondary">Loading research agent…</p>}>
-          <ResearchAgent />
+          <ResearchAgent vendorHosts={VENDORS.map(v => new URL(v.base).hostname.replace(/^www\./, ""))} />
         </Suspense>
       </main>
     </>
