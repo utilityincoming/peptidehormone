@@ -17,7 +17,7 @@ interface Note {
 // comes from the same product map as the availability index.
 const notes: Partial<Record<string, Note>> = {
   "bpc-157": {
-    bridge: "Thirty people enter the human record without a single placebo comparison.",
+    bridge: "The published reports come from one clinic and concern different conditions, so their outcomes cannot be pooled.",
     gap: "The controlled trial is due in 2027, and the question a lot report can settle now is identity.",
     check: "Match the lot number to the identity result for the fifteen-residue gastric fragment.",
     anchor: REPORT,

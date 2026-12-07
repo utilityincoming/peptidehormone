@@ -138,8 +138,12 @@ export default function Home() {
               <h1 id="atlas-title" className={styles.title}>
                 Nine amino acids can make a uterus contract.
               </h1>
+              <figure className="mt-4 flex items-center gap-3">
+                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="120px" className="w-24 rounded-md sm:w-32" />
+                <figcaption className="text-xs text-secondary">Oxytocin bound to its receptor · PDB 7RYC</figcaption>
+              </figure>
               <p className="mt-4 max-w-xl text-lg leading-7 text-secondary">
-                Oxytocin carries that instruction. For a peptide drug, the next question is how long the signal lasts.
+                Oxytocin acts in brief pulses during labor, while incretin drugs for diabetes extend a meal signal across days.
               </p>
             </div>
             <div className="order-3 lg:col-start-1 lg:row-start-2 lg:self-start">
@@ -164,6 +168,8 @@ export default function Home() {
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
                 <Link href="/catalog" className="hover:underline">Browse all molecules <span aria-hidden>→</span></Link>
                 <a href="#families" className="hover:underline">Browse signaling families <span aria-hidden>↓</span></a>
+                <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
+                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
               </div>
               <p className="mt-4 text-sm text-secondary">
                 New to the subject?{" "}
@@ -174,33 +180,11 @@ export default function Home() {
             </div>
 
             <div className="order-2 min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-2xl font-semibold">Extending the half-life of a peptide</h2>
+              <h2 className="font-display text-2xl font-semibold">An incretin can last minutes or days</h2>
               <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 clears in minutes. Semaglutide lasts about a week.
                 Compare how much of one modeled dose remains over two weeks, from native GLP-1 to investigational retatrutide.</p>
               <HeroTimeline series={series} />
             </div>
-          </Container>
-        </section>
-
-        <section className="border-b border-ink/10 bg-panel/30" aria-labelledby="explore-peptide-science">
-          <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center">
-            <div className="grow">
-              <h2 id="explore-peptide-science" className="font-display text-2xl font-semibold sm:text-3xl">
-                See what a small molecule can do
-              </h2>
-              <p className="mt-3 max-w-xl leading-7 text-secondary">
-                A short chain of amino acids can carry a signal across the body. Follow that
-                signal from the receptor to the experiments that reveal what it does.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent">
-                <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
-                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
-              </div>
-            </div>
-            <figure className="max-w-xs shrink-0 overflow-hidden rounded-lg sm:w-1/3">
-              <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin and the atoms lining its receptor pocket" width={960} height={640} sizes="320px" />
-              <figcaption className="mt-1 text-xs text-secondary">The binding pocket in detail · PDB 7RYC</figcaption>
-            </figure>
           </Container>
         </section>
 

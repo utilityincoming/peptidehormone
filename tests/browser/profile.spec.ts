@@ -26,3 +26,22 @@ for (const [slug, targets] of [
     await expect(page).toHaveURL(new RegExp(`/tools/compare\\?ids=${slug}$`));
   });
 }
+
+test("research outlooks link named trials and distinguish readout estimates from unknown dates", async ({ page }) => {
+  const outlook = page.getByRole("region", { name: "Where this is going" });
+  const readout = outlook.locator("dt", { hasText: "Next expected readout" }).locator("+ dd");
+  await page.goto("/hormones/retatrutide");
+  for (const [name, id] of [["TRIUMPH-1", "NCT05929066"], ["TRIUMPH-2", "NCT05929079"], ["TRANSCEND-T2D-2", "NCT06260722"]]) {
+    await expect(outlook.getByRole("link", { name, exact: true })).toHaveAttribute("href", `https://clinicaltrials.gov/study/${id}`);
+  }
+  await expect(readout).toHaveText("Unknown");
+  await page.goto("/hormones/brenipatide");
+  await expect(readout).toContainText("From 2028 across the program");
+  await expect(outlook.locator('a[href^="https://clinicaltrials.gov/study/"]')).toHaveCount(4);
+  await page.goto("/hormones/bpc-157");
+  await expect(readout).toContainText("February 2027 is estimated primary completion");
+  await page.goto("/hormones/tb-500");
+  await expect(outlook).toContainText("No verified intervention trial");
+  await expect(readout).toHaveText("Unknown");
+  await expect(outlook.locator('a[href^="https://clinicaltrials.gov/study/"]')).toHaveCount(0);
+});

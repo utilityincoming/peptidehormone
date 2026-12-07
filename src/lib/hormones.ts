@@ -14,9 +14,11 @@ export interface Hormone {
   abbr?: string;
   /** Family slug (see lib/families.ts). */
   family: string;
-  /** One-line identity for cards and meta descriptions. */
+  /** Reference identity for metadata and related entries. */
   summary: string;
-  lead?: string;
+  card: string;
+  lead: string;
+  availability?: string;
   /** Structural class. */
   class: string;
   /** Where it is produced. */
@@ -64,7 +66,7 @@ export interface Hormone {
 /** Re-exported for callers that already import the ladder from here. */
 export const EVIDENCE_TIERS = COMPOUND_TIERS;
 
-const BASE: Hormone[] = [
+const BASE: Omit<Hormone, "card" | "lead">[] = [
   // ── Incretins & metabolic ──────────────────────────────────────────────
   {
     slug: "glp-1",
@@ -1629,7 +1631,7 @@ const BASE: Hormone[] = [
     receptor: "No established receptor; proposed effects on angiogenesis and growth-factor pathways",
     receptorActions: "unidentified",
     mechanism:
-      "BPC-157 is a stable synthetic peptide whose sequence comes from a fragment of a gastric protein. Animal studies report effects on angiogenesis, tendon and gut healing, and nitric-oxide pathways, but its mechanism is not well defined and rigorous human clinical evidence is absent. As of October 2026 the published human record is three small uncontrolled reports from one clinic (knee pain, interstitial cystitis, a two-person infusion safety pilot); the first randomized, placebo-controlled trial (NCT07437547, acute hamstring strain) is recruiting with primary completion expected in 2027.",
+      "BPC-157 is a stable synthetic peptide whose sequence comes from a fragment of a gastric protein. Animal studies examine angiogenesis, tendon and gut healing, and nitric-oxide pathways.",
     facts: [
       "The evidence base is predominantly preclinical (rodent); a September 2026 critical review found it too heterogeneous to meta-analyse.",
       "Every published human report (30 people in total) is uncontrolled; no randomized trial has reported, and the first is due in 2027.",
@@ -2441,6 +2443,8 @@ const THREADS: Record<string, string> = {
     "The body's own antagonist to its own brake. Before anyone thought to inhibit myostatin, the physiology had already done it.",
 
   // ── Repair ──
+  "thymosin-alpha-1":
+    "Changing an immune marker and helping someone survive sepsis are different clinical outcomes.",
   "thymosin-beta-4":
     "An actin-binding protein that turns out to matter in healing — a reminder that structural molecules can carry signals too.",
   "ghk-cu":
@@ -2448,7 +2452,7 @@ const THREADS: Record<string, string> = {
   glutathione:
     "The shortest peptide almost every cell makes, and it is not a message at all. It is the spare chemistry the cell keeps on hand for itself.",
   "bpc-157":
-    "Drawn from a gastric protein, with a striking preclinical record and thirty uncontrolled humans — the widest gap between interest and evidence in this catalog, until the first placebo trial reads out.",
+    "Thirty people entered the published human record without a single placebo comparison.",
   "tb-500":
     "A synthetic fragment sold under the name of the protein it came from. The parent biology is genuine; the fragment's own human evidence is not yet there.",
   epitalon:
@@ -2465,88 +2469,354 @@ const THREADS: Record<string, string> = {
     "The peptide that started the search: written in mitochondrial DNA, and the reason anyone thought to look for more.",
 };
 
-// A concrete entry point for cards and monographs. The summary retains the verdict.
-const PROFILE_LEADS: Record<string, string> = {
-  "glp-1": "After a meal, GLP-1 helps pancreatic beta cells release insulin while glucose is elevated.",
-  "gip": "GIP and GLP-1 both signal after a meal, but their actions in fat tissue differ.",
-  "glucagon": "During a fast, glucagon tells the liver to release stored glucose.",
-  "amylin": "Insulin and amylin leave the same pancreatic cells together, but amylin also slows the arrival of the next glucose load.",
-  "insulin": "Muscle and fat respond to insulin by moving glucose transporters to the cell surface.",
-  "semaglutide": "A fatty acid lets semaglutide bind albumin and retain GLP-1 receptor activity on a once-weekly schedule.",
-  "tirzepatide": "Tirzepatide begins with a GIP backbone and reaches a second target, the GLP-1 receptor.",
-  "liraglutide": "Albumin binding extends liraglutide’s GLP-1 signal enough for once-daily dosing.",
-  "exenatide": "Gila monster venom supplied exendin-4, a GLP-1 receptor agonist that resists enzymatic breakdown.",
-  "retatrutide": "A fatty acid anchors this investigational GLP-1 co-agonist to albumin, extending its half-life to roughly six days.",
-  "survodutide": "Survodutide pairs GLP-1 activity with a glucagon signal under study in liver disease.",
-  "brenipatide": "Trials of this long-acting GIP/GLP-1 agonist include alcohol use disorder.",
-  "pramlintide": "Three proline substitutions keep the amylin analog from assembling into fibrils.",
-  "cagrilintide": "Cagrilintide’s fatty acid extends its circulation for once-weekly studies, alone and alongside a GLP-1 agonist.",
-  "eloralintide": "Eloralintide is being studied for weight loss through amylin signaling without direct GLP-1 receptor activation.",
-  "amycretin": "Amycretin carries amylin and GLP-1 activity on one molecule under study in oral and injectable forms.",
-  "maridebart-cafraglutide": "An antibody blocks the GIP receptor while its attached peptides activate the GLP-1 receptor.",
-  "growth-hormone": "Between pulses of growth hormone, somatostatin restrains release from the pituitary.",
-  "igf-1": "Liver-derived IGF-1 carries part of the growth signal and feeds back to limit further growth hormone release.",
-  "igf-2": "Before birth, IGF-2 can drive growth through both IGF-1 and insulin receptors.",
-  "mgf": "Loaded muscle can splice the IGF-1 transcript differently, and the resulting E-peptide remains a preclinical research subject.",
-  "igf-1-lr3": "Two changes to IGF-1 reduce its affinity for binding proteins and make LR3 useful as a laboratory reagent.",
-  "ghrh": "GHRH stimulates the pituitary’s own supply of growth hormone, preserving its pulses.",
-  "ghrelin": "A fatty acid attached to ghrelin enables signaling at the receptor that links hunger and growth hormone release.",
-  "somatostatin": "Somatostatin sets the trough between growth hormone pulses.",
-  "alpha-msh": "The same melanocortin peptide helps regulate pigmentation in skin and appetite in the brain.",
-  "acth": "ACTH and α-MSH share a precursor, but adrenal cells respond to ACTH by making cortisol.",
-  "oxytocin": "A 9-residue chain signals uterine muscle to contract and milk to leave the breast.",
-  "vasopressin": "When blood becomes concentrated, vasopressin signals the kidney to retain water.",
-  "crh": "Adrenal cortisol feeds back to restrain the hypothalamic CRH signal that set its release in motion.",
-  "trh": "Three amino acids suffice to tell the pituitary to release thyroid-stimulating hormone.",
-  "pyy": "Intestinal cells release PYY after a meal, and its processed form signals fullness through the Y2 receptor.",
-  "cck": "Fat and protein entering the gut prompt CCK release, coordinating bile delivery with pancreatic enzymes.",
-  "secretin": "Acid arriving from the stomach triggers secretin release and a flow of bicarbonate from the pancreas.",
-  "motilin": "Between meals, motilin helps start the contractions that clear material through the gut.",
-  "gnrh": "Pulses of GnRH stimulate gonadotropin release, while continuous exposure can suppress it.",
-  "lh": "LH and hCG share a receptor, but an LH surge normally triggers ovulation.",
-  "fsh": "In the ovary FSH supports follicle growth, and in the testis it acts on Sertoli cells.",
-  "kisspeptin": "Kisspeptin acts upstream of GnRH, connecting reproductive timing to pituitary hormone release.",
-  "hcg": "Early in pregnancy, hCG acts at the LH receptor to sustain progesterone production.",
-  "leptin": "Fat cells release leptin in proportion to their stores, giving the brain information about available energy.",
-  "adiponectin": "Fat tissue makes adiponectin, yet its circulating level tends to fall as fat mass rises.",
-  "pth": "A fall in blood calcium prompts the parathyroid glands to release PTH.",
-  "calcitonin": "Calcitonin acts on bone-resorbing cells when circulating calcium rises.",
-  "pthrp": "PTHrP usually acts locally in developing tissue, but secretion by a tumor can raise blood calcium.",
-  "anp": "Stretch an atrium and its muscle cells release a signal for the kidneys to excrete salt.",
-  "bnp": "Pressure on a ventricle can be measured indirectly through the BNP it releases.",
-  "cnp": "At the growth plate, CNP signals through a receptor distinct from those used by ANP and BNP.",
-  "apelin": "Apelin can increase cardiac contraction while blood vessels dilate.",
-  "elabela": "Elabela shares a receptor with apelin despite little resemblance in sequence.",
-  "myostatin": "Loss of functional myostatin reveals how much this signal normally limits muscle growth.",
-  "activin-a": "Activin A shares receptors with myostatin, complicating attempts to block just one muscle-growth signal.",
-  "follistatin": "Follistatin binds activin and myostatin before they reach their receptors.",
-  "thymosin-alpha-1": "In a large phase 3 sepsis trial, thymalfasin did not significantly change 28-day mortality.",
-  "thymosin-beta-4": "Thymosin β4 holds individual actin molecules in reserve for cells that change shape or move.",
-  "ghk-cu": "GHK binds copper, and most evidence for the resulting complex concerns skin rather than systemic effects.",
-  "glutathione": "Cells assemble glutathione enzymatically and use its cysteine to manage oxidation.",
-  "bpc-157": "After three uncontrolled pilots, the hamstring trial due in 2027 measures both MRI injury volume and time back to sport.",
-  "tb-500": "Repair evidence for the TB-500 fragment remains preclinical, and much of the literature concerns full-length thymosin β4.",
-  "leuprolide": "Continuous leuprolide exposure produces an initial hormone surge before the pituitary response subsides.",
-  "goserelin": "A slow-release implant keeps goserelin present long enough to suppress gonadotropin release after the initial flare.",
-  "cetrorelix": "Cetrorelix blocks the GnRH receptor directly, avoiding the initial hormone surge seen with agonists.",
-  "octreotide": "Native somatostatin clears in minutes, whereas octreotide sustains inhibition of growth hormone release.",
-  "lanreotide": "Lanreotide’s depot formulation releases the somatostatin analog over weeks.",
-  "pasireotide": "Pasireotide acts at a wider set of somatostatin receptors than octreotide, including SSTR5.",
-  "tesamorelin": "Tesamorelin was tested for visceral fat reduction in people with HIV-associated lipodystrophy.",
-  "cjc-1295": "The albumin-binding DAC form of CJC-1295 lasts days, while the no-DAC form lasts minutes.",
-  "sermorelin": "GHRH(1-29) retains the part of the native hormone needed to stimulate pituitary growth hormone release.",
-  "ipamorelin": "Ipamorelin stimulates growth hormone release through the ghrelin receptor, a distinct target from GHRH.",
-  "pt-141": "Bremelanotide acts on central melanocortin signaling and is approved for a specific sexual desire disorder in premenopausal women.",
-  "mots-c": "Mitochondrial DNA encodes MOTS-c, whose effects on exercise metabolism have been studied chiefly in animals.",
-  "humanin": "Humanin has shown protective effects in models of cell stress, but its role in people remains uncertain.",
-  "epitalon": "Independent human evidence for epitalon’s longevity claims remains limited.",
-  "selank": "Selank derives from the immune peptide tuftsin, and independent controlled human evidence for its proposed effects is limited.",
-  "ss-31": "SS-31 binds cardiolipin in the inner mitochondrial membrane, an unusual target for a peptide drug.",
-  "aod-9604": "AOD-9604 isolates part of growth hormone associated with fat metabolism, but human weight-loss evidence is weak.",
-  "kpv": "Researchers study the α-MSH fragment KPV in models of intestinal inflammation.",
-  "dsip": "Researchers isolated DSIP from sleeping rabbits, but the sleep effect that gave it its name has been difficult to reproduce.",
-  "semax": "Semax modifies ACTH(4-10) to resist breakdown while dropping the parent hormone’s cortisol-releasing activity.",
-  "ara-290": "Cibinetide was studied for nerve injury in sarcoidosis because it separates a proposed tissue-protective signal from red cell production.",
+// Catalog hooks, sourcing verdicts and monograph openings have separate editorial roles.
+const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability">> = {
+  "glp-1": {
+    card: "The gut hormone behind a class of diabetes drugs.",
+    lead: "After a meal, GLP-1 helps pancreatic beta cells release insulin while glucose is elevated.",
+  },
+  "gip": {
+    card: "After meals, a second incretin joins GLP-1 in stimulating insulin release.",
+    lead: "In the pancreas, GIP contributes to the stronger insulin response seen with oral glucose than with intravenous delivery.",
+  },
+  "glucagon": {
+    card: "Fasting calls on the liver to release glucose.",
+    lead: "During a fast, glucagon tells the liver to release stored glucose.",
+  },
+  "amylin": {
+    card: "Blood sugar rises more slowly when this pancreatic partner accompanies insulin.",
+    lead: "Pancreatic beta cells release amylin alongside insulin, slowing the arrival of glucose from the next meal.",
+  },
+  "insulin": {
+    card: "The pancreatic hormone that lowers blood glucose.",
+    lead: "Muscle and fat respond to insulin by moving glucose transporters to the cell surface.",
+  },
+  "semaglutide": {
+    card: "For diabetes and obesity, a weekly injection built from a short-lived gut hormone.",
+    availability: "Approved formulations treat type 2 diabetes or obesity. Research vials have a separate status.",
+    lead: "Two substitutions and a fatty-diacid chain stretch a two-minute hormone into a weekly drug.",
+  },
+  "tirzepatide": {
+    card: "One drug, three approved uses including obstructive sleep apnea.",
+    availability: "Approved formulations treat type 2 diabetes, obesity and obstructive sleep apnea in defined populations.",
+    lead: "A GIP-based backbone carries a fatty acid that prolongs exposure through albumin binding.",
+  },
+  "liraglutide": {
+    card: "Diabetes and obesity treatment came in a daily injection before weekly options arrived.",
+    lead: "Reversible albumin binding slows clearance enough to support a 24-hour dosing interval.",
+  },
+  "exenatide": {
+    card: "A diabetes drug with an unlikely ancestor in Gila monster venom.",
+    lead: "Its amino acids match only about half of the human incretin template.",
+  },
+  "retatrutide": {
+    card: "Three receptor targets in one investigational obesity drug.",
+    availability: "Investigational obesity and diabetes drug with reported phase 3 outcomes.",
+    lead: "Albumin binding helps extend the circulating half-life to roughly six days.",
+  },
+  "survodutide": {
+    card: "Obesity and liver disease share a candidate in this dual agonist.",
+    availability: "Investigational obesity drug with phase 3 data, also studied in liver disease.",
+    lead: "Clinical studies track changes in body weight alongside cardiovascular safety.",
+  },
+  "brenipatide": {
+    card: "Alcohol use disorder and depression are the targets of its psychiatric trials.",
+    lead: "Trials of this long-acting GIP/GLP-1 agonist include alcohol use disorder.",
+  },
+  "pramlintide": {
+    card: "At mealtimes, this amylin analog supplements insulin therapy.",
+    lead: "Mealtime administration slows gastric emptying and helps control postprandial glucose in people using insulin.",
+  },
+  "cagrilintide": {
+    card: "For weight management, a weekly partner for semaglutide.",
+    availability: "Investigational weight-management peptide studied with semaglutide in phase 3.",
+    lead: "A fatty-acid modification prolongs circulation enough for weekly dosing.",
+  },
+  "eloralintide": {
+    card: "Can an amylin drug deliver weight loss without activating GLP-1 receptors?",
+    lead: "Eloralintide is being studied for weight loss through amylin signaling without direct GLP-1 receptor activation.",
+  },
+  "amycretin": {
+    card: "An obesity candidate that combines two satiety signals in one molecule.",
+    lead: "Scientists are testing whether a tablet can produce sustained weight loss.",
+  },
+  "maridebart-cafraglutide": {
+    card: "An obesity candidate that blocks the receptor tirzepatide stimulates.",
+    lead: "An antibody scaffold prolongs circulation enough for monthly administration in clinical studies.",
+  },
+  "growth-hormone": {
+    card: "The pituitary hormone that supports growth after birth.",
+    lead: "Between pulses of growth hormone, somatostatin restrains release from the pituitary.",
+  },
+  "igf-1": {
+    card: "A growth factor that carries the liver’s answer to the pituitary.",
+    lead: "The liver feeds back to the pituitary through a circulating growth factor.",
+  },
+  "igf-2": {
+    card: "Before birth, this related growth factor takes a leading role.",
+    lead: "During fetal development, IGF2 expression comes almost exclusively from the paternal allele.",
+  },
+  "mgf": {
+    card: "Under load, muscle makes a local variant of a familiar growth factor.",
+    lead: "Loaded muscle can splice the IGF-1 transcript differently, and the resulting E-peptide remains a preclinical research subject.",
+  },
+  "igf-1-lr3": {
+    card: "A laboratory reagent for studying growth in cultured cells.",
+    availability: "Cell-growth laboratory reagent with preclinical evidence and no established therapeutic use.",
+    lead: "Two changes to IGF-1 reduce its affinity for binding proteins and make LR3 useful as a laboratory reagent.",
+  },
+  "ghrh": {
+    card: "Growth hormone release begins with this signal from the hypothalamus.",
+    lead: "GHRH stimulates the pituitary’s own supply of growth hormone, preserving its pulses.",
+  },
+  "ghrelin": {
+    card: "Before a meal, the stomach signals hunger.",
+    lead: "A fatty acid attached to ghrelin enables signaling at the receptor that links hunger and growth hormone release.",
+  },
+  "somatostatin": {
+    card: "The endocrine brake on growth hormone secretion.",
+    lead: "Somatostatin sets the trough between growth hormone pulses.",
+  },
+  "alpha-msh": {
+    card: "Pigmentation and appetite depend in part on the same melanocortin.",
+    lead: "The same melanocortin peptide helps regulate pigmentation in skin and appetite in the brain.",
+  },
+  "acth": {
+    card: "The pituitary signal for adrenal cortisol production.",
+    lead: "Adrenal cells release cortisol when the pituitary sends this fragment of proopiomelanocortin.",
+  },
+  "oxytocin": {
+    card: "Labor and milk release depend on the same nine residues.",
+    availability: "Approved oxytocin products induce labor and help control postpartum bleeding.",
+    lead: "Suckling triggers pulses that contract the cells surrounding milk glands.",
+  },
+  "vasopressin": {
+    card: "The water-conserving hormone released when blood becomes concentrated.",
+    lead: "When blood becomes concentrated, vasopressin signals the kidney to retain water.",
+  },
+  "crh": {
+    card: "Under stress, the hypothalamus sends this instruction to the pituitary.",
+    lead: "Adrenal cortisol feeds back to restrain the hypothalamic command that set its release in motion.",
+  },
+  "trh": {
+    card: "Three residues start the pituitary’s thyroid response.",
+    lead: "Three amino acids suffice to tell the pituitary to release thyroid-stimulating hormone.",
+  },
+  "pyy": {
+    card: "A meal ends, and this intestinal hormone helps signal fullness.",
+    lead: "Intestinal cells release PYY after a meal, and its processed form signals fullness through the Y2 receptor.",
+  },
+  "cck": {
+    card: "After a fatty meal, bile delivery and pancreatic digestion work together.",
+    lead: "Fat and protein entering the gut prompt CCK release, coordinating bile delivery with pancreatic enzymes.",
+  },
+  "secretin": {
+    card: "A digestive hormone that coordinates bicarbonate release.",
+    lead: "Acid arriving from the stomach triggers secretin release and a flow of bicarbonate from the pancreas.",
+  },
+  "motilin": {
+    card: "The fasting gut’s signal to clear its contents.",
+    lead: "Between meals, motilin helps start the contractions that clear material through the gut.",
+  },
+  "gnrh": {
+    card: "Reproductive signaling changes direction when pulses become continuous exposure.",
+    lead: "Pulses of GnRH stimulate gonadotropin release, while continuous exposure can suppress it.",
+  },
+  "lh": {
+    card: "The pituitary hormone whose midcycle surge triggers ovulation.",
+    lead: "The midcycle surge triggers ovulation through a receptor that also responds to hCG.",
+  },
+  "fsh": {
+    card: "The pituitary hormone supporting ovarian follicles and sperm production.",
+    lead: "In the ovary FSH supports follicle growth, and in the testis it acts on Sertoli cells.",
+  },
+  "kisspeptin": {
+    card: "A reproductive signal linking pubertal timing to the hypothalamus.",
+    availability: "Established reproductive signaling hormone under investigation for fertility applications.",
+    lead: "Kisspeptin acts upstream of GnRH, connecting reproductive timing to pituitary hormone release.",
+  },
+  "hcg": {
+    card: "Early pregnancy relies on this placental signal to sustain progesterone.",
+    lead: "Early in pregnancy, hCG acts at the LH receptor to sustain progesterone production.",
+  },
+  "leptin": {
+    card: "An energy-reserve signal sent by fat cells.",
+    lead: "Fat cells release leptin in proportion to their stores, giving the brain information about available energy.",
+  },
+  "adiponectin": {
+    card: "Metabolic health tracks a fat-derived signal that often falls as fat mass rises.",
+    lead: "Adipose tissue produces this hormone, yet circulating levels tend to fall as fat mass rises.",
+  },
+  "pth": {
+    card: "The parathyroid hormone that defends blood calcium.",
+    lead: "A fall in blood calcium prompts the parathyroid glands to release PTH.",
+  },
+  "calcitonin": {
+    card: "When calcium rises, this thyroid hormone slows bone resorption.",
+    lead: "Calcitonin acts on bone-resorbing cells when circulating calcium rises.",
+  },
+  "pthrp": {
+    card: "Bone development uses a local signal that some tumors release systemically.",
+    lead: "PTHrP usually acts locally in developing tissue, but secretion by a tumor can raise blood calcium.",
+  },
+  "anp": {
+    card: "When the atria stretch, the kidneys excrete more sodium.",
+    lead: "Stretching an atrium prompts the kidneys to excrete salt.",
+  },
+  "bnp": {
+    card: "A clinical marker of ventricular stress.",
+    lead: "Pressure on a ventricle can be measured indirectly through the BNP it releases.",
+  },
+  "cnp": {
+    card: "At the growth plate, this natriuretic peptide supports bone lengthening.",
+    lead: "At the growth plate, CNP signals through a receptor distinct from those used by ANP and BNP.",
+  },
+  "apelin": {
+    card: "A cardiovascular peptide linking heart contraction and blood vessel tone.",
+    lead: "Cardiac contraction can increase while arterial resistance falls.",
+  },
+  "elabela": {
+    card: "An embryonic cardiovascular signal sharing apelin’s receptor.",
+    lead: "Processing produces active fragments of about 32, 22 and 11 residues.",
+  },
+  "myostatin": {
+    card: "Remove this constraint on muscle growth and the phenotype is visible.",
+    lead: "Loss of functional myostatin reveals how strongly it normally limits muscle growth.",
+  },
+  "activin-a": {
+    card: "Muscle growth and reproductive signaling intersect in the activin family.",
+    lead: "Shared receptors complicate attempts to block myostatin selectively in muscle.",
+  },
+  "follistatin": {
+    card: "A binding protein that limits activin and myostatin activity.",
+    lead: "Follistatin binds activin and myostatin before they reach their receptors.",
+  },
+  "thymosin-alpha-1": {
+    card: "In sepsis, the largest trial tested whether immune modulation improved survival.",
+    lead: "Synthetic thymalfasin is a defined molecule, distinct from mixtures extracted from thymus tissue.",
+  },
+  "thymosin-beta-4": {
+    card: "A tissue-repair research peptide with a role in cell movement.",
+    availability: "Tissue-repair candidate with human eye-drop trials and no approved US product.",
+    lead: "Thymosin β4 holds individual actin molecules in reserve for cells that change shape or move.",
+  },
+  "ghk-cu": {
+    card: "A copper-binding peptide used in skin care.",
+    availability: "Skin care is the main use. Evidence for systemic repair remains limited.",
+    lead: "GHK binds copper, and most evidence for the resulting complex concerns skin rather than systemic effects.",
+  },
+  "glutathione": {
+    card: "Inside cells, this small antioxidant helps keep oxidation in check.",
+    availability: "Established cellular antioxidant. Its biological role alone cannot establish benefits from an injectable product.",
+    lead: "Cells assemble glutathione enzymatically and use its cysteine to manage oxidation.",
+  },
+  "bpc-157": {
+    card: "A much-discussed repair peptide with little controlled human evidence.",
+    availability: "Repair research spans animal models and three uncontrolled human pilots. A placebo-controlled hamstring study is underway.",
+    lead: "The hamstring study measures recovery in two ways, by MRI injury volume and by time back to sport.",
+  },
+  "tb-500": {
+    card: "A recovery-market fragment often confused with full-length thymosin β4.",
+    lead: "Repair evidence for the TB-500 fragment remains preclinical, and much of the literature concerns full-length thymosin β4.",
+  },
+  "leuprolide": {
+    card: "For hormone suppression, the first response is a surge.",
+    lead: "Continuous leuprolide exposure produces an initial hormone surge before the pituitary response subsides.",
+  },
+  "goserelin": {
+    card: "An implant for suppressing sex hormones in hormone-sensitive disease.",
+    lead: "An implant maintains exposure long enough to suppress gonadotropin secretion after the initial flare.",
+  },
+  "cetrorelix": {
+    card: "During ovarian stimulation, blocking a premature LH surge preserves timing.",
+    lead: "Cetrorelix blocks the GnRH receptor directly, avoiding the initial hormone surge seen with agonists.",
+  },
+  "octreotide": {
+    card: "An acromegaly drug modeled on the body’s own inhibitory hormone.",
+    lead: "Native somatostatin clears in minutes, whereas octreotide sustains inhibition of growth hormone release.",
+  },
+  "lanreotide": {
+    card: "Acromegaly treatment can use a depot that releases drug over weeks.",
+    lead: "Lanreotide’s depot formulation releases the somatostatin analog over weeks.",
+  },
+  "pasireotide": {
+    card: "For Cushing disease, a somatostatin analog with a broader receptor profile.",
+    lead: "Pasireotide acts at a wider set of somatostatin receptors than octreotide, including SSTR5.",
+  },
+  "tesamorelin": {
+    card: "In HIV-associated lipodystrophy, excess abdominal fat is the treatment target.",
+    availability: "Approved for excess abdominal fat in adults with HIV-associated lipodystrophy.",
+    lead: "Tesamorelin was tested for visceral fat reduction in people with HIV-associated lipodystrophy.",
+  },
+  "cjc-1295": {
+    card: "A growth hormone research peptide sold under one name in two distinct forms.",
+    availability: "Growth hormone stimulation has limited human evidence. Check whether the tested material includes DAC.",
+    lead: "Attaching the DAC group extends circulation from minutes to days through albumin binding.",
+  },
+  "sermorelin": {
+    card: "Growth hormone deficiency once had a diagnostic and therapeutic agent in sermorelin.",
+    availability: "Formerly approved for testing pituitary function and treating childhood growth hormone deficiency. The branded product was discontinued.",
+    lead: "The first 29 residues of GHRH suffice to stimulate pituitary growth hormone release.",
+  },
+  "ipamorelin": {
+    card: "A growth hormone secretagogue once studied for bowel recovery after surgery.",
+    availability: "Growth hormone research peptide with mainly preclinical evidence. Human bowel-recovery development was discontinued.",
+    lead: "Ipamorelin stimulates growth hormone release through the ghrelin receptor, a distinct target from GHRH.",
+  },
+  "pt-141": {
+    card: "A treatment for acquired, generalized low sexual desire in premenopausal women.",
+    availability: "Approved bremelanotide treats acquired, generalized hypoactive sexual desire disorder in premenopausal women.",
+    lead: "Bremelanotide acts on central melanocortin signaling and is approved for a specific sexual desire disorder in premenopausal women.",
+  },
+  "mots-c": {
+    card: "An exercise-metabolism candidate encoded inside mitochondria.",
+    availability: "Exercise and metabolic research remains largely preclinical for the native peptide.",
+    lead: "Mitochondrial DNA encodes MOTS-c, whose effects on exercise metabolism have been studied chiefly in animals.",
+  },
+  "humanin": {
+    card: "Cell-survival research traces this peptide to mitochondrial DNA.",
+    lead: "Humanin has shown protective effects in models of cell stress, but its role in people remains uncertain.",
+  },
+  "epitalon": {
+    card: "Longevity claims hinge on human studies with limited independent replication.",
+    availability: "Longevity research peptide with limited independent human evidence.",
+    lead: "A preparation extracted from pineal tissue inspired this synthetic tetrapeptide.",
+  },
+  "selank": {
+    card: "An anxiety drug in Russia with limited independent clinical evidence.",
+    availability: "Used for anxiety in Russia, with limited independent human evidence.",
+    lead: "Selank derives from the immune peptide tuftsin, and independent controlled human evidence for its proposed effects is limited.",
+  },
+  "ss-31": {
+    card: "A Barth syndrome drug with accelerated US approval.",
+    availability: "Barth syndrome is the indication for accelerated FDA approval of elamipretide.",
+    lead: "SS-31 binds cardiolipin in the inner mitochondrial membrane, an unusual target for a peptide drug.",
+  },
+  "aod-9604": {
+    card: "Weight-loss trials put this growth hormone fragment to the test.",
+    availability: "Weight-loss research fragment with weak human efficacy data.",
+    lead: "AOD-9604 isolates part of growth hormone associated with fat metabolism, but human weight-loss evidence is weak.",
+  },
+  "kpv": {
+    card: "Intestinal inflammation research follows three residues from a much larger hormone.",
+    availability: "Intestinal inflammation candidate with evidence from cell and animal models.",
+    lead: "Researchers study the α-MSH fragment KPV in models of intestinal inflammation.",
+  },
+  "dsip": {
+    card: "A sleep-research peptide named for an effect that proved difficult to reproduce.",
+    availability: "Experimental sleep peptide with inconsistent human findings and no established treatment role.",
+    lead: "Researchers isolated DSIP from sleeping rabbits, but the sleep effect that gave it its name has been difficult to reproduce.",
+  },
+  "semax": {
+    card: "A Russian nootropic derived from an adrenal hormone fragment.",
+    availability: "Used as a nootropic in Russia. Independent controlled human evidence is limited.",
+    lead: "Semax modifies ACTH(4-10) to resist breakdown while dropping the parent hormone’s cortisol-releasing activity.",
+  },
+  "ara-290": {
+    card: "In neuropathic pain research, an EPO derivative leaves red cell production behind.",
+    availability: "Investigational neuropathy treatment with completed phase 2 studies in sarcoidosis.",
+    lead: "Neuropathy researchers adapted erythropoietin to study tissue protection without stimulating red cell production.",
+  },
 };
 
 export const HORMONES: Hormone[] = BASE.map((h) => {
@@ -2559,7 +2829,7 @@ export const HORMONES: Hormone[] = BASE.map((h) => {
   return {
     ...nativeDefaults,
     ...h,
-    lead: PROFILE_LEADS[h.slug],
+    ...PROFILE_COPY[h.slug],
     ...(PROPS[h.slug] ?? {}),
     ...(THREADS[h.slug] ? { thread: THREADS[h.slug] } : {}),
   };

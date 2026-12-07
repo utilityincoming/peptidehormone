@@ -65,7 +65,7 @@ export default function CatalogBrowser() {
         (availability === "all" || (availability === "documented") === (value !== "unknown"))
       )) return false;
       if (!q) return true;
-      return Boolean(catalogNameMatch(h, q)) || [h.name, h.abbr ?? "", h.summary, h.class, h.source, h.receptor]
+      return Boolean(catalogNameMatch(h, q)) || [h.name, h.abbr ?? "", h.card, h.summary, h.class, h.source, h.receptor]
         .join(" ")
         .toLowerCase()
         .includes(q);
@@ -203,7 +203,7 @@ export default function CatalogBrowser() {
                     Matched {match.label}{match.note && ` · ${match.note}`}
                   </p>
                 )}
-                <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.lead ?? h.summary}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">{h.card}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
                   {targets.length ? targets.map(id => {
                     const value = documentedAction(h, id);
