@@ -1,0 +1,26 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+export default function PairPicker({ options, pairs, initial }: {
+  options: { slug: string; name: string }[];
+  pairs: [string, string][];
+  initial: [string, string];
+}) {
+  const [left, setLeft] = useState(initial[0]);
+  const [right, setRight] = useState(initial[1]);
+  const pair = pairs.find(p => p.includes(left) && p.includes(right));
+  const href = pair ? `/compare/${pair.join("-vs-")}` : `/tools/compare?ids=${left},${right}`;
+  return <fieldset className="reference-card my-6 grid gap-3 bg-panel/40 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+    <legend className="px-2 font-display text-lg font-semibold">Choose two molecules</legend>
+    {(["First", "Second"] as const).map((label, i) => <label key={label} className="min-w-0 text-sm">
+      {label} molecule
+      <select className="mt-1 block w-full rounded-lg border border-ink/15 bg-surface p-2" value={i ? right : left}
+        onChange={e => i ? setRight(e.target.value) : setLeft(e.target.value)}>
+        {options.map(o => <option key={o.slug} value={o.slug} disabled={o.slug === (i ? left : right)}>{o.name}</option>)}
+      </select>
+    </label>)}
+    <Link href={href} className="rounded-lg border border-accent bg-accent/10 px-4 py-2 text-center text-sm font-semibold text-accent">{pair ? "Open comparison" : "Inspect side by side"}</Link>
+  </fieldset>;
+}

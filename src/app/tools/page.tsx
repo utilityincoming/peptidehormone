@@ -1,3 +1,5 @@
+import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
+import ConcentrationCalculator from "@/components/tools/ConcentrationCalculator";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Do I need an account, and is anything stored?",
-    a: "No account, no sign-up. Every tool runs entirely in your browser; the values you enter are not sent to a server or saved.",
+    a: "No account, no sign-up. Every tool runs entirely in your browser; the calculator settings appear in the URL so you can share or reopen a model.",
   },
   {
     q: "What does the half-life calculator actually model?",
@@ -41,7 +43,7 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export default function ToolsIndex() {
+export default async function ToolsIndex({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <>
       <JsonLd
@@ -70,14 +72,22 @@ export default function ToolsIndex() {
                 analogs, and explore research timelines alongside catalog data.
               </p>
             </div>
-            <p className="max-w-xs border-l border-ink/15 pl-4 text-sm leading-6 text-secondary">
-              Free to use in your browser. No account needed.
-            </p>
+            <nav aria-label="Jump to a tool" className="flex flex-wrap gap-2 text-sm">
+              <a className="reference-card bg-surface px-3 py-2 text-accent" href="#half-life">Half-life model</a>
+              <a className="reference-card bg-surface px-3 py-2 text-accent" href="#concentration">Concentration &amp; units</a>
+              <a className="reference-card bg-surface px-3 py-2 text-accent" href="#research-tools">All research tools</a>
+            </nav>
           </Container>
         </section>
 
         <Container className="py-8 sm:py-10 lg:py-14">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <section className="mb-12 scroll-mt-20" id="half-life">
+            <h2 className="mb-5 font-display text-3xl font-semibold">Accumulation &amp; washout</h2>
+            <CatalogHalfLife searchParams={searchParams} />
+            <Link className="mt-3 inline-block text-accent underline" href="/insights/peptide-half-life-engineering">How peptide half-lives are engineered</Link>
+          </section>
+          <ConcentrationCalculator query={await searchParams} />
+          <ul id="research-tools" className="grid scroll-mt-20 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {TOOLS.map((tool) => (
               <li key={tool.href} className="min-w-0">
                 <Link

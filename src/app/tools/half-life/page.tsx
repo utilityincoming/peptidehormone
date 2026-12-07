@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import HalfLifeCalculator, { type CompoundPreset } from "@/components/tools/HalfLifeCalculator";
+import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
 import { SourcingNote } from "@/components/Sourcing";
 import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
-import { HORMONES, halfLifeForLink } from "@/lib/hormones";
+
 
 const DESCRIPTION =
-  "Model how long a peptide stays bioactive, and how dose frequency vs half-life builds to steady state — accumulation, peak-to-trough swing, time to steady state, and a concentration-over-time chart. Educational only.";
+  "Model how much of a peptide remains over time, and how dose frequency vs half-life builds to steady state — accumulation, peak-to-trough swing, time to steady state, and a concentration-over-time chart. Educational only.";
 
 export const metadata: Metadata = {
   title: "Peptide half-life & dosing calculator",
@@ -29,37 +29,6 @@ export default async function HalfLifePage({
 }: {
   searchParams: Promise<{ t12?: string; unit?: string; interval?: string; dose?: string; t12b?: string; scale?: string }>;
 }) {
-  const { t12, unit, interval, dose, t12b, scale } = await searchParams;
-  const initialHalfLife =
-    t12 && Number.isFinite(parseFloat(t12)) && parseFloat(t12) > 0 ? t12 : undefined;
-  const initialUnit = unit === "min" || unit === "h" || unit === "d" ? unit : undefined;
-
-  // Catalog-driven presets: every compound with a representative half-life,
-  // grouped native → analog → research so the picker mirrors the catalog.
-  const GROUP_LABEL: Record<string, string> = {
-    endogenous: "Native hormones",
-    analog: "Engineered analogs",
-    research: "Research peptides",
-  };
-  const GROUP_ORDER = ["endogenous", "analog", "research"];
-  const compounds: CompoundPreset[] = HORMONES.filter((h) => h.halfLifeMin != null)
-    .slice()
-    .sort((a, b) => {
-      const ga = GROUP_ORDER.indexOf(a.type ?? "endogenous");
-      const gb = GROUP_ORDER.indexOf(b.type ?? "endogenous");
-      if (ga !== gb) return ga - gb;
-      return a.name.localeCompare(b.name);
-    })
-    .map((h) => {
-      const { value, unit: u } = halfLifeForLink(h.halfLifeMin!);
-      return {
-        slug: h.slug,
-        label: h.abbr ? `${h.name} (${h.abbr})` : h.name,
-        value: String(value),
-        unit: u,
-        group: GROUP_LABEL[h.type ?? "endogenous"] ?? "Other",
-      };
-    });
   return (
     <>
       <JsonLd
@@ -67,7 +36,7 @@ export default async function HalfLifePage({
           path: "/tools/half-life",
           name: "Half-life & dosing calculator",
           description:
-            "Model how long a peptide stays bioactive and how dose frequency versus half-life builds to steady state — accumulation, peak-to-trough swing, and a concentration-over-time chart.",
+            "Model how much of a peptide remains over time and how dose frequency versus half-life builds to steady state — accumulation, peak-to-trough swing, and a concentration-over-time chart.",
         })}
       />
       <SiteHeader />
@@ -82,23 +51,13 @@ export default async function HalfLifePage({
             Half-life &amp; dosing calculator
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
-            How long a peptide stays bioactive is governed by its half-life — and
-            how repeated doses build up depends on how the dosing interval compares
-            to that half-life. Enter a half-life and an interval to see how long a
+            Half-life describes how quickly the amount in the body falls. Repeated doses can accumulate when some of the previous dose remains. Enter a half-life and an interval to see how long a
             single dose persists, how much repeated dosing accumulates, and how the
             concentration rises and falls over a schedule.
           </p>
 
           <div className="mt-10">
-          <HalfLifeCalculator
-            initialHalfLife={initialHalfLife}
-            initialLogTime={scale === "log"}
-            initialUnit={initialUnit}
-            initialInterval={interval}
-            initialDose={dose}
-            initialCompare={t12b}
-            compounds={compounds}
-          />
+          <CatalogHalfLife searchParams={searchParams} />
           </div>
 
           <section id="model-assumptions" className="mt-16 max-w-2xl scroll-mt-24">

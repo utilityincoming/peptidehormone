@@ -10,14 +10,14 @@ const REGISTER_GROUPS = [
   ["glp-1", "semaglutide", "liraglutide"],
 ];
 
-export function MolecularComparison({ hormones }: { hormones: Hormone[] }) {
+export function MolecularComparison({ hormones, diffOnly = false }: { hormones: Hormone[]; diffOnly?: boolean }) {
   const reference = hormones[0];
   if (!reference || hormones.length < 2) return null;
   const group = REGISTER_GROUPS.find(slugs => slugs.includes(reference.slug));
   const base = sequenceFor(reference.slug);
   return <figure className="signal-plate compare-plate">
     <figcaption className="sr-only">Receptor profile and sequence differences</figcaption>
-    <ReceptorMatrix hormones={hormones} />
+    <ReceptorMatrix hormones={hormones} diffOnly={diffOnly} />
     <h3 className="sequence-heading">Sequence differences</h3>
     <div className="sequence-grid">
       {hormones.map(h => {

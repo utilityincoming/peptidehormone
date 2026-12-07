@@ -12,14 +12,6 @@ function axisNumber(value: number): string {
   return value > 0 && value < 0.1 ? value.toExponential(1) : AXIS_NUMBER.format(value);
 }
 
-// Illustrative presets — generic, educational ranges, NOT dosing advice.
-const PRESETS: { label: string; halfLife: string; interval: string; unit: Unit }[] = [
-  { label: "Native peptide · t½ ~3 min", halfLife: "3", interval: "60", unit: "min" },
-  { label: "Short-acting · t½ 6 h, daily", halfLife: "6", interval: "24", unit: "h" },
-  { label: "Long-acting · t½ 5 d, weekly", halfLife: "5", interval: "7", unit: "d" },
-  { label: "Long-acting · t½ 5 d, daily", halfLife: "5", interval: "1", unit: "d" },
-];
-
 function num(v: string): number {
   const n = parseFloat(v);
   return Number.isFinite(n) && n > 0 ? n : NaN;
@@ -50,6 +42,8 @@ export type CompoundPreset = {
   value: string;
   unit: Unit;
   group: string;
+  family: string;
+  note: string;
 };
 
 const DEFAULT_INTERVAL: Record<Unit, string> = { min: "60", h: "24", d: "1" };
@@ -61,6 +55,7 @@ export default function HalfLifeCalculator({
   initialInterval,
   initialDose,
   initialCompare,
+  initialCompound,
   compounds = [],
 }: {
   initialLogTime?: boolean;
@@ -69,8 +64,11 @@ export default function HalfLifeCalculator({
   initialInterval?: string;
   initialDose?: string;
   initialCompare?: string;
+  initialCompound?: string;
   compounds?: CompoundPreset[];
 }) {
+  const [slug, setSlug] = useState(initialCompound ?? "");
+  const selected = compounds.find(c => c.slug === slug);
   const [logTime, setLogTime] = useState(initialLogTime);
   const [unit, setUnit] = useState<Unit>(initialUnit ?? "h");
   const [halfLife, setHalfLife] = useState(initialHalfLife ?? "6");
@@ -97,6 +95,8 @@ export default function HalfLifeCalculator({
   const loadCompound = (slug: string) => {
     const c = compounds.find((x) => x.slug === slug);
     if (!c) return;
+    setSlug(c.slug);
+    setCompare("");
     setUnit(c.unit);
     setHalfLife(c.value);
     setInterval(DEFAULT_INTERVAL[c.unit]);
@@ -107,15 +107,17 @@ export default function HalfLifeCalculator({
   const d = num(dose);
 
   useEffect(() => {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ["scale", "t12b", "molecule"]) params.delete(key);
+    if (slug) params.set("molecule", slug);
     params.set("t12", halfLife);
     params.set("unit", unit);
     params.set("interval", interval);
     params.set("dose", dose);
     if (logTime) params.set("scale", "log");
     if (compare.trim()) params.set("t12b", compare.trim());
-    window.history.replaceState(null, "", `?${params.toString()}`);
-  }, [halfLife, unit, interval, dose, compare, logTime]);
+    window.history.replaceState(null, "", `?${params.toString()}${window.location.hash}`);
+  }, [halfLife, unit, interval, dose, compare, logTime, slug]);
   const tau = num(interval);
   const ready = Number.isFinite(t12) && Number.isFinite(tau) && Number.isFinite(d);
 
@@ -142,7 +144,9 @@ export default function HalfLifeCalculator({
   const chart = useMemo(() => {
     if (!ready) return null;
     const nDoses = 8;
-    const T = nDoses * tau;
+    const washout = 5 * Math.max(t12, Number.isFinite(t12b) ? t12b : 0);
+    const lastDose = (nDoses - 1) * tau;
+    const T = lastDose + washout;
     if (!Number.isFinite(T)) return null;
     // The shifted logarithm includes time zero and is invariant to unit changes.
     const project = (u: number) => logTime ? Math.log1p(99 * u) / Math.log(100) : u;
@@ -159,8 +163,8 @@ export default function HalfLifeCalculator({
     for (let j = 0; j < nDoses; j++) {
       for (let i = 0; i <= 64; i++) {
         const fraction = (i / 64) ** 2;
-        const elapsed = fraction * tau;
-        positions.push(project((j + fraction) / nDoses));
+        const elapsed = fraction * (j === nDoses - 1 ? washout : tau);
+        positions.push(project((j * tau + elapsed) / T));
         single.push(d * Math.pow(0.5, (j * tau + elapsed) / t12));
         multi.push(peak * Math.pow(0.5, elapsed / t12));
         compared.push(second ? secondPeak * Math.pow(0.5, elapsed / t12b) : 0);
@@ -177,7 +181,7 @@ export default function HalfLifeCalculator({
     const y = (value: number) => H * (1 - value / upper);
     const toPath = (values: number[]) =>
       values.map((value, i) => `${i === 0 ? "M" : "L"} ${x(positions[i]).toFixed(1)} ${y(value).toFixed(1)}`).join(" ");
-    const doseMarks = Array.from({ length: nDoses }, (_, j) => x(project(j / nDoses)));
+    const doseMarks = Array.from({ length: nDoses }, (_, j) => x(project(j * tau / T)));
     const steadyPeak = Number.isFinite(peakSS) && peakSS <= upper ? y(peakSS) : null;
     return {
       W, H, multiPath: toPath(multi), singlePath: toPath(single),
@@ -196,7 +200,7 @@ export default function HalfLifeCalculator({
           <label className="flex max-w-full flex-col gap-2 text-sm text-ink/55 sm:flex-row sm:items-center">
             <span className="shrink-0">Load from catalog</span>
             <select
-              value=""
+              value={slug}
               onChange={(e) => loadCompound(e.target.value)}
               className="min-w-0 max-w-full rounded-xl border border-ink/15 bg-panel/40 px-3 py-2 text-sm text-ink outline-none focus:border-accent/60"
             >
@@ -222,21 +226,19 @@ export default function HalfLifeCalculator({
 
       {/* Presets */}
       <div className="flex flex-wrap gap-2">
-        {PRESETS.map((p) => (
-          <button
-            key={p.label}
-            type="button"
-            onClick={() => {
-              setUnit(p.unit);
-              setHalfLife(p.halfLife);
-              setInterval(p.interval);
-            }}
-            className="rounded-full border border-ink/12 bg-panel/40 px-3 py-1.5 text-xs text-ink/65 transition-colors hover:border-accent/50 hover:text-ink"
-          >
-            {p.label}
+        {compounds.filter(c => ["semaglutide","tirzepatide","retatrutide","bpc-157","ss-31","oxytocin"].includes(c.slug)).map(c => (
+          <button key={c.slug} type="button" onClick={() => loadCompound(c.slug)} aria-pressed={slug === c.slug}
+            className="rounded-full border border-ink/15 bg-panel/40 px-3 py-2 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:text-accent">
+            {c.label}
           </button>
         ))}
       </div>
+      {selected && <p className="figure-note">
+        Catalog half-life · {selected.value ? selected.note : `Unknown · ${selected.note}`}.{" "}
+        <a className="text-accent underline" href={`/hormones/${selected.slug}`}>Molecule profile</a> ·{" "}
+        <a className="text-accent underline" href={`/families/${selected.family}`}>Family hub</a>
+      </p>}
+
 
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Inputs */}
@@ -248,7 +250,12 @@ export default function HalfLifeCalculator({
                 <button
                   key={u}
                   type="button"
-                  onClick={() => setUnit(u)}
+                  aria-pressed={unit === u}
+                  onClick={() => {
+                    const minutes = { min: 1, h: 60, d: 1440 };
+                    const convert = (v: string) => v ? String(Number((Number(v) * minutes[unit] / minutes[u]).toPrecision(12))) : "";
+                    setHalfLife(convert(halfLife)); setCompare(convert(compare)); setInterval(convert(interval)); setUnit(u);
+                  }}
                   className={`flex-1 px-3 py-2 text-sm transition-colors ${
                     unit === u ? "bg-accent/20 text-accent" : "bg-panel/40 text-ink/50 hover:text-ink/80"
                   }`}
@@ -258,10 +265,16 @@ export default function HalfLifeCalculator({
               ))}
             </div>
           </div>
-          <NumberField label={`Half-life (t½), in ${UNIT_LABEL[unit]}`} value={halfLife} onChange={setHalfLife} />
+          <NumberField label={`Half-life (t½), in ${UNIT_LABEL[unit]}`} value={halfLife} onChange={value => { setSlug(""); setHalfLife(value); }} />
           <NumberField label={`Second half-life to overlay, in ${UNIT_LABEL[unit]} (optional)`} value={compare} onChange={setCompare} />
           <NumberField label="Dose (relative units)" value={dose} onChange={setDose} />
           <NumberField label={`Dosing interval, in ${UNIT_LABEL[unit]}`} value={interval} onChange={setInterval} />
+          <label className="block text-sm text-secondary">Explore interval in half-lives
+            <input aria-label="Interval in half-lives" type="range" min="0.25" max="8" step="0.25"
+              disabled={!Number.isFinite(t12)} value={Number.isFinite(tau/t12) ? Math.max(0.25, Math.min(8,tau/t12)) : 1}
+              onChange={e => setInterval(String(Number((Number(e.target.value) * t12).toPrecision(8))))}
+              className="mt-2 block w-full accent-accent" />
+          </label>
           <p className="text-xs leading-5 text-ink/40">
             A one-compartment, first-order model. &ldquo;Dose&rdquo; is relative —
             results scale with whatever amount you enter. Find a compound&rsquo;s
@@ -274,7 +287,7 @@ export default function HalfLifeCalculator({
           {/* Single-dose duration */}
           <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
             <h3 className="text-xs font-medium uppercase tracking-wide text-ink/45">
-              How long one dose stays active
+              Amount remaining after one dose
             </h3>
             <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
               {durationRows.map((r) => (
@@ -378,8 +391,8 @@ export default function HalfLifeCalculator({
             />
           </div>
           <figcaption className="figure-caption">
-            The plot compares a single dose with the same amount repeated at the modeled interval.
-            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="#model-assumptions">Model equations and assumptions</a>
+            Eight equal doses enter at the selected interval. After the eighth, the plot follows washout for five half-lives of the slower curve.
+            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="/tools/half-life#model-assumptions">Model equations and assumptions</a>
           </figcaption>
         </figure>
       )}
@@ -398,7 +411,7 @@ function NumberField({ label, value, onChange }: { label: string; value: string;
         step="any"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-ink/15 bg-panel/40 px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-accent/60 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-full rounded-xl border border-ink/15 bg-panel/40 px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-accent/60 "
       />
     </label>
   );

@@ -299,7 +299,7 @@ export default async function HormonePage({
                           const { value, unit } = halfLifeForLink(h.halfLifeMin);
                           return (
                             <Link
-                              href={`/tools/half-life?t12=${value}&unit=${unit}`}
+                              href={`/tools?molecule=${h.slug}&t12=${value}&unit=${unit}#half-life`}
                               className="mt-3 inline-flex items-center gap-1 text-sm text-accent transition-transform hover:translate-x-0.5"
                             >
                               Model this half-life <span aria-hidden>→</span>
@@ -544,6 +544,7 @@ export default async function HormonePage({
                     </li>
                   );
                 })}
+                {h.halfLifeMin == null && <li><Link href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent">Half-life model · Unknown</Link></li>}
                 <li><Link href={`/tools/compare?ids=${h.slug}`} className="block py-2 text-accent hover:underline">Choose a comparison molecule</Link></li>
               </ul>
             </section>

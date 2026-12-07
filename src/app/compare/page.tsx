@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { getHormone } from "@/lib/hormones";
+import PairPicker from "@/components/tools/PairPicker";
+import { HORMONES, getHormone } from "@/lib/hormones";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 import { aliasesFor } from "@/lib/aliases";
 
@@ -69,10 +70,12 @@ export default function CompareIndex() {
             </Link>
             .
           </p>
-          <ul className="mt-10 columns-1 gap-x-10 sm:columns-2">
+          <PairPicker options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={pairs[0]} />
+          <h2 className="mt-10 font-display text-2xl font-semibold">Catalog comparisons</h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {items.map((it) => (
-              <li key={it.path} className="mb-2 break-inside-avoid">
-                <Link href={it.path} className="text-[15px] text-ink/80 hover:text-accent">
+              <li key={it.path} className="reference-card">
+                <Link href={it.path} className="block p-3 text-sm font-medium hover:text-accent">
                   {it.name}
                 </Link>
               </li>
