@@ -21,10 +21,12 @@ export default function MobileNav({ primaryLinks, moreLinks = MORE_LINKS, disabl
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
   const links = [...primaryLinks, ...moreLinks];
 
   useEffect(() => {
-    setOpen(false);
+    if (pathname !== previousPath.current || disabled || !links.length) setOpen(false);
+    previousPath.current = pathname;
   }, [pathname, disabled, links.length]);
 
   useEffect(() => {
@@ -36,13 +38,25 @@ export default function MobileNav({ primaryLinks, moreLinks = MORE_LINKS, disabl
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const desktop = window.matchMedia("(min-width: 64rem)");
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    let focusedHref: string | undefined;
+    const closeOnDesktop = () => {
+      if (!desktop.matches) return;
+      focusedHref = dialog.querySelector<HTMLAnchorElement>("a:focus")?.href;
+      setOpen(false);
+    };
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
       desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = overflow;
       dialog.close();
-      trigger?.focus({ preventScroll: true });
+      if (desktop.matches) {
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("#primary-nav a"));
+        const next = links.find(link => link.href === focusedHref)
+          ?? links.find(link => link.hasAttribute("aria-current")) ?? links[0];
+        next?.focus({ preventScroll: true });
+      } else {
+        trigger?.focus({ preventScroll: true });
+      }
     };
   }, [open]);
 

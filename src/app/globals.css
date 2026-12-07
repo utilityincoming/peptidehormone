@@ -350,6 +350,32 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .catalog-facets { display: grid; gap: var(--space-card); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 .catalog-facets label { font-weight: 600; font-size: .85rem; }
 .catalog-facets select { display: block; margin-top: .35rem; width: 100%; padding: .55rem; font-weight: 400; background: var(--surface); border: 1px solid var(--card-rule); border-radius: .35rem; }
+.catalog-facet-value { display: grid; margin-top: .35rem; }
+.catalog-facet-value select, .catalog-facet-selection { grid-area: 1 / 1; min-width: 0; }
+.catalog-facet-value select { margin-top: 0; }
+.catalog-facet-selection {
+  position: relative;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .55rem;
+  border: 1px solid var(--card-rule);
+  border-radius: .35rem;
+  background: var(--surface);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.catalog-facet-selection::after {
+  content: "";
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
 .search-masthead { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: .75rem; background: #172e36; color: #f3f5ed; }
 .search-submit { border-radius: .35rem; background: var(--ink); color: var(--surface); padding: .45rem .9rem; font-weight: 600; }
 .search-dialog-heading { margin-bottom: 1rem; background: #172e36; color: #f3f5ed; }

@@ -1,7 +1,7 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
 
 export function ComparisonScroll({ label, className, children, disabled = false }: {
   label: string; disabled?: boolean;
@@ -24,10 +24,23 @@ export function ComparisonScroll({ label, className, children, disabled = false 
     region.scrollLeft = Math.max(0, Math.min(max, offsets[event.key]));
     setPosition(`Horizontal position ${Math.round(100 * region.scrollLeft / max)} percent`);
   }
+  function revealControl(event: FocusEvent<HTMLDivElement>) {
+    const region = event.currentTarget;
+    const control = event.target;
+    if (control === region || !control.matches(":focus-visible")) return;
+    const rowLabel = control.closest("tr")?.firstElementChild;
+    if (!rowLabel || getComputedStyle(rowLabel).position !== "sticky" || rowLabel.contains(control)) return;
+    const left = rowLabel.getBoundingClientRect().right + 4;
+    const right = region.getBoundingClientRect().right - 4;
+    const bounds = control.getBoundingClientRect();
+    if (bounds.left < left) region.scrollLeft += bounds.left - left;
+    else if (bounds.right > right) region.scrollLeft += bounds.right - right;
+  }
+
   if (children == null) return <p data-scroll-empty>Choose comparison records to see the table.</p>;
   return <>
     <span className="sr-only" id={hint}>Use Left and Right to scroll across columns, or Home and End to reach either edge.</span>
-    <div data-comparison-scroll role="region" aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate}>
+    <div data-comparison-scroll role="region" aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
       {children}
     </div>
     <span className="sr-only" role="status">{position}</span>
