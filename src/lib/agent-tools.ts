@@ -138,11 +138,11 @@ function truncate(s: string, max = MAX_TOOL_RESULT_CHARS): string {
   return JSON.stringify({ truncated: true, warning: "Upstream evidence too large to return safely. Narrow the search or consult the source directly." });
 }
 
-async function fetchJson(url: string): Promise<unknown> {
+async function fetchJson(url: string, signal?: AbortSignal): Promise<unknown> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TOOL_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: "application/json" } });
+    const res = await fetch(url, { signal: signal ? AbortSignal.any([signal, ctrl.signal]) : ctrl.signal, headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } finally {
@@ -160,15 +160,15 @@ function pick(obj: unknown, ...keys: (string | number)[]): unknown {
   return cur;
 }
 
-async function searchPubchem(name: string): Promise<string> {
+async function searchPubchem(name: string, signal?: AbortSignal): Promise<string> {
   const enc = encodeURIComponent(name);
   const cidData = await fetchJson(
-    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${enc}/cids/JSON`,
+    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${enc}/cids/JSON`, signal,
   );
   const cid = pick(cidData, "IdentifierList", "CID", 0);
   if (cid == null) return `No PubChem compound found for "${name}".`;
   const props = await fetchJson(
-    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cid}/property/MolecularFormula,MolecularWeight,IUPACName,CanonicalSMILES/JSON`,
+    `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cid}/property/MolecularFormula,MolecularWeight,IUPACName,CanonicalSMILES/JSON`, signal,
   );
   const p = pick(props, "PropertyTable", "Properties", 0) as Record<string, unknown> | undefined;
   return JSON.stringify({
@@ -182,10 +182,10 @@ async function searchPubchem(name: string): Promise<string> {
   });
 }
 
-async function searchTrials(query: string): Promise<string> {
+async function searchTrials(query: string, signal?: AbortSignal): Promise<string> {
   const enc = encodeURIComponent(query);
   const data = await fetchJson(
-    `https://clinicaltrials.gov/api/v2/studies?query.term=${enc}&pageSize=5`,
+    `https://clinicaltrials.gov/api/v2/studies?query.term=${enc}&pageSize=5`, signal,
   );
   const raw = pick(data, "studies");
   const studies = Array.isArray(raw)
@@ -213,10 +213,10 @@ async function searchTrials(query: string): Promise<string> {
   return JSON.stringify({ source: "ClinicalTrials.gov", count: studies.length, studies });
 }
 
-async function searchPubmed(query: string): Promise<string> {
+async function searchPubmed(query: string, signal?: AbortSignal): Promise<string> {
   const enc = encodeURIComponent(query);
   const search = await fetchJson(
-    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${enc}&retmax=5&retmode=json`,
+    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${enc}&retmax=5&retmode=json`, signal,
   );
   const idsRaw = pick(search, "esearchresult", "idlist");
   const ids = Array.isArray(idsRaw)
@@ -224,7 +224,7 @@ async function searchPubmed(query: string): Promise<string> {
     : [];
   if (ids.length === 0) return `No PubMed results for "${query}".`;
   const sum = await fetchJson(
-    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(",")}&retmode=json`,
+    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(",")}&retmode=json`, signal,
   );
   // Europe PMC's JSON core records carry PubMed abstracts without an XML
   // dependency. Match both source namespace and PMID; result order can differ.
@@ -234,7 +234,7 @@ async function searchPubmed(query: string): Promise<string> {
   let abstractsUnavailable = false;
   try {
     const abstracts = await fetchJson(
-      `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(abstractQuery)}&resultType=core&format=json&pageSize=5`,
+      `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(abstractQuery)}&resultType=core&format=json&pageSize=5`, signal,
     );
     records = pick(abstracts, "resultList", "result");
     abstractsUnavailable = !Array.isArray(records);
@@ -252,6 +252,7 @@ async function searchPubmed(query: string): Promise<string> {
     const authors = pick(r, "authors");
     return {
       pmid: id,
+      clinicalTrial: Array.isArray(r?.pubtype) && r.pubtype.some(type => typeof type === "string" && /^(randomized controlled trial|clinical trial)(,|$)/i.test(type)),
       abstract,
       abstractSource: "Europe PMC (PubMed record)",
       abstractStatus: abstract ? "available" : abstractsUnavailable ? "unavailable" : "not_found",
@@ -270,10 +271,10 @@ async function searchPubmed(query: string): Promise<string> {
 // UniProt grounding for proteins/biologics — the identity layer PubChem can't
 // provide (endogenous hormones, receptors, growth factors). Restricted to
 // reviewed (Swiss-Prot) entries to avoid unreviewed TrEMBL noise.
-async function searchUniprot(query: string): Promise<string> {
+async function searchUniprot(query: string, signal?: AbortSignal): Promise<string> {
   const enc = encodeURIComponent(`${query} AND reviewed:true`);
   const data = await fetchJson(
-    `https://rest.uniprot.org/uniprotkb/search?query=${enc}&format=json&size=3&fields=accession,id,protein_name,gene_primary,organism_name,length,cc_function,sequence`,
+    `https://rest.uniprot.org/uniprotkb/search?query=${enc}&format=json&size=3&fields=accession,id,protein_name,gene_primary,organism_name,length,cc_function,sequence`, signal,
   );
   const results = pick(data, "results");
   const entries = Array.isArray(results)
@@ -319,7 +320,7 @@ function labelExcerpt(value: unknown, max = 1400): string | null {
 
 // Current US Structured Product Labeling. openFDA returns HTTP 404 when the
 // search matches nothing; that is "no label", not a failed tool.
-async function searchDrugLabel(query: string): Promise<string> {
+async function searchDrugLabel(query: string, signal?: AbortSignal): Promise<string> {
   const term = query.trim().replace(/[^\p{L}\p{N} .+'-]/gu, " ").replace(/\s+/g, " ").slice(0, 80);
   if (!term) return "No drug name provided for a label search.";
   const quoted = `"${term}"`;
@@ -331,7 +332,7 @@ async function searchDrugLabel(query: string): Promise<string> {
   let data: unknown;
   try {
     data = await fetchJson(
-      `https://api.fda.gov/drug/label.json?search=${encodeURIComponent(search)}&limit=5`,
+      `https://api.fda.gov/drug/label.json?search=${encodeURIComponent(search)}&limit=5`, signal,
     );
   } catch (err) {
     if (err instanceof Error && err.message === "HTTP 404") {
@@ -382,24 +383,25 @@ async function searchDrugLabel(query: string): Promise<string> {
 export async function executeAgentTool(
   name: string,
   input: Record<string, unknown>,
+  signal?: AbortSignal,
 ): Promise<{ content: string; isError: boolean }> {
   try {
     let out: string;
     switch (name) {
       case "search_pubchem":
-        out = await searchPubchem(String(input.name ?? ""));
+        out = await searchPubchem(String(input.name ?? ""), signal);
         break;
       case "search_clinical_trials":
-        out = await searchTrials(String(input.query ?? ""));
+        out = await searchTrials(String(input.query ?? ""), signal);
         break;
       case "search_pubmed":
-        out = await searchPubmed(String(input.query ?? ""));
+        out = await searchPubmed(String(input.query ?? ""), signal);
         break;
       case "search_uniprot":
-        out = await searchUniprot(String(input.query ?? ""));
+        out = await searchUniprot(String(input.query ?? ""), signal);
         break;
       case "search_drug_label":
-        out = await searchDrugLabel(String(input.query ?? ""));
+        out = await searchDrugLabel(String(input.query ?? ""), signal);
         break;
       default:
         return { content: `Unknown tool: ${name}`, isError: true };

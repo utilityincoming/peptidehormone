@@ -71,9 +71,14 @@ test("source tool results reach final synthesis with their call IDs intact", asy
       assert.match(evidence.content, /Source fixture dosing text/);
       assert.match(evidence.content, /https:\/\/clinicaltrials.gov\/study\/NCT00000001/);
     }
-    return Response.json({ choices: [{ message: { content: "Test answer" }, finish_reason: "stop" }] });
+    return Response.json({ choices: [{ message: { content: "[Registration](https://clinicaltrials.gov/study/NCT00000001)" }, finish_reason: "stop" }] });
   };
-  assert.equal((await POST(request())).status, 200);
+  const response = await POST(request());
+  assert.equal(response.status, 200);
+  const answer = await response.json();
+  assert.equal(answer.citesRecord, true);
+  assert.equal(answer.weakest, "reference");
+  assert.deepEqual(answer.searches, [{source: "ClinicalTrials.gov", query: "test fixture", outcome: "records"}]);
   assert.equal(modelCalls, 3);
 });
 
@@ -154,4 +159,33 @@ test("a streamed final answer sends partial text before the completion and prese
   assert.equal(result.content, "β signal");
   assert.equal(result.grounding, "unsearched");
   assert.equal((await lines.next()).done, true);
+});
+
+test("cancelling the answer stream aborts the provider and skips fallback", async () => {
+  process.env.VENICE_API_KEY = "test-key";
+  delete process.env.PASS_SECRET;
+  let calls = 0;
+  let notifyAbort!: () => void;
+  const aborted = new Promise<void>(resolve => { notifyAbort = resolve; });
+  globalThis.fetch = async (_url, init) => {
+    calls++;
+    if (!JSON.parse(String(init?.body)).stream) {
+      return Response.json({ choices: [{ message: { content: "Draft" }, finish_reason: "stop" }] });
+    }
+    return new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Partial"}}]}\n\n'));
+        init?.signal?.addEventListener("abort", () => {
+          controller.error(new DOMException("Stopped", "AbortError"));
+          notifyAbort();
+        });
+      },
+    }), { headers: { "Content-Type": "text/event-stream" } });
+  };
+  const response = await POST(request("application/x-ndjson"));
+  const reader = response.body!.getReader();
+  assert.match(new TextDecoder().decode((await reader.read()).value), /Partial/);
+  await reader.cancel();
+  await aborted;
+  assert.equal(calls, 2);
 });

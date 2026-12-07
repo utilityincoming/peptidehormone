@@ -33,6 +33,7 @@ export interface ModelCallConfig {
   maxTokens: number;
   effort: string;
   timeoutMs: number;
+  signal?: AbortSignal;
   /** Forbid tool calls so the model must answer in text (final round). */
   forceText?: boolean;
   onText?: (text: string) => void;
@@ -73,7 +74,7 @@ async function callAnthropic(
         ...(cfg.forceText ? { tool_choice: { type: "none" } } : {}),
         messages,
       }),
-      signal: AbortSignal.timeout(cfg.timeoutMs),
+      signal: cfg.signal ? AbortSignal.any([cfg.signal, AbortSignal.timeout(cfg.timeoutMs)]) : AbortSignal.timeout(cfg.timeoutMs),
     });
     text = await res.text();
   } catch (err) {
@@ -220,7 +221,7 @@ async function callVenice(
         // Keep OUR guardrails authoritative; don't prepend Venice's own prompt.
         venice_parameters: { include_venice_system_prompt: false },
       }),
-      signal: AbortSignal.timeout(cfg.timeoutMs),
+      signal: cfg.signal ? AbortSignal.any([cfg.signal, AbortSignal.timeout(cfg.timeoutMs)]) : AbortSignal.timeout(cfg.timeoutMs),
     });
     if (cfg.onText && res.ok && res.body && res.headers.get("content-type")?.includes("text/event-stream")) {
       let answer = "";
@@ -334,6 +335,7 @@ export async function callResearchModel(messages: Msg[], cfg: ModelCallConfig): 
   };
 
   for (const run of providers) {
+    cfg.signal?.throwIfAborted();
     const result = await run();
     if (result.ok) return result;
     cfg.onText?.("");

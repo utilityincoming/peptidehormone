@@ -1,0 +1,106 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const url = "https://pubmed.ncbi.nlm.nih.gov/123/";
+const agent = (page: Page) => page.locator("[data-agent-state]");
+async function ask(page: Page, question: string) {
+  await page.getByRole("textbox", { name: "Research question" }).fill(question);
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+}
+
+test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local history", async ({ page }, info) => {
+  const answers = [
+    { grounding: "empty", content: "No matching record was retrieved.", searches: [{ source: "PubMed", query: "fixture", outcome: "empty" }] },
+    { grounding: "records", content: `See [the record](${url}).`, citesRecord: true, citations: [{ url, tier: "clinical", resolved: true }], weakest: "clinical" },
+    { grounding: "records", content: `See [unmatched study](${url}).`, citesRecord: false, citations: [{ url, tier: null, resolved: false }], weakest: null },
+  ];
+  await page.route("**/api/chat", route => route.fulfill({ json: answers.shift() }));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/research");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "idle");
+  await ask(page, "Search for fixture");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "no-grounding");
+  await expect(page.getByText("PubMed · fixture · empty")).toBeVisible();
+  await expect(page.getByText("Weakest cited source tier · Unknown")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  if (info.project.name === "desktop") {
+    for (const width of [320, 768, 1280, 1920]) {
+      await page.setViewportSize({width, height: width === 320 ? 568 : 900});
+      await page.screenshot({ path: info.outputPath(`research-${width}.png`) });
+    }
+  }
+  await page.setViewportSize(info.project.use.viewport!);
+  await ask(page, "Find a clinical study");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "complete");
+  await expect(page.getByText("Weakest cited source tier · Clinical")).toBeVisible();
+  await expect(agent(page).locator(`a[href="${url}"]`)).toHaveCount(2);
+  await ask(page, "Check another reference");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "citation-failed");
+  await expect(page.getByText("(unresolved)", {exact: true})).toBeVisible();
+  await page.goto("/catalog");
+  await page.goto("/research");
+  await expect(page.getByText("Check another reference", {exact:true})).toBeVisible();
+  await page.getByRole("button", { name: "Clear transcript" }).click();
+  await page.reload();
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "idle");
+  await expect(page.getByText("Check another reference")).toHaveCount(0);
+});
+
+test("Gate 2 · offline, throttled and failed requests preserve the draft for retry", async ({ context, page }) => {
+  await page.route("**/api/chat", route => route.fulfill({ status: 429, json: {} }));
+  await page.goto("/research");
+  await context.setOffline(true);
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "offline");
+  const input = page.getByRole("textbox", { name: "Research question" });
+  await input.fill("Retry this question");
+  await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeDisabled();
+  await context.setOffline(false);
+  await ask(page, "Retry this question");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "rate-limited");
+  await expect(input).toHaveValue("Retry this question");
+  await page.route("**/api/chat", route => route.fulfill({ status: 502, json: {error: "Try again."} }));
+  await ask(page, "Retry this question");
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "error");
+  await expect(input).toHaveValue("Retry this question");
+});
+
+test("Gate 2 · slow first token, reduced-motion streaming and cancellation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/research");
+  await page.evaluate(() => {
+    const original = window.fetch;
+    window.fetch = async (input, init) => {
+      if (input !== "/api/chat") return original(input, init);
+      const body = new ReadableStream({
+        start(controller) {
+          window.addEventListener("fixture-token", () => controller.enqueue(new TextEncoder().encode('{"delta":"Partial answer"}\n')), { once: true });
+          init?.signal?.addEventListener("abort", () => controller.error(new DOMException("Stopped", "AbortError")));
+        },
+      });
+      return new Response(body, { headers: { "Content-Type": "application/x-ndjson" } });
+    };
+  });
+  await ask(page, "Show the sources");
+  await expect(page.getByText("Researching — checking sources…")).toBeVisible({timeout: 300});
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "composing");
+  await expect(page.getByText(/Still working · \d+s elapsed/)).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event("fixture-token")));
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "streaming");
+  await expect(page.getByText("Partial answer")).toHaveCSS("animation-name", "none");
+  await page.getByRole("button", {name:"Stop", exact:true}).click();
+  await expect(agent(page)).toHaveAttribute("data-agent-state", "stopped");
+  await expect(page.getByText("Partial answer")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Partial answer")).toBeVisible();
+});
+
+test("Gate 2 · research links remain available without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    await page.goto("/research");
+    await expect(page.getByRole("link", {name: "Browse the molecule catalog"})).toHaveAttribute("href", "/catalog");
+    await expect(page.getByRole("link", {name: "read the research essays"})).toHaveAttribute("href", "/insights");
+  } finally {
+    await context.close();
+  }
+});

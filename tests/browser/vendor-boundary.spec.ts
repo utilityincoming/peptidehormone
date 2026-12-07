@@ -40,7 +40,7 @@ test("the agent keeps citations readable and offers checkout after free question
   await expect(page.getByText("1 of 5 free questions left today")).toBeVisible();
   const checkout = page.getByRole("link", {name:"Get a Research Pass"});
   await expect(checkout).toHaveCount(0);
-  const input = page.getByPlaceholder("Ask about a peptide hormone…");
+  const input = page.getByRole("textbox", { name: "Research question" });
   await input.fill("Check the study");
   await page.getByRole("button", {name:"Ask",exact:true}).click();
   await expect(page.getByRole("link", {name:"Study",exact:true})).toBeVisible();

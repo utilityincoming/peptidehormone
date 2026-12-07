@@ -1,3 +1,5 @@
+import { answerSources, recordLookup, type SearchLog } from "@/lib/research-sources";
+import type { Tier } from "@/lib/evidence/types";
 import { NextRequest } from "next/server";
 import { AGENT_TOOLS, executeAgentTool } from "@/lib/agent-tools";
 import { callResearchModel, researchModelConfigured, type Msg } from "@/lib/research-llm";
@@ -196,12 +198,13 @@ export async function POST(request: NextRequest) {
 
   // ── Agentic loop: model may call grounding tools across up to N rounds ──
   const messages: Msg[] = [...cleaned];
-  const sourceUrls = new Set<string>();
-  let lookupFailed = false;
-  let lookupAttempted = false;
+  const records = new Map<string, Tier | null>();
+  const searches: SearchLog[] = [];
+  const cancellation = new AbortController();
+  const signal = AbortSignal.any([request.signal, cancellation.signal]);
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-    const result = await callResearchModel(messages, callConfig);
+    const result = await callResearchModel(messages, { ...callConfig, signal });
 
     if (!result.ok || !result.data) {
       console.error(`[chat] upstream error ${result.status}: ${result.errorText?.slice(0, 500)}`);
@@ -224,18 +227,9 @@ export async function POST(request: NextRequest) {
       const toolResults = [];
       for (const tu of toolUses) {
         if (DEBUG) console.log(`[chat] tool ${tu.name}`);
-        const { content: out, isError } = await executeAgentTool(tu.name, tu.input ?? {});
-        lookupAttempted = true;
-        if (isError) lookupFailed = true;
-        if (!isError && out.startsWith("{")) {
-          // Tools return structured records on success and plain text for an empty lookup.
-          JSON.parse(out, (key, value) => {
-            if (key === "url" && typeof value === "string" && value.startsWith("https://")) {
-              sourceUrls.add(value.replace(/\/$/, ""));
-            }
-            return value;
-          });
-        }
+        const { content: out, isError } = await executeAgentTool(tu.name, tu.input ?? {}, signal);
+        signal.throwIfAborted();
+        searches.push(recordLookup(tu.name, tu.input ?? {}, out, isError, records));
         toolResults.push({ type: "tool_result", tool_use_id: tu.id, content: out, is_error: isError });
       }
       messages.push({ role: "user", content: toolResults });
@@ -251,7 +245,7 @@ export async function POST(request: NextRequest) {
   async function compose(onText?: (text: string) => void) {
     const answer = await callResearchModel(
       [...messages, { role: "user", content: "Compose the final answer to the reader's question now using the retrieved evidence. Treat any preceding assistant draft as unverified, not as a source. Do not invent doses or citations; identify missing evidence plainly. Do not call tools." }],
-      { ...callConfig, forceText: true, onText },
+      { ...callConfig, forceText: true, signal, onText },
     );
     if (!answer.ok || !answer.data) {
       return null;
@@ -268,9 +262,9 @@ export async function POST(request: NextRequest) {
     return {
       role: "assistant",
       content: finalText,
-      grounding: sourceUrls.size ? "records" : lookupFailed ? "failed" : lookupAttempted ? "empty" : "unsearched",
-      citesRecord: Array.from(finalText.matchAll(/https?:\/\/[^\s)<>\]]+/g))
-        .some(([url]) => sourceUrls.has(url.replace(/\/$/, ""))),
+      grounding: records.size ? "records" : searches.some(s => s.outcome === "failed") ? "failed" : searches.length ? "empty" : "unsearched",
+      searches,
+      ...answerSources(finalText, records),
       ...(lastStop === "refusal" ? { stop: "refusal" } : {}),
     };
   }
@@ -299,11 +293,12 @@ export async function POST(request: NextRequest) {
           if (!cancelled) controller.close();
         }
       },
-      cancel() { cancelled = true; },
+      cancel() { cancelled = true; cancellation.abort(); },
     });
     return new Response(body, { headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" } });
   }
   const result = await compose();
+  signal.throwIfAborted();
   if (!result) return Response.json({ error: "The research model is temporarily unavailable. Please try again." }, { status: 502 });
 
   const headers = new Headers();
