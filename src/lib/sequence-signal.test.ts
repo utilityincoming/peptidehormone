@@ -16,11 +16,11 @@ test("oxytocin plate declares chemical identity, coordinate provenance and conce
   for (const term of ["Cys1–Cys6", "Gly9", "precursor", "schematic", "not a folding trajectory", "miniG", "aria-describedby", "<details", "<summary"]) assert.ok(component.includes(term), term);
   assert.doesNotMatch(component, /use client|useEffect|setInterval/);
 });
-test("homepage replaces the hero subject without losing the sourced retatrutide component", () => {
+test("homepage leads with the half-life comparison and retains the sourced structure figures", () => {
   const home = read("src/app/page.tsx");
   const hero = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── At a glance'));
   assert.match(hero, /SequenceSignalHero/);
-  assert.doesNotMatch(hero, /Retatrutide|retatrutide|StructureHero/);
+  assert.match(home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families')), /<HeroTimeline series=\{series\}/);
   assert.ok(existsSync("src/components/StructureHero.tsx"));
   assert.match(home, /Retatrutide is not an approved medicine/);
 });

@@ -12,6 +12,16 @@ async function checkSearch(page: Page, shortcut: string) {
   await expect(trigger).toBeFocused();
 }
 
+test("the featured half-life slider is usable in the first viewport", async ({ page }) => {
+  await page.goto("/");
+  const slider = page.getByRole("slider").first();
+  await expect(slider).toBeInViewport({ ratio: 1 });
+  const initial = await slider.inputValue();
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(slider).not.toHaveValue(initial);
+});
+
 test("coverage totals follow the registries", async ({ page }) => {
   for (const route of ["/", "/catalog", "/insights"]) {
     await page.goto(route);
@@ -54,7 +64,7 @@ test("each listing has a primary supplier link and the molecule carries into the
     const vendors = vendorsFor(slug);
     await expect(links).toHaveCount(vendors.length);
     for (const [index, vendor] of vendors.entries()) {
-      const label = index === 0 ? `Get ${molecule.abbr ?? molecule.name} at ${vendor.name}` : `Also at ${vendor.name}`;
+      const label = index === 0 ? `Check ${molecule.abbr ?? molecule.name} lot details at ${vendor.name}` : `Also at ${vendor.name}`;
       await expect(links.nth(index)).toContainText(label);
       await expect(links.nth(index)).toHaveAttribute("href", productUrl(vendor, slug));
     }

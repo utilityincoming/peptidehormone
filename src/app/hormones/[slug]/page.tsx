@@ -16,6 +16,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { hormoneLd } from "@/lib/jsonld";
 import { externalRefs } from "@/lib/identifiers";
 import { compoundTierClasses, regulatoryClasses, TierBadge, EvidenceFloor } from "@/components/evidence";
+import ResearchOutlook from "@/components/ResearchOutlook";
 import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import { hormoneFigure } from "@/components/hormone-figures";
 import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
@@ -133,7 +134,7 @@ export default async function HormonePage({
             <div className="compare-hero profile-hero" id="overview">
               <div>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
-                <p>{h.summary}</p>
+                <p>{h.slug !== "thymosin-alpha-1" && h.lead && `${h.lead} `}{h.summary}</p>
               </div>
               <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
                 Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
@@ -361,6 +362,8 @@ export default async function HormonePage({
                 ))}
               </ul>
             </section>
+
+            <ResearchOutlook slug={h.slug} />
 
             {regulatory && regMeta && (
               <section id="regulatory" className="mt-12 scroll-mt-24">

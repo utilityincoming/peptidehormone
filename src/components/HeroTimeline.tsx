@@ -97,6 +97,25 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
 
   return (
     <div>
+      {/* scrubber */}
+      <p className="mb-2 text-sm text-secondary">Drag to compare · or focus the slider and use arrow keys.</p>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+        <label htmlFor={sliderId} className="shrink-0 text-sm font-medium text-ink/90 sm:w-56">
+          {dayLabel(day)}
+        </label>
+        <input
+          id={sliderId}
+          type="range"
+          min={0}
+          max={DAYS}
+          step={0.25}
+          value={day}
+          onChange={(e) => setDay(parseFloat(e.target.value))}
+          aria-valuetext={dayLabel(day)}
+          className="hero-range w-full"
+        />
+      </div>
+
       {/* ── Plot ── */}
       <div className="scientific-frame relative pl-10 sm:pl-12">
         <div
@@ -205,25 +224,6 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
           <span className="absolute left-0">dose</span>
           <span className="absolute left-1/2 -translate-x-1/2">day 7</span>
           <span className="absolute right-0">day 14</span>
-        </div>
-
-        {/* scrubber */}
-        <p className="mt-4 text-sm text-secondary">Drag to compare · or focus the slider and use arrow keys.</p>
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
-          <label htmlFor={sliderId} className="shrink-0 text-sm font-medium text-ink/90 sm:w-56">
-            {dayLabel(day)}
-          </label>
-          <input
-            id={sliderId}
-            type="range"
-            min={0}
-            max={DAYS}
-            step={0.25}
-            value={day}
-            onChange={(e) => setDay(parseFloat(e.target.value))}
-            aria-valuetext={dayLabel(day)}
-            className="hero-range w-full"
-          />
         </div>
       </div>
 
