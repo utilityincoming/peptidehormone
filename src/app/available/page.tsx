@@ -139,7 +139,7 @@ export default function AvailablePage() {
                         <p className="mt-1.5 text-sm text-ink/55">
                           <span className={fam?.accent ?? "text-accent"}>{fam?.name ?? "Peptide"}</span>
                           <span className="text-ink/30"> · </span>
-                          {h.lead ?? h.summary}
+                          {h.availability}
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-col gap-2 sm:items-end">

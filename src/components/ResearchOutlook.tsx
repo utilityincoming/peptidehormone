@@ -1,119 +1,122 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { getHormone } from "@/lib/hormones";
 import { LIVE_EVIDENCE, LIVE_EVIDENCE_RETRIEVED } from "@/lib/evidence-live";
 
 interface Outlook {
-  record: string;
+  record: ReactNode;
   neighbor: string;
   distinction: string;
-  question: string;
+  question?: string;
   noTrial?: boolean;
-  study?: string;
+  readout?: ReactNode;
+}
+
+function Trial({ id, children }: { id: `NCT${number}`; children: string }) {
+  return <a href={`https://clinicaltrials.gov/study/${id}`} className="text-accent underline">{children}</a>;
 }
 
 const outlooks: Record<string, Outlook> = {
   retatrutide: {
-    record: "Phase 3 TRIUMPH-1 and TRIUMPH-2 have reported obesity and diabetes outcomes.",
+    record: <>Phase 3 <Trial id="NCT05929066">TRIUMPH-1</Trial> and <Trial id="NCT05929079">TRIUMPH-2</Trial> reported obesity and diabetes outcomes. The head-to-head against semaglutide (<Trial id="NCT06260722">TRANSCEND-T2D-2</Trial>) reported sponsor topline results in October 2026.</>,
     neighbor: "tirzepatide",
-    distinction: "Both activate GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor.",
-    question: "A direct comparison could measure the difference between the drugs. A placebo comparison alone cannot isolate the glucagon contribution.",
+    distinction: "Retatrutide adds glucagon receptor activity to tirzepatide’s GIP and GLP-1 targets.",
+    question: "The head-to-head establishes a difference between the drugs. How much the third receptor contributes to that difference remains open.",
   },
   survodutide: {
-    record: "The phase 3 SYNCHRONIZE program reported cardiovascular safety findings in November 2026.",
+    record: <>The phase 3 cardiovascular safety study <Trial id="NCT06077864">SYNCHRONIZE-CVOT</Trial> reported in November 2026.</>,
     neighbor: "semaglutide",
-    distinction: "Semaglutide targets GLP-1 receptors. Survodutide adds glucagon receptor activity.",
-    question: "Comparative outcomes could show how weight and blood glucose change together with the dual agonist.",
+    distinction: "Survodutide adds glucagon receptor activity to the GLP-1 activity of semaglutide.",
+    question: "It remains unclear how much the added glucagon activity contributes to liver outcomes independently of weight change.",
   },
   brenipatide: {
-    record: "The phase 3 RENEW program covers alcohol use disorder and major depressive disorder.",
+    record: <>Phase 3 trials cover alcohol use disorder (<Trial id="NCT07219966">RENEW-ALC-1</Trial> and <Trial id="NCT07219953">RENEW-ALC-2</Trial>) and adjunctive treatment for depression (<Trial id="NCT07412756">RENEW-MDD-1</Trial> and <Trial id="NCT07775300">RENEW-MDD-2</Trial>).</>,
     neighbor: "tirzepatide",
-    distinction: "Both target GIP and GLP-1 receptors. Tirzepatide’s metabolic results do not establish a psychiatric effect.",
-    question: "The trials can test whether the psychiatric outcomes improve relative to their controls.",
+    distinction: "Brenipatide’s psychiatric trials target relapse and alcohol use beyond tirzepatide’s metabolic indications.",
+    question: "A reduction in relapse would establish a psychiatric outcome beyond the metabolic effects known for this drug class.",
+    readout: <>From 2028 across the program, according to the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review of RENEW</Link>. Individual results dates are Unknown.</>,
   },
   cagrilintide: {
-    record: "The phase 3 REDEFINE program studied CagriSema, the combination of cagrilintide and semaglutide.",
+    record: <>Phase 3 <Trial id="NCT05567796">REDEFINE 1</Trial> studied the combination with semaglutide in adults with overweight or obesity.</>,
     neighbor: "pramlintide",
-    distinction: "Pramlintide is used at meals. Cagrilintide was engineered for weekly dosing.",
-    question: "Comparison with each component helps distinguish the contribution of the weekly amylin analog to weight change.",
+    distinction: "Cagrilintide is designed for weekly exposure rather than pramlintide’s mealtime dosing.",
+    question: "The contribution of each component to long-term maintenance matters once initial weight loss has occurred.",
   },
   eloralintide: {
-    record: "Phase 3 obesity studies include eloralintide alone and in combination with tirzepatide.",
+    record: <>Phase 3 obesity trials test eloralintide alone (<Trial id="NCT07321886">ENLIGHTEN-1</Trial>) and co-formulated with tirzepatide (<Trial id="NCT07881432">AMPLIFY-1</Trial>).</>,
     neighbor: "cagrilintide",
-    distinction: "Both are long-acting amylin analogs. Eloralintide was designed for greater selectivity over the calcitonin receptor.",
-    question: "Weight outcomes and discontinuations can show how much change participants sustain and how often they stop treatment.",
+    distinction: "Eloralintide was designed to spare the calcitonin receptor activated by cagrilintide.",
+    question: "Whether greater receptor selectivity improves tolerability at comparable weight loss remains open.",
   },
   amycretin: {
-    record: "The phase 3 AMAZE program follows earlier studies of this dual agonist.",
+    record: <>The phase 3 zenagamtide program includes an injectable comparison with semaglutide (<Trial id="NCT07668414">AMAZE 7</Trial>) and an oral obesity trial (<Trial id="NCT07720271">AMAZE 9</Trial>).</>,
     neighbor: "amylin",
-    distinction: "Amycretin combines amylin and GLP-1 receptor activity in a single molecule.",
-    question: "Larger trials can show whether the weight changes observed in early studies persist.",
+    distinction: "Amycretin adds GLP-1 activity to the satiety pathway engaged by native amylin.",
+    question: "Sustained effects with the tablet would show whether the dual agonist can work long term without injections.",
   },
   "maridebart-cafraglutide": {
-    record: "The phase 3 MARITIME program is studying this antibody–peptide conjugate.",
+    record: <>Phase 3 <Trial id="NCT06858839">MARITIME-1</Trial> studies weight management in adults without type 2 diabetes. The registry estimates primary completion in January 2027.</>,
     neighbor: "tirzepatide",
-    distinction: "Both activate the GLP-1 receptor. Maridebart blocks the GIP receptor, while tirzepatide activates it.",
-    question: "The trials can measure weight change with the whole conjugate. They cannot attribute it to GIP blockade alone.",
+    distinction: "Maridebart blocks the GIP receptor that tirzepatide activates.",
+    question: "A weight difference on the whole conjugate would still leave the contribution of GIP blockade unresolved.",
   },
   kisspeptin: {
-    record: "The catalog’s registry snapshot includes phase 3 among the records for kisspeptin. A readout date for a specific reproductive trial is not documented here.",
+    record: "The catalog’s registry snapshot includes phase 3 among the records for kisspeptin.",
     neighbor: "gnrh",
-    distinction: "Kisspeptin signals upstream of GnRH release in the reproductive axis.",
-    question: "A reproductive outcome would establish more than a measured rise in downstream hormone levels.",
+    distinction: "Kisspeptin triggers the release of GnRH one step upstream of the pituitary.",
+    question: "Whether an endocrine response translates into a reproductive outcome depends on the population studied.",
   },
   "ara-290": {
-    record: "Cibinetide completed phase 2 studies in sarcoidosis-associated small-fiber neuropathy.",
+    record: <>The <Trial id="NCT02039687">phase 2 sarcoidosis study</Trial> tested cibinetide in people with neuropathic symptoms.</>,
     neighbor: "thymosin-alpha-1",
-    distinction: "The catalog also covers human studies of thymosin α1 in immune disease. Cibinetide’s neuropathy studies assess tissue protection through a different pathway.",
-    question: "A larger controlled study could test whether changes in nerve measures correspond to sustained pain relief.",
+    distinction: "Cibinetide targets tissue protection in neuropathy, a distinct research aim from thymosin α1’s immune modulation.",
+    question: "Whether a change in nerve fibers predicts lasting relief for patients remains open.",
   },
   "bpc-157": {
-    record: "The registered hamstring-strain study targets 120 participants, with a readout expected in 2027.",
-    study: "https://clinicaltrials.gov/study/NCT07437547",
+    record: <>The <Trial id="NCT07437547">BPC-HAMSTR trial</Trial> targets 120 participants with acute hamstring strain.</>,
+    readout: <>2027 at the earliest, per the <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link>. February 2027 is estimated primary completion. The public results date is Unknown.</>,
     neighbor: "tb-500",
-    distinction: "TB-500 is another peptide marketed for repair. The registered hamstring study concerns BPC-157 specifically.",
-    question: "Return to sport and MRI injury volume can show whether recovery differs from placebo.",
+    distinction: "TB-500 is a thymosin fragment, whereas BPC-157 has no established parent mechanism.",
+    question: "A placebo comparison can separate a treatment effect from recovery that occurs as an injury heals.",
   },
   ipamorelin: {
-    record: "Human development for postoperative ileus reached phase 2 and was discontinued.",
+    record: <>The <Trial id="NCT00672074">phase 2 postoperative ileus study</Trial> tested bowel recovery before development was discontinued.</>,
     neighbor: "ghrelin",
-    distinction: "Ipamorelin acts at the receptor for ghrelin, the endogenous hormone.",
-    question: "Recovery of bowel function is the clinical endpoint. Growth hormone release alone cannot establish that outcome.",
+    distinction: "Ipamorelin is a synthetic secretagogue modeled on the activity of endogenous ghrelin.",
   },
   mgf: {
     noTrial: true, record: "The catalog documents no registered human intervention trial of the isolated MGF peptide.",
     neighbor: "igf-1",
-    distinction: "MGF is associated with an IGF-1 splice variant. Evidence for mature IGF-1 does not establish the activity of an isolated E-domain peptide.",
+    distinction: "MGF derives from an alternatively spliced transcript rather than the mature IGF-1 hormone.",
     question: "An intervention with a defined peptide could test whether it has a measurable effect independent of mature IGF-1.",
   },
   "igf-1-lr3": {
     noTrial: true, record: "The catalog documents no registered human intervention trial of this laboratory reagent.",
     neighbor: "igf-1",
-    distinction: "LR3 binds IGF-binding proteins less readily than native IGF-1.",
+    distinction: "LR3 binds circulating binding proteins less readily than native IGF-1.",
     question: "Human exposure data would be needed to connect the binding difference to the duration of a response.",
   },
   "tb-500": {
     noTrial: true, record: "The catalog identifies no verified human repair trial of the defined TB-500 fragment.",
     neighbor: "thymosin-beta-4",
-    distinction: "Full-length thymosin β4 and its short fragment are distinct study materials.",
+    distinction: "TB-500 comprises only a fragment of the full-length thymosin β4 chain.",
     question: "A controlled study that verifies the fragment’s identity could test whether repair outcomes differ from placebo.",
   },
   "mots-c": {
     noTrial: true, record: "The catalog identifies no verified therapeutic trial administering native MOTS-c. Registry matches can also concern measurements or analogs.",
     neighbor: "humanin",
-    distinction: "Both originate in mitochondrial DNA. The MOTS-c record centers on metabolic stress, while humanin studies examine cell survival.",
+    distinction: "MOTS-c research centers on metabolic stress rather than humanin’s cell-survival effects.",
     question: "Controlled administration of native MOTS-c could distinguish an effect of the peptide from an association with exercise.",
   },
   humanin: {
     noTrial: true, record: "The catalog documents no human therapeutic trial administering humanin itself.",
     neighbor: "mots-c",
-    distinction: "Humanin’s cell-survival studies address a different question from the metabolic-stress work on MOTS-c.",
-    question: "A human intervention would be needed to test whether protection observed in cells translates to a clinical outcome.",
+    distinction: "Humanin studies examine cell survival rather than MOTS-c’s metabolic response to exercise.",
   },
   kpv: {
     noTrial: true, record: "The catalog documents no registered human intervention trial of KPV.",
     neighbor: "alpha-msh",
-    distinction: "KPV is the terminal fragment of α-MSH. Its direct receptor is unknown.",
-    question: "A controlled human study could test whether the intestinal inflammation findings extend beyond experimental models.",
+    distinction: "KPV lacks an established direct receptor despite its origin in α-MSH.",
   },
 };
 
@@ -121,7 +124,7 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
   const outlook = outlooks[slug];
   if (!outlook) return null;
   const neighbor = getHormone(outlook.neighbor)!;
-  const source = outlook.study ?? LIVE_EVIDENCE[slug].urls.trials;
+  const source = LIVE_EVIDENCE[slug].urls.trials;
 
   return (
     <section aria-labelledby="research-outlook" className="mt-12">
@@ -129,16 +132,22 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
       <dl className="mt-5 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-panel/30 px-5 text-[15px] leading-7">
         <div className="py-4">
           <dt className="font-semibold">{outlook.noTrial ? "No verified intervention trial" : "Trial record"}</dt>
-          <dd className="text-secondary">{outlook.record} <a className="text-accent underline" href={source}>{outlook.study ? "Study record" : "Registry search"}</a> <span className="text-xs">(catalog snapshot {LIVE_EVIDENCE_RETRIEVED})</span></dd>
+          <dd className="text-secondary">{outlook.record} <a className="text-accent underline" href={source}>Registry search</a> <span className="text-xs">(catalog snapshot {LIVE_EVIDENCE_RETRIEVED})</span></dd>
+        </div>
+        <div className="py-4">
+          <dt className="font-semibold">Next expected readout</dt>
+          <dd className="text-secondary">{outlook.readout ?? "Unknown"}</dd>
         </div>
         <div className="py-4">
           <dt className="font-semibold">Catalog neighbor · <Link className="text-accent underline" href={`/hormones/${neighbor.slug}`}>{neighbor.name}</Link></dt>
           <dd className="text-secondary">{outlook.distinction}</dd>
         </div>
-        <div className="py-4">
-          <dt className="font-semibold">What the evidence could settle</dt>
-          <dd className="text-secondary">{outlook.question}</dd>
-        </div>
+        {outlook.question && (
+          <div className="py-4">
+            <dt className="font-semibold">What the evidence could settle</dt>
+            <dd className="text-secondary">{outlook.question}</dd>
+          </div>
+        )}
       </dl>
     </section>
   );

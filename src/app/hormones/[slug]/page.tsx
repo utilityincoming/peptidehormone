@@ -134,7 +134,7 @@ export default async function HormonePage({
             <div className="compare-hero profile-hero" id="overview">
               <div>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
-                <p>{h.slug !== "thymosin-alpha-1" && h.lead && `${h.lead} `}{h.summary}</p>
+                <p>{h.lead}</p>
               </div>
               <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
                 Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
@@ -337,7 +337,9 @@ export default async function HormonePage({
 
             {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
               <section className="mt-12">
-                <h2 className="font-display text-2xl font-semibold">In depth</h2>
+                {(h.narrative?.length ?? 0) + Number(Boolean(bridge)) >= 2 && (
+                  <h2 className="font-display text-2xl font-semibold">In depth</h2>
+                )}
                 <div className="mt-5 space-y-5">
                   {h.narrative?.map((para, i) => (
                     <p key={i} className="text-[15px] leading-7 text-ink/70">
