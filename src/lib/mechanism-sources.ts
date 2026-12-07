@@ -36,6 +36,6 @@ export const MECHANISM_SOURCES: Readonly<Record<string, MechanismSource | undefi
     "Experiments examined PepT1 transport of KPV into cells and inflammatory responses. PepT1 is a peptide transporter."),
   dsip: paper("16539679", "Delta sleep-inducing peptide review",
     "The authors identify the proposed receptor and the peptide’s physiological role in sleep as unresolved."),
-  semax: paper("19633950", "Semax and neurotrophin transcription in rats",
-    "Investigators measured neurotrophin and receptor gene expression after experimental cerebral ischemia. The transcription measurements leave direct receptor activation unresolved."),
+  semax: paper("16635254", "Semax binding in rat basal forebrain",
+    "Semax bound isolated forebrain membranes with a reported Kd of 2.4 ± 1.0 nM. The study left the binding protein unidentified, so affinity for a specific receptor remains Unknown."),
 };

@@ -297,6 +297,13 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
       url: "https://doi.org/10.1371/journal.pone.0238393",
     },
   },
+  "igf-1-lr3": {
+    IGF1R: {
+      value: "Binding ED50 17 ng/mL",
+      assay: "Correctly folded Long R3 IGF-I displaced 50% of ¹²⁵I-IGF-I from type 1 IGF receptors on rat L6 myoblasts after 18 hours at 4 °C (Table 2).",
+      url: "https://doi.org/10.1042/bj3080865",
+    },
+  },
   "igf-2": {
     IGF1R: {
       value: "Kd 1.6 nM",
