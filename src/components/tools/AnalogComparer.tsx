@@ -1,6 +1,7 @@
 "use client";
 
 import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
+import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
 import { CompareTable } from "./CompareTable";
@@ -120,8 +121,13 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
           ...selected.map(h => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`),
           "",
           ["Direct receptor actions", ...selected.map(h => h.name)].join("\t"),
-          ...comparedReceptors(selected.map(h => h.receptorActions)).map(id =>
+          ...comparisonTargets(selected).map(id =>
             [RECEPTORS[id], ...selected.map(h => ACTION_LABELS[documentedAction(h, id)])].join("\t")),
+          ["Receptor affinity", ...selected.map(h => h.name)].join("\t"),
+          ...comparisonTargets(selected).map(id => [RECEPTORS[id], ...selected.map(h => {
+            const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
+            return binding ? [binding.value, binding.assay, binding.url].join(" · ") : "Unknown";
+          })].join("\t")),
           ...selected.flatMap(h => comparedReceptors([h.receptorActions]).flatMap(id => {
             const source = sourceForAction(h, id);
             return source ? [[h.name, RECEPTORS[id], ACTION_LABELS[documentedAction(h, id)], source.url].join("\t")] : [];

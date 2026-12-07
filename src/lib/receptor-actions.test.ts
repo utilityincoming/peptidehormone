@@ -55,3 +55,18 @@ test("context-only citations preserve unknown receptor pairings", async () => {
   }
   assert.equal(documentedAction(getHormone("aod-9604")!, "GHR"), "inactive");
 });
+
+test("binding records retain ligand identity, source, assay and reported scale", async () => {
+  const { RECEPTOR_AFFINITIES, comparisonTargets } = await import("./receptor-affinities");
+  for (const [slug, entries] of Object.entries(RECEPTOR_AFFINITIES)) {
+    const hormone = getHormone(slug);
+    assert.ok(hormone && entries, slug);
+    for (const [id, measurement] of Object.entries(entries)) {
+      assert.ok(comparisonTargets([hormone]).some(target => target === id));
+      assert.match(measurement.value, /\d.*(?:nM|pM|µM|ng\/mL|−log M)/);
+      assert.ok(measurement.assay.trim());
+      assert.equal(new URL(measurement.url).protocol, "https:");
+    }
+  }
+  assert.equal(RECEPTOR_AFFINITIES["bpc-157"], undefined);
+});

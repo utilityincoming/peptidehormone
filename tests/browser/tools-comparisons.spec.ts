@@ -61,3 +61,17 @@ test("compares label-reported binding independently of receptor action", async (
   await expect(row.getByRole("link", {name:"IC50 >100 nM"})).toHaveAttribute("href", /dailymed/);
   await expect(row.getByRole("link", {name:"IC50 1.5 nM"})).toBeVisible();
 });
+
+test("binding-only receptor rows keep action and missing measurements independent", async ({ page }) => {
+  await page.goto("/tools/compare?ids=pramlintide,bpc-157");
+  const matrix = page.getByRole("table", { name: "Direct receptor actions by molecule" });
+  const pair = matrix.getByRole("row", { name: /^AMY3 receptor/ });
+  await expect(pair.locator(".action-label")).toHaveText(["Unknown", "Unknown"]);
+  await expect(pair.getByRole("link", {name: "IC50 0.114 nM"})).toHaveAttribute("href", /25914609/);
+  await expect(pair.getByRole("cell").first()).toContainText("125I-rat amylin");
+  await expect(pair.getByRole("cell").last()).toContainText("Affinity · Unknown");
+  await page.getByLabel("Show differing rows only").check();
+  await expect(pair).toBeVisible();
+  await page.goto("/compare/bpc-157-vs-tb-500");
+  await expect(page.getByText("Receptor affinity · Unknown for each selected molecule.")).toBeVisible();
+});
