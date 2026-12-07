@@ -25,7 +25,8 @@ export const COMPOUND_HUE_CLASSES: Record<CompoundHue, string> = {
  * monograph, the comparer, and the planner.
  */
 export function compoundTierClasses(tier: string): string {
-  return COMPOUND_HUE_CLASSES[compoundHue(tier)];
+  const hue = compoundHue(tier);
+  return `compound-tier tier-${hue} ${COMPOUND_HUE_CLASSES[hue]}`;
 }
 
 /**

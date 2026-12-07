@@ -194,9 +194,16 @@ export default async function HormonePage({
 
         <Container className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] lg:gap-16">
           {/* ── Main column ── */}
-          <div className="min-w-0">
+          <div className="profile-reading min-w-0">
+            <fieldset className="reading-width mb-6 hidden sm:block">
+              <legend className="text-sm font-semibold">Reading width</legend>
+              <div className="mt-1 flex gap-4 text-sm">
+                <label><input type="radio" name="reading-width" value="standard" defaultChecked /> Standard</label>
+                <label><input type="radio" name="reading-width" value="wide" /> Wide</label>
+              </div>
+            </fieldset>
             <ProfileReceptorActions hormone={h} />
-            <section className="mt-12">
+            <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} />
               {h.slug === "oxytocin" && <SequenceSignalHero />}
@@ -255,7 +262,7 @@ export default async function HormonePage({
             </section>
 
             {(h.mw || h.halfLife) && (
-              <section className="mt-12">
+              <section className="profile-section">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="font-display text-2xl font-semibold">Key properties</h2>
                   {evidenceFloor && <EvidenceFloor floor={evidenceFloor} />}
@@ -336,7 +343,7 @@ export default async function HormonePage({
             {h.slug === "bpc-157" && <BpcHumanEvidence>{!h.narrative?.length && bridge}</BpcHumanEvidence>}
 
             {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
-              <section className="mt-12">
+              <section className="profile-section">
                 {(h.narrative?.length ?? 0) + Number(Boolean(bridge)) >= 2 && (
                   <h2 className="font-display text-2xl font-semibold">In depth</h2>
                 )}
@@ -353,7 +360,7 @@ export default async function HormonePage({
 
             {note && <SupplierBlock note={note} endogenous={h.type === "endogenous"} />}
 
-            <section className="mt-12">
+            <section className="profile-section">
               <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>
               <ul className="mt-5 space-y-3">
                 {h.facts.map((f, i) => (
@@ -368,7 +375,7 @@ export default async function HormonePage({
             <ResearchOutlook slug={h.slug} />
 
             {regulatory && regMeta && (
-              <section id="regulatory" className="mt-12 scroll-mt-24">
+              <section id="regulatory" className="profile-section scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="font-display text-2xl font-semibold">Regulatory status</h2>
                   <span className="text-xs text-ink/40">
@@ -432,7 +439,7 @@ export default async function HormonePage({
             )}
 
             {faqs.length > 0 && (
-              <section className="mt-12">
+              <section className="profile-section">
                 <h2 className="font-display text-2xl font-semibold">Common questions</h2>
                 <dl className="mt-5 space-y-3">
                   {faqs.map((f) => (
@@ -470,7 +477,7 @@ export default async function HormonePage({
             <LiveEvidenceBlock slug={h.slug} label={h.abbr ?? h.name} />
 
             {references.length > 0 && (
-              <section className="mt-12">
+              <section className="profile-section">
                 <h2 className="font-display text-2xl font-semibold">Selected literature</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   Curated peer-reviewed reviews, sourced from PubMed. Selected for
@@ -503,7 +510,7 @@ export default async function HormonePage({
             )}
 
             {extRefs.length > 0 && (
-              <section className="mt-12">
+              <section className="profile-section">
                 <h2 className="font-display text-2xl font-semibold">External references</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   {h.abbr ?? h.name} in the public knowledge graph — the same entity

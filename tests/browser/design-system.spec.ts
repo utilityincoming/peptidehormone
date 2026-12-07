@@ -1,0 +1,93 @@
+import { expect, test } from "@playwright/test";
+
+test("generated pairs identify their source and link to relevant editorials", async ({ page }) => {
+  await page.goto("/compare/retatrutide-vs-tirzepatide");
+  await expect(page.getByText("Auto-generated comparison", {exact:true})).toBeVisible();
+  const editorial = page.getByRole("link", { name: /Related editorial · Semaglutide vs Tirzepatide/i });
+  await expect(editorial).toHaveAttribute("href", "/compare/semaglutide-vs-tirzepatide");
+  await editorial.click();
+  await expect(page.locator("h1")).toContainText("Semaglutide");
+  await expect(page.locator(".compare-origin")).toHaveCount(0);
+  await page.goto("/compare/amylin-vs-eloralintide");
+  await expect(page.locator(".compare-origin")).toHaveText("Auto-generated comparison");
+});
+
+test("a keyboard reader can widen profile prose with JavaScript disabled", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({javaScriptEnabled: false, baseURL, viewport: {width:1280, height:900}});
+  try {
+    const page = await context.newPage();
+    await page.goto("/hormones/oxytocin");
+    const prose = page.locator(".profile-reading .article-prose").first();
+    const width = () => prose.evaluate(el => el.getBoundingClientRect().width);
+    const standard = await width();
+    await page.getByRole("radio", {name:"Standard"}).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("radio", {name:"Wide"})).toBeChecked();
+    expect(await width()).toBeGreaterThan(standard);
+    await page.keyboard.press("ArrowLeft");
+    expect(await width()).toBe(standard);
+  } finally {
+    await context.close();
+  }
+});
+
+test("the compact catalog adapts from one column to four", async ({ page }) => {
+  await page.goto("/catalog");
+  const card = page.locator(".catalog-card").first();
+  for (const [width, columns] of [[320, 1], [768, 2], [1280, 4], [1920, 4]]) {
+    await page.setViewportSize({width, height:900});
+    expect(await card.evaluate(el => getComputedStyle(el.parentElement!).gridTemplateColumns.split(" ").length)).toBe(columns);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("tier text stays legible across both palettes and simulated color vision", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "The same badge palette is shared across viewports.");
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({colorScheme: theme});
+    for (const [path, selector, count] of [["/catalog", ".catalog-card .compound-tier", 5], ["/methodology", "[data-claim-tier]", 6]] as const) {
+      await page.goto(path);
+      const measurements = await page.locator(selector).evaluateAll(badges => {
+        const canvas = document.createElement("canvas").getContext("2d", {willReadFrequently:true})!;
+        function paint(color: string) {
+          canvas.fillStyle = color;
+          canvas.fillRect(0,0,1,1);
+          return Array.from(canvas.getImageData(0,0,1,1).data).slice(0,3).map(byte => {
+            const c = byte / 255;
+            return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+          });
+        }
+        // Machado et al. (2009), severity 1.0, applied to linear-light sRGB.
+        const matrices = {
+          typical:[[1,0,0],[0,1,0],[0,0,1]],
+          protanopia:[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],
+          deuteranopia:[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.011820,.042940,.968881]],
+        };
+        return badges.map(el => {
+          const layers: string[] = [];
+          for (let p: Element | null = el; p; p = p.parentElement) layers.unshift(getComputedStyle(p).backgroundColor);
+          paint("white");
+          layers.forEach(paint);
+          const bg = paint("transparent");
+          const fg = paint(getComputedStyle(el).color);
+          const ratios = Object.entries(matrices).map(([vision, matrix]) => {
+            const lum = (rgb: number[]) => matrix.reduce((sum, row, i) => {
+              const linear = row.reduce((value, coeff, j) => value + coeff * rgb[j], 0);
+              return sum + Math.max(0, Math.min(1, linear)) * [.2126,.7152,.0722][i];
+            }, 0);
+            const a = lum(bg), b = lum(fg);
+            return {vision, ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+          });
+          return {grade:el.getAttribute("data-claim-tier") ?? el.textContent, ratios};
+        });
+      });
+      expect(new Set(measurements.map(m => m.grade)).size).toBe(count);
+      for (const {grade, ratios} of measurements) for (const {vision, ratio} of ratios) {
+        expect(ratio, `${theme} ${grade} ${vision}`).toBeGreaterThanOrEqual(4.5);
+      }
+      await info.attach(theme + path.replace("/", "-") + "-contrast.json", {
+        body:JSON.stringify(measurements), contentType:"application/json",
+      });
+    }
+  }
+});
