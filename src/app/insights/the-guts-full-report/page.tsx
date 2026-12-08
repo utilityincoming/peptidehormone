@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,17 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-guts-full-report")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "Gut Hormones and Appetite: How PYY, CCK, GLP-1 and the Satiety Signals Work — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "Gut Hormones and Appetite: PYY, CCK, GLP-1 and the Satiety Signals · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Gut Hormones and Appetite: How PYY, CCK, GLP-1 and the Satiety Signals Work — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

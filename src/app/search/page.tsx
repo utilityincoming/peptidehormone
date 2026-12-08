@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -6,13 +7,12 @@ import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResul
 import { resultType, searchHref } from "@/lib/search-types";
 import SearchPageInput from "@/components/SearchPageInput";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/search",
   title: "Search",
-  alternates: { canonical: "/search" },
-  description:
-    "Search the peptide hormone reference — molecules, insights, families, and glossary terms.",
+  description: "Search the peptide hormone reference — molecules, insights, families, and glossary terms.",
   robots: { index: false, follow: true },
-};
+});
 
 export default async function SearchPage({
   searchParams,

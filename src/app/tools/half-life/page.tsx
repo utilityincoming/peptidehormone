@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/meta";
+import { TOOLS } from "@/lib/tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -6,22 +8,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
 
 
-const DESCRIPTION =
-  "Model how much of a peptide remains over time, and how dose frequency vs half-life builds to steady state — accumulation, peak-to-trough swing, time to steady state, and a concentration-over-time chart. Educational only.";
+const tool = TOOLS.find(t => t.href === "/tools/half-life")!;
 
-export const metadata: Metadata = {
-  title: "Peptide half-life & dosing calculator",
-  alternates: { canonical: "/tools/half-life" },
-  description: DESCRIPTION,
-  openGraph: {
-    title: "Peptide half-life & dosing calculator · Peptide Hormone",
-    description: DESCRIPTION,
-    url: "/tools/half-life",
-    type: "website",
-    siteName: "Peptide Hormone",
-    images: ["/opengraph-image"],
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  path: tool.href,
+  title: tool.name,
+  description: tool.blurb,
+});
 
 export default async function HalfLifePage({
   searchParams,
@@ -31,12 +24,7 @@ export default async function HalfLifePage({
   return (
     <>
       <JsonLd
-        data={toolLd({
-          path: "/tools/half-life",
-          name: "Half-life & dosing calculator",
-          description:
-            "Model how much of a peptide remains over time and how dose frequency versus half-life builds to steady state — accumulation, peak-to-trough swing, and a concentration-over-time chart.",
-        })}
+        data={toolLd({ path: tool.href, name: tool.name, description: tool.blurb })}
       />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-gip-paradox")!;
 
-export const metadata: Metadata = {
-  title: "GIP Agonist vs Antagonist: Why Both Cause Weight Loss — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "GIP Agonist vs Antagonist: Why Both Cause Weight Loss — Reference Guide");
 
 // External primary sources — named inline so each trial claim stays checkable.
 const REF = {

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("epo-without-the-blood")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "ARA-290 (Cibinetide): EPO's Tissue Protection Without the Red Cells — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "EPO Without the Blood: ARA-290, the Innate Repair Receptor, and an Honest Evidence Read · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "ARA-290 (Cibinetide): EPO's Tissue Protection Without the Red Cells — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("eloratzp")!;
 
-export const metadata: Metadata = {
-  title: "What is EloraTZP? Eloralintide + Tirzepatide Weight Loss vs Tirzepatide Alone — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "What is EloraTZP? Eloralintide + Tirzepatide Weight Loss vs Tirzepatide Alone — Reference Guide");
 
 const REF = {
   eloraTzp:

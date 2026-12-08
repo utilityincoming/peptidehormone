@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,15 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-brake-and-the-alarm")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What Is Cholecystokinin (CCK)? The Satiety Hormone That Also Triggers Panic — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Is Cholecystokinin (CCK)? The Satiety Hormone That Also Triggers Panic — Reference Guide");
 
 // External primary sources — named inline so each claim stays checkable.
 const REF = {

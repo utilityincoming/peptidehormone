@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import { supplierNote } from "@/lib/supplier-notes";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,15 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const v = getVendor(vendor);
   if (!v) return {};
   const codeBit = v.code ? ` Reader code ${v.code}.` : "";
-  return {
-    title: `${v.name} — what the network sources there`,
-    description: `${v.name} through the American Peptide network: ${v.carries.size} molecules from this catalog, research-use-only, each linked to its product page.${codeBit} What's visible about their testing and shipping, and how we pick.`,
-    alternates: { canonical: `/available/${v.key}` },
-    openGraph: {
-      title: `${v.name} · Peptide Hormone`,
-      description: `The ${v.carries.size} peptides this catalog can point you to at ${v.name}, research-use-only.${codeBit}`,
-    },
-  };
+  return pageMetadata({ path: `/available/${v.key}`, title: `${v.name} — what the network sources there`,
+    description: `${v.name} research-use listings for ${v.carries.size} catalog molecules. Review supplier testing, shipping, and individual product listings.${codeBit}` });
 }
 
 function faqsFor(v: (typeof VENDORS)[number]) {

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -11,19 +12,11 @@ import { aliasesFor } from "@/lib/aliases";
 const DESCRIPTION =
   "Static side-by-side comparisons of peptide hormones and their engineered analogs — receptor, half-life, evidence tier, and molecular weight. Educational only.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/compare",
   title: "Peptide comparisons",
-  alternates: { canonical: "/compare" },
   description: DESCRIPTION,
-  openGraph: {
-    title: "Peptide comparisons · Peptide Hormone",
-    description: DESCRIPTION,
-    url: "/compare",
-    type: "website",
-    siteName: "Peptide Hormone",
-    images: ["/opengraph-image"],
-  },
-};
+});
 
 function pairLabel(slug: string): string {
   const h = getHormone(slug);

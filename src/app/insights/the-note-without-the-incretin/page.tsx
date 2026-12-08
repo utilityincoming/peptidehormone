@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,14 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-note-without-the-incretin")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "Eloralintide Explained: How Lilly's Selective Amylin Agonist Is Built, and What the Trials Show",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Eloralintide Explained: How Lilly's Selective Amylin Agonist Is Built, and What the Trials Show");
 
 // External primary sources — named inline so each evidence grade stays checkable.
 const REF = {

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("how-to-read-peptide-dosing")!;
 
-export const metadata: Metadata = {
-  title: "Peptide Dosing: Label vs Trial vs Community — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Peptide Dosing: Label vs Trial vs Community — Reference Guide");
 
 const REF = {
   wegovy: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s029lbl.pdf",

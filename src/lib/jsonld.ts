@@ -18,7 +18,7 @@ import { aliasesFor } from "@/lib/aliases";
 export const SITE_URL = "https://peptidehormone.com";
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
-const LOGO = `${SITE_URL}/opengraph-image`;
+const LOGO = `${SITE_URL}/apple-icon.png`;
 
 type Node = Record<string, unknown>;
 
@@ -29,6 +29,7 @@ const SITE_REF = { "@id": SITE_ID };
 // requirements without relying on cross-block @id resolution for the logo.
 const PUBLISHER = {
   "@type": "Organization",
+  "@id": ORG_ID,
   name: "Peptide Hormone",
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: LOGO },
@@ -67,7 +68,7 @@ export function siteLd(): Node {
       description:
         "An independent, research-grade reference on the peptide hormone system. Educational only — not medical advice.",
       logo: { "@type": "ImageObject", url: LOGO },
-      image: LOGO,
+      image: `${SITE_URL}/opengraph-image`,
     },
     {
       "@type": "WebSite",
@@ -76,14 +77,11 @@ export function siteLd(): Node {
       url: SITE_URL,
       inLanguage: "en",
       publisher: ORG_REF,
-      // Sitelinks-searchbox: a query runs the catalog's own search, which reads
-      // the ?q= param (see CatalogBrowser). The target must be a working search,
-      // so this points at /catalog — never the unadvertised research agent.
       potentialAction: {
         "@type": "SearchAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: `${SITE_URL}/catalog?q={search_term_string}`,
+          urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
         },
         "query-input": "required name=search_term_string",
       },
@@ -168,7 +166,7 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
     inLanguage: "en",
     isPartOf: SITE_REF,
     publisher: ORG_REF,
-    primaryImageOfPage: `${url}/opengraph-image`,
+    primaryImageOfPage: { "@type": "ImageObject", url: `${url}/opengraph-image` },
     about: { "@id": `${url}#substance` },
     breadcrumb: { "@id": `${url}#breadcrumb` },
     ...(citation.length ? { citation } : {}),
@@ -198,7 +196,16 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
     })),
   };
 
-  return graph([page, substance, faqPage, crumbs]);
+  const article: Node = {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    url, headline: h.name, description: h.lead ?? h.summary,
+    mainEntityOfPage: { "@id": url },
+    about: { "@id": `${url}#substance` },
+    author: ORG_REF, publisher: ORG_REF, image: `${url}/opengraph-image`,
+    ...(citation.length ? { citation } : {}),
+  };
+  return graph([page, article, substance, faqPage, crumbs]);
 }
 
 // ── Family hub: CollectionPage + ItemList of members + breadcrumb ──
@@ -272,7 +279,7 @@ export function insightLd(
   faqs?: { q: string; a: string }[],
 ): Node {
   const url = `${SITE_URL}/insights/${insight.slug}`;
-  const modified = parseReviewed(insight.reviewed);
+  const modified = insight.updated;
   const article: Node = {
     "@type": "Article",
     "@id": url,
@@ -557,19 +564,4 @@ function itemList(items: { name: string; path: string }[]): Node {
       url: abs(it.path),
     })),
   };
-}
-
-const MONTHS: Record<string, number> = {
-  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
-  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
-};
-
-// "June 2026" → "2026-06-01" (ISO date for dateModified). Returns undefined for
-// any label that isn't a clean "Month YYYY", so we never emit a fabricated date.
-function parseReviewed(label: string): string | undefined {
-  const m = label.trim().match(/^([A-Za-z]+)\s+(\d{4})$/);
-  if (!m) return undefined;
-  const month = MONTHS[m[1].toLowerCase()];
-  if (!month) return undefined;
-  return `${m[2]}-${String(month).padStart(2, "0")}-01`;
 }

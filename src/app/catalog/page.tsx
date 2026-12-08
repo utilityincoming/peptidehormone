@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { referenceCounts } from "@/lib/reference-counts";
 import type { Metadata } from "next";
@@ -8,11 +9,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { HORMONES } from "@/lib/hormones";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/catalog",
   title: "Catalog — every peptide hormone, one index",
-  alternates: { canonical: "/catalog" },
   description: `Browse and search the full catalog of ${referenceCounts.molecules} peptide hormones across ${referenceCounts.families} signaling families — by molecule, receptor, source, or class. Research-grade and independent.`,
-};
+});
 
 export default function CatalogPage() {
   return (

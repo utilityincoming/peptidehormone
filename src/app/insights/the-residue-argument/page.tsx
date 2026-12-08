@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,18 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-residue-argument")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Peptide Drug Design: How One Amino-Acid Change Turns a Hormone Into a Drug · Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "The Residue Argument: One Amino Acid Separates a Hormone From a Drug · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Peptide Drug Design: How One Amino-Acid Change Turns a Hormone Into a Drug · Reference Guide");
 
 // Primary sources — named inline so each structural claim stays checkable.
 const REF = {

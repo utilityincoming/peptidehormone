@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,18 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("glp-3-bull-case")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "The GLP-3 Bull Case: What Retatrutide's Phase 3 Trials Actually Support — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "The GLP-3 bull case · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "The GLP-3 Bull Case: What Retatrutide's Phase 3 Trials Actually Support — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,17 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-clock-under-the-list")!;
 
-export const metadata: Metadata = {
-  title:
-    "How to Read a Peptide Stack: Half-Life, Shared Receptors, and Seller Timing — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "The Clock Under the List: Half-Life Is What a Peptide Stack Actually Is · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "How to Read a Peptide Stack: Half-Life, Shared Receptors, and Seller Timing — Reference Guide");
 
 const REF = {
   teichman: "https://pubmed.ncbi.nlm.nih.gov/16352683/", // Teichman et al. 2006, JCEM — CJC-1295 terminal half-life ~6–8 days

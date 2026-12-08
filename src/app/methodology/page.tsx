@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -27,17 +28,11 @@ const SUPPLIER_NAMES = VENDORS.map((v) => v.name).reduce(
   "",
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/methodology",
   title: "Methodology & standards",
-  alternates: { canonical: "/methodology" },
-  description:
-    "How Peptide Hormone sources references, grades evidence, classifies molecules, and bounds its scope — the standard behind an editorially independent, research-grade reference.",
-  openGraph: {
-    title: "Methodology & standards · Peptide Hormone",
-    description:
-      "The standard behind the catalog: how we source references, grade evidence, classify molecules, and bound our scope.",
-  },
-};
+  description: "How Peptide Hormone sources references, grades evidence, classifies molecules, and bounds its scope — the standard behind an editorially independent, research-grade reference.",
+});
 
 /* What each rung of the compound ladder means. Keyed by CompoundTier and
    rendered in COMPOUND_TIERS order, so the page cannot drift out of sync with

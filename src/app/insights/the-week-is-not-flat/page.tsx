@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,12 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-week-is-not-flat")!;
 
-export const metadata: Metadata = {
-  title: "Cagrilintide Across the Week: Why One Day Is a Bad Sample",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Cagrilintide Across the Week: Why One Day Is a Bad Sample");
 
 const REF = {
   phase2: "https://pubmed.ncbi.nlm.nih.gov/34798060/",

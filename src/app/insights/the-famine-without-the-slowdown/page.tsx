@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -10,12 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-famine-without-the-slowdown")!;
 
-export const metadata: Metadata = {
-  title: "Caloric Restriction & Longevity: The Famine Without the Metabolic Slowdown — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Caloric Restriction & Longevity: The Famine Without the Metabolic Slowdown — Reference Guide");
 
 const PAPER = "https://doi.org/10.1038/s41586-026-10940-7";
 

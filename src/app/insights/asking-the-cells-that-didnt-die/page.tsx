@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,12 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("asking-the-cells-that-didnt-die")!;
 
-export const metadata: Metadata = {
-  title: "What is Humanin? The Mitochondrial Survival Peptide — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "What is Humanin? The Mitochondrial Survival Peptide — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,19 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("two-ways-to-ask-for-growth")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "GHRH vs Ghrelin / GHRPs: How GH Secretagogues Release Growth Hormone — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Two Ways to Ask for Growth: GHRH Analogs, GHRPs, and the Pulsatile GH Axis · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "GHRH vs Ghrelin / GHRPs: How GH Secretagogues Release Growth Hormone — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

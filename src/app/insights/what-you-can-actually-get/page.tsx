@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -31,13 +32,7 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Cataloged vs. reachable: which research peptides you can actually source",
-  description:
-    "Every catalogue lists what peptides exist. Here's what's actually reachable at research grade now, what the July 2026 FDA compounding vote did and didn't change, and why availability, not identity, is the real bottleneck.",
-  alternates: { canonical: "/insights/what-you-can-actually-get" },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Cataloged vs. reachable: which research peptides you can actually source");
 
 export default function Article() {
   return (

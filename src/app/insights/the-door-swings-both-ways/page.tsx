@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,17 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-door-swings-both-ways")!;
 
-export const metadata: Metadata = {
-  title:
-    "Compounded GLP-1 and Research-Peptide Rules in 2026: What Actually Changed — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "The Door Swings Both Ways: 2026's Two Opposite Moves in Peptide Availability · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Compounded GLP-1 and Research-Peptide Rules in 2026: What Actually Changed — Reference Guide");
 
 // External sources — regulatory primaries and explainers, named inline.
 const REF = {

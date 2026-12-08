@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,17 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-packet-and-the-peptide")!;
 
-export const metadata: Metadata = {
-  title:
-    "Epitalon and the 503A Nomination: What the Packet, the Literature, and the Vote Each Decided — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "The Packet and the Peptide: Epitalon’s Nomination, Its Literature, and a 7–4 Vote · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Epitalon and the 503A Nomination: What the Packet, the Literature, and the Vote Each Decided — Reference Guide");
 
 const REF = {
   meeting:

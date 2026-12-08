@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("slu-pp-332-vs-bam15")!;
 const description = "SLU-PP-332 vs BAM15: ERR agonism, mitochondrial uncoupling, mouse results, missing human evidence, and why an untested stack is not exercise in a pill. Includes SLU-PP-915, the orally bioavailable ERR successor.";
-export const metadata: Metadata = {
-  title: "SLU-PP-332 vs BAM15: mechanisms, evidence and safety",
-  description,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: "SLU-PP-332 vs BAM15: Exercise Mimetics & Mitochondrial Uncouplers — Reference Guide", description },
-};
+export const metadata: Metadata = insightMetadata(insight, "SLU-PP-332 vs BAM15: mechanisms, evidence and safety");
 const REF = {
   exercise: "https://pubmed.ncbi.nlm.nih.gov/36988910/",
   metabolic: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801787/",

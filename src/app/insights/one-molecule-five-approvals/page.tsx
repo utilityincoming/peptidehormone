@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,18 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("one-molecule-five-approvals")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What a Drug Trial Has to Prove: Endpoints, Surrogates and Why One Drug Needs Several FDA Approvals · Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "One Molecule, Five Approvals: What Each Claim Has to Prove · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What a Drug Trial Has to Prove: Endpoints, Surrogates and Why One Drug Needs Several FDA Approvals · Reference Guide");
 
 // Primary sources, named inline.
 const REF = {

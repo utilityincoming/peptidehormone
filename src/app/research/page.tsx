@@ -1,15 +1,15 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site";
 import { VENDORS } from "@/lib/affiliate";
 import ResearchAgent from "@/components/ResearchAgent";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/research",
   title: "Research agent",
-  alternates: { canonical: "/research" },
-  description:
-    "Ask the peptide hormone research agent — grounded answers with linked citations from PubChem, UniProt, ClinicalTrials.gov, and PubMed.",
-};
+  description: "Ask the peptide hormone research agent — grounded answers with linked citations from PubChem, UniProt, ClinicalTrials.gov, and PubMed.",
+});
 
 export default function ResearchPage() {
   return (
