@@ -28,7 +28,7 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
 
   return (
     <figure className="scientific-frame">
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      <div className={compactPayload ? "profile-structures" : "grid grid-cols-3 gap-2 sm:gap-4"}>
         {structures.map((s) => {
           const pep = peptidePath(s.peptide);
           const nTerm = s.peptide[0];

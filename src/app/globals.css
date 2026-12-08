@@ -442,3 +442,27 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
     --reading-measure: min(60ch, 90%);
   }
 }
+
+.profile-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-group); padding: var(--figure-inset);
+  margin-top: var(--space-card); background: var(--panel); border-radius: var(--card-radius);
+}
+.profile-facts dt { font-size: .8125rem; color: var(--text-secondary); }
+.profile-facts dd { font-weight: 500; overflow-wrap: anywhere; }
+.profile-facts > :last-child { grid-column: 1 / -1; }
+.profile-reading > section + section { margin-block-start: var(--section-space); }
+.profile-reading .profile-section { border-top: 1px solid var(--card-rule); padding-top: var(--space-group); }
+.profile-reading .scientific-frame { margin-block-start: var(--space-group); }
+.profile-reading picture img { border-radius: var(--card-radius); background: var(--surface); }
+.profile-structures { display: grid; gap: var(--space-card); }
+.profile-structures > div { display: grid; grid-template-columns: 40% 1fr; align-content: center; align-items: center; column-gap: var(--space-card); padding: var(--space-card); background: var(--panel); border-radius: var(--card-radius); }
+.profile-structures picture { grid-row: span 2; }
+.profile-structures p { align-self: end; }
+.profile-structures a { align-self: start; }
+@media (min-width: 40rem) {
+  .profile-facts { grid-template-columns: 1fr 1fr 2fr; }
+  .profile-facts > :last-child { grid-column: auto; }
+  .profile-structures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .profile-structures > div { display: flex; }
+}
