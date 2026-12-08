@@ -32,11 +32,11 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
 
   return (
     <div data-glance-table className="overflow-x-auto reference-card">
-      <table className="w-full border-collapse text-left text-sm [&_:is(td,th)]:px-3">
+      <table className="glance-table w-full border-collapse text-left text-sm [&_:is(td,th)]:px-3">
         <thead>
           <tr className="border-b border-ink/10 bg-panel text-xs uppercase tracking-wide text-muted">
             <Th disabled={rows.length < 2} onClick={() => setSort("name")} active={sort === "name"}>Molecule</Th>
-            <th className="p-4 font-medium">Receptor</th>
+            <th data-cell="receptor" className="p-4 font-medium">Receptor</th>
             <Th disabled={rows.length < 2} onClick={() => setSort("evidence")} active={sort === "evidence"}>Evidence</Th>
             <Th align="right" disabled={rows.length < 2} onClick={() => setSort("mw")} active={sort === "mw"}>MW</Th>
             <Th disabled={rows.length < 2} onClick={() => setSort("halflife")} active={sort === "halflife"}>Half-life</Th>
@@ -46,20 +46,20 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
           {!rows.length && <tr data-glance-empty><td colSpan={5}>No molecules match. Clear a filter to see more records.</td></tr>}
           {ordered.map((row) => (
             <tr key={row.slug} className="border-t border-ink/[0.06] transition-colors hover:bg-panel/60">
-              <td className="p-4 align-top">
+              <td data-cell="name" className="p-4 align-top">
                 <Link href={`/hormones/${row.slug}`} className="font-medium text-ink hover:text-accent">
                   {row.name}
                 </Link>
                 {row.abbr && <span className="ml-2 font-mono text-xs text-ink/40">{row.abbr}</span>}
               </td>
-              <td className="max-w-xs p-4 align-top leading-6 text-ink/65">{row.receptor}</td>
-              <td className="p-4 align-top">
+              <td data-cell="receptor" data-label="Receptor" className="max-w-xs p-4 align-top leading-6 text-ink/65">{row.receptor}</td>
+              <td data-cell="evidence" className="p-4 align-top">
                 <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${row.evidenceClass}`}>{row.evidence}</span>
               </td>
-              <td className="whitespace-nowrap p-4 align-top text-right font-mono text-xs tabular-nums text-ink/70">
+              <td data-cell="mw" data-label="Mass (Da)" className="whitespace-nowrap p-4 align-top text-right font-mono text-xs tabular-nums text-ink/70">
                 {row.mw ? `${row.mwApprox ? "≈" : "~"}${row.mw.toLocaleString()}` : "—"}
               </td>
-              <td className="min-w-[6rem] p-4 align-top leading-6 text-ink/70">{row.halfLife ?? "—"}</td>
+              <td data-cell="halflife" data-label="Half-life" className="min-w-[6rem] p-4 align-top leading-6 text-ink/70">{row.halfLife ?? "—"}</td>
             </tr>
           ))}
         </tbody>
