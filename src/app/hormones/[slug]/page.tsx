@@ -1,3 +1,5 @@
+import { sequenceFor } from "@/lib/sequences";
+import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
 import { StructureHero } from "@/components/StructureHero";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
@@ -104,6 +106,8 @@ export default async function HormonePage({
   const bridge = note && <p className="article-prose mt-5">{note.bridge}</p>;
   const neighbors = relatedMolecules(h);
 
+  const seq = sequenceFor(h.slug);
+  const residues = seq?.residues?.length ?? seq?.chains?.reduce((sum, chain) => sum + chain.residues.length, 0);
   const identity = [
     { label: "Class", value: h.class },
     { label: "Source", value: h.source },
@@ -196,8 +200,14 @@ export default async function HormonePage({
               <a href="#overview">Overview</a>
               <a href="#receptor-actions">Receptor actions</a>
               <a href="#mechanism">Sequence and mechanism</a>
+              {(h.mw || h.halfLife) && <a href="#pharmacokinetics">Properties and half-life</a>}
               <a href="#evidence">Evidence</a>
             </nav>
+            <dl className="profile-facts">
+              <div><dt>Sequence</dt><dd>{residues ? `${residues} residues` : "Unknown"}</dd></div>
+              <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
+              <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>
+            </dl>
           </Container>
         </section>
 
@@ -215,6 +225,7 @@ export default async function HormonePage({
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} />
+              {h.slug !== "oxytocin" && h.slug !== "retatrutide" && <p className="figure-note mt-2">This profile shows a sequence and mechanism schematic. No experimental backbone trace is displayed here.</p>}
               {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
               {figure ? (
                 <figure className="diagram-frame scientific-frame mt-8">
@@ -241,7 +252,7 @@ export default async function HormonePage({
                 {h.thread}
               </p>
             )}
-            <section className="mt-10">
+            <section className="profile-section">
               <h2 className="font-display text-2xl font-semibold">Identity</h2>
               <dl className="mt-5 overflow-hidden rounded-2xl border border-ink/10">
                 {identity.map((row, i) => (
@@ -271,7 +282,7 @@ export default async function HormonePage({
             </section>
 
             {(h.mw || h.halfLife) && (
-              <section className="profile-section">
+              <section id="pharmacokinetics" className="profile-section scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="font-display text-2xl font-semibold">Key properties</h2>
                   {evidenceFloor && <EvidenceFloor floor={evidenceFloor} />}
@@ -299,7 +310,7 @@ export default async function HormonePage({
                   {h.halfLife && (
                     <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
                       <div className="text-xs font-medium uppercase tracking-wide text-ink/40">
-                        Half-life (native)
+                        Catalog half-life
                       </div>
                       <div className="mt-1 font-display text-xl font-semibold text-ink">{h.halfLife}</div>
                       {claimByField["half_life"] && (
@@ -325,9 +336,9 @@ export default async function HormonePage({
                     </div>
                   )}
                 </div>
+                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p className="figure-note mt-3">Elimination curve unavailable. A numeric catalog half-life is required.</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
-                  Approximate values for the native hormone; engineered analogs are
-                  often deliberately larger and far longer-acting. Each figure carries
+                  Each figure carries
                   its own provenance tier, and the floor is the weakest of them - the{" "}
                   <Link
                     href="/methodology"
@@ -367,7 +378,6 @@ export default async function HormonePage({
               </section>
             )}
 
-            {note && <SupplierBlock note={note} endogenous={h.type === "endogenous"} />}
 
             <section className="profile-section">
               <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>
@@ -564,7 +574,7 @@ export default async function HormonePage({
                 <li><Link href={`/tools/compare?ids=${h.slug}`} className="block py-2 text-accent hover:underline">Choose a comparison molecule</Link></li>
               </ul>
             </section>
-            {!note && <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />}
+
 
             {deepDives.length > 0 && (
               <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
@@ -638,6 +648,8 @@ export default async function HormonePage({
               treatment. Mechanisms are summarized from public scientific
               literature and may simplify active areas of research.
             </p>
+            {note ? <div className="source-utility"><SupplierBlock note={note} endogenous={h.type === "endogenous"} /></div>
+              : <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />}
           </aside>
         </Container>
       </main>

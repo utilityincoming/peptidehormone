@@ -3,7 +3,7 @@ export function ProfilePlateImage({ id, width, height, alt }: {
   id: string; width: number; height: number; alt: string;
 }) {
   const wide = id === "7RYC";
-  const sizes = wide ? "(min-width: 1024px) 620px, 92vw" : "(min-width: 1024px) 195px, 27vw";
+  const sizes = wide ? "(min-width: 1024px) 620px, 92vw" : "(min-width: 1024px) 195px, (min-width: 640px) 27vw, 38vw";
   const widths = wide ? [480, 960, 1440] : [157, 314, 628];
   function candidates(theme: string, format: string) {
     return widths.map(w => `/artwork/structures/${id}-${theme}-${w}.${format} ${w}w`).join(", ");
