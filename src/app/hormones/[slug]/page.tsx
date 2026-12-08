@@ -136,9 +136,18 @@ export default async function HormonePage({
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
                 <p>{h.lead}</p>
               </div>
-              <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
-                Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
-              </Link>
+              {h.slug === "eloralintide" ? (
+                <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
+                  <a className="profile-compare" href="#eloralintide-evidence-watch">Read the phase 2 evidence</a>
+                  <Link className="py-2 text-sm font-semibold underline underline-offset-4" href={`/compare/${comparePairPath("amylin", h.slug)}`}>
+                    Compare with amylin
+                  </Link>
+                </nav>
+              ) : (
+                <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
+                  Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
               <span className="rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/65">
@@ -454,7 +463,7 @@ export default async function HormonePage({
 
             {h.slug === "eloralintide" && (
               <section className="rounded-lg border border-ink/10 bg-panel/40 p-5" aria-labelledby="eloralintide-evidence-watch">
-                <h2 id="eloralintide-evidence-watch" className="font-display text-xl font-semibold">What would change our mind?</h2>
+                <h2 id="eloralintide-evidence-watch" tabIndex={-1} className="scroll-mt-24 font-display text-xl font-semibold">Eloralintide phase 2 evidence</h2>
                 <p className="mt-2 text-sm text-secondary">
                   Evidence update · <time dateTime="2026-12-01">December 1, 2026</time>
                 </p>
