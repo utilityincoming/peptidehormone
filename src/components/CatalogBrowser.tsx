@@ -177,7 +177,7 @@ export default function CatalogBrowser() {
               <Link
                 key={h.slug}
                 href={`/hormones/${h.slug}`}
-                className="catalog-card group flex min-w-0 flex-col bg-surface focus-visible:-outline-offset-4 transition-colors hover:bg-panel"
+                className="catalog-card group row-span-5 grid min-w-0 grid-rows-subgrid gap-y-0 bg-surface focus-visible:-outline-offset-4 transition-colors hover:bg-panel"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className={`font-mono text-[11px] uppercase tracking-wide ${fam?.accent ?? "text-accent"}`}>
@@ -199,6 +199,7 @@ export default function CatalogBrowser() {
                     </span>
                   </span>
                 </div>
+                <div>
                 <h3 className="mt-2 font-display text-base font-semibold leading-tight group-hover:underline group-focus-visible:underline">
                   {h.name}
                   {h.abbr && <span className="font-mono text-sm font-normal text-ink/40"> · {h.abbr}</span>}
@@ -208,14 +209,15 @@ export default function CatalogBrowser() {
                     Matched {match.label}{match.note && ` · ${match.note}`}
                   </p>
                 )}
-                <p className="mt-2 flex-1 text-sm leading-5 text-secondary">{h.card}</p>
-                <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                </div>
+                <p className="mt-2 text-sm leading-5 text-secondary">{h.card}</p>
+                <div className="mt-3 flex flex-wrap content-start gap-1.5 text-xs">
                   {targets.length ? targets.map(id => {
                     const value = documentedAction(h, id);
                     return <span key={id} className="action-label" data-action={value}>{RECEPTORS[id]} · {ACTION_LABELS[value]}</span>;
                   }) : <span className="action-label" data-action="unknown">Direct receptor action · Unknown</span>}
                 </div>
-                <div className="mt-2 border-t border-ink/[0.06] pt-2">
+                <div className="mt-3 self-start border-t border-ink/[0.06] pt-2">
                   <SequenceAnchor hormone={h} />
                   <div className="mt-1 text-xs leading-5 text-muted">{h.class}</div>
                   {(h.mw || h.halfLife) && (
