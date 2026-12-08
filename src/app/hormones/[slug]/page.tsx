@@ -336,7 +336,7 @@ export default async function HormonePage({
                     </div>
                   )}
                 </div>
-                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p className="figure-note mt-3">Elimination curve unavailable. A numeric catalog half-life is required.</p>}
+                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">Elimination curve unavailable. A numeric catalog half-life is required.</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them - the{" "}

@@ -12,8 +12,10 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
         {hormones.map((h,i) => {
           const half = h.halfLifeMin;
           if (!half) return null;
-          const points = Array.from({length: 241}, (_,j) => {
-            const t = end * (j / 240) ** 3;
+          const segments = single ? 64 : 240;
+          const points = Array.from({length: segments + 1}, (_,j) => {
+            const progress = j / segments;
+            const t = end * (single ? progress : progress ** 3);
             return `${j ? "L" : "M"}${500*t/end},${100*(1-2**(-t/half))}`;
           });
           return <path key={h.slug} d={points.join(" ")} fill="none" stroke={i ? "var(--accent-teal)" : "var(--accent)"} strokeDasharray={i ? "6 4" : undefined} strokeWidth="var(--plot-stroke)" vectorEffect="non-scaling-stroke" />;

@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { controlStates } from "@/lib/interaction-states";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
 
 export function ProfileWashout({ minutes, unit, children }: {
   minutes: number; unit: "min" | "h" | "d"; children: ReactNode;
 }) {
+  const interactive = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [step, setStep] = useState(1);
   const unitMinutes = { min: 1, h: 60, d: 1440 }[unit];
   const elapsed = (n: number) => Number((minutes * n / unitMinutes).toPrecision(3));
@@ -26,8 +32,10 @@ export function ProfileWashout({ minutes, unit, children }: {
     </div>
     <label className="mt-4 grid gap-2 text-sm">
       <span className="flex flex-wrap justify-between gap-x-3"><span>Elapsed half-lives</span><output className="font-mono">{value}</output></span>
-      <input type="range" min="0" max="5" step="0.25" value={step} aria-label="Elapsed half-lives" aria-valuetext={value}
+      <input data-profile-washout disabled={!interactive} type="range" min="0" max="5" step="0.25" value={step} aria-label="Elapsed half-lives" aria-valuetext={value}
         onChange={event => setStep(Number(event.target.value))} className="w-full accent-accent" />
     </label>
   </div>;
 }
+
+ProfileWashout.states = controlStates("[data-profile-washout]", "[data-profile-washout-empty]");
