@@ -90,7 +90,7 @@ export function DocumentedRange({ id }: { id: string }) {
         </span>
         <Link
           href={`/tools/cycle-planner?p=${encodeURIComponent(p.id)}`}
-          className="text-xs text-accent-blue underline underline-offset-2 hover:text-ink"
+          className="tap text-xs text-accent-blue underline underline-offset-2 hover:text-ink"
         >
           Full dosing reference →
         </Link>

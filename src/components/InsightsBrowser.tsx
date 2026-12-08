@@ -123,7 +123,7 @@ export default function InsightsBrowser() {
           )}
 
           <section className="mt-14">
-            <SectionLabel>More deep-dives</SectionLabel>
+            <SectionLabel>More deep-dives <span className="tabular-nums">· {ARCHIVE.length}</span></SectionLabel>
             <ArchiveGrid items={ARCHIVE} className="mt-4" />
           </section>
         </>
@@ -152,7 +152,7 @@ function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: 
       className={`grid gap-3 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     >
       {items.map((post) => (
-        <InsightCard key={post.slug} post={post} />
+        <InsightCard key={post.slug} post={post} compact />
       ))}
     </div>
   );

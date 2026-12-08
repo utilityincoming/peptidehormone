@@ -67,7 +67,7 @@ export function StatusNote({ of }: { of: string[] }) {
 export function CrossLink({ href, label }: { href: string; label: string }) {
   return (
     <li>
-      <Link href={href} className="group flex items-start gap-2 text-ink/75 transition-colors hover:text-accent">
+      <Link href={href} className="crosslink group flex items-start gap-2 py-3 text-ink/75 transition-colors hover:text-accent sm:py-0">
         <span className="mt-0.5 text-ink/30 transition-colors group-hover:text-accent" aria-hidden>→</span>
         <span>{label}</span>
       </Link>

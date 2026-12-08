@@ -3,10 +3,10 @@ import Link from "next/link";
 import { getFamily } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
 
-export function InsightCard({ post }: { post: Insight }) {
+export function InsightCard({ post, compact = false }: { post: Insight; compact?: boolean }) {
   const family = getFamily(post.family);
   return (
-    <Link href={`/insights/${post.slug}`} className="insight-card group">
+    <Link href={`/insights/${post.slug}`} className="insight-card group" data-compact={compact || undefined}>
       <span className={`text-xs font-medium ${family?.accent ?? "text-secondary"}`}>{family?.name ?? "Peptide science"}</span>
       <h3 className="mt-2 text-lg font-semibold leading-snug group-hover:text-accent">{post.title}</h3>
       <EssayAnchor post={post} />
