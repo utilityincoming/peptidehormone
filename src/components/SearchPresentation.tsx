@@ -40,6 +40,9 @@ export function SearchResult({ result, query, compact = false }: { result: Searc
           <span className="block wrap-break-word text-[15px] font-semibold leading-snug text-ink">
             <MatchedText text={result.title} query={query} />
           </span>
+          {result.matchedName && <span className="mt-1 block text-sm text-secondary">
+            Matched {result.matchedName.label}{result.matchedName.note && ` · ${result.matchedName.note}`}
+          </span>}
           <span className={`mt-1 block wrap-break-word text-sm leading-snug text-secondary ${compact ? "line-clamp-2" : ""}`}>
             <MatchedText text={result.subtitle} query={query} />
           </span>

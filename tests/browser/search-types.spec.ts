@@ -81,3 +81,16 @@ test("empty filters offer one-tap switches on both search surfaces", async ({ pa
   await expect(dialog.getByRole("status")).toContainText("No matches");
   await expect(alternatives).toHaveCount(0);
 });
+
+test("catalog variants keep their context from quick search to the molecule profile", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search the reference" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("searchbox").fill("CJC-1295 (no-DAC)");
+  await expect(dialog.locator("li").first()).toContainText("Non-DAC variant covered in this entry");
+  await dialog.getByRole("link", { name: "View full results" }).click();
+  const match = page.locator("main li a").first();
+  await expect(match).toContainText("Non-DAC variant covered in this entry");
+  await match.click();
+  await expect(page).toHaveURL(/\/hormones\/cjc-1295$/);
+});

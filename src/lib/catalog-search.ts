@@ -1,7 +1,7 @@
 import { aliasesFor } from "./aliases";
 import type { Hormone } from "./hormones";
 
-type NameMatch = { label: string; note?: string };
+export type NameMatch = { label: string; note?: string };
 
 const catalogLabels: Record<string, NameMatch[]> = {
   "thymosin-alpha-1": [{ label: "Thymosin alpha-1" }, { label: "TA1" }],
@@ -16,20 +16,21 @@ const catalogLabels: Record<string, NameMatch[]> = {
   ],
 };
 
-function normalizeName(value: string) {
+export function normalizeName(value: string) {
   return value.toLowerCase().replace(/[\s\p{Pd}()™]/gu, "");
+}
+
+export function catalogNames(hormone: Hormone): NameMatch[] {
+  return [
+    ...(catalogLabels[hormone.slug] ?? []),
+    ...aliasesFor(hormone.slug).map((label) => ({ label })),
+    ...[hormone.abbr, hormone.name].flatMap((label) => label ? [{ label }] : []),
+  ];
 }
 
 export function catalogNameMatch(hormone: Hormone, query: string): NameMatch | undefined {
   const key = normalizeName(query);
   if (!key || query.trim().toLowerCase() === hormone.name.toLowerCase()) return;
-
-  const labels = [
-    ...(catalogLabels[hormone.slug] ?? []),
-    ...aliasesFor(hormone.slug).map((label) => ({ label })),
-    ...[hormone.abbr, hormone.name].flatMap((label) => label ? [{ label }] : []),
-  ];
-
   // Match exact normalized labels so a fragment of a name cannot imply equivalence.
-  return labels.find(({ label }) => normalizeName(label) === key);
+  return catalogNames(hormone).find(({ label }) => normalizeName(label) === key);
 }

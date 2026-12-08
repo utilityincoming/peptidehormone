@@ -84,3 +84,17 @@ describe("searchRecords", () => {
     assert.ok(results.length <= 3);
   });
 });
+
+describe("catalog name lookups", () => {
+  it("ranks normalized molecule names and development codes first", () => {
+    assert.equal(searchRecords("CJC1295")[0]?.href, "/hormones/cjc-1295");
+    assert.equal(searchRecords("ly 3437943")[0]?.href, "/hormones/retatrutide");
+    assert.equal(searchRecords("AP–RTA–3™")[0]?.matchedName?.note, "Vendor label");
+  });
+
+  it("keeps variant notes specific to complete matching labels", () => {
+    assert.equal(searchRecords("CJC-1295 (no-DAC)")[0]?.matchedName?.note, "Non-DAC variant covered in this entry");
+    assert.ok(searchRecords("CJC-1295").every(r => !r.matchedName));
+    assert.ok(searchRecords("AP-RTA").every(r => !r.matchedName));
+  });
+});
