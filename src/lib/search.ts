@@ -230,7 +230,12 @@ export function searchRecords(
     const catalogMatch = nameKey && record.catalogNames?.find(entry => entry.key === nameKey);
     if (catalogMatch) {
       const exactTitle = record.title.toLowerCase() === query.trim().toLowerCase();
-      scored.push({ record: exactTitle ? record : { ...record, matchedName: catalogMatch.name }, score: 1000 + Number(exactTitle) });
+      const name = catalogMatch.name;
+      const showLabel = name.label !== record.title || name.note;
+      scored.push({
+        record: showLabel ? { ...record, matchedName: name } : record,
+        score: 1000 + Number(exactTitle),
+      });
       continue;
     }
     const score = scoreRecord(record, tokens);
