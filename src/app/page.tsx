@@ -393,7 +393,7 @@ export default function Home() {
                       ...(frontier.halfLifeMin
                         ? [
                             {
-                              href: `/tools/half-life?molecule=${frontier.slug}`,
+                              href: `/tools/half-life?molecule=${frontier.slug}#catalog-result`,
                               label: "Model retatrutide’s half-life",
                             },
                           ]

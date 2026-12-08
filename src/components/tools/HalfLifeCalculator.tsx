@@ -236,7 +236,7 @@ export default function HalfLifeCalculator({
           </button>
         ))}
       </div>
-      {selected && <p className="figure-note">
+      {selected && <p id="catalog-result" tabIndex={-1} className="figure-note scroll-mt-24">
         Catalog half-life · {selected.value || selected.note === "Unknown" ? selected.note : `Unknown · ${selected.note}`}.{" "}
         {selected.value && Number.isFinite(t12) ? <>
           The model reaches 25% of a single dose after {dur(timeToFraction(0.25), unit)}.{" "}

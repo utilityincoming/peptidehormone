@@ -38,7 +38,7 @@ test("the homepage half-life example carries its molecule through to the curve",
   await page.getByRole("link", { name: "Model retatrutide’s half-life" }).click();
   await expect(page.getByLabel("Load from catalog")).toHaveValue("retatrutide");
   await expect(page.getByRole("link", { name: "Molecule profile", exact: true })).toHaveAttribute("href", "/hormones/retatrutide");
-  await expect(page.getByText(/The model reaches 25%/)).toBeVisible();
+  await expect(page.getByText(/The model reaches 25%/)).toBeInViewport();
   await page.getByRole("link", { name: "View the curve" }).click();
   await expect(page.locator("#modeled-curve")).toBeFocused();
   await page.reload();
