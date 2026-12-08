@@ -11,6 +11,7 @@ import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { ALL_TERMS } from "@/lib/glossary";
+import { catalogNames, normalizeName, type NameMatch } from "./catalog-search";
 import { aliasesFor } from "@/lib/aliases";
 
 export type SearchKind = "Hormone" | "Insight" | "Family" | "Term" | "Tool";
@@ -34,6 +35,8 @@ export interface SearchRecord {
    * Higher sorts first. Molecules and insights are the primary destinations.
    */
   weight: number;
+  catalogNames?: { key: string; name: NameMatch }[];
+  matchedName?: NameMatch;
 }
 
 const STATIC_PAGES: { title: string; subtitle: string; href: string }[] = [
@@ -88,6 +91,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
       href: `/hormones/${h.slug}`,
       keywords: keywords.toLowerCase(),
       weight: 5,
+      catalogNames: catalogNames(h).map(name => ({ key: normalizeName(name.label), name })),
     });
   }
 
@@ -219,9 +223,21 @@ export function searchRecords(
 
   if (tokens.length === 0) return [];
 
+  const nameKey = normalizeName(query);
   const scored: { record: SearchRecord; score: number }[] = [];
   for (const record of index) {
     if (kind && record.kind !== kind) continue;
+    const catalogMatch = nameKey && record.catalogNames?.find(entry => entry.key === nameKey);
+    if (catalogMatch) {
+      const exactTitle = record.title.toLowerCase() === query.trim().toLowerCase();
+      const name = catalogMatch.name;
+      const showLabel = name.label !== record.title || name.note;
+      scored.push({
+        record: showLabel ? { ...record, matchedName: name } : record,
+        score: 1000 + Number(exactTitle),
+      });
+      continue;
+    }
     const score = scoreRecord(record, tokens);
     if (score > 0) scored.push({ record, score });
   }
