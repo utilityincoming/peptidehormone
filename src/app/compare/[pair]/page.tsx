@@ -97,7 +97,7 @@ export default async function ComparePairPage({
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Container className="py-12 md:py-16">
-          <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+          <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
             <Link href="/compare" className="hover:text-ink">
               Comparisons
             </Link>
@@ -137,7 +137,7 @@ export default async function ComparePairPage({
                 <section key={hormone.slug} className="mt-4">
                   <h2 className="font-semibold">{hormone.name}</h2>
                   <p className="mt-1 text-sm leading-6">{basis}</p>
-                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  <ul className="tap-list mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                     {records.map(record => (
                       <li key={record.url}><a className="text-accent underline" href={record.url}>{record.label}</a></li>
                     ))}

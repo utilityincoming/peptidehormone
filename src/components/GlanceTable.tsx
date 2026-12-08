@@ -47,7 +47,7 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
           {ordered.map((row) => (
             <tr key={row.slug} className="border-t border-ink/[0.06] transition-colors hover:bg-panel/60">
               <td data-cell="name" className="p-4 align-top">
-                <Link href={`/hormones/${row.slug}`} className="font-medium text-ink hover:text-accent">
+                <Link href={`/hormones/${row.slug}`} className="tap font-medium text-ink hover:text-accent">
                   {row.name}
                 </Link>
                 {row.abbr && <span className="ml-2 font-mono text-xs text-ink/40">{row.abbr}</span>}
