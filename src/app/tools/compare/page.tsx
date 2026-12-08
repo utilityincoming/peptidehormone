@@ -1,13 +1,12 @@
 import { sequenceFor } from "@/lib/sequences";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import AnalogComparer from "@/components/tools/AnalogComparer";
 import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
 import { getHormone } from "@/lib/hormones";
-import { comparePairPath } from "@/lib/compare";
+import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
 
 const FEATURED: [string, string][] = [
   ["semaglutide", "tirzepatide"],
@@ -55,37 +54,34 @@ export default async function ComparePage({
       />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Container className="py-12 md:py-16">
+        <Container className="py-6 md:py-12">
           <nav className="flex items-center gap-2 text-sm text-ink/45">
             <Link href="/tools" className="hover:text-ink">Tools</Link>
             <span aria-hidden>/</span>
             <span className="text-ink/70">Analog comparison</span>
           </nav>
-          <header className="compare-hero">
-            <div>
-              <h1>Analog comparison</h1>
-              <p>Compare receptor actions, sequence changes and half-lives across native peptides and engineered analogs.</p>
-            </div>
-            <Link className="sequence-example" href="/tools/compare?ids=oxytocin,vasopressin">
-              <span>Oxytocin / vasopressin <span aria-hidden="true">↗</span></span>
-              {["oxytocin", "vasopressin"].map(slug => {
-                const residues = sequenceFor(slug)?.residues ?? "";
-                const reference = sequenceFor(slug === "oxytocin" ? "vasopressin" : "oxytocin")?.residues;
-                return <span className="example-chain" key={slug} aria-label={`${slug}: ${residues}`}>
-                  {Array.from(residues, (aa, i) => <span aria-hidden="true" key={i} data-diff={aa !== reference?.[i]}>{aa}</span>)}
-                </span>;
-              })}
-            </Link>
+          <header className="mt-5 max-w-2xl">
+            <h1 className="font-display text-4xl font-semibold">Analog comparison</h1>
+            <p className="mt-2 leading-6 text-secondary">Compare half-lives and receptor actions side by side. Choose a lineage or add molecules to explore a different comparison.</p>
           </header>
 
           <div className="mt-5">
-            <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} />
+            <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} pairGuides={uniqueComparePairs()} />
           </div>
 
           <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">
-            <div className="flex items-center gap-4">
-              <Image src="/artwork/compare-chains.webp" alt="" width={64} height={64} className="rounded-sm" />
+            <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
               <h2 id="comparison-example" className="font-display text-2xl font-semibold">What changed, and how do we know?</h2>
+              <Link className="sequence-example" href="/tools/compare?ids=oxytocin,vasopressin">
+                <span>Oxytocin / vasopressin <span aria-hidden="true">↗</span></span>
+                {["oxytocin", "vasopressin"].map(slug => {
+                  const residues = sequenceFor(slug)?.residues ?? "";
+                  const reference = sequenceFor(slug === "oxytocin" ? "vasopressin" : "oxytocin")?.residues;
+                  return <span className="example-chain" key={slug} aria-label={`${slug}: ${residues}`}>
+                    {Array.from(residues, (aa, i) => <span aria-hidden="true" key={i} data-diff={aa !== reference?.[i]}>{aa}</span>)}
+                  </span>;
+                })}
+              </Link>
             </div>
             <figure className="mt-5 rounded-lg border border-ink/10 bg-panel/40 p-5">
               <figcaption className="font-semibold">Oxytocin and vasopressin have distinct roles</figcaption>
@@ -107,7 +103,6 @@ export default async function ComparePage({
                 measures what happened to participants.
               </p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-accent">
-                <Link href="/tools/compare?ids=oxytocin,vasopressin" className="underline">Compare these hormones</Link>
                 <Link href="/insights/two-residues-apart" className="underline">Read Two Residues Apart</Link>
               </div>
             </figure>
@@ -144,12 +139,11 @@ export default async function ComparePage({
           </section>
 
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold">Indexable comparisons</h2>
+            <h2 className="font-display text-2xl font-semibold">More head-to-head comparisons</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/55">
-              Static pages for the pairs people search — same table, no JavaScript required
-              to read. Full list on{" "}
+              Explore receptor actions and evidence for another pair, or browse{" "}
               <Link href="/compare" className="text-accent hover:underline">
-                /compare
+                all comparisons
               </Link>
               .
             </p>

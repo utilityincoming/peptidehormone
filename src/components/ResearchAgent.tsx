@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { responseLines } from "@/lib/response-lines";
 import { track } from "@vercel/analytics";
@@ -272,12 +271,18 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
               <h1 className="font-display text-3xl font-semibold sm:text-4xl">
                 Research agent
               </h1>
-              <p className="mt-4 text-lg text-ink">Follow a peptide claim back to the evidence.</p>
-              <p className="mt-2 max-w-xl text-ink/60">
-                Ask about a molecule, its receptors, or what researchers measured. Open the
-                linked sources to see where each finding came from.
+              <p className="mt-3 max-w-xl leading-6 text-secondary">
+                Ask about a peptide, a receptor, or a study. Follow the linked sources to see what researchers measured.
               </p>
-              <div className="mt-8 grid gap-2 sm:grid-cols-2">
+              <Link href="/insights/two-residues-apart"
+                onClick={() => track("research_example_opened")}
+                className="mt-4 block rounded-lg border border-ink/15 bg-panel p-4 hover:border-accent">
+                <span className="block text-xs font-medium text-secondary">Read a worked example</span>
+                <span className="mt-1 block font-medium text-accent underline">Why do oxytocin and vasopressin act differently?</span>
+                <span className="mt-1 block text-sm text-secondary">Two amino acids differ. See how the sequences relate to water balance and reproduction.</span>
+              </Link>
+              <h2 className="mt-6 text-sm font-medium">Ask a starting question</h2>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
@@ -288,16 +293,10 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                   </button>
                 ))}
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
-                <Image src="/artwork/research-evidence.webp" alt="" width={112} height={112} className="rounded-sm" />
-                <div className="min-w-0 space-y-2">
-                  <Link href="/insights/two-residues-apart" className="block text-accent hover:underline">Read Two Residues Apart</Link>
-                  <Link href="/insights/mechanism-is-not-proof#what-did-the-experiment-measure" className="block text-accent hover:underline">See what each experiment measured</Link>
-                </div>
-              </div>
               <p className="mt-8 text-xs leading-5 text-ink/40">
                 Educational reference only — not medical advice. The agent can be
-                wrong; verify against the cited sources.
+                wrong; verify against the cited sources.{" "}
+                <Link href="/insights/mechanism-is-not-proof#what-did-the-experiment-measure" className="text-accent underline">See what each experiment measured</Link>
               </p>
             </div>
           ) : (
@@ -314,6 +313,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                     {m.state === "no-grounding" && <div className="rounded-xl border border-ink/20 bg-panel p-4">
                       <h2 className="font-semibold">No grounding found</h2>
                       <p>Try a specific molecule, registry identifier, or study title.</p>
+                      <Link href="/catalog" className="text-accent underline">Find a molecule in the catalog</Link>
                       {m.searches?.length ? <ul>{m.searches.map((q, n) => <li key={n}>{q.source} · {q.query} · {q.outcome}</li>)}</ul> : <p>No source search ran.</p>}
                     </div>}
                     {m.state === "citation-failed" && <p className="font-semibold">Citation verification incomplete</p>}
