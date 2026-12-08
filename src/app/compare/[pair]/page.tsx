@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,12 +50,7 @@ export async function generateMetadata({
   // canonical direction so Google consolidates them instead of flagging a duplicate.
   const [ca, cb] = canonicalComparePair(a.slug, b.slug);
   const canonical = `/compare/${comparePairPath(ca, cb)}`;
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: { title: `${title} · Peptide Hormone`, description, url: canonical, type: "website", siteName: "Peptide Hormone" },
-  };
+  return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image` });
 }
 
 export default async function ComparePairPage({

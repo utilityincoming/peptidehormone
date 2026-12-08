@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/meta";
+import { TOOLS } from "@/lib/tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IBM_Plex_Mono } from "next/font/google";
@@ -24,25 +26,14 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-const DESCRIPTION =
-  "The peptide lists sellers group by goal, read as clocks: which names share a receptor, which half-lives are actually measured, and which morning or bedtime labels are convention. Reference ranges and a supply estimate. Research-use only, not medical advice.";
+const tool = TOOLS.find(t => t.href === "/tools/cycle-planner")!;
 
-export const metadata: Metadata = {
-  title: "Peptide cycle planner",
-  description: DESCRIPTION,
-  alternates: { canonical: "/tools/cycle-planner" },
-  openGraph: {
-    title: "Peptide cycle planner",
-    description: DESCRIPTION,
-    url: "/tools/cycle-planner",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Peptide cycle planner",
-    description: DESCRIPTION,
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  path: tool.href,
+  title: tool.name,
+  description: tool.blurb,
+  image: "/tools/cycle-planner/opengraph-image",
+});
 
 // Seed planner state from the query string (g,w,l,p) so a shared link renders
 // the right plan server-side — crawlable, no client round-trip to populate.
@@ -87,12 +78,7 @@ export default async function CyclePlannerPage({
   return (
     <div className={plexMono.variable}>
       <JsonLd
-        data={toolLd({
-          path: "/tools/cycle-planner",
-          name: "Peptide cycle planner",
-          description:
-            "Seller goal lists read as pharmacokinetics: shared receptors, measured half-lives, and timing labels that are convention. Educational, not medical advice.",
-        })}
+        data={toolLd({ path: tool.href, name: tool.name, description: tool.blurb })}
       />
       <a
         href="#planner"

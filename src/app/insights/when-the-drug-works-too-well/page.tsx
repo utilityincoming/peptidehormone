@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,12 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("when-the-drug-works-too-well")!;
 
-export const metadata: Metadata = {
-  title: "Stopping Ozempic: What Happens When You Quit GLP-1 Drugs — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Stopping Ozempic: What Happens When You Quit GLP-1 Drugs — Reference Guide");
 
 // External primary sources - named inline so the evidence stays checkable.
 const REF = {

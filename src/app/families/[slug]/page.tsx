@@ -9,7 +9,7 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { JsonLd } from "@/components/JsonLd";
 import { familyLd } from "@/lib/jsonld";
-import { composeMetaDescription } from "@/lib/meta";
+import { composeMetaDescription, pageMetadata } from "@/lib/meta";
 import { GlanceTable } from "@/components/GlanceTable";
 import { compoundTierClasses } from "@/components/evidence";
 
@@ -44,12 +44,8 @@ export async function generateMetadata({
   // Hero shows `family.tagline`; the meta description leads with it and, when
   // short, borrows the first sentence of the family overview to fill out length.
   const description = composeMetaDescription(family.tagline, family.overview?.[0]);
-  return {
-    title: family.name,
-    description,
-    alternates: { canonical: `/families/${family.slug}` },
-    openGraph: { title: `${family.name} · Peptide Hormone`, description },
-  };
+  const path = `/families/${family.slug}`;
+  return pageMetadata({ path, title: family.name, description, image: `${path}/opengraph-image` });
 }
 
 export default async function FamilyHub({

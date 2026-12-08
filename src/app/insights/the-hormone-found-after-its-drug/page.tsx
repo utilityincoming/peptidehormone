@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,17 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-hormone-found-after-its-drug")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "Ghrelin, the Hunger Hormone: How It Was Discovered, Why It Needs a Fatty Acid, and Why Blocking It Failed — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "Ghrelin: The Hunger Hormone Found After Its Drug · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Ghrelin, the Hunger Hormone: How It Was Discovered, Why It Needs a Fatty Acid, and Why Blocking It Failed — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

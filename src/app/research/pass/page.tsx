@@ -1,14 +1,14 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CheckoutForm from "@/components/CheckoutForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/research/pass",
   title: "Research Pass",
-  alternates: { canonical: "/research/pass" },
-  description:
-    "One year of unlimited access to the PeptideHormone research assistant — cited answers grounded in PubMed, ClinicalTrials.gov, UniProt and PubChem. Educational reference only.",
+  description: "One year of unlimited access to the PeptideHormone research assistant — cited answers grounded in PubMed, ClinicalTrials.gov, UniProt and PubChem. Educational reference only.",
   robots: { index: false },
-};
+});
 
 export default function ResearchPassPage() {
   return (

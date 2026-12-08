@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("bigger-not-stronger")!;
 
-export const metadata: Metadata = {
-  title: "Do Myostatin Inhibitors Build Strength? Why Muscle Grew But Strength Didn't — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Do Myostatin Inhibitors Build Strength? Why Muscle Grew But Strength Didn't — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

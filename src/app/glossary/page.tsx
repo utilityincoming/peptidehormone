@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -5,17 +6,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { glossaryLd } from "@/lib/jsonld";
 import { GLOSSARY, ALL_TERMS, type GlossaryTerm } from "@/lib/glossary";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/glossary",
   title: "Glossary",
-  alternates: { canonical: "/glossary" },
-  description:
-    "A plain-language glossary of peptide science — receptors, agonists, pharmacokinetics, and the molecule classes this reference is built on. Every term defined, and linked to its record in the wider knowledge graph.",
-  openGraph: {
-    title: "Glossary · Peptide Hormone",
-    description:
-      "The vocabulary of the peptide hormone system — receptors, pharmacokinetics, and molecule classes — defined in plain language.",
-  },
-};
+  description: "A plain-language glossary of peptide science — receptors, agonists, pharmacokinetics, and the molecule classes this reference is built on. Every term defined, and linked to its record in the wider knowledge graph.",
+});
 
 const groupId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 

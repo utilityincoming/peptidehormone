@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -9,17 +10,11 @@ import { sourcedSlugs, vendorsFor, SOURCING_STANDARD, productUrl } from "@/lib/a
 import { AffiliateLink } from "@/components/AffiliateLink";
 import { CTA_PILL, Disclosure } from "@/components/Sourcing";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/available",
   title: "Availability — what the network sources",
-  description:
-    "Find cataloged peptide hormones with research-use-only supplier listings and review how sources are selected.",
-  alternates: { canonical: "/available" },
-  openGraph: {
-    title: "Availability · Peptide Hormone",
-    description:
-      "Research-use-only supplier listings for compounds in the Peptide Hormone catalog.",
-  },
-};
+  description: "Find cataloged peptide hormones with research-use-only supplier listings and review how sources are selected.",
+});
 
 export default function AvailablePage() {
   const items = sourcedSlugs()

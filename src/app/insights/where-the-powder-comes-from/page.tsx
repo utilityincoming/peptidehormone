@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,12 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("where-the-powder-comes-from")!;
 
-export const metadata: Metadata = {
-  title: "Where Do Research Peptides Come From? The China Supply Chain — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Where Do Research Peptides Come From? The China Supply Chain — Reference Guide");
 
 export default function Article() {
   return (

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,17 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-hormone-we-tried-to-block")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "What Does Glucagon Do? From Diabetes Villain to Weight-Loss Drug Target (Retatrutide, Survodutide) — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "What Does Glucagon Do? The Hormone Medicine Tried to Block · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Does Glucagon Do? From Diabetes Villain to Weight-Loss Drug Target (Retatrutide, Survodutide) — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

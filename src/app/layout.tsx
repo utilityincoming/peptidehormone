@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
-import { siteLd } from "@/lib/jsonld";
+import { SITE_URL, siteLd } from "@/lib/jsonld";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +22,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://peptidehormone.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Peptide Hormone — the research-grade catalog of peptide science",
     template: "%s · Peptide Hormone",

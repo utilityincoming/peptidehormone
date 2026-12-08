@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -35,13 +36,7 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Are Research Peptides Reliable? Complexity, Not Fraud",
-  description:
-    "For commodity peptides, reliability is nearly solved by two instruments and a competitive market. Trust only becomes a real variable at the folded-biologic frontier.",
-  alternates: { canonical: "/insights/the-complexity-ladder" },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Are Research Peptides Reliable? Complexity, Not Fraud");
 
 export default function Article() {
   return (

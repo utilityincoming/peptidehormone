@@ -6,26 +6,8 @@ import { INSIGHTS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 import { VENDORS } from "@/lib/affiliate";
 
-const BASE = "https://peptidehormone.com";
-
-const MONTHS = [
-  "january", "february", "march", "april", "may", "june",
-  "july", "august", "september", "october", "november", "december",
-];
-
-/**
- * Parse an insight's human "reviewed" label ("August 2026") into a Date.
- * Only insights carry a real review date, so they are the only entries that
- * claim a lastModified — the rest stay silent rather than assert a build-time
- * date that would tell crawlers the whole site changed on every deploy.
- */
-function reviewedDate(label: string): Date | undefined {
-  const [month, year] = label.trim().toLowerCase().split(/\s+/);
-  const m = MONTHS.indexOf(month);
-  const y = Number(year);
-  if (m < 0 || !Number.isFinite(y)) return undefined;
-  return new Date(Date.UTC(y, m, 1));
-}
+import { SITE_URL as BASE } from "@/lib/jsonld";
+import { comparisonEditorial } from "@/lib/compare-editorials";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -65,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE}/insights/${i.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-      lastModified: reviewedDate(i.reviewed),
+      lastModified: i.updated,
     })),
     ...HORMONES.map((h) => ({
       url: `${BASE}/hormones/${h.slug}`,
@@ -81,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // sitemap that lists both tells Search Console we have twice the duplicates.
     ...uniqueComparePairs().map(([a, b]) => ({
       url: `${BASE}/compare/${comparePairPath(a, b)}`,
+      lastModified: comparisonEditorial(a, b)?.updated,
       changeFrequency: "monthly" as const,
       priority: 0.65,
     })),

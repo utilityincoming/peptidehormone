@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -32,12 +33,7 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "What is Survodutide? The GLP-1/Glucagon Dual Agonist for the Liver — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "What is Survodutide? The GLP-1/Glucagon Dual Agonist for the Liver — Reference Guide");
 
 export default function Article() {
   return (

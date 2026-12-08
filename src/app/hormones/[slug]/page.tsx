@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
 import { StructureHero } from "@/components/StructureHero";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
@@ -51,12 +52,7 @@ export async function generateMetadata({
   const title = hormoneMetaTitle(h);
   const description = hormoneMetaDescription(h);
   const canonical = `/hormones/${h.slug}`;
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: { title: `${title} · Peptide Hormone`, description, url: canonical, type: "website", siteName: "Peptide Hormone" },
-  };
+  return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
 export default async function HormonePage({

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -38,16 +39,12 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/what-is-a-peptide-hormone",
   title: "What is a Peptide Hormone? Definition, Synthesis, Function & Examples",
-  alternates: { canonical: "/what-is-a-peptide-hormone" },
   description: DESCRIPTION,
-  openGraph: {
-    title: "What a peptide hormone is · Peptide Hormone",
-    description:
-      "The plain definition, how peptide hormones are synthesized from a preprohormone, how they signal at the cell surface, and the families they fall into.",
-  },
-};
+  image: "/what-is-a-peptide-hormone/opengraph-image",
+});
 
 export default function WhatIsAPeptideHormone() {
   return (

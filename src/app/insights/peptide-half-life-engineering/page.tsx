@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,12 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("peptide-half-life-engineering")!;
 
-export const metadata: Metadata = {
-  title: "Peptide Half-Life Engineering: How Semaglutide Lasts a Week — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Peptide Half-Life Engineering: How Semaglutide Lasts a Week — Reference Guide");
 
 // External primary sources — named inline so each engineering claim stays checkable.
 const REF = {

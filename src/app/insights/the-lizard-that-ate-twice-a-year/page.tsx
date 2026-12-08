@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { GlossaryTip as Term } from "@/components/GlossaryTip";
 
 const insight = getInsight("the-lizard-that-ate-twice-a-year")!;
 
-export const metadata: Metadata = {
-  title: "Exenatide & the Gila Monster: How GLP-1 Drugs Began — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Exenatide & the Gila Monster: How GLP-1 Drugs Began — Reference Guide");
 
 // External primary sources — named inline so the discovery history stays checkable.
 const REF = {

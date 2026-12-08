@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,15 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("a-mechanism-in-search-of-a-disease")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What Is Elamipretide (SS-31)? The Cardiolipin-Stabilizing Peptide, Its Failed Trials, and Barth Syndrome — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Is Elamipretide (SS-31)? The Cardiolipin-Stabilizing Peptide, Its Failed Trials, and Barth Syndrome — Reference Guide");
 
 // External primary sources — named inline so each evidence grade stays checkable.
 const REF = {

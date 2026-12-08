@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
 import ConcentrationCalculator from "@/components/tools/ConcentrationCalculator";
 import type { Metadata } from "next";
@@ -11,19 +12,11 @@ import { TOOLS } from "@/lib/tools";
 const DESCRIPTION =
   "Explore free peptide research tools for modeling half-life, comparing hormone analogs, and reviewing research timelines.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/tools",
   title: "Research tools & calculators",
-  alternates: { canonical: "/tools" },
   description: DESCRIPTION,
-  openGraph: {
-    title: "Research tools & calculators · Peptide Hormone",
-    description: DESCRIPTION,
-    url: "/tools",
-    type: "website",
-    siteName: "Peptide Hormone",
-    images: ["/opengraph-image"],
-  },
-};
+});
 
 // Questions a reader (or an answer engine) asks before opening a tool. Rendered
 // visibly below the grid AND emitted as FAQPage structured data from the same

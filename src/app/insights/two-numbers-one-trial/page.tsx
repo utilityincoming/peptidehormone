@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,18 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("two-numbers-one-trial")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Why Weight-Loss Trials Report Two Numbers: Treatment-Policy vs Efficacy Estimand Explained · Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "Two Numbers, One Trial: Why the Headline and the Label Disagree · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Why Weight-Loss Trials Report Two Numbers: Treatment-Policy vs Efficacy Estimand Explained · Reference Guide");
 
 // Primary sources, named inline so each pair of figures stays checkable.
 const REF = {

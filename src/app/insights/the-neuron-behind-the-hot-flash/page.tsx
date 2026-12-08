@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,17 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-neuron-behind-the-hot-flash")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "What Causes Hot Flashes? KNDy Neurons, Kisspeptin, Neurokinin B and the NK3 Blockers (Fezolinetant, Elinzanetant) — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "What Causes Hot Flashes? Kisspeptin, Neurokinin B and the KNDy Neuron · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Causes Hot Flashes? KNDy Neurons, Kisspeptin, Neurokinin B and the NK3 Blockers (Fezolinetant, Elinzanetant) — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

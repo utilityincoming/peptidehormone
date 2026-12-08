@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("when-the-mix-goes-solid")!;
 
-export const metadata: Metadata = {
-  title: "When the Mix Goes Solid: Peptide Bricking, Gelling, and Degradation — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "When the Mix Goes Solid: Peptide Bricking, Gelling, and Degradation — Reference Guide");
 
 const REF = {
   zapadka: "https://pubmed.ncbi.nlm.nih.gov/29147559/",

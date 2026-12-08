@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import type { Insight } from "./insights";
+
 // Meta-description composition. Catalog and family records keep a terse
 // `summary` / `tagline` for cards and heroes; those same one-liners were being
 // emitted verbatim as <meta name="description">, leaving many pages well under
@@ -64,4 +67,26 @@ export function composeMetaDescription(
   }
 
   return body + suffix;
+}
+
+/** Next replaces a nested openGraph object at each route boundary. Supply the
+ * entire card here so a child cannot inherit the homepage URL or image. */
+export function pageMetadata({ path, title, description, image = "/opengraph-image", article = false, robots }: {
+  path: string; title: string; description: string; image?: string;
+  article?: boolean; robots?: Metadata["robots"];
+}): Metadata {
+  const card = { title, description, images: [image] };
+  return {
+    title, description, alternates: { canonical: path }, robots,
+    openGraph: { ...card, type: article ? "article" : "website", url: path, siteName: "Peptide Hormone" },
+    twitter: { ...card, card: "summary_large_image" },
+  };
+}
+
+export function insightMetadata(insight: Insight, title: string): Metadata {
+  const path = `/insights/${insight.slug}`;
+  return pageMetadata({
+    path, title, article: true, image: `${path}/opengraph-image`,
+    description: clampWords(insight.dek, MAX),
+  });
 }
