@@ -54,7 +54,7 @@ export default function Article() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/neuropeptides" className="text-accent-purple hover:text-ink">
@@ -81,7 +81,7 @@ export default function Article() {
                 comparison below, then trace how receptor activity in different tissues gives each
                 hormone its characteristic effects.
               </p>
-              <div className="mt-3 flex flex-wrap gap-4 text-sm">
+              <div className="tap-row mt-3 flex flex-wrap gap-4 text-sm">
                 <Link href="/tools/compare?ids=oxytocin,vasopressin" className={LINK}>Compare the two hormones</Link>
                 <a href="https://www.uniprot.org/uniprotkb/P01178/entry" className={LINK}>Oxytocin record</a>
                 <a href="https://www.uniprot.org/uniprotkb/P01185/entry" className={LINK}>Vasopressin record</a>

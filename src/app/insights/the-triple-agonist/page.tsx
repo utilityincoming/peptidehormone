@@ -91,7 +91,7 @@ export default function Article() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/incretins-metabolic" className="text-accent hover:text-ink">
@@ -387,7 +387,7 @@ export default function Article() {
 function TrialTable() {
   return (
     <figure className="reference-card my-2 overflow-hidden bg-surface">
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">
           <caption className="sr-only">
             Published phase 3 weight results for retatrutide, using the analysis that counts everyone randomized, not the sponsor on-treatment figure.

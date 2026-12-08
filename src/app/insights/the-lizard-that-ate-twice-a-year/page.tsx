@@ -29,7 +29,7 @@ export default function Article() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/incretins-metabolic" className="text-accent hover:text-ink">
@@ -335,7 +335,7 @@ function Callout({ children }: { children: React.ReactNode }) {
 function CrossLink({ href, label }: { href: string; label: string }) {
   return (
     <li>
-      <Link href={href} className="group flex items-start gap-2 text-ink/75 transition-colors hover:text-accent">
+      <Link href={href} className="crosslink group flex items-start gap-2 py-3 text-ink/75 transition-colors hover:text-accent sm:py-0">
         <span className="mt-0.5 text-ink/30 transition-colors group-hover:text-accent" aria-hidden>→</span>
         <span>{label}</span>
       </Link>

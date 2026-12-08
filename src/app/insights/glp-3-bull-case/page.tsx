@@ -75,7 +75,7 @@ export default function Article() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/incretins-metabolic" className="text-accent hover:text-ink">
@@ -411,7 +411,7 @@ export default function Article() {
 function CeilingTable() {
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="overflow-x-auto">
+      <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
             Published primary-analysis mean weight loss at the top dose of each pivotal trial, on the analysis counting everyone randomized.

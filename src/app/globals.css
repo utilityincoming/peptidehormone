@@ -616,3 +616,22 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   .tap-row { row-gap: 0 !important; }
   .tap-row > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+@media (max-width: 40rem) {
+  /* Essay "Keep going" lists: 44px rows with no extra gap between them. */
+  ul:has(> li > .crosslink) { row-gap: 0; }
+  ul:has(> li > .crosslink) > li + li { border-top: 1px solid var(--card-rule); }
+}
+@media (max-width: 40rem) {
+  /* Links that are a table cell's or caption's own content get a touch-sized hit area. */
+  main :is(td, th, caption) > a { position: relative; }
+  main :is(td, th, caption) > a::after { content: ""; position: absolute; inset: -.65rem -.25rem; }
+}
+@media (max-width: 40rem) {
+  /* /insights archive on phones: compact rows (family, title, reading time).
+     The molecule rail and dek stay on featured cards and on the essay itself. */
+  .insight-card[data-compact] { padding: .85rem 1rem; }
+  .insight-card[data-compact] > :is(.essay-anchor, .sequence-anchor, p) { display: none; }
+  .insight-card[data-compact] > h3 { margin-top: .25rem; font-size: 1rem; }
+  .insight-card[data-compact] > span:last-child { padding-top: .35rem; }
+  .insight-card[data-compact] ~ .insight-card[data-compact] { margin-top: 0; }
+}

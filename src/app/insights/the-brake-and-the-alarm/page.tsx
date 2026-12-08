@@ -55,7 +55,7 @@ export default function Article() {
             style={{ background: "radial-gradient(55% 55% at 78% 0%, rgba(74,183,152,0.14), transparent 70%)" }}
           />
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/gut-appetite" className="text-accent-teal hover:text-ink">
