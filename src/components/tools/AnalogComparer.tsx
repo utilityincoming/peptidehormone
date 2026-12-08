@@ -6,6 +6,7 @@ import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinitie
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
 import { CompareTable } from "./CompareTable";
+import Link from "next/link";
 import { track } from "@vercel/analytics";
 
 import { useEffect, useMemo, useState } from "react";
@@ -23,14 +24,17 @@ const LINEAGES = HORMONES.filter((h) => h.type !== "analog" && h.type !== "resea
 
 const MAX = 8;
 
-export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string[] }) {
+export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSlugs?: string[]; pairGuides: [string, string][] }) {
   const validInitial = Array.from(new Set(initialSlugs ?? [])).filter((s) => getHormone(s)).slice(0, MAX);
-  const defaultLineage = LINEAGES[0]?.slugs.slice(0, 4) ?? [];
   const [slugs, setSlugs] = useState<string[]>(
-    validInitial.length > 0 ? validInitial : defaultLineage,
+    validInitial.length > 0 ? validInitial : ["semaglutide", "tirzepatide"],
   );
 
   const selected = slugs.map((s) => getHormone(s)).filter(Boolean) as Hormone[];
+
+  const pairGuide = selected.length === 2
+    ? pairGuides.find(([a, b]) => slugs.includes(a) && slugs.includes(b))
+    : undefined;
 
   const addable = useMemo(
     () =>
@@ -41,9 +45,10 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
   );
 
   useEffect(() => {
-    const params = new URLSearchParams();
-    if (slugs.length) params.set("ids", slugs.join(","));
-    window.history.replaceState(null, "", `?${params.toString()}`);
+    const url = new URL(window.location.href);
+    if (slugs.length) url.searchParams.set("ids", slugs.join(","));
+    else url.searchParams.delete("ids");
+    window.history.replaceState(window.history.state, "", url);
   }, [slugs]);
 
   function select(next: string[]) {
@@ -59,6 +64,22 @@ export default function AnalogComparer({ initialSlugs }: { initialSlugs?: string
 
   return (
     <div className="space-y-8">
+      {selected.length === 2 && (
+        <section aria-label="Selected pair" className="reference-card bg-panel/40 p-4 sm:p-5">
+          <h2 className="font-display text-xl font-semibold">{selected[0].name} and {selected[1].name}</h2>
+          <dl className="my-3 grid gap-3 text-sm sm:grid-cols-2">
+            {selected.map(h => <div key={h.slug}>
+              <dt className="font-medium">{h.name} half-life</dt>
+              <dd className="text-secondary">{h.halfLife ?? "Unknown"}</dd>
+            </div>)}
+          </dl>
+          {pairGuide && <Link href={`/compare/${pairGuide[0]}-vs-${pairGuide[1]}`}
+            className="text-sm font-medium text-accent underline"
+            onClick={() => track("comparison_guide_opened")}>
+            Read the evidence for this pair
+          </Link>}
+        </section>
+      )}
       <div className="comparison-controls">
       <details className="lineage-presets">
         <summary>Choose a lineage</summary>
