@@ -49,7 +49,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false, disabled = false }:
                 const action = documentedAction(h, id);
                 const source = sourceForAction(h, id);
                 const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
-                return <td key={h.slug}>
+                return <td key={h.slug} data-label={h.abbr ?? h.name}>
                   <span className="action-label" data-action={action}>
                     {source ? <a href={source.url}
                       aria-label={`${h.name} · ${RECEPTORS[id]} · ${ACTION_LABELS[action]}. ${source.title}`}

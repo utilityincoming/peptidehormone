@@ -61,6 +61,8 @@ export default async function FamilyHub({
   const famHormones = hormonesByFamily(family.slug);
   const comparisons = uniqueComparePairs().filter((pair) => pair.some((slug) => getHormone(slug)?.family === family.slug));
   const familyPair = comparisons.find(pair => pair.every(slug => getHormone(slug)?.family === family.slug));
+  // The /compare index groups by the first molecule's family; only link the anchor when it exists.
+  const hasCompareSection = comparisons.some((pair) => getHormone(pair[0])?.family === family.slug);
   const matchupGroups = new Map<string, typeof comparisons>();
   for (const pair of comparisons) {
     const subject = getHormone(pair[0])?.family === family.slug ? pair[0] : pair[1];
@@ -261,12 +263,30 @@ export default async function FamilyHub({
 
           {/* ── Sidebar ── */}
           <aside className="min-w-0 space-y-8">
-            <section className="reference-card p-5">
+            <section className="reference-card border-t-[3px] border-t-[var(--accent-teal)] bg-panel p-5">
               <h2 className="font-display text-lg font-semibold">Comparisons &amp; tools</h2>
-              {familyPair && <Link href={`/compare/${comparePairPath(...familyPair)}`} className="mt-3 block text-sm text-accent hover:underline">
-                Compare {getHormone(familyPair[0])?.name} and {getHormone(familyPair[1])?.name}
-              </Link>}
-              <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
+              <ul className="mt-3 grid gap-2 text-sm">
+                {familyPair && (
+                  <li>
+                    <SidebarAction href={`/compare/${comparePairPath(...familyPair)}`} kicker="Featured comparison">
+                      {getHormone(familyPair[0])?.name} <span className="font-normal text-muted">vs</span> {getHormone(familyPair[1])?.name}
+                    </SidebarAction>
+                  </li>
+                )}
+                {hasCompareSection && (
+                  <li>
+                    <SidebarAction href={`/compare#${family.slug}`} kicker="Browse">
+                      All {family.name.toLowerCase()} comparisons
+                    </SidebarAction>
+                  </li>
+                )}
+                <li>
+                  <SidebarAction href="/tools/compare" kicker="Interactive">
+                    Build a custom lineup
+                  </SidebarAction>
+                </li>
+              </ul>
+              <details className="mt-5 border-t border-ink/10 pt-3 text-sm">
                 <summary className="cursor-pointer font-medium">Model a family member’s half-life</summary>
                 {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLifeMin == null ? "Unknown" : h.halfLife}</Link>)}
               </details>
@@ -338,5 +358,20 @@ export default async function FamilyHub({
 
       <SiteFooter />
     </>
+  );
+}
+
+function SidebarAction({ href, kicker, children }: { href: string; kicker: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3 py-2.5 transition-colors hover:border-accent"
+    >
+      <span className="grid min-w-0 flex-1">
+        <span className="font-mono text-[11px] uppercase tracking-wide text-muted">{kicker}</span>
+        <span className="font-semibold leading-5 text-ink group-hover:text-accent">{children}</span>
+      </span>
+      <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
+    </Link>
   );
 }

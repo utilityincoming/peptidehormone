@@ -135,12 +135,12 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         const status = row && regulatoryMeta(row.status);
         return <section className="reference-card min-w-0 p-3 sm:p-5" key={h.slug}>
           <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="hover:underline">{h.name}</Link></h2>
-          <Link href={`/families/${h.family}`} className="text-xs text-secondary underline">{FAMILY_MAP[h.family]?.name}</Link>
+          <Link href={`/families/${h.family}`} className="inline-flex min-h-11 items-center text-xs text-secondary underline sm:min-h-0">{FAMILY_MAP[h.family]?.name}</Link>
           <div className="my-3 flex flex-wrap gap-2 text-xs">
             <span className={`rounded-lg border px-2 py-1 ${compoundTierClasses(h.evidence ?? "Established")}`}>{h.evidence ?? "Established"}</span>
             <span className={`rounded-lg border px-2 py-1 ${status ? regulatoryClasses(status.hue) : ""}`}>{status?.label ?? "Unknown"}</span>
           </div>
-          <Link className="text-sm text-accent underline" href={`/tools?molecule=${h.slug}#half-life`}>Model half-life</Link>
+          <Link className="inline-flex min-h-11 items-center text-sm text-accent underline sm:min-h-0" href={`/tools?molecule=${h.slug}#half-life`}>Model half-life</Link>
         </section>;
       })}
     </div>
@@ -154,7 +154,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>
           <tr>
-            <th className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
+            <th data-corner className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
             {hormones.map((h) => (
               <th key={h.slug} className="min-w-[200px] border-l border-ink/[0.06] bg-surface p-4 align-bottom">
                 <Link href={`/hormones/${h.slug}`} className="group block">
@@ -163,7 +163,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
                   </div>
                   {h.abbr && <div className="font-mono text-xs text-ink/40">{h.abbr}</div>}
                 </Link>
-                {onRemove && <button className="mt-2 text-xs text-secondary underline" onClick={() => onRemove(h.slug)} aria-label={`Remove ${h.name}`}>Remove</button>}
+                {onRemove && <button className="mt-1 inline-flex min-h-11 items-center text-xs text-secondary underline sm:mt-2 sm:min-h-0" onClick={() => onRemove(h.slug)} aria-label={`Remove ${h.name}`}>Remove</button>}
               </th>
             ))}
           </tr>
@@ -175,7 +175,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
                 {row.label}
               </th>
               {hormones.map((h) => (
-                <td key={h.slug} className="border-l border-ink/[0.06] p-4 align-top">
+                <td key={h.slug} data-label={h.abbr ?? h.name} className="border-l border-ink/[0.06] p-4 align-top">
                   {row.render(h)}
                 </td>
               ))}
