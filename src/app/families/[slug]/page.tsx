@@ -89,7 +89,7 @@ export default async function FamilyHub({
         {/* ── Hub hero ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative py-16 md:py-20">
-            <nav className="flex items-center gap-2 text-sm text-ink/45">
+            <nav aria-label="Breadcrumb" className="crumbs flex items-center gap-2 text-sm text-ink/45">
               <Link href="/#families" className="hover:text-ink">Families</Link>
               <span aria-hidden>/</span>
               <span className={family.accent}>{family.name}</span>
@@ -161,7 +161,7 @@ export default async function FamilyHub({
                     >
                       <div className={`shrink-0 font-mono text-sm font-medium sm:w-44 ${family.accent}`}>
                         {slug ? (
-                          <Link href={`/hormones/${slug}`} className="underline decoration-current/30 underline-offset-4 hover:decoration-current">
+                          <Link href={`/hormones/${slug}`} className="tap underline decoration-current/30 underline-offset-4 hover:decoration-current">
                             {s.name}
                           </Link>
                         ) : (
@@ -286,12 +286,12 @@ export default async function FamilyHub({
                   </SidebarAction>
                 </li>
               </ul>
-              <details className="mt-5 border-t border-ink/10 pt-3 text-sm">
+              <details className="tap-details mt-5 border-t border-ink/10 pt-3 text-sm">
                 <summary className="cursor-pointer font-medium">Model a family member’s half-life</summary>
                 {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLifeMin == null ? "Unknown" : h.halfLife}</Link>)}
               </details>
               {comparisons.length > 0 && (
-                <details className="mt-4 border-t border-ink/10 pt-3 text-sm">
+                <details className="tap-details mt-4 border-t border-ink/10 pt-3 text-sm">
                   <summary className="cursor-pointer font-medium">Family comparisons ({comparisons.length})</summary>
                   {Array.from(matchupGroups, ([subject, pairs]) => (
                     <div key={subject} className="mt-4">
@@ -333,7 +333,7 @@ export default async function FamilyHub({
 
             <div className="reference-card p-6">
               <h3 className="font-display text-base font-semibold">Other families</h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="tap-list mt-4 space-y-2.5 text-sm">
                 {others.map((f) => (
                   <li key={f.slug}>
                     <Link

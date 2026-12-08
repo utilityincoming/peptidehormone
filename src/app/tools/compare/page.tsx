@@ -43,7 +43,7 @@ export default async function ComparePage({
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Container className="py-6 md:py-12">
-          <nav className="flex items-center gap-2 text-sm text-ink/45">
+          <nav aria-label="Breadcrumb" className="crumbs flex items-center gap-2 text-sm text-ink/45">
             <Link href="/tools" className="hover:text-ink">Tools</Link>
             <span aria-hidden>/</span>
             <span className="text-ink/70">Analog comparison</span>
@@ -90,7 +90,7 @@ export default async function ComparePage({
                 A half-life describes persistence under those conditions, while an outcome study
                 measures what happened to participants.
               </p>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-accent">
+              <div className="tap-row mt-4 flex flex-wrap gap-4 text-sm font-medium text-accent">
                 <Link href="/insights/two-residues-apart" className="underline">Read Two Residues Apart</Link>
               </div>
             </figure>

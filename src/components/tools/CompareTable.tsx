@@ -65,7 +65,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
     {
       label: "Family", value: h => h.family,
       render: (h) => (
-        <Link href={`/families/${h.family}`} className={`text-sm hover:underline ${FAMILY_MAP[h.family]?.accent ?? "text-accent"}`}>
+        <Link href={`/families/${h.family}`} className={`tap text-sm hover:underline ${FAMILY_MAP[h.family]?.accent ?? "text-accent"}`}>
           {FAMILY_MAP[h.family]?.name ?? h.family}
         </Link>
       ),
@@ -101,7 +101,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
               return (
                 <Link
                   href={`/tools?molecule=${h.slug}&t12=${value}&unit=${unit}#half-life`}
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-transform hover:translate-x-0.5"
+                  className="tap mt-2 inline-flex items-center gap-1 text-xs text-accent transition-transform hover:translate-x-0.5"
                 >
                   Model dosing <span aria-hidden>→</span>
                 </Link>
@@ -117,7 +117,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       render: (h) => {
         const parent = h.parent ? getHormone(h.parent) : undefined;
         return parent ? (
-          <Link href={`/hormones/${parent.slug}`} className="text-sm text-accent hover:underline">
+          <Link href={`/hormones/${parent.slug}`} className="tap text-sm text-accent hover:underline">
             {parent.name}
           </Link>
         ) : (
@@ -134,7 +134,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         const row = regulatoryFor(h.slug);
         const status = row && regulatoryMeta(row.status);
         return <section className="reference-card min-w-0 p-3 sm:p-5" key={h.slug}>
-          <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="hover:underline">{h.name}</Link></h2>
+          <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="tap hover:underline">{h.name}</Link></h2>
           <Link href={`/families/${h.family}`} className="inline-flex min-h-11 items-center text-xs text-secondary underline sm:min-h-0">{FAMILY_MAP[h.family]?.name}</Link>
           <div className="my-3 flex flex-wrap gap-2 text-xs">
             <span className={`rounded-lg border px-2 py-1 ${compoundTierClasses(h.evidence ?? "Established")}`}>{h.evidence ?? "Established"}</span>
@@ -145,8 +145,8 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       })}
     </div>
     {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} />}
-    <label className="my-4 flex items-center gap-2 font-medium">
-      <input data-compare-differences disabled={hormones.length < 2} type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
+    <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 font-medium">
+      <input data-compare-differences disabled={hormones.length < 2} type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
     </label>
     {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
     <MolecularComparison hormones={hormones} diffOnly={diffOnly} />
@@ -157,7 +157,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
             <th data-corner className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
             {hormones.map((h) => (
               <th key={h.slug} className="min-w-[200px] border-l border-ink/[0.06] bg-surface p-4 align-bottom">
-                <Link href={`/hormones/${h.slug}`} className="group block">
+                <Link href={`/hormones/${h.slug}`} className="tap group block">
                   <div className="font-display text-base font-semibold leading-snug text-ink group-hover:text-accent">
                     {h.name}
                   </div>

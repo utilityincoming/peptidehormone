@@ -118,7 +118,7 @@ export default async function HormonePage({
         {/* ── Hero ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="page-intro">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-secondary">
+            <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-secondary">
               <Link href="/#families" className="hover:text-ink">Families</Link>
               <span aria-hidden>/</span>
               {family ? (
@@ -177,7 +177,7 @@ export default async function HormonePage({
                 {parent && (
                   <span className="text-secondary">
                     Based on{" "}
-                    <Link href={`/hormones/${parent.slug}`} className="text-accent underline underline-offset-2">
+                    <Link href={`/hormones/${parent.slug}`} className="tap text-accent underline underline-offset-2">
                       {parent.name}
                     </Link>
                   </span>
@@ -323,7 +323,7 @@ export default async function HormonePage({
                           return (
                             <Link
                               href={`/tools?molecule=${h.slug}&t12=${value}&unit=${unit}#half-life`}
-                              className="mt-3 inline-flex items-center gap-1 text-sm text-accent transition-transform hover:translate-x-0.5"
+                              className="tap mt-3 inline-flex items-center gap-1 text-sm text-accent transition-transform hover:translate-x-0.5"
                             >
                               Model this half-life <span aria-hidden>→</span>
                             </Link>
@@ -430,7 +430,7 @@ export default async function HormonePage({
                       <>
                         <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">FDA approval history</dt>
                         <dd className="mt-1">
-                          <ul className="space-y-1 text-sm">
+                          <ul className="tap-list space-y-1 text-sm">
                             {regulatory.approvalRecords.map(record => (
                               <li key={record.url}>
                                 <a href={record.url} className="text-accent underline underline-offset-2">{record.label}</a>
@@ -626,7 +626,7 @@ export default async function HormonePage({
                 <h3 className="font-display text-base font-semibold">
                   More in <span className={accent}>{family.name}</span>
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm">
+                <ul className="tap-list mt-4 space-y-2.5 text-sm">
                   {related.map((r) => (
                     <li key={r.slug}>
                       <Link href={`/hormones/${r.slug}`} className="text-ink/75 transition-colors hover:text-ink">

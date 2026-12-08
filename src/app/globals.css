@@ -584,3 +584,35 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   .pair-fields thead tr:has(> th:nth-of-type(4)) > th[data-corner] { display: none; }
   .pair-fields thead tr:has(> th:nth-of-type(4)) > th button { margin: 0; }
 }
+
+/* Touch targets on phones. Breadcrumbs grow to 44px; links packed into dense
+   table cells get an invisible hit area instead, so the layout doesn't move. */
+@media (max-width: 40rem) {
+  .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .crumbs { row-gap: 0; }
+  .action-label a, .action-matrix small a, .molecule-notes > li > a, .profile-finding a {
+    position: relative;
+  }
+  .action-label a::after, .action-matrix small a::after, .molecule-notes > li > a::after, .profile-finding a::after {
+    content: ""; position: absolute; inset: -.6rem -.35rem;
+  }
+  .molecule-notes summary, .sequence-record summary, .lineage-presets summary,
+  .figure-note > summary, .figure-caption summary {
+    padding-block: .7rem; line-height: 1.35;
+  }
+}
+@media (max-width: 40rem) {
+  /* Standalone links: an invisible 44px-tall hit area around the text. */
+  .tap { position: relative; }
+  .tap::after { content: ""; position: absolute; inset: -.65rem -.25rem; }
+  /* Link lists: real 44px rows, so adjacent hit areas never overlap. */
+  .tap-list > li > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .tap-list > * + * { margin-top: 0 !important; }
+  .tap-list { row-gap: 0 !important; }
+  main input[type="range"] { min-height: 2.75rem; }
+}
+@media (max-width: 40rem) {
+  .tap-details > summary { padding-block: .8rem; line-height: 1.35; }
+  .tap-row { row-gap: 0 !important; }
+  .tap-row > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
