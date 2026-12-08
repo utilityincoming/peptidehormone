@@ -47,3 +47,15 @@ test("the homepage half-life example carries its molecule through to the curve",
   await expect(page.getByText(/Catalog half-life · Unknown/)).toBeVisible();
   await expect(page.getByRole("link", { name: "View the curve" })).toHaveCount(0);
 });
+
+test("eloralintide readers can reach the trial and the amylin comparison directly", async ({ page }) => {
+  await page.goto("/hormones/eloralintide");
+  const links = page.getByRole("navigation", { name: "Eloralintide evidence and comparison" });
+  await links.getByRole("link", { name: "Read the phase 2 evidence" }).press("Enter");
+  const evidence = page.getByRole("region", { name: "Eloralintide phase 2 evidence" });
+  await expect(evidence.getByRole("heading")).toBeFocused();
+  await expect(evidence.getByRole("link", { name: "Read the peer-reviewed trial" })).toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/41207310/");
+  await links.getByRole("link", { name: "Compare with amylin" }).click();
+  await expect(page).toHaveURL(/\/compare\/amylin-vs-eloralintide$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/amylin/i);
+});
