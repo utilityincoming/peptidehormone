@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
-import { getHormone, halfLifeForLink } from "@/lib/hormones";
+import { getHormone } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
@@ -121,7 +121,6 @@ export default function Home() {
   const series = lineageSeries();
   const frontier = getHormone("retatrutide");
   const frontierReg = regulatoryFor("retatrutide");
-  const frontierLink = frontier?.halfLifeMin ? halfLifeForLink(frontier.halfLifeMin) : undefined;
   const [lead, ...rest] = homeReading();
   const leadFamily = lead ? getFamily(lead.family) : undefined;
   return (
@@ -391,11 +390,11 @@ export default function Home() {
                     {[
                       { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
                       { href: "/insights/is-there-a-glp-4", label: "Is there a GLP-4?" },
-                      ...(frontierLink
+                      ...(frontier.halfLifeMin
                         ? [
                             {
-                              href: `/tools/half-life?t12=${frontierLink.value}&unit=${frontierLink.unit}`,
-                              label: "Model its half-life",
+                              href: `/tools/half-life?molecule=${frontier.slug}`,
+                              label: "Model retatrutide’s half-life",
                             },
                           ]
                         : []),

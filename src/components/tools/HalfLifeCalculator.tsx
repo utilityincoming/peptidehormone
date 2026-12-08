@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useState } from "react";
 import { ShareableToolControls } from "@/components/ShareableToolControls";
@@ -96,6 +97,7 @@ export default function HalfLifeCalculator({
   const loadCompound = (slug: string) => {
     const c = compounds.find((x) => x.slug === slug);
     if (!c) return;
+    track("half_life_preset_selected", { molecule: c.slug });
     setSlug(c.slug);
     setCompare("");
     setUnit(c.unit);
@@ -117,7 +119,7 @@ export default function HalfLifeCalculator({
     params.set("dose", dose);
     if (logTime) params.set("scale", "log");
     if (compare.trim()) params.set("t12b", compare.trim());
-    window.history.replaceState(null, "", `?${params.toString()}${window.location.hash}`);
+    window.history.replaceState(window.history.state, "", `?${params.toString()}${window.location.hash}`);
   }, [halfLife, unit, interval, dose, compare, logTime, slug]);
   const tau = num(interval);
   const ready = Number.isFinite(t12) && Number.isFinite(tau) && Number.isFinite(d) && (!compare.trim() || Number.isFinite(t12b));
@@ -235,7 +237,11 @@ export default function HalfLifeCalculator({
         ))}
       </div>
       {selected && <p className="figure-note">
-        Catalog half-life · {selected.value ? selected.note : `Unknown · ${selected.note}`}.{" "}
+        Catalog half-life · {selected.value || selected.note === "Unknown" ? selected.note : `Unknown · ${selected.note}`}.{" "}
+        {selected.value && Number.isFinite(t12) ? <>
+          The model reaches 25% of a single dose after {dur(timeToFraction(0.25), unit)}.{" "}
+          {chart && <><a className="text-accent underline" href="#modeled-curve">View the curve</a> ·{" "}</>}
+        </> : <>Open the profile for the available evidence, or enter a half-life to explore a hypothetical curve.{" "}</>}
         <a className="text-accent underline" href={`/hormones/${selected.slug}`}>Molecule profile</a> ·{" "}
         <a className="text-accent underline" href={`/families/${selected.family}`}>Family hub</a>
       </p>}
@@ -315,7 +321,7 @@ export default function HalfLifeCalculator({
         : "Enter a positive half-life, interval and dose. Leave the second half-life blank for a single curve."}</p>
       {/* Chart */}
       {chart && (
-        <figure className="scientific-frame">
+        <figure id="modeled-curve" tabIndex={-1} className="scientific-frame scroll-mt-24">
           <h3 className="font-display text-lg font-semibold">Modeled concentration over time</h3>
           <label className="figure-note mt-2 flex items-center gap-2">Time scale
             <select className="rounded border bg-surface p-1" value={logTime ? "log" : "linear"} onChange={e => setLogTime(e.target.value === "log")}>
