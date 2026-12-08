@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("insulin-to-the-peptide-boom")!;
 
-export const metadata: Metadata = {
-  title: "A History of Peptide Medicine: From Insulin to the GLP-1 Boom — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "A History of Peptide Medicine: From Insulin to the GLP-1 Boom — Reference Guide");
 
 // External primary sources — named inline so the history stays checkable.
 const REF = {

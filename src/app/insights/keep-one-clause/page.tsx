@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("keep-one-clause")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Peptide Fragment Engineering: Cutting a Hormone Down to One Activity — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Keep One Clause: The Fragment-Engineering Playbook, and Why It Succeeds or Fails · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Peptide Fragment Engineering: Cutting a Hormone Down to One Activity — Reference Guide");
 
 // External primary sources (reused anchors) — named inline so the grade stays checkable.
 const REF = {

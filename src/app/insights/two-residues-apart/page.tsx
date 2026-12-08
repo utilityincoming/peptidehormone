@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("two-residues-apart")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Vasopressin (ADH): Water Balance, V1/V2 Receptors, Desmopressin and the Vaptans — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Two Residues Apart: Vasopressin, Oxytocin's Quieter and More Useful Twin · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Vasopressin (ADH): Water Balance, V1/V2 Receptors, Desmopressin and the Vaptans — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

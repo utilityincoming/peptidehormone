@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("read-by-the-brain")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What is Brenipatide? The GIP/GLP-1 Agonist Aimed at Addiction and Mood — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Read by the Brain: Brenipatide and the Incretin Bet on Addiction and Depression · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What is Brenipatide? The GIP/GLP-1 Agonist Aimed at Addiction and Mood — Reference Guide");
 
 // External sources — a primary human trial plus the brenipatide trial registry.
 const REF = {

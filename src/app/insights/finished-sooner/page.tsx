@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,12 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("finished-sooner")!;
 
-export const metadata: Metadata = {
-  title: "Cagrilintide Experience: What Amylin Feels Like, and What It Is Not",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Cagrilintide Experience: What Amylin Feels Like, and What It Is Not");
 
 const REF = {
   phase2: "https://pubmed.ncbi.nlm.nih.gov/34798060/",

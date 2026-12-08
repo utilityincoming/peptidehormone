@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { TierBadge } from "@/components/evidence";
 import type { Metadata } from "next";
@@ -12,18 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-triple-agonist")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What Is Retatrutide? The Triple Agonist (GLP-1, GIP, Glucagon) and the Glucagon Paradox — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "What Is Retatrutide? The Triple Agonist · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Is Retatrutide? The Triple Agonist (GLP-1, GIP, Glucagon) and the Glucagon Paradox — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

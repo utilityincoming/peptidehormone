@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,12 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("how-to-read-a-peptide-coa")!;
 
-export const metadata: Metadata = {
-  title: "How to Read a Peptide COA: HPLC Purity, Mass Spec, Net Peptide Content & Endotoxin — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "How to Read a Peptide COA: HPLC Purity, Mass Spec, Net Peptide Content & Endotoxin — Reference Guide");
 
 // External primary sources — named inline so each claim stays checkable.
 const REF = {

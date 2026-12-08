@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -12,18 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("glp-1-in-a-pill")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "GLP-1 in a Pill: Oral Semaglutide vs Orforglipron — How a Peptide Drug Became a Tablet · Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "GLP-1 in a Pill: How the Peptide Drug Became a Tablet · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "GLP-1 in a Pill: Oral Semaglutide vs Orforglipron — How a Peptide Drug Became a Tablet · Reference Guide");
 
 // External primary sources — named inline so each claim stays checkable.
 const REF = {

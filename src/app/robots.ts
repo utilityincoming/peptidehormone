@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://peptidehormone.com";
+import { SITE_URL as BASE } from "@/lib/jsonld";
 
 export default function robots(): MetadataRoute.Robots {
   return {

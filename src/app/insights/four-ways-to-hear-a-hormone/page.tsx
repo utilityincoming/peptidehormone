@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("four-ways-to-hear-a-hormone")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "The Four Peptide Hormone Receptor Families: GPCR, Tyrosine Kinase, Cytokine & Guanylyl Cyclase — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Four Ways to Hear a Hormone: How One Receptor Class Decides a Peptide's Speed, Failure Mode and Druggability · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "The Four Peptide Hormone Receptor Families: GPCR, Tyrosine Kinase, Cytokine & Guanylyl Cyclase — Reference Guide");
 
 // External primary sources — named inline so the mechanism stays checkable.
 const REF = {

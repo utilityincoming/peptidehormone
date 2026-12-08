@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -13,16 +14,11 @@ const FAMILY_COUNT = FAMILIES.length;
 const DESCRIPTION =
   "The body already speaks in peptides — short chains of amino acids that carry almost every instruction worth giving. This is why PeptideHormone exists: to map that language, and the engineering now rewriting it, with equal parts wonder and rigor.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/why-peptides",
   title: "Why peptides",
-  alternates: { canonical: "/why-peptides" },
   description: DESCRIPTION,
-  openGraph: {
-    title: "Why peptides · Peptide Hormone",
-    description:
-      "Why this reference exists: the body's own signaling language, the engineering rewriting it, and the discipline of saying only what the evidence will bear.",
-  },
-};
+});
 
 export default function WhyPeptides() {
   return (

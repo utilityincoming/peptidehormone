@@ -38,7 +38,7 @@ export default async function Image() {
   return new ImageResponse(
     ogImage({
       eyebrow: "Independent · research-grade",
-      title: "The peptide frontier, mapped from the source.",
+      title: "How peptide hormones carry a signal",
       art: <HalfLifeArt />,
     }),
     { ...size, fonts: await ogFonts() },

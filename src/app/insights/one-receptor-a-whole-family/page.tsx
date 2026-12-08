@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("one-receptor-a-whole-family")!;
 
-export const metadata: Metadata = {
-  title: "Activin A, GDF-11 & Myostatin: One Receptor, the Whole Muscle-Brake Family — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Activin A, GDF-11 & Myostatin: One Receptor, the Whole Muscle-Brake Family — Reference Guide");
 
 // External primary sources - named inline so the evidence grade stays checkable.
 const REF = {

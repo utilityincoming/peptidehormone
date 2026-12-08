@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,12 +12,7 @@ import { GlossaryTip as Term } from "@/components/GlossaryTip";
 
 const insight = getInsight("wrong-end-of-the-hormone")!;
 
-export const metadata: Metadata = {
-  title: "Does KPV Help Libido? The Melanocortin Mix-Up Explained — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Does KPV Help Libido? The Melanocortin Mix-Up Explained — Reference Guide");
 
 const RECONNECT = "https://doi.org/10.1097/AOG.0000000000003500";
 const LABEL = "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf";

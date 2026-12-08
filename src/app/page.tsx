@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
@@ -17,11 +18,11 @@ import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
 import { regulatoryFor, regulatoryMeta, REGULATORY_AS_OF, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  description:
-    "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "How peptide hormones carry a signal",
+  description: "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
+});
 
 // Short card copy; article introductions remain unchanged.
 const HOME_SUMMARIES: Record<string, string> = {

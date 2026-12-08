@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -10,12 +11,7 @@ import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 
 const insight = getInsight("permeation-enhancers")!;
-export const metadata: Metadata = {
-  title: "SNAC vs Sodium Caprate (C10): Oral Peptide Absorption and Gut Safety — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "SNAC vs Sodium Caprate (C10): Oral Peptide Absorption and Gut Safety — Reference Guide");
 
 const SOURCES = [
   { title: "Buckley et al., 2018 — primary gastric-absorption experiments", url: "https://pubmed.ncbi.nlm.nih.gov/30429357/" },

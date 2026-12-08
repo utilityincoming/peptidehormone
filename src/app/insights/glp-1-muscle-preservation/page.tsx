@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,18 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("glp-1-muscle-preservation")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Muscle Loss on GLP-1: How to Keep Muscle While Losing Weight — Myostatin Inhibition, the Trials, and the Surrogate Trap",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "Muscle Loss on GLP-1: How to Keep Muscle While Losing Weight · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Muscle Loss on GLP-1: How to Keep Muscle While Losing Weight — Myostatin Inhibition, the Trials, and the Surrogate Trap");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

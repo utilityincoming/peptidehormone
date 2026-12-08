@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,13 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("why-good-hormones-make-bad-drugs")!;
 
-export const metadata: Metadata = {
-  title:
-    "Why Good Hormones Make Bad Drugs: The Four Recurring Reasons Physiology Resists Pharmacology — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: { title: `${insight.title} · Peptide Hormone`, description: insight.dek },
-};
+export const metadata: Metadata = insightMetadata(insight, "Why Good Hormones Make Bad Drugs: The Four Recurring Reasons Physiology Resists Pharmacology — Reference Guide");
 
 // External primary sources — the headline failures; each example's full
 // citations live in its own linked deep-dive.

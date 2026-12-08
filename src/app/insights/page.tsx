@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { referenceCounts } from "@/lib/reference-counts";
 import type { Metadata } from "next";
@@ -9,12 +10,11 @@ import { INSIGHTS } from "@/lib/insights";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/insights",
   title: "Insights — mechanistic deep-dives",
-  alternates: { canonical: "/insights" },
-  description:
-    "Long-form, research-grade deep-dives into peptide hormone mechanisms and signaling — biology over benefits, sourced and explained.",
-};
+  description: "Long-form, research-grade deep-dives into peptide hormone mechanisms and signaling — biology over benefits, sourced and explained.",
+});
 
 export default async function InsightsIndex() {
   // Render shared filters on the first request as well as after hydration.

@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,18 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("glp-1-signaling")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "What Does GLP-1 Do? The Receptor, the Second Messenger, and Why It Only Works When Glucose Is High — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "What Does GLP-1 Do? How the Hormone Actually Works · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Does GLP-1 Do? The Receptor, the Second Messenger, and Why It Only Works When Glucose Is High — Reference Guide");
 
 // External primary sources — named inline so each mechanistic claim stays checkable.
 const REF = {

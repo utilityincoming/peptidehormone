@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,17 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-fat-hormone-that-falls-as-fat-rises")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "What Is Adiponectin? Why It Falls in Obesity, the Adiponectin Paradox, and Why There Is No Adiponectin Drug — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "What Is Adiponectin? The Fat Hormone That Falls as Fat Rises · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "What Is Adiponectin? Why It Falls in Obesity, the Adiponectin Paradox, and Why There Is No Adiponectin Drug — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

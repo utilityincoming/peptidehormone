@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-body-keeps-time")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Pulsatile Hormones: Why Timing, Not Amount, Is the Signal Across the Endocrine System — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "The Body Keeps Time: Pulsatility as a Code Across GnRH, GH, PTH, Cortisol and Insulin · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Pulsatile Hormones: Why Timing, Not Amount, Is the Signal Across the Endocrine System — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

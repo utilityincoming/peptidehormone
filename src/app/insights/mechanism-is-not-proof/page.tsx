@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,19 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("mechanism-is-not-proof")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title:
-    "Mechanism Is Not Proof: The Evidence Ladder for Reading Any Peptide Claim — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title:
-      "Mechanism Is Not Proof: How to Read a Peptide Claim by Its Rung on the Evidence Ladder · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Mechanism Is Not Proof: The Evidence Ladder for Reading Any Peptide Claim — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {

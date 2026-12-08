@@ -1,3 +1,4 @@
+import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
@@ -11,17 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-touch-deficit")!;
 
-export const metadata: Metadata = {
-  // Editorial H1 lives in `insight.title`; the browser/SERP title carries the
-  // descriptive, keyword-first phrasing per the site's headline convention.
-  title: "Oxytocin for Couples Bonding: Delivery, Evidence & Why Sprays Fall Short — Reference Guide",
-  description: insight.dek,
-  alternates: { canonical: `/insights/${insight.slug}` },
-  openGraph: {
-    title: "Oxytocin for Couples Bonding: Delivery, Evidence & Why Sprays Fall Short · Peptide Hormone",
-    description: insight.dek,
-  },
-};
+export const metadata: Metadata = insightMetadata(insight, "Oxytocin for Couples Bonding: Delivery, Evidence & Why Sprays Fall Short — Reference Guide");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
