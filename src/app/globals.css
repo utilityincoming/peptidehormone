@@ -509,3 +509,78 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   .glance-table td[data-cell="receptor"]::before { display: none; }
   .glance-table td[data-glance-empty], .glance-table tr[data-glance-empty] td { grid-column: 1 / -1; }
 }
+
+/* Pair pages and the comparer on phones: tables become labelled stacks so no
+   molecule column is clipped behind a horizontal scroll. */
+nav[aria-label="On this comparison"] a {
+  display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: .8rem;
+  border: 1px solid var(--card-rule); border-radius: 999px; text-decoration: none; background: var(--surface);
+}
+nav[aria-label="On this comparison"] a:hover { border-color: var(--accent); color: var(--accent); }
+nav[aria-label="On this comparison"] { gap: .5rem !important; }
+
+@media (max-width: 40rem) {
+  /* Receptor matrix: one card per receptor, molecules side by side. */
+  .matrix-scroll { overflow-x: visible; border: 0; }
+  .action-matrix, .action-matrix tbody { display: block; }
+  .action-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .action-matrix tr.matrix-values {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    margin-bottom: .75rem; border: 1px solid var(--card-rule); border-radius: .45rem; overflow: hidden;
+  }
+  .action-matrix tr.matrix-values > * { border-top: 0; }
+  .action-matrix tr.matrix-values > th {
+    grid-column: 1 / -1; position: static; min-width: 0; max-width: none; width: auto;
+    box-shadow: none !important; border-bottom: 1px solid var(--card-rule);
+  }
+  .action-matrix tr.matrix-values > th button { min-height: 2.75rem; }
+  .action-matrix tr.matrix-values > td + td { border-left: 1px solid var(--card-rule); }
+  .action-matrix td[data-label]::before, .pair-fields td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: .4rem;
+    font: 600 .7rem/1.3 var(--font-geist-sans), sans-serif; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .action-matrix tr[id]:not([hidden]) { display: block; margin: -.75rem 0 .75rem; }
+  .action-matrix tr[id] > td { display: block; border: 1px solid var(--card-rule); border-top: 0; border-radius: 0 0 .45rem .45rem; }
+  .action-matrix tr[id] .target-evidence dl, .target-evidence dl { max-width: none; }
+
+  /* Field table: label row, then one column per molecule. */
+  .pair-fields, .pair-fields tbody, .pair-fields thead { display: block; }
+  .pair-fields tr {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    border-top: 1px solid var(--card-rule);
+  }
+  .pair-fields thead tr { border-top: 0; }
+  .pair-fields thead th[data-corner] { display: none; }
+  .pair-fields th, .pair-fields td { min-width: 0 !important; max-width: none !important; position: static !important; box-shadow: none !important; }
+  .pair-fields tbody th { grid-column: 1 / -1; padding: .75rem .75rem 0 !important; }
+  .pair-fields tbody td { padding: .5rem .75rem .85rem !important; overflow-wrap: anywhere; }
+  .pair-fields tbody td:nth-of-type(odd) { border-left: 0; }
+  .pair-fields thead th:nth-child(2) { border-left: 0; }
+  .pair-fields td[data-label]::before { display: none; }
+  .pair-fields tr:has(> td:nth-of-type(3)) td[data-label]::before { display: block; }
+}
+@media (max-width: 40rem) {
+  /* Three or more molecules: one line per molecule, name beside value. */
+  .action-matrix tr.matrix-values:has(> td:nth-of-type(3)),
+  .pair-fields tr:has(> td:nth-of-type(3)) { grid-template-columns: minmax(0, 1fr); }
+  .action-matrix tr.matrix-values:has(> td:nth-of-type(3)) > td,
+  .pair-fields tr:has(> td:nth-of-type(3)) > td {
+    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: .75rem; align-items: start;
+    border-left: 0 !important;
+  }
+  .action-matrix tr.matrix-values:has(> td:nth-of-type(3)) > td > *,
+  .pair-fields tr:has(> td:nth-of-type(3)) > td > * { grid-column: 2; justify-self: start; }
+  .action-matrix tr.matrix-values:has(> td:nth-of-type(3)) > td::before,
+  .pair-fields tr:has(> td:nth-of-type(3)) > td::before { grid-column: 1; grid-row: 1 / span 9; margin: .2rem 0 0; overflow-wrap: anywhere; }
+  .action-matrix tr.matrix-values:has(> td:nth-of-type(3)) > td + td { border-top: 1px dashed var(--card-rule) !important; }
+  .pair-fields tr:has(> td:nth-of-type(3)) > td + td { padding-top: .5rem !important; }
+  /* Header for 3+: compact name chips with their Remove control. */
+  .pair-fields thead tr:has(> th:nth-of-type(4)) { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem; }
+  .pair-fields thead tr:has(> th:nth-of-type(4)) > th {
+    display: flex; align-items: center; gap: .5rem; padding: .1rem .3rem .1rem .75rem !important;
+    border: 1px solid var(--card-rule) !important; border-radius: 999px;
+  }
+  .pair-fields thead tr:has(> th:nth-of-type(4)) > th[data-corner] { display: none; }
+  .pair-fields thead tr:has(> th:nth-of-type(4)) > th button { margin: 0; }
+}
