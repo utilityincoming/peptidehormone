@@ -628,8 +628,10 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 }
 
 .insight-cover { content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
-.insight-card:is(:hover, :focus-visible) h2 { text-decoration: underline; text-underline-offset: .16em; }
+.insight-card:is(:hover, :has(a:focus-visible)) h2 { text-decoration: underline; text-underline-offset: .16em; }
 @media (prefers-reduced-motion: no-preference) {
   .insight-cover { transition: transform 160ms ease; }
-  .insight-card:is(:hover, :focus-visible) .insight-cover { transform: translateY(-2px); }
+  .insight-card:is(:hover, :has(a:focus-visible)) .insight-cover { transform: translateY(-2px); }
 }
+
+.insight-card a:focus-visible::after { outline: inherit; outline-offset: inherit; border-radius: var(--card-radius); }
