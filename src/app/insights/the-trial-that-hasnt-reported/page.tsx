@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -12,7 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-trial-that-hasnt-reported")!;
 
-export const metadata: Metadata = insightMetadata(insight, "BPC-157 Human Evidence (October 2026): The Three Pilots, the Trial, the FDA Vote");
+export const metadata: Metadata = insightMetadata(insight, "BPC-157 Human Evidence: Three Pilots, a Trial, an FDA Vote");
 
 // External primary sources — named inline so each evidence grade stays checkable.
 const REF = {
@@ -330,6 +330,7 @@ export default function Article() {
             </section>
 
             {/* Cross-links */}
+            <AlsoOn essay="the-trial-that-hasnt-reported" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

@@ -346,7 +346,7 @@ export default function Home() {
                         </span>
                       </div>
                       <h3 className="mt-3 font-display text-lg font-semibold leading-snug">
-                        {post.slug === "the-gene-the-parents-fight-over" ? "Why it matters which parent passes on IGF2" : post.title}
+                        {post.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-secondary">
                         {HOME_SUMMARIES[post.slug] ?? post.dek}

@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, Term, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -12,7 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("bigger-not-stronger")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Do Myostatin Inhibitors Build Strength? Why Muscle Grew But Strength Didn't — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "Do Myostatin Inhibitors Build Strength? Bigger Is Not Stronger");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
@@ -309,6 +309,7 @@ export default function Article() {
             </section>
 
             {/* Cross-links */}
+            <AlsoOn essay="bigger-not-stronger" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

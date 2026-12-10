@@ -4,14 +4,14 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 
 const insight = getInsight("permeation-enhancers")!;
-export const metadata: Metadata = insightMetadata(insight, "SNAC vs Sodium Caprate (C10): Oral Peptide Absorption and Gut Safety — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "SNAC vs Sodium Caprate (C10): Oral Peptides and Gut Safety");
 
 const SOURCES = [
   { title: "Buckley et al., 2018 — primary gastric-absorption experiments", url: "https://pubmed.ncbi.nlm.nih.gov/30429357/" },
@@ -142,6 +142,7 @@ export default function Article() {
             <P>Primary mechanism experiments, a randomized clinical-outcomes trial and an archived regulatory label are distinguished from reviews above. The reviews organize experimental findings; they are not new randomized evidence. The archived label is cited to anchor the original formulation’s numbers, not presented as the latest prescribing instructions.</P>
             <ol className="list-decimal space-y-3 pl-5 text-sm leading-6 text-ink/70">{SOURCES.map(s => <li key={s.url}><a href={s.url} className={LINK} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ol>
           </Section>
+          <AlsoOn essay="permeation-enhancers" />
           <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
             <h3 className="font-display text-base font-semibold">Keep going</h3>
             <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

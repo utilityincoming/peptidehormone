@@ -3,7 +3,7 @@ import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -11,7 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("why-good-hormones-make-bad-drugs")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Why Good Hormones Make Bad Drugs: The Four Recurring Reasons Physiology Resists Pharmacology — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "Why Good Hormones Make Bad Drugs: Four Recurring Reasons");
 
 // External primary sources — the headline failures; each example's full
 // citations live in its own linked deep-dive.
@@ -188,6 +188,7 @@ export default function Article() {
             </Section>
 
             {/* Cross-links */}
+            <AlsoOn essay="why-good-hormones-make-bad-drugs" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

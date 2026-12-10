@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -143,6 +143,7 @@ export default function Article() {
             <P>Literature and ClinicalTrials.gov checked September 15, 2026. Exact-name searches for <a className={LINK} href="https://clinicaltrials.gov/search?term=%22SLU-PP-332%22">SLU-PP-332</a>,{" "}<a className={LINK} href="https://clinicaltrials.gov/search?term=%22SLU-PP-915%22">SLU-PP-915</a>{" "}and <a className={LINK} href="https://clinicaltrials.gov/search?term=%22BAM15%22">BAM15</a>{" "}(also BAM-15) identified no registrations. No published human intervention studies for either exact compound were identified. This is not an exhaustive audit of every international registry and cannot exclude unpublished studies or other identifiers.</P>
             <P>No retraction or expression-of-concern notice was identified for the foundational Billon, Hampton, Xu and Alexopoulos papers in the publication records checked. That is a publication-status check, not independent validation of the raw data. The studies include disclosed commercial interests: ERR-therapeutic company equity and inventorship on the SLU-PP-332 and SLU-PP-915 work, including Myonid Therapeutics and Pelagos Pharmaceuticals, biotechnology interests in the BAM15 work, and industry funding or relationships in the HU6 studies. These disclosures warrant attention, not automatic dismissal.</P>
           </Section>
+          <AlsoOn essay="slu-pp-332-vs-bam15" />
           <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
             <h3 className="font-display text-base font-semibold">Keep going</h3>
             <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

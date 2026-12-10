@@ -8,10 +8,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { AlsoOn } from "@/components/insight";
 
 const insight = getInsight("the-famine-without-the-slowdown")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Caloric Restriction & Longevity: The Famine Without the Metabolic Slowdown — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "Calorie Restriction, Semaglutide and Longevity in Old Mice");
 
 const PAPER = "https://doi.org/10.1038/s41586-026-10940-7";
 
@@ -284,6 +285,7 @@ export default function Article() {
             </Section>
 
             {/* Cross-links */}
+            <AlsoOn essay="the-famine-without-the-slowdown" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

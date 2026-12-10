@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 
 const insight = getInsight("the-arm-that-points-at-the-liver")!;
@@ -33,7 +33,7 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = insightMetadata(insight, "What is Survodutide? The GLP-1/Glucagon Dual Agonist for the Liver — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "What Is Survodutide? The GLP-1/Glucagon Agonist for the Liver");
 
 export default function Article() {
   return (
@@ -261,6 +261,7 @@ export default function Article() {
             </section>
 
             {/* Cross-links */}
+            <AlsoOn essay="the-arm-that-points-at-the-liver" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

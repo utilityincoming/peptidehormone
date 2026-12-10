@@ -921,12 +921,105 @@ export function featuredInsights(): Insight[] {
  * entry in `hormones`) rather than a supporting mention; ties keep the array's
  * newest-first order. Powers the "Go deeper" cross-link in each monograph.
  */
-export function insightsForHormone(slug: string): Insight[] {
+/**
+ * The one essay each molecule designates as its primary treatment. A molecule
+ * not listed takes the first essay that names it as lead subject, else the
+ * first that names it at all. The primary essay carries an "Also on" line to
+ * the molecule's other essays; those keep their own canonical URL and a title
+ * tag aimed at their own angle, since each is distinct content, not a copy.
+ */
+export const PRIMARY_ESSAY: Record<string, string> = {
+  "glp-1": "glp-1-signaling",
+  "gip": "the-gip-paradox",
+  "glucagon": "the-hormone-we-tried-to-block",
+  "amylin": "insulins-forgotten-twin",
+  "pramlintide": "insulins-forgotten-twin",
+  "insulin": "insulin-to-the-peptide-boom",
+  "semaglutide": "peptide-half-life-engineering",
+  "tirzepatide": "not-two-drugs-in-one",
+  "exenatide": "the-lizard-that-ate-twice-a-year",
+  "retatrutide": "the-triple-agonist",
+  "survodutide": "the-arm-that-points-at-the-liver",
+  "cagrilintide": "finished-sooner",
+  "eloralintide": "the-note-without-the-incretin",
+  "amycretin": "the-molecule-that-is-both-halves",
+  "growth-hormone": "two-ways-to-ask-for-growth",
+  "tesamorelin": "two-ways-to-ask-for-growth",
+  "cjc-1295": "two-ways-to-ask-for-growth",
+  "ipamorelin": "two-ways-to-ask-for-growth",
+  "igf-1": "the-other-pedal",
+  "igf-1-lr3": "igf-1-lr3",
+  "ghrelin": "the-hormone-found-after-its-drug",
+  "alpha-msh": "keep-one-clause",
+  "acth": "the-chain-of-command",
+  "oxytocin": "the-touch-deficit",
+  "vasopressin": "two-residues-apart",
+  "cck": "the-brake-and-the-alarm",
+  "secretin": "the-first-word",
+  "motilin": "the-antibiotic-that-kept-time",
+  "gnrh": "the-pulse-is-the-message",
+  "lh": "the-pulse-is-the-message",
+  "fsh": "the-pulse-is-the-message",
+  "leuprolide": "the-pulse-is-the-message",
+  "kisspeptin": "the-neuron-behind-the-hot-flash",
+  "hcg": "the-rest-of-the-cascade",
+  "leptin": "the-hormone-discovered-twice",
+  "adiponectin": "the-fat-hormone-that-falls-as-fat-rises",
+  "pth": "teriparatide-backwards",
+  "calcitonin": "the-receptor-outlived-the-drug",
+  "pthrp": "the-hormone-built-to-stay-home",
+  "myostatin": "born-switched-off",
+  "activin-a": "one-receptor-a-whole-family",
+  "follistatin": "bigger-not-stronger",
+  "thymosin-beta-4": "the-active-site-sold-as-the-whole",
+  "tb-500": "the-active-site-sold-as-the-whole",
+  "bpc-157": "the-trial-that-hasnt-reported",
+  "pt-141": "wrong-end-of-the-hormone",
+  "humanin": "asking-the-cells-that-didnt-die",
+  "ss-31": "a-mechanism-in-search-of-a-disease",
+  "epitalon": "the-four-letter-peptide",
+  "aod-9604": "the-half-that-did-nothing",
+  "kpv": "the-last-three-words",
+  "ara-290": "epo-without-the-blood",
+};
+
+function byLeadSubject(slug: string): Insight[] {
   return INSIGHTS.filter((i) => i.hormones?.includes(slug)).sort((a, b) => {
     const aPrimary = a.hormones?.[0] === slug ? 0 : 1;
     const bPrimary = b.hormones?.[0] === slug ? 0 : 1;
     return aPrimary - bPrimary;
   });
+}
+
+/** Slug of the molecule's primary essay, if any essay treats it. */
+export function primaryEssayFor(slug: string): string | undefined {
+  return PRIMARY_ESSAY[slug] ?? byLeadSubject(slug)[0]?.slug;
+}
+
+/** Essays that treat a molecule: the primary essay first, then lead-subject pieces. */
+export function insightsForHormone(slug: string): Insight[] {
+  const list = byLeadSubject(slug);
+  const primary = primaryEssayFor(slug);
+  return [...list.filter((i) => i.slug === primary), ...list.filter((i) => i.slug !== primary)];
+}
+
+/**
+ * For an essay, the molecules it is primary for, each with up to four of that
+ * molecule's other essays. Molecules whose other essays are all the same set
+ * are merged so the line does not repeat itself.
+ */
+export function alsoOnFor(essay: string): { molecules: string[]; essays: Insight[] }[] {
+  const groups: { molecules: string[]; essays: Insight[] }[] = [];
+  for (const h of new Set(INSIGHTS.flatMap((i) => i.hormones ?? []))) {
+    if (primaryEssayFor(h) !== essay) continue;
+    const others = insightsForHormone(h).filter((i) => i.slug !== essay).slice(0, 4);
+    if (!others.length) continue;
+    const key = others.map((i) => i.slug).join();
+    const same = groups.find((g) => g.essays.map((i) => i.slug).join() === key);
+    if (same) same.molecules.push(h);
+    else groups.push({ molecules: [h], essays: others });
+  }
+  return groups;
 }
 
 /**

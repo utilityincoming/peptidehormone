@@ -9,6 +9,7 @@ import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 import { GlossaryTip as Term } from "@/components/GlossaryTip";
+import { AlsoOn } from "@/components/insight";
 
 const insight = getInsight("the-lizard-that-ate-twice-a-year")!;
 
@@ -277,6 +278,7 @@ export default function Article() {
             </Section>
 
             {/* Cross-links */}
+            <AlsoOn essay="the-lizard-that-ate-twice-a-year" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
