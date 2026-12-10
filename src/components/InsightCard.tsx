@@ -4,12 +4,12 @@ import type { Insight } from "@/lib/insights";
 import { InsightCover } from "./InsightCover";
 import { Kicker } from "./Kicker";
 
-export function InsightCard({ post }: { post: Insight }) {
+export function InsightCard({ post, inlineCover = false }: { post: Insight; inlineCover?: boolean }) {
   const family = getFamily(post.family);
   const label = ({ adipokines: "Adipokines", "muscle-tgfb": "Muscle signaling" } as Record<string, string>)[post.family] ?? family?.name ?? "Peptide science";
   return (
     <Link href={`/insights/${post.slug}`} aria-label={post.title} className="insight-card group">
-      <InsightCover slug={post.slug} family={post.family} accent={family?.accent} className="insight-cover mb-4 aspect-[16/9] rounded-sm" />
+      <InsightCover inline={inlineCover} slug={post.slug} family={post.family} accent={family?.accent} className="insight-cover mb-4 aspect-[16/9] rounded-sm" />
       <Kicker>{label}</Kicker>
       <h2 className="font-display text-xl font-semibold leading-snug">{post.title}</h2>
       <p className="mt-2 text-sm leading-6 text-secondary">{post.summary}</p>

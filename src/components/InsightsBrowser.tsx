@@ -96,7 +96,7 @@ export default function InsightsBrowser() {
           {filtered.length === 0 ? (
             <EmptyState onClear={() => updateFilters({ q: "", family: "" })} />
           ) : (
-            <ArchiveGrid items={filtered} className="mt-4" />
+            <ArchiveGrid items={filtered} firstVisible className="mt-4" />
           )}
         </>
       ) : (
@@ -104,9 +104,9 @@ export default function InsightsBrowser() {
           <section className="mt-6">
             <SectionLabel>Recently added</SectionLabel>
             <ul className="mt-3 grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
-              {RECENT.map((item) => (
+              {RECENT.map((item, index) => (
                 <li key={item.slug}>
-                  <InsightCard post={item} />
+                  <InsightCard post={item} inlineCover={index < 3} />
                 </li>
               ))}
             </ul>
@@ -146,13 +146,13 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
-function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
+function ArchiveGrid({ items, className = "", firstVisible = false }: { items: Insight[]; className?: string; firstVisible?: boolean }) {
   return (
     <div
       className={`grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3 ${className}`}
     >
-      {items.map((post) => (
-        <InsightCard key={post.slug} post={post} />
+      {items.map((post, index) => (
+        <InsightCard key={post.slug} post={post} inlineCover={firstVisible && index < 3} />
       ))}
     </div>
   );
