@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+// A static import: Playwright maps the "@/" alias inside src/lib/search only
+// when the module is loaded with the spec, not through a dynamic import().
+import { SEARCH_INDEX, searchRecords } from "../../src/lib/search";
 
 test("narrow a search and reopen the same result type", async ({ page }) => {
   await page.goto("/search?q=GLP-1");
@@ -36,7 +39,6 @@ test("quick search carries the article filter into full results", async ({ page 
 });
 
 test("counts cover every match and stay consistent across search surfaces", async ({ page }) => {
-  const { SEARCH_INDEX, searchRecords } = await import("../../src/lib/search");
   const query = "the";
   const matches = searchRecords(query, SEARCH_INDEX, { limit: SEARCH_INDEX.length });
   expect(matches.length).toBeGreaterThan(50);
