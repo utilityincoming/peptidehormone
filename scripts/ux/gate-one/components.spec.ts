@@ -132,6 +132,17 @@ test("matrix handles one, two, eight and disjoint receptor sets", async ({
   const region = page.getByRole("region", {
     name: "Molecule comparison fields",
   });
+  // At phone widths the fields stack beneath each row label.
+  expect(await region.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(region.locator("tbody th").first()).toHaveCSS("position", "static");
+  await page.goto(
+    "/tools/compare?ids=oxytocin,amylin,ss-31,bpc-157,semaglutide,tirzepatide,retatrutide,tb-500",
+  );
+  await expect(page.getByRole("button", { name: /^Remove / })).toHaveCount(8);
+  await expect(page.getByLabel("Add molecule")).toBeDisabled();
+
+  // At tablet widths all eight columns share a horizontally scrollable table.
+  await page.setViewportSize({ width: 768, height: 800 });
   const first = region.locator("tbody th").first();
   await region.focus();
   const start = (await first.boundingBox())!.x;
@@ -139,11 +150,6 @@ test("matrix handles one, two, eight and disjoint receptor sets", async ({
   expect(await region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   expect(Math.abs((await first.boundingBox())!.x - start)).toBeLessThan(2);
   await expect(first).not.toHaveCSS("box-shadow", "none");
-  await page.goto(
-    "/tools/compare?ids=oxytocin,amylin,ss-31,bpc-157,semaglutide,tirzepatide,retatrutide,tb-500",
-  );
-  await expect(page.getByRole("button", { name: /^Remove / })).toHaveCount(8);
-  await expect(page.getByLabel("Add molecule")).toBeDisabled();
 });
 
 test("planner explains empty, over-capacity, invalid duration and unknown half-life", async ({
