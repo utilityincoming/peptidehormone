@@ -30,7 +30,8 @@ export const TIERS = {
   clinical:        { weight: 50, label: "Clinical",        short: "CLIN" },
   preclinical:     { weight: 40, label: "Preclinical",     short: "PRE"  },
   third_party:     { weight: 30, label: "Third-party",     short: "3P"   },
-  vendor_reported: { weight: 20, label: "Vendor-reported", short: "VEN"  },
+  // A claim type, not a source: what a supplier states about its own product.
+  vendor_reported: { weight: 20, label: "Supplier-reported", short: "SUP"  },
   community:       { weight: 10, label: "Community",       short: "COMM" },
 } as const;
 

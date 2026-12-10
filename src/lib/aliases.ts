@@ -54,7 +54,12 @@ export function hormoneMetaDescription(h: Hormone): string {
     : "";
   // The visible card/hero copy is `h.summary`; enrich only the meta description
   // toward a search-friendly length using the monograph's own mechanism prose.
-  return composeMetaDescription(h.summary, h.mechanism, { suffix });
+  // A summary already near the limit keeps its verdict whole and drops the alias
+  // suffix; the aliases stay on the page and in the FAQ.
+  // A summary over the limit gives way to the one-sentence lede.
+  const base = h.summary.length > 158 ? h.lead : h.summary;
+  const fits = base.length + suffix.length <= 158;
+  return composeMetaDescription(base, h.mechanism, fits ? { suffix } : undefined);
 }
 
 export function aliasFaq(h: Hormone): { q: string; a: string } | null {

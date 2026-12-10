@@ -36,7 +36,7 @@ export const SEMA_TIRZ_COMPARISON = {
   id: "sema-tirz",
   updated: "2026-11-14",
   description:
-    "Semaglutide vs tirzepatide, read through the gut: how both slow gastric emptying, why that drives the early nausea and the bowel changes, why the slowing fades while the appetite effect stays, and where the next molecules are trying to take the trade-off.",
+    "Semaglutide vs tirzepatide through the gut: why both slow gastric emptying, why that drives early nausea, and why the slowing fades but appetite effects stay.",
   intro:
     "Semaglutide and tirzepatide are the two most effective weight-loss drugs in wide use, and in the head-to-head SURMOUNT-5 trial tirzepatide produced more weight loss. But the number most people actually feel first is not on the scale — it is in the stomach. Both drugs work in large part by slowing the gut, and that single mechanism explains the fullness, the nausea and the changed bowel habits that dominate the first months. Read side by side through the gut, the two molecules are more alike than the marketing suggests, and the differences point straight at what the next generation is trying to fix.",
   faqs: [

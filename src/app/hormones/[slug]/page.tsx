@@ -220,7 +220,6 @@ export default async function HormonePage({
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} />
-              {h.slug !== "oxytocin" && h.slug !== "retatrutide" && <p className="figure-note mt-2">This profile shows a sequence and mechanism schematic. No experimental backbone trace is displayed here.</p>}
               {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
               {figure ? (
                 <figure className="diagram-frame scientific-frame mt-8">

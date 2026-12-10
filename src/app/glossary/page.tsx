@@ -9,7 +9,7 @@ import { GLOSSARY, ALL_TERMS, type GlossaryTerm } from "@/lib/glossary";
 export const metadata: Metadata = pageMetadata({
   path: "/glossary",
   title: "Glossary",
-  description: "A plain-language glossary of peptide science — receptors, agonists, pharmacokinetics, and the molecule classes this reference is built on. Every term defined, and linked to its record in the wider knowledge graph.",
+  description: "Peptide science in plain language: receptors, agonists, pharmacokinetics and molecule classes, each term defined and linked to its knowledge-graph record.",
 });
 
 const groupId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

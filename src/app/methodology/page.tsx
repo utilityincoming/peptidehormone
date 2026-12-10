@@ -1,3 +1,4 @@
+import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -20,7 +21,7 @@ const REFERENCE_COUNT = Object.values(REFERENCES).reduce((n, list) => n + list.l
 export const metadata: Metadata = pageMetadata({
   path: "/methodology",
   title: "Methodology & standards",
-  description: "How Peptide Hormone sources references, grades evidence, classifies molecules, and bounds its scope — the standard behind an editorially independent, research-grade reference.",
+  description: "How Peptide Hormone sources references, grades evidence, classifies molecules and bounds its scope: the standard behind an independent reference.",
 });
 
 /* What each rung of the compound ladder means. Keyed by CompoundTier and
@@ -232,10 +233,8 @@ export default function Methodology() {
 
             <Section title="Independence &amp; funding">
               <P>
-                PeptideHormone hosts no storefront and sells no peptides. It carries no
-                affiliate links, referral or discount codes, sponsored placements, or
-                supplier links of any kind, and no page earns a commission when a reader
-                buys something. The only thing the site sells is the optional{" "}
+                {NO_AFFILIATE} It hosts no storefront, sells no peptides, and no page earns
+                a commission when a reader buys something. The only thing the site sells is the optional{" "}
                 <Link href="/research/pass" className={LINK}>Research Pass</Link> for the
                 research agent, which buys more questions, not a conclusion.
               </P>
@@ -345,7 +344,7 @@ const CLAIM_TIER_GLOSS: Record<Tier, string> = {
     "Peer-reviewed non-human or in-vitro data — rodent PK, receptor-binding assays, cell culture.",
   third_party: "An independent lab's measurement, methods disclosed, not peer reviewed.",
   vendor_reported:
-    "A supplier's own claim about its own product — a COA or spec sheet, reproduced as reported.",
+    "A claim type, not a source: what a supplier states about its own product, such as a COA or spec sheet, reproduced as stated and not independently checked. It names no supplier and endorses none.",
   community:
     "Aggregated user-reported signal — protocol conventions, subjective effects, dosing folklore.",
 };

@@ -1,3 +1,4 @@
+import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -20,7 +21,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "How peptide hormones carry a signal",
+  title: "Peptide Hormone — the peptide hormone catalog, graded by evidence",
   description: "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
 });
 
@@ -51,7 +52,7 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "independent",
     title: "How this is funded",
-    body: "No affiliate links, referral codes, or sponsored placements. See our methodology for how the reference is funded and kept independent.",
+    body: `${NO_AFFILIATE} The methodology sets out how the reference is funded.`,
   },
 ];
 
@@ -134,11 +135,17 @@ export default function Home() {
           <Container className="grid items-start gap-4 py-6 sm:gap-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
             <div className="lg:col-start-1 lg:row-start-1">
               <h1 id="atlas-title" className={styles.title}>
-                How peptide hormones carry a signal
+                Peptide hormones and the drugs built from them, graded by evidence
               </h1>
-              <p className="mt-4 max-w-xl text-lg leading-7 text-secondary">
-                After a meal, the gut releases GLP-1. This hormone circulates for only a few minutes. In that time, it helps the pancreas release insulin when blood glucose is elevated.
-              </p>
+              <div className="mt-4 flex max-w-xl items-start gap-4">
+                <figure className="shrink-0">
+                  <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="(min-width: 640px) 128px, 96px" loading="eager" fetchPriority="high" className="w-24 rounded-md sm:w-32" />
+                  <figcaption className="mt-1 text-[11px] text-secondary">Oxytocin in its receptor · PDB 7RYC</figcaption>
+                </figure>
+                <p className="text-lg leading-7 text-secondary">
+                  Peptides are written about loudly and studied unevenly, so every molecule here carries its grade and says plainly where the record runs thin.
+                </p>
+              </div>
             </div>
             <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
@@ -162,16 +169,12 @@ export default function Home() {
             </div>
 
             <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-2xl font-semibold">How long does a molecule stay in circulation?</h2>
-              <p className="my-3 text-sm leading-6 text-secondary">Native GLP-1 has a half-life of about two minutes. For semaglutide, it’s about a week. Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
+              <h2 className="font-display text-2xl font-semibold">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
+              <p className="my-3 text-sm leading-6 text-secondary">Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
               <HeroTimeline series={series} />
             </div>
             <div className="lg:col-start-1 lg:row-start-3">
-              <figure className="flex items-center gap-3">
-                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="(min-width: 640px) 128px, 96px" loading="eager" className="w-24 rounded-md sm:w-32" />
-                <figcaption className="text-xs text-secondary">Oxytocin bound to its receptor · PDB 7RYC</figcaption>
-              </figure>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
                 <Link href="/catalog" className="hover:underline">Browse all molecules <span aria-hidden>→</span></Link>
                 <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
                 <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
@@ -240,10 +243,10 @@ export default function Home() {
           <Container>
             <div className={`${styles.specimen} mx-auto max-w-2xl`}>
               <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
-                How oxytocin fits its receptor
+                Oxytocin’s ring sits in its receptor’s binding pocket
               </h2>
               <p className="mb-4 leading-7 text-secondary">
-                Oxytocin is nine amino acids long. A bond between two cysteines holds part of the molecule in a ring. The structure below shows how that ring sits in the receptor’s binding pocket.
+                The hormone is nine amino acids long, and a bond between two cysteines closes part of it into that ring.
               </p>
               <figure className="structure-cover">
                 <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 672px, 95vw" />

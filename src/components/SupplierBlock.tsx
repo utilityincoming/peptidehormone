@@ -12,7 +12,7 @@ export function SupplierBlock({ note, endogenous }: Props) {
         {endogenous ? "Where it comes from" : "Sourcing"}
       </h2>
       <p className="article-prose mt-4">{note.gap}</p>
-      <p className="article-prose mt-2">{note.check}</p>
+      {note.check && <p className="article-prose mt-2">{note.check}</p>}
     </section>
   );
 }
