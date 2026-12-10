@@ -10,3 +10,7 @@
 .table th[scope="row"], .table thead th:first-child { position: sticky; left: 0; overflow-wrap: anywhere; background: var(--surface); border-right: 1px solid var(--card-rule); }
 .table thead th:first-child { z-index: 3; background: var(--panel); }
 .table .group { background: var(--surface-deep); }
+@media (max-width: 40rem) {
+  .table th[scope="row"] > a { display: flex; align-items: center; min-height: 2.75rem; }
+  .table th[scope="row"] > a::after { content: none; }
+}
