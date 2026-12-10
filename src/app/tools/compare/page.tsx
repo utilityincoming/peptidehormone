@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { sequenceFor } from "@/lib/sequences";
@@ -59,6 +60,7 @@ export default async function ComparePage({
 
           <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">
             <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
+              <Kicker>Worked example</Kicker>
               <h2 id="comparison-example" className="font-display text-2xl font-semibold">What changed, and how do we know?</h2>
               <Link className="sequence-example" href="/tools/compare?ids=oxytocin,vasopressin">
                 <span>Oxytocin / vasopressin <span aria-hidden="true">↗</span></span>
@@ -97,6 +99,7 @@ export default async function ComparePage({
           </section>
 
           <section className="mt-16 max-w-2xl">
+            <Kicker>Interpretation</Kicker>
             <h2 className="font-display text-2xl font-semibold">How to read a lineage</h2>
             <div className="mt-5 space-y-4 text-[15px] leading-7 text-ink/70">
               <p>
@@ -127,6 +130,7 @@ export default async function ComparePage({
           </section>
 
           <section className="mt-14">
+            <Kicker>Further reading</Kicker>
             <h2 className="font-display text-2xl font-semibold">More head-to-head comparisons</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/55">
               Explore receptor actions and evidence for another pair, or browse{" "}

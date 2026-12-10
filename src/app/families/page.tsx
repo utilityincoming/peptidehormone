@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,9 +59,12 @@ export default function FamiliesPage() {
                     >
                       <FamilyGlyph slug={f.slug} className="h-5 w-5" />
                     </span>
-                    <h2 id={`${f.slug}-title`} className={`font-display text-xl font-semibold ${f.accent}`}>
-                      <Link href={`/families/${f.slug}`} className="hover:underline">{f.name}</Link>
-                    </h2>
+                    <div>
+                      <Kicker>Signaling family</Kicker>
+                      <h2 id={`${f.slug}-title`} className={`font-display text-xl font-semibold ${f.accent}`}>
+                        <Link href={`/families/${f.slug}`} className="hover:underline">{f.name}</Link>
+                      </h2>
+                    </div>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-secondary">{f.blurb}</p>
                   {members.length > 0 && (

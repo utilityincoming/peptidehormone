@@ -1,5 +1,6 @@
 "use client";
 
+import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
 import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
 import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
@@ -66,6 +67,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
     <div className="space-y-8">
       {selected.length === 2 && (
         <section aria-label="Selected pair" className="reference-card bg-panel/40 p-4 sm:p-5">
+          <Kicker>Selected pair</Kicker>
           <h2 className="font-display text-xl font-semibold">{selected[0].name} and {selected[1].name}</h2>
           <dl className="my-3 grid gap-3 text-sm sm:grid-cols-2">
             {selected.map(h => <div key={h.slug}>

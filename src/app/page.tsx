@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
@@ -59,7 +60,7 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
 // At-a-glance coverage — counts driven from the data so they never drift.
 // The page is a server component, so the large HORMONES array stays server-side.
 const STATS: { n: string; label: string }[] = [
-  { n: `${referenceCounts.molecules}`, label: "molecules in the catalog" },
+  { n: `${referenceCounts.molecules}`, label: "molecules" },
   { n: `${referenceCounts.families}`, label: "signaling families" },
   { n: `${referenceCounts.essays}`, label: "essays" },
   { n: `${referenceCounts.comparisons}`, label: "comparisons" },
@@ -132,22 +133,24 @@ export default function Home() {
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>
         {/* ── Hero ── */}
         <section className={styles.hero} aria-labelledby="atlas-title">
-          <Container className="grid items-start gap-4 py-6 sm:gap-6 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-            <div className="lg:col-start-1 lg:row-start-1">
+          <Container className={styles.heroGrid}>
+            <div className={styles.heroCopy}>
               <h1 id="atlas-title" className={styles.title}>
-                Peptide hormones and the drugs built from them, graded by evidence
+                <strong>Peptide hormones</strong>{" "}
+                <span>carry <strong>signals.</strong></span>
               </h1>
-              <div className="mt-4 flex max-w-xl items-start gap-4">
-                <figure className="shrink-0">
-                  <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="(min-width: 640px) 128px, 96px" loading="eager" fetchPriority="high" className="w-24 rounded-md sm:w-32" />
-                  <figcaption className="mt-1 text-[11px] text-secondary">Oxytocin in its receptor · PDB 7RYC</figcaption>
-                </figure>
-                <p className="text-base leading-6 text-secondary sm:text-lg sm:leading-7">
-                  Peptides are written about loudly and studied unevenly, so every molecule here carries its grade and says plainly where the record runs thin.
-                </p>
-              </div>
+              <p className="mt-4 max-w-lg leading-7 text-secondary">
+                Explore the hormones, the drugs built from them, and the evidence behind each molecule.
+              </p>
             </div>
-            <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <figure className={styles.heroPlate}>
+              <picture>
+                <source media="(max-width: 767px)" type="image/avif" srcSet="/artwork/oxytocin-pocket-520.avif" />
+                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} loading="eager" fetchPriority="high" unoptimized />
+              </picture>
+              <figcaption>Oxytocin · PDB 7RYC</figcaption>
+            </figure>
+            <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
                   Find a molecule
@@ -168,14 +171,19 @@ export default function Home() {
               </form>
             </div>
 
-            <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-xl font-semibold sm:text-2xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
-              <p className="my-3 text-sm leading-6 text-secondary">Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
-              <HeroTimeline series={series} />
-            </div>
-            <div className="lg:col-start-1 lg:row-start-3">
+          </Container>
+        </section>
+
+        <section className="border-b border-ink/10">
+          <Container className="py-8">
+            <Kicker>Half-life model</Kicker>
+            <h2 className="font-display text-xl font-semibold sm:text-2xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
+            <p className="my-3 text-sm leading-6 text-secondary">Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
+            <HeroTimeline series={series} />
+            <div className="mt-6">
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
                 <Link href="/catalog" className="hover:underline">Catalog <span aria-hidden>→</span></Link>
+                <Link href="/pipeline" className="hover:underline">Trial pipeline →</Link>
                 <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
                 <Link href="/research" prefetch={false} className="underline underline-offset-2">Research agent</Link>
                 <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Analog comparison</Link>
@@ -194,6 +202,7 @@ export default function Home() {
         <section id="families" className={`${styles.families} border-b border-ink/[0.06] editorial-section`}>
           <Container>
             <div className="max-w-2xl">
+              <Kicker>Catalog</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 {referenceCounts.families} signaling families
               </h2>
@@ -242,6 +251,7 @@ export default function Home() {
         <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className={`${styles.specimen} mx-auto max-w-2xl`}>
+              <Kicker>Structure study</Kicker>
               <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
                 Oxytocin’s ring sits in its receptor’s binding pocket
               </h2>
@@ -253,7 +263,7 @@ export default function Home() {
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
                 <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
               </figure>
-              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><SequenceSignalHero /></div>
+              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><SequenceSignalHero compactPayload /></div>
               <Link href="/hormones/oxytocin" className={styles.specimenLink}>
                 Explore oxytocin <span aria-hidden>→</span>
               </Link>
@@ -262,18 +272,18 @@ export default function Home() {
         </section>
 
         {/* ── At a glance ── */}
-        <section className="border-b border-ink/[0.06]">
-          <Container className="grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-5">
-            {STATS.map((s) => (
-              <div key={s.label} className="px-3 text-center">
-                <div className="font-display text-3xl font-semibold text-accent sm:text-4xl">
-                  {s.n}
-                </div>
-                <div className="mt-1.5 text-sm text-muted">
-                  {s.label}
-                </div>
-              </div>
-            ))}
+        <section className="border-y border-ink/15">
+          <Container className="py-6">
+            <Kicker>Reference coverage</Kicker>
+            <h2 className="font-display text-2xl font-semibold">The catalog in numbers</h2>
+            <ul className={styles.stats}>
+              {STATS.map((s) => (
+                <li key={s.label}>
+                  <data value={s.n}>{s.n}</data>
+                  <span>{s.label}</span>
+                </li>
+              ))}
+            </ul>
           </Container>
         </section>
 
@@ -281,6 +291,7 @@ export default function Home() {
         <section id="insights" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className="max-w-2xl">
+              <Kicker>Reading room</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 Questions from the research
               </h2>
@@ -364,9 +375,7 @@ export default function Home() {
             {/* ── Lead figure: from a two-minute hormone to three receptors ── */}
             <figure>
               <figcaption className="max-w-3xl">
-                <p className="text-xs font-medium text-accent">
-                  Featured explainer
-                </p>
+                <Kicker>Featured explainer</Kicker>
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   One peptide, three receptors
                 </h2>
@@ -378,7 +387,7 @@ export default function Home() {
               <div className="mx-auto mt-8 max-w-2xl">
                 <div>
                   <p className="text-sm text-plate-gold">Retatrutide at three receptors</p>
-                  <StructureHero />
+                  <StructureHero compactPayload />
                 </div>
               </div>
 
@@ -437,6 +446,7 @@ export default function Home() {
         <section id="approach" className="editorial-section">
           <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
             <div>
+              <Kicker>Editorial standards</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 How we grade evidence
               </h2>
@@ -479,6 +489,7 @@ export default function Home() {
         <section id="tools" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className="max-w-2xl">
+              <Kicker>Research tools</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 Explore a peptide’s half-life
               </h2>

@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -64,7 +65,8 @@ export default function AvailablePage() {
 
         <section id="standard" aria-labelledby="standard-title" className="scroll-mt-20 border-b border-ink/[0.06]">
           <Container className="py-12 md:py-14">
-            <h2 id="standard-title" className="font-display text-sm font-medium uppercase tracking-wide text-ink/40">
+            <Kicker>Lot verification</Kicker>
+            <h2 id="standard-title" className="font-display text-2xl font-semibold">
               What a research-use lot has to show
             </h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -101,6 +103,7 @@ export default function AvailablePage() {
         </section>
 
         <Container className="py-14 md:py-18">
+          <Kicker>Catalog records</Kicker>
           <h2 className="font-display text-2xl font-semibold">Status and lot check, molecule by molecule</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/55">
             The line under each name gives its evidence and regulatory standing; the second, where
@@ -141,6 +144,7 @@ export default function AvailablePage() {
 
         <section aria-labelledby="without-a-link" className="border-t border-ink/[0.06]">
           <Container className="py-12 md:py-14">
+            <Kicker>Source checks</Kicker>
             <h2 id="without-a-link" className="font-display text-2xl font-semibold">Finding a supplier without a link from us</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/65">{NO_AFFILIATE}</p>
             <div className="mt-8 grid gap-8 md:grid-cols-2">

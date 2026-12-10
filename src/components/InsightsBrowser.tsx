@@ -103,7 +103,7 @@ export default function InsightsBrowser() {
         <>
           <section className="mt-6">
             <SectionLabel>Recently added</SectionLabel>
-            <ul className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
+            <ul className="mt-3 grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
               {RECENT.map((item) => (
                 <li key={item.slug}>
                   <InsightCard post={item} />
@@ -114,7 +114,7 @@ export default function InsightsBrowser() {
           {FEATURED.length > 0 && (
             <section className="mt-10">
               <SectionLabel>Featured — start here</SectionLabel>
-              <div className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
+              <div className="mt-3 grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
                 {FEATURED.map((post) => (
                   <InsightCard key={post.slug} post={post} />
                 ))}
@@ -149,10 +149,10 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
   return (
     <div
-      className={`grid gap-3 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 ${className}`}
+      className={`grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3 ${className}`}
     >
       {items.map((post) => (
-        <InsightCard key={post.slug} post={post} compact />
+        <InsightCard key={post.slug} post={post} />
       ))}
     </div>
   );

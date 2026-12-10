@@ -94,6 +94,9 @@ export interface RegulatorySource {
 }
 
 interface RegulatoryRow {
+  /** Additional milestones explicitly documented in this row’s basis. */
+  milestone?: "combination-filed" | "preclinical";
+  noRegisteredDrugTrial?: boolean;
   status: RegulatoryStatus;
   /** What the status rests on: product name, trial stage, FDA list. One line. */
   basis: string;
@@ -209,6 +212,7 @@ const ROWS: Record<string, RegulatoryRow> = {
     basis: "Symlin (2005) approved as an adjunct to mealtime insulin in type 1 and type 2 diabetes.",
   },
   cagrilintide: {
+    milestone: "combination-filed",
     status: "investigational",
     basis: "Novo Nordisk submitted the fixed combination with semaglutide (CagriSema) to the FDA in December 2025 on the phase 3 REDEFINE program; no decision had been announced when checked. Not approved alone or in combination.",
   },
@@ -239,6 +243,7 @@ const ROWS: Record<string, RegulatoryRow> = {
     basis: "No IGF-2 drug product; interest is diagnostic (IGF-2-secreting tumours) rather than therapeutic.",
   },
   mgf: {
+    noRegisteredDrugTrial: true,
     status: "unapproved",
     basis: "No approved product and no registered human trials; sold research-use-only.",
   },
@@ -416,6 +421,7 @@ const ROWS: Record<string, RegulatoryRow> = {
     basis: "No approved product; RGN-259 (Tβ4 eye drops) has completed Phase 3 trials in dry eye without approval.",
   },
   "ghk-cu": {
+    noRegisteredDrugTrial: true,
     status: "unapproved",
     basis: "Used in cosmetics; no drug approval and no registered human drug trials. Injectable GHK-Cu was in Category 2 of the FDA's interim 503A policy until April 2026, when the nomination was withdrawn; it still may not be compounded.",
   },
@@ -494,6 +500,8 @@ const ROWS: Record<string, RegulatoryRow> = {
     basis: `${WITHDRAWN_2026} ${PCAC_2026("7–5 with two abstentions")}`,
   },
   humanin: {
+    milestone: "preclinical",
+    noRegisteredDrugTrial: true,
     status: "unapproved",
     basis: "No drug product and no registered human trials; preclinical only.",
   },

@@ -128,3 +128,22 @@ test("homepage half-life readouts fit their molecule cards", async ({ page }) =>
     expect(overflow, `half-life readouts at ${width}px`).toEqual([]);
   }
 });
+
+test("insight cards keep their cover, summary, and keyboard affordance across breakpoints", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/insights");
+  const card = page.locator(".insight-card").first();
+  const title = card.getByRole("heading", { level: 2 });
+  await expect(card).toHaveAccessibleName(await title.innerText());
+  const summary = title.locator("+ p");
+  expect((await summary.innerText()).trim().split(/\s+/)).toHaveLength(22);
+
+  for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await card.evaluate(link => getComputedStyle(link.closest("ul")!).gridTemplateColumns.split(" ").length)).toBe(columns);
+    await expect(summary).toBeVisible();
+  }
+  await card.focus();
+  await expect(title).toHaveCSS("text-decoration-line", "underline");
+  await expect(card.locator(".insight-cover")).toHaveCSS("transform", "none");
+});

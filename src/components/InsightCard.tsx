@@ -1,17 +1,21 @@
-import { EssayAnchor } from "./EssayAnchor";
 import Link from "next/link";
 import { getFamily } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
+import { InsightCover } from "./InsightCover";
+import { Kicker } from "./Kicker";
 
-export function InsightCard({ post, compact = false }: { post: Insight; compact?: boolean }) {
+export function InsightCard({ post }: { post: Insight }) {
   const family = getFamily(post.family);
+  const label = ({ adipokines: "Adipokines", "muscle-tgfb": "Muscle signaling" } as Record<string, string>)[post.family] ?? family?.name ?? "Peptide science";
   return (
-    <Link href={`/insights/${post.slug}`} className="insight-card group" data-compact={compact || undefined}>
-      <span className={`text-xs font-medium ${family?.accent ?? "text-secondary"}`}>{family?.name ?? "Peptide science"}</span>
-      <h3 className="mt-2 text-lg font-semibold leading-snug group-hover:text-accent">{post.title}</h3>
-      <EssayAnchor post={post} />
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-secondary">{post.dek}</p>
-      <span className="mt-auto block pt-4 text-xs tabular-nums text-muted">{post.readingMinutes} min read · {post.reviewed}</span>
+    <Link href={`/insights/${post.slug}`} aria-label={post.title} className="insight-card group">
+      <InsightCover slug={post.slug} family={post.family} accent={family?.accent} className="insight-cover mb-4 aspect-[16/9] rounded-sm" />
+      <Kicker>{label}</Kicker>
+      <h2 className="font-display text-xl font-semibold leading-snug">{post.title}</h2>
+      <p className="mt-2 text-sm leading-6 text-secondary">{post.summary}</p>
+      <p className="mt-auto pt-4 text-xs text-muted">
+        By Peptide Hormone · {post.updated ? <time dateTime={post.updated}>Updated {post.updated}</time> : <>Reviewed {post.reviewed}</>}
+      </p>
     </Link>
   );
 }

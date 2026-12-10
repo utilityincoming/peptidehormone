@@ -185,3 +185,20 @@ test("FDA timelines follow the product in either comparison order", async ({ pag
     await expect(timeline.getByRole("link", { name: "Pediatric treatment product" })).toHaveAttribute("href", /ApplNo=020443$/);
   }
 });
+
+test("the pipeline distinguishes curated registrations from ambiguous registry matches", async ({ page }) => {
+  await page.goto("/pipeline");
+  const table = page.getByRole("table", { name: /regulatory milestones/ });
+  await expect(table.locator('th[scope="row"]')).toHaveCount(referenceCounts.molecules);
+
+  const amycretin = table.getByRole("row").filter({ has: page.getByRole("link", { name: "Amycretin", exact: true }) });
+  await amycretin.locator("summary").filter({ hasText: "Phase 3" }).click();
+  await expect(amycretin.getByRole("link", { name: "AMAZE 7" }))
+    .toHaveAttribute("href", "https://clinicaltrials.gov/study/NCT07668414");
+
+  const noTrial = table.getByRole("rowgroup").filter({ hasText: "No registered trial documented" });
+  const fragment = noTrial.getByRole("row").filter({ has: page.getByRole("link", { name: "TB-500", exact: true }) });
+  await expect(fragment).not.toContainText("search match");
+  await fragment.getByRole("link", { name: "Where this is going" }).click();
+  await expect(page.getByRole("region", { name: "Where this is going" })).toContainText("No verified intervention trial");
+});

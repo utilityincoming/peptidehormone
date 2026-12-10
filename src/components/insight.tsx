@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { statusNote } from "@/lib/status-note";
@@ -17,9 +18,10 @@ export { GlossaryTip as Term } from "@/components/GlossaryTip";
 export const LINK =
   "text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent";
 
-export function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, kicker, children }: { title: string; kicker?: string; children: ReactNode }) {
   return (
     <section>
+      {kicker && <Kicker>{kicker}</Kicker>}
       <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">{title}</h2>
       <div className="mt-5 space-y-4">{children}</div>
     </section>

@@ -4,6 +4,7 @@ import { getHormone } from "@/lib/hormones";
 import { LIVE_EVIDENCE, LIVE_EVIDENCE_RETRIEVED } from "@/lib/evidence-live";
 
 interface Outlook {
+  phase?: 1 | 2 | 3;
   record: ReactNode;
   neighbor: string;
   distinction: string;
@@ -16,20 +17,23 @@ function Trial({ id, children }: { id: `NCT${number}`; children: string }) {
   return <a href={`https://clinicaltrials.gov/study/${id}`} className="text-accent underline">{children}</a>;
 }
 
-const outlooks: Record<string, Outlook> = {
+export const outlooks: Record<string, Outlook> = {
   retatrutide: {
+    phase: 3,
     record: <>Phase 3 <Trial id="NCT05929066">TRIUMPH-1</Trial> and <Trial id="NCT05929079">TRIUMPH-2</Trial> reported obesity and diabetes outcomes. The head-to-head against semaglutide (<Trial id="NCT06260722">TRANSCEND-T2D-2</Trial>) reported sponsor topline results in October 2026.</>,
     neighbor: "tirzepatide",
     distinction: "Retatrutide adds glucagon receptor activity to tirzepatide’s GIP and GLP-1 targets.",
     question: "The head-to-head establishes a difference between the drugs. How much the third receptor contributes to that difference remains open.",
   },
   survodutide: {
+    phase: 3,
     record: <>The phase 3 cardiovascular safety study <Trial id="NCT06077864">SYNCHRONIZE-CVOT</Trial> reported in November 2026.</>,
     neighbor: "semaglutide",
     distinction: "Survodutide adds glucagon receptor activity to the GLP-1 activity of semaglutide.",
     question: "It remains unclear how much the added glucagon activity contributes to liver outcomes independently of weight change.",
   },
   brenipatide: {
+    phase: 3,
     record: <>Phase 3 trials cover alcohol use disorder (<Trial id="NCT07219966">RENEW-ALC-1</Trial> and <Trial id="NCT07219953">RENEW-ALC-2</Trial>) and adjunctive treatment for depression (<Trial id="NCT07412756">RENEW-MDD-1</Trial> and <Trial id="NCT07775300">RENEW-MDD-2</Trial>).</>,
     neighbor: "tirzepatide",
     distinction: "Brenipatide’s psychiatric trials target relapse and alcohol use beyond tirzepatide’s metabolic indications.",
@@ -37,24 +41,28 @@ const outlooks: Record<string, Outlook> = {
     readout: <>From 2028 across the program, according to the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review of RENEW</Link>. Individual results dates are Unknown.</>,
   },
   cagrilintide: {
+    phase: 3,
     record: <>Phase 3 <Trial id="NCT05567796">REDEFINE 1</Trial> studied the combination with semaglutide in adults with overweight or obesity.</>,
     neighbor: "pramlintide",
     distinction: "Cagrilintide is designed for weekly exposure rather than pramlintide’s mealtime dosing.",
     question: "The contribution of each component to long-term maintenance matters once initial weight loss has occurred.",
   },
   eloralintide: {
+    phase: 3,
     record: <>Phase 3 obesity trials test eloralintide alone (<Trial id="NCT07321886">ENLIGHTEN-1</Trial>) and co-formulated with tirzepatide (<Trial id="NCT07881432">AMPLIFY-1</Trial>).</>,
     neighbor: "cagrilintide",
     distinction: "Eloralintide was designed to spare the calcitonin receptor activated by cagrilintide.",
     question: "Whether greater receptor selectivity improves tolerability at comparable weight loss remains open.",
   },
   amycretin: {
+    phase: 3,
     record: <>The phase 3 zenagamtide program includes an injectable comparison with semaglutide (<Trial id="NCT07668414">AMAZE 7</Trial>) and an oral obesity trial (<Trial id="NCT07720271">AMAZE 9</Trial>).</>,
     neighbor: "amylin",
     distinction: "Amycretin adds GLP-1 activity to the satiety pathway engaged by native amylin.",
     question: "Sustained effects with the tablet would show whether the dual agonist can work long term without injections.",
   },
   "maridebart-cafraglutide": {
+    phase: 3,
     record: <>Phase 3 <Trial id="NCT06858839">MARITIME-1</Trial> studies weight management in adults without type 2 diabetes. The registry estimates primary completion in January 2027.</>,
     neighbor: "tirzepatide",
     distinction: "Maridebart blocks the GIP receptor that tirzepatide activates.",
@@ -67,12 +75,14 @@ const outlooks: Record<string, Outlook> = {
     question: "Whether an endocrine response translates into a reproductive outcome depends on the population studied.",
   },
   "ara-290": {
+    phase: 2,
     record: <>The <Trial id="NCT02039687">phase 2 sarcoidosis study</Trial> tested cibinetide in people with neuropathic symptoms.</>,
     neighbor: "thymosin-alpha-1",
     distinction: "Cibinetide targets tissue protection in neuropathy, a distinct research aim from thymosin α1’s immune modulation.",
     question: "Whether a change in nerve fibers predicts lasting relief for patients remains open.",
   },
   "bpc-157": {
+    phase: 2,
     record: <>The <Trial id="NCT07437547">BPC-HAMSTR trial</Trial> targets 120 participants with acute hamstring strain.</>,
     readout: <>2027 at the earliest, per the <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link>. February 2027 is estimated primary completion. The public results date is Unknown.</>,
     neighbor: "tb-500",
@@ -80,6 +90,7 @@ const outlooks: Record<string, Outlook> = {
     question: "A placebo comparison can separate a treatment effect from recovery that occurs as an injury heals.",
   },
   ipamorelin: {
+    phase: 2,
     record: <>The <Trial id="NCT00672074">phase 2 postoperative ileus study</Trial> tested bowel recovery before development was discontinued.</>,
     neighbor: "ghrelin",
     distinction: "Ipamorelin is a synthetic secretagogue modeled on the activity of endogenous ghrelin.",
@@ -122,7 +133,18 @@ const outlooks: Record<string, Outlook> = {
 
 export default function ResearchOutlook({ slug }: { slug: string }) {
   const outlook = outlooks[slug];
-  if (!outlook) return null;
+  const snapshot = LIVE_EVIDENCE[slug];
+  if (!outlook) {
+    return (
+      <section aria-labelledby="research-outlook" className="mt-12">
+        <h2 id="research-outlook" className="font-display text-2xl font-semibold">Where this is going</h2>
+        <p className="mt-3 text-secondary">
+          {snapshot ? <><a className="text-accent underline" href={snapshot.urls.trials}>Registry search</a> · {snapshot.trials.total} interventional search matches in the {LIVE_EVIDENCE_RETRIEVED} snapshot. Matches may include related molecules.</> : "Registry snapshot unavailable."}
+        </p>
+        <p className="mt-2 text-secondary">Next expected readout: Unknown</p>
+      </section>
+    );
+  }
   const neighbor = getHormone(outlook.neighbor)!;
   const source = LIVE_EVIDENCE[slug].urls.trials;
 

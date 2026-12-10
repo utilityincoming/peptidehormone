@@ -1,5 +1,6 @@
 "use client";
 
+import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -209,6 +210,7 @@ export default function CyclePlanner({
 
       {/* ── Quick-add goal stacks ── */}
       <section aria-labelledby="goals-h" className="cp-no-print">
+        <Kicker>Research goals</Kicker>
         <h2 id="goals-h" className="mb-3 text-xs font-medium uppercase tracking-wide text-ink/40">
           Lists grouped by the job being sold
         </h2>
@@ -296,6 +298,7 @@ export default function CyclePlanner({
       </p>}
       {/* ── Timeline ── */}
       <section aria-labelledby="timeline-h">
+        <Kicker>Model inputs</Kicker>
         <h2 id="timeline-h" className="mb-4 font-display text-xl font-semibold">
           Week timeline
         </h2>
@@ -419,6 +422,7 @@ export default function CyclePlanner({
       {/* ── Reference dosing table ── */}
       {peptides.length > 0 && (
         <section aria-labelledby="dosing-h">
+          <Kicker>Plan details</Kicker>
           <h2 id="dosing-h" className="mb-2 font-display text-xl font-semibold">
             Reference dosing
           </h2>
@@ -506,6 +510,7 @@ export default function CyclePlanner({
       {peptides.length > 0 && (
         <section className="grid gap-5 lg:grid-cols-[1fr_1.05fr]">
           <div className="rounded-2xl border border-ink/10 bg-surface p-6">
+            <Kicker>Materials</Kicker>
             <h2 className="mb-4 font-display text-xl font-semibold">Supply list</h2>
             <ul className="space-y-2.5">
               {supply.map((l) => (
@@ -537,9 +542,7 @@ export default function CyclePlanner({
           {/* Evidence snapshot — reviews the stack's support instead of selling it */}
           <div className="cp-no-print flex flex-col justify-between rounded-2xl border border-ink/10 bg-surface p-6">
             <div>
-              <p className="font-[family-name:var(--font-plex-mono)] text-[10px] uppercase tracking-wide text-ink/40">
-                Review this protocol
-              </p>
+              <Kicker>Protocol review</Kicker>
               <h2 className="mt-2 font-display text-2xl font-semibold">
                 Evidence snapshot
               </h2>
@@ -597,6 +600,7 @@ export default function CyclePlanner({
       {saved && savedSummary && (
         <section aria-labelledby="compare-h" className="cp-no-print">
           <div className="mb-4 flex items-center justify-between gap-3">
+            <Kicker>Saved plans</Kicker>
             <h2 id="compare-h" className="font-display text-xl font-semibold">Compare plans</h2>
             <div className="flex items-center gap-2 text-xs">
               <button

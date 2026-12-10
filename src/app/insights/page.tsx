@@ -7,7 +7,6 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { INSIGHTS } from "@/lib/insights";
-import AtlasArticleArt from "@/components/AtlasArticleArt";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
 export const metadata: Metadata = pageMetadata({
@@ -57,7 +56,6 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
-          <AtlasArticleArt priority className="mb-8" />
           <InsightsBrowser />
         </Container>
       </main>

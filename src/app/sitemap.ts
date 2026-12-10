@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hubs = [
     "",
     "/catalog",
+    "/pipeline",
     "/families",
     "/insights",
     "/available",

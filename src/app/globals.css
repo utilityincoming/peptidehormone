@@ -626,12 +626,10 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   main :is(td, th, caption) > a { position: relative; }
   main :is(td, th, caption) > a::after { content: ""; position: absolute; inset: -.65rem -.25rem; }
 }
-@media (max-width: 40rem) {
-  /* /insights archive on phones: compact rows (family, title, reading time).
-     The molecule rail and dek stay on featured cards and on the essay itself. */
-  .insight-card[data-compact] { padding: .85rem 1rem; }
-  .insight-card[data-compact] > :is(.essay-anchor, .sequence-anchor, p) { display: none; }
-  .insight-card[data-compact] > h3 { margin-top: .25rem; font-size: 1rem; }
-  .insight-card[data-compact] > span:last-child { padding-top: .35rem; }
-  .insight-card[data-compact] ~ .insight-card[data-compact] { margin-top: 0; }
+
+.insight-cover { content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
+.insight-card:is(:hover, :focus-visible) h2 { text-decoration: underline; text-underline-offset: .16em; }
+@media (prefers-reduced-motion: no-preference) {
+  .insight-cover { transition: transform 160ms ease; }
+  .insight-card:is(:hover, :focus-visible) .insight-cover { transform: translateY(-2px); }
 }
