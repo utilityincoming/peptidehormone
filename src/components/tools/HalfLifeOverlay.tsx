@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { halfLifeForLink, type Hormone } from "@/lib/hormones";
 
 import { ProfileWashout } from "../ProfileWashout";
@@ -28,6 +29,7 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
     <figcaption className="figure-caption">The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</figcaption>
   </figure>;
   return <figure className="scientific-frame my-6">
+    <Kicker>Half-life model</Kicker>
     <h2 className="font-display text-xl font-semibold">Single-dose washout</h2>
     <figcaption className="figure-note mt-1">Fraction remaining from equal starting amounts, using the catalog’s representative half-lives.</figcaption>
     <ul className="my-3 flex flex-wrap gap-4 text-sm">{hormones.map((h,i) => <li key={h.slug} className={i ? "text-accent-teal" : "text-accent"}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
 import { HalfLifeOverlay } from "./HalfLifeOverlay";
@@ -134,6 +135,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         const row = regulatoryFor(h.slug);
         const status = row && regulatoryMeta(row.status);
         return <section className="reference-card min-w-0 p-3 sm:p-5" key={h.slug}>
+          <Kicker>Molecule profile</Kicker>
           <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="tap hover:underline">{h.name}</Link></h2>
           <Link href={`/families/${h.family}`} className="inline-flex min-h-11 items-center text-xs text-secondary underline sm:min-h-0">{FAMILY_MAP[h.family]?.name}</Link>
           <div className="my-3 flex flex-wrap gap-2 text-xs">

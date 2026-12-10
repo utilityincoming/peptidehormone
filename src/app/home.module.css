@@ -3,7 +3,33 @@
   background: var(--surface);
 }
 .hero { border-bottom: 1px solid var(--card-rule); }
-.title { font-size: clamp(40px, 4.6vw, 66px); font-weight: 500; line-height: 1.06; letter-spacing: -.045em; }
+.title { font-size: clamp(2rem, 5.3vw, 4.25rem); font-weight: 300; line-height: 1.04; letter-spacing: -.05em; }
+.title > strong, .title > span { display: block; }
+.title strong { font-weight: 650; }
+.heroPlate { position: relative; overflow: hidden; background: #172825; border-radius: var(--card-radius); }
+.heroPlate picture { display: block; aspect-ratio: 3 / 2; }
+.heroPlate img { display: block; width: 100%; height: auto; }
+.heroPlate figcaption { position: absolute; inset: auto 0 0; padding: 1.75rem 1rem .8rem; background: linear-gradient(transparent, rgb(10 18 18 / 96%) 65%); color: white; font: 12px/1.4 var(--font-geist-mono), monospace; }
+.heroGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; padding-block: 1.75rem; }
+.heroCopy { display: contents; }
+.heroCopy h1, .heroLookup { grid-column: 1 / -1; }
+.heroCopy h1 { font-size: clamp(2.15rem, 9.5vw, 4rem); }
+.heroCopy p { margin: 0; }
+@media (max-width: 767px) {
+  .heroPlate figcaption { position: static; background: #172825; padding: .35rem .45rem; font-size: 10px; }
+}
+@media (min-width: 768px) {
+  .heroGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 3rem; }
+  .heroCopy { display: block; }
+  .heroCopy h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .heroCopy p { margin-top: 1rem; }
+  .heroPlate { grid-column: 2; grid-row: 1 / span 2; }
+  .heroLookup { grid-column: 1; }
+}
+.stats { display: flex; justify-content: space-between; gap: .7rem; overflow-x: auto; margin-top: 1rem; }
+.stats > li { display: flex; flex-direction: column; }
+.stats span { color: var(--text-secondary); font-size: clamp(.7rem, 1.3vw, .95rem); }
+.stats data { font: 500 clamp(1.5rem, 4vw, 3rem)/1.2 var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums; }
 .specimen { min-width: 0; }
 .specimenLink { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--card-rule); font-size: 12px; color: var(--accent); }
 .families a[class*="group"] { padding: var(--figure-inset); }

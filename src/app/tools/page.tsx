@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
 import ConcentrationCalculator from "@/components/tools/ConcentrationCalculator";
@@ -75,6 +76,7 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
 
         <Container className="py-8 sm:py-10 lg:py-14">
           <section className="mb-12 scroll-mt-20" id="half-life">
+            <Kicker>Half-life model</Kicker>
             <h2 className="mb-5 font-display text-3xl font-semibold">Accumulation &amp; washout</h2>
             <CatalogHalfLife searchParams={searchParams} />
             <Link className="mt-3 inline-block text-accent underline" href="/insights/peptide-half-life-engineering">How peptide half-lives are engineered</Link>
@@ -91,7 +93,7 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
                     <div className="mb-4">
                       <SignalToolArtwork kind={tool.preview} />
                     </div>
-                    <p className={`text-sm font-medium ${tool.accent}`}>{tool.tag}</p>
+                    <Kicker>{tool.tag}</Kicker>
                     <h2 className="mt-1.5 font-display text-xl font-semibold leading-snug">
                       {tool.name}
                     </h2>
@@ -127,6 +129,7 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
 
         <section className="border-t border-ink/10 bg-panel/40" aria-labelledby="tools-faq-title">
           <Container className="py-10 sm:py-14">
+            <Kicker>Using the tools</Kicker>
             <h2 id="tools-faq-title" className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
               Before you start
             </h2>

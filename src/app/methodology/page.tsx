@@ -58,10 +58,6 @@ export default function Methodology() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-panel/60 px-3 py-1 text-xs font-medium text-ink/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              The standard behind the catalog
-            </span>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
               Methodology &amp; standards
             </h1>
@@ -79,7 +75,7 @@ export default function Methodology() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="What this is">
+            <Section kicker="Scope" title="What this is">
               <P>
                 PeptideHormone is an editorially independent, research-grade reference on the
                 peptide hormone system — the endogenous signals that run the body and the
@@ -95,7 +91,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="Sourcing">
+            <Section kicker="Primary records" title="Sourcing">
               <P>
                 Every monograph&rsquo;s reference list was pulled live from{" "}
                 <a
@@ -143,7 +139,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="The evidence ladder">
+            <Section kicker="Evidence quality" title="The evidence ladder">
               <P>
                 Not all &ldquo;peptide&rdquo; claims are backed by the same weight of data,
                 so we don&rsquo;t present them as if they are. Every molecule carries an
@@ -155,7 +151,7 @@ export default function Methodology() {
               <EvidenceLadder />
             </Section>
 
-            <Section title="Tiering the claim, not the compound">
+            <Section kicker="Claim review" title="Tiering the claim, not the compound">
               <P>
                 The ladder above grades a whole molecule at a glance — useful, but coarse.
                 A single entry mixes claims of very different weight: a molecular weight you
@@ -172,7 +168,7 @@ export default function Methodology() {
               <ClaimTierStandard />
             </Section>
 
-            <Section title="Reading lab reports">
+            <Section kicker="Lot verification" title="Reading lab reports">
               <P>
                 Our{" "}
                 <Link href="/insights/how-to-read-a-peptide-coa" className="text-accent hover:underline">
@@ -183,7 +179,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="How molecules are classified">
+            <Section kicker="Catalog criteria" title="How molecules are classified">
               <P>
                 Alongside the evidence tier, each entry is tagged by what kind of molecule
                 it actually is — because &ldquo;peptide&rdquo; spans everything from a
@@ -215,7 +211,7 @@ export default function Methodology() {
               a reference and a sales page.
             </Callout>
 
-            <Section title="Research-grade, not medical">
+            <Section kicker="Clinical scope" title="Research-grade, not medical">
               <P>
                 This is reference material for understanding biology. It is{" "}
                 <Em>not</Em> medical advice, not dosing guidance, not a diagnosis, and not
@@ -231,7 +227,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="Independence &amp; funding">
+            <Section kicker="Funding" title="Independence &amp; funding">
               <P>
                 {NO_AFFILIATE} It hosts no storefront, sells no peptides, and no page earns
                 a commission when a reader buys something. The only thing the site sells is the optional{" "}
@@ -253,7 +249,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="Corrections &amp; contact">
+            <Section kicker="Feedback" title="Corrections &amp; contact">
               <P>
                 A reference is only as good as its willingness to be wrong in public. If
                 you find an error — a misread mechanism, a stale reference, a mis-graded

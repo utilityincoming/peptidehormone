@@ -96,17 +96,17 @@ export default function InsightsBrowser() {
           {filtered.length === 0 ? (
             <EmptyState onClear={() => updateFilters({ q: "", family: "" })} />
           ) : (
-            <ArchiveGrid items={filtered} className="mt-4" />
+            <ArchiveGrid items={filtered} firstVisible className="mt-4" />
           )}
         </>
       ) : (
         <>
           <section className="mt-6">
             <SectionLabel>Recently added</SectionLabel>
-            <ul className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
-              {RECENT.map((item) => (
+            <ul className="mt-3 grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
+              {RECENT.map((item, index) => (
                 <li key={item.slug}>
-                  <InsightCard post={item} />
+                  <InsightCard post={item} inlineCover={index < 3} />
                 </li>
               ))}
             </ul>
@@ -114,7 +114,7 @@ export default function InsightsBrowser() {
           {FEATURED.length > 0 && (
             <section className="mt-10">
               <SectionLabel>Featured — start here</SectionLabel>
-              <div className="mt-3 grid gap-3 sm:auto-rows-fr sm:grid-cols-2">
+              <div className="mt-3 grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
                 {FEATURED.map((post) => (
                   <InsightCard key={post.slug} post={post} />
                 ))}
@@ -146,13 +146,13 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
-function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
+function ArchiveGrid({ items, className = "", firstVisible = false }: { items: Insight[]; className?: string; firstVisible?: boolean }) {
   return (
     <div
-      className={`grid gap-3 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 ${className}`}
+      className={`grid gap-3 auto-rows-fr md:grid-cols-2 xl:grid-cols-3 ${className}`}
     >
-      {items.map((post) => (
-        <InsightCard key={post.slug} post={post} compact />
+      {items.map((post, index) => (
+        <InsightCard key={post.slug} post={post} inlineCover={firstVisible && index < 3} />
       ))}
     </div>
   );

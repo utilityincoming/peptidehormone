@@ -13,6 +13,7 @@ export interface Insight {
   slug: string;
   title: string;
   dek: string;
+  summary: string;
   /** Family slug this piece anchors to (for accent + cross-links). */
   family: string;
   /**
@@ -37,6 +38,7 @@ export interface Insight {
 export const INSIGHTS: Insight[] = [
   {
     slug: "the-four-letter-peptide",
+    summary: "Epitalon carries a longevity claim on four amino acids. Cell studies suggest mechanisms, while replication and evidence of human benefit remain scarce.",
     updated: "2026-11-29",
     hormones: ["epitalon"],
     title: "The four-letter peptide",
@@ -47,6 +49,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-residue-argument",
+    summary: "Changing one amino acid can alter how long a peptide survives. Three medicines illustrate what a sequence reveals about a drug’s behavior.",
     updated: "2026-11-22",
     title: "The residue argument",
     dek: "A Gila monster's venom, a prostate-cancer drug, and a bed-wetting nasal spray have nothing in common except the trick that made each one work: swap a single amino acid for one the body's enzymes don't recognize. Natural GLP-1 dies in two minutes because an enzyme cuts it after the eighth residue; replace that one residue and it survives. The same move — one substitution, one deletion, one mirror-image amino acid — recurs in family after unrelated family, which is the real argument of peptide drug design: a hormone and a billion-dollar drug can differ by a single letter. Why that letter is usually position two or eight, how to read a residue count on a label, and why one changed residue can mean a different molecule entirely.",
@@ -57,6 +60,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-clock-under-the-list",
+    summary: "Peptide schedules imply a measured duration of action. Compare those claims with published half-lives and see where human measurements are still missing.",
     updated: "2026-11-19",
     hormones: ["cjc-1295", "ipamorelin", "tesamorelin", "bpc-157", "semaglutide"],
     title: "The clock under the list",
@@ -67,6 +71,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "what-is-apelin",
+    summary: "Apelin strengthens the heartbeat while relaxing blood vessels. Human infusion studies test these effects, but its short lifespan complicates development as medicine.",
     updated: "2026-11-19",
     hormones: ["apelin", "elabela"],
     title: "A stronger beat at a lower pressure",
@@ -77,6 +82,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "when-the-mix-goes-solid",
+    summary: "Cloudiness in a peptide mixture signals a change in its physical state. Charge and aggregation help explain what has left the solution.",
     updated: "2026-11-28",
     hormones: ["glucagon", "insulin", "pramlintide", "amylin"],
     title: "When the mix goes solid",
@@ -87,6 +93,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "how-to-read-peptide-dosing",
+    summary: "A dose means different things in a mouse experiment, clinical protocol, and product label. Learn which comparisons the underlying evidence can support.",
     updated: "2026-12-06",
     title: "How to read a peptide dose: four kinds of milligram",
     dek: "A milligram on a label, a milligram in a trial protocol, a milligram in a mouse paper, and a milligram in a group chat are not the same object. Mixing them is how people 10× a compounded GLP-1, or treat a research-chemical range as if it were Wegovy. How to tell the four kinds apart, which number the documented-range box actually reports, and why the start of a titration is not the dose the trial judged.",
@@ -96,6 +103,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "one-molecule-five-approvals",
+    summary: "Five FDA decisions expanded selected uses of injectable semaglutide. Each approval linked a particular product and population to evidence from specific trials.",
     updated: "2026-12-06",
     title: "One molecule, five approvals",
     dek: "Five selected FDA decisions for Ozempic and Wegovy injections span 2017 to 2025. The molecule never changed. Each approval added one claim to the label, and each claim had to be earned by a trial that measured something different: a blood marker, the scale, counted heart attacks, counted kidney failures, a liver biopsy. What an endpoint is, why the weight bar is only five points, why safe for the heart is not the same as good for it, and what accelerated approval leaves unproven.",
@@ -105,6 +113,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "two-numbers-one-trial",
+    summary: "One retatrutide trial reported two weight-loss estimates. Their difference turns on how each analysis handles participants who interrupted treatment or stopped altogether.",
     updated: "2026-11-14",
     title: "Two numbers, one trial",
     dek: "Retatrutide’s pivotal trial reported 25.0% weight loss at the top dose. It also reported 28.3%, for the same people at the same week. Neither is an error: one counts what happened to everyone assigned the drug, the other models what would have happened had nobody stopped. Every modern obesity trial reports both, the label carries the smaller and the headline the larger, and the gap is wide enough to reorder drugs when the two kinds are mixed. What an estimand is, why the gap varies, and which number to use for what.",
@@ -114,6 +123,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "how-peptide-compounding-rules-work",
+    summary: "US peptide compounding rules depend on the substance, the pharmacy, and the current regulatory record. Follow the distinctions behind the changing headlines.",
     updated: "2026-11-14",
     title: "Can a pharmacy compound it? How the peptide rules work",
     dek: "Every compounding headline leaves the same question open: can a pharmacy lawfully make this today? The answer never depends on the news event. It depends on four tests in federal law, and a molecule must pass all of them. BPC-157 fails at one, semaglutide at a different one, which is why they are different stories. What 503A and 503B are, the three ways an ingredient qualifies, why leaving Category 2 put a peptide nowhere, how a shortage switches the copy rule off, and four questions that sort any future headline.",
@@ -123,6 +133,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "permeation-enhancers",
+    summary: "SNAC and sodium caprate help peptides cross the gut barrier through different mechanisms. Compare the evidence behind two approaches to oral delivery.",
     updated: "2026-11-15",
     title: "Two enhancers, one open safety question",
     dek: "SNAC and sodium caprate (C10) help peptides cross the gastrointestinal barrier, but they are not the same enhancer. What they change, whether the lining recovers, what might cross alongside the drug, and why neither ‘leaky gut’ panic nor food-additive reassurance answers the safety question.",
@@ -132,6 +143,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "eloratzp",
+    summary: "EloraTZP pairs eloralintide with tirzepatide. The clinical findings raise a distinct question about what amylin signaling contributes alongside two established incretin targets.",
     updated: "2026-11-14",
     hormones: ["eloralintide", "tirzepatide", "cagrilintide", "amycretin", "amylin"],
     title: "Two families, one syringe",
@@ -142,6 +154,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "glp-3-bull-case",
+    summary: "Five phase three trials put the claims made for retatrutide in perspective. Compare reported outcomes, study designs, and the remaining clinical questions.",
     updated: "2026-11-14",
     hormones: ["retatrutide", "tirzepatide", "semaglutide", "glucagon"],
     title: "The GLP-3 bull case",
@@ -152,6 +165,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "not-two-drugs-in-one",
+    summary: "Tirzepatide engages two incretin receptors. Head-to-head weight outcomes reveal a clinical difference while leaving the contribution of each individual receptor partly unresolved.",
     updated: "2026-11-28",
     hormones: ["tirzepatide", "gip", "glp-1", "semaglutide"],
     title: "Why tirzepatide isn’t two drugs in one",
@@ -162,6 +176,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-fat-hormone-that-falls-as-fat-rises",
+    summary: "Fat cells produce adiponectin, yet its circulating levels often fall as fat increases. That paradox complicates attempts to develop a replacement medicine.",
     updated: "2026-11-14",
     hormones: ["adiponectin", "leptin"],
     title: "The fat hormone that falls as fat rises",
@@ -172,6 +187,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-hormone-we-tried-to-block",
+    summary: "Glucagon raises blood glucose, yet experimental metabolic drugs activate its receptor. Follow the evidence that shifted attention from blockade toward combined agonism.",
     updated: "2026-11-28",
     hormones: ["glucagon", "retatrutide", "survodutide", "insulin"],
     title: "The hormone we tried to block",
@@ -182,6 +198,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-neuron-behind-the-hot-flash",
+    summary: "Reproductive hormone pulses helped researchers trace hot flashes to hypothalamic neurons. Blocking neurokinin signaling tested that connection in people experiencing menopausal symptoms.",
     updated: "2026-11-14",
     hormones: ["kisspeptin", "gnrh", "lh"],
     title: "The neuron behind the hot flash",
@@ -192,6 +209,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-hormone-found-after-its-drug",
+    summary: "Growth hormone secretagogues preceded the discovery of ghrelin. Researchers worked backward from their effects to identify a receptor and its natural ligand.",
     updated: "2026-11-28",
     hormones: ["ghrelin", "ipamorelin"],
     title: "The hormone found after its drug",
@@ -202,6 +220,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "how-to-read-a-peptide-coa",
+    summary: "A peptide certificate of analysis covers specific tests on a particular sample. Learn how identity, purity, and lot traceability affect its interpretation.",
     updated: "2026-11-14",
     title: "How to read a peptide COA: what the certificate can and can’t prove",
     dek: "“Check the COA” is the standard advice for judging a peptide source, and almost nobody explains how. A certificate of analysis is a report on a sample from one lot, and every line on it answers a narrow question. HPLC purity is one peak’s share of what a detector saw, not how much peptide is in the vial. A matching mass is the right weight, not a confirmed sequence. Content, endotoxin and sterility are usually missing altogether. A line-by-line guide to what each test measures, what it is blind to, and the three things no PDF can show.",
@@ -211,6 +230,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "four-ways-to-hear-a-hormone",
+    summary: "Peptide hormones use a limited set of receptor systems. Following the signal inside the cell reveals relationships across otherwise unfamiliar molecule families.",
     updated: "2026-11-11",
     title: "Four ways to hear a hormone",
     dek: "Seventy-odd molecules sit in this reference and they look bewilderingly unrelated — a gut peptide, a bone hormone, a fat-cell signal, a pituitary burst. But the receptors they talk to are not bewildering at all: almost the entire catalog collapses into four ways a cell can hear a peptide, and which one a hormone uses tells you more about how it behaves than the hormone’s own name does. The overwhelming majority are heard by a G-protein-coupled receptor — a seven-pass membrane coil that, when the peptide binds, switches on an internal G-protein and usually a second messenger, cAMP or calcium: GLP-1, glucagon, PTH, the melanocortins, oxytocin and vasopressin, GnRH and the gonadotropins, somatostatin, ghrelin, the gut peptides, amylin, the whole crowd. The second way is a receptor tyrosine kinase, a receptor that is itself an enzyme: insulin and the IGFs bind and the receptor phosphorylates itself into a signalling scaffold — a fundamentally different, growth-and-metabolism machine. The third is the cytokine receptor, which owns no enzyme of its own and borrows a JAK kinase hooked to a STAT that walks straight to the nucleus: growth hormone, leptin and EPO are heard this way, which is why they read as gene-expression hormones. The fourth is the rarest and tidiest — a receptor that is a guanylyl cyclase, making cGMP directly — and in this catalog it belongs almost entirely to the natriuretic peptides of the heart. Learn the four and the field reorganizes: the receptor class predicts the speed (seconds for a GPCR second messenger, hours for a STAT’s gene programme), the failure mode (GPCRs desensitize, which is the whole reason pulsatility and schedule matter), and the druggability (a GPCR is the most tractable target in pharmacology; an intracellular one barely a target at all). It also sets a limit the page keeps forgetting: a receptor and a second messenger are the bottom rung of the evidence ladder — knowing exactly how a hormone is heard tells you nothing about whether a given molecule helps a person. Bullish on the science — this is biology over benefits at its most unifying.",
@@ -220,6 +240,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "mechanism-is-not-proof",
+    summary: "A plausible receptor mechanism supports a different claim from clinical benefit. Follow the steps between molecular experiments and measured outcomes in people.",
     updated: "2026-11-30",
     title: "Mechanism is not proof",
     dek: "Every deep-dive here ends the same way — bullish on the science, sceptical on the page — and it isn’t a hedge. It’s a claim that two things people routinely merge are separate and graded on different evidence: the science is the mechanism (a receptor, a pathway, a plausible chain of cause and effect), and the page is the benefit (what the molecule actually does in a person). A compound can have landmark-grade science and an empty page, and most of the peptide world lives in that gap. This is the map of it: the ladder the whole reference grades against, told as an argument rather than a standard. Evidence comes in rungs — plausible mechanism, cell data, animal efficacy, human surrogate markers, controlled human outcome, independent replication — and each rung up is rarer and more predictive, so a claim’s confidence should track its highest real rung, not its most flattering sentence. Three failures recur: the surrogate trap, where a marker moves but the outcome doesn’t follow or worsens (CAST’s arrhythmia drugs raised mortality; MK-677 lifted IGF-1 and lean mass but not strength); the cross-trial trap, where numbers from separate studies get ranked as if on one ruler (amycretin’s 24%); and the missing replication rung, where a striking single-source result is unaudited, not proven (epitalon) — and below even that, the headlines that confuse a trial that has enrolled with one that has reported. None of this is dismissal: low-rung evidence is real science and where discovery lives; the sin is selling it as proof. One question cuts through every confusing claim — what is the best evidence, and which rung is it on? Bullish on the science, sceptical on the page.",
@@ -229,6 +250,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "keep-one-clause",
+    summary: "Fragments can retain selected effects of a larger hormone. Comparing what survives with what disappears reveals the limits of reasoning from sequence.",
     updated: "2026-11-11",
     hormones: ["alpha-msh", "kpv", "acth", "ara-290", "aod-9604"],
     title: "Keep one clause",
@@ -239,6 +261,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-body-keeps-time",
+    summary: "Hormones can encode instructions in timing as well as concentration. Follow the experiments showing how tissues respond to pulses and continuous exposure.",
     updated: "2026-11-11",
     hormones: ["gnrh", "pth", "growth-hormone", "insulin"],
     title: "The body keeps time",
@@ -249,6 +272,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-half-that-did-nothing",
+    summary: "AOD-9604 isolates part of growth hormone’s sequence. Its clinical development tested whether an effect observed in experiments translated into human weight loss.",
     updated: "2026-11-15",
     hormones: ["aod-9604", "growth-hormone", "igf-1"],
     title: "The half that did nothing",
@@ -259,6 +283,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-gene-the-parents-fight-over",
+    summary: "IGF-2 expression depends on which parent supplied the gene. Genomic imprinting helps explain how closely related growth factors play different developmental roles.",
     updated: "2026-11-11",
     hormones: ["igf-2", "igf-1", "insulin"],
     title: "The gene the parents fight over",
@@ -269,6 +294,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "read-by-the-brain",
+    summary: "Brenipatide trials extend incretin research into alcohol use disorder and depression. Their psychiatric endpoints test questions that metabolic measurements alone cannot answer.",
     updated: "2026-11-11",
     hormones: ["brenipatide", "glp-1", "gip", "tirzepatide", "semaglutide"],
     title: "Read by the brain",
@@ -279,6 +305,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-chain-of-command",
+    summary: "Releasing hormones connect hypothalamic signals to pituitary output and peripheral glands. Following that chain reveals where feedback changes the original endocrine message.",
     updated: "2026-11-11",
     hormones: ["crh", "acth", "trh"],
     title: "The chain of command",
@@ -289,6 +316,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "epo-without-the-blood",
+    summary: "Cibinetide was developed to investigate erythropoietin’s tissue-protective signaling separately from red blood cell production. Human neuropathy trials tested what that separation achieves.",
     updated: "2026-11-27",
     hormones: ["ara-290"],
     title: "EPO without the blood",
@@ -299,6 +327,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "two-residues-apart",
+    summary: "Oxytocin and vasopressin differ at two positions in a nine-residue sequence. Their different receptor interactions help explain distinct reproductive and water-balance effects.",
     updated: "2026-11-30",
     hormones: ["vasopressin", "oxytocin"],
     title: "Two residues apart",
@@ -309,6 +338,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-door-swings-both-ways",
+    summary: "A molecule’s sequence stays fixed as its regulatory status changes. Follow how public records alter what readers can establish about current access.",
     updated: "2026-11-14",
     title: "The door swings both ways",
     dek: "A molecule’s biology is climate — its sequence and receptor don’t change from one quarter to the next. What you can actually get is weather, and in 2026 the weather turned in two opposite directions at once. One door swung shut: semaglutide and tirzepatide came off the FDA shortage list (December 2024 and February 2025), the enforcement grace periods for 503A pharmacies and 503B outsourcing facilities expired through spring 2025, and in April 2026 the agency proposed dropping all three leading incretins from the 503B bulks list outright — the approved blockbusters walled off from the compounding the shortage years had made routine. Another door cracked open: the research peptides the FDA had restricted in 2023 got their day in front of the Pharmacy Compounding Advisory Committee on 23–24 July 2026, which voted 8–6, against the agency’s own review staff, to recommend adding six of them — BPC-157, KPV, TB-500, MOTS-c, epitalon, semax — to the 503A bulk list, rejecting a seventh. Read quickly that sounds like six peptides became legal; read correctly, almost nothing changed, because a committee advises and rulemaking decides. Meanwhile the powder’s source tightens under China’s 2026 drug-law reforms. A delisting is a fact that already bit, a proposed rule a signal that hasn’t, a vote a forecast — three tenses the field keeps reading as one. Bullish on the science, sceptical on the paperwork.",
@@ -318,6 +348,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "teriparatide-backwards",
+    summary: "Parathyroid hormone can favor different bone outcomes depending on exposure. Teriparatide shows why timing matters alongside receptor identity in a clinical treatment.",
     updated: "2026-11-28",
     hormones: ["pth", "pthrp", "calcitonin"],
     title: "Teriparatide, backwards",
@@ -328,6 +359,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-off-switch",
+    summary: "Somatostatin inhibits secretion across several tissues. Longer-lasting analogs turned that broad biological signal into medicines whose effects depend on individual receptor preferences.",
     updated: "2026-11-11",
     hormones: ["somatostatin", "octreotide", "lanreotide", "pasireotide"],
     title: "The off switch",
@@ -338,6 +370,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-hormone-discovered-twice",
+    summary: "Leptin emerged from studies of inherited obesity in mice. Human evidence later clarified why replacing a missing signal differs from overcoming resistance.",
     updated: "2026-11-11",
     hormones: ["leptin", "adiponectin", "amylin", "pramlintide"],
     title: "The hormone discovered twice",
@@ -348,6 +381,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-clock-you-cant-audit",
+    summary: "Epitalon’s proposed effects on telomeres depend on a small research literature. Trace the original measurements and see which longevity claims remain unresolved.",
     updated: "2026-11-11",
     hormones: ["epitalon"],
     title: "The clock you can't audit",
@@ -358,6 +392,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-packet-and-the-peptide",
+    summary: "An advisory committee considered Epitalon free base for compounding. The meeting record distinguishes a recommendation about one substance from a regulatory decision.",
     updated: "2026-11-19",
     hormones: ["epitalon"],
     title: "The packet and the peptide",
@@ -368,6 +403,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "written-for-the-brain",
+    summary: "Semax and selank have a distinct regulatory history in Russia. Reading the underlying studies helps separate local registration from broader clinical evidence.",
     updated: "2026-11-15",
     hormones: ["semax", "selank", "dsip"],
     title: "Written for the brain",
@@ -378,6 +414,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-molecule-that-is-both-halves",
+    summary: "Amycretin combines GLP-1 and amylin activity in one molecule. Its clinical program tests how that design performs across injectable and oral formulations.",
     updated: "2026-11-11",
     hormones: ["amycretin", "amylin", "cagrilintide", "semaglutide", "eloralintide"],
     title: "The molecule that is both halves",
@@ -388,6 +425,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "two-ways-to-ask-for-growth",
+    summary: "Growth hormone secretion can respond to two different receptor pathways. Their interaction helps explain why secretagogues differ despite sharing a pituitary endpoint.",
     updated: "2026-12-06",
     hormones: ["ghrh", "tesamorelin", "cjc-1295", "sermorelin", "ghrelin", "ipamorelin", "growth-hormone", "igf-1"],
     title: "Two ways to ask for growth",
@@ -398,6 +436,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-week-is-not-flat",
+    summary: "Cagrilintide’s long half-life smooths concentration changes across a week. The model shows why subjective day-to-day effects cannot directly establish a drug level.",
     updated: "2026-11-27",
     hormones: ["cagrilintide", "amylin", "pramlintide", "semaglutide"],
     title: "The week is not flat",
@@ -408,6 +447,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "finished-sooner",
+    summary: "Amylin helps bring a meal to an end. Cagrilintide research asks how that signal interacts with appetite pathways targeted by GLP-1 drugs.",
     updated: "2026-11-28",
     hormones: ["cagrilintide", "amylin", "semaglutide", "pramlintide", "eloralintide"],
     title: "Finished sooner",
@@ -418,6 +458,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-note-without-the-incretin",
+    summary: "Eloralintide targets amylin receptors. A weight-management trial measured its effects over forty-eight weeks, while receptor selectivity raises separate questions about gastrointestinal tolerability.",
     updated: "2026-12-01",
     hormones: ["eloralintide", "amylin", "cagrilintide", "tirzepatide", "pramlintide"],
     title: "The note without the incretin",
@@ -429,6 +470,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-trial-that-hasnt-reported",
+    summary: "A registered BPC-157 study can establish what investigators plan to test. Its protocol and estimated completion date cannot establish a treatment outcome.",
     updated: "2026-11-24",
     hormones: ["bpc-157", "tb-500"],
     title: "The trial that hasn't reported",
@@ -439,6 +481,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "wrong-end-of-the-hormone",
+    summary: "KPV comes from one end of a melanocortin hormone. Following the fragment’s sequence reveals where claims about sexual function lose their basis.",
     updated: "2026-11-11",
     hormones: ["kpv", "pt-141", "alpha-msh"],
     title: "Wrong end of the hormone",
@@ -449,6 +492,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-famine-without-the-slowdown",
+    summary: "Calorie restriction can extend lifespan in animal studies. Measurements of energy expenditure challenge the idea that a slower metabolism explains that effect.",
     updated: "2026-11-11",
     hormones: ["semaglutide", "glp-1"],
     title: "The famine without the slowdown",
@@ -459,6 +503,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-lizard-that-ate-twice-a-year",
+    summary: "A peptide found in Gila monster venom helped establish a diabetes treatment. Its resistance to degradation distinguished it from native human GLP-1.",
     updated: "2026-11-11",
     hormones: ["exenatide", "glp-1", "semaglutide", "tirzepatide", "retatrutide", "cagrilintide"],
     title: "The lizard that ate twice a year",
@@ -469,6 +514,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "two-ways-to-bottle-a-gland",
+    summary: "Thymalin is a tissue extract, while thymalfasin is a defined peptide. That distinction matters when comparing thymus-derived preparations and interpreting their studies.",
     updated: "2026-11-30",
     hormones: ["thymosin-alpha-1", "thymosin-beta-4"],
     title: "Two ways to bottle a gland",
@@ -479,6 +525,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "distilled-to-three-letters",
+    summary: "Cartalax traces its origins to cartilage extracts. Isolating a short sequence changes what can be identified chemically and what requires biological evidence.",
     updated: "2026-11-11",
     title: "Distilled to three letters",
     dek: "Cartalax is what you get when a whole-cartilage extract is run through a mass spectrometer and asked what, exactly, is doing the work: a single tripeptide, Ala-Glu-Asp, three letters pulled from a complex of thousands. The St. Petersburg school that isolated it makes the boldest claim in peptide science — that a fragment this small carries tissue-specific instructions and acts by binding the chondrocyte's own DNA, turning the apoptosis trigger p53 down and the proliferation marker PCNA up, so cartilage cells that had stopped dividing start again. The mechanism is a genuine pleasure to follow; the human evidence is open-label capsules, subjective pain scores, and nothing moving on the X-ray, almost all of it from one institute. Both halves are true. Both halves are true: a real signal, and thin proof.",
@@ -488,6 +535,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "asking-the-cells-that-didnt-die",
+    summary: "Humanin emerged from studies of surviving neurons in an Alzheimer’s brain. Follow the cell experiments behind its protective effects and their limitations.",
     updated: "2026-11-11",
     hormones: ["humanin"],
     title: "Asking the cells that didn't die",
@@ -498,6 +546,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "slu-pp-332-vs-bam15",
+    summary: "SLU-PP-332 and BAM15 change energy metabolism through different mechanisms. Preclinical research distinguishes altered gene expression from less efficient ATP production in mitochondria.",
     updated: "2026-11-15",
     title: "SLU-PP-332 vs BAM15: burning fuel is not the same as getting fit",
     dek: "One switches on an exercise-associated gene program. The other makes mitochondria spend more fuel for a given amount of ATP. Both have meaningful mouse data; neither has established human benefits or a validated stack. What the studies actually show, why neither compound is a peptide, and why the most revealing human uncoupler trial lost fat without improving exercise capacity. Now including SLU-PP-915, the orally bioavailable successor whose best result came from adding it to training rather than replacing it — and the anti-doping assay built for it before any human trial.",
@@ -507,6 +556,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "bigger-not-stronger",
+    summary: "Blocking myostatin can increase muscle size without corresponding improvements in function. Clinical trials show why strength and performance require their own measurements.",
     updated: "2026-12-06",
     hormones: ["follistatin", "myostatin", "activin-a"],
     title: "Bigger, but not stronger",
@@ -517,6 +567,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-rest-of-the-cascade",
+    summary: "hCG stimulates gonadal steroid production upstream of testosterone. That broader cascade invites hypotheses about subjective effects, but those hypotheses need human evidence.",
     updated: "2026-11-11",
     hormones: ["hcg", "lh", "fsh"],
     title: "The rest of the cascade",
@@ -527,6 +578,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-guts-full-report",
+    summary: "After a meal, regions of the gut release different peptide signals. Their timing coordinates digestion, pancreatic secretion, appetite, and the next meal.",
     updated: "2026-11-11",
     hormones: ["pyy", "cck", "secretin", "motilin"],
     title: "The gut's full report",
@@ -537,6 +589,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "how-to-reconstitute-peptides",
+    summary: "Reconstitution changes the conditions around a peptide. Product identity, formulation, sterility, and stability determine which claims can be supported about the solution.",
     updated: "2026-11-11",
     title: "How to reconstitute peptides: the vial is not a recipe",
     dek: "Adding water to a peptide vial looks like the simplest step in the process. It is where four separate systems collide: product identity, sterile technique, concentration, and stability. Get any one wrong and a clear solution can still be contaminated, mismeasured, or chemically compromised. A label-first guide to what reconstitution actually does, why sterile water and bacteriostatic water are not interchangeable, why there is no universal storage clock, and which shortcuts turn a preparation problem into a patient-safety problem.",
@@ -546,6 +599,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-pulse-is-the-message",
+    summary: "GnRH pulses tell the pituitary when to release reproductive hormones. Changing the rhythm can change the response even when the signal persists.",
     updated: "2026-11-28",
     hormones: ["gnrh", "kisspeptin", "leuprolide", "cetrorelix", "goserelin", "lh", "fsh", "hcg"],
     title: "The pulse is the message",
@@ -556,6 +610,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "a-switch-not-a-supply",
+    summary: "Copper-bound GHK signals to cells involved in tissue repair. Experimental findings describe a sequence of responses whose relevance depends on the setting.",
     updated: "2026-11-11",
     hormones: ["ghk-cu"],
     title: "A switch, not a supply",
@@ -566,6 +621,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-heart-is-a-gland",
+    summary: "Stretch prompts the heart to release natriuretic peptides. Their effects on vessels and kidneys connect cardiac filling pressure to whole-body fluid balance.",
     updated: "2026-11-11",
     hormones: ["anp", "bnp", "cnp"],
     title: "The heart is a gland",
@@ -576,6 +632,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-touch-deficit",
+    summary: "Oxytocin’s effects depend on where the signal reaches its receptor. Delivery studies examine the gap between blood levels and central nervous responses.",
     updated: "2026-11-11",
     hormones: ["oxytocin", "pt-141"],
     title: "The touch deficit",
@@ -586,6 +643,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "igf-1-lr3",
+    summary: "IGF-1 LR3 has a defined sequence and altered binding-protein interactions. Human exposure and outcome data remain sparse despite the detailed biochemical description.",
     updated: "2026-11-15",
     hormones: ["igf-1-lr3", "igf-1"],
     title: "The half-life, backwards",
@@ -596,6 +654,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-peptide-exercise-writes",
+    summary: "Exercise studies connect MOTS-c to metabolic stress signaling. Measurements of the peptide address a different question from claims about administering it therapeutically.",
     updated: "2026-12-06",
     hormones: ["mots-c", "ss-31", "humanin"],
     title: "The peptide exercise writes",
@@ -606,6 +665,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-last-three-words",
+    summary: "The final three residues of α-MSH form KPV. Fragment studies ask which activities survive when most of the hormone’s sequence is removed.",
     updated: "2026-11-11",
     hormones: ["kpv", "alpha-msh"],
     title: "The last three words",
@@ -616,6 +676,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-other-pedal",
+    summary: "Muscle growth reflects signals that stimulate tissue formation as well as signals that restrain it. Follow the pathways on the growth-promoting side.",
     updated: "2026-11-11",
     hormones: ["igf-1", "igf-1-lr3", "mgf", "myostatin"],
     title: "The other pedal",
@@ -626,6 +687,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "when-the-drug-works-too-well",
+    summary: "Weight regain after stopping GLP-1 treatment has been measured in trials. The trajectories point toward physiological adaptations that persist after treatment ends.",
     updated: "2026-11-15",
     hormones: ["semaglutide", "tirzepatide", "liraglutide", "glp-1"],
     title: "Stopping Ozempic: what happens when you stop GLP-1 drugs",
@@ -636,6 +698,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "born-switched-off",
+    summary: "Myostatin is produced in an inactive complex. Understanding how the complex opens reveals targets upstream of the receptor that limits muscle growth.",
     updated: "2026-11-11",
     hormones: ["myostatin"],
     title: "Born switched off",
@@ -646,6 +709,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "one-receptor-a-whole-family",
+    summary: "Myostatin, activin A, and GDF-11 share receptor machinery. That overlap complicates attempts to attribute a measured response to any one circulating ligand.",
     updated: "2026-11-11",
     hormones: ["myostatin", "activin-a"],
     title: "One receptor, a whole family",
@@ -656,6 +720,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-complexity-ladder",
+    summary: "Verifying a short peptide and verifying a complex biologic pose different problems. Structure determines which identity and purity measurements can answer them.",
     updated: "2026-12-10",
     hormones: ["myostatin", "follistatin"],
     title: "Where trust starts to mean something",
@@ -666,6 +731,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "what-you-can-actually-get",
+    summary: "Molecule identity alone says little about availability. Product approvals, research-use listings, and lot-specific documentation support different conclusions about what readers can obtain.",
     updated: "2026-12-10",
     title: "Cataloged vs. reachable",
     dek: "A reference will tell you what a molecule is down to the receptor. None of them tell you the thing you actually act on: whether you can get it, in what form, this month. Availability is the frontier's real bottleneck — and unlike a sequence, it moves. In July 2026 it moved in public: an FDA advisory committee voted, over its own scientists' objections, to recommend six research peptides for pharmacy compounding — and changed nothing yet. Why what's reachable is itself information, what a vote does and doesn't do to it, and how a reference can publish it as data without becoming a store.",
@@ -675,6 +741,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "peptide-half-life-engineering",
+    summary: "Native GLP-1 disappears within minutes, while semaglutide persists for days. Molecular changes alter enzyme susceptibility and circulation time while preserving receptor signaling.",
     updated: "2026-11-28",
     hormones: ["semaglutide", "glp-1"],
     title: "How long does semaglutide last? Two minutes to seven days",
@@ -685,6 +752,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-gip-paradox",
+    summary: "Tirzepatide activates the GIP receptor, while maridebart cafraglutide blocks it. Weight-loss studies raise questions about how these opposing strategies produce similar outcomes.",
     updated: "2026-11-28",
     hormones: ["gip", "tirzepatide", "maridebart-cafraglutide"],
     title: "GIP agonist vs antagonist: why both cause weight loss",
@@ -695,6 +763,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "glp-1-in-a-pill",
+    summary: "Oral incretin medicines take two routes around peptide digestion. Compare absorption-enhanced formulations with small molecules designed to activate the same receptor directly.",
     updated: "2026-11-15",
     hormones: ["semaglutide", "glp-1"],
     title: "Oral GLP-1: two routes from the needle to the pill",
@@ -706,6 +775,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "insulins-forgotten-twin",
+    summary: "Pancreatic cells release amylin alongside insulin. Its effects on meal size and gastric emptying explain why researchers pursued it as a target.",
     updated: "2026-11-28",
     hormones: ["amylin", "pramlintide", "cagrilintide", "insulin"],
     title: "What is amylin? Insulin's forgotten twin",
@@ -716,6 +786,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "is-there-a-glp-4",
+    summary: "Numbered incretin nicknames obscure the receptors involved. Compare the biological targets of single, dual, and triple agonists under development for metabolic disease.",
     updated: "2026-11-28",
     hormones: ["glp-1"],
     title: "There is no GLP-4",
@@ -726,6 +797,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "getting-the-molecule-in",
+    summary: "Peptide delivery depends on reaching the target intact. Digestive enzymes, skin barriers, and absorption each impose different limits on routes of administration.",
     updated: "2026-11-14",
     title: "Why are peptides injected? The delivery problem",
     dek: "A peptide is, chemically, food — swallow it and your gut digests it; rub it on your skin and it never gets past the surface. The needle isn't a preference, it's physics. Inside the barriers that block every other route, why most \"oral\" peptide claims are marketing, and the narrow cases where a nasal spray genuinely works.",
@@ -735,6 +807,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "where-the-powder-comes-from",
+    summary: "A finished peptide vial reflects a longer manufacturing chain. Following the material from synthesis to labeling reveals what a supplier can document.",
     updated: "2026-11-24",
     title: "Where the powder comes from",
     dek: "Most of the world's finished, lyophilized peptide traces back to a handful of Chinese manufacturing lines — and China's 2026 drug law just pushed that supply chain toward real traceability. The strategic read: \"American made\" often marks more hand-offs, not fewer, and in lyophilized peptide every hand-off is an irreversible chance to lose purity. Fewest transfers, finished direct, wins.",
@@ -744,6 +817,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-triple-agonist",
+    summary: "Retatrutide engages GLP-1, GIP, and glucagon receptors. Phase three results measure the combined clinical effect while leaving each receptor’s contribution less certain.",
     updated: "2026-12-01",
     hormones: ["retatrutide", "glucagon"],
     title: "What is retatrutide? The triple agonist explained",
@@ -755,6 +829,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-arm-that-points-at-the-liver",
+    summary: "Survodutide adds glucagon receptor activity to GLP-1 signaling. Liver studies ask how much that design contributes independently of the accompanying weight loss.",
     updated: "2026-11-15",
     hormones: ["survodutide", "glucagon", "tirzepatide", "retatrutide"],
     title: "The arm that points at the liver",
@@ -765,6 +840,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "early-adopters-catalog",
+    summary: "Early peptide communities shaped demand before incretin medicines became known. Their experience raises questions that require controlled comparisons and reliable product identification.",
     updated: "2026-11-12",
     title: "The community found it first",
     dek: "Long before GLP-1 went mainstream, the community running peptide protocols was the field's informal R&D — and their demand shaped the catalogs of synthesis companies and compounding pharmacies. Their core instinct, foundation first, is exactly what the metabolic era is proving right.",
@@ -774,6 +850,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "glp-1-muscle-preservation",
+    summary: "Weight reduction can include lean tissue. Trials pairing incretin therapy with muscle-directed treatments examine whether changes in body composition improve physical function.",
     updated: "2026-11-28",
     hormones: ["semaglutide", "tirzepatide", "myostatin", "follistatin"],
     title: "Muscle loss on GLP-1: how to keep muscle while losing weight",
@@ -785,6 +862,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "insulin-to-the-peptide-boom",
+    summary: "Insulin’s clinical debut opened a century of peptide medicine. Follow the hormone families, molecular modifications, and delivery advances behind generations of treatments.",
     updated: "2026-11-12",
     hormones: ["insulin"],
     title: "From insulin to the peptide boom",
@@ -795,6 +873,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "glp-1-signaling",
+    summary: "GLP-1 receptor activation changes insulin secretion in pancreatic cells. Following the intracellular steps explains why the response depends on the glucose present.",
     updated: "2026-11-11",
     hormones: ["glp-1", "semaglutide"],
     title: "What does GLP-1 do? How the hormone actually works",
@@ -806,6 +885,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-active-site-sold-as-the-whole",
+    summary: "Thymosin β4 binds actin inside cells. Evidence for the full-length peptide cannot establish the activity or clinical effects of a marketed fragment.",
     updated: "2026-11-27",
     hormones: ["tb-500", "thymosin-beta-4"],
     title: "The active site, sold as the whole",
@@ -816,6 +896,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-receptor-outlived-the-drug",
+    summary: "Calcitonin links thyroid signals to bone resorption. Its receptor took on a therapeutic role as researchers uncovered its relationship with amylin signaling.",
     updated: "2026-11-27",
     hormones: ["calcitonin", "amylin", "cagrilintide", "pth"],
     title: "The receptor outlived the drug",
@@ -826,6 +907,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-first-word",
+    summary: "Secretin experiments showed that the intestine could signal the pancreas through blood. The discovery helped establish the concept of hormones as messengers.",
     updated: "2026-11-27",
     hormones: ["secretin", "glp-1"],
     title: "The first word",
@@ -836,6 +918,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-antibiotic-that-kept-time",
+    summary: "Motilin coordinates waves of gut movement between meals. An antibiotic’s activity at its receptor linked that fasting rhythm to a drug effect.",
     updated: "2026-11-27",
     hormones: ["motilin", "ghrelin"],
     title: "The antibiotic that kept time",
@@ -846,6 +929,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-signal-you-cant-turn-up",
+    summary: "Fat tissue releases leptin in proportion to stored energy. Human studies distinguish the effects of replacing a deficiency from treating leptin resistance.",
     updated: "2026-11-27",
     hormones: ["leptin", "amylin"],
     title: "The signal you can't turn up",
@@ -856,6 +940,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "a-mechanism-in-search-of-a-disease",
+    summary: "Elamipretide targets the inner mitochondrial membrane. Its development illustrates how a cellular mechanism must be tested against outcomes in a specific disease.",
     updated: "2026-12-06",
     hormones: ["ss-31"],
     title: "A mechanism in search of a disease",
@@ -866,6 +951,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-brake-and-the-alarm",
+    summary: "Cholecystokinin coordinates digestion and can signal alarm in the brain. Different receptor contexts help reconcile those effects within a single hormone family.",
     updated: "2026-11-27",
     hormones: ["cck"],
     title: "The brake and the alarm",
@@ -876,6 +962,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "the-hormone-built-to-stay-home",
+    summary: "PTH-related protein shares a receptor with parathyroid hormone. Its predominantly local signaling explains why a shared binding site can produce different roles.",
     updated: "2026-11-27",
     hormones: ["pthrp", "pth"],
     title: "The hormone built to stay home",
@@ -886,6 +973,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "why-good-hormones-make-bad-drugs",
+    summary: "A hormone’s physiological role can be clear while its therapeutic value remains uncertain. Delivery, timing, and receptor distribution can change the outcome.",
     updated: "2026-11-27",
     title: "Why good hormones make bad drugs",
     dek: "Spend enough time in this reference and a pattern repeats across every family: a hormone with a vivid, unmistakable physiological effect turns out to be nearly undruggable, and for reasons that recur. Cholecystokinin ends your meal, yet a CCK agonist produced no weight loss. Leptin tells the brain the fat stores are full, yet giving more barely moves common obesity. Calcitonin lowers calcium cleanly, yet its drug faded. Motilin empties the stomach, yet durable prokinetics never arrived. The biology is real every time; the pharmacology refuses — and this is the taxonomy of that refusal, four recurring ways a good hormone makes a bad drug. Homeostasis compensates: short-term signals like satiety are answered at the next meal, because the body defends a set-point the signal was never in charge of. Continuous exposure desensitizes: flood a receptor and it turns its own gain down, which is why more leptin does nothing and why the body writes its master controls in pulses, not amounts. The lever only works in deficiency: replacing a hormone transforms the patient who lacks it and shrugs at the one who already has plenty. And a real mechanism can simply be aimed at the wrong disease, failing broad trials until it meets the one condition its mechanism was shaped for. None of this says the science is wrong — it says physiology is not a bank of knobs you can turn up, and that a clear mechanism is the start of a drug programme, not the end of one. Vivid biology, uncooperative pharmacology. No dosing.",

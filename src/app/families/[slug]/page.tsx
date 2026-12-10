@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -118,6 +119,7 @@ export default async function FamilyHub({
           {/* ── Main column ── */}
           <div className="min-w-0">
             <section>
+              <Kicker>Family profile</Kicker>
               <h2 className="font-display text-2xl font-semibold">Overview</h2>
               <div className="mt-5 space-y-4">
                 {family.overview.map((p, i) => (
@@ -127,6 +129,7 @@ export default async function FamilyHub({
             </section>
 
             <section className="mt-12">
+              <Kicker>Catalog data</Kicker>
               <h2 className="font-display text-2xl font-semibold">At a glance</h2>
               <p className="mt-3 mb-5 text-sm leading-6 text-ink/55">
                 Sort the family by name, evidence, mass, or half-life. The table stays on this page.
@@ -148,6 +151,7 @@ export default async function FamilyHub({
             </section>
 
             <section className="mt-12">
+              <Kicker>Signaling biology</Kicker>
               <h2 className="font-display text-2xl font-semibold">Key signals</h2>
               <div className="mt-5 overflow-hidden reference-card">
                 {family.signals.map((s, i) => {
@@ -176,6 +180,7 @@ export default async function FamilyHub({
             </section>
 
             <section className="mt-12">
+              <Kicker>Evidence</Kicker>
               <h2 className="font-display text-2xl font-semibold">Reference notes</h2>
               <ul className="mt-5 divide-y divide-ink/10">
                 {family.notes.map((n, i) => (
@@ -188,6 +193,7 @@ export default async function FamilyHub({
 
             {deepDives.length > 0 && (
               <section className="mt-12">
+                <Kicker>Reading room</Kicker>
                 <h2 className="font-display text-2xl font-semibold">Deep-dives in this family</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   Long-form articles on how these molecules actually work — mechanism,
@@ -226,6 +232,7 @@ export default async function FamilyHub({
 
             {analogs.length > 0 && (
               <section className="mt-12">
+                <Kicker>Drug development</Kicker>
                 <h2 className="font-display text-2xl font-semibold">Analogs &amp; therapeutics</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   Engineered molecules built on this family&rsquo;s biology — same
@@ -249,6 +256,7 @@ export default async function FamilyHub({
           {/* ── Sidebar ── */}
           <aside className="min-w-0 space-y-8">
             <section className="reference-card border-t-[3px] border-t-[var(--accent-teal)] bg-panel p-5">
+              <Kicker>Research tools</Kicker>
               <h2 className="font-display text-lg font-semibold">Comparisons &amp; tools</h2>
               <ul className="mt-3 grid gap-2 text-sm">
                 {familyPair && (

@@ -1,3 +1,4 @@
+import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import type { Metadata } from "next";
@@ -123,6 +124,7 @@ export default async function CyclePlannerPage({
           </div>
 
           <section className="cp-no-print mt-16 max-w-2xl">
+            <Kicker>Model assumptions</Kicker>
             <h2 className="font-display text-2xl font-semibold">How to read this</h2>
             <div className="mt-5 space-y-4 text-[15px] leading-7 text-ink/70">
               <p>

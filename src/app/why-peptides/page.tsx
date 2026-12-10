@@ -39,7 +39,6 @@ export default function WhyPeptides() {
         {/* ── Header ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative max-w-3xl py-16 md:py-20">
-            <p className="font-mono text-xs uppercase tracking-wide text-accent">Why this exists</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
               Why peptides
             </h1>
@@ -49,7 +48,7 @@ export default function WhyPeptides() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The body's shortest sentences">
+            <Section kicker="Signaling biology" title="The body's shortest sentences">
               <P>
                 Before there were drugs, there was the signal. Strip away the machinery
                 and almost every instruction the body gives itself is a short chain of
@@ -69,7 +68,7 @@ export default function WhyPeptides() {
               <SignalLadder />
             </Section>
 
-            <Section title="Then medicine learned the grammar">
+            <Section kicker="Drug development" title="Then medicine learned the grammar">
               <P>
                 For most of a century that was the end of the story: a beautiful
                 signaling language nobody could write in. The very properties that make
@@ -97,7 +96,7 @@ export default function WhyPeptides() {
               </Callout>
             </Section>
 
-            <Section title="What a reference owes you">
+            <Section kicker="Editorial standards" title="What a reference owes you">
               <P>
                 That is a genuinely thrilling place to be standing, and it is exactly the
                 condition under which people get sold things. A frontier is loud. The gap
@@ -125,7 +124,7 @@ export default function WhyPeptides() {
               </P>
             </Section>
 
-            <Section title="The two truths">
+            <Section kicker="Evidence limits" title="The two truths">
               <P>
                 So every page holds two things at once. We are <Em>bullish on the
                 science</Em> — a signaling system this old, this economical, and this
