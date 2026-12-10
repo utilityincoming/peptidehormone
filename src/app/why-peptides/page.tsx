@@ -2,7 +2,7 @@ import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, SiteHeader, SiteFooter } from "@/components/site";
+import { Container, Wordmark, SiteHeader, SiteFooter } from "@/components/site";
 import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { aboutPageLd } from "@/lib/jsonld";
@@ -43,6 +43,7 @@ export default function WhyPeptides() {
               Why peptides
             </h1>
             <p className="mt-5 text-lg leading-8 text-ink/70">{DESCRIPTION}</p>
+            <Wordmark className="manifesto-signature" />
           </Container>
         </section>
 

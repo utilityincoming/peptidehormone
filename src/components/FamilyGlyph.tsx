@@ -148,6 +148,7 @@ export function FamilyGlyph({
       strokeLinejoin="round"
       aria-hidden
     >
+      <path d="M1 5V1h4m14 0h4v4M1 19v4h4m14 0h4v-4" opacity=".45" strokeWidth=".85" />
       {GLYPHS[slug] ?? FALLBACK}
     </svg>
   );

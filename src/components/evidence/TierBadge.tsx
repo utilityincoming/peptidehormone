@@ -62,7 +62,7 @@ export default function TierBadge({
         title={tooltip}
         className={[
           "inline-flex items-center rounded-full border px-1.5 py-0.5",
-          "text-xs font-semibold uppercase tracking-wide",
+          "font-mono text-xs font-semibold uppercase tracking-wide",
           hue.text,
           hue.fill,
           hue.border,

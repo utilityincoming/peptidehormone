@@ -1,3 +1,4 @@
+import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { sequenceFor } from "@/lib/sequences";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
@@ -14,6 +15,7 @@ import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { referencesFor } from "@/lib/references";
 import { getFamily } from "@/lib/families";
 import { insightsForHormone } from "@/lib/insights";
+import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { hormoneLd } from "@/lib/jsonld";
@@ -122,7 +124,7 @@ export default async function HormonePage({
               <span aria-hidden>/</span>
               {family ? (
                 <Link href={`/families/${family.slug}`} className={`hover:text-ink ${accent}`}>
-                  {family.name}
+                  <FamilyGlyph slug={family.slug} className="mr-1 inline-block size-5 align-middle" />{family.name}
                 </Link>
               ) : (
                 <span>Hormone</span>
@@ -223,6 +225,7 @@ export default async function HormonePage({
               {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
               {figure ? (
                 <figure className="diagram-frame scientific-frame mt-8">
+      <InstrumentHeader label={h.name} reference="Pathway schematic" />
                   {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
                   <div className={figure.compact ? "wide-pathway" : undefined}>
                     <p className="diagram-hint">Scroll across to read the full diagram.</p>

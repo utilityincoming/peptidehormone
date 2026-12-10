@@ -34,3 +34,24 @@
 .specimenLink { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--card-rule); font-size: 12px; color: var(--accent); }
 .families a[class*="group"] { padding: var(--figure-inset); }
 .atlas section[id] { scroll-margin-top: 90px; }
+
+.hero {
+  position: relative; isolation: isolate; background-color: var(--surface-brand); color: #f2f6e9;
+  border-bottom: 3px solid #9dbd82;
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background-image: linear-gradient(90deg, #a6c7aa12 1px, transparent 1px), linear-gradient(#a6c7aa0c 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.heroCopy p { color: #d6e4d6; }
+.title span strong { color: var(--brand-signal); }
+.heroPlate { border: 1px solid #799983; box-shadow: 0 3px 12px #0e201c30; }
+.heroPlate figcaption { letter-spacing: .035em; }
+.heroLookup input { color: var(--ink); border-color: #778e7b; }
+.heroLookup button { background: var(--brand-signal); color: #19352a; }
+.heroLookup button:hover { background: #e9ffc8; }
+@media (min-width: 768px) {
+  .heroGrid { padding-block: clamp(3rem, 4vw, 4.25rem); }
+  .heroCopy h1 { font-size: clamp(3.4rem, 5.2vw, 4.75rem); }
+}

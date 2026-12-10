@@ -1,5 +1,6 @@
 "use client";
 
+import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { track } from "@vercel/analytics";
 import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useState } from "react";
@@ -324,6 +325,7 @@ export default function HalfLifeCalculator({
       {/* Chart */}
       {chart && (
         <figure id="modeled-curve" tabIndex={-1} className="scientific-frame scroll-mt-24">
+      <InstrumentHeader label="Elimination model" reference={logTime ? "Time · shifted log scale" : "Time · linear scale"} />
           <h3 className="font-display text-lg font-semibold">Modeled concentration over time</h3>
           <label className="figure-note mt-2 flex items-center gap-2">Time scale
             <select className="rounded border bg-surface p-1" value={logTime ? "log" : "linear"} onChange={e => setLogTime(e.target.value === "log")}>

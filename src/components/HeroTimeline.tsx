@@ -1,5 +1,6 @@
 "use client";
 
+import { InstrumentHeader } from "./InstrumentHeader";
 import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useId, useRef, useState } from "react";
 import Link from "next/link";
@@ -119,6 +120,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
 
       {/* ── Plot ── */}
       <div className="scientific-frame relative pl-10 sm:pl-12">
+        <InstrumentHeader label="Single-dose model" reference="Time (days) · remaining (%)" />
         <div
           ref={plotRef}
           className="relative h-52 cursor-ew-resize touch-pan-y select-none sm:h-72"

@@ -35,5 +35,5 @@ export function compoundTierClasses(tier: string): string {
  * for the one that needs a disclosure — so one palette serves both chips.
  */
 export function regulatoryClasses(hue: CompoundHue): string {
-  return COMPOUND_HUE_CLASSES[hue];
+  return `regulatory-pill ${COMPOUND_HUE_CLASSES[hue]}`;
 }

@@ -1,3 +1,4 @@
+import mark from "@/assets/brand.json";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FAMILIES } from "@/lib/families";
@@ -9,27 +10,18 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`page-shell ${className}`}>{children}</div>;
 }
 
-/* Brand mark: a stylized tri-residue peptide. */
 export function PeptideMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <circle cx="5" cy="9" r="2.4" fill="currentColor" />
-      <circle cx="12" cy="15" r="2.4" fill="currentColor" opacity="0.7" />
-      <circle cx="19" cy="7" r="2.4" fill="currentColor" opacity="0.45" />
-      <path
-        d="M6.7 10.4 10.3 13.6M13.7 13.6 17.3 8.4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+    <rect width="40" height="40" rx="6" fill={mark.field} />
+    <path d={mark.backbone + " " + mark.pocket} stroke={mark.signal} strokeWidth="2.8" strokeLinejoin="round" />
+    <path d={mark.junction} fill={mark.signal} />
+  </svg>;
 }
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`flex items-center gap-2.5 ${className}`}>
-      <PeptideMark className="h-6 w-6 text-accent" />
+    <Link href="/" className={`brand-lockup inline-flex items-center gap-2.5 ${className}`}>
+      <PeptideMark className="size-8 shrink-0" />
       <span className="font-display text-[15px] font-semibold tracking-tight">
         Peptide <span className="text-muted">Hormone</span>
       </span>
@@ -47,7 +39,7 @@ const PRIMARY_LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-ink/[0.06] bg-surface/80 backdrop-blur">
+    <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface/80 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
@@ -74,7 +66,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/[0.06] bg-surface-deep">
+    <footer className="site-colophon border-t border-ink/[0.06] bg-surface-deep">
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-sm">
           <Wordmark />

@@ -1,3 +1,4 @@
+import { InstrumentHeader } from "@/components/InstrumentHeader";
 import type { ReactNode } from "react";
 
 /**
@@ -107,6 +108,7 @@ export function MechanismSchematic({ family }: { family?: string }): ReactNode {
   const height = 80 + spec.arms.length * 72;
   return (
     <figure className="diagram-frame scientific-frame mt-8">
+      <InstrumentHeader label="Mechanism" reference="Pathway schematic" />
       <p className="diagram-hint">Scroll across to read the full diagram.</p>
       <div className="diagram-window" role="region" aria-label="Signaling pathway" tabIndex={0}>
       <svg viewBox={`0 0 640 ${height}`} className="w-full" role="img" aria-label={spec.alt}>
