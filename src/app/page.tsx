@@ -142,7 +142,7 @@ export default function Home() {
                   <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin in its receptor pocket" width={960} height={640} sizes="(min-width: 640px) 128px, 96px" loading="eager" fetchPriority="high" className="w-24 rounded-md sm:w-32" />
                   <figcaption className="mt-1 text-[11px] text-secondary">Oxytocin in its receptor · PDB 7RYC</figcaption>
                 </figure>
-                <p className="text-lg leading-7 text-secondary">
+                <p className="text-base leading-6 text-secondary sm:text-lg sm:leading-7">
                   Peptides are written about loudly and studied unevenly, so every molecule here carries its grade and says plainly where the record runs thin.
                 </p>
               </div>
@@ -169,7 +169,7 @@ export default function Home() {
             </div>
 
             <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-              <h2 className="font-display text-2xl font-semibold">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
+              <h2 className="font-display text-xl font-semibold sm:text-2xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
               <p className="my-3 text-sm leading-6 text-secondary">Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
               <HeroTimeline series={series} />
             </div>

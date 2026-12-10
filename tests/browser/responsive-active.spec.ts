@@ -85,11 +85,11 @@ for (const width of [320, 768, 1280, 1920]) {
         await nav.getByRole("link", { name: "Catalog" }).focus();
         await expect(nav.locator('[aria-current="page"]')).toBeFocused();
         await page.keyboard.press("Tab");
-        await expect(nav.getByRole("link", { name: "Insights" })).toBeFocused();
+        await expect(nav.getByRole("link", { name: "Families", exact: true })).toBeFocused();
         await fitsHorizontally(nav, width);
         await page.screenshot({ path: info.outputPath("navigation.png") });
         await page.keyboard.press("Enter");
-        await expect(page).toHaveURL(/\/insights$/);
+        await expect(page).toHaveURL(/\/families$/);
       }
     });
 
@@ -123,7 +123,7 @@ for (const width of [320, 768, 1280, 1920]) {
       ).toBeFocused();
     });
 
-    test("difference matrix scrolls between edges with its row labels pinned", async ({
+    test("difference matrix scrolls between edges with its row labels pinned, or stacks below 40rem", async ({
       page,
     }, info) => {
       await page.goto(
@@ -152,21 +152,34 @@ for (const width of [320, 768, 1280, 1920]) {
       });
       await fitsHorizontally(matrix, width);
       const first = matrix.locator("tbody th").first();
-      const start = (await first.boundingBox())!.x;
-      await matrix.press("ArrowRight");
-      expect(await matrix.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
-      await matrix.press("End");
-      expect(
-        await matrix.evaluate(
-          (e) => e.scrollWidth - e.clientWidth - e.scrollLeft,
-        ),
-      ).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs((await first.boundingBox())!.x - start),
-      ).toBeLessThanOrEqual(1);
-      await matrix.press("ArrowLeft");
-      await matrix.press("Home");
-      expect(await matrix.evaluate((e) => e.scrollLeft)).toBe(0);
+      if (width <= 640) {
+        // Below 40rem the field table stacks: each row label spans the card
+        // and the molecules sit beneath it, so nothing scrolls sideways.
+        expect(
+          await matrix.evaluate((e) => e.scrollWidth - e.clientWidth),
+        ).toBeLessThanOrEqual(1);
+        const label = (await first.boundingBox())!;
+        const box = (await matrix.boundingBox())!;
+        expect(label.width).toBeGreaterThan(box.width * 0.8);
+        // Start the header walk from the region, as the scrolling branch does.
+        await matrix.focus();
+      } else {
+        const start = (await first.boundingBox())!.x;
+        await matrix.press("ArrowRight");
+        expect(await matrix.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
+        await matrix.press("End");
+        expect(
+          await matrix.evaluate(
+            (e) => e.scrollWidth - e.clientWidth - e.scrollLeft,
+          ),
+        ).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs((await first.boundingBox())!.x - start),
+        ).toBeLessThanOrEqual(1);
+        await matrix.press("ArrowLeft");
+        await matrix.press("Home");
+        expect(await matrix.evaluate((e) => e.scrollLeft)).toBe(0);
+      }
       const controls = matrix.locator("thead :is(a, button)");
       await expect(controls).toHaveCount(16);
       for (const control of await controls.all()) {
