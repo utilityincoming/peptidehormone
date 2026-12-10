@@ -42,7 +42,8 @@ const FAQS: { q: string; a: string }[] = [
 export const metadata: Metadata = pageMetadata({
   path: "/what-is-a-peptide-hormone",
   title: "What is a Peptide Hormone? Definition, Synthesis, Function & Examples",
-  description: DESCRIPTION,
+  // Snippet-length version of the visible lede, which stays as written.
+  description: "Peptide hormones are amino-acid chains cells release to signal other cells. How they are made from preprohormones, what they do, and examples.",
   image: "/what-is-a-peptide-hormone/opengraph-image",
 });
 

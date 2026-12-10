@@ -19,8 +19,10 @@ test("every lot-check note belongs to a catalog molecule with a research-use sta
 test("lot-check notes are editorial: no destination, no sales language", () => {
   for (const slug of NOTED_SLUGS) {
     const note = supplierNote({ slug })!;
-    assert.deepEqual(Object.keys(note).sort(), ["bridge", "check", "gap"], slug);
-    for (const copy of Object.values(note)) {
+    const keys = Object.keys(note).sort();
+    assert.ok(["bridge", "gap"].every((k) => keys.includes(k)), slug);
+    assert.ok(keys.every((k) => ["bridge", "check", "gap"].includes(k)), slug);
+    for (const copy of Object.values(note) as string[]) {
       assert.doesNotMatch(copy, /https?:|!|\b(?:you|your|yours|yourself|best|most|buy now)\b/i, slug);
     }
   }

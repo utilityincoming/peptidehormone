@@ -12,12 +12,13 @@ export function SignalPlate({ hormone: h }: { hormone: Hormone }) {
     {seq && <SequenceDisclosure key={seq.slug} seq={seq} />}
     {seq && <p className="figure-note mt-1">{seq.sourceUrl ? <a className="underline" href={seq.sourceUrl}>{seq.source}</a> : seq.source}</p>}
     <dl className="signal-stages">
-      <div><dt>Receptor or target</dt><dd>{h.receptor}</dd></div>
+      {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor}</dd></div>}
       <div><dt>Signaling context</dt><dd>{h.mechanism}</dd></div>
     </dl>
     <MechanismEvidence hormone={h} />
     <details className="figure-note"><summary>What is shown and omitted</summary>
       <p>Solid rails span the cataloged chains. Ticks locate curated features within each chain. Dashed panels summarize the monograph. Binding geometry, contact residues and relative receptor potency are omitted from this schematic.</p>
+      {h.slug !== "oxytocin" && h.slug !== "retatrutide" && <p>No experimental backbone trace is displayed for this molecule.</p>}
     </details>
   </figure>;
 }

@@ -24,7 +24,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Peptide Hormone — the research-grade catalog of peptide science",
+    default: "Peptide Hormone — the peptide hormone catalog, graded by evidence",
     template: "%s · Peptide Hormone",
   },
   description:

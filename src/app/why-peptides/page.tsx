@@ -1,3 +1,4 @@
+import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,7 +18,8 @@ const DESCRIPTION =
 export const metadata: Metadata = pageMetadata({
   path: "/why-peptides",
   title: "Why peptides",
-  description: DESCRIPTION,
+  // The visible lede runs long; the snippet gets its own sentence-length version.
+  description: "The body already speaks in peptides. Why this reference exists: to map that language, and the engineering now rewriting it, with wonder and with rigor.",
 });
 
 export default function WhyPeptides() {
@@ -113,10 +115,9 @@ export default function WhyPeptides() {
                 rodent. Downgrading a claim is free here; upgrading one requires a source.
               </P>
               <P>
-                We host no storefront and carry no affiliate links, referral codes, or
-                sponsored placements; the{" "}
-                <Link href="/methodology" className={LINK}>methodology page</Link> sets out
-                how the reference is funded. The incentive that should shape a catalog is to
+                {NO_AFFILIATE} The{" "}
+                <Link href="/methodology" className={LINK}>methodology</Link> sets out how
+                the reference is funded. The incentive that should shape a catalog is to
                 be correct, not to sell. And because cataloged is not the same as reachable,
                 we publish the{" "}
                 <Link href="/available" className={LINK}>research-use status of catalog peptides</Link>{" "}

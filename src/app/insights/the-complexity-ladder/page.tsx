@@ -16,11 +16,11 @@ const insight = getInsight("the-complexity-ladder")!;
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Are research peptides reliable?",
-    a: "For the short synthetic peptides most researchers actually source, reliability is close to a solved property. The compounds on the availability layer are all roughly 3 to 44 residues, made by mature solid-phase synthesis, and their identity and purity can be confirmed per lot by two standard instruments: RP-HPLC for purity and mass spectrometry for mass. Because no living host touches the process, the only impurities are chemical ones those instruments are built to catch. Combine that cheap verifiability with a competitive vendor market that would notice any drift, and purity becomes the enforceable norm rather than a gamble. It is at the folded-biologic frontier, not in commodity peptides, that reliability becomes a genuinely open question.",
+    a: "For the short synthetic peptides most researchers actually source, reliability is close to a solved property. All but one of the compounds on the research-use status index are 3 to 44 residues, made by mature solid-phase synthesis, and their identity and purity can be confirmed per lot by two standard instruments: RP-HPLC for purity and mass spectrometry for mass. Because no living host touches the process, the only impurities are chemical ones those instruments are built to catch. Combine that cheap verifiability with a competitive vendor market that would notice any drift, and purity becomes the enforceable norm rather than a gamble. It is at the folded-biologic frontier, not in commodity peptides, that reliability becomes a genuinely open question.",
   },
   {
     q: "Can you buy a myostatin inhibitor?",
-    a: "Not the way you buy a research peptide. The myostatin and activin inhibitors — trevogrumab, apitegromab, garetosmab, bimagrumab — are recombinant monoclonal antibodies: roughly 150 kDa, multi-chain, disulfide-linked, glycosylated proteins grown in living cells and folded correctly, not built by solid-phase synthesis. A misfolded antibody can carry the exactly correct mass and still be biologically inert, so it cannot be self-verified with HPLC and mass spec; it takes a cell-based potency bioassay. That verification gap — plus thin research demand — is why they sit outside the commodity availability layer, not any fraud problem.",
+    a: "Not the way you buy a research peptide. The myostatin and activin inhibitors — trevogrumab, apitegromab, garetosmab, bimagrumab — are recombinant monoclonal antibodies: roughly 150 kDa, multi-chain, disulfide-linked, glycosylated proteins grown in living cells and folded correctly, not built by solid-phase synthesis. A misfolded antibody can carry the exactly correct mass and still be biologically inert, so it cannot be self-verified with HPLC and mass spec; it takes a cell-based potency bioassay. That verification gap — plus thin research demand — is why they sit outside the commodity research-peptide market, not any fraud problem.",
   },
   {
     q: "Is apitegromab FDA-approved?",
@@ -70,23 +70,23 @@ export default function Article() {
             <Section title="A tell hiding in the stock list">
               <P>
                 Look at what our{" "}
-                <Link href="/available" className={LINK}>availability layer</Link> actually lists,
-                and a pattern jumps out before any argument is made. Fifteen compounds are on it —{" "}
+                <Link href="/available" className={LINK}>research-use status index</Link> lists,
+                and a pattern jumps out before any argument is made. Twenty-six compounds are on it,
+                and twenty-five are short peptides of three to forty-four residues —{" "}
                 <Link href="/hormones/bpc-157" className={LINK}>BPC-157</Link>,{" "}
-                <Link href="/hormones/tb-500" className={LINK}>TB-500</Link>,{" "}
                 <Link href="/hormones/ghk-cu" className={LINK}>GHK-Cu</Link>,{" "}
                 <Link href="/hormones/mots-c" className={LINK}>MOTS-c</Link>,{" "}
                 <Link href="/hormones/selank" className={LINK}>Selank</Link>,{" "}
-                <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>, Tesamorelin,
-                CJC-1295, Ipamorelin, PT-141, SS-31, KPV, DSIP, Semax, ARA-290 — and every single
-                one is a short synthetic peptide, roughly three to forty-four residues, the kind an
-                automated synthesizer builds routinely. Not one folded protein, not one antibody,
-                not one ligand trap. That is not an editorial choice about what deserves attention;
-                it is a physical fact about which molecules a competitive supply chain can reliably
-                deliver and a buyer can independently check. The thing that sorts them is complexity.
+                <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>, tesamorelin,
+                semaglutide and the rest — the kind an automated synthesizer builds routinely. The
+                one exception, Long R3 IGF-1, is an 83-residue growth-factor analog sold as a
+                laboratory reagent. Not one antibody, not one ligand trap. That is not an editorial
+                choice about what deserves attention; it is a physical fact about which molecules a
+                competitive supply chain can reliably deliver and a buyer can independently check.
+                The thing that sorts them is complexity.
               </P>
               <P>
-                Understanding that axis explains both why these fifteen are commodities and why the
+                Understanding that axis explains both why these short peptides are commodities and why the
                 far more interesting frontier compounds — the{" "}
                 <Link href="/hormones/myostatin" className={LINK}>myostatin</Link> and activin
                 inhibitors — are not, and will never be a self-verifiable synthetic commodity the way
@@ -259,8 +259,8 @@ export default function Article() {
                 Reliability is what happens when enough researchers actually buy a molecule that its
                 supply is forced to compete: multiple sources appear, price gets discovered, sellers
                 accrue or lose reputation on reorders, and quality control becomes accountable because
-                a real customer base would notice if it slipped. The fifteen peptides on{" "}
-                <Link href="/available" className={LINK}>/available</Link> have spun that flywheel for
+                a real customer base would notice if it slipped. The short peptides on the{" "}
+                <Link href="/available" className={LINK}>research-use status index</Link> have spun that flywheel for
                 years, helped enormously by the fact that they are both easy to make purely and easy
                 to verify — demand and verifiability reinforcing each other.
               </P>
@@ -391,7 +391,7 @@ const SOURCES: { label: string; url: string }[] = [
 ];
 
 /* ── The complexity ladder: complexity rises → verification gets harder and supply thins,
-      crossing the ~50-aa SPPS ceiling where /available stops. ── */
+      crossing the ~50-aa SPPS ceiling where routine synthesis stops. ── */
 function ComplexityLadder() {
   const W = 720;
   const H = 470;
@@ -415,7 +415,7 @@ function ComplexityLadder() {
   return (
     <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
       <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-        aria-label="A complexity ladder: short synthetic peptides (TRH, BPC-157, tesamorelin) sit below a roughly fifty-residue solid-phase-synthesis ceiling where the availability layer stops; above it sit folded biologics (insulin, follistatin, a ~150 kDa antibody). As complexity rises, verification shifts from cheap HPLC and mass spectrometry to an expensive cell bioassay, and supply thins from a competitive market to little or none.">
+        aria-label="A complexity ladder: short synthetic peptides (TRH, BPC-157, tesamorelin) sit below a roughly fifty-residue solid-phase-synthesis ceiling where routine synthesis stops; above it sit folded biologics (insulin, follistatin, a ~150 kDa antibody). As complexity rises, verification shifts from cheap HPLC and mass spectrometry to an expensive cell bioassay, and supply thins from a competitive market to little or none.">
         {/* complexity axis */}
         <text x="26" y="30" fill="var(--color-ink)" fillOpacity="0.4" fontSize="11" fontFamily="var(--font-geist-mono), monospace" style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>Molecular complexity ↑</text>
 
@@ -423,7 +423,7 @@ function ComplexityLadder() {
         <line x1="30" y1={waterY} x2={W - 30} y2={waterY} stroke="var(--color-ink)" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="6 5" />
         <rect x="196" y={waterY - 15} width="328" height="30" rx="15" fill="var(--surface)" stroke="var(--color-ink)" strokeOpacity="0.18" />
         <text x="360" y={waterY} textAnchor="middle" dominantBaseline="central" fill="var(--color-ink)" fillOpacity="0.7" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-          ≈ 50-aa SPPS ceiling — where /available stops
+          ≈ 50-aa SPPS ceiling — where routine synthesis stops
         </text>
 
         {/* side annotations */}

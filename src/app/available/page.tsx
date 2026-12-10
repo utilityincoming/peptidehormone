@@ -8,10 +8,21 @@ import { getHormone } from "@/lib/hormones";
 import { getFamily } from "@/lib/families";
 import { NOTED_SLUGS, supplierNote } from "@/lib/supplier-notes";
 import { LOT_CHECKS } from "@/lib/lot-checks";
+import { NO_AFFILIATE } from "@/lib/trust";
 
 // The research-use status index: catalog molecules that circulate mainly as
 // research-use material, each with its evidence/regulatory status line and what
-// a lot report would have to show. It lists no suppliers and links to none.
+// a lot report would have to show. It lists no suppliers and links to none, and
+// ends on how to find and question a supplier without a link from us.
+
+// Questions a supplier should be able to answer, in the order the COA guide reads
+// a certificate: lot, laboratory, content, then what the certificate leaves out.
+const SUPPLIER_QUESTIONS = [
+  "Is this certificate for the lot in my hand, and does its lot number match the vial?",
+  "Which independent laboratory ran the HPLC and mass spectrometry, and will it confirm the report?",
+  "How much peptide is in each vial, as distinct from the HPLC purity figure?",
+  "Was this lot tested for sterility and endotoxin, and where are those results?",
+];
 
 const TITLE = "Research-use status of catalog peptides";
 const DESCRIPTION =
@@ -23,6 +34,7 @@ export default function AvailablePage() {
   const items = NOTED_SLUGS.map((slug) => getHormone(slug))
     .filter((h): h is NonNullable<typeof h> => Boolean(h?.availability))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const thin = items.filter((h) => h.evidence === "Preclinical" || h.evidence === "Limited").length;
 
   return (
     <>
@@ -44,9 +56,8 @@ export default function AvailablePage() {
           <Container className="page-intro">
             <h1 className="page-title">Research-use status</h1>
             <p className="page-summary">
-              {items.length} molecules in this catalog circulate mainly as research-use material.
-              Each entry gives the evidence and regulatory standing in one line and what a lot
-              report would have to show. This page names no suppliers and links to none.
+              {items.length} catalog molecules circulate mainly as research-use material, and {thin} of
+              them rest on preclinical or limited evidence alone.
             </p>
           </Container>
         </section>
@@ -90,7 +101,12 @@ export default function AvailablePage() {
         </section>
 
         <Container className="py-14 md:py-18">
-          <h2 className="sr-only">Molecules by name</h2>
+          <h2 className="font-display text-2xl font-semibold">Status and lot check, molecule by molecule</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/55">
+            The line under each name gives its evidence and regulatory standing; the second, where
+            there is one, says what its lot report should show.
+          </p>
+          <div className="mt-6" />
           <div className="grid gap-px overflow-hidden reference-card bg-ink/10">
             {items.map((h) => {
               const fam = getFamily(h.family);
@@ -112,21 +128,53 @@ export default function AvailablePage() {
                     <span className="text-ink/30"> · </span>
                     {h.availability}
                   </p>
-                  {note && <p className="mt-2 text-sm leading-6 text-ink/65">{note.check}</p>}
+                  {note?.check && <p className="mt-2 text-sm leading-6 text-ink/65">{note.check}</p>}
                 </div>
               );
             })}
           </div>
           <p className="mt-6 text-xs leading-5 text-ink/40">
             Not medical advice or an endorsement to obtain or use any compound. Regulatory status
-            varies by jurisdiction. Each monograph carries the evidence and references behind its
-            status line.{" "}
-            <Link href="/methodology" className="underline decoration-ink/20 underline-offset-2 hover:text-ink/60">
-              Methodology and independence
-            </Link>
-            .
+            varies by jurisdiction.
           </p>
         </Container>
+
+        <section aria-labelledby="without-a-link" className="border-t border-ink/[0.06]">
+          <Container className="py-12 md:py-14">
+            <h2 id="without-a-link" className="font-display text-2xl font-semibold">Finding a supplier without a link from us</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/65">{NO_AFFILIATE}</p>
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="font-display text-base font-semibold">Search terms that surface a certificate</h3>
+                <p className="mt-2 text-sm leading-6 text-ink/65">
+                  Search the molecule name with &ldquo;certificate of analysis&rdquo; and &ldquo;lot&rdquo;,
+                  then repeat with each alternate name and with the sequence. Sellers that publish
+                  lot-level certificates come up this way; sellers that publish only a product page
+                  do not.
+                </p>
+                <p className="mt-3 font-mono text-xs leading-6 text-ink/60">
+                  &ldquo;Epitalon&rdquo; &ldquo;certificate of analysis&rdquo; lot
+                  <br />
+                  &ldquo;Epithalon&rdquo; COA lot
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-base font-semibold">Four questions to put to a supplier</h3>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-ink/65">
+                  {SUPPLIER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}
+                </ol>
+              </div>
+            </div>
+            <p className="mt-8 max-w-2xl text-sm leading-6 text-ink/65">
+              For the literature behind any molecule here, the research agent answers from PubMed,
+              ClinicalTrials.gov, UniProt and PubChem, with linked citations.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+              <Link href="/research" className="text-accent hover:underline">Ask the research agent →</Link>
+              <Link href="/research/pass" className="text-accent hover:underline">A Research Pass gives a year of unlimited questions →</Link>
+            </div>
+          </Container>
+        </section>
       </main>
       <SiteFooter />
     </>

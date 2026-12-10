@@ -1,3 +1,4 @@
+import { NO_AFFILIATE } from "@/lib/trust";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -212,11 +213,11 @@ export default function Article() {
                   ],
                   [
                     "Absence claims nothing",
-                    "not being listed means \"not currently stocked to the standard,\" never \"inferior.\" The layer only ever makes a positive statement, so it can't be used to bury a rival",
+                    "not being listed says nothing against a molecule. The index only ever makes a positive statement, so it can't be used to bury a rival",
                   ],
                   [
                     "No commercial layer",
-                    "the site carries no affiliate links, referral codes, or supplier links. No mechanism, fact, or evidence grade can be bent by who's selling what",
+                    `${NO_AFFILIATE} No mechanism, fact, or evidence grade can be bent by who's selling what`,
                   ],
                 ]}
               />
@@ -279,8 +280,7 @@ export default function Article() {
             </div>
 
             <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on peptide availability. This site carries no affiliate or
-              supplier links. Not
+              Educational reference on peptide availability. Not
               medical advice and not an endorsement to obtain or use any compound — regulatory
               status varies by jurisdiction and by whether a compound is handled as an approved
               drug or a research reagent.
