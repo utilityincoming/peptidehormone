@@ -5,7 +5,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -33,7 +33,7 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const metadata: Metadata = insightMetadata(insight, "Cataloged vs. reachable: which research peptides you can actually source");
+export const metadata: Metadata = insightMetadata(insight, "Cataloged vs Reachable: Which Research Peptides You Can Source");
 
 export default function Article() {
   return (
@@ -264,6 +264,7 @@ export default function Article() {
             </section>
 
             {/* Cross-links */}
+            <AlsoOn essay="what-you-can-actually-get" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

@@ -3,7 +3,7 @@ import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -11,7 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("how-to-read-a-peptide-coa")!;
 
-export const metadata: Metadata = insightMetadata(insight, "How to Read a Peptide COA: HPLC Purity, Mass Spec, Net Peptide Content & Endotoxin — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "How to Read a Peptide COA: Purity, Mass, Content, Endotoxin");
 
 // External primary sources — named inline so each claim stays checkable.
 const REF = {
@@ -390,6 +390,7 @@ export default function Article() {
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <AlsoOn essay="how-to-read-a-peptide-coa" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

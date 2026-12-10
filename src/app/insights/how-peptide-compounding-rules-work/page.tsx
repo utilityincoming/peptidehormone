@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -12,7 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("how-peptide-compounding-rules-work")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Peptide Compounding Rules Explained: 503A, 503B, Category 2 and the Shortage List · Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "Peptide Compounding Rules: 503A, 503B, Category 2, Shortages");
 
 // Primary sources: the statute and FDA's own pages, named inline.
 const REF = {
@@ -387,6 +387,7 @@ export default function Article() {
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <AlsoOn essay="how-peptide-compounding-rules-work" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

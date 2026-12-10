@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -226,6 +226,7 @@ export default function Article() {
               </dl>
             </section>
 
+            <AlsoOn essay="the-week-is-not-flat" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

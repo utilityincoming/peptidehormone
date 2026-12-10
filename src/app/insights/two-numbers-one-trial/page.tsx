@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, FaqSection } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -12,7 +12,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("two-numbers-one-trial")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Why Weight-Loss Trials Report Two Numbers: Treatment-Policy vs Efficacy Estimand Explained · Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "Why Weight-Loss Trials Report Two Numbers: Estimands Explained");
 
 // Primary sources, named inline so each pair of figures stays checkable.
 const REF = {
@@ -309,6 +309,7 @@ export default function Article() {
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <AlsoOn essay="two-numbers-one-trial" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

@@ -4,7 +4,7 @@ import { TierBadge } from "@/components/evidence";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, CrossLink, StatusNote, Term, FaqSection } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, StatusNote, Term, FaqSection, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -13,7 +13,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-triple-agonist")!;
 
-export const metadata: Metadata = insightMetadata(insight, "What Is Retatrutide? The Triple Agonist (GLP-1, GIP, Glucagon) and the Glucagon Paradox — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "What Is Retatrutide? The GLP-1, GIP and Glucagon Triple Agonist");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
@@ -351,6 +351,7 @@ export default function Article() {
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <AlsoOn essay="the-triple-agonist" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

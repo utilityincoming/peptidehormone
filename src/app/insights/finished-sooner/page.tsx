@@ -3,7 +3,7 @@ import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -11,7 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("finished-sooner")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Cagrilintide Experience: What Amylin Feels Like, and What It Is Not");
+export const metadata: Metadata = insightMetadata(insight, "Cagrilintide: What Amylin Feels Like, and What It Is Not");
 
 const REF = {
   phase2: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
@@ -299,6 +299,7 @@ export default function Article() {
               </dl>
             </section>
 
+            <AlsoOn essay="finished-sooner" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

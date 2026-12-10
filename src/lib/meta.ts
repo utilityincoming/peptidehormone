@@ -76,11 +76,14 @@ const BRAND_SUFFIX = " · Peptide Hormone";
 /** Longest <title> we aim for; Google shows roughly 60–65 characters. */
 const MAX_TITLE = 65;
 
-export function pageMetadata({ path, title, description, image = "/opengraph-image", article = false, robots }: {
+export function pageMetadata({ path, title, description, image = "/opengraph-image", article = false, robots, cardTitle }: {
   path: string; title: string; description: string; image?: string;
   article?: boolean; robots?: Metadata["robots"];
+  /** Title for OG/Twitter cards when it differs from the <title> tag: the
+   *  editorial title a reader sees as the H1 and the index label. */
+  cardTitle?: string;
 }): Metadata {
-  const card = { title, description, images: [image] };
+  const card = { title: cardTitle ?? title, description, images: [image] };
   // The layout template appends " · Peptide Hormone". When that would push the
   // <title> past what a result shows, emit the page title alone so the topic,
   // not the brand, survives Google's truncation.
@@ -98,7 +101,7 @@ export function insightMetadata(insight: Insight, title: string): Metadata {
   // length without describing the page.
   title = title.replace(/\s+[—·|-]\s+Reference Guide$/, "");
   return pageMetadata({
-    path, title, article: true, image: `${path}/opengraph-image`,
+    path, title, cardTitle: insight.title, article: true, image: `${path}/opengraph-image`,
     description: clampWords(insight.dek, MAX),
   });
 }

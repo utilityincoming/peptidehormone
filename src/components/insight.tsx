@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { statusNote } from "@/lib/status-note";
+import { alsoOnFor } from "@/lib/insights";
+import { getHormone } from "@/lib/hormones";
 
 // Shared presentational components for /insights long-form articles.
 
@@ -72,6 +74,34 @@ export function CrossLink({ href, label }: { href: string; label: string }) {
         <span>{label}</span>
       </Link>
     </li>
+  );
+}
+
+/**
+ * "Also on X": in a molecule's primary essay, the molecule's other essays.
+ * Renders nothing in essays that are primary for no molecule.
+ */
+export function AlsoOn({ essay }: { essay: string }) {
+  const groups = alsoOnFor(essay);
+  if (!groups.length) return null;
+  const names = (slugs: string[]) => {
+    const n = slugs.map((s) => getHormone(s)?.name ?? s);
+    return n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`;
+  };
+  return (
+    <aside className="mb-6 text-sm leading-6 text-secondary" aria-label="Other essays on this molecule">
+      {groups.map((g) => (
+        <p key={g.molecules.join()} className="mt-2">
+          <span className="font-semibold text-ink/75">Also on {names(g.molecules)}:</span>{" "}
+          {g.essays.map((i, k) => (
+            <span key={i.slug}>
+              {k > 0 && " · "}
+              <Link href={`/insights/${i.slug}`} className="underline underline-offset-2 hover:text-accent">{i.title}</Link>
+            </span>
+          ))}
+        </p>
+      ))}
+    </aside>
   );
 }
 

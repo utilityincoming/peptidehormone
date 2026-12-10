@@ -3,7 +3,7 @@ import { EssayAnchor } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, CrossLink, StatusNote } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, StatusNote, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -11,7 +11,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("glp-3-bull-case")!;
 
-export const metadata: Metadata = insightMetadata(insight, "The GLP-3 Bull Case: What Retatrutide's Phase 3 Trials Actually Support — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "The GLP-3 Bull Case: What Retatrutide's Phase 3 Supports");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
@@ -376,6 +376,7 @@ export default function Article() {
             </section>
 
             {/* Cross-links */}
+            <AlsoOn essay="glp-3-bull-case" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
