@@ -61,7 +61,7 @@ export default function Article() {
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/muscle-tgfb" className="text-accent-purple hover:text-ink">
-                Muscle &amp; TGF-&beta;
+                Muscle &amp; TGF-β signaling
               </Link>
             </nav>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
@@ -210,7 +210,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="How apitegromab finally moved function">
+            <Section title="Apitegromab finally moved function">
               <P>
                 In 2026 a drug on this exact pathway cleared the bar that had stood for
                 fifteen years. <Em>Apitegromab</Em>, from Scholar Rock, is the sharpened

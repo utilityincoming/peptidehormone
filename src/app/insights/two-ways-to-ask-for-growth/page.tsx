@@ -266,7 +266,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What the evidence actually supports">
+            <Section title="The evidence, weighed">
               <P>
                 Here the page turns sceptical. Everything above is real mechanism; the
                 question is what it buys in a person. The honest pattern across the

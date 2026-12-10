@@ -48,7 +48,7 @@ export default function Article() {
         <Container className="relative max-w-3xl py-16 md:py-20">
           <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-ink/45">
             <Link href="/insights" className="hover:text-ink">Insights</Link><span aria-hidden>/</span>
-            <Link href="/families/mitochondrial" className="text-accent-blue hover:text-ink">Mitochondrial biology · adjacent mechanisms</Link>
+            <Link href="/families/mitochondrial" className="text-accent-blue hover:text-ink">Mitochondrial-derived peptides</Link>
           </nav>
           <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">{insight.title}</h1>
             <EssayAnchor post={insight} />

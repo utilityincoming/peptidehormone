@@ -344,7 +344,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What the hormone is telling us">
+            <Section title="The message in a falling level">
               <P>
                 Adiponectin is one of the best-studied hormones never to become a drug.
                 Its story is a useful counterweight to the rest of this catalog, where

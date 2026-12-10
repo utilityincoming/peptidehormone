@@ -123,7 +123,7 @@ export default function CheckoutForm() {
           <p className="mt-1 text-ink/65">
             Your Research Pass code is on its way to the email you entered. It usually arrives within a
             minute; check spam if you don&rsquo;t see it, then enter it on the{" "}
-            <a href="/research" className="underline">research page</a>.
+            <a href="/research" className="underline">research agent</a>.
           </p>
         </div>
       )}

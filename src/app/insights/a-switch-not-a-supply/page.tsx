@@ -98,7 +98,7 @@ export default function Article() {
               <ProgramCurve />
             </Section>
 
-            <Section title="Why continuous dosing pins the program open">
+            <Section title="Continuous dosing pins the program open">
               <P>
                 Dose GHK-Cu every day, indefinitely, and the switch is never released. The tissue
                 is held in a standing build-and-remodel state: MMP turnover that keeps churning,

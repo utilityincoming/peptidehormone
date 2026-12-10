@@ -35,7 +35,7 @@ export default function Article() {
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/muscle-tgfb" className="text-accent-purple hover:text-ink">
-                Muscle &amp; TGF-&beta;
+                Muscle &amp; TGF-β signaling
               </Link>
             </nav>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">

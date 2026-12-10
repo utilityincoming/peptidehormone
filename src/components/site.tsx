@@ -41,7 +41,7 @@ const PRIMARY_LINKS = [
   { href: "/catalog", label: "Catalog" },
   { href: "/families", label: "Families" },
   { href: "/insights", label: "Insights" },
-  { href: "/compare", label: "Compare" },
+  { href: "/compare", label: "Comparisons" },
   { href: "/tools", label: "Tools" },
 ];
 
@@ -84,14 +84,13 @@ export function SiteFooter() {
         </div>
         <div className="flex gap-14 text-sm">
           <div>
-            <p className="font-medium text-muted">Families</p>
+            <p className="font-medium text-muted"><Link href="/families" className="hover:text-ink">Families</Link></p>
             <ul className="mt-3 space-y-2 text-secondary">
               {FAMILIES.slice(0, 3).map((f) => (
                 <li key={f.slug}>
                   <Link href={`/families/${f.slug}`} className="hover:text-ink">{f.name}</Link>
                 </li>
               ))}
-              <li><Link href="/families" className="hover:text-ink">All {FAMILIES.length} families</Link></li>
             </ul>
           </div>
           <div>
@@ -100,8 +99,8 @@ export function SiteFooter() {
               <li><Link href="/research" className="hover:text-ink">Research agent</Link></li>
               <li><Link href="/catalog" className="hover:text-ink">Catalog</Link></li>
               <li><Link href="/insights" className="hover:text-ink">Insights</Link></li>
-              <li><Link href="/compare" className="hover:text-ink">Compare</Link></li>
-              <li><Link href="/tools" className="hover:text-ink">Tools &amp; calculators</Link></li>
+              <li><Link href="/compare" className="hover:text-ink">Comparisons</Link></li>
+              <li><Link href="/tools" className="hover:text-ink">Tools</Link></li>
               <li><Link href="/glossary" className="hover:text-ink">Glossary</Link></li>
               <li><Link href="/available" className="hover:text-ink">Research-use status</Link></li>
               <li><Link href="/methodology" className="hover:text-ink">Methodology</Link></li>

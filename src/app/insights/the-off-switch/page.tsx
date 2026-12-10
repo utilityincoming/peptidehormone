@@ -182,7 +182,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Pasireotide: broader is not simply better">
+            <Section title="Pasireotide is broader, not simply better">
               <P>
                 If narrowing to SSTR2 made the analogs useful, the obvious next idea is to
                 cover more subtypes — and{" "}

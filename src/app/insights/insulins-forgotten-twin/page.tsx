@@ -204,7 +204,7 @@ export default function Article() {
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/hormones/amylin" label="Amylin — the catalog entry" />
                 <CrossLink href="/hormones/insulin" label="Insulin — the twin that got famous" />
-                <CrossLink href="/insights/is-there-a-glp-4" label="Is there a GLP-4?" />
+                <CrossLink href="/insights/is-there-a-glp-4" label="There is no GLP-4" />
                 <CrossLink href="/insights/the-triple-agonist" label="What is retatrutide? The triple agonist" />
                 <CrossLink href="/insights/insulin-to-the-peptide-boom" label="From insulin to the peptide boom" />
                 <CrossLink href="/insights/the-note-without-the-incretin" label="The note without the incretin — amylin analogs" />

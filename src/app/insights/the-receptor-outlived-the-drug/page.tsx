@@ -217,7 +217,7 @@ export default function Article() {
               />
             </Section>
 
-            <Section title="What the arc actually shows">
+            <Section title="The arc, read whole">
               <P>
                 It is tempting to file calcitonin under &ldquo;failed drug&rdquo; and move on.
                 That misreads it. The hormone is real, its receptor biology is real, and its

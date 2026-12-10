@@ -198,7 +198,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="How a reference publishes this without becoming a store">
+            <Section title="Publishing this without becoming a store">
               <P>
                 The obvious objection: the moment a reference tells you where to buy, hasn&rsquo;t
                 it stopped being a reference? It has, which is why this one does not. Status can be

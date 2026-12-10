@@ -49,7 +49,7 @@ test("navigate from a family to an essay and a comparison", async ({ page }, inf
   const menu = header.getByRole("button", { name: "Open menu" });
   if (await menu.isVisible()) await menu.click();
   await expect(header.getByRole("link", { name: "Catalog", exact: true })).toHaveCount(1);
-  await header.getByRole("link", { name: "Compare", exact: true }).click();
+  await header.getByRole("link", { name: "Comparisons", exact: true }).click();
   await page.locator('main a[href="/compare/bpc-157-vs-tb-500"]').click();
   await expect(page).toHaveURL(/\/compare\/bpc-157-vs-tb-500$/);
   await checkSearch(page, "Meta+k");

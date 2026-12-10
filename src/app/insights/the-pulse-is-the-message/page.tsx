@@ -201,7 +201,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The gate above the pulse: kisspeptin">
+            <Section title="Kisspeptin, the gate above the pulse">
               <P>
                 For all its elegance, the pulse generator raised a harder question:
                 what sets the beat? The answer arrived through a genetics puzzle.

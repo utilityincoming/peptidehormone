@@ -258,7 +258,7 @@ export default function Article() {
                 sends for free that a single-agonist drug leaves out (see also{" "}
                 <Link href="/insights/the-triple-agonist" className={LINK}>the triple agonist</Link>{" "}
                 and{" "}
-                <Link href="/insights/is-there-a-glp-4" className={LINK}>is there a GLP-4?</Link>
+                <Link href="/insights/is-there-a-glp-4" className={LINK}>why there is no GLP-4</Link>
                 ).
               </P>
               <P>

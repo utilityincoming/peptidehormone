@@ -206,7 +206,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="What changes when it is stacked">
+            <Section title="The stacked version">
               <P>
                 The life-changing part, beyond GLP-1, is real, and it is narrower than the
                 marketing sentence. On top of semaglutide, cagrilintide is a second independent

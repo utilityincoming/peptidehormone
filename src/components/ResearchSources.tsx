@@ -23,13 +23,13 @@ export function ResearchSources({ name }: { name: string }) {
       </details>
       <div className="mt-5 flex flex-col gap-2 text-sm">
         <Link href="/available" className="text-accent hover:underline">
-          Research-use status of catalog peptides →
+          Research-use status →
         </Link>
         <Link href="/insights/how-to-read-a-peptide-coa" className="text-ink/60 hover:text-accent">
-          How to read a certificate of analysis
+          How to read a peptide COA: what the certificate can and can’t prove
         </Link>
         <Link href="/glossary#evidence-tier" className="text-ink/60 hover:text-accent">
-          What an evidence tier means
+          Evidence tier
         </Link>
       </div>
     </section>

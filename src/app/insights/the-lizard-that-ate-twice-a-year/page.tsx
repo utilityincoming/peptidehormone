@@ -256,7 +256,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What&rsquo;s settled, and what the lizard didn&rsquo;t answer">
+            <Section title="Settled questions, and the ones the lizard left">
               <P>
                 <Em>Settled:</Em> the incretin effect is real, GLP-1 receptor agonism
                 lowers glucose and body weight substantially, the glucose-dependence of

@@ -204,7 +204,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="The second act: a meal's own thermostat">
+            <Section title="A second act as a meal's own thermostat">
               <P>
                 Then, a century after its discovery, secretin did something the founding story
                 never predicted. A 2018 study reported that secretin released during a meal

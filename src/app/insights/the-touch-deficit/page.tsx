@@ -325,7 +325,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="The half with clinical evidence: bremelanotide">
+            <Section title="Bremelanotide, the half with clinical evidence">
               <P>
                 Intimacy has two halves, and they sit in different receptor systems.
                 Oxytocin is the attachment half. The drive half — desire and arousal —

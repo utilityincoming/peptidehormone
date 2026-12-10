@@ -332,7 +332,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="Why “it worked for them” survives the gel">
+            <Section title="The “it worked for them” problem">
               <P>
                 A blend can brick halfway, leave a fraction of intact monomer, and
                 still do something. That something gets reported as evidence that the

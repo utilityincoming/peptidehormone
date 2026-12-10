@@ -3,6 +3,7 @@ import Link from "next/link";
 import { statusNote } from "@/lib/status-note";
 import { alsoOnFor } from "@/lib/insights";
 import { getHormone } from "@/lib/hormones";
+import { splitLabel } from "@/lib/link-labels";
 
 // Shared presentational components for /insights long-form articles.
 
@@ -67,12 +68,18 @@ export function StatusNote({ of }: { of: string[] }) {
 }
 
 export function CrossLink({ href, label }: { href: string; label: string }) {
+  // The link text is the destination's one canonical label; whatever else the
+  // writer said about it stays on the line as plain text.
+  const { anchor, gloss } = splitLabel(href, label);
   return (
     <li>
-      <Link href={href} className="crosslink group flex items-start gap-2 py-3 text-ink/75 transition-colors hover:text-accent sm:py-0">
+      <div className="crosslink group flex items-start gap-2 py-3 text-ink/75 sm:py-0">
         <span className="mt-0.5 text-ink/30 transition-colors group-hover:text-accent" aria-hidden>→</span>
-        <span>{label}</span>
-      </Link>
+        <span>
+          <Link href={href} className="transition-colors hover:text-accent">{anchor}</Link>
+          {gloss && <span className="text-ink/55"> — {gloss}</span>}
+        </span>
+      </div>
     </li>
   );
 }
