@@ -134,7 +134,8 @@ test("insight cards keep their cover, summary, and keyboard affordance across br
   await page.goto("/insights");
   const card = page.locator(".insight-card").first();
   const title = card.getByRole("heading", { level: 2 });
-  await expect(card).toHaveAccessibleName(await title.innerText());
+  const link = card.getByRole("link");
+  await expect(link).toHaveAccessibleName(await title.innerText());
   const summary = title.locator("+ p");
   expect((await summary.innerText()).trim().split(/\s+/)).toHaveLength(22);
 
@@ -143,7 +144,7 @@ test("insight cards keep their cover, summary, and keyboard affordance across br
     expect(await card.evaluate(link => getComputedStyle(link.closest("ul")!).gridTemplateColumns.split(" ").length)).toBe(columns);
     await expect(summary).toBeVisible();
   }
-  await card.focus();
+  await link.focus();
   await expect(title).toHaveCSS("text-decoration-line", "underline");
   await expect(card.locator(".insight-cover")).toHaveCSS("transform", "none");
 });

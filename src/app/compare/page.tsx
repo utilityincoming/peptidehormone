@@ -117,7 +117,6 @@ export default function CompareIndex() {
                     <li key={it.path}>
                       <Link
                         href={it.path}
-                        aria-label={it.name}
                         className="group flex h-full items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3.5 py-3 transition-colors hover:border-accent hover:bg-panel"
                       >
                         <span className="grid min-w-0 flex-1 gap-0.5 text-sm leading-5">
