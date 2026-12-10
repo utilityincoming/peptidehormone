@@ -384,7 +384,7 @@ function KndyDiagram() {
 
   return (
     <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+      <EssayDiagram subject="KNDy · hypothalamic signaling" smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"

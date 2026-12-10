@@ -52,7 +52,7 @@ export default function AvailablePage() {
         })}
       />
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} className="availability-index flex-1 outline-none">
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="page-intro">
             <h1 className="page-title">Research-use status</h1>

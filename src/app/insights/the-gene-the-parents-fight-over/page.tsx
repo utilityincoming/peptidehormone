@@ -265,7 +265,7 @@ function TugOfWar() {
 
   return (
     <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+      <EssayDiagram subject="IGF-2 · fetal growth" smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"

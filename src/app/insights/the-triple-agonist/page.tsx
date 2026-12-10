@@ -1,3 +1,4 @@
+import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor } from "@/components/EssayAnchor";
 import { TierBadge } from "@/components/evidence";
@@ -444,6 +445,7 @@ function AgonismMatrix() {
   return (
     <figure className="diagram-frame diagram-matrix reference-card my-2 overflow-hidden bg-surface p-4">
       <p className="diagram-hint">Scroll across to read the full diagram.</p>
+      <InstrumentHeader label="Receptor matrix" reference="Incretin agonists" />
       <div className="diagram-window [--diagram-width:35rem]" role="region" aria-label="Receptor activation matrix" tabIndex={0}>
       <svg viewBox={`0 0 ${W} 220`} className="w-full" role="img" aria-label="Receptor activation of single, dual, and triple agonists">
         {/* receptor headers */}

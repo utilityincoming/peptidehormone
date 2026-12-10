@@ -1,3 +1,4 @@
+import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { Kicker } from "@/components/Kicker";
 import { halfLifeForLink, type Hormone } from "@/lib/hormones";
 
@@ -23,12 +24,14 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
         })}
       </svg>;
   if (single?.halfLifeMin) return <figure className="scientific-frame mt-4">
+      <InstrumentHeader label="Elimination model" reference={`Time (${time.unit}) · remaining (%)`} />
     <h3 className="font-display text-lg font-semibold">Single-dose elimination</h3>
     <p className="figure-note mb-4">Modeled fraction remaining · linear time and percentage axes</p>
     <ProfileWashout minutes={single.halfLifeMin} unit={time.unit}>{plot}</ProfileWashout>
     <figcaption className="figure-caption">The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</figcaption>
   </figure>;
   return <figure className="scientific-frame my-6">
+      <InstrumentHeader label="Elimination model" reference={`Time (${time.unit}) · remaining (%)`} />
     <Kicker>Half-life model</Kicker>
     <h2 className="font-display text-xl font-semibold">Single-dose washout</h2>
     <figcaption className="figure-note mt-1">Fraction remaining from equal starting amounts, using the catalog’s representative half-lives.</figcaption>

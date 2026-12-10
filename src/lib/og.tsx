@@ -1,3 +1,4 @@
+import mark from "@/assets/brand.json";
 import type { ReactElement } from "react";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -12,14 +13,14 @@ export const OG_CONTENT_TYPE = "image/png";
 // Map a Tailwind accent class (from the families data) to its hex value.
 export function accentHex(cls?: string): string {
   const map: Record<string, string> = {
-    "text-accent": "#34566A",
+    "text-accent": "#20584B",
     "text-accent-teal": "#2F6B52",
     "text-accent-blue": "#2C5F86",
     "text-accent-amber": "#865C27",
     "text-accent-purple": "#605A79",
     "text-accent-rose": "#885768",
   };
-  return (cls && map[cls]) || "#34566A";
+  return (cls && map[cls]) || "#20584B";
 }
 
 // The site's display face, bundled (latin subset, OFL — see src/assets/fonts)
@@ -33,26 +34,27 @@ let fontCache: Promise<
 
 export function ogFonts() {
   fontCache ??= Promise.all(
-    ([400, 600] as const).map(async (weight) => ({
+    [...([400, 600] as const).map(async (weight) => ({
       name: "Space Grotesk",
       data: await readFile(join(FONT_DIR, `space-grotesk-latin-${weight}-normal.woff`)),
       weight,
       style: "normal" as const,
-    })),
+    })), readFile(join(FONT_DIR, "scientific-symbols.woff")).then(data => ({
+      name: "Scientific Symbols", data, weight: 400 as const, style: "normal" as const,
+    }))],
   );
   return fontCache;
 }
 
-// The house tri-residue brand mark, matching the site header, as an inline SVG
-// data URI so Satori can rasterize it (it can't render raw <svg> children).
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#34566A" stroke-width="1.6" stroke-linecap="round"><path d="M6.7 10.4 10.3 13.6M13.7 13.6 17.3 8.4"/><circle cx="5" cy="9" r="2.4" fill="#34566A"/><circle cx="12" cy="15" r="2.4" fill="#34566A" opacity="0.72"/><circle cx="19" cy="7" r="2.4" fill="#34566A" opacity="0.5"/></svg>`;
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="${mark.field}"/><path d="${mark.backbone} ${mark.pocket}" fill="none" stroke="${mark.signal}" stroke-width="2.8" stroke-linejoin="round"/><path d="${mark.junction}" fill="${mark.signal}"/></svg>`;
+const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#c9d5cc"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
 const MARK_URI = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
 
 export function ogImage({
   eyebrow,
   title,
   subtitle,
-  accent = "#34566A",
+  accent = "#20584B",
   art,
 }: {
   eyebrow: string;
@@ -71,19 +73,20 @@ export function ogImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px",
-        backgroundColor: "#F8FAFC",
-        borderTop: `12px solid ${accent}`,
+        backgroundColor: "#F4F6EF",
+        borderLeft: `8px solid ${accent}`,
         color: "#182B37",
-        fontFamily: "Space Grotesk, sans-serif",
+        fontFamily: "Space Grotesk, Scientific Symbols, sans-serif",
       }}
     >
-      {/* Wordmark */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img alt="" src={`data:image/svg+xml,${encodeURIComponent(grid)}`} width={1200} height={630} style={{position:"absolute", top:0, left:0}} />
       <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img width={44} height={44} src={MARK_URI} alt="" />
         <div style={{ display: "flex", fontSize: 30, fontWeight: 600, letterSpacing: "-0.02em" }}>
           <span>Peptide</span>
-          <span style={{ color: "#586775" }}>Hormone</span>
+          <span style={{ color: "#486458", marginLeft: 7 }}>Hormone</span>
         </div>
       </div>
 
@@ -104,7 +107,7 @@ export function ogImage({
         <div
           style={{
             display: "flex",
-            fontSize: 70,
+            fontSize: title.length > 60 ? 52 : 66,
             fontWeight: 600,
             lineHeight: 1.05,
             letterSpacing: "-0.03em",

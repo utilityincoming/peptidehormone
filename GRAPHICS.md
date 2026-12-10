@@ -2,6 +2,16 @@
 
 The audit used main at d575760. The registries contain 80 molecules, 87 essays and 12 families.
 
+## Current identity and rendering paths
+
+| Surface | Source |
+| --- | --- |
+| Shell and typography | Next.js App Router uses `src/app/layout.tsx` for fonts and metadata. Route templates compose `SiteHeader`, `SiteFooter` and `Wordmark` from `src/components/site.tsx`. Tailwind v4 reads light and dark tokens from `src/app/globals.css`. The homepage uses `src/app/home.module.css`. |
+| Mark and icons | The inline SVG, social renderer and icon generator read the backbone and pocket paths from `src/assets/brand.json`. Run `node scripts/build-brand.mjs` after changing them to regenerate the public mark, favicon, Apple icon and PNGs. |
+| Social cards | Route-level `opengraph-image.tsx` files call `src/lib/og.tsx`. The renderer uses bundled Space Grotesk and a DejaVu Sans subset for Greek letters, arrows and mathematical symbols. |
+| Catalog, monographs and families | `CatalogBrowser` and the `hormones/[slug]` and `families/[slug]` templates read the hormone and family registries. `FamilyGlyph` supplies the twelve emblems. Evidence and regulatory presentation share hue tokens while retaining their respective registry labels. |
+| Essays, comparisons and tools | The insights registry feeds the index. Authored essay pages use shared prose and diagram components. The `compare/[pair]` template and tool components consume catalog and comparison data. `InstrumentHeader` identifies structural plates, pathway figures and pharmacokinetic charts. Figure-specific captions and legends carry the scientific qualifications. |
+
 ## Rendering inventory before the changes
 
 | Surface | Implementation and bindings | Finding |

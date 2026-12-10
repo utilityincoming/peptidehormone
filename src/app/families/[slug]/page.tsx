@@ -240,7 +240,7 @@ export default async function FamilyHub({
                 </p>
                 <div className="mt-5 grid gap-px overflow-hidden reference-card bg-ink/10 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
                   {analogs.map((a) => (
-                    <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-surface p-5 transition-colors hover:bg-panel">
+                    <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-raised p-5 transition-colors hover:bg-inset focus-visible:bg-inset">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-display text-base font-semibold">{a.name}</span>
                         <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(a.evidence ?? "Established")}`}>{a.evidence ?? "Established"}</span>
