@@ -6,7 +6,7 @@
 import { HORMONES, getHormone } from "@/lib/hormones";
 import { FAMILIES } from "@/lib/families";
 import { INSIGHTS } from "@/lib/insights";
-import { sourcedSlugs } from "@/lib/affiliate";
+import { NOTED_SLUGS } from "@/lib/supplier-notes";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 
 export const dynamic = "force-static";
@@ -41,10 +41,9 @@ export function GET() {
     out.push(`- [${i.title}](${SITE}/insights/${i.slug}): ${firstSentence(i.dek)}`);
   }
 
-  // Availability — cataloged is not the same as reachable, and which molecules are
-  // actually obtainable is the one fact a reference can publish that a sequence
-  // database cannot. Generated from the same gate the pages use, so it never drifts.
-  const sourced = sourcedSlugs()
+  // Research-use status — generated from the same list /available renders. The
+  // site names no suppliers, so this section carries no commercial links.
+  const sourced = NOTED_SLUGS
     .map((slug) => getHormone(slug))
     .filter((h): h is NonNullable<typeof h> => Boolean(h))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -52,12 +51,12 @@ export function GET() {
   if (sourced.length) {
     out.push(
       "",
-      "## Availability",
-      `- [What the network sources](${SITE}/available): the molecules in this catalog you can reach at research grade, sourced through the American Peptide network via AminoClub, with Peptira linked more quietly, research-use-only. Availability is disclosed data, not a storefront — the site sells nothing. Per-vendor pages at /available/aminoclub and /available/peptira list what each carries, with product links and the reader code where one exists.`,
+      "## Research-use status",
+      `- [Research-use status of catalog peptides](${SITE}/available): evidence and regulatory status for catalog molecules that circulate mainly as research-use material, with what a lot report would have to show. The site names no suppliers, carries no affiliate links, and sells no peptides.`,
     );
     for (const h of sourced) {
       const name = h.abbr ? `${h.name} (${h.abbr})` : h.name;
-      out.push(`- [${name}](${SITE}/hormones/${h.slug}): sourced through the network.`);
+      out.push(`- [${name}](${SITE}/hormones/${h.slug}): ${h.availability ?? "research-use status on the monograph."}`);
     }
   }
 

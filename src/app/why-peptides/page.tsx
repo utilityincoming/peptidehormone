@@ -113,13 +113,13 @@ export default function WhyPeptides() {
                 rodent. Downgrading a claim is free here; upgrading one requires a source.
               </P>
               <P>
-                We host no storefront. Affiliate relationships are disclosed in full on{" "}
-                <Link href="/methodology" className={LINK}>the methodology page</Link> and
-                gated on data — the sourcing note appears only where a molecule is
-                genuinely stocked, never as a blanket pitch — because the incentive that
-                should shape a catalog is to be correct, not to sell. And because
-                cataloged is not the same as reachable, we publish{" "}
-                <Link href="/available" className={LINK}>what you can actually get</Link>{" "}
+                We host no storefront and carry no affiliate links, referral codes, or
+                sponsored placements; the{" "}
+                <Link href="/methodology" className={LINK}>methodology page</Link> sets out
+                how the reference is funded. The incentive that should shape a catalog is to
+                be correct, not to sell. And because cataloged is not the same as reachable,
+                we publish the{" "}
+                <Link href="/available" className={LINK}>research-use status of catalog peptides</Link>{" "}
                 as data rather than pretending the question does not exist.
               </P>
             </Section>

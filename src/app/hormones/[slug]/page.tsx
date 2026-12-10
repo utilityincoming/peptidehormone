@@ -32,7 +32,6 @@ import { supplierNote } from "@/lib/supplier-notes";
 import { ResearchSources } from "@/components/ResearchSources";
 import { GlossaryTip } from "@/components/GlossaryTip";
 import { relatedMolecules } from "@/lib/related";
-import { SOURCED_SLUGS } from "@/lib/affiliate";
 
 const essayLinkLabels: Readonly<Record<string, string>> = {
   "when-the-drug-works-too-well": "Stopping Ozempic and the return of appetite",
@@ -645,7 +644,7 @@ export default async function HormonePage({
               literature and may simplify active areas of research.
             </p>
             {note ? <div className="source-utility"><SupplierBlock note={note} endogenous={h.type === "endogenous"} /></div>
-              : <ResearchSources slug={h.slug} name={h.abbr ?? h.name} listed={SOURCED_SLUGS.has(h.slug)} />}
+              : <ResearchSources name={h.abbr ?? h.name} />}
           </aside>
         </Container>
       </main>

@@ -226,7 +226,7 @@ export function familyLd(family: Family, members: Hormone[]): Node {
   const crumbs = breadcrumbLd(
     [
       { name: "Home", path: "/" },
-      { name: "Families", path: "/#families" },
+      { name: "Families", path: "/families" },
       { name: family.name, path: `/families/${family.slug}` },
     ],
     `${url}#breadcrumb`,

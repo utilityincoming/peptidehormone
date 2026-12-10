@@ -27,8 +27,6 @@ export interface Family {
   notes: string[];
   /** Seed questions to hand the research agent. */
   questions: string[];
-  /** Optional cross-site link to a sister property in our network. */
-  seeAlso?: { href: string; label: string; note: string };
 }
 
 export const FAMILIES: Family[] = [

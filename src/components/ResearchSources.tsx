@@ -1,24 +1,19 @@
 import Link from "next/link";
+import { LOT_CHECKS } from "@/lib/lot-checks";
 
-const CRITERIA = [
-  { title: "Lot-specific COA", body: "A certificate that names the lot in hand, not a generic spec sheet." },
-  { title: "Identity tests", body: "Third-party HPLC plus mass spectrometry, read against the claimed sequence." },
-  { title: "Research-use framing", body: "Labeled for research, not as a drug, a supplement, or a personal protocol." },
-];
-
-/** Editorial handoff. Stays on this site. Vendor buttons live only on /available. */
-export function ResearchSources({ slug, name, listed }: { slug: string; name: string; listed: boolean }) {
+/** Editorial handoff for monographs without a lot-check note. Stays on this site:
+ *  the reference names no suppliers and links to none. */
+export function ResearchSources({ name }: { name: string }) {
   return (
-    <section className="source-utility">
-      <h2 className="font-display text-base font-semibold">Where {name} is reachable</h2>
+    <section aria-labelledby="checking-a-sample" className="source-utility">
+      <h2 id="checking-a-sample" className="font-display text-base font-semibold">Checking a research sample</h2>
       <p className="mt-3 text-sm leading-6 text-ink/60">
-        {listed
-          ? `${name} appears on this site’s availability index. The index is a list of research-use sources the editors track, not a store and not a recommendation to use the molecule.`
-          : `${name} is not on the availability index. That is a sourcing note, not a judgment of the biology.`}
+        This reference names no suppliers of {name}. If a research-use sample is in question, these
+        are the checks its identity depends on.
       </p>
-      <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-secondary">Supplier listing criteria</summary>
+      <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-secondary">What a lot report should show</summary>
       <ul className="mt-3 space-y-2">
-        {CRITERIA.map((item) => (
+        {LOT_CHECKS.map((item) => (
           <li key={item.title}>
             <p className="text-sm font-medium text-ink">{item.title}</p>
             <p className="text-sm leading-6 text-ink/55">{item.body}</p>
@@ -27,8 +22,8 @@ export function ResearchSources({ slug, name, listed }: { slug: string; name: st
       </ul>
       </details>
       <div className="mt-5 flex flex-col gap-2 text-sm">
-        <Link href={listed ? `/available#${slug}` : "/available"} className="text-accent hover:underline">
-          {listed ? `Open ${name} on the availability index` : "Read the availability index"} →
+        <Link href="/available" className="text-accent hover:underline">
+          Research-use status of catalog peptides →
         </Link>
         <Link href="/insights/how-to-read-a-peptide-coa" className="text-ink/60 hover:text-accent">
           How to read a certificate of analysis

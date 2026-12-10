@@ -18,8 +18,7 @@
     "structure:build": "node scripts/build-structure-figure.mjs",
     "check:structure": "node scripts/build-structure-figure.mjs --check",
     "indexnow:ping": "node scripts/ping-indexnow.mjs",
-    "test:browser": "playwright test",
-    "check:supplier-reports": "playwright test --config tests/supplier-reports/playwright.config.ts"
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
