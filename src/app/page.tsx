@@ -175,10 +175,10 @@ export default function Home() {
             </div>
             <div className="lg:col-start-1 lg:row-start-3">
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
-                <Link href="/catalog" className="hover:underline">Browse all molecules <span aria-hidden>→</span></Link>
+                <Link href="/catalog" className="hover:underline">Catalog <span aria-hidden>→</span></Link>
                 <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
-                <Link href="/research" prefetch={false} className="underline underline-offset-2">Ask a research question</Link>
-                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Compare two molecules</Link>
+                <Link href="/research" prefetch={false} className="underline underline-offset-2">Research agent</Link>
+                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Analog comparison</Link>
               </div>
               <p className="mt-4 text-sm text-secondary">
                 New to the subject?{" "}
@@ -393,7 +393,7 @@ export default function Home() {
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                     {[
                       { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
-                      { href: "/insights/is-there-a-glp-4", label: "Is there a GLP-4?" },
+                      { href: "/insights/is-there-a-glp-4", label: "There is no GLP-4" },
                       ...(frontier.halfLifeMin
                         ? [
                             {

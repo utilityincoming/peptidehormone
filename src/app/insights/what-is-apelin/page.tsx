@@ -261,7 +261,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Where it comes from">
+            <Section title="Its sources in the body">
               <P>
                 Apelin is not a single-gland hormone. The precursor is expressed in
                 endothelium, cardiomyocytes, adipocytes, and the magnocellular

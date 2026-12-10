@@ -166,13 +166,12 @@ export default function AvailablePage() {
               </div>
             </div>
             <p className="mt-8 max-w-2xl text-sm leading-6 text-ink/65">
-              For the literature behind any molecule here, the research agent answers from PubMed,
-              ClinicalTrials.gov, UniProt and PubChem, with linked citations.
+              For the literature behind any molecule here, the{" "}
+              <Link href="/research" className="font-medium text-accent hover:underline">research agent</Link>{" "}
+              answers from PubMed, ClinicalTrials.gov, UniProt and PubChem, with linked citations. A{" "}
+              <Link href="/research/pass" className="font-medium text-accent hover:underline">Research Pass</Link>{" "}
+              gives a year of unlimited questions.
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-              <Link href="/research" className="text-accent hover:underline">Ask the research agent →</Link>
-              <Link href="/research/pass" className="text-accent hover:underline">A Research Pass gives a year of unlimited questions →</Link>
-            </div>
           </Container>
         </section>
       </main>

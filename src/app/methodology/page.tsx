@@ -95,7 +95,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section title="How we source">
+            <Section title="Sourcing">
               <P>
                 Every monograph&rsquo;s reference list was pulled live from{" "}
                 <a

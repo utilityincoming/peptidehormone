@@ -60,7 +60,7 @@ export default function Article() {
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/mitochondrial" className="text-accent-blue hover:text-ink">
-                Mitochondrial biology · targeted peptides
+                Mitochondrial-derived peptides
               </Link>
             </nav>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">

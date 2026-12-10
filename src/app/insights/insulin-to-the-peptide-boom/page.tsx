@@ -121,7 +121,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The pivot: from replacing hormones to engineering signals">
+            <Section title="From replacing hormones to engineering signals">
               <P>
                 Diabetes care kept advancing, and somewhere along the way the strategy
                 changed. The first century was about <Em>replacement</Em> — give back

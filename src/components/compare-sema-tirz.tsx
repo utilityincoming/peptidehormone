@@ -130,7 +130,7 @@ export function SemaTirzComparison() {
       </div>
 
       <div id="gip" className="scroll-mt-24">
-        <Section title="What the GIP receptor may add">
+        <Section title="The GIP receptor’s possible contribution">
           <P>
             If tirzepatide slows the stomach about as much as semaglutide, does its
             second receptor help the gut at all? There is a mechanistic reason it might.

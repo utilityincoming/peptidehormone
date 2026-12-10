@@ -211,7 +211,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What the evidence will and won&rsquo;t support">
+            <Section title="The evidence, and its limits">
               <P>
                 This is where the creed &mdash; bullish on the science, sceptical on the page
                 &mdash; has to earn its keep, because the biology is easy to fall for. The

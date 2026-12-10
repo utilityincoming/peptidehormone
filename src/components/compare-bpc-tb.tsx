@@ -53,7 +53,7 @@ export function BpcTbComparison() {
         </P>
       </Section>
 
-      <Section title="The 2026 rat comparison: promising, but not a human winner">
+      <Section title="A 2026 rat comparison is promising, but names no human winner">
         <P>
           A <Source id="rat">2026 Achilles-tendon study</Source> directly compared BPC-157, a commercial product labeled TB-500, their combination, and control in 32 rats after tendon transection and repair. Only four tendons per group underwent biomechanical testing. TB-500 reached statistical significance versus control for maximum load to failure; BPC-157 did not. Crucially, the paper reported no other significant biomechanical pairwise comparisons.
         </P>

@@ -256,7 +256,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="How something gets onto the list">
+            <Section title="The route onto the list">
               <P>
                 There is one route, and it has fixed steps. The FDA reviews the
                 substance against criteria that include how well it is chemically

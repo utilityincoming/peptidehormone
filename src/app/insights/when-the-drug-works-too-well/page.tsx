@@ -145,7 +145,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What the withdrawal trials show">
+            <Section title="The withdrawal trials">
               <P>
                 This is not a hunch or a metaphor stretched too far - it is one of the
                 most consistent findings in the whole metabolic literature, because the

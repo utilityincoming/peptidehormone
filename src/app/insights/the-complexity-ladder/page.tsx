@@ -51,7 +51,7 @@ export default function Article() {
               <Link href="/insights" className="hover:text-ink">Insights</Link>
               <span aria-hidden>/</span>
               <Link href="/families/muscle-tgfb" className="text-accent hover:text-ink">
-                Muscle &amp; TGF-β
+                Muscle &amp; TGF-β signaling
               </Link>
             </nav>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
@@ -124,7 +124,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The honest caveat: short is not a synonym for pure">
+            <Section title="Short is not a synonym for pure">
               <P>
                 It would be easy to overshoot into &ldquo;short equals automatically pure,&rdquo; and
                 that is false — worth saying plainly, because the credibility of the whole argument

@@ -118,7 +118,7 @@ export default async function HormonePage({
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="page-intro">
             <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-secondary">
-              <Link href="/#families" className="hover:text-ink">Families</Link>
+              <Link href="/families" className="hover:text-ink">Families</Link>
               <span aria-hidden>/</span>
               {family ? (
                 <Link href={`/families/${family.slug}`} className={`hover:text-ink ${accent}`}>
@@ -333,14 +333,14 @@ export default async function HormonePage({
                 {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">Elimination curve unavailable. A numeric catalog half-life is required.</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
-                  its own provenance tier, and the floor is the weakest of them - the{" "}
+                  its own provenance tier, and the floor is the weakest of them, as the{" "}
                   <Link
                     href="/methodology"
                     className="text-ink/60 underline decoration-ink/20 underline-offset-2 hover:text-accent"
                   >
-                    Standard
-                  </Link>
-                  .
+                    Methodology
+                  </Link>{" "}
+                  explains.
                 </p>
               </section>
             )}

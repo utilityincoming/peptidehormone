@@ -112,7 +112,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="When it becomes a drug">
+            <Section title="Fragments that became drugs">
               <P>
                 Done well, the playbook produces real medicine. The clearest case is{" "}
                 <Link href="/insights/teriparatide-backwards" className={LINK}>teriparatide</Link>,
@@ -176,7 +176,7 @@ export default function Article() {
               <OutcomeSpectrum />
             </Section>
 
-            <Section title="What the split guarantees, and what it doesn't">
+            <Section title="The split’s guarantees, and its limits">
               <P>
                 Line those cases up and a clean rule emerges. The fragment design has two
                 halves, and they are not equally trustworthy. The <Em>subtraction</Em> — you

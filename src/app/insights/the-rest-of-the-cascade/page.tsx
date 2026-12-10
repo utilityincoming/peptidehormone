@@ -295,7 +295,7 @@ export default function Article() {
               />
             </Section>
 
-            <Section title="Where to believe it">
+            <Section title="The claims worth believing">
               <P>
                 Set against all that, the reports make sense without any magic.
                 Testosterone therapy hands you the one molecule the lab measures. hCG

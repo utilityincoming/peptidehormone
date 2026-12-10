@@ -227,7 +227,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="What&rsquo;s settled, and what phase 3 still has to answer">
+            <Section title="Settled so far, and still owed by phase 3">
               <P>
                 <Em>Settled:</Em> GLP-1/glucagon co-agonism is a real and distinct
                 design, the glucagon arm demonstrably recruits hepatic fat oxidation

@@ -272,7 +272,7 @@ export const GLOSSARY: GlossaryGroup[] = [
     ],
   },
   {
-    name: "How long it lasts",
+    name: "Half-life and clearance",
     blurb: "Pharmacokinetics — the clock every engineered analog is fighting.",
     terms: [
       {

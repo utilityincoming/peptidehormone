@@ -149,7 +149,7 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="What the approved drug actually does">
+            <Section title="The approved drug, bremelanotide">
               <P>
                 Having established that KPV is the wrong molecule, honesty requires saying how well
                 the right one works, because the size of bremelanotide&rsquo;s reputation on the

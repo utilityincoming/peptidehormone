@@ -241,7 +241,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Why this changes how you read a label">
+            <Section title="The label, read again">
               <P>
                 The residue argument has a practical edge. If one changed residue
                 can turn a two-minute hormone into a weekly drug, or strip a whole

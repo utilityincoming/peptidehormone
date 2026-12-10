@@ -169,7 +169,7 @@ export default function Article() {
               beats the wall. Route two retires it.
             </Callout>
 
-            <Section title="Why a small molecule is bigger than a pill">
+            <Section title="A small molecule is bigger than a pill">
               <P>
                 The convenience of swallowing instead of injecting is the least of it. The
                 deeper consequence is how the medicine gets <Em>made</Em>. Peptides are
@@ -252,7 +252,7 @@ export default function Article() {
                 <CrossLink href="/insights/permeation-enhancers" label="SNAC vs C10: what else gets through?" />
                 <CrossLink href="/insights/getting-the-molecule-in" label="Why peptides need the needle: the delivery problem" />
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — the peptide going oral" />
-                <CrossLink href="/insights/is-there-a-glp-4" label="Is there a GLP-4?" />
+                <CrossLink href="/insights/is-there-a-glp-4" label="There is no GLP-4" />
                 <CrossLink href="/insights/where-the-powder-comes-from" label="Where the powder comes from" />
                 <CrossLink href="/insights/glp-1-signaling" label="What GLP-1 does: how the hormone actually works" />
                 <CrossLink href="/research?q=How%20does%20oral%20semaglutide%20use%20the%20absorption%20enhancer%20SNAC%20to%20cross%20the%20stomach%20lining%2C%20and%20why%20is%20its%20bioavailability%20so%20low%3F" label="Ask the research agent about oral absorption" />

@@ -150,7 +150,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Why lifestyle is the real dose">
+            <Section title="Lifestyle is the real dose">
               <P>
                 If MOTS-c is downstream of AMPK and energy stress, then the interventions
                 that reliably raise it are the ones that create energy stress — and those
