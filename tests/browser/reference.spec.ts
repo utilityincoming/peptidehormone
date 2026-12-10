@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { productUrl, sourcedSlugs, vendorsFor } from "../../src/lib/affiliate";
+import { NOTED_SLUGS } from "../../src/lib/supplier-notes";
 import { getHormone } from "../../src/lib/hormones";
 import { referenceCounts } from "../../src/lib/reference-counts";
 
@@ -56,18 +56,14 @@ test("navigate from a family to an essay and a comparison", async ({ page }, inf
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });
 
-test("each listing has a primary supplier link and the molecule carries into the comparer", async ({ page }, info) => {
+test("each status entry links its monograph, no supplier, and the molecule carries into the comparer", async ({ page }, info) => {
   await page.goto("/available");
-  for (const slug of sourcedSlugs()) {
+  for (const slug of NOTED_SLUGS) {
     const molecule = getHormone(slug)!;
-    const links = page.locator(`[id="${slug}"] a[rel~="sponsored"]`);
-    const vendors = vendorsFor(slug);
-    await expect(links).toHaveCount(vendors.length);
-    for (const [index, vendor] of vendors.entries()) {
-      const label = index === 0 ? `Check ${molecule.abbr ?? molecule.name} lot details at ${vendor.name}` : `Also at ${vendor.name}`;
-      await expect(links.nth(index)).toContainText(label);
-      await expect(links.nth(index)).toHaveAttribute("href", productUrl(vendor, slug));
-    }
+    const entry = page.locator(`[id="${slug}"]`);
+    await expect(entry.locator(`a[href="/hormones/${slug}"]`)).toHaveCount(1);
+    await expect(entry).toContainText(molecule.availability!);
+    await expect(entry.locator('a[href^="http"]')).toHaveCount(0);
   }
   const ss31 = page.locator('[id="ss-31"]');
   await ss31.screenshot({ path: info.outputPath("ss-31-listing.png") });
@@ -79,13 +75,15 @@ test("each listing has a primary supplier link and the molecule carries into the
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });
 
-test("editorial and tool pages keep outbound vendor links in the directory", async ({ page }) => {
-  for (const path of ["/", "/catalog", "/tools/cycle-planner", "/tools/half-life", "/insights/where-the-powder-comes-from", "/hormones/retatrutide", "/hormones/oxytocin", "/research"]) {
+test("no page links to a supplier, and retired vendor pages redirect to the status index", async ({ page }) => {
+  for (const path of ["/", "/catalog", "/available", "/tools/cycle-planner", "/tools/half-life", "/insights/where-the-powder-comes-from", "/hormones/retatrutide", "/hormones/oxytocin", "/research"]) {
     await page.goto(path);
     await expect(page.locator('a[rel~="sponsored"], a[href*="aminoclub.com"], a[href*="peptira.com"]')).toHaveCount(0);
   }
-  await page.goto("/available/peptira");
-  await expect(page.getByRole("link", {name:/public lot reports · listed as Oxytocin/})).toHaveAttribute("rel", /sponsored/);
+  for (const vendor of ["aminoclub", "peptira"]) {
+    await page.goto(`/available/${vendor}`);
+    await expect(page).toHaveURL(/\/available$/);
+  }
 });
 
 test("sequence figures cite the records for the displayed molecular form", async ({ page }) => {

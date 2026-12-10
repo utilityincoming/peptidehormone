@@ -2,6 +2,7 @@
 // plus a small allowlist of high-intent cross-lineage pairs. Selected pairs
 // carry sourced editorial content in addition to the catalog fields.
 
+import { composeMetaDescription } from "./meta";
 import { HORMONES, getHormone, type Hormone } from "./hormones";
 import { aliasesFor } from "./aliases";
 import { comparisonEditorial } from "./compare-editorials";
@@ -145,5 +146,10 @@ export function compareMetaTitle(a: Hormone, b: Hormone): string {
 export function compareMetaDescription(a: Hormone, b: Hormone): string {
   const editorial = comparisonEditorial(a.slug, b.slug);
   if (editorial) return editorial.description;
-  return `${a.name} vs ${b.name} — type, evidence tier, receptor, molecular weight, and half-life side by side. ${a.summary} ${b.summary} Educational reference only.`;
+  // Clamped by the shared composer: the old concatenation ran 250–345 characters,
+  // twice what a result snippet shows, so Google rewrote it from page text.
+  return composeMetaDescription(
+    `${a.name} vs ${b.name}: type, evidence tier, receptor, molecular weight, and half-life side by side.`,
+    `${a.summary} ${b.summary}`,
+  );
 }

@@ -11,22 +11,11 @@ import { REFERENCES } from "@/lib/references";
 import { TierBadge, EvidenceFloor } from "@/components/evidence";
 import { TIERS as TIER_META, TIER_ORDER, type Claim, type Tier } from "@/lib/evidence/types";
 import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
-import { VENDORS } from "@/lib/affiliate";
 
 const MOLECULES = HORMONES.length;
 const FAMILY_COUNT = FAMILIES.length;
 const REFERENCE_COUNT = Object.values(REFERENCES).reduce((n, list) => n + list.length, 0);
 
-// Derived from the network roster so this disclosure can't drift out of sync with
-// the vendor list in @/lib/affiliate — add or drop a supplier there and both the
-// count and the names update here.
-const SUPPLIER_COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six"];
-const SUPPLIER_COUNT = SUPPLIER_COUNT_WORDS[VENDORS.length] ?? `${VENDORS.length}`;
-const SUPPLIER_NAMES = VENDORS.map((v) => v.name).reduce(
-  (acc, name, i) =>
-    i === 0 ? name : i === VENDORS.length - 1 ? `${acc} and ${name}` : `${acc}, ${name}`,
-  "",
-);
 
 export const metadata: Metadata = pageMetadata({
   path: "/methodology",
@@ -243,27 +232,25 @@ export default function Methodology() {
 
             <Section title="Independence &amp; funding">
               <P>
-                PeptideHormone hosts no storefront and sells no peptides — but it isn&rsquo;t
-                pretending to be a lone island, either. It is part of the{" "}
-                <Em>American Peptide</Em> network, and that network holds disclosed
-                affiliate relationships with {SUPPLIER_COUNT} research-peptide suppliers —{" "}
-                {SUPPLIER_NAMES}: buy through a link in our vendor directory and we may earn a commission, at
-                no extra cost to you. Peptira is listed with less prominence than AminoClub.
-                We&rsquo;re open about the connection because hiding it
-                would be the actual betrayal.
+                PeptideHormone hosts no storefront and sells no peptides. It carries no
+                affiliate links, referral or discount codes, sponsored placements, or
+                supplier links of any kind, and no page earns a commission when a reader
+                buys something. The only thing the site sells is the optional{" "}
+                <Link href="/research/pass" className={LINK}>Research Pass</Link> for the
+                research agent, which buys more questions, not a conclusion.
               </P>
               <P>
-                Supplier links appear in the availability directory and on its vendor pages.
-                The editors set each evidence tier before any supplier relationship. Placement has no bearing on that tier.
+                The{" "}
+                <Link href="/available" className={LINK}>research-use status index</Link>{" "}
+                describes the evidence and regulatory standing of molecules that circulate
+                as research-use material, and what a lot report would have to show. It names
+                no supplier.
               </P>
               <P>
                 What stays walled off is the science. No evidence tier, no molecule&rsquo;s
                 grading, and no line of mechanism is ever softened, promoted, or reordered to
-                move product — and a sourcing note only appears on molecules a vendor
-                actually carries, never as a blanket pitch. The relationships pay for the link;
-                it does not buy a conclusion. The network shares a cause — an honest, checkable
-                map of this field — not a sales quota. The day a conclusion bends to a seller
-                is the day this project stops being worth reading.
+                move product. The day a conclusion bends to a seller is the day this project
+                stops being worth reading.
               </P>
             </Section>
 

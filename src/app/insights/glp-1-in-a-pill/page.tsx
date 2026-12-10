@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term, FaqSection } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -243,6 +243,8 @@ export default function Article() {
             <P>For the mechanism and safety questions behind the helper—not just the absorbed percentage—read <Link href="/insights/permeation-enhancers" className={LINK}>SNAC versus sodium caprate (C10): barrier effects, recovery and what else might cross</Link>. These are different enhancers, and evidence for one formulation does not validate another.</P>
 
             {/* Cross-links */}
+            <FaqSection faqs={FAQS} />
+
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

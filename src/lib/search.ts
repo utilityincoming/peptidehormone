@@ -42,7 +42,8 @@ export interface SearchRecord {
 const STATIC_PAGES: { title: string; subtitle: string; href: string }[] = [
   { title: "Catalog", subtitle: "Every molecule, filterable by family and evidence tier.", href: "/catalog" },
   { title: "Insights", subtitle: "Long-form, evidence-led deep-dives.", href: "/insights" },
-  { title: "Availability", subtitle: "Where catalog molecules can actually be sourced.", href: "/available" },
+  { title: "Families", subtitle: "The signaling families and every molecule in each.", href: "/families" },
+  { title: "Research-use status", subtitle: "Evidence and regulatory status of research-use peptides.", href: "/available" },
   { title: "Glossary", subtitle: "Peptide-science vocabulary, defined in plain language.", href: "/glossary" },
   { title: "Why peptides", subtitle: "Signalling as language — the idea behind the reference.", href: "/why-peptides" },
   { title: "Methodology", subtitle: "How entries are researched and evidence is graded.", href: "/methodology" },

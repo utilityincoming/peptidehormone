@@ -71,13 +71,22 @@ export function composeMetaDescription(
 
 /** Next replaces a nested openGraph object at each route boundary. Supply the
  * entire card here so a child cannot inherit the homepage URL or image. */
+/** Must match the root layout's title template. */
+const BRAND_SUFFIX = " · Peptide Hormone";
+/** Longest <title> we aim for; Google shows roughly 60–65 characters. */
+const MAX_TITLE = 65;
+
 export function pageMetadata({ path, title, description, image = "/opengraph-image", article = false, robots }: {
   path: string; title: string; description: string; image?: string;
   article?: boolean; robots?: Metadata["robots"];
 }): Metadata {
   const card = { title, description, images: [image] };
+  // The layout template appends " · Peptide Hormone". When that would push the
+  // <title> past what a result shows, emit the page title alone so the topic,
+  // not the brand, survives Google's truncation.
+  const fitsTemplate = title.length + BRAND_SUFFIX.length <= MAX_TITLE;
   return {
-    title, description, alternates: { canonical: path }, robots,
+    title: fitsTemplate ? title : { absolute: title }, description, alternates: { canonical: path }, robots,
     openGraph: { ...card, type: article ? "article" : "website", url: path, siteName: "Peptide Hormone" },
     twitter: { ...card, card: "summary_large_image" },
   };
@@ -85,6 +94,9 @@ export function pageMetadata({ path, title, description, image = "/opengraph-ima
 
 export function insightMetadata(insight: Insight, title: string): Metadata {
   const path = `/insights/${insight.slug}`;
+  // " — Reference Guide" was a keyword filler on most essay titles; it added
+  // length without describing the page.
+  title = title.replace(/\s+[—·|-]\s+Reference Guide$/, "");
   return pageMetadata({
     path, title, article: true, image: `${path}/opengraph-image`,
     description: clampWords(insight.dek, MAX),

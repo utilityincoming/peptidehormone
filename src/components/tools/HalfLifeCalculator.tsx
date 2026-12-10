@@ -292,6 +292,7 @@ export default function HalfLifeCalculator({
 
         {/* Results */}
         <div className="space-y-5">
+          <h2 className="sr-only">Calculator results</h2>
           {/* Single-dose duration */}
           <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
             <h3 className="text-xs font-medium uppercase tracking-wide text-ink/45">

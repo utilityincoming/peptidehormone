@@ -39,10 +39,10 @@ export function Wordmark({ className = "" }: { className?: string }) {
 
 const PRIMARY_LINKS = [
   { href: "/catalog", label: "Catalog" },
+  { href: "/families", label: "Families" },
   { href: "/insights", label: "Insights" },
   { href: "/compare", label: "Compare" },
   { href: "/tools", label: "Tools" },
-  { href: "/available", label: "Availability" },
 ];
 
 export function SiteHeader() {
@@ -91,6 +91,7 @@ export function SiteFooter() {
                   <Link href={`/families/${f.slug}`} className="hover:text-ink">{f.name}</Link>
                 </li>
               ))}
+              <li><Link href="/families" className="hover:text-ink">All {FAMILIES.length} families</Link></li>
             </ul>
           </div>
           <div>
@@ -102,6 +103,8 @@ export function SiteFooter() {
               <li><Link href="/compare" className="hover:text-ink">Compare</Link></li>
               <li><Link href="/tools" className="hover:text-ink">Tools &amp; calculators</Link></li>
               <li><Link href="/glossary" className="hover:text-ink">Glossary</Link></li>
+              <li><Link href="/available" className="hover:text-ink">Research-use status</Link></li>
+              <li><Link href="/methodology" className="hover:text-ink">Methodology</Link></li>
             </ul>
           </div>
         </div>

@@ -6,20 +6,22 @@ import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { getHormone } from "@/lib/hormones";
 import { getFamily } from "@/lib/families";
-import { sourcedSlugs, vendorsFor, SOURCING_STANDARD, productUrl } from "@/lib/affiliate";
-import { AffiliateLink } from "@/components/AffiliateLink";
-import { CTA_PILL, Disclosure } from "@/components/Sourcing";
+import { NOTED_SLUGS, supplierNote } from "@/lib/supplier-notes";
+import { LOT_CHECKS } from "@/lib/lot-checks";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/available",
-  title: "Availability — what the network sources",
-  description: "Find cataloged peptide hormones with research-use-only supplier listings and review how sources are selected.",
-});
+// The research-use status index: catalog molecules that circulate mainly as
+// research-use material, each with its evidence/regulatory status line and what
+// a lot report would have to show. It lists no suppliers and links to none.
+
+const TITLE = "Research-use status of catalog peptides";
+const DESCRIPTION =
+  "Evidence and regulatory status for catalog peptides that circulate as research-use material, with what a lot report must show. No suppliers listed.";
+
+export const metadata: Metadata = pageMetadata({ path: "/available", title: TITLE, description: DESCRIPTION });
 
 export default function AvailablePage() {
-  const items = sourcedSlugs()
-    .map((slug) => getHormone(slug))
-    .filter((h): h is NonNullable<typeof h> => Boolean(h))
+  const items = NOTED_SLUGS.map((slug) => getHormone(slug))
+    .filter((h): h is NonNullable<typeof h> => Boolean(h?.availability))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
@@ -27,142 +29,103 @@ export default function AvailablePage() {
       <JsonLd
         data={collectionLd({
           path: "/available",
-          name: "Availability — what the network sources",
-          description:
-            "Peptide hormones you can reach at research grade, sourced through the American Peptide network via AminoClub and Peptira.",
+          name: TITLE,
+          description: DESCRIPTION,
           items: items.map((h) => ({ name: h.name, path: `/hormones/${h.slug}` })),
           crumbs: [
             { name: "Home", path: "/" },
-            { name: "Availability", path: "/available" },
+            { name: "Research-use status", path: "/available" },
           ],
         })}
       />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        {/* ── Hero ── */}
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="page-intro">
-            <h1 className="page-title">Research-use availability</h1>
+            <h1 className="page-title">Research-use status</h1>
             <p className="page-summary">
-              The catalog lists research-use suppliers for {items.length} molecules. Read the evidence here,
-              then check the supplier’s product and lot details.
+              {items.length} molecules in this catalog circulate mainly as research-use material.
+              Each entry gives the evidence and regulatory standing in one line and what a lot
+              report would have to show. This page names no suppliers and links to none.
             </p>
           </Container>
         </section>
 
-        {/* ── The standard ── */}
-        <section id="standard" className="scroll-mt-20 border-b border-ink/[0.06]">
+        <section id="standard" aria-labelledby="standard-title" className="scroll-mt-20 border-b border-ink/[0.06]">
           <Container className="py-12 md:py-14">
-            <h2 className="font-display text-sm font-medium uppercase tracking-wide text-ink/40">
-              What we look for in a source
+            <h2 id="standard-title" className="font-display text-sm font-medium uppercase tracking-wide text-ink/40">
+              What a research-use lot has to show
             </h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {SOURCING_STANDARD.map((c) => (
+              {LOT_CHECKS.map((c) => (
                 <div key={c.title} className="source-utility">
                   <h3 className="font-display text-base font-semibold text-ink">{c.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink/60">{c.body}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-sm leading-6 text-ink/60">
-              <Link href="/insights/how-to-read-a-peptide-coa" className="text-accent hover:underline">
-                How to read a peptide certificate of analysis
-              </Link>
-            </p>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-ink/50">
-              Listings are editorial: a compound appears because our network sources it
-              research-use-only and it fits the picture above, never because it was paid for.
-              Each button opens the vendor&rsquo;s own product page, which is authoritative for
-              stock and lot detail; we point you to a vetted source, we don&rsquo;t verify each
-              lot for you. Absence isn&rsquo;t a judgment on the molecule.{" "}
-              <Link href="/insights/what-you-can-actually-get" className="text-accent hover:underline">
-                Why availability, not identity, is the real bottleneck →
-              </Link>{" "}
-              <Link href="/insights/the-complexity-ladder" className="text-accent hover:underline">
-                Why complexity, not fraud, sorts the shelf →
-              </Link>
-            </p>
+            <ul className="mt-5 space-y-1.5 text-sm leading-6">
+              <li>
+                <Link href="/insights/how-to-read-a-peptide-coa" className="text-accent hover:underline">
+                  How to read a peptide certificate of analysis
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/what-you-can-actually-get" className="text-accent hover:underline">
+                  Cataloged vs. reachable: why availability is its own question
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/the-complexity-ladder" className="text-accent hover:underline">
+                  The complexity ladder: why molecule size sorts the research-use shelf
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/how-peptide-compounding-rules-work" className="text-accent hover:underline">
+                  How the US peptide compounding rules work
+                </Link>
+              </li>
+            </ul>
           </Container>
         </section>
 
-        {/* ── The index ── */}
         <Container className="py-14 md:py-18">
-          {items.length === 0 ? (
-            <div className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center">
-              <h2 className="font-display text-xl font-semibold">Curation in progress</h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-ink/55">
-                The availability layer is being matched against the network&rsquo;s sources and
-                will list here shortly. In the meantime, explore the{" "}
-                <Link href="/catalog" className="text-accent hover:underline">full catalog</Link>.
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="grid gap-px overflow-hidden reference-card bg-ink/10">
-                {items.map((h) => {
-                  const fam = getFamily(h.family);
-                  const carriers = vendorsFor(h.slug);
-                  return (
-                    <div
-                      id={h.slug}
-                      key={h.slug}
-                      className="flex scroll-mt-24 flex-col gap-4 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <Link
-                            href={`/hormones/${h.slug}`}
-                            className="font-display text-lg font-semibold leading-snug transition-colors hover:text-accent"
-                          >
-                            {h.name}
-                            {h.abbr && <span className="text-ink/40"> · {h.abbr}</span>}
-                          </Link>
-                          {carriers.map((v, index) => (
-                            <Link
-                              key={v.key}
-                              href={`/available/${v.key}`}
-                              className={
-                                index === 0
-                                  ? "shrink-0 rounded-full border border-accent-teal/40 bg-accent-teal/10 px-2 py-0.5 text-[11px] font-medium text-accent-teal hover:bg-accent-teal/20"
-                                  : "shrink-0 rounded-full border border-ink/10 px-2 py-0.5 text-[11px] font-medium text-ink/40 hover:text-ink/60"
-                              }
-                            >
-                              {v.name}
-                            </Link>
-                          ))}
-                        </div>
-                        <p className="mt-1.5 text-sm text-ink/55">
-                          <span className={fam?.accent ?? "text-accent"}>{fam?.name ?? "Peptide"}</span>
-                          <span className="text-ink/30"> · </span>
-                          {h.availability}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-                        {carriers.map((v, index) => (
-                          <AffiliateLink
-                            key={v.key}
-                            href={productUrl(v, h.slug)}
-                            vendor={v.key}
-                            slug={h.slug}
-                            surface="available"
-                            className={index === 0 ? CTA_PILL : "text-xs text-muted underline underline-offset-2 hover:text-accent"}
-                          >
-                            {index === 0 ? <>Check {h.abbr ?? h.name} lot details at {v.name} <span aria-hidden>→</span></> : <>Also at {v.name}</>}
-                          </AffiliateLink>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <Disclosure className="mt-6" />
-              <p className="mt-2 text-xs leading-5 text-ink/40">
-                Not medical advice or an endorsement to obtain or use any compound — regulatory
-                status varies by jurisdiction.
-              </p>
-            </>
-          )}
+          <h2 className="sr-only">Molecules by name</h2>
+          <div className="grid gap-px overflow-hidden reference-card bg-ink/10">
+            {items.map((h) => {
+              const fam = getFamily(h.family);
+              const note = supplierNote(h);
+              return (
+                <div id={h.slug} key={h.slug} className="scroll-mt-24 bg-surface p-4 sm:p-5">
+                  <h3 className="font-display text-lg font-semibold leading-snug">
+                    <Link href={`/hormones/${h.slug}`} className="transition-colors hover:text-accent">
+                      {h.name}
+                      {h.abbr && <span className="text-ink/40"> · {h.abbr}</span>}
+                    </Link>
+                  </h3>
+                  <p className="mt-1.5 text-sm text-ink/55">
+                    {fam ? (
+                      <Link href={`/families/${fam.slug}`} className={`${fam.accent} hover:underline`}>{fam.name}</Link>
+                    ) : (
+                      <span className="text-accent">Peptide</span>
+                    )}
+                    <span className="text-ink/30"> · </span>
+                    {h.availability}
+                  </p>
+                  {note && <p className="mt-2 text-sm leading-6 text-ink/65">{note.check}</p>}
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-xs leading-5 text-ink/40">
+            Not medical advice or an endorsement to obtain or use any compound. Regulatory status
+            varies by jurisdiction. Each monograph carries the evidence and references behind its
+            status line.{" "}
+            <Link href="/methodology" className="underline decoration-ink/20 underline-offset-2 hover:text-ink/60">
+              Methodology and independence
+            </Link>
+            .
+          </p>
         </Container>
       </main>
       <SiteFooter />

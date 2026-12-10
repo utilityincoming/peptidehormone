@@ -385,7 +385,7 @@ export const GLOSSARY: GlossaryGroup[] = [
         abbr: "RUO",
         aka: ["research use only"],
         def: "A label that a material is sold for laboratory research, not as a drug, a food, or a personal protocol. It describes the seller’s framing. It is not evidence that the lot matches the sequence, and it is not permission to use it.",
-        see: [{ label: "Availability", href: "/available" }],
+        see: [{ label: "Research-use status", href: "/available" }],
       },
     ],
   },

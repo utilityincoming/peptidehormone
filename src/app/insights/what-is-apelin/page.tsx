@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Bullets, CrossLink, Term } from "@/components/insight";
+import { LINK, Section, P, Em, Bullets, CrossLink, Term, FaqSection } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -430,6 +430,8 @@ export default function Article() {
                 ]}
               />
             </Section>
+
+            <FaqSection faqs={FAQS} />
 
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>

@@ -90,7 +90,7 @@ export default async function FamilyHub({
         <section className="relative overflow-hidden border-b border-ink/[0.06]">
           <Container className="relative py-16 md:py-20">
             <nav aria-label="Breadcrumb" className="crumbs flex items-center gap-2 text-sm text-ink/45">
-              <Link href="/#families" className="hover:text-ink">Families</Link>
+              <Link href="/families" className="hover:text-ink">Families</Link>
               <span aria-hidden>/</span>
               <span className={family.accent}>{family.name}</span>
             </nav>
@@ -221,21 +221,6 @@ export default async function FamilyHub({
                     );
                   })}
                 </div>
-              </section>
-            )}
-
-            {family.seeAlso && (
-              <section className="mt-12">
-                <h2 className="font-display text-2xl font-semibold">Across the network</h2>
-                <p className="mt-3 text-[15px] leading-7 text-ink/70">{family.seeAlso.note}</p>
-                <a
-                  href={family.seeAlso.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
-                >
-                  Visit {family.seeAlso.label} <span aria-hidden>→</span>
-                </a>
               </section>
             )}
 

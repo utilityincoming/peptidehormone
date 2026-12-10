@@ -12,7 +12,6 @@ import { catalogNameMatch } from "@/lib/catalog-search";
 import { FAMILIES } from "@/lib/families";
 import { compoundTierClasses } from "@/components/evidence";
 import { GlanceTable } from "@/components/GlanceTable";
-import { SOURCED_SLUGS } from "@/lib/affiliate";
 
 const PRESENT_TIERS = EVIDENCE_TIERS.filter((t) =>
   HORMONES.some((h) => (h.evidence ?? "Established") === t),
@@ -39,7 +38,6 @@ export default function CatalogBrowser() {
   const [action, setAction] = useState("all");
   const [availability, setAvailability] = useState("all");
   const [sort, setSort] = useState<Sort>("family");
-  const [sourced, setSourced] = useState(false);
   const [asTable, setAsTable] = useState(false);
 
   // Seed the search from a ?q= param so the homepage sitelinks-searchbox (and any
@@ -55,7 +53,6 @@ export default function CatalogBrowser() {
     const filtered = HORMONES.filter((h) => {
       if (family !== "all" && h.family !== family) return false;
       if (evidence !== "all" && (h.evidence ?? "Established") !== evidence) return false;
-      if (sourced && !SOURCED_SLUGS.has(h.slug)) return false;
       const targets = catalogTargets.get(h.slug) ?? [];
       const target = receptor as ReceptorId;
       // With a receptor selected, evidence and action must describe that exact pair.
@@ -85,7 +82,7 @@ export default function CatalogBrowser() {
       }
       return a.name.localeCompare(b.name);
     });
-  }, [query, family, evidence, sort, sourced, receptor, action, availability]);
+  }, [query, family, evidence, sort, receptor, action, availability]);
 
   return (
     <div>
@@ -134,18 +131,18 @@ export default function CatalogBrowser() {
           <Facet label="Family" value={family} change={setFamily} options={FAMILIES.map(f => [f.slug, f.name])} />
           <Facet label="Evidence tier" value={evidence} change={setEvidence} options={PRESENT_TIERS.map(t => [t, t])} />
         </div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={sourced} onChange={e => setSourced(e.target.checked)} /> Reachable through the network</label>
       </div>
       <div className="mt-6 flex items-center justify-between gap-2">
         <p role="status" className="text-sm text-secondary">{results.length} {results.length === 1 ? "molecule" : "molecules"}</p>
-        {(query || sourced || [family, evidence, receptor, action, availability].some(v => v !== "all")) &&
+        {(query || [family, evidence, receptor, action, availability].some(v => v !== "all")) &&
           <button className="text-sm font-medium text-accent underline" onClick={() => {
-            setQuery(""); setFamily("all"); setEvidence("all"); setReceptor("all"); setAction("all"); setAvailability("all"); setSourced(false);
+            setQuery(""); setFamily("all"); setEvidence("all"); setReceptor("all"); setAction("all"); setAvailability("all");
             searchRef.current?.focus();
           }}>Clear filters</button>}
       </div>
 
       {/* Grid */}
+      <h2 className="sr-only">Matching molecules</h2>
       {results.length === 0 ? (
         <div data-catalog-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/50">
           No molecules match. Try a broader search or clear the filters.
@@ -184,14 +181,6 @@ export default function CatalogBrowser() {
                     {fam?.name}
                   </span>
                   <span className="flex flex-wrap items-center gap-1.5">
-                    {SOURCED_SLUGS.has(h.slug) && (
-                      <span
-                        title="Reachable at research grade through the network"
-                        className="rounded-full border border-ink/15 bg-panel px-2 py-0.5 text-xs font-medium text-secondary"
-                      >
-                        Reachable
-                      </span>
-                    )}
                     <span
                       className={`rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(h.evidence ?? "Established")}`}
                     >

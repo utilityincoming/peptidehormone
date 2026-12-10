@@ -19,12 +19,12 @@ const FAQS: { q: string; a: string }[] = [
     a: "A compound can be well characterised in the literature yet not synthesised at research grade, finished, or in stock anywhere. Being catalogued describes what is known about a molecule; availability describes whether you can obtain it right now, in a form you can trust — two different maps.",
   },
   {
-    q: "What does research-grade availability mean here?",
-    a: "That a molecule is currently stocked in finished, lyophilised form by a source meeting a fixed sourcing standard: a lot-specific certificate of analysis, primary literature cited on the page, and research-use-only framing. A listing is verified, never paid for.",
+    q: "What does research-use status mean here?",
+    a: "A one-line summary of the evidence and regulatory standing of a molecule that circulates mainly as research-use material, paired with what a lot report would have to show to establish its identity. The index names no supplier and carries no affiliate links.",
   },
   {
     q: "Did the FDA approve BPC-157, KPV, TB-500, MOTS-c, epitalon or semax for compounding in July 2026?",
-    a: "No. On 23–24 July 2026 the Pharmacy Compounding Advisory Committee voted, by narrow margins and against the recommendation of FDA review staff, to recommend adding those six peptides to the 503A bulk-substances list; a seventh, emideltide, was rejected. The committee advises; the agency decides through notice-and-comment rulemaking, which has not begun to conclude. All six had been in Category 2 of the FDA's interim policy since 2023 and were removed in April 2026, when their nominations were withdrawn. Removal was not permission: none is on the 503A list, so none may be compounded until a rule says otherwise. Nothing on the availability layer changed because of the vote.",
+    a: "No. On 23–24 July 2026 the Pharmacy Compounding Advisory Committee voted, by narrow margins and against the recommendation of FDA review staff, to recommend adding those six peptides to the 503A bulk-substances list; a seventh, emideltide, was rejected. The committee advises; the agency decides through notice-and-comment rulemaking, which has not begun to conclude. All six had been in Category 2 of the FDA's interim policy since 2023 and were removed in April 2026, when their nominations were withdrawn. Removal was not permission: none is on the 503A list, so none may be compounded until a rule says otherwise. Nothing on the research-use status index changed because of the vote.",
   },
   {
     q: "How often does peptide availability change?",
@@ -200,53 +200,52 @@ export default function Article() {
             <Section title="How a reference publishes this without becoming a store">
               <P>
                 The obvious objection: the moment a reference tells you where to buy, hasn&rsquo;t
-                it stopped being a reference? Only if the buying decides the writing. Keep those
-                two apart and availability becomes just another honest data field. Three rules
-                hold the line:
+                it stopped being a reference? It has, which is why this one does not. Status can be
+                published as an honest data field without naming a seller. Three rules hold the
+                line:
               </P>
               <Bullets
                 items={[
                   [
-                    "Listed is earned, not paid",
-                    "a compound appears in the availability layer only when it clears a fixed sourcing standard — a lot-specific COA, primary literature cited on the page, sold research-use-only. Payment can buy a link; it can't buy a listing",
+                    "Status, not stock",
+                    "the index records the evidence and regulatory standing of a research-use compound and what its lot report would have to show — a lot-specific COA, identity by HPLC and mass spectrometry, research-use framing. It does not say where to buy it",
                   ],
                   [
                     "Absence claims nothing",
                     "not being listed means \"not currently stocked to the standard,\" never \"inferior.\" The layer only ever makes a positive statement, so it can't be used to bury a rival",
                   ],
                   [
-                    "The wall is real",
-                    "the commercial layer lives in its own module and the monographs can't import it. No mechanism, fact, or evidence grade can be bent by who's selling what",
+                    "No commercial layer",
+                    "the site carries no affiliate links, referral codes, or supplier links. No mechanism, fact, or evidence grade can be bent by who's selling what",
                   ],
                 ]}
               />
               <P>
-                Do that, and the disclosure isn&rsquo;t a confession — it&rsquo;s the feature.
-                Every link is marked, the one sourcing relationship is named on the{" "}
-                <Link href="/methodology" className={LINK}>methodology page</Link>, and the
-                reader gets the one fact the rest of the internet makes them go digging for.
+                Do that, and the reader gets the one fact the rest of the internet makes them go
+                digging for, with no seller attached. How the reference is funded is set out on the{" "}
+                <Link href="/methodology" className={LINK}>methodology page</Link>.
               </P>
             </Section>
 
             <Callout label="The real insight">
               The highest-value fact on a reference page usually isn&rsquo;t another spec —
               it&rsquo;s whether you can act on the ones already there. Identity is settled and
-              everywhere. <Em>Reachability</Em> is scarce, it moves, and serving it — verified,
-              disclosed, walled off from the writing — is how a reference earns its place at the
-              exact moment a reader has stopped reading and started deciding.
+              everywhere. <Em>Reachability</Em> is scarce, it moves, and publishing it as dated data,
+              with no seller attached, is how a reference stays useful at the exact moment a reader
+              has stopped reading and started deciding.
             </Callout>
 
             <div className="rounded-2xl border border-accent/25 bg-accent/[0.05] p-6 sm:p-7">
-              <h3 className="font-display text-lg font-semibold">See what&rsquo;s reachable now</h3>
+              <h3 className="font-display text-lg font-semibold">Research-use status, molecule by molecule</h3>
               <p className="mt-2 text-[15px] leading-7 text-ink/70">
-                The current availability layer — every compound verified against the sourcing
-                standard before it earns a listing.
+                The evidence and regulatory standing of each research-use compound in the
+                catalog, and what its lot report should show.
               </p>
               <Link
                 href="/available"
                 className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/15"
               >
-                Open the availability index <span aria-hidden>→</span>
+                Open the research-use status index <span aria-hidden>→</span>
               </Link>
             </div>
 
@@ -280,9 +279,8 @@ export default function Article() {
             </div>
 
             <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational and strategic reference on peptide availability and sourcing. The
-              availability layer contains disclosed affiliate links to the network&rsquo;s
-              research-use-only sources; it does not influence any monograph, mechanism, or evidence grade. Not
+              Educational reference on peptide availability. This site carries no affiliate or
+              supplier links. Not
               medical advice and not an endorsement to obtain or use any compound — regulatory
               status varies by jurisdiction and by whether a compound is handled as an approved
               drug or a research reagent.

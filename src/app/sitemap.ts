@@ -4,7 +4,6 @@ import { FAMILIES } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
 import { INSIGHTS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
-import { VENDORS } from "@/lib/affiliate";
 
 import { SITE_URL as BASE } from "@/lib/jsonld";
 import { comparisonEditorial } from "@/lib/compare-editorials";
@@ -16,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hubs = [
     "",
     "/catalog",
+    "/families",
     "/insights",
     "/available",
     "/tools",
@@ -32,11 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE}${path}`,
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.9,
-    })),
-    ...VENDORS.map((v) => ({
-      url: `${BASE}/available/${v.key}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
     })),
     ...FAMILIES.map((f) => ({
       url: `${BASE}/families/${f.slug}`,

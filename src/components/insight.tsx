@@ -74,3 +74,25 @@ export function CrossLink({ href, label }: { href: string; label: string }) {
     </li>
   );
 }
+
+/**
+ * The visible twin of an article's FAQPage schema. Pass the same array given to
+ * insightLd() so every question and answer in the structured data is also on
+ * the page, word for word, as Google's FAQ guidelines require.
+ */
+export function FaqSection({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
+  if (!faqs.length) return null;
+  return (
+    <section>
+      <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">Common questions</h2>
+      <dl className="mt-6 space-y-5">
+        {faqs.map((f) => (
+          <div key={f.q} className="rounded-2xl border border-ink/10 bg-panel/40 p-5">
+            <dt className="font-display text-base font-semibold text-ink">{f.q}</dt>
+            <dd className="mt-2 text-[15px] leading-7 text-ink/70">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}

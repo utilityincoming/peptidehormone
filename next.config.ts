@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
     return [
       // A mistyped family slug that was linked and crawled.
       { source: "/families/reproductive", destination: "/families/reproductive-gonadal", permanent: true },
+      // Per-vendor affiliate pages were removed with the affiliate layer; send any
+      // crawled or bookmarked URL to the research-use status index.
+      { source: "/available/:vendor", destination: "/available", permanent: true },
     ];
   },
   async headers() {

@@ -51,7 +51,7 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "independent",
     title: "How this is funded",
-    body: "Affiliate commissions help fund this reference. See our methodology for details on funding and editorial independence.",
+    body: "No affiliate links, referral codes, or sponsored placements. See our methodology for how the reference is funded and kept independent.",
   },
 ];
 
