@@ -41,7 +41,9 @@ test("one agent invitation per route, one shared funding line and editorial cred
         expect(text,path).toContain("Nothing here is sold. The agent is free while we test it, with a daily question limit so it stays affordable.");
       }
     }
-    expect(text.match(/\bfree\b/gi)?.length || 0,path).toBeLessThanOrEqual(1);
+    // The clinical endpoint names the unbound fraction of cortisol.
+    const copy = text.replace(/\burinary free cortisol\b/gi, " ");
+    expect(copy.match(/\bfree\b/gi)?.length || 0,path).toBeLessThanOrEqual(1);
     expect(doc.querySelectorAll("h1,h2,h3,h4,h5,h6").some((h:{text:string})=>/^free\b/i.test(h.text.trim())),path).toBe(false);
   }
   for(let i=0;i<paths.length;i+=4) await Promise.all(paths.slice(i,i+4).map(check));

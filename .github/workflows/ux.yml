@@ -45,7 +45,12 @@ jobs:
         run: UX_CAPTURE_ONLY=1 AUDIT_URL=http://127.0.0.1:3101 AUDIT_OUT=test-results/reference node scripts/ux/routes.mjs
       - name: Compare mobile screenshots and test keyboard and axe
         working-directory: candidate
-        run: UX_REFERENCE=test-results/reference node scripts/ux/routes.mjs
+        env:
+          UX_BASE_SNAPSHOTS: ../reference/tests/ux-snapshots
+          UX_REFERENCE: test-results/reference
+        run: |
+          node --test scripts/ux/snapshot.test.mjs
+          node scripts/ux/routes.mjs
       - name: Verify Gate 1 route coverage, focus and axe results
         id: gate-routes
         if: "!cancelled()"
