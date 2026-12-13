@@ -149,7 +149,7 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
   if (props.length) substance.additionalProperty = props;
 
   const refs = referencesFor(h.slug);
-  const citation = refs.map((r) => ({
+  const papers = refs.map((r) => ({
     "@type": "ScholarlyArticle",
     headline: r.title,
     url: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
@@ -158,6 +158,15 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
     identifier: { "@type": "PropertyValue", propertyID: "PMID", value: r.pmid },
   }));
 
+  const citedUrls = new Set(papers.map(record => record.url));
+  const supportingRecords = [...h.factSources.flat(), ...(h.pkSources ?? [])]
+    .filter(({ url }) => {
+      if (citedUrls.has(url)) return false;
+      citedUrls.add(url);
+      return true;
+    })
+    .map(({ label, url }) => ({ "@type": "CreativeWork", name: label, url }));
+  const citation = [...papers, ...supportingRecords];
   const page: Node = {
     "@type": "MedicalWebPage",
     "@id": url,

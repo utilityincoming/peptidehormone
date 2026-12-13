@@ -29,7 +29,7 @@ export const outlooks: Record<string, Outlook> = {
   },
   survodutide: {
     phase: 3,
-    record: <>The phase 3 cardiovascular safety study <Trial id="NCT06077864">SYNCHRONIZE-CVOT</Trial> reported in November 2026.</>,
+    record: <>The registry lists the phase 3 cardiovascular safety study <Trial id="NCT06077864">SYNCHRONIZE-CVOT</Trial> as completed.</>,
     neighbor: "semaglutide",
     distinction: "Survodutide adds glucagon receptor activity to the GLP-1 activity of semaglutide.",
     question: "It remains unclear how much the added glucagon activity contributes to liver outcomes independently of weight change.",

@@ -110,7 +110,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
             })()}
           </div>
         ) : (
-          <span className="text-sm text-ink/30">{h.halfLife ?? "—"}</span>
+          <span className="text-sm text-ink/30">{h.halfLife ?? h.pkNote ?? "—"}</span>
         ),
     },
     {

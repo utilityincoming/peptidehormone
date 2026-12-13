@@ -203,7 +203,7 @@ export default async function HormonePage({
               <a href="#overview">Overview</a>
               <a href="#receptor-actions">Receptor actions</a>
               <a href="#mechanism">Sequence and mechanism</a>
-              {(h.mw || h.halfLife) && <a href="#pharmacokinetics">Properties and half-life</a>}
+              {(h.mw || h.halfLife || h.pkNote) && <a href="#pharmacokinetics">Properties and half-life</a>}
               <a href="#evidence">Evidence</a>
             </nav>
             <dl className="profile-facts">
@@ -294,7 +294,7 @@ export default async function HormonePage({
               </p>
             </section>
 
-            {(h.mw || h.halfLife) && (
+            {(h.mw || h.halfLife || h.pkNote) && (
               <section id="pharmacokinetics" className="profile-section scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="font-display text-2xl font-semibold">Key properties</h2>
@@ -320,12 +320,16 @@ export default async function HormonePage({
                       )}
                     </div>
                   )}
-                  {h.halfLife && (
+                  {(h.halfLife || h.pkNote) && (
                     <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">
                       <div className="text-xs font-medium uppercase tracking-wide text-ink/40">
                         Catalog half-life
                       </div>
-                      <div className="mt-1 font-display text-xl font-semibold text-ink">{h.halfLife}</div>
+                      {h.halfLife && <div className="mt-1 font-display text-xl font-semibold text-ink">{h.halfLife}</div>}
+                      {h.pkNote && <p className="mt-2 text-sm leading-6 text-ink/75">{h.pkNote}</p>}
+                      {h.pkSources?.map(({ label, url }) => (
+                        <a key={url} className="mt-2 block text-sm text-accent underline underline-offset-4" href={url}>{label}</a>
+                      ))}
                       {claimByField["half_life"] && (
                         <div className="mt-2.5">
                           <TierBadge
@@ -349,7 +353,7 @@ export default async function HormonePage({
                     </div>
                   )}
                 </div>
-                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">Elimination curve unavailable. A numeric catalog half-life is required.</p>}
+                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">No single half-life was selected for an elimination curve.</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
@@ -398,7 +402,12 @@ export default async function HormonePage({
                 {h.facts.map((f, i) => (
                   <li key={i} className="flex gap-3 text-[15px] leading-7 text-ink/70">
                     <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current ${accent}`} aria-hidden />
-                    <span>{f}</span>
+                    <span>
+                      {f}
+                      {h.factSources[i].map(({ label, url }) => (
+                        <a key={url} className="ml-2 text-sm text-accent underline underline-offset-4" href={url}>{label}</a>
+                      ))}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -460,12 +469,9 @@ export default async function HormonePage({
                   </dl>
                 </div>
                 <p className="mt-3 text-xs leading-5 text-ink/40">
-                  Status describes the molecule as a drug substance under US law and
-                  is an editorial reading of the public record — approvals, trial
-                  registrations, and the FDA 503A bulk-substances list. It is not
-                  legal advice and it changes; the date above is the last time
-                  this row was checked. Other jurisdictions are noted only where
-                  they differ materially.
+                  The date above marks our last check of the US record. FDA approval
+                  applies to a specific product and indication. Trial registration and
+                  bulk substance nominations follow separate processes.
                 </p>
               </section>
             )}
@@ -584,7 +590,7 @@ export default async function HormonePage({
                     </li>
                   );
                 })}
-                {h.halfLifeMin == null && <li><Link href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent">Half-life model · Unknown</Link></li>}
+                {h.halfLifeMin == null && <li><Link href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent">Half-life calculator</Link></li>}
                 <li><Link href={`/tools/compare?ids=${h.slug}`} className="block py-2 text-accent hover:underline">Choose a comparison molecule</Link></li>
               </ul>
             </section>

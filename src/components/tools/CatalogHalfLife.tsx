@@ -30,7 +30,8 @@ export default async function CatalogHalfLife({ searchParams }: { searchParams: 
         value: ref ? String(ref.value) : "",
         unit: ref?.unit ?? "h",
         family: h.family,
-        note: h.halfLife ?? "Unknown",
+        uncertain: !h.halfLife && !!h.pkNote,
+        note: h.halfLife ?? h.pkNote ?? "Unknown",
         group: GROUP_LABEL[h.type ?? "endogenous"] ?? "Other",
       };
     });

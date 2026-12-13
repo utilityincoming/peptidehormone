@@ -282,7 +282,7 @@ export default async function FamilyHub({
               </ul>
               <details className="tap-details mt-5 border-t border-ink/10 pt-3 text-sm">
                 <summary className="cursor-pointer font-medium">Model a family member’s half-life</summary>
-                {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLifeMin == null ? "Unknown" : h.halfLife}</Link>)}
+                {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLife ?? "No single estimate"}</Link>)}
               </details>
               {comparisons.length > 0 && (
                 <details className="tap-details mt-4 border-t border-ink/10 pt-3 text-sm">

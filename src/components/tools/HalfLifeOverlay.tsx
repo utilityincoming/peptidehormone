@@ -26,7 +26,7 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
   if (single?.halfLifeMin) return <figure className="scientific-frame mt-4">
       <InstrumentHeader model label="Elimination" reference={`Time (${time.unit}) · remaining (%)`} />
     <h3 className="font-display text-lg font-semibold">Single-dose elimination</h3>
-    <p className="figure-note mb-4">Modeled fraction remaining · linear time and percentage axes</p>
+    <p className="figure-note mb-4">{single.halfLife} · modeled fraction remaining on linear axes</p>
     <ProfileWashout minutes={single.halfLifeMin} unit={time.unit}>{plot}</ProfileWashout>
     <figcaption className="figure-caption">The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</figcaption>
   </figure>;

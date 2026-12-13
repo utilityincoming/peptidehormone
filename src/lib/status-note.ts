@@ -15,7 +15,7 @@ import { REGULATORY, WATCHED, formatAsOf, type RegulatoryEntry, type RegulatoryS
 const PHRASE: Record<RegulatoryStatus, string | null> = {
   approved: "Approved in the United States",
   investigational: "Investigational, not approved",
-  restricted: "Not approved, and may not be compounded",
+  restricted: "Not approved and flagged by FDA for potential compounding risks",
   unapproved: "Not approved for human use",
   withdrawn: "Formerly approved, no longer marketed in the United States",
   endogenous: null,
