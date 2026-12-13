@@ -1,7 +1,7 @@
 // Transactional email for pass fulfilment. Resend's HTTP API over fetch — no
 // SDK, no dependency. Disabled (returns { sent: false }) unless RESEND_API_KEY
 // and PASS_EMAIL_FROM are set, so the webhook still succeeds without it and
-// the code is left in the logs for manual delivery.
+// the buyer can access the code on the receipt.
 
 export interface EmailConfig {
   apiKey?: string;
@@ -22,6 +22,7 @@ export function emailEnabled(cfg: EmailConfig): cfg is EmailConfig & { apiKey: s
 }
 
 export interface PassEmail {
+  deliveryId?: string;
   to: string;
   code: string;
   /** Absolute URL of the research agent, for the button. */
@@ -68,7 +69,8 @@ export async function sendPassEmail(msg: PassEmail, cfg: EmailConfig = emailConf
   if (!emailEnabled(cfg)) return { sent: false };
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
+    signal: AbortSignal.timeout(8000),
+    headers: { ...(msg.deliveryId ? { "Idempotency-Key": msg.deliveryId } : {}), Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: cfg.from,
       to: [msg.to],
@@ -79,7 +81,7 @@ export async function sendPassEmail(msg: PassEmail, cfg: EmailConfig = emailConf
     }),
   });
   if (!res.ok) {
-    throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    throw new Error(`Resend ${res.status}`);
   }
   const data = (await res.json()) as { id?: string };
   return { sent: true, id: data.id };

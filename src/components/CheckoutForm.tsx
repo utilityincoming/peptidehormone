@@ -59,30 +59,16 @@ export default function CheckoutForm() {
     if (!ready || started.current) return;
     started.current = true;
 
-    const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
-    if (!key || !window.Stripe) {
-      setError("Checkout is not configured.");
-      return;
-    }
-
-    const stripe = window.Stripe(key, { betas: ["custom_checkout_payment_form_1"] });
-
-    const clientSecret = fetch("/api/create-checkout-session", { method: "POST" })
-      .then((r) => r.json())
-      .then((json) => {
-        if (!json.client_secret) {
-          // Include Stripe's own diagnosis when the route forwards one.
-          const detail = json.stripe?.message ? ` (${json.stripe.message})` : "";
-          throw new Error(`${json.error ?? "No client secret"}${detail}`);
-        }
-        return json.client_secret as string;
-      });
-    // Stripe.js consumes the promise itself and swallows a rejection, so the
-    // form would simply stay blank. Surface the server's message as well.
-    clientSecret.catch((err: Error) => setError(err.message));
-
     (async () => {
       try {
+        const response = await fetch("/api/create-checkout-session", { method: "POST" });
+        const data = await response.json();
+        if (!data.client_secret || !data.publishableKey || !window.Stripe) {
+          setError(data.error || "Checkout is unavailable.");
+          return;
+        }
+        const stripe = window.Stripe(data.publishableKey, { betas: ["custom_checkout_payment_form_1"] });
+        const clientSecret = Promise.resolve(data.client_secret);
         const checkout = stripe.initCheckoutFormSdk({ clientSecret, appearance: APPEARANCE });
         const form = checkout.createForm({ layout: "expanded" });
         form.mount("#checkout-form");
@@ -96,6 +82,7 @@ export default function CheckoutForm() {
               if (result?.type === "success") {
                 setError(null);
                 setPaid(true);
+                window.location.assign("/research/pass/success");
               } else if (result?.error?.message) {
                 setError(result.error.message);
               }
@@ -116,17 +103,8 @@ export default function CheckoutForm() {
 
   return (
     <>
-      <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" onLoad={() => setReady(true)} onError={() => setError("The payment form could not load. Check your connection and reload this page.")} />
-      {paid && (
-        <div role="status" className="mb-4 rounded-2xl border border-ink/10 bg-panel/60 p-4 text-sm leading-6">
-          <p className="font-semibold">Payment received — thank you.</p>
-          <p className="mt-1 text-ink/65">
-            Your Research Pass code is on its way to the email you entered. It usually arrives within a
-            minute; check spam if you don&rsquo;t see it, then enter it on the{" "}
-            <a href="/research" className="underline">research agent</a>.
-          </p>
-        </div>
-      )}
+      <Script src="https://js.stripe.com/dahlia/stripe.js" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setError("The payment form could not load. Check your connection and reload this page.")} />
+      {paid && <a href="/research/pass/success">Check payment and view your code</a>}
       {!paid && !available && !error && <p role="status" data-checkout-loading>Loading payment form…</p>}
       <div id="checkout-form" aria-disabled={!available || paid} inert={!available || paid} className="rounded-2xl bg-white p-4" hidden={paid} />
       {error && <p data-checkout-error role="alert" className="mt-3 text-sm text-red-700">{error}</p>}

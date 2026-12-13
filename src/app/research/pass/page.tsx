@@ -26,12 +26,19 @@ export default function ResearchPassPage() {
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/65">
             One year of unlimited access to the research assistant: cited answers grounded in
             PubMed, ClinicalTrials.gov, UniProt and PubChem, with no daily limit. Educational
-            reference only, not medical advice. You&rsquo;ll receive your access code by email
-            after payment.
+            reference only, not medical advice. After payment, copy your single-use code from the confirmation page.
           </p>
-          <div className="mt-10 max-w-xl">
+          <p className="mt-4 text-sm">
+            <a className="underline" href="/research/pass/success">Lost your code?</a> · <a className="underline" href="#terms">Terms and refunds</a>
+          </p>
+          <div className="mt-8 min-h-64 max-w-xl">
             <CheckoutForm />
           </div>
+          <section id="terms" className="mt-8 max-w-xl text-sm leading-6">
+            <h2 className="font-semibold">Terms and refunds</h2>
+            <p>This one-time payment provides educational software access for one year in the browser where you redeem the code. There is no automatic renewal or physical shipment. Clearing cookies removes browser access.</p>
+            <p>For help with access or a refund request, contact <a className="underline" href="mailto:corrections@peptidehormone.com">corrections@peptidehormone.com</a> with your receipt. Leave out card details.</p>
+          </section>
         </Container>
       </main>
       <SiteFooter />

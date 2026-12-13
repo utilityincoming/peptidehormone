@@ -70,3 +70,8 @@ describe("incrWindow", () => {
     await assert.rejects(() => incrWindow("k", 60, storeConfig({})));
   });
 });
+
+it("rejects malformed KV responses instead of treating them as cache misses", async () => {
+  await assert.rejects(claimOnce("key", 60, { url: "https://kv.example", token: "x" }, fakeFetch(undefined).f));
+  assert.equal(storeConfig({ KV_REST_API_TOKEN: "", UPSTASH_REDIS_REST_TOKEN: "up" }).token, "up");
+});

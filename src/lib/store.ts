@@ -14,8 +14,8 @@ export interface StoreConfig {
 
 export function storeConfig(env: Record<string, string | undefined> = process.env): StoreConfig {
   return {
-    url: (env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL)?.trim().replace(/\/$/, "") || undefined,
-    token: (env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN)?.trim() || undefined,
+    url: (env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL)?.trim().replace(/\/$/, "") || undefined,
+    token: (env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN)?.trim() || undefined,
   };
 }
 
@@ -25,15 +25,17 @@ export function storeEnabled(cfg: StoreConfig): cfg is StoreConfig & { url: stri
 
 type Fetch = typeof fetch;
 
-async function command(cfg: StoreConfig & { url: string; token: string }, args: (string | number)[], f: Fetch): Promise<unknown> {
+async function command(cfg: StoreConfig, args: (string | number)[], f: Fetch): Promise<unknown> {
+  if (!storeEnabled(cfg)) throw new Error("store is not configured");
   const res = await f(cfg.url, {
+    cache: "no-store", signal: AbortSignal.timeout(5000),
     method: "POST",
     headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
     body: JSON.stringify(args),
   });
-  if (!res.ok) throw new Error(`store ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) throw new Error(`store ${res.status}`);
   const data = (await res.json()) as { result?: unknown; error?: string };
-  if (data.error) throw new Error(`store: ${data.error}`);
+  if (data.error || data.result === undefined) throw new Error("store command failed");
   return data.result;
 }
 
@@ -69,4 +71,9 @@ export async function incrWindow(
   const n = typeof result === "number" ? result : Number(result);
   if (!Number.isFinite(n)) throw new Error("store: bad counter");
   return n;
+}
+
+/** Redis REST commands with the same configuration and error handling as quotas. */
+export function kv(...args: (string | number)[]) {
+  return command(storeConfig(), args, fetch);
 }
