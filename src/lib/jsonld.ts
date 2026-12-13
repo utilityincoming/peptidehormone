@@ -11,6 +11,7 @@ import { hormoneFaq } from "@/lib/hormones";
 import type { Family } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
 import { regulatoryFor } from "./regulatory";
+import { comparisonTrials } from "./comparison-trials";
 import { comparisonFacts } from "./compare";
 import { referencesFor } from "@/lib/references";
 import { sameAsUrls, identifierProps } from "@/lib/identifiers";
@@ -431,6 +432,9 @@ export function compareLd(
 ): Node {
   const url = `${SITE_URL}/compare/${pair}`;
   const citations = new Map<string, Node>();
+  for (const trial of comparisonTrials(pair)?.trials ?? []) {
+    citations.set(trial.url, { "@type": "ScholarlyArticle", name: `${trial.name} · ${trial.publication}`, url: trial.url });
+  }
   for (const h of [a, b]) {
     for (const r of referencesFor(h.slug)) {
       const link = `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`;

@@ -1,0 +1,64 @@
+// Keyed by canonical pair. These trials supplement existing comparisons without
+// changing which pairs are generated or linked as standalone editorials.
+type Trial = {
+  name: string;
+  publication: string;
+  url: string;
+  design: string;
+  outcome: string;
+};
+
+type TrialEvidence = {
+  heading: string;
+  trials: Trial[];
+  context: string;
+};
+
+const evidence: Partial<Record<string, TrialEvidence>> = {
+  "liraglutide-vs-semaglutide": {
+    heading: "Weight change at 68 weeks",
+    trials: [{
+      name: "STEP 8",
+      publication: "Rubino et al., JAMA, 2022",
+      url: "https://pubmed.ncbi.nlm.nih.gov/35015037/",
+      design: "At 19 US sites, investigators randomized 338 adults with overweight or obesity and without diabetes. The open-label comparison included 126 assigned to weekly semaglutide (target 2.4 mg) and 127 to daily liraglutide (target 3.0 mg). The other 85 received matching placebo.",
+      outcome: "At week 68, mean body weight fell by 15.8% with semaglutide and 6.4% with liraglutide. The estimated difference in weight loss was 9.4 percentage points in favor of semaglutide (95% CI, 6.8 to 12.0).",
+    }],
+    context: "Both groups received counseling on diet and physical activity. The protocol allowed a lower maintenance dose for participants who could not tolerate the semaglutide target. Those unable to tolerate the liraglutide target had to stop treatment but could restart dose escalation.",
+  },
+  "exenatide-vs-semaglutide": {
+    heading: "HbA1c change at 56 weeks",
+    trials: [{
+      name: "SUSTAIN 3",
+      publication: "Ahmann et al., Diabetes Care, 2018",
+      url: "https://pubmed.ncbi.nlm.nih.gov/29246950/",
+      design: "In this open-label trial, investigators randomized 813 people with type 2 diabetes taking oral glucose-lowering drugs to weekly semaglutide (1.0 mg) or weekly extended-release exenatide (2.0 mg).",
+      outcome: "The primary outcome was change in glycated hemoglobin (HbA1c). At week 56, mean HbA1c fell by 1.5 percentage points with semaglutide and 0.9 with exenatide. The estimated difference in reduction was 0.62 percentage points in favor of semaglutide (95% CI, 0.44 to 0.80).",
+    }],
+    context: "The 2.4-hour half-life in the chart below describes immediate-release exenatide. SUSTAIN 3 used the extended-release formulation.",
+  },
+  "exenatide-vs-liraglutide": {
+    heading: "Two exenatide formulations in 26-week trials",
+    trials: [
+      {
+        name: "LEAD-6",
+        publication: "Buse et al., The Lancet, 2009",
+        url: "https://pubmed.ncbi.nlm.nih.gov/19515413/",
+        design: "Investigators randomized 464 adults with type 2 diabetes taking metformin, a sulfonylurea or both to daily liraglutide (1.8 mg) or twice-daily immediate-release exenatide (10 micrograms).",
+        outcome: "At week 26, mean glycated hemoglobin (HbA1c) fell by 1.12 percentage points with liraglutide and 0.79 with exenatide. The estimated difference in reduction was 0.33 percentage points in favor of liraglutide (95% CI, 0.18 to 0.47).",
+      },
+      {
+        name: "DURATION-6",
+        publication: "Buse et al., The Lancet, 2013",
+        url: "https://pubmed.ncbi.nlm.nih.gov/23141817/",
+        design: "This trial randomized 912 adults with type 2 diabetes taking oral glucose-lowering drugs to daily liraglutide (1.8 mg) or weekly extended-release exenatide (2 mg).",
+        outcome: "At week 26, mean HbA1c fell by 1.48 percentage points with liraglutide and 1.28 with exenatide. The estimated difference in reduction favored liraglutide by 0.21 percentage points (95% CI, 0.08 to 0.33). The upper limit exceeded the prespecified 0.25-point margin, so the trial did not establish noninferiority of weekly exenatide.",
+      },
+    ],
+    context: "Both open-label trials compared exenatide with liraglutide. Neither directly compared the two exenatide formulations. The half-life chart below applies to the immediate-release form used in LEAD-6.",
+  },
+};
+
+export function comparisonTrials(canonicalPair: string) {
+  return evidence[canonicalPair];
+}

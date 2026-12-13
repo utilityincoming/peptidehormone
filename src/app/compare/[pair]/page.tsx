@@ -25,6 +25,7 @@ import {
   compareMetaDescription,
 } from "@/lib/compare";
 import { compareLd } from "@/lib/jsonld";
+import { comparisonTrials } from "@/lib/comparison-trials";
 import { comparisonEditorial } from "@/lib/compare-editorials";
 import { BpcTbComparison } from "@/components/compare-bpc-tb";
 import { SemaTirzComparison } from "@/components/compare-sema-tirz";
@@ -96,6 +97,7 @@ export default async function ComparePairPage({
   ).slice(0, 6);
   // Structured data carries the canonical URL so both directions describe one entity.
   const canonicalPair = comparePairPath(...canonicalComparePair(a.slug, b.slug));
+  const evidence = comparisonTrials(canonicalPair);
 
   return (
     <>
@@ -116,7 +118,7 @@ export default async function ComparePairPage({
             {a.name} vs {b.name}
           </h1>
           {!editorial && <div className="compare-origin">
-            <span>Auto-generated comparison</span>
+            <span>{evidence ? "Comparison with trial evidence" : "Auto-generated comparison"}</span>
             {relatedEditorials.map(([left, right]) => <Link key={left + right} href={compareHref(left, right)}>
               Related editorial · {getHormone(left)!.name} vs {getHormone(right)!.name}
             </Link>)}
@@ -126,6 +128,22 @@ export default async function ComparePairPage({
           </p>
 
           <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
+          {evidence && (
+            <section aria-labelledby="trial-evidence" className="reference-card mt-6 max-w-3xl p-5 sm:p-6">
+              <h2 id="trial-evidence" className="font-display text-2xl font-semibold">{evidence.heading}</h2>
+              {evidence.trials.map(trial => (
+                <article key={trial.url} className="mt-5 space-y-2 leading-7">
+                  <h3 className="flex flex-wrap items-baseline gap-x-3">
+                    <a href={trial.url} className="font-semibold text-accent underline">{trial.name}</a>
+                    <span className="text-sm text-secondary">{trial.publication}</span>
+                  </h3>
+                  <p>{trial.design}</p>
+                  <p>{trial.outcome}</p>
+                </article>
+              ))}
+              <p className="mt-4 border-t border-ink/10 pt-3 text-sm leading-6 text-secondary">{evidence.context}</p>
+            </section>
+          )}
           <div className="mt-6">
             <CompareTable hormones={[a, b]} />
           </div>
