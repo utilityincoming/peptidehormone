@@ -52,7 +52,10 @@ test("navigate from a family to an essay and a comparison", async ({ page }, inf
   await expect(header.locator('a[href="/compare"]')).toHaveCount(0);
   await header.getByRole("link", { name: "Pipeline", exact: true }).click();
   await expect(page).toHaveURL(/\/pipeline$/);
-  await page.getByRole("contentinfo").getByRole("link", { name: "Comparisons", exact: true }).click();
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.locator('a[href="/compare"]')).toHaveCount(0);
+  await footer.getByRole("link", { name: "Catalog", exact: true }).click();
+  await page.getByRole("main").locator('a[href="/compare"]').click();
   await expect(page).toHaveURL(/\/compare$/);
   await page.locator('main a[href="/compare/bpc-157-vs-tb-500"]').click();
   await expect(page).toHaveURL(/\/compare\/bpc-157-vs-tb-500$/);
