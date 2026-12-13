@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Section, P, Em, Callout, LINK } from "@/components/insight";
+import { Section, P, Callout, LINK } from "@/components/insight";
 import { SEMA_TIRZ_COMPARISON, SEMA_TIRZ_SOURCES } from "@/lib/compare-editorials";
 
 function Source({ id, children }: { id: keyof typeof SEMA_TIRZ_SOURCES; children: ReactNode }) {
@@ -17,7 +17,7 @@ export function SemaTirzComparison() {
       <div>
         <p className="text-xs leading-6 text-ink/50">
           Evidence synthesis:{" "}
-          <time dateTime={SEMA_TIRZ_COMPARISON.updated}>2026-11-14</time>
+          <time dateTime={SEMA_TIRZ_COMPARISON.updated}>{SEMA_TIRZ_COMPARISON.updated}</time>
         </p>
         <nav aria-label="On this comparison" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a className={LINK} href="#same-brake">The same brake</a>
@@ -29,179 +29,95 @@ export function SemaTirzComparison() {
         </nav>
       </div>
 
-      <Callout label="Bottom line">
-        On weight, tirzepatide beat semaglutide head-to-head. On the gut, the two are
-        close cousins: both work partly by <Em>slowing the stomach</Em>, which is why
-        the early nausea and the changed bowel habits feel so similar. The slowing
-        fades over weeks while the appetite effect stays — and that gap is exactly what
-        the next generation of molecules is trying to widen.
+      <Callout label="What the trial measured">
+        The open-label <Source id="surmount5">SURMOUNT-5 trial</Source> randomly assigned participants to{" "}
+        <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link> or{" "}
+        <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link>. The primary outcome was
+        percentage change in body weight. The trial did not isolate how much of that change came from slower gastric emptying.
       </Callout>
 
       <div id="same-brake" className="scroll-mt-24">
-        <Section title="Two drugs, one brake on the gut">
+        <Section title="What moved more slowly in the first hour?">
           <P>
-            It is easy to read{" "}
-            <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link> and{" "}
-            <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link> as a
-            one-receptor drug versus a two-receptor drug, and on weight that framing has
-            a clear answer: in the open-label{" "}
-            <Source id="surmount5">SURMOUNT-5 trial</Source>, tirzepatide produced a mean
-            weight reduction of 20.2% at 72 weeks against 13.7% for semaglutide. But the
-            effect a person notices in week one is not on the scale. It is in the
-            stomach, and there the two drugs are far more alike.
+            One way to estimate how fast a meal leaves the stomach is to give paracetamol with it and
+            measure how much reaches the bloodstream. In a study of oral semaglutide in 15 people with
+            type 2 diabetes, <Source id="oralSemaGe">Dahl and colleagues</Source> measured 31% lower
+            paracetamol exposure in the first hour than with placebo. That percentage describes drug
+            absorption. It does not measure the fraction of the meal left in the stomach.
           </P>
           <P>
-            Both slow <Em>gastric emptying</Em> — the rate at which the stomach releases
-            its contents into the intestine. Semaglutide delays it most sharply in the
-            first hour after a meal (
-            <Source id="semaGe">Hjerpsted et&nbsp;al., 2018</Source>; oral semaglutide
-            cut first-hour emptying by about a third in{" "}
-            <Source id="oralSemaGe">Dahl et&nbsp;al., 2021</Source>). Tirzepatide, for
-            all its extra receptor, delays emptying to a degree{" "}
-            <Em>comparable</Em> to a selective GLP-1 drug (
-            <Source id="tirzGe">Urva et&nbsp;al., 2020</Source>). The GIP receptor is
-            doing other work; the brake on the stomach is largely the GLP-1 arm in both
-            molecules.
-          </P>
-          <P>
-            That brake is not a side effect that happens to come along. It is part of
-            how the drugs work: a stomach that empties slowly keeps you full for longer
-            and flattens the glucose spike after eating. The trouble is that the same
-            slowed gut is what you feel as nausea, fullness and bloating.
+            The observation window matters. In a separate semaglutide study,{" "}
+            <Source id="semaGe">Hjerpsted and colleagues</Source> found a delay in the first hour.
+            Across the full five hours after the meal, gastric emptying was similar to placebo.
           </P>
         </Section>
       </div>
 
       <div id="bowel" className="scroll-mt-24">
-        <Section title="The bowel experience">
+        <Section title="What participants reported">
           <P>
-            Because the drugs slow motility along the whole upper gut rather than the
-            stomach alone, the lived experience is a package. Food sits longer. A normal
-            portion now arrives against a stomach that is already full, so the first
-            mouthfuls satisfy and the last ones turn you off — useful for eating less,
-            unpleasant when it tips into nausea. Transit through the small bowel slows
-            too, which tends toward <Em>constipation and bloating</Em>, though some
-            people get diarrhea instead, and vomiting is common in the opening weeks (
-            <Source id="clinical">Jalleh et&nbsp;al., 2024</Source>).
+            In <Source id="surmount5">SURMOUNT-5</Source>, gastrointestinal events were the most common
+            adverse events in both groups. Most were mild or moderate and occurred as doses increased.
+            The timing of nausea, vomiting, diarrhea or constipation alone cannot tell you how fast a
+            participant’s stomach emptied.
           </P>
           <P>
-            Most of this is mild to moderate and settles, but the slowing has
-            consequences worth naming plainly. A stomach that empties slowly can still
-            hold food after an overnight fast, which matters before procedures: retained
-            gastric contents are seen more often in people on these drugs at the time of
-            endoscopy or anesthesia (
-            <Source id="clinical">Jalleh et&nbsp;al., 2024</Source>). It is the reason
-            anesthesia and endoscopy teams now ask whether a patient is taking one.
+            An endoscopy answers a different question. In{" "}
+            <Source id="clinical">a review of GLP-1 receptor agonists</Source>, Jalleh and colleagues
+            found that people taking these drugs more often had material left in the stomach at upper
+            endoscopy. Aspiration was rare.
           </P>
-          <Callout label="The honest comparison">
-            There is no clean winner on tolerability. Tirzepatide slows the stomach much
-            like a GLP-1 drug, so the fullness mechanism is shared. For both, the
-            gastrointestinal effects cluster during <Em>dose escalation</Em> and ease
-            afterwards — which is the clue to why they happen at all.
-          </Callout>
         </Section>
       </div>
 
       <div id="fades" className="scroll-mt-24">
-        <Section title="Why the gut adapts and the appetite doesn't">
+        <Section title="Where the two-week figure comes from">
           <P>
-            Here is the fact that reorganizes the whole picture: the gastric slowing{" "}
-            <Em>fades</Em>. The delay in emptying measured after a single dose undergoes
-            tachyphylaxis — the gut adapts to it. In tirzepatide&rsquo;s own emptying
-            study, the acute delay seen in mice was essentially gone after two weeks of
-            continued treatment, and in people the effect diminished with repeated doses
-            (
-            <Source id="tirzGe">Urva et&nbsp;al., 2020</Source>). The same waning was
-            seen with liraglutide, where a clear delay at five weeks had attenuated by
-            sixteen (
-            <Source id="liraTachy">Halawi et&nbsp;al., 2017</Source>).
+            <Source id="tirzGe">Urva and colleagues</Source> compared tirzepatide with semaglutide in
+            mice. Both slowed gastric emptying after a single dose. After two weeks of treatment the
+            researchers no longer detected that effect in the mice.
           </P>
           <P>
-            The appetite suppression does not fade on the same schedule. So the two
-            effects come apart over time: the gut-slowing that drives the nausea is
-            largely an <Em>early</Em> phenomenon, while the central brake on hunger — the
-            part doing the durable work — persists. That single dissociation explains
-            the standard advice. Slow dose escalation is not timidity; it is giving the
-            stomach time to adapt to each step before the dose rises again, so the
-            nausea never gets far ahead of the tolerance.
+            The four-week human study in the same paper tested tirzepatide, dulaglutide and placebo.
+            The delay diminished with repeated doses in healthy participants. In participants with type 2
+            diabetes who received increasing doses of tirzepatide, some delay remained.
+          </P>
+          <P>
+            A third drug illustrates why a smaller effect matters.{" "}
+            <Source id="liraTachy">Halawi and colleagues</Source> measured how long it took half a solid
+            meal to leave the stomach. With liraglutide, the delay was smaller at week 16 than at week 5,
+            yet still significant compared with placebo. None of these time points predicts when nausea
+            will resolve for an individual.
           </P>
         </Section>
       </div>
 
       <div id="gip" className="scroll-mt-24">
-        <Section title="The GIP receptor’s possible contribution">
+        <Section title="What the GIP experiments tested">
           <P>
-            If tirzepatide slows the stomach about as much as semaglutide, does its
-            second receptor help the gut at all? There is a mechanistic reason it might.
-            In animal models, activating the <Em>GIP receptor</Em> blunted the nausea
-            and vomiting caused by GLP-1 receptor agonism (
-            <Source id="giNausea">Borner et&nbsp;al., 2021</Source>), acting in the
-            hindbrain areas that process both appetite and the signal to vomit. On that
-            logic, a molecule that hits GIP alongside GLP-1 could carry more anti-obesity
-            punch for a given amount of nausea.
-          </P>
-          <P>
-            The honest caveat is that this is a preclinical argument, and it has not been
-            cleanly shown to translate into fewer symptoms for people in a way that
-            separates it from dose and titration. It belongs in the same ledger as the
-            rest of tirzepatide&rsquo;s{" "}
-            <Link href="/insights/not-two-drugs-in-one" className={LINK}>
-              imbalanced, biased pharmacology
-            </Link>
-            : a real and interesting mechanism whose clinical size is still being
-            measured. But it is the first concrete hint that the gut side of these drugs
-            is a <Em>tunable</Em> parameter, not a fixed tax on the weight loss.
+            <Source id="giNausea">Borner and colleagues</Source> studied mice, rats and musk shrews.
+            Across those models, activating GIP receptors reduced illness behavior or vomiting triggered
+            by GLP-1 receptor activation. To isolate that effect in humans, researchers would need to
+            vary GIP activity while holding other factors constant. Comparing the two drugs changes{" "}
+            <Link href="/insights/not-two-drugs-in-one" className={LINK}>more than one receptor interaction</Link>.
           </P>
         </Section>
       </div>
 
       <div id="next" className="scroll-mt-24">
-        <Section title="Where the next molecules are headed">
+        <Section title="Does a third receptor change tolerability?">
           <P>
-            Tie the threads together and a design brief appears. The useful part of the
-            gut effect — early fullness, blunted glucose — overlaps with the unpleasant
-            part, but they are not the same thing, and the gastric brake fades while the
-            appetite brake lasts. The goal of the next generation is to widen that gap:
-            keep the durable appetite effect, shrink the early gut punishment.
+            <Link href="/hormones/retatrutide" className={LINK}>Retatrutide</Link> adds glucagon receptor
+            activation to GIP and GLP-1 receptor activity. The{" "}
+            <Link href="/insights/the-triple-agonist" className={LINK}>three targets</Link> explain the
+            nickname GLP-3. It names no specific receptor.
           </P>
           <P>
-            Three levers are already visible. The first is simply <Em>titration</Em>,
-            now taken seriously as part of the drug rather than an afterthought. The
-            second is the GIP receptor&rsquo;s apparent anti-nausea contribution. The
-            third is biased signaling — building molecules that favor the pathways tied
-            to benefit over those tied to nausea, the logic behind tirzepatide&rsquo;s
-            reshaped GLP-1 activity.
-          </P>
-          <P>
-            <Link href="/hormones/retatrutide" className={LINK}>Retatrutide</Link>, the
-            triple agonist that adds the glucagon receptor, is the current far edge of
-            this. It is worth being precise about it, because it is often called a
-            &ldquo;GLP-3,&rdquo; which is not a real thing — there is no GLP-3 receptor.
-            It is a three-receptor agonist (GIP, GLP-1 and glucagon), the next step in
-            the one-, two-, three-receptor sequence, and its story is told in{" "}
-            <Link href="/insights/the-triple-agonist" className={LINK}>
-              the triple agonist explained
-            </Link>
-            . On the gut, retatrutide is not yet the gentle drug the design brief is
-            reaching for: gastrointestinal events were still its most common adverse
-            effects in both its{" "}
-            <Source id="reta2">phase 2</Source> and{" "}
-            <Source id="reta3">phase 3</Source> trials, dose-related and partly mitigated
-            by starting at a low dose — the same escalation story, at a higher ceiling of
-            efficacy.
-          </P>
-          <P>
-            Whether adding glucagon, or tuning the signaling further, can genuinely
-            <Em> decouple</Em> strong weight loss from a slowed gut is the open question
-            the field is now testing. The honest reading of semaglutide versus
-            tirzepatide is that they are two points on that same curve, closer on the gut
-            than on the scale — and the interesting molecules are the ones trying to bend
-            the curve, not just climb it. That distinction between a mechanism and a
-            proven, better-tolerated outcome is the recurring caution of{" "}
-            <Link href="/insights/mechanism-is-not-proof" className={LINK}>
-              mechanism is not proof
-            </Link>
-            .
+            To check whether a <Link href="/insights/mechanism-is-not-proof" className={LINK}>proposed
+            mechanism</Link> improves tolerability, look at the comparator and the events people reported.
+            In the <Source id="reta2">phase 2 obesity trial</Source> and{" "}
+            <Source id="reta3">TRIUMPH-1</Source>, the comparator was placebo. Gastrointestinal events
+            remained the most common adverse events.
           </P>
         </Section>
       </div>

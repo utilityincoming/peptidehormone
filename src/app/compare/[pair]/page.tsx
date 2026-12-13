@@ -19,6 +19,8 @@ import {
   parseComparePair,
   staticComparePairs,
   compareFaq,
+  comparisonFacts,
+  comparisonSummary,
   compareMetaTitle,
   compareMetaDescription,
 } from "@/lib/compare";
@@ -120,7 +122,7 @@ export default async function ComparePairPage({
             </Link>)}
           </div>}
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
-            {editorial?.intro ?? `${a.summary} ${b.summary} Side by side: type, evidence tier, receptor, molecular weight, and half-life — the same fields as each monograph, rearranged so the engineering difference is visible.`}
+            {editorial?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
           </p>
 
           <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
@@ -221,6 +223,16 @@ export default async function ComparePairPage({
                 <h3 className="font-display text-xl font-semibold"><Link href={`/hormones/${h.slug}`}>{h.name}</Link></h3>
                 <p className="mt-3 leading-7">{h.mechanism}</p>
                 <ul className="mt-4 space-y-3 text-sm text-accent">
+                  {comparisonFacts(h).map(({ text, sources }) => (
+                    <li key={text} className="text-ink/75">
+                      {text}
+                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                        {sources.map(source => (
+                          <a className="text-accent underline" key={source.url} href={source.url}>{source.label}</a>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
                   {referencesFor(h.slug).map(r => <li key={r.pmid}>
                     <a className="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`}>{r.title}</a> ({r.year})
                   </li>)}

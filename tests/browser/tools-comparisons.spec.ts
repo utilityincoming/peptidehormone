@@ -46,7 +46,8 @@ test("pair picker opens curated and custom pairs with evidence-aware differences
   await page.getByLabel("First molecule").selectOption("bpc-157");
   await page.getByLabel("Second molecule").selectOption("tb-500");
   await page.getByRole("link", {name:"Open comparison", exact:true}).click();
-  await expect(page.getByText("Neither molecule has a numeric catalog half-life to plot.")).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Why no curve is shown"})).toBeVisible();
+  await expect(page.getByRole("img", {name:/shared linear time/})).toHaveCount(0);
   await page.getByLabel("Second molecule").selectOption("oxytocin");
   await page.getByRole("link", {name:"Inspect side by side"}).click();
   await expect(page.getByRole("heading", {name:"Analog comparison",exact:true})).toBeVisible();
@@ -89,4 +90,32 @@ test("full-length thymosin binding values stay with the assayed form", async ({ 
     await expect(row.getByRole("cell").first()).toContainText("Affinity · Unknown");
     await expect(row.locator(".action-label")).toHaveText(["Unknown", "Unknown"]);
   }
+});
+
+test("qualified half-lives remain visible without adding model curves", async ({ page }) => {
+  await page.goto("/compare/sermorelin-vs-tesamorelin");
+  const figure = page.locator("figure").filter({ hasText: "Single-dose washout" });
+  await expect(figure).toContainText("8 min (Egrifta SV)");
+  await expect(figure).toContainText("11 min (Egrifta WR)");
+  await expect(figure).toContainText("No curve");
+  await expect(figure.locator("svg path[fill=none]")).toHaveCount(1);
+  await expect(figure.locator('a[href*="022505s020lbl"]')).toHaveCount(1);
+
+  await page.goto("/compare/brenipatide-vs-survodutide");
+  const evidence = page.locator("figure").filter({ hasText: "Why no curve is shown" });
+  await expect(evidence).toContainText("9.08–12.5 days");
+  await expect(evidence).toContainText("weekly injections");
+  await expect(evidence.locator("svg path[fill=none]")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Phase 2 MASH trial" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "RENEW-ALC-1" })).toBeVisible();
+});
+
+test("comparison articles distinguish the measured outcomes and record dates", async ({ page }) => {
+  await page.goto("/compare/semaglutide-vs-tirzepatide");
+  await expect(page.locator("#same-brake")).toContainText("31% lower paracetamol exposure");
+  await expect(page.locator("#fades")).toContainText("in the mice");
+  await expect(page.locator("dd").filter({ hasText: "Urva" })).toContainText("Some delay remained");
+  await page.goto("/compare/bpc-157-vs-tb-500");
+  await expect(page.locator("main")).toContainText("public example");
+  await expect(page.locator("main")).not.toContainText("fictional");
 });

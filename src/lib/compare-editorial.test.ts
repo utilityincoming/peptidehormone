@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getHormone } from "./hormones";
-import { compareFaq, compareMetaTitle, compareMetaDescription } from "./compare";
+import { compareFaq, compareMetaTitle, compareMetaDescription, comparisonSummary, uniqueComparePairs } from "./compare";
 
 const bpc = getHormone("bpc-157")!;
 const tb = getHormone("tb-500")!;
@@ -36,9 +36,29 @@ test("semaglutide/tirzepatide comparison supplies GI-specific FAQs and metadata 
 
 test("the sitemap includes each registered comparison once in its canonical direction", async () => {
   const { default: sitemap } = await import("../app/sitemap");
-  const { uniqueComparePairs, comparePairPath } = await import("./compare");
+  const { comparePairPath } = await import("./compare");
   const published = sitemap().map(entry => new URL(entry.url).pathname)
     .filter(path => path.startsWith("/compare/")).sort();
   const canonical = uniqueComparePairs().map(pair => `/compare/${comparePairPath(...pair)}`).sort();
   assert.deepEqual(published, canonical);
+});
+
+test("comparison summaries identify the approved populations", () => {
+  assert.match(comparisonSummary(getHormone("tesamorelin")!), /adults with HIV-associated lipodystrophy/);
+  assert.match(comparisonSummary(getHormone("pt-141")!), /acquired, generalized .* in premenopausal women/);
+});
+
+test("comparison citations include PK links and both mechanisms when reading lists are empty", async () => {
+  const { compareLd } = await import("./jsonld");
+  for (const [left, right] of uniqueComparePairs()) {
+    const a = getHormone(left)!;
+    const b = getHormone(right)!;
+    const graph = JSON.stringify(compareLd(a, b, left + "-vs-" + right, compareFaq(a, b)));
+    for (const h of [a, b]) {
+      for (const record of h.pkSources ?? []) assert.ok(graph.includes(record.url), h.slug);
+      if (h.slug === "brenipatide" || h.slug === "survodutide") {
+        for (const record of h.factSources.flat()) assert.ok(graph.includes(record.url), h.slug);
+      }
+    }
+  }
 });
