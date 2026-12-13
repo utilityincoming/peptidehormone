@@ -75,24 +75,33 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     return () => clearInterval(timer);
   }, [seconds]);
 
-  // Refresh the signed session and any pending reservation on page load.
+  const [attempt, setAttempt] = useState(0);
+  const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
-    let cancelled = false;
-    fetch("/api/pass")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((s: PassStatus | null) => {
-        if (!cancelled && s) {
-          setStatus(current => current ?? s);
-          countdown(s.cooldown);
-          setQueued(s.readyAt || 0);
-          if (s.enabled && !s.pass && s.remaining === 0) setExhausted(true);
-        }
+    const controller = new AbortController();
+    fetch("/api/pass", { cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]) })
+      .then(async r => {
+        if (!r.ok) throw new Error();
+        const s: PassStatus = await r.json();
+        if (!s.enabled || !s.token) throw new Error();
+        if (controller.signal.aborted) return;
+        setStatus(s);
+        countdown(s.cooldown);
+        setQueued(s.readyAt || 0);
+        setExhausted(!s.pass && s.remaining === 0);
       })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+      .catch(() => {
+        if (!controller.signal.aborted) setUnavailable(true);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+
+  function retrySession() {
+    setUnavailable(false);
+    setStatus(null);
+    setError(null);
+    setAttempt(n => n + 1);
+  }
 
   const [ready, setReady] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -169,7 +178,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
 
   async function send(text: string, resume = false) {
     const trimmed = text.trim();
-    if (active.current || seconds || (!resume && (!trimmed || exhausted || queued || status?.remaining === 0))) return;
+    if (!status?.token || unavailable || active.current || seconds || (!resume && (!trimmed || exhausted || queued || status?.remaining === 0))) return;
     if (!navigator.onLine) { setInput(trimmed); setOffline(true); return; }
     const controller = new AbortController();
     active.current = controller;
@@ -177,7 +186,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     setElapsed(0);
     setRateLimited(false);
     if (!resume) track("agent_question_submitted");
-    if (status?.token) countdown(20);
+    countdown(20);
     if (resume) setQueued(0);
     setError(null);
     setInput("");
@@ -233,6 +242,10 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
       } else if (!res.ok) {
         setMessages(messages);
         setInput(trimmed);
+        if (["session_token", "configuration", "store"].includes(data.code)) {
+          setUnavailable(true);
+          return;
+        }
         setRateLimited(res.status === 429);
         setError(res.status === 429 && !data?.error ? "Too many questions at once. Wait a moment, then send this question again." : data?.error ?? "The answer could not be loaded. Try sending your question again.");
       } else {
@@ -336,7 +349,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
-                    disabled={Boolean(seconds || queued || exhausted || status?.remaining === 0)}
+                    disabled={Boolean(!status?.token || unavailable || seconds || queued || exhausted || status?.remaining === 0)}
                     onClick={() => send(s)}
                     className="rounded-xl border border-ink/10 bg-panel/40 p-4 text-left text-sm leading-6 text-ink/75 transition-colors hover:border-accent/50 hover:text-ink"
                   >
@@ -432,18 +445,24 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           />
           {loading ? <button type="button" onClick={() => active.current?.abort()} className="min-h-11 rounded-xl border border-ink/30 px-4">Stop</button> : <button
             type="submit"
-            disabled={offline || !input.trim() || Boolean(seconds || queued || exhausted || status?.remaining === 0)}
+            disabled={offline || !input.trim() || Boolean(!status?.token || unavailable || seconds || queued || exhausted || status?.remaining === 0)}
             className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 hover:brightness-110 font-medium text-surface-deep transition-opacity disabled:opacity-40"
           >
             {seconds ? `Ask (${seconds}s)` : "Ask"}
           </button>}
         </form>
+        {unavailable && (
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 px-6 pb-3 text-sm text-secondary">
+            <p role="status">The agent is temporarily unavailable. Your draft is still here.</p>
+            <button type="button" className="min-h-11 text-accent underline" onClick={retrySession}>Retry connection</button>
+          </div>
+        )}
         {queued > 0 ? (
           <p role="status" className="mx-auto max-w-3xl px-6 pb-3 text-sm text-secondary">
             Your question is queued for {new Date(queued).toISOString().slice(0, 10)} UTC. Keep this tab open or return in this browser that day. The encrypted question and context expire at the end of that day.
           </p>
         ) : status?.busy && <p role="status" className="mx-auto max-w-3xl px-6 pb-2 text-sm text-secondary">The agent is busy, expect a short wait.</p>}
-        {!queued && metered && status && typeof status.remaining === "number" && status.remaining > 0 && (
+        {!unavailable && !queued && metered && status && typeof status.remaining === "number" && status.remaining > 0 && (
           <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-secondary">
             You have {status.remaining} {status.remaining === 1 ? "question" : "questions"} today.
           </p>

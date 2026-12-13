@@ -28,8 +28,9 @@ test("no page publishes a supplier, sponsored, or tracking link", async ({ page,
 });
 
 test("the agent keeps citations readable and offers checkout after free questions run out", async ({ page }) => {
+  await page.clock.install();
   await page.route("**/api/pass", route => route.fulfill({json:{
-    enabled:true, pass:false, remaining:1, limit:5, checkoutUrl:"/research/pass",
+    enabled:true, token:"fixture", pass:false, remaining:1, limit:5, checkoutUrl:"/research/pass",
   }}));
   let exhausted = false;
   await page.route("**/api/chat", route => route.fulfill(exhausted
@@ -46,6 +47,7 @@ test("the agent keeps citations readable and offers checkout after free question
   await expect(page.getByRole("link", {name:"store",exact:true})).toHaveCount(0);
   await expect(page.getByText(/Study and store/)).toBeVisible();
   exhausted = true;
+  await page.clock.fastForward(21000);
   await input.fill("Check another study");
   await expect(page.getByRole("button", {name:"Ask",exact:true})).toBeDisabled();
   await expect(checkout).toHaveAttribute("href", "/research/pass");

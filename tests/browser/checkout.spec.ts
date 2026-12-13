@@ -15,7 +15,7 @@ test("last free question through embedded checkout, receipt and redemption", asy
   const code = "PH-TEST-PASS-DEMO-12345678";
   await page.route("**/api/pass", async route => {
     if (route.request().method() === "POST") pass = route.request().postDataJSON().code === code;
-    await route.fulfill({ json: { enabled: true, pass, remaining, limit: 1, checkoutUrl: "/research/pass" } });
+    await route.fulfill({ json: { enabled: true, token: "fixture", pass, remaining, limit: 1, checkoutUrl: "/research/pass" } });
   });
   await page.route("**/api/chat", route => route.fulfill(pass
     ? { json: { content: "Pass answer" } }
