@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Em, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -16,26 +16,28 @@ export const metadata: Metadata = insightMetadata(insight, "What Is AOD-9604? Th
 
 // External primary source — named inline so the evidence grade stays checkable.
 const REF = {
-  heffernan: "https://pubmed.ncbi.nlm.nih.gov/11713213/", // Heffernan et al. 2001, Endocrinology — AOD9604 lipolysis via β3-AR in obese and β3-AR-KO mice
+  heffernan: "https://pubmed.ncbi.nlm.nih.gov/11713213/",
+  witkamp: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/",
+  stier: "https://doi.org/10.4021/jem157w",
 } as const;
 
 // FAQ — surfaced as FAQPage JSON-LD via insightLd().
 const FAQS = [
   {
     q: "What is AOD-9604?",
-    a: "AOD-9604 is a synthetic fragment of human growth hormone — its C-terminal tail, residues 176–191, with an added tyrosine. It was designed on the theory that GH's fat-burning (lipolytic) activity lives in that fragment and can be separated from GH's growth, IGF-1 and glucose effects. The goal was a clean fat-loss drug with none of growth hormone's baggage. The design idea was sound; the human results were not.",
+    a: "AOD-9604 is a synthetic fragment of human growth hormone — its C-terminal tail, residues 176–191, with an added tyrosine. It was designed on the theory that GH's fat-burning (lipolytic) activity lives in that fragment and can be separated from GH's growth, IGF-1 and glucose effects. The goal was a clean fat-loss drug with none of growth hormone's baggage. The clinical program stopped for insufficient efficacy.",
   },
   {
     q: "Does AOD-9604 actually cause fat loss?",
-    a: "In rodents, it did: AOD-9604 reduced weight gain and increased lipolysis and fat oxidation, apparently through the β3-adrenergic pathway, without raising IGF-1 or harming insulin sensitivity the way whole growth hormone does. In humans, controlled obesity trials did not show significant weight loss versus placebo, and development as a weight-loss drug was discontinued. The effect that worked in mice did not translate to people.",
+    a: "In mice, Heffernan and colleagues found increased β3 receptor expression and concluded that the effect on lipolysis was indirect with respect to that receptor. In people, Witkamp’s review reports insufficient efficacy in a 24-week obesity trial with 536 participants.",
   },
   {
     q: "Why did AOD-9604's obesity trials fail?",
-    a: "The honest answer is that nobody fully knows, but the pattern is familiar: a lipolytic effect robust in rodent fat cells simply did not produce meaningful weight loss in human trials. The separation of fat metabolism from GH's other actions succeeded — AOD-9604 genuinely doesn't raise IGF-1 — but the fat-loss benefit it was built to deliver wasn't there in people. A clean fragment of a fat-burning hormone is not the same as a fat-burning drug.",
+    a: "The trial result alone does not explain why. A change in fat metabolism in a mouse and a sustained change in body weight in people are different endpoints.",
   },
   {
     q: "Is AOD-9604 approved or proven for weight loss?",
-    a: "No. It was never approved as a weight-loss drug, and its pivotal obesity development was halted after the trials failed to show benefit. It persists in the research-peptide and cosmetic markets on the strength of its mechanism story and rodent data — claims that run ahead of the controlled human evidence, which is negative for the thing it is sold to do.",
+    a: "No. Development for obesity stopped in 2007 after a 24-week trial showed insufficient efficacy, according to Witkamp’s 2011 review.",
   },
 ];
 
@@ -92,73 +94,41 @@ export default function Article() {
 
             <ClauseFigure />
 
-            <Section title="The separation worked">
+            <Section title="What changed in the mice">
               <P>
-                In the narrow technical sense, the split succeeded. In obese mice, AOD-9604
-                induced weight loss and raised lipolytic activity, apparently by engaging the
-                β3-adrenergic pathway — the main fat-burning receptor on the fat cell — and the
-                effect tracked with β3-adrenergic receptor expression (
+                Heffernan and colleagues reported increased expression of the β3-adrenergic
+                receptor in mice. They concluded that the fragment’s effect on lipolysis
+                was <Em>not directly mediated</Em> through that receptor (
                 <a href={REF.heffernan} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Heffernan et&nbsp;al., Endocrinology, 2001
                 </a>
-                ). Just as importantly, it did <Em>not</Em> carry growth hormone&rsquo;s
-                liabilities: no IGF-1 rise, and none of the insulin-sensitivity harm chronic GH
-                can cause.
-              </P>
-              <P>
-                So the engineering brief was met. The fragment really had been separated from
-                the rest of GH biology — you could give it and not get growth signaling or a
-                glucose penalty. On the strength of that, and real rodent fat-loss data, it
-                looked like a genuine candidate. The question was whether the kept clause would
-                still say something in a human being.
+                ). An increase in the amount of a receptor leaves open how the signal reaches it.
               </P>
             </Section>
 
-            <Section title="But the clause was empty in people">
+            <Section title="What happened in the obesity trial">
               <P>
-                It did not. In controlled human obesity trials, AOD-9604 failed to produce
-                significant weight loss over placebo, and its development as a weight-loss drug
-                was discontinued. The lipolysis that was robust in a mouse&rsquo;s fat cells
-                simply did not translate into meaningful fat loss in a person. The separation
-                had worked and the kept half turned out to do nothing useful — you had cleanly
-                isolated a clause that, in humans, said almost nothing.
-              </P>
-              <Callout label="The lesson in the failure">
-                Splitting a hormone to keep one of its actions is only worth it if that action
-                survives the split <em>in people</em>. AOD-9604 proves the separation can
-                succeed while the prize evaporates: no IGF-1, no glucose penalty — and no weight
-                loss either. &ldquo;A fragment of a fat-burning hormone&rdquo; is not the same
-                sentence as &ldquo;a drug that burns your fat.&rdquo;
-              </Callout>
-            </Section>
-
-            <Section title="Why it still sells">
-              <P>
-                And yet AOD-9604 did not disappear. It lives on in the research-peptide and
-                cosmetic markets, marketed for fat loss on exactly the lipolytic story its own
-                pivotal trial failed to support — the rodent mechanism and the appealing
-                &ldquo;GH fat fragment&rdquo; framing doing the work that the human data
-                won&rsquo;t. It is the cleanest small example of the gap this site keeps
-                flagging between a molecule&rsquo;s <Em>mechanism</Em> and its{" "}
-                <Em>proven effect</Em>: the first can be real and the second absent, and a
-                marketplace will happily sell the first as if it were the second.
+                In a <a className={LINK} href={REF.witkamp}>2011 review of weight management drugs</a>,
+                R. F. Witkamp reported that development stopped in 2007 after a 24-week
+                trial in 536 people showed insufficient efficacy. That account gives the
+                reason for stopping. It supplies no estimate of the difference in weight
+                between groups.
               </P>
               <P>
-                The obesity trial put the claim to a direct test. People who received AOD-9604 lost no more weight than those on placebo within the trial’s margin of uncertainty.
+                If you open the <a href={REF.stier} className={LINK}>human studies reported by Stier and colleagues</a>,
+                check the outcome in the title. Their safety and tolerability paper describes 502 adults in a 24-week study.
+                The two accounts give different counts. Neither provides enough detail here
+                to reconcile them or calculate a treatment effect on weight.
               </P>
-              <Bullets
-                items={[
-                  ["AOD-9604 is GH's lipolytic fragment", "The C-terminal hGH(176-191) tail, isolated to keep growth hormone's fat-burning while dropping its growth, IGF-1 and glucose actions — a 'keep one clause' design."],
-                  ["The separation genuinely worked", "In mice it drove lipolysis via the β3-adrenergic pathway, with no IGF-1 rise and no insulin-sensitivity harm. The fat-metabolism clause was cut cleanly from the rest."],
-                  ["But human obesity trials failed", "Controlled trials showed no significant weight loss over placebo; development as a weight-loss drug was discontinued. The rodent effect didn't translate."],
-                  ["Mechanism is not proof", "A clean fragment of a fat-burning hormone is not a fat-burning drug. The separation succeeded and the kept half did nothing useful in people."],
-                  ["It persists on claims the data don't support", "AOD-9604 is still sold for fat loss on its mechanism story — the sharpest small case of marketing running ahead of a negative trial."],
-                ]}
-              />
             </Section>
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              We corrected the account of β3 receptor activity in mice and identified the human trial evidence separately.
+            </p>
 
             <AlsoOn essay="the-half-that-did-nothing" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
@@ -190,7 +160,7 @@ function ClauseFigure() {
         viewBox="0 0 600 236"
         className="w-full"
         role="img"
-        aria-label="Growth hormone carries several clauses; AOD-9604 isolates the C-terminal tail hGH(176-191) to keep the fat-mobilizing clause. The separation works in mice but the kept clause is empty in humans."
+        aria-label="The C-terminal region of growth hormone inspired AOD-9604. Researchers measured lipolysis in mice and weight change in people."
       >
         {/* clause labels above the GH chain */}
         <text x="118" y="26" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">grow tissue</text>
@@ -212,15 +182,14 @@ function ClauseFigure() {
 
         {/* AOD-9604 fragment */}
         <rect x="455" y="138" width="75" height="24" rx="8" fill="var(--accent-blue)" fillOpacity="0.14" stroke="var(--accent-blue)" strokeOpacity="0.5" strokeWidth="1.5" />
-        <text x="300" y="155" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.7" fontSize="12.5" fontFamily="var(--font-space-grotesk), sans-serif">AOD-9604 = the fat clause, cut clean and kept →</text>
+        <text x="300" y="155" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.7" fontSize="12.5" fontFamily="var(--font-space-grotesk), sans-serif">AOD-9604 = a modified GH fragment →</text>
 
         {/* outcomes */}
-        <text x="300" y="192" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In mice — lipolysis works ✓</text>
-        <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">In humans — no weight loss ✗</text>
+        <text x="300" y="192" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Mice · increased lipolysis</text>
+        <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">People · insufficient efficacy at 24 weeks</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        The subtraction is the easy, verifiable half: the tail really does drop GH&rsquo;s growth, IGF-1 and glucose clauses.
-        The hard half is whether the kept clause still speaks in a person — and here it didn&rsquo;t.
+        The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.
       </figcaption>
     </figure>
   );

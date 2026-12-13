@@ -194,12 +194,10 @@ export default function Article() {
               </P>
               <TwoArmFigure />
               <P>
-                hCG stands in for LH, and only for LH. It relights the Leydig arm &ndash;
-                the intratesticular testosterone, the steroid cascade, the estradiol
-                &ndash; and leaves the Sertoli arm dark. That is why hCG keeps the testes
-                full-sized and holds some sperm production, while a man who wants full
-                fertility back, especially after a long shutdown, usually needs FSH as
-                well.
+                hCG acts at the LH receptor on Leydig cells. In the Coviello study,
+                investigators measured testosterone inside the testis. Testicular
+                volume, sperm production and the chance of a pregnancy are separate
+                outcomes. You need evidence for each.
               </P>
               <P>
                 That is where hMG earns its place. Human menopausal gonadotropin, or
@@ -232,9 +230,9 @@ export default function Article() {
               <Bullets
                 items={[
                   ["Testosterone alone", "The floor. Both arms dark, the testes idle, the axis silent. The serum number is right, and men still often describe a flatness, a sense of being switched off, sometimes a testicular emptiness or ache. Everything upstream of the injection goes unmade."],
-                  ["Testosterone with hCG", "The Leydig arm back on: intratesticular testosterone and the steroid cascade restored, the testes full. This is where the 'switched on again' reports cluster, from libido to drive to a steadier baseline. The catch is estradiol. hCG revives the testis's own aromatization, so some men swing high and have to manage it; the hormone that helps is also the one that can overshoot."],
+                  ["Testosterone with hCG", "The randomized experiment measured intratesticular testosterone. Reports of changes in mood and drive come from a different kind of evidence."],
                   ["hCG plus hMG or FSH", "Both arms awake. Added mostly when fertility is the goal: sperm production, inhibin B, the fuller testicular ecosystem. What men report here is less a mood shift than a sense of completeness, the gland doing its whole job again rather than the steroid half alone."],
-                  ["A SERM instead, enclomiphene or clomiphene", "Skip the injections and lift the whole axis from the top by taking estrogen's brake off the pituitary: your own LH and FSH, pulsatile, fertility preserved. It works only if the pituitary is intact, and older clomiphene carries a long-lived estrogenic isomer that can bring its own mood and visual side effects. Enclomiphene is the cleaner cut."],
+                  ["A SERM instead, enclomiphene or clomiphene", "These drugs reduce estrogen feedback at the pituitary: your own LH and FSH, pulsatile, fertility preserved. It works only if the pituitary is intact, and older clomiphene carries a long-lived estrogenic isomer that can bring its own mood and visual side effects. Enclomiphene is the cleaner cut."],
                   ["Pulsatile GnRH", "The most faithful copy of physiology, restoring both gonadotropins in rhythm rather than as a steady dose. It needs a pump and an intact pituitary, so it stays largely a specialist tool, but it is the reference standard the rest of the ladder is only approximating."],
                 ]}
               />
@@ -254,7 +252,7 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["Reassurance", "hCG keeps the testes full-sized and fertility on the table. Men on testosterone alone often describe feeling switched off; men who add hCG describe feeling switched on. Some of that is mood following self-image rather than serum chemistry, which makes it no less real to the person living in it."],
+                  ["Reassurance", "Expectations about reproductive function might affect how a person describes mood. The reports do not isolate that effect."],
                   ["Expectancy", "hCG is usually added by a motivated man hoping for exactly this result, with no blinding and no control arm. Subjective wellbeing is the single endpoint most easily moved by anticipation."],
                   ["A bad setup, corrected", "Some of the credit belongs to undoing an error — a crashed estradiol, an over-suppressed axis — rather than to anything hCG adds that is new. The improvement is genuine; the story a man tells about why can still be wrong."],
                 ]}
@@ -282,8 +280,8 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["Well established", "hCG maintains intratesticular testosterone and testicular function while exogenous testosterone suppresses the axis, preserving testis size and fertility. This rests on randomized, dose-response human data (Coviello 2005)."],
-                  ["Settled, for fertility", "Beyond maintaining intratesticular testosterone, adding FSH activity (as hMG or recombinant FSH) restores spermatogenesis, most clearly in hypogonadotropic hypogonadism. The division of labor between the LH and FSH arms is standard reproductive endocrinology, not conjecture."],
+                  ["Measured in the testis", "In the randomized Coviello experiment (2005), intratesticular testosterone varied with hCG dose during gonadotropin suppression. That result alone does not establish preservation of fertility or testicular size."],
+                  ["A separate endpoint", "Sperm production involves FSH signaling in Sertoli cells. Evidence about sperm counts and pregnancy requires studies that tracked those outcomes."],
                   ["Well grounded", "Estradiol is independently necessary for male libido, erectile function, and mood; restoring the testis's own estrogen output is a real, measurable route to feeling better (Finkelstein 2013)."],
                   ["Plausible, not proven", "A broader circulating steroid milieu — pregnenolone, progesterone, and the neuroactive steroids they feed — as a path to a steadier baseline. The biology is sound; no controlled trial has tested hCG-on-TRT against a mood endpoint."],
                   ["Confounded", "The subjective 'mental benefit' reports are unblinded and uncontrolled, and they mix chemistry with reassurance, expectancy, and the quiet correction of bad protocols."],
@@ -309,6 +307,11 @@ export default function Article() {
             </Section>
 
             {/* Cross-links */}
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              The Coviello study measured intratesticular testosterone. We withdrew the inference about testicular size and fertility.
+            </p>
+
             <AlsoOn essay="the-rest-of-the-cascade" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>

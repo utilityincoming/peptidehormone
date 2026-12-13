@@ -16,10 +16,10 @@ export const metadata: Metadata = insightMetadata(insight, "When a Peptide Mix G
 
 const REF = {
   zapadka: "https://pubmed.ncbi.nlm.nih.gov/29147559/",
-  robinson: "https://pubmed.ncbi.nlm.nih.gov/11172027/",
+  robinson: "https://pubmed.ncbi.nlm.nih.gov/11437952/",
   westermark: "https://pubmed.ncbi.nlm.nih.gov/21742788/",
-  brange: "https://pubmed.ncbi.nlm.nih.gov/8257962/",
-  nagy: "https://pubmed.ncbi.nlm.nih.gov/23121320/",
+  brange: "https://pubmed.ncbi.nlm.nih.gov/8019699/",
+  nagy: "https://pubmed.ncbi.nlm.nih.gov/23075118/",
   fdaImm: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-assessment-therapeutic-protein-products",
   lantus: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a",
   symlin: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff",
@@ -211,40 +211,28 @@ export default function Article() {
               </P>
               <P>
                 On the slow clock, the chains that remain dissolved keep reacting.
-                Three edits matter most for what a receptor can still do, and all three
-                accelerate when a blend forces the wrong pH.
+                Three chemical changes illustrate why a clear solution still needs stability data.
               </P>
             </Section>
 
             <Section title="Deamidation rewrites the backbone">
               <P>
                 Asparagine, especially in Asn–Gly, deamidates through a succinimide
-                ring. The ring reopens two ways: ordinary aspartate, or isoaspartate,
-                in which the backbone itself runs through the side-chain carbon. The
-                peptide gains one extra methylene in the main chain and a new negative
-                charge, at a site that used to be neutral. Half-times for unstructured
-                Asn–Gly can be on the order of a day under warm, neutral-to-alkaline
-                conditions and much longer in the cold or in a folded protein; other
-                sequences take months or years. Sequence and pH are the whole clock (
+                ring. It reopens to form aspartate or isoaspartate.
+                In a series of 94 model peptides, Robinson and colleagues measured how the
+                sequence around an asparagine affected the rate of deamidation (
                 <a href={REF.robinson} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Robinson &amp; Robinson, 2001 · PMID 11172027
+                  Robinson et&nbsp;al., 2001 · PMID 11437952
                 </a>
                 ).
               </P>
               <P>
-                A receptor does not bind “a peptide of about the right weight.” It
-                reads a surface: a precise spacing of charges and backbone hydrogen
-                bonds. Isoaspartate changes both. Depending on whether that asparagine
-                sat in a contact, the edited chain can lose affinity, become a weaker
-                <Term slug="partial-agonist">partial agonist</Term>, or — if the contact was not important — keep most of
-                its activity while presenting a new epitope. You cannot see which of
-                those you have. Insulin’s own pharmaceutical history is this reaction:
-                deamidation at specific A- and B-chain asparagines is a primary
-                solution-state pathway, pH-dependent, and one reason insulin
-                formulations are buffered where they are rather than where a second
-                peptide might prefer (
+                A change in the backbone may alter the surface a receptor recognizes.
+                A binding assay would tell you whether affinity changed. Measuring chemical
+                degradation alone leaves that question open. For a formulation example,
+                Brange and Langkjær reviewed the structure and stability of insulin (
                 <a href={REF.brange} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Brange &amp; Langkjær, 1993 · PMID 8257962
+                  Brange &amp; Langkjær, 1993 · PMID 8019699
                 </a>
                 ).
               </P>
@@ -262,16 +250,14 @@ export default function Article() {
                 of air.
               </P>
               <P>
-                Disulfides fail differently, and pH is the switch. Thiol–disulfide
-                exchange is carried by the thiolate anion, so the rate climbs sharply
-                as pH approaches the cysteine pKa, near 8, and is effectively frozen
-                under the acidic conditions many peptides are deliberately stored at (
+                The thiolate form of a cysteine side chain participates in thiol–disulfide
+                exchange. Its abundance depends on pH and the local chemical environment.
+                Nagy reviewed the kinetics of these reactions (
                 <a href={REF.nagy} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Nagy, 2013 · PMID 23121320
+                  Nagy, 2013 · PMID 23075118
                 </a>
-                ). Mix two cysteine-containing peptides, or a free-thiol peptide with a
-                disulfide peptide, and push the blend toward neutral or alkaline pH,
-                and the bridges reshuffle. Insulin is two chains and three disulfides;
+                ). A reaction mechanism alone gives no rate for a particular mixture.
+                Insulin has two chains and three disulfides;
                 the wrong pairing is not insulin. Oxytocin and vasopressin are
                 single disulfides whose ring <Em>is</Em> the pharmacophore. A scrambled
                 ring is a different instruction, or no instruction, delivered at the
@@ -365,6 +351,11 @@ export default function Article() {
                 ))}
               </dl>
             </section>
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              Three links now point to the papers on deamidation, insulin stability and thiol exchange. We removed rate estimates that lacked matching experimental conditions.
+            </p>
 
             <AlsoOn essay="when-the-mix-goes-solid" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

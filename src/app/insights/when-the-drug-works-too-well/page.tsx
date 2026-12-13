@@ -64,29 +64,12 @@ export default function Article() {
               </Link>
               .
             </P>
-            <Section title="The people it helped most">
+            <Section title="When treatment ends">
               <P>
-                There is a particular kind of quiet distress that shows up once the
-                weight is off. The drug worked. It worked better than anything the person
-                had tried in twenty years of trying. And now the thought of stopping -
-                because of cost, or supply, or a doctor&rsquo;s raised eyebrow, or just the
-                sense that surely one shouldn&rsquo;t <Em>need</Em> a medication forever -
-                arrives with a knot of something like shame. <Em>Why can&rsquo;t I just
-                keep this off on my own?</Em>
+                If you lost weight on a <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>
+                {" "}drug, a trial average tells you how a group fared after stopping.
+                It leaves open how much of that change you will experience.
               </P>
-              <P>
-                Here is the first and most important thing this piece has to say: that
-                question is aimed at the wrong target. The difficulty of coming off a{" "}
-                <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> is not a
-                referendum on your discipline. It is the predictable, well-documented
-                behavior of a body that is very good at defending its own fat mass - and
-                the better the drug worked, the more there is to defend. The efficacy and
-                the difficulty are the same fact seen from two sides.
-              </P>
-              <Callout label="The reframe in one line">
-                A GLP-1 that is hard to stop is not a drug that trapped you. It is a drug
-                that is still doing its job - and the job, it turns out, does not finish.
-              </Callout>
             </Section>
 
             <Section title="Your body is defending a number">
@@ -131,35 +114,23 @@ export default function Article() {
                 The drug does not delete the hunger signal or reset the set point. It sits
                 on the other side of the scale, pharmacologically opposing the defense -
                 turning appetite down, slowing gastric emptying, and making the brain read
-                &ldquo;enough&rdquo; sooner. For as long as it is on board, the body&rsquo;s
-                push to regain is matched by an equal push the other way.
+                &ldquo;enough&rdquo; sooner. The size of each effect varies.
               </P>
               <P>
-                Which tells you exactly what stopping does. It does not return you to some
-                neutral baseline. It <Em>removes the counterweight</Em> from a defense
-                that never left. The hunger, the blunted fullness, the lowered burn - all
-                of it is still there, quietly, the whole time you were succeeding. Take
-                the drug away and that biology is simply unopposed again. Weight regain
-                after stopping is not relapse in the moral sense. It is untreated obesity
-                resuming, on schedule.
+                After treatment ends, appetite and weight often rise again. Following
+                participants over time shows how much the group average changes.
               </P>
             </Section>
 
             <Section title="The withdrawal trials">
               <P>
-                This is not a hunch or a metaphor stretched too far - it is one of the
-                most consistent findings in the whole metabolic literature, because the
-                trials were deliberately built to test it. Take people who have already
-                lost weight on the drug, split them into keep-going and stop groups, and
-                watch. The picture is the same every time.
+                STEP 4 and SURMOUNT-4 compared continued treatment with a switch to
+                placebo. The STEP 1 extension followed people after treatment ended.
               </P>
               <TrajectoryChart />
               <TrialTable />
               <P>
-                Read together, these say something both sobering and clarifying: the loss
-                holds while the drug is on board and reverses when it comes off, across
-                different molecules and different trials. A 2026 meta-analysis pooling
-                cessation data landed on the same trajectory (
+                A 2026 meta-analysis also found weight regain after treatment ended (
                 <a href={REF.regainMeta} target="_blank" rel="noopener noreferrer" className={LINK}>
                   eClinicalMedicine, 2026
                 </a>
@@ -168,93 +139,32 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Chronic is the honest word">
+            <Section title="What the withdrawal trials leave open">
               <P>
-                A blood-pressure pill stops working when you stop taking it. The withdrawal trials put obesity alongside other chronic conditions that need ongoing management.
+                In STEP 4, participants who completed the semaglutide run-in were
+                randomized to continue the drug or switch to placebo. SURMOUNT-4
+                used a similar design with tirzepatide. Both trials measured weight
+                change after that choice. Neither randomized people to different
+                tapering schedules.
               </P>
-              <Callout label="Not addiction - a different thing entirely">
-                It is worth being precise, because the language of &ldquo;can&rsquo;t quit&rdquo;
-                invites the wrong comparison. GLP-1 agonists are not reinforcing: there is
-                no high, no craving for the drug itself, no need to escalate the dose to
-                chase a feeling, and no withdrawal syndrome when you stop. What comes back
-                is appetite, not a habit. If anything, the early signals point the other
-                way - this class is being studied for <Em>reducing</Em> addictive
-                behaviors. &ldquo;Hard to stop&rdquo; here means &ldquo;the condition is
-                still there,&rdquo; not &ldquo;the drug has hold of you.&rdquo;
+              <P>
+                In the <a href="https://pubmed.ncbi.nlm.nih.gov/35441470/" className={LINK}>STEP 1 extension</a>,
+                researchers followed a subset of participants after both semaglutide and
+                the structured lifestyle intervention ended. The study leaves the separate
+                contribution of each change unresolved.
+              </P>
+              <Callout label="Reading the graph">
+                If you follow the line for the placebo group, each point represents a
+                group average. The study did not test a weight threshold for restarting treatment.
               </Callout>
-              <P>
-                None of which means anyone is sentenced to injections forever. It means
-                the honest starting frame is maintenance, not cure - and that time off,
-                when it is the right call, is a decision made with open eyes rather than a
-                test of character you were always going to fail.
-              </P>
-            </Section>
-
-            <Section title="So when is time off reasonable?">
-              <P>
-                Plenty of the time, there are real and good reasons to pause, taper, or
-                stop - and wanting to is not irrational. What matters is separating the
-                reasons that come with a plan from the ones driven by that misplaced
-                shame. Legitimate reasons a clinician will actually work with:
-              </P>
-              <Bullets
-                items={[
-                  ["Pregnancy or trying to conceive", "Labels advise stopping well before a planned pregnancy - two months ahead, for semaglutide - because safety in pregnancy is not established. This is a clear, non-negotiable off-ramp."],
-                  ["Surgery and procedures", "Because these drugs slow gastric emptying, anesthesia guidance now advises holding them before procedures to lower aspiration risk. A planned, temporary pause with a restart date."],
-                  ["Cost, supply, or side effects", "The most common real-world reasons. They are worth naming honestly rather than dressing up as willpower - and they are exactly the constraints the next generation of drugs is built to ease."],
-                  ["A considered trial off", "Some people have lost a modest amount, built durable habits, and want to see whether they can hold it on a lower dose or none. A reasonable experiment - if it is run as an experiment, with a plan."],
-                ]}
-              />
-              <P>
-                For many people with established obesity, the plain reality is that
-                indefinite maintenance is the medically sound answer, the same way it is
-                for hypertension. That is not a defeat. But time off is a legitimate
-                choice, and the difference between it going well and going badly is almost
-                entirely in how it is done.
-              </P>
-            </Section>
-
-            <Section title="And how to do it well">
-              <P>
-                If you and a clinician decide to step down, the biology above points to a
-                handful of principles. None of this is a protocol - doses and timing
-                belong to you and your prescriber - but the shape of a good off-ramp is
-                well understood.
-              </P>
-              <Bullets
-                items={[
-                  ["Prefer a maintenance dose to a cliff", "The emerging strategy is treat-to-maintain: find the lowest dose that holds the loss rather than stopping outright. The counterweight can often be smaller than the dose it took to lose the weight - it just cannot usually go to zero."],
-                  ["Taper, do not drop", "Stepping the dose down gradually gives appetite time to rise slowly instead of rebounding all at once. The evidence for tapering specifically is still thin, but it follows directly from how the defense behaves."],
-                  ["Build the scaffolding while you are on it", "The quiet-appetite window the drug creates is the time to install what has to hold afterward: protein at every meal and resistance training to protect muscle (see the muscle-preservation piece), plus the routines that outlast the prescription."],
-                  ["Set a restart trigger in advance", "Decide, before you taper, the amount of regain at which you resume - and treat hitting it as the plan working, not as failure. An off-ramp with a return ticket. Stopping is not a one-way test you pass or flunk."],
-                  ["Expect appetite to come back", "It will, and it is not the drug 'leaving your system' punishing you - it is your own physiology resuming. Naming that in advance takes most of the sting out of it."],
-                ]}
-              />
-            </Section>
-
-            <Section title="The frontier: making maintenance easy">
-              <P>
-                For people who have lost weight, the practical question is how much of each week goes into maintaining that loss. Drug developers are testing longer intervals and oral formulations.
-              </P>
-              <Bullets
-                items={[
-                  ["Maintenance that barely registers", "Oral GLP-1s like orforglipron and longer-interval dosing are turning maintenance from a weekly injection into something closer to a daily pill or an occasional one - the kind of regimen people actually stay on for years."],
-                  ["Higher-quality weight to defend", "Pairing a GLP-1 with myostatin-pathway drugs preserves, even builds, muscle during loss. Keep more of the metabolically active tissue and the weight you hold is sturdier and easier to maintain."],
-                  ["Induction, then maintenance", "The field is starting to think in two phases - a stronger agent to get the weight off, a gentler one to keep it there - borrowing a playbook that works across chronic medicine."],
-                  ["Does the defense ever ease?", "The open, optimistic question: whether deep, sustained loss can gradually lower the defended weight itself, so maintenance gets easier over time rather than staying a lifelong standoff. Unproven - but exactly the right thing to be studying."],
-                ]}
-              />
-              <P>
-                So if you are the person at the top of this piece - the one it worked for,
-                quietly worried about the day you stop - the science is on your side twice
-                over. Once, in telling you the struggle was never a character flaw. And
-                again, in the direction of travel: toward maintenance so easy that the
-                question stops being <Em>how do I get off this?</Em> and becomes simply{" "}
-                <Em>how do I keep feeling this good?</Em>
-              </P>
             </Section>
 
             {/* Cross-links */}
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              We removed tapering and restart instructions. The withdrawal studies did not compare those strategies.
+            </p>
+
             <AlsoOn essay="when-the-drug-works-too-well" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
@@ -379,9 +289,7 @@ function TrajectoryChart() {
         </text>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        Schematic of the randomized-withdrawal pattern, drawn from the trials below. The
-        blue lead-in is everyone losing weight on the drug; after the stop point the paths
-        split by one variable only - whether the drug stays on board.
+        Illustrative group trajectories in a randomized withdrawal trial. Individual responses vary.
       </figcaption>
     </figure>
   );
@@ -423,7 +331,7 @@ function TrialTable() {
     <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
-          Randomized-withdrawal trials of GLP-1-class drugs showing weight regain after stopping
+          Weight after stopping semaglutide or tirzepatide
         </caption>
         <thead className="font-mono text-[10px] uppercase tracking-wide text-ink/40">
           <tr className="border-b border-ink/10">
@@ -443,9 +351,7 @@ function TrialTable() {
         </tbody>
       </table>
       <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        Randomized-withdrawal designs: lose the weight on the drug, then keep going or
-        stop. The verdict is consistent across molecules - the effect lasts as long as the
-        treatment does.
+        STEP 4 and SURMOUNT-4 randomized the withdrawal decision. The STEP 1 extension was observational.
       </figcaption>
     </figure>
   );

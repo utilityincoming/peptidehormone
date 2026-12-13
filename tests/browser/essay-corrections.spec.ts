@@ -1,0 +1,26 @@
+import { expect, test } from "@playwright/test";
+
+const records = [
+  ["the-four-letter-peptide", ["14501183"], "no change in total spontaneous tumor incidence"],
+  ["the-clock-you-cant-audit", ["1025114230714"], "overall spontaneous tumor incidence were unchanged"],
+  ["the-touch-deficit", ["12851303", "15740822"], "Molinoff"],
+  ["when-the-mix-goes-solid", ["11437952", "8019699", "23075118"], "deamidation"],
+  ["four-ways-to-hear-a-hormone", ["8343952"], "JAK2"],
+  ["when-the-drug-works-too-well", ["35441470", "38078870"], "STEP 1 extension"],
+  ["the-half-that-did-nothing", ["11713213", "PMC3130908", "jem157w"], "502 adults"],
+  ["the-rest-of-the-cascade", ["15713727"], "intratesticular testosterone"],
+  ["where-the-powder-comes-from", ["morganlewis.com"], "two numbers"],
+  ["the-complexity-ladder", ["/media/71510/download"], "biological activity from protein quantity"],
+] as const;
+
+for (const [slug, sources, finding] of records) {
+  test(`${slug} keeps the corrected finding and source links`, async ({ page }) => {
+    await page.goto(`/insights/${slug}`);
+    const main = page.locator("main");
+    await expect(main.getByText("Correction · 13 December 2026.", { exact: true })).toHaveCount(1);
+    await expect(main).toContainText(finding, { ignoreCase: true });
+    for (const source of sources) {
+      await expect(main.locator(`a[href*="${source}"]`).first()).toBeAttached();
+    }
+  });
+}
