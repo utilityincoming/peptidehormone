@@ -59,7 +59,10 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     fetch("/api/pass")
       .then((r) => (r.ok ? r.json() : null))
       .then((s: PassStatus | null) => {
-        if (!cancelled && s) setStatus(current => current ?? s);
+        if (!cancelled && s) {
+          setStatus(current => current ?? s);
+          if (s.enabled && !s.pass && s.remaining === 0) setExhausted(true);
+        }
       })
       .catch(() => {});
     return () => {

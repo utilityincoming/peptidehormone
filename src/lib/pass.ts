@@ -190,7 +190,7 @@ export function mintCode(secret: string, seed: string): string {
 
 export function verifyMintedCode(raw: string, secret: string): boolean {
   const parts = normaliseCode(raw).split("-");
-  if (parts.length !== 5 || parts[0] !== CODE_PREFIX) return false;
+  if (parts.length !== 5 || parts[0] !== CODE_PREFIX || parts.slice(1, 4).some(p => p.length !== 4)) return false;
   const body = parts[1] + parts[2] + parts[3];
   const sig = parts[4];
   if (body.length !== CODE_BODY_LEN || sig.length !== CODE_SIG_LEN) return false;
@@ -218,4 +218,13 @@ export function cookieHeader(
   ]
     .filter(Boolean)
     .join("; ");
+}
+
+export function receiptToken(id: string, secret: string) {
+  return seal(`receipt:${Date.now()}:${id}`, secret);
+}
+
+export function receiptId(token: string | undefined, secret: string) {
+  const [type, time, id] = unseal(token, secret)?.split(":") ?? [];
+  return type === "receipt" && Date.now() - Number(time) < 3600000 ? id : null;
 }
