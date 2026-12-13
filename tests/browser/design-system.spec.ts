@@ -137,7 +137,7 @@ test("insight cards keep their cover, summary, and keyboard affordance across br
   const link = card.getByRole("link");
   await expect(link).toHaveAccessibleName(await title.innerText());
   const summary = title.locator("+ p");
-  expect((await summary.innerText()).trim().split(/\s+/)).toHaveLength(22);
+  for (const text of await page.locator(".insight-card h2 + p").allInnerTexts()) expect(text.trim().split(/\s+/).length).toBeLessThanOrEqual(22);
 
   for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
     await page.setViewportSize({ width, height: 900 });

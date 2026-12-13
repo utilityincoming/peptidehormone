@@ -7,7 +7,7 @@ import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { INSIGHTS } from "@/lib/insights";
+import { INDEX_ESSAYS } from "@/lib/insights";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,7 +27,7 @@ export default async function InsightsIndex() {
           name: "Insights — mechanistic deep-dives",
           description:
             "Long-form, research-grade deep-dives into peptide hormone mechanisms and signaling.",
-          items: INSIGHTS.map((i) => ({ name: i.title, path: `/insights/${i.slug}` })),
+          items: INDEX_ESSAYS.map((i) => ({ name: i.title, path: `/insights/${i.slug}` })),
           crumbs: [
             { name: "Home", path: "/" },
             { name: "Insights", path: "/insights" },
@@ -51,7 +51,7 @@ export default async function InsightsIndex() {
               <span>{referenceCounts.essays} essays</span>
               <span>{referenceCounts.families} signaling families</span>
               <Link href="/catalog" className="underline underline-offset-2">{referenceCounts.molecules} catalog molecules</Link>
-              <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparisons</Link>
+              <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparison pages</Link>
               <Link href="/tools" className="underline underline-offset-2">{referenceCounts.tools} tools</Link>
             </p>
           </Container>

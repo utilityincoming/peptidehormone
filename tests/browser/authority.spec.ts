@@ -25,8 +25,13 @@ test("one agent invitation per route, one shared funding line and editorial cred
     expect(links.length,path).toBe(path==="/research" ? 0 : 1);
     expect(doc.querySelectorAll('a[href^="/research?q="]').length,path).toBe(0);
     if (/^\/(hormones|insights)\//.test(path)) {
-      expect(doc.querySelector("[data-editor]")?.text,path).toBe("Edited by the Peptide Hormone editorial team");
+      const credit = doc.querySelector("[data-editor]")?.text;
+      expect(credit,path).toMatch(path.startsWith("/hormones/") ? /^Reviewed by the editorial team · .+/ : /Published \d{4}-\d{2}-\d{2}/);
       expect(links[0].text,path).toContain("Ask the agent about");
+    }
+    if (path.startsWith("/hormones/")) {
+      expect(doc.querySelectorAll("blockquote").length, path).toBe(1);
+      expect(text.search(/In the literature|Selected literature/), path).toBeGreaterThan(text.indexOf("Ask the agent about"));
     }
     if (process.env.BILLING_ENABLED !== "true") {
       expect(doc.querySelectorAll('a[href="/research/pass"],#checkout-form').length,path).toBe(0);

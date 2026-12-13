@@ -1,16 +1,186 @@
-.scroll { max-height: 75svh; overflow: auto; border: 1px solid var(--card-rule); border-radius: var(--card-radius); }
-.table { border-spacing: 0; border-collapse: separate; width: 100%; min-width: 61rem; table-layout: fixed; text-align: left; font-size: .875rem; line-height: 1.5; }
-.table :is(td, th) { padding: .65rem; vertical-align: top; border-bottom: 1px solid var(--card-rule); }
-.table td { color: var(--text-secondary); }
-.table summary { cursor: pointer; font-weight: 600; }
-.table details p { margin-top: .6rem; }
-.table .milestone { color: var(--accent-teal); background: color-mix(in oklab, var(--accent-teal) 8%, var(--surface)); box-shadow: inset 0 2px var(--accent-teal); }
-.table a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
-.table thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); }
-.table th[scope="row"], .table thead th:first-child { position: sticky; left: 0; overflow-wrap: anywhere; background: var(--surface); border-right: 1px solid var(--card-rule); }
-.table thead th:first-child { z-index: 3; background: var(--panel); }
-.table .group { background: var(--surface-deep); }
+.scroll {
+  max-height: 75svh;
+  overflow: auto;
+  border: 1px solid var(--card-rule);
+  border-radius: var(--card-radius);
+}
+.table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  overflow-wrap: anywhere;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.table :is(td, th) {
+  padding: 0.65rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--card-rule);
+}
+.table td {
+  border-right: 1px solid var(--card-rule);
+  color: var(--text-secondary);
+}
+.table summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.table .milestone {
+  font-weight: 600;
+  color: var(--accent-teal);
+  background: color-mix(in oklab, var(--accent-teal) 11%, var(--surface));
+  box-shadow: inset 0 2px var(--accent-teal);
+}
+.table a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--panel);
+}
+.table th[scope="row"],
+.table thead th:first-child {
+  position: sticky;
+  left: 0;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border-right: 1px solid var(--card-rule);
+}
+.table thead th:first-child {
+  z-index: 3;
+  background: var(--panel);
+}
+.table .group {
+  background: var(--surface-deep);
+}
 @media (max-width: 40rem) {
-  .table th[scope="row"] > a { display: flex; align-items: center; min-height: 2.75rem; }
-  .table th[scope="row"] > a::after { content: none; }
+  .table th[scope="row"] > a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .table th[scope="row"] > a::after {
+    content: none;
+  }
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+.filters select {
+  background: var(--surface);
+  font-weight: 400;
+  padding: 0.6rem;
+  border: 1px solid var(--card-rule);
+  border-radius: 0.5rem;
+  max-width: 100%;
+  min-height: 44px;
+}
+.filters span {
+  margin: auto 0 0.7rem;
+  color: var(--text-secondary);
+}
+.table thead th {
+  padding-inline: 0.4rem;
+}
+.table thead th:first-child {
+  width: 20%;
+}
+.table thead th:nth-last-child(2) {
+  width: 16%;
+}
+.table thead th:last-child {
+  width: 11%;
+}
+.table thead th:nth-last-child(3) {
+  width: 10%;
+}
+.table td:last-child a,
+.meta {
+  display: block;
+  margin-top: 0.3rem;
+}
+.meta {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.tier {
+  display: inline-block;
+  font-size: 0.75rem;
+  margin-top: 0.35rem;
+}
+.table details[open] {
+  font-weight: 400;
+}
+@media (max-width: 71.99rem) {
+  .scroll {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+  }
+  .table thead,
+  .table td.empty {
+    display: none;
+  }
+  .table tr {
+    border: 1px solid var(--card-rule);
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .table th[scope="row"] {
+    position: static;
+    border: 0;
+  }
+  .table tr[data-molecule] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .table th[scope="row"],
+  .table td:last-child {
+    grid-column: 1/-1;
+  }
+  .table td:last-child {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 0;
+  }
+  .table td:nth-last-child(2)::before {
+    content: "Next expected readout";
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .table td.milestone::before {
+    content: "Position";
+    display: block;
+    font-size: 0.75rem;
+  }
 }

@@ -168,11 +168,6 @@ export default function AvailablePage() {
                   lot-level certificates come up this way; sellers that publish only a product page
                   do not.
                 </p>
-                <p className="mt-3 font-mono text-xs leading-6 text-ink/60">
-                  &ldquo;Epitalon&rdquo; &ldquo;certificate of analysis&rdquo; lot
-                  <br />
-                  &ldquo;Epithalon&rdquo; COA lot
-                </p>
               </div>
               <div>
                 <h3 className="font-display text-base font-semibold">Four questions to put to a supplier</h3>

@@ -638,7 +638,7 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   main :is(td, th, caption) > a::after { content: ""; position: absolute; inset: -.65rem -.25rem; }
 }
 
-.insight-cover { content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
+.insight-cover { border: 1px solid var(--card-rule); content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
 .insight-card:is(:hover, :has(a:focus-visible)) h2 { text-decoration: underline; text-underline-offset: .16em; }
 @media (prefers-reduced-motion: no-preference) {
   .insight-cover { transition: transform 160ms ease; }

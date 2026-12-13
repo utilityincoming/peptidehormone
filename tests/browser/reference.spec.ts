@@ -27,7 +27,7 @@ test("coverage totals follow the registries", async ({ page }) => {
     await page.goto(route);
     const main = page.getByRole("main");
     for (const [label, count] of Object.entries(referenceCounts)) {
-      const noun = label === "families" ? "signaling families" : label;
+      const noun = label === "families" ? "signaling families" : label === "comparisons" ? "comparison pages" : label;
       await expect(main).toContainText(new RegExp(`\\b${count}\\s*(?:catalog )?${noun}\\b`), { useInnerText: true });
     }
   }
@@ -197,6 +197,11 @@ test("the pipeline distinguishes curated registrations from ambiguous registry m
     .toHaveAttribute("href", "https://clinicaltrials.gov/study/NCT07668414");
 
   const noTrial = table.getByRole("rowgroup").filter({ hasText: "No registered trial documented" });
+  await expect(noTrial.locator('[data-molecule="epitalon"]')).toContainText("No match verifies");
+  expect(await table.locator("[data-molecule]").evaluateAll(rows => rows.every(row =>
+    row.querySelectorAll("[data-position]").length === 1 &&
+    row.textContent?.includes("registry matches:") && !row.textContent.includes("Unknown")
+  ))).toBe(true);
   const fragment = noTrial.getByRole("row").filter({ has: page.getByRole("link", { name: "TB-500", exact: true }) });
   await expect(fragment).not.toContainText("search match");
   await fragment.getByRole("link", { name: "Where this is going" }).click();

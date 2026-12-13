@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { TOOLS } from "@/lib/tools";
 import { FAMILIES } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
-import { INSIGHTS } from "@/lib/insights";
+import { INDEX_ESSAYS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 
 import { SITE_URL as BASE } from "@/lib/jsonld";
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...INSIGHTS.map((i) => ({
+    ...INDEX_ESSAYS.map((i) => ({
       url: `${BASE}/insights/${i.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

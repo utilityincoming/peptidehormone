@@ -41,7 +41,7 @@ export default function CatalogPage() {
               <nav aria-label="Related indexes" className="catalog-links">
                 <Link href="/families">{referenceCounts.families} families</Link>
                 <Link href="/insights">{referenceCounts.essays} essays</Link>
-                <Link href="/compare">{referenceCounts.comparisons} comparisons</Link>
+                <Link href="/compare">{referenceCounts.comparisons} comparison pages</Link>
                 <Link href="/tools">{referenceCounts.tools} tools</Link>
               </nav>
             </header>

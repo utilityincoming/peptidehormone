@@ -139,7 +139,7 @@ export default async function HormonePage({
               <div>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
                 <p>{h.lead}</p>
-                <EditorCredit />
+                <EditorCredit specialty={family?.name ?? h.class} />
               </div>
               {h.slug === "eloralintide" ? (
                 <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
@@ -207,7 +207,7 @@ export default async function HormonePage({
             <dl className="profile-facts">
               <div><dt>Sequence</dt><dd>{residues ? `${residues} residues` : "Unknown"}</dd></div>
               <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
-              <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>
+              {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
             </dl>
           </Container>
         </section>
@@ -215,7 +215,7 @@ export default async function HormonePage({
         <Container className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] lg:gap-16">
           {/* ── Main column ── */}
           <div className="profile-reading min-w-0">
-            <fieldset className="reading-width mb-6 hidden sm:block">
+            <fieldset aria-label="Reading width" className="reading-width mb-6 hidden sm:block">
               <legend className="text-sm font-semibold">Reading width</legend>
               <div className="mt-1 flex gap-4 text-sm">
                 <label><input type="radio" name="reading-width" value="standard" defaultChecked /> Standard</label>
@@ -249,9 +249,9 @@ export default async function HormonePage({
             </section>
 
             {h.thread && (
-              <p className="my-8 border-l-2 border-accent/50 pl-5 text-lg leading-8 text-ink/60">
+              <blockquote className="my-8 border-l-2 border-accent/50 pl-5 text-lg leading-8 text-ink/60">
                 {h.thread}
-              </p>
+              </blockquote>
             )}
             <section className="profile-section">
               <h2 className="font-display text-2xl font-semibold">Identity</h2>
@@ -494,6 +494,7 @@ export default async function HormonePage({
                 </Link>
               </section>
             )}
+            <AskResearch source="profile" topic={h.name} question={`Which effects of ${h.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
             <LiveEvidenceBlock slug={h.slug} label={h.abbr ?? h.name} />
 
             {references.length > 0 && (
@@ -639,9 +640,7 @@ export default async function HormonePage({
             <EvidenceUpdates />
           </aside>
         </Container>
-        <Container className="border-t border-ink/10 pb-8">
-          <AskResearch source="profile" topic={h.name} question={`Which effects of ${h.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
-        </Container>
+
       </main>
 
       <SiteFooter agent={false} />
