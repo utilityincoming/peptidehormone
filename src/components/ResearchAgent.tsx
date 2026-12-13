@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from
 import Link from "next/link";
 import { ShareAnswer } from "./ShareAnswer";
 import { responseLines } from "@/lib/response-lines";
+import { measure } from "@/lib/experiment";
 import { track } from "@vercel/analytics";
 import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -214,6 +215,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
         if (data.quota.readyAt) setQueued(data.quota.readyAt);
         if (data.quota.cooldown && !res.ok) countdown(data.quota.cooldown);
       }
+      if (res.ok && !resume && status?.billing === false) measure("ask");
       if (res.status === 202) {
         setMessages(messages);
         return;

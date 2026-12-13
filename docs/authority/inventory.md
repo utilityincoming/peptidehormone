@@ -5,19 +5,17 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | Route | Exact wording | Disposition |
 |---|---|---|
 | / | Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile. | keep |
-| / | →Mitochondrial-derived peptidesShort peptides encoded inside the mitochondrial genome that signal to the cell.MOTS-c · humanin | keep |
-| / | Short peptides encoded inside the mitochondrial genome that signal to the cell. | keep |
 | / | How this is funded | keep |
 | / | Peptide Hormone carries no affiliate links, referral codes, or sponsored placements, and links to no supplier. The methodology sets out how the reference is funded. | rewrite |
 | /methodology | How Peptide Hormone sources references, grades evidence, classifies molecules and bounds its scope: the standard behind an independent reference. | keep |
 | /methodology | PeptideHormone is an editorially independent, research-grade reference on the peptide hormone system — the endogenous signals that run the body and the engineered molecules redrawing the edge of research. It is a reference, not a store and not a clinic: no products, no storefront, no sponsored conclusions. The whole point of the project is to be the calm, checkable layer in a category that is loud with marketing and thin on rigor. | keep |
 | /methodology | Peptide Hormone carries no affiliate links, referral codes, or sponsored placements, and links to no supplier. It hosts no storefront, sells no peptides, and no page earns a commission when a reader buys something. The only thing the site sells is the optional Research Pass for the research agent, which buys more questions, not a conclusion. | rewrite |
-| /methodology | Research Pass | keep |
+| /methodology | Research Pass | remove |
 | /methodology | What stays walled off is the science. No evidence tier, no molecule’s grading, and no line of mechanism is ever softened, promoted, or reordered to move product. The day a conclusion bends to a seller is the day this project stops being worth reading. | rewrite |
 | /available | Evidence and regulatory status for catalog peptides that circulate as research-use material, with what a lot report must show. No suppliers listed. | keep |
 | /available | Peptide Hormone carries no affiliate links, referral codes, or sponsored placements, and links to no supplier. | keep |
 | /available | For the literature behind any molecule here, the research agent answers from PubMed, ClinicalTrials.gov, UniProt and PubChem, with linked citations. A Research Pass gives a year of unlimited questions. | rewrite |
-| /available | Research Pass | keep |
+| /available | Research Pass | remove |
 | /research | Ask the peptide hormone research agent — grounded answers with linked citations from PubChem, UniProt, ClinicalTrials.gov, and PubMed. | rewrite |
 | /research | Ask about a peptide, a receptor, or a study. Follow the linked sources to see what researchers measured. | keep |
 | /research | Read a worked exampleWhy do oxytocin and vasopressin act differently?Two amino acids differ. See how the sequences relate to water balance and reproduction. | keep |
@@ -26,7 +24,7 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /research/pass | Unlimited research questions | keep |
 | /research/pass | One year of unlimited access to the research assistant: cited answers grounded in PubMed, ClinicalTrials.gov, UniProt and PubChem, with no daily limit. Educational reference only, not medical advice. After payment, copy your single-use code from the confirmation page. | remove |
 | /research/pass | Lost your code? · Terms and refunds | remove |
-| /research/pass | Lost your code? | keep |
+| /research/pass | Lost your code? | rewrite |
 | /research/pass | Terms and refunds | remove |
 | /research/pass | Loading payment form… | remove |
 | /research/pass | This one-time payment provides educational software access for one year in the browser where you redeem the code. There is no automatic renewal or physical shipment. Clearing cookies removes browser access. | remove |
@@ -44,7 +42,7 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /tools | Half-life model | keep |
 | /tools | Concentration & units | keep |
 | /tools | All research tools | keep |
-| /tools | Load from catalogChoose a compound…Activin AAdiponectinAdrenocorticotropic hormone (ACTH)Alpha-melanocyte-stimulating hormone (α-MSH)Amylin (IAPP)ApelinAtrial natriuretic peptide (ANP)B-type natriuretic peptide (BNP)C-type natriuretic peptide (CNP)CalcitoninCholecystokinin (CCK)Corticotropin-releasing hormone (CRH)Elabela (ELA)Follicle-stimulating hormone (FSH)FollistatinGHK-CuGhrelinGlucagonGlucagon-like peptide-1 (GLP-1)Glucose-dependent insulinotropic polypeptide (GIP)Glutathione (GSH)Gonadotropin-releasing hormone (GnRH)Growth hormone (GH)Growth-hormone-releasing hormone (GHRH)Human chorionic gonadotropin (hCG)HumaninInsulinInsulin-like growth factor 1 (IGF-1)Insulin-like growth factor 2 (IGF-2)KisspeptinLeptinLuteinizing hormone (LH)MotilinMOTS-cMyostatin (GDF-8)OxytocinParathyroid hormone (PTH)Parathyroid-hormone-related protein (PTHrP)Peptide YY (PYY)SecretinSomatostatin (SST)Thymosin α1 (Tα1)Thymosin β4 (Tβ4)Thyrotropin-releasing hormone (TRH)Vasopressin (antidiuretic hormone) (ADH)AmycretinBremelanotide (PT-141)Brenipatide (LY3537031)CagrilintideCetrorelixCJC-1295EloralintideExenatideGoserelinIpamorelinLanreotideLeuprolideLiraglutideLong R3 IGF-1 (IGF-1 LR3)Maridebart cafraglutide (MariTide)OctreotidePasireotidePramlintideRetatrutideSemaglutideSermorelinSurvodutide (BI 456906)TesamorelinTirzepatideAOD-9604BPC-157Cibinetide (ARA-290)Delta sleep-inducing peptide (DSIP)Elamipretide (SS-31)EpitalonKPVMechano growth factor (MGF)SelankSemaxTB-500 | keep |
+| /tools | Load from catalog | keep |
 | /tools | Half-life (t½), in hours | keep |
 | /tools | Explore interval in half-lives | keep |
 | /tools | A one-compartment, first-order model. “Dose” is relative — results scale with whatever amount you enter. Find a compound’s half-life via the research agent or the literature. | rewrite |
@@ -76,7 +74,7 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /tools/half-life | Model elimination from a half-life and dose interval, and watch repeated doses accumulate. An estimate of concentration over time — not of how long an effect lasts. | keep |
 | /tools/half-life | Half-life & dosing calculator | keep |
 | /tools/half-life | Half-life describes how quickly the amount in the body falls. Repeated doses can accumulate when some of the previous dose remains. Enter a half-life and an interval to see how long a single dose persists, how much repeated dosing accumulates, and how the concentration rises and falls over a schedule. | keep |
-| /tools/half-life | Load from catalogChoose a compound…Activin AAdiponectinAdrenocorticotropic hormone (ACTH)Alpha-melanocyte-stimulating hormone (α-MSH)Amylin (IAPP)ApelinAtrial natriuretic peptide (ANP)B-type natriuretic peptide (BNP)C-type natriuretic peptide (CNP)CalcitoninCholecystokinin (CCK)Corticotropin-releasing hormone (CRH)Elabela (ELA)Follicle-stimulating hormone (FSH)FollistatinGHK-CuGhrelinGlucagonGlucagon-like peptide-1 (GLP-1)Glucose-dependent insulinotropic polypeptide (GIP)Glutathione (GSH)Gonadotropin-releasing hormone (GnRH)Growth hormone (GH)Growth-hormone-releasing hormone (GHRH)Human chorionic gonadotropin (hCG)HumaninInsulinInsulin-like growth factor 1 (IGF-1)Insulin-like growth factor 2 (IGF-2)KisspeptinLeptinLuteinizing hormone (LH)MotilinMOTS-cMyostatin (GDF-8)OxytocinParathyroid hormone (PTH)Parathyroid-hormone-related protein (PTHrP)Peptide YY (PYY)SecretinSomatostatin (SST)Thymosin α1 (Tα1)Thymosin β4 (Tβ4)Thyrotropin-releasing hormone (TRH)Vasopressin (antidiuretic hormone) (ADH)AmycretinBremelanotide (PT-141)Brenipatide (LY3537031)CagrilintideCetrorelixCJC-1295EloralintideExenatideGoserelinIpamorelinLanreotideLeuprolideLiraglutideLong R3 IGF-1 (IGF-1 LR3)Maridebart cafraglutide (MariTide)OctreotidePasireotidePramlintideRetatrutideSemaglutideSermorelinSurvodutide (BI 456906)TesamorelinTirzepatideAOD-9604BPC-157Cibinetide (ARA-290)Delta sleep-inducing peptide (DSIP)Elamipretide (SS-31)EpitalonKPVMechano growth factor (MGF)SelankSemaxTB-500 | keep |
+| /tools/half-life | Load from catalog | keep |
 | /tools/half-life | Half-life (t½), in hours | keep |
 | /tools/half-life | Explore interval in half-lives | keep |
 | /tools/half-life | A one-compartment, first-order model. “Dose” is relative — results scale with whatever amount you enter. Find a compound’s half-life via the research agent or the literature. | rewrite |
@@ -101,7 +99,7 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /tools/compare | Put a native hormone beside the analogs engineered from it — receptor, half-life, molecular weight, and evidence tier on one axis. | keep |
 | /tools/compare | Compare half-lives and receptor actions side by side. Choose a lineage or add molecules to explore a different comparison. | keep |
 | /tools/compare | Read the evidence for this pair | keep |
-| /tools/compare | Add moleculeChoose…Activin AAdiponectinAdrenocorticotropic hormone (ACTH)Alpha-melanocyte-stimulating hormone (α-MSH)AmycretinAmylin (IAPP)AOD-9604ApelinAtrial natriuretic peptide (ANP)B-type natriuretic peptide (BNP)BPC-157Bremelanotide (PT-141)Brenipatide (LY3537031)C-type natriuretic peptide (CNP)CagrilintideCalcitoninCetrorelixCholecystokinin (CCK)Cibinetide (ARA-290)CJC-1295Corticotropin-releasing hormone (CRH)Delta sleep-inducing peptide (DSIP)Elabela (ELA)Elamipretide (SS-31)EloralintideEpitalonExenatideFollicle-stimulating hormone (FSH)FollistatinGHK-CuGhrelinGlucagonGlucagon-like peptide-1 (GLP-1)Glucose-dependent insulinotropic polypeptide (GIP)Glutathione (GSH)Gonadotropin-releasing hormone (GnRH)GoserelinGrowth hormone (GH)Growth-hormone-releasing hormone (GHRH)Human chorionic gonadotropin (hCG)HumaninInsulinInsulin-like growth factor 1 (IGF-1)Insulin-like growth factor 2 (IGF-2)IpamorelinKisspeptinKPVLanreotideLeptinLeuprolideLiraglutideLong R3 IGF-1 (IGF-1 LR3)Luteinizing hormone (LH)Maridebart cafraglutide (MariTide)Mechano growth factor (MGF)MotilinMOTS-cMyostatin (GDF-8)OctreotideOxytocinParathyroid hormone (PTH)Parathyroid-hormone-related protein (PTHrP)PasireotidePeptide YY (PYY)PramlintideRetatrutideSecretinSelankSemaxSermorelinSomatostatin (SST)Survodutide (BI 456906)TB-500TesamorelinThymosin α1 (Tα1)Thymosin β4 (Tβ4)Thyrotropin-releasing hormone (TRH)Vasopressin (antidiuretic hormone) (ADH) | keep |
+| /tools/compare | Add molecule | keep |
 | /tools/compare | Model half-life | keep |
 | /tools/compare | Half-life model | keep |
 | /tools/compare | Fraction remaining from equal starting amounts, using the catalog’s representative half-lives. | keep |
@@ -158,9 +156,9 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /research | {price} for one year | remove |
 | /research | Example cited answer | remove |
 | /research | Get a Research Pass | remove |
-| /research | Research Pass code | keep |
-| /research | Have a code? Enter it here | keep |
-| /research | Checking code… | keep |
+| /research | Research Pass code | remove |
+| /research | Have a code? Enter it here | remove |
+| /research | Checking code… | remove |
 | /research | Ask | keep |
 | /research | Read a worked example | keep |
 | /research | Save/share answer | keep |
@@ -193,6 +191,13 @@ Baseline for the four-week experiment at 53a19f7. The rendered snapshot predates
 | /insights/the-rest-of-the-cascade | “hCG makes you feel great” has been sold before. The Simeons protocol paired hCG injections with near-starvation and promised effortless weight loss and a sense of wellbeing, and it sold for decades. Put to controlled test, a criteria-based meta-analysis found hCG did nothing for weight, for fat distribution, for hunger, or – the phrase is in the paper – for “feeling of well-being” beyond the diet alone (Lijesen et al., 1995). The lesson isn’t that hCG is inert. It is that this exact molecule has a long record of subjective-benefit claims that dissolved the moment anyone controlled for expectation. | rewrite |
 | /insights/the-touch-deficit | In 2005, a single study made oxytocin famous. Volunteers who sniffed the peptide in a trust game put more money in the hands of strangers (Kosfeld et al., Nature, 2005). Within a decade the “love hormone” was everywhere — sprays for couples, add-ons for intimacy, a whole industry built on a nine-residue molecule. The marketing was effortless because the animal biology behind it is genuinely profound: oxytocin released in the brain is central to pair-bond formation in socially monogamous mammals (Young & Wang, Nature Neuroscience, 2004). | rewrite |
 | /insights/where-the-powder-comes-from | Here is where the strategy turns. Because so much upstream peptide is Chinese-origin, a “made in USA” claim very often describes the last step of the journey, not the whole of it. The common shape: import bulk peptide, reconstitute or re-handle it domestically, re-lyophilize, vial, label — then stamp the flag on the box. None of that is illegal, or even necessarily bad. But notice what it did. It did not remove the Chinese origin. It added steps on top of it. A molecule that could have shipped as one sealed vial straight from the finishing line instead took a longer road — more borders, more benches, more hands — to arrive wearing a domestic label. | rewrite |
+| /hormones/[slug] and /families/[slug] | Grounded answers with citations from PubChem, UniProt, ClinicalTrials.gov, and PubMed. | remove |
+| /hormones/[slug] and /families/[slug] | Ask the research agent | rewrite |
+| /tools/cycle-planner social image | Free tool · no sign-up | rewrite |
+| /available | Finding a supplier without a link from us | rewrite |
+| /research/pass/success | Checking your payment… | keep |
+| /research/pass/success | Payment confirmed | keep |
+| /research/pass/success | No confirmed payment found in this browser. If you just paid, check your email or refresh this page in a few minutes. Please don’t pay again. | keep |
 
 ## CTA disposition
 

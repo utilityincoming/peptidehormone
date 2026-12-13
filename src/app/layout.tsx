@@ -1,3 +1,5 @@
+import { ExperimentVisit } from "@/components/ExperimentVisit";
+import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -74,6 +76,7 @@ export default function RootLayout({
         <JsonLd data={siteLd()} />
         {children}
         <Analytics />
+        {!billingEnabled() && <ExperimentVisit />}
         <SpeedInsights />
       </body>
     </html>

@@ -59,14 +59,14 @@ other countries or unapproved substances. An extra answer call adds latency and 
 | `VENICE_MODEL` | Tool-capable Venice research model (default `kimi-k3`). |
 | `VENICE_ANSWER_MODEL` | Venice final-answer model id or trait alias (default `most_uncensored`). Server-side only; independent of `VENICE_MODEL`. |
 | `ANTHROPIC_API_KEY` | Failover provider; used when Venice is unset or fails. One of this or `VENICE_API_KEY` is required for the agent to run. |
-| `PASS_SECRET` | HMAC key for the quota and pass cookies. Setting it turns metering on. |
-| `PASS_FREE_DAILY` | Free questions per UTC day per device (default `5`). |
-| `PASS_CODES` | Comma-separated access codes that unlock a pass for a year. |
-| `PASS_CHECKOUT_URL` | Where "Get a Research Pass" sends readers, e.g. a Stripe Payment Link. |
+| `BILLING_ENABLED` | Only `true` enables checkout, prices, redemption and the purchase panel. Default is false. Redeploy to change it. |
+| `PASS_SECRET` | Stable signing key for the agent session, hold encryption, pass cookies and codes. Required for chat. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Shared Redis with Lua support, or use the Upstash pair. Required for chat. |
+| `PASS_FREE_DAILY` | Personal questions per 24 hours in billing mode. The experiment fixes this at five. |
+| `PASS_CODES` | Optional reusable administrative codes. |
+| `PASS_CHECKOUT_URL` | Purchase destination when sales are enabled. Use `/research/pass` for embedded checkout. |
 
-Readers without a pass get a signed, HttpOnly quota cookie that rolls over at UTC
-midnight; the chat route returns `402` with `code: "quota_exhausted"` once it is spent.
-Redeeming a code at `POST /api/pass` sets the pass cookie. See `src/lib/pass.ts`.
+The [four-week experiment](docs/authority/README.md) reserves at most 69 questions per UTC day. The five-question browser and 15-question network limits are rolling windows. Chat fails closed without a signing secret, shared storage or model credentials. Reading the catalog remains available. Receipts, recovery, signed webhook processing and existing pass records stay in place throughout the test.
 
 ## Deploy
 
