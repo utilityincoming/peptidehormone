@@ -24,6 +24,11 @@ test("invalid concentration cannot be copied as a calculated result", async ({pa
 test("checkout explains a failed payment-script download", async ({page}) => {
   await page.route("https://js.stripe.com/**", route => route.abort("failed"));
   await page.goto("/research/pass");
+  if (process.env.BILLING_ENABLED !== "true") {
+    await expect(page.getByRole("link", {name: /Ask the agent/})).toHaveAttribute("href", "/research");
+    await expect(page.locator("#checkout-form")).toHaveCount(0);
+    return;
+  }
   await expect(page.getByRole("alert").filter({hasText:"payment form could not load"})).toBeVisible();
   await expect(page.locator("#checkout-form")).toHaveAttribute("inert", "");
 });

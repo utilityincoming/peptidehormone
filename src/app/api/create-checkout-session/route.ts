@@ -1,3 +1,4 @@
+import { billingEnabled } from "@/lib/billing";
 import { livePrice, priceId, site } from "@/lib/checkout";
 import { cookieHeader, passConfig, receiptToken } from "@/lib/pass";
 import { storeEnabled, storeConfig } from "@/lib/store";
@@ -6,6 +7,7 @@ import { stripe, keyModeMismatch } from "@/lib/stripe";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  if (!billingEnabled()) return Response.json({ error: "Research Pass is not yet on sale." }, { status: 404 });
   const { secret } = passConfig();
   const key = process.env.STRIPE_SECRET_KEY;
   const pk = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;

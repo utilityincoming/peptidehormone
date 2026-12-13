@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
 
 test("last free question through embedded checkout, receipt and redemption", async ({page}, info) => {
+  if (process.env.BILLING_ENABLED !== "true") {
+    await page.goto("/research/pass");
+    await expect(page.getByText(/not yet on sale/)).toBeVisible();
+    await expect(page.locator("#checkout-form,script[src*='stripe.com']")).toHaveCount(0);
+    const result = await page.request.post("/api/create-checkout-session");
+    expect(result.status()).toBe(404);
+    expect(await (await page.request.get("/api/pass/price")).json()).toEqual({ price: null });
+    return;
+  }
   let remaining = 1;
   let pass = false;
   const code = "PH-TEST-PASS-DEMO-12345678";
@@ -26,19 +35,19 @@ test("last free question through embedded checkout, receipt and redemption", asy
   await page.route("**/api/pass/receipt", route => route.fulfill({json:{code}}));
   await page.goto("/research");
   const input = page.getByLabel("Research question");
-  await expect(page.getByText(/1 of 1 free/)).toBeVisible();
+  await expect(page.getByText(/You have 1 question/)).toBeVisible();
   await input.fill("First question");
   await input.press("Enter");
   await expect(page.getByText("Free answer")).toBeVisible();
   await input.fill("Follow up");
   await input.press("Enter");
-  await page.getByRole("link", {name:"Get a Research Pass"}).click();
+  await page.getByRole("link", {name:"Research Pass"}).click();
   await page.getByText("Test payment").click();
   await expect(page.getByText(code)).toBeVisible();
   await page.screenshot({path: info.outputPath("receipt.png")});
   await page.getByText("Open the Research agent").click();
   await page.getByLabel("Research Pass code").fill(code);
-  await page.getByText("Unlock", {exact:true}).click();
+  await page.getByText("Redeem code", {exact:true}).click();
   await expect(page.getByText(/Research Pass active/)).toBeVisible();
   await input.fill("Another question");
   await input.press("Enter");

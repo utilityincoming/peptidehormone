@@ -107,3 +107,22 @@ test("Gate 2 · research links remain available without JavaScript", async ({ br
     await context.close();
   }
 });
+
+test("experiment shows plain limits, 500 characters, cooldown and no purchase offer", async ({page}) => {
+  await page.route("**/api/pass", route => route.fulfill({json:{
+    enabled:true, billing:false, pass:false, remaining:1, limit:5, token:"fixture", busy:true, checkoutUrl:null
+  }}));
+  await page.route("**/api/chat", route => route.fulfill({json:{
+    content:"A cited answer", quota:{ remaining:0, limit:5 }
+  }}));
+  await page.goto("/research");
+  await expect(page.getByText("You have 1 question today.")).toBeVisible();
+  await expect(page.getByText(/busy, expect a short wait/)).toBeVisible();
+  const input=page.getByLabel("Research question");
+  await input.fill("x".repeat(501));
+  await expect(input).toHaveValue("x".repeat(500));
+  await input.press("Enter");
+  await expect(page.getByText("That's your 5 for today. Back tomorrow.")).toBeVisible();
+  await expect(page.getByRole("button",{name:/Ask \(\d+s\)/})).toBeDisabled();
+  await expect(page.locator('a[href*="/research/pass"],[data-pass-code]')).toHaveCount(0);
+});

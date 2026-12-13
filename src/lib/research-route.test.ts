@@ -2,21 +2,29 @@ import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { responseLines } from "./response-lines";
 import { NextRequest } from "next/server";
+import { issueSession, SESSION_COOKIE } from "./agent-limits";
 import { POST } from "../app/api/chat/route";
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 afterEach(() => {
   globalThis.fetch = originalFetch;
-  for (const key of ["VENICE_API_KEY", "ANTHROPIC_API_KEY", "VENICE_ANSWER_MODEL", "PASS_SECRET"]) {
+  for (const key of ["VENICE_API_KEY", "ANTHROPIC_API_KEY", "VENICE_ANSWER_MODEL", "PASS_SECRET","KV_REST_API_URL","KV_REST_API_TOKEN"]) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
   }
 });
 function request(accept = "application/json") {
+  process.env.PASS_SECRET = "fixture";
+  process.env.KV_REST_API_URL = "https://kv.invalid";
+  process.env.KV_REST_API_TOKEN = "fixture";
+  const session = issueSession("fixture");
+  const provider = globalThis.fetch;
+  globalThis.fetch = (url, init) => String(url).startsWith("https://kv.invalid")
+    ? Promise.resolve(Response.json({ result: ["run",1,20,1,0,""] })) : provider(url, init);
   return new NextRequest("https://peptidehormone.com/api/chat", {
-    method: "POST", headers: { accept, "Content-Type": "application/json", "x-forwarded-for": "test-research" },
-    body: JSON.stringify({ messages: [{ role: "user", content: "What doses were studied in humans?" }] }),
+    method: "POST", headers: { cookie: SESSION_COOKIE + "=" + session.cookie, accept, "Content-Type": "application/json", "x-forwarded-for": "test-research" },
+    body: JSON.stringify({ token: session.token, website: "", messages: [{ role: "user", content: "What doses were studied in humans?" }] }),
   });
 }
 
@@ -107,7 +115,7 @@ test("exhausting the research rounds still forwards evidence for one final answe
   assert.equal(modelCalls, 6);
 });
 
-test("a failed final answer returns 502 without charging the reader's quota", async () => {
+test("a failed final answer returns 502 without issuing an access cookie", async () => {
   process.env.VENICE_API_KEY = "test-key";
   process.env.PASS_SECRET = "synthetic-test-secret-not-a-real-credential";
   delete process.env.ANTHROPIC_API_KEY;

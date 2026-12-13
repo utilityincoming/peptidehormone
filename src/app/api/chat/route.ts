@@ -1,3 +1,4 @@
+import { billingEnabled } from "@/lib/billing";
 import { answerProof } from "@/lib/shared-answer";
 import { storeConfig, storeEnabled } from "@/lib/store";
 import { answerSources, recordLookup, type SearchLog } from "@/lib/research-sources";
@@ -6,27 +7,16 @@ import { NextRequest } from "next/server";
 import { AGENT_TOOLS, executeAgentTool } from "@/lib/agent-tools";
 import { callResearchModel, researchModelConfigured, type Msg } from "@/lib/research-llm";
 import { FAMILIES } from "@/lib/families";
-import { clientIp, rateLimited, readBoundedJson } from "@/lib/rate-limit";
-import {
-  PASS_COOKIE,
-  QUOTA_COOKIE,
-  QUOTA_MAX_AGE_S,
-  bumpQuota,
-  cookieHeader,
-  hasPass,
-  meteringEnabled,
-  passConfig,
-  quotaCookieValue,
-  readQuota,
-  remaining,
-  type Quota,
-} from "@/lib/pass";
+import { clientIp, readBoundedJson } from "@/lib/rate-limit";
+import { PASS_COOKIE, hasPass, passConfig } from "@/lib/pass";
+import { admission, ipHash, pack, unpack, SESSION_COOKIE, SESSION_LIMIT, verifySession } from "@/lib/agent-limits";
+import { randomBytes } from "node:crypto";
 
 // ── Hardening knobs ──────────────────────────────────────────────────────────
 // The model provider (Venice-primary, Anthropic-failover) lives in
 // @/lib/research-llm; these knobs are passed into every call there.
 const EFFORT = process.env.AGENT_EFFORT ?? "medium"; // low | medium | high | max
-const MAX_TOKENS = 8000; // non-streaming; well under SDK HTTP timeout
+const MAX_TOKENS = 2048; // non-streaming; well under SDK HTTP timeout
 const MAX_TOOL_ROUNDS = 5; // cap the agentic loop
 const MAX_MESSAGES = 40; // trailing turns kept
 const MAX_MSG_CHARS = 8000; // per-message hard cap
@@ -118,84 +108,66 @@ function crossOriginBlocked(request: Request): boolean {
 
 const MAX_BODY_CHARS = 70_000;
 
+const fallbackSalt = randomBytes(32).toString("hex");
+
 export async function POST(request: NextRequest) {
-  if (!researchModelConfigured()) {
-    return Response.json(
-      { error: "No model provider is configured. Set VENICE_API_KEY and/or ANTHROPIC_API_KEY in .env.local." },
-      { status: 500 },
-    );
-  }
-
-  if (crossOriginBlocked(request)) {
-    return Response.json({ error: "Cross-origin requests are not allowed." }, { status: 403 });
-  }
-
-  const ip = clientIp(request);
-  if (await rateLimited("chat", ip, 12, 60_000)) {
-    return Response.json(
-      { error: "Too many requests. Please wait a moment and try again." },
-      { status: 429 },
-    );
-  }
-
-  // ── Research Pass: free daily allowance unless the reader holds a pass ──
-  // Off entirely when PASS_SECRET is unset (see src/lib/pass.ts). The quota is
-  // only charged on a successful answer, so an upstream failure costs nothing.
   const pass = passConfig();
-  let quota: Quota | null = null;
-  if (meteringEnabled(pass) && !hasPass(request.cookies.get(PASS_COOKIE)?.value, pass.secret)) {
-    quota = readQuota(request.cookies.get(QUOTA_COOKIE)?.value, pass.secret);
-    if (remaining(quota, pass) <= 0) {
-      return Response.json(
-        {
-          error: `You've used today's ${pass.freeDaily} free questions.`,
-          code: "quota_exhausted",
-          quota: { used: quota.used, limit: pass.freeDaily, remaining: 0 },
-          checkoutUrl: pass.checkoutUrl ?? null,
-        },
-        { status: 402 },
-      );
+  const hash = ipHash(clientIp(request), pass.secret || fallbackSalt);
+  function log(reason: string) {
+    console.warn(JSON.stringify({ route: "/api/chat", reason, ipHash: hash }));
+  }
+  function reject(reason: string, status: number, error: string, extra = {}) {
+    log(reason);
+    return Response.json({ error, code: reason, ...extra }, { status });
+  }
+  if (crossOriginBlocked(request)) return reject("origin", 403, "Cross-origin requests are not allowed.");
+  if (!pass.secret || !researchModelConfigured() || !storeEnabled(storeConfig())) {
+    return reject("configuration", 503, "The agent is temporarily unavailable.");
+  }
+  const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+  if (!parsed.ok) return reject("body", parsed.status, "Check the length and format of your question.");
+  const body = parsed.value as { website?: unknown; token?: unknown; messages?: unknown; resume?: unknown } | null;
+  if (!body || body.website !== "") return reject("honeypot", 400, "Invalid submission.");
+  const id = verifySession(pass.secret, request.cookies.get(SESSION_COOKIE)?.value, body.token);
+  if (!id) return reject("session_token", 403, "Reload this page before asking a question.");
+
+  const billing = billingEnabled();
+  const paid = billing && hasPass(request.cookies.get(PASS_COOKIE)?.value, pass.secret);
+  const limit = paid ? 0 : billing ? Math.max(1, pass.freeDaily) : SESSION_LIMIT;
+  const resume = body.resume === true;
+  const raw = body.messages;
+  let cleaned: Msg[] = [];
+  if (!resume) {
+    if (!Array.isArray(raw) || !raw.length || raw.at(-1)?.role !== "user" || raw.length > MAX_MESSAGES ||
+        raw.some(m => !m || !["user","assistant"].includes(m.role) || typeof m.content !== "string")) {
+      return reject("messages", 400, "A question is required.");
+    }
+    if (raw.some(m => m.role === "user" && (m.content.length > 500 || !m.content.trim()))) {
+      return reject("input", 400, "Enter a question of up to 500 characters.");
+    }
+    cleaned = raw.map(m => ({ role: m.role, content: m.content.slice(0, MAX_MSG_CHARS) }));
+    while (cleaned[0]?.role !== "user") cleaned.shift();
+    if (cleaned.reduce((n, m) => n + String(m.content).length, 0) > MAX_TOTAL_CHARS) {
+      return reject("history", 413, "Start a new conversation or shorten your messages.");
     }
   }
 
-  const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
-  if (!parsed.ok) {
-    return Response.json(
-      { error: parsed.status === 413 ? "Request body is too large." : "Invalid request body" },
-      { status: parsed.status },
-    );
-  }
-  const rawMessages = (parsed.value as { messages?: unknown } | null)?.messages;
-
-  if (!Array.isArray(rawMessages) || rawMessages.length === 0) {
-    return Response.json({ error: "messages array is required" }, { status: 400 });
-  }
-
-  // ── Input guardrails: validate roles, coerce + cap content, bound history ──
-  const cleaned: Msg[] = rawMessages
-    .filter(
-      (m): m is { role: string; content: string } =>
-        !!m &&
-        typeof m === "object" &&
-        (m.role === "user" || m.role === "assistant") &&
-        typeof m.content === "string",
-    )
-    .map((m) => ({ role: m.role as "user" | "assistant", content: m.content.slice(0, MAX_MSG_CHARS) }))
-    .slice(-MAX_MESSAGES);
-
-  // First message must be 'user' — drop any leading assistant turns.
-  while (cleaned.length && cleaned[0].role !== "user") cleaned.shift();
-
-  if (cleaned.length === 0) {
-    return Response.json({ error: "No valid user message provided" }, { status: 400 });
-  }
-
-  const totalChars = cleaned.reduce((n, m) => n + String(m.content).length, 0);
-  if (totalChars > MAX_TOTAL_CHARS) {
-    return Response.json(
-      { error: "Conversation too long — start a new chat or shorten your messages." },
-      { status: 413 },
-    );
+  let quota: Awaited<ReturnType<typeof admission>>["status"];
+  try {
+    const { code, saved, status } = await admission(id, hash, limit, resume ? "resume" : "ask",
+      resume ? "" : pack(JSON.stringify(cleaned), id, pass.secret));
+    quota = status;
+    if (code === "held") return Response.json({ queued: true, quota }, { status: 202 });
+    if (code === "pending") return reject(code, 409, "You already have a question in the queue.", { quota });
+    if (code === "missing") return reject(code, 409, "There is no question waiting in this browser.", { quota });
+    if (code === "session") return reject("quota_exhausted", billing ? 402 : 429,
+      `That's your ${limit} for today. Back tomorrow.`, { quota, checkoutUrl: billing ? pass.checkoutUrl ?? null : null });
+    if (code === "cooldown") return reject(code, 429, `Please wait ${status.cooldown} seconds.`, { quota });
+    if (code === "ip") return reject(code, 429, "This network has reached its daily limit. Please return tomorrow.", { quota });
+    if (code !== "run") throw new Error("Admission failed");
+    if (resume) cleaned = JSON.parse(unpack(saved, id, pass.secret));
+  } catch {
+    return reject("store", 503, "The agent is temporarily unavailable.");
   }
 
   // ── Agentic loop: model may call grounding tools across up to N rounds ──
@@ -209,11 +181,7 @@ export async function POST(request: NextRequest) {
     const result = await callResearchModel(messages, { ...callConfig, signal });
 
     if (!result.ok || !result.data) {
-      console.error(`[chat] upstream error ${result.status}: ${result.errorText?.slice(0, 500)}`);
-      return Response.json(
-        { error: "The research model is temporarily unavailable. Please try again." },
-        { status: 502 },
-      );
+      return reject("provider", 502, "The research model is temporarily unavailable. Please try again.", { quota });
     }
 
     const { content, stop_reason } = result.data;
@@ -263,6 +231,8 @@ export async function POST(request: NextRequest) {
     }
     return {
       role: "assistant",
+      quota,
+      ...(resume ? { question: cleaned.at(-1)?.content } : {}),
       content: finalText,
       ...(pass.secret && storeEnabled(storeConfig()) && lastStop !== "refusal"
         ? { proof: answerProof(finalText, pass.secret) } : {}),
@@ -273,9 +243,7 @@ export async function POST(request: NextRequest) {
     };
   }
 
-  // Metered successful answers set a quota cookie before headers are committed.
-  // The existing JSON response preserves that guarantee on metered requests.
-  if (!quota && request.headers.get("accept")?.includes("application/x-ndjson")) {
+  if (request.headers.get("accept")?.includes("application/x-ndjson")) {
     const encoder = new TextEncoder();
     let cancelled = false;
     const body = new ReadableStream<Uint8Array>({
@@ -290,8 +258,10 @@ export async function POST(request: NextRequest) {
             else emit({ delta: text.slice(previous.length) });
             previous = text;
           });
+          if (!result) log("synthesis");
           emit(result ? { result } : { error: "The answer was interrupted. Send the question again." });
         } catch {
+          log("stream");
           emit({ error: "The answer was interrupted. Send the question again." });
         } finally {
           if (!cancelled) controller.close();
@@ -303,15 +273,6 @@ export async function POST(request: NextRequest) {
   }
   const result = await compose();
   signal.throwIfAborted();
-  if (!result) return Response.json({ error: "The research model is temporarily unavailable. Please try again." }, { status: 502 });
-
-  const headers = new Headers();
-  let quotaOut: { used: number; limit: number; remaining: number } | undefined;
-  if (quota && meteringEnabled(pass)) {
-    const next = bumpQuota(quota);
-    headers.append("Set-Cookie", cookieHeader(QUOTA_COOKIE, quotaCookieValue(next, pass.secret), QUOTA_MAX_AGE_S));
-    quotaOut = { used: next.used, limit: pass.freeDaily, remaining: remaining(next, pass) };
-  }
-
-  return Response.json({ ...result, ...(quotaOut ? { quota: quotaOut } : {}) }, { headers });
+  if (!result) return reject("synthesis", 502, "The research model is temporarily unavailable. Please try again.", { quota });
+  return Response.json(result);
 }

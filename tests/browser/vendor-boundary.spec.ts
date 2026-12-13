@@ -36,8 +36,8 @@ test("the agent keeps citations readable and offers checkout after free question
     ? {status:402, json:{}}
     : {json:{content:"[Study](https://pubmed.ncbi.nlm.nih.gov/123/) and [store](https://peptira.com/r/example)", citesRecord:true, quota:{remaining:0}}}));
   await page.goto("/research");
-  await expect(page.getByText("1 of 5 free questions left today")).toBeVisible();
-  const checkout = page.getByRole("link", {name:"Get a Research Pass"});
+  await expect(page.getByText("You have 1 question today.")).toBeVisible();
+  const checkout = page.getByRole("link", {name:"Research Pass"});
   await expect(checkout).toHaveCount(0);
   const input = page.getByRole("textbox", { name: "Research question" });
   await input.fill("Check the study");
@@ -47,7 +47,7 @@ test("the agent keeps citations readable and offers checkout after free question
   await expect(page.getByText(/Study and store/)).toBeVisible();
   exhausted = true;
   await input.fill("Check another study");
-  await page.getByRole("button", {name:"Ask",exact:true}).click();
+  await expect(page.getByRole("button", {name:"Ask",exact:true})).toBeDisabled();
   await expect(checkout).toHaveAttribute("href", "/research/pass");
   await expect(input).toHaveValue("Check another study");
 });

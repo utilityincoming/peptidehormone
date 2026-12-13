@@ -1,17 +1,16 @@
+import { admission, ipHash, issueSession, SESSION_COOKIE, SESSION_LIMIT, SESSION_SECONDS } from "@/lib/agent-limits";
+import { billingEnabled } from "@/lib/billing";
 import { NextRequest } from "next/server";
 import {
   PASS_COOKIE,
   PASS_MAX_AGE_S,
-  QUOTA_COOKIE,
   cookieHeader,
   hasPass,
   issuePass,
   meteringEnabled,
   normaliseCode,
   passConfig,
-  readQuota,
   redeemCode,
-  remaining,
   verifyMintedCode,
 } from "@/lib/pass";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
@@ -40,18 +39,21 @@ function sameOrigin(request: Request): boolean {
 
 export async function GET(request: NextRequest) {
   const cfg = passConfig();
-  if (!meteringEnabled(cfg)) {
-    return Response.json({ enabled: false, pass: false, remaining: null, limit: null, checkoutUrl: null });
+  const empty = { enabled: false, pass: false, remaining: null, limit: null, checkoutUrl: null };
+  const headers = new Headers({ "Cache-Control": "private, no-store" });
+  if (!meteringEnabled(cfg)) return Response.json(empty, { headers });
+  const session = issueSession(cfg.secret, request.cookies.get(SESSION_COOKIE)?.value);
+  const paid = hasPass(request.cookies.get(PASS_COOKIE)?.value, cfg.secret);
+  const billing = billingEnabled();
+  const limit = billing && paid ? 0 : billing ? Math.max(1, cfg.freeDaily) : SESSION_LIMIT;
+  try {
+    const { status } = await admission(session.id, ipHash(clientIp(request), cfg.secret), limit, "status");
+    headers.set("Set-Cookie", cookieHeader(SESSION_COOKIE, session.cookie, SESSION_SECONDS));
+    return Response.json({ enabled: true, pass: billing && paid, billing, ...status,
+      token: session.token, checkoutUrl: billing ? cfg.checkoutUrl ?? null : null }, { headers });
+  } catch {
+    return Response.json(empty, { headers, status: 503 });
   }
-  const pass = hasPass(request.cookies.get(PASS_COOKIE)?.value, cfg.secret);
-  const quota = readQuota(request.cookies.get(QUOTA_COOKIE)?.value, cfg.secret);
-  return Response.json({
-    enabled: true,
-    pass,
-    remaining: pass ? null : remaining(quota, cfg),
-    limit: cfg.freeDaily,
-    checkoutUrl: cfg.checkoutUrl ?? null,
-  });
 }
 
 export async function POST(request: NextRequest) {
