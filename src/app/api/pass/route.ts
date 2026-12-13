@@ -58,6 +58,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const cfg = passConfig();
+  if (!billingEnabled()) return Response.json({error:"Keep your code until passes are active."}, {status:409});
   if (!meteringEnabled(cfg)) {
     return Response.json({ error: "Passes are not enabled on this deployment." }, { status: 404 });
   }

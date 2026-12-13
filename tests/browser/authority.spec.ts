@@ -3,7 +3,11 @@ import { createRequire } from "node:module";
 const { parse } = createRequire(process.cwd()+"/package.json")("next/dist/compiled/node-html-parser");
 
 test("one agent invitation per route, one shared funding line and editorial credits", async ({request}, info) => {
-  if (info.project.name !== "desktop") return; // server HTML is identical across viewports
+  if (info.project.name === "mobile") {
+    const html = await (await request.get("/research/pass")).text();
+    if (process.env.BILLING_ENABLED !== "true") expect(html).not.toContain("js.stripe.com");
+    return;
+  }
   test.setTimeout(180000);
   const xml = await (await request.get("/sitemap.xml")).text();
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);

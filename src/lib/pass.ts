@@ -1,24 +1,6 @@
-// Research Pass — the metered tier behind /research.
-//
-// The research agent bills the Anthropic API on every question, so it is the
-// one page on the site with a real marginal cost. This module gives it a
-// free daily allowance and a paid unlock without adding a dependency, a
-// database, or an account system:
-//
-//   • Quota rides in a signed, HttpOnly cookie: `<day>.<used>.<sig>`. It rolls
-//     over at UTC midnight. Tampering fails the signature and resets to zero
-//     used, which is the safe failure for a soft limit (the IP rate limiter in
-//     the chat route is the hard one).
-//   • A Pass is a second signed cookie, issued when a reader redeems an access
-//     code. Codes live in PASS_CODES (comma-separated) and are compared in
-//     constant time; the checkout that sells them is whatever URL sits in
-//     PASS_CHECKOUT_URL (a Stripe Payment Link works with zero integration —
-//     fulfil by emailing the code).
-//   • Nothing is enforced unless PASS_SECRET is set, so a deploy without the
-//     env vars behaves exactly as before.
-//
-// Everything here is pure and Node-only (node:crypto) — the route handlers are
-// the only callers, and the tests exercise this file directly.
+// Research Pass entitlements and legacy signed quota helpers.
+// Agent admission now uses rolling counters and a signed session in agent-limits.ts.
+// Billing controls new checkout and code activation. Preserve old signatures for recovery.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 

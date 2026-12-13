@@ -81,3 +81,54 @@ test("Redis enforces rolling windows, cooldown, ordered overflow and one-time re
   assert.deepEqual(global("70","70",start+day,"resume").slice(4),[0,"ciphertext"]);
   assert.equal(global("70","70",start+day,"resume")[0],"missing");
 });
+
+test("the status cookie and token carry a held request through chat once, even after a restart", {skip: !process.env.AGENT_TEST_REDIS_PORT}, async t => {
+  const { GET } = await import("../app/api/pass/route");
+  const env = { ...process.env };
+  t.after(() => { process.env = env; });
+  Object.assign(process.env, { KV_REST_API_TOKEN:"fixture", KV_REST_API_URL:"https://kv.invalid",
+    PASS_SECRET:"fixture", VENICE_API_KEY:"fixture", ANTHROPIC_API_KEY:"", BILLING_ENABLED:"false", PASS_CHECKOUT_URL:"/research/pass" });
+  const prefix = crypto.randomUUID();
+  const day = 86400000;
+  let now = 20000*day + 300000;
+  t.mock.method(Date, "now", () => now);
+  const redis = (...args: string[]) => JSON.parse(execFileSync("redis-cli",
+    ["-p",process.env.AGENT_TEST_REDIS_PORT!,"--json",...args],{encoding:"utf8"}));
+  redis("SET",prefix+"agent:slots:v1",String(20001*GLOBAL_LIMIT),"EX","60");
+  let modelCalls=0;
+  t.mock.method(globalThis,"fetch",async (url:string, init:RequestInit) => {
+    const body = JSON.parse(String(init.body));
+    if (String(url).startsWith("https://kv.invalid")) {
+      for (let i=3; i<8; i++) body[i]=prefix+body[i];
+      return Response.json({result:redis(...body.map(String))});
+    }
+    modelCalls++;
+    assert.equal(body.max_tokens,2048);
+    assert.match(JSON.stringify(body.messages),/original question/);
+    return Response.json({choices:[{message:{content:"Fixture response"},finish_reason:"stop"}]});
+  });
+  const status = await GET(new NextRequest("https://example.org/api/pass"));
+  const {token,busy,checkoutUrl,remaining} = await status.json();
+  assert.equal(busy,true);
+  assert.equal(remaining,5);
+  assert.equal(checkoutUrl,null);
+  const cookie = status.headers.get("set-cookie")!.split(";")[0];
+  const ask = (resume=false) => POST(new NextRequest("https://example.org/api/chat", {
+    method:"POST",headers:{cookie},body:JSON.stringify({token,website:"",resume,
+      messages:[{role:"user",content:resume?"substitute":"original question"}]})
+  }));
+  const reservation = await ask();
+  assert.equal(reservation.status,202);
+  assert.equal((await reservation.json()).quota.readyAt,20001*day);
+  assert.equal(modelCalls,0);
+  const id = verifySession("fixture",cookie.split("=")[1],token)!;
+  assert.ok(!redis("HGET",prefix+"agent:queue:"+id,"body").includes("original question"));
+  // Move the application clock to the booked day and expire the real-time cooldown.
+  now+=day;
+  redis("DEL",prefix+"agent:cool:"+id);
+  const response=await ask(true);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).question,"original question");
+  assert.equal((await ask(true)).status,409);
+  assert.equal(modelCalls,2);
+});

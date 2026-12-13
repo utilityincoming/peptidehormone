@@ -126,3 +126,33 @@ test("experiment shows plain limits, 500 characters, cooldown and no purchase of
   await expect(page.getByRole("button",{name:/Ask \(\d+s\)/})).toBeDisabled();
   await expect(page.locator('a[href*="/research/pass"],[data-pass-code]')).toHaveCount(0);
 });
+
+test("a held question survives reload and resumes once without a second draft", async ({page}) => {
+  let held = false;
+  let claims = 0;
+  await page.route("**/api/pass", route => route.fulfill({ json: {
+    enabled:true, billing:false, pass:false, remaining:held?4:5, limit:5, token:"signed-fixture",
+    readyAt:held ? Date.now()-2000 : 0, checkoutUrl:null
+  }}));
+  await page.route("**/api/chat", async route => {
+    const input = route.request().postDataJSON();
+    expect(input.token).toBe("signed-fixture");
+    expect(input.website).toBe("");
+    if (input.resume) {
+      claims++;
+      held=false;
+      return route.fulfill({json:{question:"Test reservation",content:"The reserved response.",quota:{remaining:4,readyAt:0}}});
+    }
+    held = true;
+    return route.fulfill({status:202,json:{queued:true,quota:{remaining:4,readyAt:Date.now()+86400000}}});
+  });
+  await page.goto("/research");
+  await expect(page.getByText("You have 5 questions today.")).toBeVisible();
+  await ask(page,"Test reservation");
+  await expect(page.getByText(/Your question is queued/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("The reserved response.")).toBeVisible();
+  await expect(page.getByText("Test reservation",{exact:true})).toHaveCount(1);
+  await expect(page.getByText("You have 4 questions today.")).toBeVisible();
+  expect(claims).toBe(1);
+});
