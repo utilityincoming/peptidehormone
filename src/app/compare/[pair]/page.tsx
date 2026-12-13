@@ -2,6 +2,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { aliasesFor } from "@/lib/aliases";
 import { referencesFor } from "@/lib/references";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -244,6 +245,11 @@ export default async function ComparePairPage({
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               {[a, b].map(h => <article key={h.slug} className="reference-card p-5">
                 <h3 className="font-display text-xl font-semibold"><Link href={`/hormones/${h.slug}`}>{h.name}</Link></h3>
+                {aliasesFor(h.slug).length > 0 && (
+                  <p className="mt-1 text-sm text-secondary">
+                    {h.slug === "retatrutide" ? "Media nickname" : "Also known as"} {aliasesFor(h.slug).join(", ")}
+                  </p>
+                )}
                 <p className="mt-3 leading-7">{h.mechanism}</p>
                 <ul className="mt-4 space-y-3 text-sm text-accent">
                   {comparisonFacts(h).map(({ text, sources }) => (

@@ -96,3 +96,20 @@ for (const [slug, count] of [
     );
   });
 }
+
+test("exenatide and semaglutide keep brand labels beside the profile links", async ({ page }) => {
+  await page.goto("/compare/exenatide-vs-semaglutide");
+  const description = await page.locator('meta[name="description"]').getAttribute("content");
+  expect(description).toMatch(/^SUSTAIN 3 .*HbA1c.*\?$/);
+  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    await expect(page.locator(selector)).toHaveAttribute("content", description!);
+  }
+  for (const [slug, names] of [["exenatide", "Byetta, Bydureon"], ["semaglutide", "Ozempic, Wegovy, Rybelsus"]]) {
+    const profile = page.locator(`h3 a[href="/hormones/${slug}"]`);
+    await expect(profile).toBeVisible();
+    await expect(page.locator("article").filter({ has: profile })).toContainText(names);
+  }
+  await expect(page.locator("main dl").filter({ hasText: /Byetta|Ozempic/ })).toHaveCount(0);
+  await page.goto("/hormones/exenatide");
+  await expect(page.getByText("Is Exenatide the same as Byetta or Bydureon?", { exact: true })).toBeVisible();
+});

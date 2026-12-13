@@ -2,7 +2,7 @@
 export const BPC_TB_COMPARISON = {
   id: "bpc-tb",
   updated: "2026-12-13",
-  description: "BPC-157 vs TB-500: human evidence, fragment identity, stacking claims, side effects, FDA concerns, and sport restrictions. Neither is proven for injury repair.",
+  description: "What human evidence supports BPC-157 or TB-500 for injury repair? Check fragment identity, combination claims, side effects, FDA concerns and sport rules.",
   intro: "BPC-157 and TB-500 are different experimental peptides, not two proven recovery treatments. BPC-157 has a larger preclinical repair literature and a few small human reports. TB-500 has an additional identity problem: findings for full-length thymosin β4 are often presented as evidence for its much shorter fragment. The sources below do not establish a head-to-head winner for tendon, muscle, or joint recovery.",
   faqs: [
     {

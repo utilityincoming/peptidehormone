@@ -5,7 +5,7 @@
 import { comparedReceptors, RECEPTORS, type ReceptorId } from "./receptor-actions";
 import { documentedAction } from "./receptor-sources";
 import { referencesFor } from "./references";
-import { composeMetaDescription } from "./meta";
+import { comparisonLines, pairDescriptions } from "./comparison-descriptions";
 import { HORMONES, getHormone, halfLifeAnswer, type Hormone } from "./hormones";
 import { aliasesFor } from "./aliases";
 import { comparisonEditorial } from "./compare-editorials";
@@ -209,15 +209,6 @@ export function compareFaq(a: Hormone, b: Hormone): { q: string; a: string }[] {
       a: `${describe(a)} ${describe(b)}`,
     });
   }
-  const aAliases = aliasesFor(a.slug);
-  // Brand-name FAQ only. Retatrutide's alias is a media nickname (GLP-3), not a brand —
-  // the monograph FAQ explains that; a compare page must not call it a brand name.
-  if (aAliases.length && a.slug !== "retatrutide") {
-    faqs.push({
-      q: `Is ${a.name} the same as ${aAliases[0]}?`,
-      a: `${aAliases.join(", ")} ${aAliases.length === 1 ? "is a brand name" : "are brand names"} of ${a.name}. This comparison describes the molecules, not branded products.`,
-    });
-  }
   return faqs;
 }
 
@@ -230,14 +221,12 @@ export function compareMetaTitle(a: Hormone, b: Hormone): string {
 
 export function compareMetaDescription(a: Hormone, b: Hormone): string {
   const editorial = comparisonEditorial(a.slug, b.slug);
-  if (compareHref(a.slug, b.slug) === "/compare/sermorelin-vs-tesamorelin") {
-    return "Sermorelin uses 29 amino acids of GHRH and tesamorelin uses 44. Compare Geref and Egrifta, their FDA histories and the outcomes studied in humans.";
-  }
   if (editorial) return editorial.description;
-  // Clamped by the shared composer: the old concatenation ran 250–345 characters,
-  // twice what a result snippet shows, so Google rewrote it from page text.
-  return composeMetaDescription(
-    `${a.name} vs ${b.name}: type, evidence tier, receptor, molecular weight, and half-life side by side.`,
-    `${comparisonSummary(a)} ${comparisonSummary(b)}`,
-  );
+  const [left, right] = canonicalComparePair(a.slug, b.slug);
+  const specific = pairDescriptions[comparePairPath(left, right)];
+  if (specific) return specific;
+  if (comparisonLines[left] && comparisonLines[right]) {
+    return `${comparisonLines[left]} ${comparisonLines[right]}`;
+  }
+  return `Compare the mechanisms, human evidence and reported half-lives of ${label(a)} and ${label(b)}.`;
 }
