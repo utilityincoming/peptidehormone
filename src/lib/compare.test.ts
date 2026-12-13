@@ -130,7 +130,7 @@ describe("uniqueComparePairs", () => {
 });
 
 describe("compareFaq", () => {
-  it("is composed only from each molecule's existing fields", () => {
+  it("names both molecules and their documented receptor", () => {
     // Use a pair without a hand-written editorial so this exercises the generic
     // composer (semaglutide/tirzepatide now has a pair-specific editorial).
     const a = getHormone("semaglutide");
@@ -153,4 +153,24 @@ it("requires two positive measurements, two references and substantive mechanism
   }
   for (const [a,b] of uniqueComparePairs()) assert.ok(a < b);
   assert.ok(uniqueComparePairs().some(([a,b]) => a === "oxytocin" && b === "vasopressin"));
+});
+
+describe("comparison evidence", () => {
+  function action(a: string, b: string) {
+    return compareFaq(getHormone(a)!, getHormone(b)!)[0].a;
+  }
+
+  it("does not infer a sequence origin or receptor action from grouping fields", () => {
+    for (const [a, b] of uniqueComparePairs()) {
+      assert.doesNotMatch(action(a, b), /signals at|based on/i, comparePairPath(a, b));
+    }
+    assert.match(action("exenatide", "glp-1"), /synthetic exendin-4/);
+    assert.match(action("ghrelin", "ipamorelin"), /synthetic pentapeptide/);
+    assert.match(action("cetrorelix", "leuprolide"), /blocks the GnRH receptor.*activates the GnRH receptor/);
+    assert.match(action("maridebart-cafraglutide", "tirzepatide"), /blocks the GIP receptor/);
+    assert.match(action("dsip", "oxytocin"), /No direct receptor/);
+    assert.match(action("tb-500", "thymosin-beta-4"), /no established receptor.*binds individual actin/);
+    assert.match(action("ara-290", "ss-31"), /proposed.*binds cardiolipin/);
+    assert.match(action("igf-1", "mgf"), /isolated E-peptide showed no activation/);
+  });
 });

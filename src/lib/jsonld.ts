@@ -11,6 +11,7 @@ import { hormoneFaq } from "@/lib/hormones";
 import type { Family } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
 import { regulatoryFor } from "./regulatory";
+import { comparisonFacts } from "./compare";
 import { referencesFor } from "@/lib/references";
 import { sameAsUrls, identifierProps } from "@/lib/identifiers";
 import { ALL_TERMS, termSameAs, type GlossaryTerm } from "@/lib/glossary";
@@ -429,12 +430,22 @@ export function compareLd(
   faqs: { q: string; a: string }[],
 ): Node {
   const url = `${SITE_URL}/compare/${pair}`;
+  const citations = new Map<string, Node>();
+  for (const h of [a, b]) {
+    for (const r of referencesFor(h.slug)) {
+      const link = `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`;
+      citations.set(link, { "@type": "ScholarlyArticle", headline: r.title, datePublished: r.year, url: link });
+    }
+    const records = comparisonFacts(h).flatMap(fact => fact.sources);
+    for (const record of [...records, ...(h.pkSources ?? [])]) {
+      if (!citations.has(record.url)) {
+        citations.set(record.url, { "@type": "CreativeWork", name: record.label, url: record.url });
+      }
+    }
+  }
   const page: Node = {
     "@type": "MedicalWebPage",
-    citation: [a, b].flatMap(h => referencesFor(h.slug).map(r => ({
-      "@type": "ScholarlyArticle", headline: r.title, datePublished: r.year,
-      url: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
-    }))),
+    citation: [...citations.values()],
     "@id": url,
     url,
     name: `${a.name} vs ${b.name}`,

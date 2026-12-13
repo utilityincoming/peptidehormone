@@ -114,7 +114,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         ),
     },
     {
-      label: "Based on", value: h => h.parent ?? typeLabel(h.type === "analog" ? "research" : h.type),
+      label: "Related molecule", value: h => h.parent ?? typeLabel(h.type === "analog" ? "research" : h.type),
       render: (h) => {
         const parent = h.parent ? getHormone(h.parent) : undefined;
         return parent ? (
@@ -122,7 +122,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
             {parent.name}
           </Link>
         ) : (
-          <span className="text-sm text-ink/40">{!h.type || h.type === "endogenous" ? "Native hormone" : "No catalog parent assigned"}</span>
+          <span className="text-sm text-ink/40">{!h.type || h.type === "endogenous" ? "Native hormone" : "No related profile assigned"}</span>
         );
       },
     },

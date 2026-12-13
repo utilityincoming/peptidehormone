@@ -12,7 +12,7 @@ export function BpcTbComparison() {
     <div className="mt-12 max-w-3xl space-y-12">
       <div>
         <p className="text-xs leading-6 text-ink/50">
-          Evidence update: <time dateTime={BPC_TB_COMPARISON.updated}>2026-09-20</time> · Editorial synthesis, not a clinical guideline.
+          Evidence update: <time dateTime={BPC_TB_COMPARISON.updated}>{BPC_TB_COMPARISON.updated}</time> · Editorial synthesis, not a clinical guideline.
         </p>
         <nav aria-label="On this comparison" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a className={LINK} href="#identity">Identity</a>
@@ -101,10 +101,15 @@ export function BpcTbComparison() {
 
       <Section title="New trial registrations are not new efficacy results">
         <P>
-          ClinicalTrials.gov now lists a BPC-157 <Source id="hamstring">hamstring-strain study, NCT07437547</Source>, and a planned <Source id="shoulder">rotator-cuff-repair study, NCT07803250</Source>. Neither had posted results when checked on September 20, 2026. These are sponsor-submitted plans, not demonstrated recovery benefits or independent confirmation of recruitment. Some record fields are inconsistent, so detailed design and enrollment claims need confirmation before being treated as settled facts.
+          Neither the <Source id="hamstring">BPC-157 hamstring study (NCT07437547)</Source> nor the{" "}
+          <Source id="shoulder">rotator cuff study (NCT07803250)</Source> had posted results on December 13, 2026.
+          The registrations describe the outcomes the investigators plan to measure.
         </P>
         <P>
-          A particularly important caveat concerns <Source id="tbRegistry">TB-500 record NCT07487363</Source>: although its status field says recruiting, its own API summary calls it a “fictional study” and an example record. It also concerns cardiovascular biomarkers, not injury repair, and has no posted results. We do not count it as verified evidence of an active clinical trial. A registry identifier is a place to inspect evidence, not a substitute for that inspection.
+          The November 12, 2026 update to <Source id="tbRegistry">TB-500 record NCT07487363</Source> lists
+          the study as recruiting. The detailed description still uses the words “public example” when discussing
+          omitted dose levels. The registry alone cannot confirm enrollment. The study concerns cardiovascular
+          safety and biomarkers, and no results were posted as of December 13. It supplies no evidence of injury repair.
         </P>
       </Section>
 
@@ -163,7 +168,7 @@ export function BpcTbComparison() {
       <div id="sources" className="scroll-mt-24">
         <Section title="Sources and scope">
           <P>
-            This is an editorial synthesis of the linked primary reports, systematic review, regulator assessments, and sport rules, checked on September 20, 2026. It is not an exhaustive systematic review or a claim of independent medical review. Negative evidence statements are limited to the sources and uses described. FDA briefing conclusions are attributed to their evaluation date; regulatory status can change.
+            This is an editorial synthesis of the linked primary reports, systematic review, regulator assessments, and sport rules, reviewed on September 20, 2026. The registry entries were rechecked on December 13, 2026. It is not an exhaustive systematic review or a claim of independent medical review. Negative evidence statements are limited to the sources and uses described. FDA briefing conclusions are attributed to their evaluation date; regulatory status can change.
           </P>
           <ol className="list-decimal space-y-3 pl-5 text-sm leading-6 text-ink/70">
             {Object.entries(BPC_TB_SOURCES).map(([id, source]) => (

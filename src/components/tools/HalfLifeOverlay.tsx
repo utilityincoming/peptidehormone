@@ -4,6 +4,18 @@ import { halfLifeForLink, type Hormone } from "@/lib/hormones";
 
 import { ProfileWashout } from "../ProfileWashout";
 
+// A published range or formulation-specific estimate need not be a model input.
+function halfLifeNote(h: Hormone) {
+  if (h.halfLifeMin) return h.pkNote;
+  if (!h.halfLife) return h.pkNote ?? "No circulating half-life estimate is available.";
+  switch (h.slug) {
+    case "kisspeptin": return "The estimate depends on the fragment studied.";
+    case "cjc-1295":
+    case "brenipatide": return [h.pkNote, "No single value was selected from the reported range."].filter(Boolean).join(" ");
+    default: return h.pkNote ?? "No single estimate was selected for modeling.";
+  }
+}
+
 export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
   const end = Math.max(...hormones.map(h => h.halfLifeMin ?? 0)) * 5;
   const time = halfLifeForLink(end);
@@ -31,17 +43,35 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
     <figcaption className="figure-caption">The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</figcaption>
   </figure>;
   return <figure className="scientific-frame my-6">
-      <InstrumentHeader model label="Elimination" reference={`Time (${time.unit}) · remaining (%)`} />
-    <Kicker>Half-life model</Kicker>
-    <h2 className="font-display text-xl font-semibold">Single-dose washout</h2>
-    <figcaption className="figure-note mt-1">Fraction remaining from equal starting amounts, using the catalog’s representative half-lives.</figcaption>
-    <ul className="my-3 flex flex-wrap gap-4 text-sm">{hormones.map((h,i) => <li key={h.slug} className={i ? "text-accent-teal" : "text-accent"}>
-      {i ? "┄" : "━"} {h.name} · {h.halfLifeMin ? h.halfLife : "Unknown"}
-    </li>)}</ul>
-    {end > 0 ? <div className="grid grid-cols-[auto_1fr] gap-2 text-xs text-secondary">
+    {end > 0 && <InstrumentHeader model label="Elimination" reference={`Time (${time.unit}) · remaining (%)`} />}
+    <Kicker>{end > 0 ? "Half-life model" : "Half-life evidence"}</Kicker>
+    <h2 className="font-display text-xl font-semibold">{end > 0 ? "Single-dose washout" : "Why no curve is shown"}</h2>
+    {end > 0 && <p className="figure-note mt-1">
+      Each curve shows the fraction remaining after instantaneous input with a constant fraction eliminated per unit time.
+      The model excludes ongoing release from an implant or depot.
+    </p>}
+    <ul className="my-3 grid gap-4 text-sm sm:grid-cols-2">
+      {hormones.map((h, i) => (
+        <li key={h.slug} className="min-w-0">
+          <p className="font-medium">
+            {h.halfLifeMin ? <span aria-hidden className={i ? "text-accent-teal" : "text-accent"}>{i ? "┄ " : "━ "}</span> : null}
+            {h.name}{h.halfLife && ` · ${h.halfLife}`}
+          </p>
+          {(!h.halfLifeMin || h.pkNote) && (
+            <p className="figure-note mt-1">{!h.halfLifeMin && <strong>No curve. </strong>}{halfLifeNote(h)}</p>
+          )}
+          {h.pkSources?.map(record => (
+            <a key={record.url} className="mt-1 mr-3 inline-block text-accent underline" href={record.url}>
+              {record.label}
+            </a>
+          ))}
+        </li>
+      ))}
+    </ul>
+    {end > 0 && <div className="grid grid-cols-[auto_1fr] gap-2 text-xs text-secondary">
       <div className="flex flex-col justify-between text-right"><span>100%</span><span>50%</span><span>0%</span></div>
       {plot}
       <div className="col-start-2 flex justify-between"><span>0</span><span>Elapsed time</span><span>{time.value} {time.unit}</span></div>
-    </div> : <p className="figure-note">Neither molecule has a numeric catalog half-life to plot.</p>}
+    </div>}
   </figure>;
 }
