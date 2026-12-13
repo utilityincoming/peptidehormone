@@ -48,6 +48,21 @@ for (const width of [320, 768, 1280, 1920]) {
       await expect(trigger).toBeFocused();
     });
 
+    test("footer keeps the family hub and two balanced link groups", async ({ page }) => {
+      await page.goto("/catalog");
+      await expect(page.locator('#primary-nav a[href="/families"]')).toHaveCount(0);
+      const footer = page.getByRole("navigation", { name: "Footer" });
+      await fitsHorizontally(footer, width);
+      await expect(footer.locator("ul")).toHaveCount(2);
+      for (const group of await footer.locator("ul").all()) {
+        await expect(group.getByRole("link")).toHaveCount(3);
+      }
+      await expect(footer.locator('a[href="/families"]')).toBeVisible();
+      await expect(footer.locator('a[href^="/families/"]')).toHaveCount(3);
+      await expect(footer.locator("ul").last().getByRole("link")).toHaveText(["Catalog", "Insights", "Tools"]);
+      await expect(page.locator('footer a[href="/research"]')).toHaveCount(1);
+    });
+
     test("navigation exposes the current page and a keyboard exit", async ({
       page,
     }, info) => {
@@ -59,6 +74,7 @@ for (const width of [320, 768, 1280, 1920]) {
         await expect(trigger).toBeFocused();
         await page.keyboard.press("Enter");
         const dialog = page.getByRole("dialog", { name: "Site menu" });
+        await expect(dialog.locator('a[href="/families"]')).toHaveCount(0);
         const close = dialog.getByRole("button", { name: "Close menu" });
         await expect(close).toBeFocused();
         await close.press("Shift+Tab");
@@ -85,11 +101,11 @@ for (const width of [320, 768, 1280, 1920]) {
         await nav.getByRole("link", { name: "Catalog" }).focus();
         await expect(nav.locator('[aria-current="page"]')).toBeFocused();
         await page.keyboard.press("Tab");
-        await expect(nav.getByRole("link", { name: "Families", exact: true })).toBeFocused();
+        await expect(nav.getByRole("link", { name: "Insights", exact: true })).toBeFocused();
         await fitsHorizontally(nav, width);
         await page.screenshot({ path: info.outputPath("navigation.png") });
         await page.keyboard.press("Enter");
-        await expect(page).toHaveURL(/\/families$/);
+        await expect(page).toHaveURL(/\/insights$/);
       }
     });
 
