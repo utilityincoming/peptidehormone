@@ -58,7 +58,7 @@ function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open:
     >
       <SearchIcon className="h-4 w-4 shrink-0 text-accent" />
       <span className="hidden min-[360px]:inline">Search</span>
-      <kbd aria-hidden className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline">⌘K /</kbd>
+      <kbd aria-hidden className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline after:content-['⌘K_/']" />
     </button>
   );
 }

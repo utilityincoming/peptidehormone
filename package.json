@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:voice": "node scripts/check-voice.mjs",
     "test": "npx --yes tsx --tsconfig tsconfig.json --test src/lib/*.test.ts",
     "gsc": "node scripts/gsc-report.mjs",
     "check:identifiers": "node scripts/fetch-identifiers.mjs --check",

@@ -344,7 +344,7 @@ export default function Article() {
                 combination called CagriSema, is two pens;{" "}
                 <Link href="/hormones/amycretin" className={LINK}>amycretin</Link> is the
                 attempt to write GLP-1 and amylin into one peptide. EloraTZP is a third
-                answer: two separate molecules, co-formulated into one injection, each free
+                answer: two separate molecules, co-formulated into one injection, each able
                 to keep its own pharmacokinetics. A two-week amylin agonist and a five-day
                 dual incretin in the same syringe is a mixture, not a molecule, and Lilly
                 says phase 3 of that co-formulation begins by the end of 2026.{" "}

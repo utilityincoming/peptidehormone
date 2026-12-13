@@ -1,3 +1,4 @@
+import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { getHormone } from "@/lib/hormones";
 import type { Insight } from "@/lib/insights";
@@ -9,11 +10,14 @@ export function EssayAnchor({ post }: { post: Insight }) {
   const subject = post.hormones?.[0] && getHormone(post.hormones[0]);
   const family = getFamily(post.family);
   return (
+    <>
     <div className="essay-anchor">
       <FamilyGlyph slug={post.family} className="size-6 shrink-0" />
       <span>{subject ? subject.name : family?.name ?? "Peptide science"}</span>
       {subject && <SequenceAnchor hormone={subject} />}
     </div>
+    <EditorCredit />
+    </>
   );
 }
 

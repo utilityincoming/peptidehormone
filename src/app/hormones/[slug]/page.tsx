@@ -1,3 +1,4 @@
+import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { InstrumentHeader } from "@/components/InstrumentHeader";
@@ -138,6 +139,7 @@ export default async function HormonePage({
               <div>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
                 <p>{h.lead}</p>
+                <EditorCredit />
               </div>
               {h.slug === "eloralintide" ? (
                 <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">

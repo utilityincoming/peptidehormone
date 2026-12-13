@@ -348,7 +348,7 @@ export default function Article() {
                 compatibility studies at a defined pH, with defined excipients, for a
                 defined hold time. The studies are the product. Two powders and a
                 bottle of bacteriostatic water are not a study. They are the conditions
-                under which charge, β-sheet, and the slow chemical clock are free to
+                under which charge, β-sheet, and the slow chemical clock can
                 write a new molecule and then hide most of it in a solid the syringe
                 cannot measure.
               </P>

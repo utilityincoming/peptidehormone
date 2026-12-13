@@ -169,7 +169,7 @@ export default function Article() {
               <P>
                 Then came the second discovery, which is more interesting. The analogs do
                 not merely quiet secretion; they slow the tumor itself. In the CLARINET
-                trial, lanreotide roughly doubled the median time to progression or death against placebo
+                trial, lanreotide prolonged the time to progression or death compared with placebo
                 in metastatic enteropancreatic neuroendocrine tumors — the median was not
                 even reached on the drug, versus 18 months on placebo (
                 <a href={REF.clarinet} target="_blank" rel="noopener noreferrer" className={LINK}>
