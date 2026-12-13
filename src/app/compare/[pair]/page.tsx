@@ -14,6 +14,7 @@ import { insightsForHormone } from "@/lib/insights";
 import {
   uniqueComparePairs,
   comparePairPath,
+  compareHref,
   canonicalComparePair,
   parseComparePair,
   staticComparePairs,
@@ -114,7 +115,7 @@ export default async function ComparePairPage({
           </h1>
           {!editorial && <div className="compare-origin">
             <span>Auto-generated comparison</span>
-            {relatedEditorials.map(([left, right]) => <Link key={left + right} href={`/compare/${comparePairPath(left, right)}`}>
+            {relatedEditorials.map(([left, right]) => <Link key={left + right} href={compareHref(left, right)}>
               Related editorial · {getHormone(left)!.name} vs {getHormone(right)!.name}
             </Link>)}
           </div>}

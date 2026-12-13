@@ -9,7 +9,7 @@ import AnalogComparer from "@/components/tools/AnalogComparer";
 import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
 import { getHormone } from "@/lib/hormones";
-import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
+import { compareHref, uniqueComparePairs } from "@/lib/compare";
 
 const FEATURED: [string, string][] = [
   ["semaglutide", "tirzepatide"],
@@ -147,7 +147,7 @@ export default async function ComparePage({
                 return (
                   <li key={`${a}-${b}`}>
                     <Link
-                      href={`/compare/${comparePairPath(a, b)}`}
+                      href={compareHref(a, b)}
                       className="inline-flex rounded-full border border-ink/12 bg-panel/40 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-ink"
                     >
                       {ha.abbr ?? ha.name} vs {hb.abbr ?? hb.name}

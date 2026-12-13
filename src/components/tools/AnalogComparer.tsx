@@ -75,7 +75,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
               <dd className="text-secondary">{h.halfLife ?? "Unknown"}</dd>
             </div>)}
           </dl>
-          {pairGuide && <Link href={`/compare/${pairGuide[0]}-vs-${pairGuide[1]}`}
+          {pairGuide && <Link href={`/compare/${[...pairGuide].sort().join("-vs-")}`}
             className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline sm:min-h-0"
             onClick={() => track("comparison_guide_opened")}>
             Read the evidence for this pair
