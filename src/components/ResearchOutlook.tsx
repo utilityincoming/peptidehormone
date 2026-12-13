@@ -1,3 +1,4 @@
+import { readoutReason } from "@/lib/pipeline";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { getHormone } from "@/lib/hormones";
@@ -11,6 +12,7 @@ interface Outlook {
   question?: string;
   noTrial?: boolean;
   readout?: ReactNode;
+  year?: number;
 }
 
 function Trial({ id, children }: { id: `NCT${number}`; children: string }) {
@@ -38,7 +40,8 @@ export const outlooks: Record<string, Outlook> = {
     neighbor: "tirzepatide",
     distinction: "Brenipatide’s psychiatric trials target relapse and alcohol use beyond tirzepatide’s metabolic indications.",
     question: "A reduction in relapse would establish a psychiatric outcome beyond the metabolic effects known for this drug class.",
-    readout: <>From 2028 across the program, according to the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review of RENEW</Link>. Individual results dates are Unknown.</>,
+    year: 2028,
+    readout: <>From 2028 across the program, according to the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review of RENEW</Link>. Individual trials have no results dates listed.</>,
   },
   cagrilintide: {
     phase: 3,
@@ -84,7 +87,8 @@ export const outlooks: Record<string, Outlook> = {
   "bpc-157": {
     phase: 2,
     record: <>The <Trial id="NCT07437547">BPC-HAMSTR trial</Trial> targets 120 participants with acute hamstring strain.</>,
-    readout: <>2027 at the earliest, per the <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link>. February 2027 is estimated primary completion. The public results date is Unknown.</>,
+    year: 2027,
+    readout: <>2027 at the earliest, per the <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link>. February 2027 is estimated primary completion. No public results date is listed.</>,
     neighbor: "tb-500",
     distinction: "TB-500 is a thymosin fragment, whereas BPC-157 has no established parent mechanism.",
     question: "A placebo comparison can separate a treatment effect from recovery that occurs as an injury heals.",
@@ -141,7 +145,7 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
         <p className="mt-3 text-secondary">
           {snapshot ? <><a className="text-accent underline" href={snapshot.urls.trials}>Registry search</a> · {snapshot.trials.total} interventional search matches in the {LIVE_EVIDENCE_RETRIEVED} snapshot. Matches may include related molecules.</> : "Registry snapshot unavailable."}
         </p>
-        <p className="mt-2 text-secondary">Next expected readout: Unknown</p>
+        <p className="mt-2 text-secondary">Next expected readout: {readoutReason(slug)}</p>
       </section>
     );
   }
@@ -158,7 +162,7 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
         </div>
         <div className="py-4">
           <dt className="font-semibold">Next expected readout</dt>
-          <dd className="text-secondary">{outlook.readout ?? "Unknown"}</dd>
+          <dd className="text-secondary">{outlook.readout ?? readoutReason(slug)}</dd>
         </div>
         <div className="py-4">
           <dt className="font-semibold">Catalog neighbor · <Link className="text-accent underline" href={`/hormones/${neighbor.slug}`}>{neighbor.name}</Link></dt>
