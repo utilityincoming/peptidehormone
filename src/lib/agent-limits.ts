@@ -1,6 +1,7 @@
 import { createHmac, randomUUID, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { seal, unseal } from "./pass";
-import { kv } from "./store";
+import { kv, storeConfig } from "./store";
+import { pgAdmission } from "./postgres-store";
 
 export const SESSION_COOKIE = "ph_agent";
 export const SESSION_SECONDS = 28 * 86400;
@@ -105,7 +106,11 @@ return result('run')
 `;
 
 export async function admission(id: string, ip: string, limit: number, mode: "status" | "ask" | "resume", body = "", now = Date.now()) {
-  const raw = await kv("EVAL", ADMIT, 5, "agent:s:" + id, "agent:i:" + ip,
+  const { database } = storeConfig();
+  const raw = database
+    ? await pgAdmission(database, { id, ip, limit, mode, body, now, day: DAY,
+        cooldown: COOLDOWN * 1000, budget: GLOBAL_LIMIT, ipLimit: IP_LIMIT })
+    : await kv("EVAL", ADMIT, 5, "agent:s:" + id, "agent:i:" + ip,
     "agent:cool:" + id, "agent:queue:" + id, "agent:slots:v1",
     now, limit, IP_LIMIT, GLOBAL_LIMIT, DAY, COOLDOWN * 1000, mode, body, randomUUID());
   if (!Array.isArray(raw) || raw.length !== 6) throw new Error("Invalid admission response");

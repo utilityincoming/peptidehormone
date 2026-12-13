@@ -1,18 +1,18 @@
-// Minimal key-value store for the one thing that needs shared state across
-// serverless instances: marking a minted Research Pass code as used.
-//
-// Speaks the Upstash Redis REST protocol over fetch — the API Vercel KV and
-// Upstash both expose — so there is no client dependency. Configured by
-// KV_REST_API_URL / KV_REST_API_TOKEN (Vercel KV's names) or
-// UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN. Unset → storeEnabled()
-// is false and callers decide how to degrade.
+// One explicitly selected shared backend. A connection failure must never
+// switch ledgers, which would reset the global budget and single-use keys.
+import { pgIncrement, pgValue } from "./postgres-store";
 
 export interface StoreConfig {
+  database?: string;
   url?: string;
   token?: string;
 }
 
 export function storeConfig(env: Record<string, string | undefined> = process.env): StoreConfig {
+  if (env.AGENT_STORE === "postgres") {
+    const database = env.DATABASE_URL?.trim();
+    return database ? { database } : {};
+  }
   // Never send a token from one integration to another integration's URL.
   for (const [endpoint, credential] of [
     [env.KV_REST_API_URL, env.KV_REST_API_TOKEN],
@@ -25,8 +25,8 @@ export function storeConfig(env: Record<string, string | undefined> = process.en
   return {};
 }
 
-export function storeEnabled(cfg: StoreConfig): cfg is StoreConfig & { url: string; token: string } {
-  return Boolean(cfg.url && cfg.token);
+export function storeEnabled(cfg: StoreConfig): boolean {
+  return Boolean(cfg.database || (cfg.url && cfg.token));
 }
 
 type Fetch = typeof fetch;
@@ -39,7 +39,8 @@ export class StoreError extends Error {
 }
 
 async function command(cfg: StoreConfig, args: (string | number)[], f: Fetch): Promise<unknown> {
-  if (!storeEnabled(cfg)) throw new StoreError("store_missing");
+  if (cfg.database) return pgValue(cfg.database, args);
+  if (!cfg.url || !cfg.token) throw new StoreError("store_missing");
   const res = await f(cfg.url, {
     cache: "no-store", signal: AbortSignal.timeout(5000),
     method: "POST",
@@ -79,6 +80,7 @@ export async function incrWindow(
   f: Fetch = fetch,
 ): Promise<number> {
   if (!storeEnabled(cfg)) throw new Error("store is not configured");
+  if (cfg.database) return pgIncrement(cfg.database, key, windowS);
   const script =
     "local c = redis.call('INCR', KEYS[1]) if c == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end return c";
   const result = await command(cfg, ["EVAL", script, 1, key, windowS], f);
@@ -87,7 +89,7 @@ export async function incrWindow(
   return n;
 }
 
-/** Redis REST commands with the same configuration and error handling as quotas. */
+/** Shared expiring values. Only Redis runs the Lua quota script. */
 export function kv(...args: (string | number)[]) {
   return command(storeConfig(), args, fetch);
 }
