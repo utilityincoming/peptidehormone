@@ -22,7 +22,7 @@ describe("statusNote", () => {
 
   it("keeps coded and brand-style names as written", () => {
     assert.match(statusNote(["bpc-157", "cagrisema"]), /CagriSema/);
-    assert.match(statusNote(["bpc-157"]), /may not be compounded: BPC-157\./);
+    assert.match(statusNote(["bpc-157"]), /flagged by FDA for potential compounding risks: BPC-157\./);
   });
 
   it("uses the oldest check among the rows it names", () => {

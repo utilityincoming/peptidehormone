@@ -81,8 +81,8 @@ export const REGULATORY_META: Record<RegulatoryStatus, RegulatoryStatusMeta> = {
     hue: "slate",
   },
   restricted: {
-    label: "Compounding restricted",
-    clause: "an unapproved substance the FDA placed in Category 2 of its interim 503A bulk-substances policy, citing significant safety risks; the nomination was later withdrawn and it is still not on the 503A list, so it may not lawfully be compounded",
+    label: "FDA compounding concerns",
+    clause: "an unapproved substance flagged by FDA for potential compounding risks",
     hue: "amber",
   },
 };
@@ -115,32 +115,10 @@ export interface RegulatoryEntry extends RegulatoryRow {
   source?: RegulatorySource;
 }
 
-// Category 2 is history for every catalog row except kisspeptin-10. FDA's page
-// "Certain Bulk Drug Substances for Use in Compounding that May Present
-// Significant Safety Risks" (content current 22 April 2026) moves these
-// substances to a "nominated but withdrawn" table: the nominators withdrew, so
-// the interim-policy category no longer applies. Leaving Category 2 is not
-// permission. None is on the 503A list, in Category 1, the subject of a USP
-// monograph or a component of an approved drug, so none may be compounded.
-const FDA_503A =
-  "Placed in Category 2 of the FDA's interim 503A bulk-substances policy (substances that may present significant safety risks) in September 2023";
+// The FDA safety table distinguishes withdrawn nominations from active
+// Category 2 entries. It does not document committee votes or final rules.
+const WITHDRAWN = "FDA lists this substance among withdrawn nominations previously in Category 2 of its interim 503A policy. Withdrawal alone does not establish eligibility for compounding.";
 
-/** The nomination was withdrawn; FDA's withdrawn table gives no date for these. */
-const WITHDRAWN = `${FDA_503A}; the nomination was later withdrawn and it is not on the 503A list, so it still may not be compounded.`;
-
-/** One of the twelve peptides FDA removed from Category 2 in April 2026. */
-const WITHDRAWN_2026 = `${FDA_503A}; removed in April 2026 after the nomination was withdrawn. It is not on the 503A list, so it still may not be compounded.`;
-
-// 23–24 July 2026 Pharmacy Compounding Advisory Committee: six nominated
-// peptides were recommended for the 503A list against the advice of FDA
-// review staff. Tallies are from the webcast as recorded by McDermott Will &
-// Emery and Luma Lex; FDA had not posted summary minutes as of October 2026. The vote is advisory; nothing changes until the agency
-// completes notice-and-comment rulemaking, so every status below still
-// reflects the pre-vote position. By the time of the vote none of the six was
-// in Category 2 any longer (see above); FDA brought them to the committee on
-// its own initiative.
-const PCAC_2026 = (tally: string) =>
-  `In July 2026 the Pharmacy Compounding Advisory Committee voted ${tally} to recommend adding it to the 503A list, against FDA staff advice; the vote is non-binding and nothing changes unless the agency completes rulemaking.`;
 
 // One entry per catalog slug. Missing an entry is a test failure, not a silent
 // blank — a monograph without a status would look like an oversight rather
@@ -201,7 +179,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   survodutide: {
     status: "investigational",
-    basis: "Phase 3 SYNCHRONIZE obesity program (Boehringer Ingelheim / Zealand) read out during 2026, ending with the cardiovascular safety trial in November. Boehringer says it is preparing regulatory submissions. Not approved.",
+    basis: "Survodutide is investigational. The phase 3 SYNCHRONIZE-CVOT registry describes a cardiovascular safety study.",
   },
   brenipatide: {
     status: "investigational",
@@ -323,7 +301,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   kisspeptin: {
     status: "investigational",
-    basis: "Kisspeptin-54 and -10 are in human trials for reproductive and metabolic indications; kisspeptin-10 remains in Category 2 of the FDA's interim 503A policy and may not be compounded.",
+    basis: "Kisspeptin-10 and kisspeptin-54 are investigational. FDA’s September 29, 2023 entry under section 503A flags potential immunogenicity and peptide impurities specifically for compounded kisspeptin-10.",
   },
   hcg: {
     status: "approved",
@@ -423,7 +401,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   "ghk-cu": {
     noRegisteredDrugTrial: true,
     status: "unapproved",
-    basis: "Used in cosmetics; no drug approval and no registered human drug trials. Injectable GHK-Cu was in Category 2 of the FDA's interim 503A policy until April 2026, when the nomination was withdrawn; it still may not be compounded.",
+    basis: "GHK-Cu appears in cosmetics. FDA lists the nomination for injectable GHK-Cu among those withdrawn from Category 2. That entry concerns the injectable route.",
   },
   glutathione: {
     status: "unapproved",
@@ -431,11 +409,11 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   "bpc-157": {
     status: "restricted",
-    basis: `${WITHDRAWN_2026} ${PCAC_2026("8–6 with one abstention")}`,
+    basis: WITHDRAWN,
   },
   "tb-500": {
     status: "restricted",
-    basis: `A synthetic Tβ4 fragment with no drug development history. ${WITHDRAWN_2026} ${PCAC_2026("8–6 with one abstention")}`,
+    basis: `FDA identifies the thymosin β4 fragment LKKTETQ as TB-500. ${WITHDRAWN}`,
   },
 
   // ── Analogs: somatostatin & GHRH ──
@@ -485,19 +463,19 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   ipamorelin: {
     status: "restricted",
-    basis: WITHDRAWN,
+    basis: "FDA lists ipamorelin acetate among withdrawn nominations under section 503A. The same record separately lists it in Category 2 under the section 503B interim policy for outsourcing facilities.",
   },
 
   // ── Melanocortin analog ──
   "pt-141": {
     status: "approved",
-    basis: "Bremelanotide (Vyleesi, 2019) approved for hypoactive sexual desire disorder in premenopausal women.",
+    basis: "The FDA approved Vyleesi in 2019 for acquired, generalized hypoactive sexual desire disorder in premenopausal women.",
   },
 
   // ── Mitochondrial ──
   "mots-c": {
     status: "restricted",
-    basis: `${WITHDRAWN_2026} ${PCAC_2026("7–5 with two abstentions")}`,
+    basis: WITHDRAWN,
   },
   humanin: {
     milestone: "preclinical",
@@ -509,11 +487,11 @@ const ROWS: Record<string, RegulatoryRow> = {
   // ── Neuro & longevity peptides ──
   epitalon: {
     status: "restricted",
-    basis: `${WITHDRAWN_2026} ${PCAC_2026("7–4 with one abstention")}`,
+    basis: WITHDRAWN,
   },
   selank: {
     status: "restricted",
-    basis: `Approved as an anxiolytic in Russia; no FDA approval or US trials. ${WITHDRAWN}`,
+    basis: `The FDA entry covers selank acetate (TP-7). ${WITHDRAWN}`,
   },
   "ss-31": {
     status: "approved",
@@ -525,15 +503,15 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   kpv: {
     status: "restricted",
-    basis: `${WITHDRAWN_2026} ${PCAC_2026("8–6 with one abstention")}`,
+    basis: WITHDRAWN,
   },
   dsip: {
     status: "restricted",
-    basis: `${WITHDRAWN_2026} In July 2026 the Pharmacy Compounding Advisory Committee declined to recommend it for the 503A list.`,
+    basis: WITHDRAWN,
   },
   semax: {
     status: "restricted",
-    basis: `Approved as a nootropic in Russia; no FDA approval or US trials. ${WITHDRAWN_2026} ${PCAC_2026("8–5 with one abstention")}`,
+    basis: `Approved as a nootropic in Russia; no FDA approval or US trials. ${WITHDRAWN}`,
   },
   "ara-290": {
     status: "investigational",
@@ -602,6 +580,8 @@ const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
   "thymosin-alpha-1": { label: "FDA review", url: "https://www.fda.gov/media/183820/download" },
   myostatin: dailymed("apitegromab"),
   "ghk-cu": FDA_SAFETY_RISKS,
+  kisspeptin: FDA_SAFETY_RISKS,
+  survodutide: { label: "SYNCHRONIZE-CVOT", url: "https://clinicaltrials.gov/study/NCT06077864" },
 };
 
 function sourceFor(slug: string, status: RegulatoryStatus): RegulatorySource | undefined {

@@ -47,6 +47,7 @@ export type CompoundPreset = {
   group: string;
   family: string;
   note: string;
+  uncertain?: boolean;
 };
 
 const DEFAULT_INTERVAL: Record<Unit, string> = { min: "60", h: "24", d: "1" };
@@ -239,7 +240,7 @@ export default function HalfLifeCalculator({
       </div>
       {selected && <p id="catalog-result" tabIndex={-1} className="figure-note scroll-mt-24">
         <strong className="block text-ink">{selected.label}</strong>
-        Catalog half-life · {selected.value || selected.note === "Unknown" ? selected.note : `Unknown · ${selected.note}`}.{" "}
+        Catalog half-life · {selected.uncertain ? "Unknown · " : ""}{selected.note}{selected.note.endsWith(".") ? " " : ". "}
         {selected.value && Number.isFinite(t12) ? <>
           The model reaches 25% of a single dose after {dur(timeToFraction(0.25), unit)}.{" "}
           {chart && <><a className="text-accent underline" href="#modeled-curve">View the curve</a> ·{" "}</>}

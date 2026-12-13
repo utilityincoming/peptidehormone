@@ -14,21 +14,23 @@ import type { Hormone } from "@/lib/hormones";
 import type { Tier, EvidenceFloor } from "@/lib/evidence/types";
 import { TIERS } from "@/lib/evidence/types";
 
-// Half-life claim tier. DEFAULT is `clinical`: native human hormones and
-// approved/investigational analogs whose circulating half-life is measured in
-// humans. The overrides below are the cases where the CLAIM is weaker than the
-// COMPOUND - e.g. thymosin β4 is an Established compound, but its human
-// half-life is poorly characterized, so that claim is `community`. Downgrade is
-// free; keeping the default `clinical` is an implicit claim of human data, so a
-// molecule without it MUST appear here.
+// Explicitly opt existing human estimates into the clinical tier. New
+// entries must declare their provenance before a badge can be rendered.
+const CLINICAL_HALF_LIFE = new Set([
+  "glp-1", "gip", "glucagon", "amylin", "insulin", "semaglutide", "tirzepatide",
+  "liraglutide", "exenatide", "retatrutide", "brenipatide", "pramlintide",
+  "cagrilintide", "eloralintide", "maridebart-cafraglutide", "growth-hormone",
+  "igf-1", "igf-2", "ghrh", "ghrelin", "somatostatin", "alpha-msh", "acth",
+  "oxytocin", "vasopressin", "crh", "trh", "pyy", "cck", "secretin", "motilin",
+  "gnrh", "lh", "fsh", "kisspeptin", "hcg", "leptin", "pth", "calcitonin",
+  "anp", "bnp", "cnp", "apelin", "elabela", "leuprolide", "goserelin", "cetrorelix",
+  "octreotide", "pasireotide", "tesamorelin", "cjc-1295", "sermorelin",
+  "ipamorelin", "pt-141", "ss-31", "ara-290",
+]);
 const HALF_LIFE_TIER: Record<string, Tier> = {
   // Poorly characterized in humans - no rigorous PK behind the figure.
-  "thymosin-beta-4": "community",
   "ghk-cu": "community",
   glutathione: "community",
-  "bpc-157": "community",
-  "tb-500": "community",
-  "mots-c": "community",
   "aod-9604": "community",
   kpv: "community",
   // Animal / mechanistic literature, or only thin human data.
@@ -45,8 +47,9 @@ const HALF_LIFE_TIER: Record<string, Tier> = {
 };
 
 /** Provenance tier of a monograph's half-life claim. */
-export function halfLifeTier(h: Hormone): Tier {
-  return HALF_LIFE_TIER[h.slug] ?? "clinical";
+export function halfLifeTier(h: Hormone): Tier | undefined {
+  if (!h.halfLife) return undefined;
+  return CLINICAL_HALF_LIFE.has(h.slug) ? "clinical" : HALF_LIFE_TIER[h.slug];
 }
 
 export interface MonographClaim {
@@ -78,8 +81,8 @@ export function monographClaims(h: Hormone): MonographClaim[] {
   if (h.mw != null) {
     claims.push({ field: "molecular_weight", tier: "reference", scopeNote: MW_NOTE });
   }
-  if (h.halfLife) {
-    const tier = halfLifeTier(h);
+  const tier = halfLifeTier(h);
+  if (tier) {
     claims.push({ field: "half_life", tier, scopeNote: HALF_LIFE_NOTE[tier] });
   }
   return claims;

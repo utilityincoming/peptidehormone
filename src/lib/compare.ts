@@ -4,7 +4,7 @@
 
 import { referencesFor } from "./references";
 import { composeMetaDescription } from "./meta";
-import { HORMONES, getHormone, type Hormone } from "./hormones";
+import { HORMONES, getHormone, halfLifeAnswer, type Hormone } from "./hormones";
 import { aliasesFor } from "./aliases";
 import { comparisonEditorial } from "./compare-editorials";
 
@@ -30,6 +30,12 @@ export function parseComparePair(pair: string): [string, string] | null {
 // Cross-lineage pairs people actually search. Same-parent pairs are generated
 // from `Hormone.parent` automatically; this list is only the extras.
 const EXTRA_PAIRS: [string, string][] = [
+  // Preserve published pairs after retiring single model inputs for
+  // formulation-specific tesamorelin and fragment-specific kisspeptin.
+  ...["growth-hormone", "igf-1", "ghrelin", "somatostatin", "octreotide", "pasireotide"]
+    .map((slug): [string, string] => ["tesamorelin", slug]),
+  ...["gnrh", "lh", "fsh", "hcg", "leuprolide", "goserelin", "cetrorelix"]
+    .map((slug): [string, string] => ["kisspeptin", slug]),
   ["semaglutide", "tirzepatide"],
   ["tirzepatide", "retatrutide"],
   ["survodutide", "tirzepatide"],
@@ -130,10 +136,11 @@ export function compareFaq(a: Hormone, b: Hormone): { q: string; a: string }[] {
       a: `${a.name} is ${typePhrase(a)}${a.parent ? ` based on ${getHormone(a.parent)?.name ?? a.parent}` : ""}; ${b.name} is ${typePhrase(b)}${b.parent ? ` based on ${getHormone(b.parent)?.name ?? b.parent}` : ""}. ${a.name} signals at ${a.receptor}; ${b.name} signals at ${b.receptor}.`,
     },
   ];
-  if (a.halfLife || b.halfLife) {
+  if (a.halfLife || b.halfLife || a.pkNote || b.pkNote) {
+    const describe = (h: Hormone) => `${h.name} — ${h.halfLife ? h.halfLife + "." : halfLifeAnswer(h)}`;
     faqs.push({
       q: `How do the half-lives of ${label(a)} and ${label(b)} compare?`,
-      a: `The reported circulating half-life of ${a.name} is ${a.halfLife ?? "not listed"}; ${b.name} is ${b.halfLife ?? "not listed"}. These are reference values for the native or representative form — educational only, not dosing advice.`,
+      a: `${describe(a)} ${describe(b)}`,
     });
   }
   const aAliases = aliasesFor(a.slug);

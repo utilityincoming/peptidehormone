@@ -8,6 +8,9 @@ import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
 import { aliasFaq } from "@/lib/aliases";
 import { FORZINITY_FDA_APPROVAL_DATE, regulatoryFaq } from "@/lib/regulatory";
 
+type RecordLink = { label: string; url: string };
+type SourcedFact = { text: string; sources: RecordLink[] };
+
 export interface Hormone {
   slug: string;
   name: string;
@@ -31,6 +34,10 @@ export interface Hormone {
   mechanism: string;
   /** Reference notes — settled facts, studied uses, open questions. */
   facts: string[];
+  factSources: RecordLink[][];
+  /** Context for a measurement or the reason no estimate is given. */
+  pkNote?: string;
+  pkSources?: RecordLink[];
   /**
    * Optional long-form narrative — a few short paragraphs that tell the
    * molecule's story where the terse mechanism can only gesture. Rendered as an
@@ -66,7 +73,11 @@ export interface Hormone {
 /** Re-exported for callers that already import the ladder from here. */
 export const EVIDENCE_TIERS = COMPOUND_TIERS;
 
-const BASE: Omit<Hormone, "card" | "lead">[] = [
+type Entry = Omit<Hormone, "card" | "lead" | "facts" | "factSources"> & {
+  facts: (string | SourcedFact)[];
+};
+
+const BASE: Entry[] = [
   // ── Incretins & metabolic ──────────────────────────────────────────────
   {
     slug: "glp-1",
@@ -202,22 +213,36 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     receptor: "GLP-1 receptor (GLP-1R)",
     receptorActions: { GLP1R: "agonist" },
     mechanism:
-      "Semaglutide is a GLP-1 analog modified to resist DPP-4 and to bind albumin via a C18 fatty-diacid chain, stretching its half-life from GLP-1's ~2 minutes to roughly a week. At the receptor it is the same molecule as native GLP-1 — driving glucose-dependent insulin secretion, slowed gastric emptying, and central satiety. The engineering is entirely about durability and delivery, not a new mechanism.",
+      "Semaglutide activates the GLP-1 receptor, as native GLP-1 does. Two amino acid substitutions and a C18 fatty diacid side chain distinguish the analog. Resistance to DPP-4 and binding to albumin prolong its circulation.",
     facts: [
-      "Two amino-acid substitutions plus fatty-acid acylation give albumin binding and DPP-4 resistance — the basis of weekly dosing.",
+      {
+        text: "The Ozempic label describes GLP-1 receptor activation, DPP-4 resistance and albumin binding.",
+        sources: [
+          { label: "Ozempic §§12.1–12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98" },
+        ],
+      },
       "Approved for type 2 diabetes (Ozempic, 2017; oral Rybelsus, 2019) and chronic weight management (Wegovy, 2021).",
-      "In the STEP-1 obesity trial the weekly injection cut body weight by roughly 15% at 68 weeks — the result that reset expectations for the whole class.",
-      "SELECT showed a cardiovascular-event reduction in people with obesity and established heart disease — evidence the benefit reaches past weight and glucose.",
-      "Mechanistically identical at the receptor to native GLP-1 — see the GLP-1 reference for the underlying cascade.",
+      {
+        text: "STEP 1 reported mean weight change of −14.9% with semaglutide and −2.4% with placebo at 68 weeks.",
+        sources: [
+          { label: "STEP 1", url: "https://pubmed.ncbi.nlm.nih.gov/33567185/" },
+        ],
+      },
+      {
+        text: "In SELECT, cardiovascular death, nonfatal myocardial infarction or nonfatal stroke occurred in 6.5% with semaglutide and 8.0% with placebo. Participants had established cardiovascular disease and overweight or obesity without diabetes.",
+        sources: [
+          { label: "SELECT", url: "https://pubmed.ncbi.nlm.nih.gov/37952131/" },
+        ],
+      },
     ],
     questions: [
       "How does semaglutide's acylation extend its half-life versus native GLP-1?",
       "What does the clinical trial evidence show for semaglutide in weight management?",
     ],
     narrative: [
-      "Semaglutide is the single note the whole metabolic chord is built out from. At the receptor it is not a new molecule — it drives the same GLP-1 biology as the hormone the gut releases after a meal: glucose-dependent insulin, slowed gastric emptying, central satiety. What makes it a drug rather than a curiosity is durability. Native GLP-1 is gone in about two minutes; semaglutide lasts about a week.",
-      "That week is bought by engineering, not biology. Two amino-acid substitutions shield the peptide from DPP-4, the enzyme that clears the native hormone, and a long fatty-diacid chain latches it onto circulating albumin so the kidney cannot flush it quickly. The result is a molecule that holds a steady signal from a single weekly dose — the delivery problem solved, the mechanism left untouched. An oral form clears the stomach with an absorption enhancer, trading a needle for a strict empty-stomach ritual.",
-      "The clinical readouts are what turned a good diabetes drug into a cultural event: mid-teens percentage weight loss in STEP-1, then a cardiovascular-event reduction in SELECT that pointed past the scale. Semaglutide proved how far one well-delivered incretin note could go — which is exactly what set the field asking whether a second note (tirzepatide) or a third (retatrutide) could go further still. The empty GIP and glucagon slots in the figure above are the sequel the co-agonists were written to answer.",
+      "Native GLP-1 and semaglutide share a receptor. Their time in circulation differs by orders of magnitude. Native GLP-1 lasts about two minutes, semaglutide about a week.",
+      "A substitution at position 8 protects against cleavage by DPP-4. A fatty diacid attached through a spacer at Lys26 promotes binding to albumin.",
+      "STEP 1 measured weight change over 68 weeks. SELECT followed people with established cardiovascular disease and counted events including heart attack and stroke. The event counts alone cannot tell us how much of the difference came from weight loss.",
     ],
     mw: 4113.6,
     halfLife: "~7 days (~165 h)",
@@ -240,17 +265,27 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     facts: [
       "The first approved 'twincretin' — one molecule with dual GIP/GLP-1 agonism (Mounjaro for type 2 diabetes, 2022; Zepbound for obesity, 2023).",
       "Built on a GIP backbone with fatty-acid acylation for once-weekly dosing.",
-      "In the SURMOUNT-1 obesity trial the highest dose reduced body weight by about a fifth at 72 weeks — the result that put co-agonism on the map.",
-      "In SURMOUNT-5, a head-to-head trial, it outperformed a GLP-1-only agonist (semaglutide) on weight — direct evidence that the second receptor earns its place.",
+      {
+        text: "SURMOUNT-1 reported mean weight change of −20.9% with tirzepatide 15 mg and −3.1% with placebo at 72 weeks.",
+        sources: [
+          { label: "SURMOUNT-1", url: "https://pubmed.ncbi.nlm.nih.gov/35658024/" },
+        ],
+      },
+      {
+        text: "In SURMOUNT-5, adults with obesity without diabetes lost a mean 20.2% with tirzepatide and 13.7% with semaglutide over 72 weeks. The trial compared whole drugs.",
+        sources: [
+          { label: "SURMOUNT-5", url: "https://doi.org/10.1056/NEJMoa2416394" },
+        ],
+      },
     ],
     questions: [
       "Why does dual GIP/GLP-1 agonism differ from a GLP-1 agonist alone?",
       "What does the evidence show for tirzepatide versus single-incretin agonists?",
     ],
     narrative: [
-      "Tirzepatide is the two-note version of the metabolic idea. A GLP-1 agonist plays a single receptor; tirzepatide adds the GIP receptor and plays both from one acylated peptide — the first co-agonist to reach the clinic, and the proof that combining incretin signals in a single molecule is not just tidy chemistry but better medicine.",
-      "The engineering tell is the backbone: rather than bolt GIP activity onto a GLP-1 peptide, the molecule is built on a GIP scaffold that also fits the GLP-1 receptor, with a fatty-acid chain that binds albumin and stretches the half-life to about five days for once-weekly dosing. GIP's biology had long been the awkward incretin — its role in obesity genuinely contested — so agonising it alongside GLP-1 was a real bet, not an obvious one.",
-      "The bet paid. Against a GLP-1-only agonist in a head-to-head trial, the two-note molecule won on weight — the clearest evidence that the second receptor earns its keep. That result is the whole premise behind the next step: if two notes beat one, does a third beat two? Retatrutide adds the glucagon receptor to find out — which is why the empty glucagon slot in the figure above is worth staring at.",
+      "Tirzepatide activates both GIP and GLP-1 receptors. Semaglutide activates GLP-1 receptors. How much does that difference explain about weight change?",
+      "The two molecules also differ in backbone, exposure and the doses tested. Tirzepatide uses a GIP-based sequence and binds albumin through a fatty side chain.",
+      "SURMOUNT-5 randomized participants to the two drugs. To isolate the contribution of GIP receptor activation, a comparison would also have to hold the other differences constant.",
     ],
     mw: 4813.5,
     halfLife: "~5 days (~120 h)",
@@ -369,32 +404,45 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     evidence: "Investigational",
     parent: "glp-1",
     summary:
-      "A dual glucagon and GLP-1 receptor agonist — the co-agonist that skips GIP and aims at the liver.",
+      "An investigational dual glucagon and GLP-1 receptor agonist studied in obesity and metabolic liver disease.",
     class: "Glucagon/GLP-1 dual receptor agonist (acylated peptide)",
     source: "Synthetic; engineered dual agonist (Boehringer Ingelheim / Zealand Pharma)",
     receptor: "Glucagon receptor (GCGR) + GLP-1 receptor",
     receptorActions: { GCGR: "agonist", GLP1R: "agonist" },
     mechanism:
-      "Survodutide activates two receptors from one acylated, once-weekly peptide — but a different pair than tirzepatide's. It keeps the GLP-1 arm for appetite and glucose-dependent insulin, and adds the glucagon receptor rather than GIP. Glucagon-receptor agonism raises energy expenditure and drives hepatic fat oxidation, which points the molecule at the liver as much as the scale. The GLP-1 arm is what keeps glucagon's tendency to raise blood glucose in check.",
+      "Survodutide activated the glucagon and GLP-1 receptors in cell assays. The human trials tested the whole peptide. They measured changes in weight and liver histology in separate populations.",
     facts: [
-      "A glucagon/GLP-1 dual agonist — the same two-receptor idea as tirzepatide, but with glucagon in place of GIP, so the second arm spends energy and mobilizes liver fat rather than amplifying insulin.",
+      {
+        text: "The developing group tested glucagon and GLP-1 receptor activation in preclinical models.",
+        sources: [
+          { label: "BI 456906 pharmacology", url: "https://pubmed.ncbi.nlm.nih.gov/36356832/" },
+        ],
+      },
       "Developed by Boehringer Ingelheim with Zealand Pharma as a once-weekly subcutaneous injection; investigational and not approved for any use.",
-      "In a phase 2 obesity trial the highest dose reduced body weight by roughly 19% at 46 weeks, with the curve still falling at the end (Le Roux et al., Lancet 2024).",
-      "Its standout signal is hepatic: in a phase 2 MASH trial up to ~83% of participants had MASH improvement without worsening fibrosis versus ~18% on placebo (Sanyal et al., NEJM 2024) — the result behind its FDA Breakthrough Therapy designation in MASH.",
-      "The glucagon arm is double-edged: glucagon alone raises glucose and can lift heart rate, so the design leans on the GLP-1 arm and slow dose titration to hold glycemia — a reason the class is escalated gradually, never started at target dose.",
-      "The phase 3 SYNCHRONIZE obesity program reported during 2026, ending with the cardiovascular safety readout in November. Boehringer says it is preparing regulatory submissions.",
+      {
+        text: "At week 46, le Roux and colleagues reported mean weight loss of 14.9% at the planned 4.8 mg dose versus 2.8% with placebo. The roughly 19% estimate uses actual treatment received.",
+        sources: [
+          { label: "Phase 2 obesity trial", url: "https://pubmed.ncbi.nlm.nih.gov/38330987/" },
+        ],
+      },
+      {
+        text: "At week 48, Sanyal and colleagues found MASH improvement without worsening fibrosis in 47%, 62% and 43% of the 2.4, 4.8 and 6.0 mg groups, respectively, versus 14% on placebo.",
+        sources: [
+          { label: "Phase 2 MASH trial", url: "https://pubmed.ncbi.nlm.nih.gov/38847460/" },
+        ],
+      },
     ],
     narrative: [
-      "Survodutide is the co-agonist that made a different bet. Tirzepatide reads two receptors, GLP-1 and GIP; retatrutide reads three, adding glucagon. Survodutide drops GIP entirely and pairs GLP-1 with glucagon alone — two notes, but not the two everyone else plays. The whole molecule is a wager that the glucagon receptor, not the second incretin, is the arm worth adding to GLP-1.",
-      "The reason is the liver. Glucagon on its own is a diabetes drug's enemy — it raises blood glucose — but it also turns up the body's resting burn and, crucially, pushes the liver to oxidize its own stored fat. Paired with a GLP-1 arm strong enough to keep glucose in line, it becomes a molecule pointed at hepatic fat as much as body weight. That is why survodutide's most striking result is not its weight-loss number — 14.9% at 4.8 mg on the planned-treatment analysis, with a ~19% actual-treatment figure from the same trial — but its MASH data: in phase 2 the great majority of participants cleared steatohepatitis without their fibrosis worsening, a class-leading liver signal that earned an FDA Breakthrough Therapy tag. The cost of the glucagon arm is the thing to respect — it can nudge glucose and heart rate the wrong way, which is exactly why the dose is titrated slowly rather than started where it lands.",
-      "The obesity program has since reported at phase 3. The liver finding still belongs to the MASH trial that measured it, and the cardiovascular safety readout answers a third question of its own.",
+      "The two phase 2 trials used different measures of success. One followed body weight for 46 weeks. The other asked pathologists to assess liver biopsies at 48 weeks.",
+      "The obesity trial grouped participants by planned dose for its primary analysis. The larger figure of about 19% comes from grouping by treatment actually received in that same trial.",
+      "In the liver trial, a biopsy showing improvement in steatohepatitis counted only if fibrosis had not worsened. That endpoint allowed fibrosis to stay the same.",
     ],
     questions: [
       "How does survodutide's GLP-1/glucagon pairing differ from tirzepatide's GLP-1/GIP?",
       "Why does adding glucagon-receptor agonism target the liver and energy expenditure?",
       "What is survodutide's clinical trial status in obesity and MASH?",
     ],
-    halfLife: "engineered for once-weekly dosing",
+    pkNote: "The phase 2 protocol used weekly injections. That interval alone does not establish a circulating half-life.",
     mw: 4800,
     mwApprox: true,
   },
@@ -505,24 +553,39 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     type: "analog",
     evidence: "Investigational",
     parent: "amylin",
-    summary: "A selective, long-acting amylin agonist that reaches GLP-1-class weight loss without touching the GLP-1 receptor.",
+    summary: "A long-acting amylin receptor agonist studied alone and in combination with tirzepatide.",
     class: "Selective long-acting amylin analog (acylated 37 aa peptide)",
     source: "Synthetic; engineered amylin analog (Eli Lilly, LY3841136)",
     receptor: "Amylin receptors (calcitonin receptor + RAMP), AMY1-selective",
     receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist", GLP1R: "unknown" },
     mechanism:
-      "Eloralintide is a 37-residue amylin analog engineered for selectivity at the amylin receptor over the bare calcitonin receptor, stabilised against aggregation, and carrying a C20 fatty-diacid chain that binds albumin for a roughly two-week half-life. Cell assays found stronger activation at human AMY1 than at the calcitonin receptor. The cited study did not establish an action at GLP-1R. It is the cleanest test yet of how far the amylin axis can go on its own, and is also being paired with tirzepatide. It is investigational.",
+      "Eloralintide is a 37-residue amylin analog. In cell assays it activated human AMY1 more strongly than the calcitonin receptor alone. Those assays leave its activity at GLP-1R unresolved.",
     facts: [
-      "Receptor-selective by design: the earlier long-acting amylin analog cagrilintide also activates the calcitonin receptor; eloralintide was built to spare it.",
-      "In the 48-week phase 2 obesity trial, weekly doses from 1 to 9 mg cut body weight by about 9.5% to 20.1% versus 0.4% on placebo — a GLP-1-class result from a non-incretin pathway.",
-      "Gastrointestinal side effects were mostly mild to moderate; the trial had no GLP-1 comparator arm, so the tolerability edge the amylin field hopes for is suggested, not yet shown head-to-head.",
-      "Paired with tirzepatide as the combination called EloraTZP: in a 48-week phase 2 trial in obesity with type 2 diabetes, the top dose reached about 23.3% weight loss versus 14.8% on tirzepatide 15 mg alone.",
+      {
+        text: "The developing group compared activation at AMY1 and the calcitonin receptor in cell assays.",
+        sources: [
+          { label: "Receptor study", url: "https://pubmed.ncbi.nlm.nih.gov/41109426/" },
+        ],
+      },
+      {
+        text: "In the Lilly-funded phase 2 monotherapy trial of 263 adults, mean weight fell about 20% with 9 mg and 0.4% with placebo at 48 weeks under the efficacy estimand.",
+        sources: [
+          { label: "Monotherapy trial", url: "https://pubmed.ncbi.nlm.nih.gov/41207310/" },
+        ],
+      },
+      {
+        text: "At EASD on September 30, 2026, Lilly reported 48-week mean weight loss of 23.3% with eloralintide 9 mg plus tirzepatide 15 mg versus 14.8% with tirzepatide 15 mg alone in adults with obesity and type 2 diabetes.",
+        sources: [
+          { label: "Lilly sponsor disclosure", url: "https://investor.lilly.com/news-releases/news-release-details/lillys-eloratzp-combination-eloralintide-and-tirzepatide" },
+          { label: "Phase 2b protocol", url: "https://clinicaltrials.gov/study/NCT06603571" },
+        ],
+      },
       "Investigational — phase 3 trials are under way; not approved.",
     ],
     narrative: [
-      "Cagrilintide proved that the amylin axis could be stretched to a weekly clock. Eloralintide asks a sharper question: what does the amylin signal do when it is played cleanly, on its own, with nothing else in the syringe? Native amylin signals through a receptor it borrows — the calcitonin receptor dressed in a RAMP accessory protein — and most amylin analogs, cagrilintide included, also activate the undressed calcitonin receptor. Eloralintide was engineered to prefer the dressed form. That selectivity is the molecular point of the drug, and it is why its results are read as a verdict on amylin specifically rather than on a blend.",
-      "The engineering is the familiar long-acting playbook applied to a hormone that resists it. Thirty-seven residues, the fibril-forming tendency stabilised out, and a C20 fatty-diacid chain on a lysine that latches the peptide onto albumin, buying a half-life of roughly two weeks from a hormone that natively lasts minutes. The phase 2 readout was what made the molecule a headline: at 48 weeks, weekly doses from 1 to 9 milligrams took off between about a tenth and a fifth of body weight, against essentially nothing on placebo. That upper figure sits where semaglutide and tirzepatide sit — without the drug ever touching an incretin receptor.",
-      "What comes with it is the thing the whole amylin field is betting on: gut side effects that were mostly mild to moderate, with no GLP-1 arm in the trial to prove the edge directly. The next experiment is the obvious one. Paired with tirzepatide as EloraTZP, in people with obesity and type 2 diabetes, the combination reached about 23% weight loss at 48 weeks where tirzepatide alone reached about 15% — two satiety signals from two different receptor families, stacked. Phase 3 trials of eloralintide alone and of a co-formulated pair are where that arithmetic gets tested at scale. It is investigational, and the long-term safety record is still being written.",
+      "The AMY1 receptor pairs a calcitonin receptor with an accessory protein called RAMP1. Testing the receptor with and without that protein lets researchers measure selectivity.",
+      "The published monotherapy trial compared eloralintide with placebo. It cannot establish a tolerability advantage over GLP-1 drugs.",
+      "The separate combination trial enrolled adults with obesity and type 2 diabetes. Lilly reported its results at EASD. The phase 3 AMPLIFY-1 registry describes a later study of a co-formulation.",
     ],
     questions: [
       "Why does eloralintide's selectivity for the amylin receptor over the calcitonin receptor matter?",
@@ -546,16 +609,28 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     receptor: "GLP-1 receptor + amylin receptors",
     receptorActions: { GLP1R: "agonist", AMY: "agonist", CALCR: "agonist" },
     mechanism:
-      "Amycretin is a single molecule that agonizes both the GLP-1 receptor and amylin receptors — two appetite-suppressing pathways combined in one agent rather than as a two-drug combination. Developed in both subcutaneous and oral forms, it is an early-stage attempt to capture the additive GLP-1-plus-amylin effect from a single molecule. It is investigational.",
+      "Amycretin activates GLP-1 and amylin receptors within one molecule. CagriSema combines two separate agents. Shared targets alone cannot establish equivalent clinical effects.",
     facts: [
       "Combines GLP-1 and amylin agonism in one molecule — the single-agent counterpart to the CagriSema combination.",
-      "Under investigation in both injectable and oral formulations.",
-      "Investigational and early-stage — first-in-human and phase 1b/2a data only.",
+      {
+        text: "The early studies examined oral and subcutaneous amycretin separately.",
+        sources: [
+          { label: "Phase 1", url: "https://pubmed.ncbi.nlm.nih.gov/40550229/" },
+          { label: "Phase 1b/2a", url: "https://pubmed.ncbi.nlm.nih.gov/40550231/" },
+        ],
+      },
+      {
+        text: "The registry lists phase 3 AMAZE studies. A registered protocol establishes trial design and status.",
+        sources: [
+          { label: "NCT07668414", url: "https://clinicaltrials.gov/study/NCT07668414" },
+          { label: "NCT07720271", url: "https://clinicaltrials.gov/study/NCT07720271" },
+        ],
+      },
     ],
     narrative: [
-      "CagriSema proved the GLP-1-plus-amylin bet with two molecules in two pens. Amycretin asks the obvious next question: why two? It is a single peptide engineered to agonize both the GLP-1 receptor and the amylin receptors — the same two satiety pathways cagrilintide and semaglutide play separately, collapsed into one molecule. If the stack works as a combination, the argument runs, it should work unimolecular, with one injection, one pharmacokinetic profile, one manufacturing line.",
-      "The ambition does not stop at the syringe. Amycretin is being developed in both subcutaneous and oral forms — the oral version riding the absorption-enhancer playbook that made Rybelsus possible, the injectable aiming for weekly dosing. A dual agonist in a daily pill would sit at the far end of the convenience spectrum from where this class began: a twice-daily injection derived from lizard venom.",
-      "What exists so far is early. First-in-human and phase 1b/2a data have shown the class-typical weight-loss trajectory and a tolerability profile consistent with the GLP-1 family, but the sample sizes are small and the follow-up short. Amycretin is a promising sketch of where unimolecular multi-agonism goes next — not yet the evidence that it gets there.",
+      "Amycretin links two receptor activities in one peptide. A change in exposure to that peptide affects both activities together.",
+      "The oral and subcutaneous formulations entered separate early trials. Their routes and study populations matter when comparing the reported changes in weight.",
+      "The phase 3 AMAZE registrations describe the next set of trials. Their protocols and the results of earlier experiments answer different questions.",
     ],
     questions: [
       "What is the rationale for combining GLP-1 and amylin agonism in a single molecule?",
@@ -563,7 +638,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     ],
     mw: 7900,
     mwApprox: true,
-    halfLife: "~days (weekly SC dosing)",
+    pkNote: "The subcutaneous study used weekly dosing. An elimination estimate would need to specify the formulation and route.",
   },
   {
     slug: "maridebart-cafraglutide",
@@ -681,23 +756,28 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     type: "research",
     evidence: "Preclinical",
     parent: "igf-1",
-    summary: "IGF-1's local, load-triggered splice variant — a repair pulse, not a systemic signal.",
+    summary: "MGF refers to an IGF-1 splice variant and, in some experiments, its isolated E-domain peptide.",
     class: "IGF-1 splice variant (IGF-1Ec); the research peptide is its C-terminal E-domain (~24 aa)",
     source: "Made locally in muscle after mechanical overload or damage",
-    receptor: "The IGF-1 core acts at IGF-1R; the distinct E-domain peptide's receptor is unidentified",
+    receptor: "IGF1R for full-length MGF. No established receptor for the isolated E-peptide.",
     receptorActions: { IGF1R: "inactive" },
     mechanism:
-      "Mechanical loading of muscle switches the IGF-1 gene's splicing toward the Ec exon, producing MGF — the same IGF-1 core carried on a different C-terminal E-domain. The mature E-domain peptide appears to act on its own, activating and proliferating satellite cells to seed repair, and it does so even in cells lacking the IGF-1 receptor — so it is not simply local IGF-1. The synthetic 'MGF' sold for research is that E-domain peptide.",
+      "Alternative splicing produces the IGF-1Ec precursor. Its isolated E-peptide behaved differently from full-length MGF in a receptor activation assay. The distinction matters when interpreting work described simply as MGF.",
     facts: [
-      "MGF is not a separate gene but an alternatively spliced product of IGF-1, distinguished entirely by its E-domain — the pulse a fibre makes when it is worked or injured.",
-      "The E-domain peptide's satellite-cell and neuroprotective effects appear in cells without IGF-1R, implying a receptor of its own that has never been pinned down — genuinely open biology.",
-      "The synthetic peptide is short-lived (minutes), which is why a pegylated form ('PEG-MGF') exists; human efficacy for either is unproven, and the 'distinct hormone' framing is still debated.",
+      {
+        text: "Full-length MGF activated IGF1R in the kinase assay. The isolated human E-peptide showed no activity in the same assay.",
+        sources: [
+          { label: "Receptor assay", url: "https://pubmed.ncbi.nlm.nih.gov/26991004/" },
+        ],
+      },
+      "This experiment leaves the existence of a separate E-peptide receptor unresolved.",
+      "PEG-MGF is a chemically modified preparation. Human efficacy and clearance require separate evidence for each form.",
     ],
     questions: [
       "How does mechanical load reroute IGF-1 splicing toward MGF?",
       "What is the evidence that MGF's E-domain acts independently of the IGF-1 receptor?",
     ],
-    halfLife: "Minutes (E-domain peptide); longer as PEG-MGF",
+    pkNote: "The cited receptor assay provides no human half-life for the E-peptide or PEG-MGF.",
   },
   {
     slug: "igf-1-lr3",
@@ -707,17 +787,21 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     type: "analog",
     evidence: "Preclinical",
     parent: "igf-1",
-    summary: "IGF-1 re-engineered to slip past its binding proteins — unbound, unbuffered signal at the receptor.",
+    summary: "A modified IGF-1 used to study signaling in cultured cells.",
     class: "83-aa IGF-1 analog (Arg³ substitution + 13-aa N-terminal extension)",
     source: "Synthetic analog of IGF-1",
     receptor: "IGF-1 receptor (IGF-1R), a receptor tyrosine kinase",
     receptorActions: { IGF1R: "agonist" },
     mechanism:
-      "Native IGF-1 travels almost entirely bound to IGF-binding proteins, which buffer its activity and clear it within minutes. LR3 carries two changes — arginine for glutamate at position 3, and a 13-residue N-terminal extension — that together cripple that binding. The analog stays unbound, delivers the same message to IGF-1R with far more of it reaching the receptor, and — in preclinical and cell-culture work — outlasts unbound native IGF-1.",
+      "LR3 has a 13-residue extension and an arginine substitution at position 3. It binds less readily to IGF-binding proteins. The cited epithelial cell experiment measured receptor phosphorylation after exposure to LR3.",
     facts: [
-      "Both modifications serve one goal — escape the IGFBPs. Unbound and unbuffered, LR3 is markedly more potent than native IGF-1, and is a standard cell-culture reagent for exactly that reason.",
-      "A widely repeated half-life claim is backwards: for native IGF-1, binding to IGFBP-3 and the acid-labile subunit is what extends circulating half-life (~12–16 h bound vs ~10–15 min unbound), so evading the IGFBPs should shorten persistence, not lengthen it. Any longer-lasting activity is attributed to protease resistance and in-vitro availability, and no human PK for LR3 has been published.",
-      "The unbuffered, systemic exposure is the point and the problem: sustained IGF-1R activation is mitogenic, the core safety concern that keeps it research-only.",
+      {
+        text: "In MCF-10A breast epithelial cells, LR3 stimulated IGF1R phosphorylation.",
+        sources: [
+          { label: "Cell signaling experiment", url: "https://pubmed.ncbi.nlm.nih.gov/19633297/" },
+        ],
+      },
+      "Binding proteins affect the persistence of native IGF-1. Its circulating half-life cannot be assigned to LR3.",
       "des(1-3)IGF-1, which instead deletes the first three residues, is the sister analog built on the same idea of dodging the binding proteins.",
     ],
     questions: [
@@ -726,7 +810,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     ],
     mw: 9111,
     mwApprox: true,
-    halfLife: "Hours in vitro (no human PK published)",
+    pkNote: "The cited study measured signaling in cultured cells. It does not establish a human circulating half-life for LR3.",
   },
   {
     slug: "ghrh",
@@ -1562,7 +1646,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "How does thymosin β4 differ from the marketed TB-500?",
     ],
     mw: 4963.4,
-    halfLife: "Poorly characterized in humans",
+    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
   },
   {
     slug: "ghk-cu",
@@ -1625,7 +1709,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     family: "repair",
     type: "research",
     evidence: "Preclinical",
-    summary: "A synthetic peptide with a broad preclinical repair record; the only human data are three uncontrolled pilots, and the first placebo-controlled trial reads out in 2027.",
+    summary: "A synthetic peptide studied in animal repair models and three uncontrolled human reports.",
     class: "Synthetic pentadecapeptide (15 aa)",
     source: "Synthetic; sequence derived from a gastric protein",
     receptor: "No established receptor; proposed effects on angiogenesis and growth-factor pathways",
@@ -1633,10 +1717,31 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     mechanism:
       "BPC-157 is a stable synthetic peptide whose sequence comes from a fragment of a gastric protein. Animal studies examine angiogenesis, tendon and gut healing, and nitric-oxide pathways.",
     facts: [
-      "The evidence base is predominantly preclinical (rodent); a September 2026 critical review found it too heterogeneous to meta-analyse.",
-      "Every published human report (30 people in total) is uncontrolled; no randomized trial has reported, and the first is due in 2027.",
-      "Its molecular mechanism is proposed rather than firmly established.",
-      "In July 2026 an FDA advisory committee voted 8–6 to recommend it for 503A compounding against agency staff advice; the vote is non-binding. It left Category 2 in April 2026 when its nomination was withdrawn, but it is not on the 503A list and still may not be compounded.",
+      {
+        text: "A review of rodent ischemia-reperfusion experiments found too much variation across organs and study designs to pool the results.",
+        sources: [
+          { label: "Preclinical review", url: "https://pubmed.ncbi.nlm.nih.gov/42794771/" },
+        ],
+      },
+      {
+        text: "The knee series reached 16 of 17 patients by phone. Twelve received BPC-157 alone and four also received thymosin β4.",
+        sources: [
+          { label: "Knee series", url: "https://pubmed.ncbi.nlm.nih.gov/34324435/" },
+        ],
+      },
+      {
+        text: "The bladder report included 12 patients and the infusion pilot included two. Adding report counts does not establish how many distinct people took part.",
+        sources: [
+          { label: "Bladder study", url: "https://pubmed.ncbi.nlm.nih.gov/39325560/" },
+          { label: "Infusion pilot", url: "https://pubmed.ncbi.nlm.nih.gov/40131143/" },
+        ],
+      },
+      {
+        text: "BPC-HAMSTR lists estimated primary completion in February 2027. The registry gives no date for publication of results.",
+        sources: [
+          { label: "NCT07437547", url: "https://clinicaltrials.gov/study/NCT07437547" },
+        ],
+      },
     ],
     questions: [
       "What does the actual evidence show for BPC-157, and what is only claimed?",
@@ -1644,7 +1749,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "Why is BPC-157's mechanism considered poorly defined?",
     ],
     mw: 1419.5,
-    halfLife: "Poorly characterized in humans",
+    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
   },
   {
     slug: "tb-500",
@@ -1670,7 +1775,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "What is genuinely known about TB-500 in humans?",
     ],
     mw: 889,
-    halfLife: "Poorly characterized in humans",
+    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
   },
 
   // ── GnRH analogs ────────────────────────────────────────────────────────
@@ -1751,7 +1856,11 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "How do cetrorelix and leuprolide differ at the same receptor?",
     ],
     mw: 1431.0,
-    halfLife: "~5 h (immediate-release)",
+    halfLife: "5.0 h (single 0.25 mg subcutaneous dose in healthy women)",
+    pkNote: "The 5.0-hour estimate is the median after one 0.25 mg subcutaneous dose in healthy women. Table 1 reports 20.6 hours after repeated 0.25 mg doses and 62.8 hours after one 3 mg dose, with 12 participants per group.",
+    pkSources: [
+      { label: "Cetrorelix · Table 1", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f8f8ee-68ac-4ed0-a7e3-ffd6e0c1290a" },
+    ],
     halfLifeMin: 300,
   },
 
@@ -1806,7 +1915,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "How does lanreotide's depot delivery change somatostatin pharmacology?",
     ],
     mw: 1096.3,
-    halfLife: "depot-dominant (autogel acts over weeks)",
+    pkNote: "The Autogel depot releases lanreotide over weeks. Release duration and elimination half-life measure different processes.",
   },
   {
     slug: "pasireotide",
@@ -1851,7 +1960,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     mechanism:
       "Tesamorelin is a stabilized analog of human GHRH(1-44) that stimulates pituitary GH secretion and raises IGF-1 while retaining the endogenous pulsatile pattern. In randomized trials it selectively reduced visceral adipose tissue, which is the basis of its approval for HIV-associated lipodystrophy.",
     facts: [
-      "FDA-approved (2010) — the most clinically established compound in this GH-secretagogue group.",
+      "The FDA first approved Egrifta in 2010 for adults with HIV-associated lipodystrophy.",
       "Its signature clinical effect is a reduction in visceral, not subcutaneous, fat.",
       "Because the GH is released through the pituitary, it stays feedback-regulated rather than overriding the axis.",
     ],
@@ -1861,8 +1970,12 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     ],
     mw: 5136,
     mwApprox: true,
-    halfLife: "~26-38 min (subcutaneous)",
-    halfLifeMin: 32,
+    halfLife: "8 min (Egrifta SV) · 11 min (Egrifta WR)",
+    pkNote: "After one subcutaneous dose in healthy subjects, mean elimination half-life was 8 minutes for Egrifta SV and 11 minutes for Egrifta WR. Each estimate applies to its own formulation.",
+    pkSources: [
+      { label: "Egrifta SV §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224" },
+      { label: "Egrifta WR §12.3", url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf" },
+    ],
   },
   {
     slug: "cjc-1295",
@@ -1962,11 +2075,15 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     receptor: "Melanocortin receptors (MC4R, with MC1R activity)",
     receptorActions: { MC4R: "agonist", MC1R: "agonist", MC3R: "agonist", MC5R: "agonist", MC2R: "agonist" },
     mechanism:
-      "Bremelanotide is a cyclic analog of α-MSH that activates central melanocortin receptors — principally MC4R — to engage sexual-desire pathways in the brain, a mechanism distinct from the vascular route of PDE5 inhibitors. It is dosed on demand and was approved for premenopausal hypoactive sexual desire disorder.",
+      "Bremelanotide activates several melanocortin receptors, including MC4R and MC1R. The Vyleesi label leaves open how this activity relates to improvement in hypoactive sexual desire disorder.",
     facts: [
       "FDA-approved (2019, as Vyleesi) for premenopausal hypoactive sexual desire disorder.",
-      "It acts centrally through MC4R rather than on vascular tissue — a different mechanism from erectile-focused PDE5 inhibitors.",
-      "It derives from the earlier melanotan II line, optimized away from that predecessor's pigmentation-heavy profile.",
+      {
+        text: "Section 12.1 of the prescribing information identifies receptor activity and says the mechanism of benefit in HSDD is unknown.",
+        sources: [
+          { label: "Vyleesi §12.1", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf" },
+        ],
+      },
     ],
     questions: [
       "How does MC4R agonism influence sexual desire centrally?",
@@ -2001,7 +2118,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "How does MOTS-c relate to metabolism and exercise?",
     ],
     mw: 2174.6,
-    halfLife: "Poorly characterized (short in circulation)",
+    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
   },
   {
     slug: "humanin",
@@ -2269,7 +2386,7 @@ const PROPS: Record<string, Pick<Hormone, "mw" | "mwApprox" | "halfLife" | "half
   gnrh: { mw: 1182.3, halfLife: "~2–4 min", halfLifeMin: 3 },
   lh: { mw: 30000, mwApprox: true, halfLife: "~20 min", halfLifeMin: 20 },
   fsh: { mw: 35500, mwApprox: true, halfLife: "~3–4 h", halfLifeMin: 210 },
-  kisspeptin: { mw: 1302.5, mwApprox: true, halfLife: "~4–30 min (by fragment)", halfLifeMin: 20 },
+  kisspeptin: { mw: 1302.5, mwApprox: true, halfLife: "~4–30 min (by fragment)" },
   hcg: { mw: 36700, mwApprox: true, halfLife: "~24–36 h", halfLifeMin: 1800 },
 };
 
@@ -2296,9 +2413,9 @@ const THREADS: Record<string, string> = {
   insulin:
     "The molecule that proved a peptide could be a medicine at all. Everything else in this catalog is written in the language it opened.",
   semaglutide:
-    "The same sentence the gut speaks, rewritten to last a week instead of two minutes — and the clearest demonstration of what peptide engineering can now do.",
+    "Two substitutions and a fatty side chain extend the time a GLP-1 analog spends in circulation.",
   tirzepatide:
-    "One chain speaking to two receptors at once: the first strong evidence that combining signals beats shouting a single one louder.",
+    "SURMOUNT-5 tells us how much weight people lost on each drug. The contribution of each receptor remains open.",
   liraglutide:
     "The daily precursor that established the trick — do not armour the peptide, tether it to something the body has already decided to keep.",
   exenatide:
@@ -2306,7 +2423,7 @@ const THREADS: Record<string, string> = {
   retatrutide:
     "Three receptors from one chain. The open question on this frontier is no longer whether signals can be combined, but how many.",
   survodutide:
-    "Not more receptors, but a different pair — GLP-1 and glucagon — chosen so the second note is aimed at the liver. Which signals the molecule combines matters as much as how many it carries.",
+    "A biopsy could meet the MASH endpoint while showing no change in fibrosis.",
   brenipatide:
     "The same two-receptor sentence tirzepatide speaks, pointed at the brain instead of the scale — a gut signal being read for what it might say about craving.",
   pramlintide:
@@ -2314,7 +2431,7 @@ const THREADS: Record<string, string> = {
   cagrilintide:
     "The amylin axis rebuilt on a weekly clock, on the wager that the incretins were never the only lever worth pulling.",
   eloralintide:
-    "The amylin note played alone and in tune — selective at its receptor, and the first proof that a non-incretin signal can carry GLP-1-class weight loss by itself.",
+    "The monotherapy trial used placebo as its comparator. The combination study included tirzepatide alone.",
   amycretin:
     "Two hormones written into one chain rather than mixed in one syringe — the difference between a combination and a molecule.",
   "maridebart-cafraglutide":
@@ -2328,9 +2445,9 @@ const THREADS: Record<string, string> = {
   "igf-2":
     "The other insulin-like growth factor, and the one the body built a whole receptor to take back — knowing how to withdraw a signal is as designed as knowing how to send it.",
   mgf:
-    "The same growth message the muscle already knows, re-spliced on the spot when the fibre is worked — a local dialect the tissue writes for itself, and one the field is still learning to read.",
+    "Two preparations called MGF gave different results in the same receptor assay.",
   "igf-1-lr3":
-    "Native IGF-1 spends its life held; this is the version engineered to travel unbound. A signal's reach is set as much by what carries it as by what it says.",
+    "A phosphorylation measurement in cultured cells tells us little about how long LR3 circulates in people.",
   ghrh:
     "One rung up the axis — the signal that asks for a signal, and the point at which the pituitary reveals itself as a relay rather than a source.",
   ghrelin:
@@ -2516,8 +2633,8 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "survodutide": {
     card: "Obesity and liver disease share a candidate in this dual agonist.",
-    availability: "Investigational obesity drug with phase 3 data, also studied in liver disease.",
-    lead: "A GLP-1 co-agonist that trades GIP for glucagon to aim at the liver, with its phase 3 obesity program complete and regulatory submissions in preparation.",
+    availability: "An investigational dual agonist studied in obesity and liver disease.",
+    lead: "In a phase 2 liver trial, 62% of the 4.8 mg group met the biopsy endpoint, compared with 14% on placebo.",
   },
   "brenipatide": {
     card: "Alcohol use disorder and depression are the targets of its psychiatric trials.",
@@ -2533,12 +2650,12 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "A weekly amylin analog whose case rests on pairing with semaglutide, and which is not approved alone or in combination.",
   },
   "eloralintide": {
-    card: "Can an amylin drug deliver weight loss without activating GLP-1 receptors?",
-    lead: "An amylin agonist that reached GLP-1-class weight loss in phase 2 without touching the GLP-1 receptor, now in phase 3 and unapproved.",
+    card: "An amylin analog studied alone and alongside tirzepatide.",
+    lead: "In a 48-week phase 2 trial, mean weight fell by about 20% with eloralintide 9 mg and 0.4% with placebo.",
   },
   "amycretin": {
     card: "An obesity candidate that combines two satiety signals in one molecule.",
-    lead: "One molecule that does what the semaglutide-cagrilintide pairing does, now in the phase 3 AMAZE program and not approved.",
+    lead: "The phase 3 AMAZE program is testing amycretin, a single peptide targeting GLP-1 and amylin receptors.",
   },
   "maridebart-cafraglutide": {
     card: "An obesity candidate that blocks the receptor tirzepatide stimulates.",
@@ -2558,12 +2675,12 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "mgf": {
     card: "Under load, muscle makes a local variant of a familiar growth factor.",
-    lead: "A splice variant of IGF-1 made locally when muscle is loaded, whose repair role rests on animal and cell work and whose own receptor has never been found.",
+    lead: "In one laboratory assay, full-length MGF activated the IGF-1 receptor while the isolated E-peptide did not.",
   },
   "igf-1-lr3": {
     card: "A laboratory reagent for studying growth in cultured cells.",
     availability: "Cell-growth laboratory reagent with preclinical evidence and no established therapeutic use.",
-    lead: "A laboratory reagent engineered to escape IGF-1's binding proteins, sold for injection on the strength of cell-culture data and no human pharmacokinetics at all.",
+    lead: "Researchers measured IGF-1 receptor activation in cultured breast epithelial cells, leaving human clearance an open question.",
   },
   "ghrh": {
     card: "Growth hormone release begins with this signal from the hypothalamus.",
@@ -2713,7 +2830,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "bpc-157": {
     card: "A much-discussed repair peptide with little controlled human evidence.",
     availability: "Repair research spans animal models and three uncontrolled human pilots. A placebo-controlled hamstring study is underway.",
-    lead: "A broad preclinical repair record and thirty uncontrolled humans — and the first placebo-controlled trial is due in 2027.",
+    lead: "Three human reports describe knee symptoms, bladder symptoms and short-term infusion safety, all without a placebo group.",
   },
   "tb-500": {
     card: "A recovery-market fragment often confused with full-length thymosin β4.",
@@ -2746,7 +2863,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "tesamorelin": {
     card: "In HIV-associated lipodystrophy, excess abdominal fat is the treatment target.",
     availability: "Approved for excess abdominal fat in adults with HIV-associated lipodystrophy.",
-    lead: "The only GHRH analog with a current US approval, and it is approved for one narrow use: abdominal fat in adults with HIV-associated lipodystrophy.",
+    lead: "The FDA approved tesamorelin to reduce excess abdominal fat in adults with HIV-associated lipodystrophy.",
   },
   "cjc-1295": {
     card: "A growth hormone research peptide sold under one name in two distinct forms.",
@@ -2766,7 +2883,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "pt-141": {
     card: "A treatment for acquired, generalized low sexual desire in premenopausal women.",
     availability: "Approved bremelanotide treats acquired, generalized hypoactive sexual desire disorder in premenopausal women.",
-    lead: "The approved form treats low sexual desire in premenopausal women by acting on the brain, not on blood flow.",
+    lead: "Bremelanotide activates melanocortin receptors, but how it improves hypoactive sexual desire disorder in premenopausal women remains unknown.",
   },
   "mots-c": {
     card: "An exercise-metabolism candidate encoded inside mitochondria.",
@@ -2829,6 +2946,8 @@ export const HORMONES: Hormone[] = BASE.map((h) => {
   return {
     ...nativeDefaults,
     ...h,
+    facts: h.facts.map(f => typeof f === "string" ? f : f.text),
+    factSources: h.facts.map(f => typeof f === "string" ? [] : f.sources),
     ...PROFILE_COPY[h.slug],
     ...(PROPS[h.slug] ?? {}),
     ...(THREADS[h.slug] ? { thread: THREADS[h.slug] } : {}),
@@ -2867,6 +2986,13 @@ const TYPE_CLAUSE: Record<string, string> = {
   research: "a community research peptide outside the approved-drug system",
 };
 
+export function halfLifeAnswer(h: Hormone): string {
+  if (h.pkNote) return h.pkNote;
+  if (!h.halfLife) return "No half-life estimate is listed.";
+  const label = h.abbr ?? h.name;
+  return `The estimated half-life of ${label} is ${h.halfLife}.`;
+}
+
 /**
  * Search-oriented FAQ for a monograph, composed ENTIRELY from the molecule's own
  * vetted fields (summary, class, mechanism, evidence tier, half-life) — no new
@@ -2896,10 +3022,10 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
         : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`,
     },
   ];
-  if (h.halfLife) {
+  if (h.halfLife || h.pkNote) {
     faq.push({
       q: `What is the half-life of ${label}?`,
-      a: `The reported circulating half-life of ${label} is ${h.halfLife}.`,
+      a: halfLifeAnswer(h),
     });
   }
   if (h.slug === "tesamorelin") {

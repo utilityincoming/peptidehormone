@@ -72,7 +72,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
           <dl className="my-3 grid gap-3 text-sm sm:grid-cols-2">
             {selected.map(h => <div key={h.slug}>
               <dt className="font-medium">{h.name} half-life</dt>
-              <dd className="text-secondary">{h.halfLife ?? "Unknown"}</dd>
+              <dd className="text-secondary">{h.halfLife ?? h.pkNote ?? "Unknown"}</dd>
             </div>)}
           </dl>
           {pairGuide && <Link href={`/compare/${[...pairGuide].sort().join("-vs-")}`}
