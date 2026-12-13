@@ -64,7 +64,7 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
   return (
     <footer className="site-colophon border-t border-ink/[0.06] bg-surface-deep">
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
@@ -88,7 +88,7 @@ export function SiteFooter() {
           <div>
             <p className="font-medium text-muted">Explore</p>
             <ul className="mt-3 space-y-2 text-secondary">
-              <li><Link href="/research" className="hover:text-ink">Research agent</Link></li>
+              {agent && <li><Link href="/research" className="text-accent hover:underline">Ask the agent →</Link></li>}
               <li><Link href="/catalog" className="hover:text-ink">Catalog</Link></li>
               <li><Link href="/insights" className="hover:text-ink">Insights</Link></li>
               <li><Link href="/compare" className="hover:text-ink">Comparisons</Link></li>

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -252,7 +252,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-1-muscle-preservation" label="Muscle loss on GLP-1: keeping muscle while losing weight" />
                 <CrossLink href="/insights/getting-the-molecule-in" label="Why peptides need the needle: the delivery problem" />
                 <CrossLink href="/insights/the-gip-paradox" label="The GIP paradox: agonist and antagonist, same result" />
-                <CrossLink href="/research?q=Beyond%20GLP-1%2C%20GIP%20and%20glucagon%2C%20which%20other%20gut-hormone%20receptors%20are%20being%20added%20to%20next-generation%20obesity%20drugs%3F" label="Ask the research agent about the next axes" />
               </ul>
             </div>
 
@@ -264,9 +263,10 @@ export default function Article() {
               <StatusNote of={["cagrilintide", "amycretin", "maridebart-cafraglutide", "retatrutide", "orforglipron"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

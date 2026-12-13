@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -310,10 +310,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-molecule-that-is-both-halves" label="CagriSema and amycretin — two drugs or one" />
                 <CrossLink href="/insights/the-note-without-the-incretin" label="Eloralintide — amylin without the GLP-1" />
                 <CrossLink href="/insights/two-numbers-one-trial" label="Why one trial reports two percentages" />
-                <CrossLink
-                  href="/research?q=What%20did%20the%20cagrilintide%20phase%202%20and%20REDEFINE-1%20trials%20report%20for%20weight%20loss%20and%20gastrointestinal%20adverse%20events%3F"
-                  label="Ask the research agent for the trial numbers"
-                />
               </ul>
             </div>
 
@@ -326,9 +322,10 @@ export default function Article() {
               a clinician. <StatusNote of={["cagrilintide", "cagrisema", "pramlintide", "semaglutide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

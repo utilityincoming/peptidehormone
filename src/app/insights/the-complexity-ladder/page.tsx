@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -325,7 +325,6 @@ export default function Article() {
                 <CrossLink href="/available" label="Research-use status of catalog peptides" />
                 <CrossLink href="/insights/glp-1-muscle-preservation" label="Muscle loss on GLP-1: keeping muscle while losing weight" />
                 <CrossLink href="/hormones/myostatin" label="Myostatin — the brake itself" />
-                <CrossLink href="/research?q=Why%20are%20small%2C%20well-characterized%20peptides%20easier%20to%20source%20reliably%20than%20large%20glycosylated%20proteins%3F" label="Ask the research agent about sourcing complexity" />
               </ul>
             </div>
 
@@ -374,9 +373,10 @@ export default function Article() {
               to obtain or use any compound.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { TierBadge } from "@/components/evidence";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -366,7 +366,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-we-tried-to-block" label="The hormone we tried to block — glucagon's century, from villain to drug target" />
                 <CrossLink href="/insights/not-two-drugs-in-one" label="Why tirzepatide isn’t two drugs in one — the imbalanced, biased dual agonist" />
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case — what the phase 3 data support" />
-                <CrossLink href="/research?q=How%20does%20retatrutide%27s%20glucagon%20agonism%20add%20fat%20loss%20on%20top%20of%20GLP-1%20and%20GIP%20receptor%20activation%3F" label="Ask the research agent about the third axis" />
               </ul>
             </div>
 
@@ -380,9 +379,10 @@ export default function Article() {
               <StatusNote of={["retatrutide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

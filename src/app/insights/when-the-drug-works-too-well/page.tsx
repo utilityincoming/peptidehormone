@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -275,7 +275,6 @@ export default function Article() {
                 <CrossLink href="/hormones/ghrelin" label="Ghrelin - the hunger signal that rises after loss" />
                 <CrossLink href="/insights/peptide-half-life-engineering" label="Why one dose lasts a week (and where dosing is headed)" />
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide reference" />
-                <CrossLink href="/research?q=What%20does%20the%20evidence%20show%20about%20weight%20regain%20after%20stopping%20GLP-1%20drugs%2C%20and%20do%20maintenance%20or%20tapering%20strategies%20help%3F" label="Ask the research agent about maintenance strategies" />
               </ul>
             </div>
 
@@ -286,9 +285,10 @@ export default function Article() {
               primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

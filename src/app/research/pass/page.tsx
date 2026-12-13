@@ -54,7 +54,7 @@ export default function ResearchPassPage() {
           </>}
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={billingEnabled()} />
     </>
   );
 }

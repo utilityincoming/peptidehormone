@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -272,7 +272,6 @@ export default function Article() {
                 <CrossLink href="/insights/what-you-can-actually-get" label="Cataloged vs. reachable" />
                 <CrossLink href="/compare/survodutide-vs-tirzepatide" label="Survodutide vs tirzepatide" />
                 <CrossLink href="/insights/the-hormone-we-tried-to-block" label="The hormone we tried to block — why glucagon blockers fattened the liver" />
-                <CrossLink href="/research?q=What%20does%20adding%20glucagon-receptor%20agonism%20contribute%20in%20a%20GLP-1%2Fglucagon%20dual%20agonist%20like%20survodutide%3F" label="Ask the research agent for primary sources" />
               </ul>
             </div>
 
@@ -283,9 +282,10 @@ export default function Article() {
               any claim against primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -340,7 +340,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-pulse-is-the-message" label="The pulse is the message — the same rhythm logic, one axis over" />
                 <CrossLink href="/insights/the-other-pedal" label="The other pedal — the IGF-1 accelerator this axis feeds" />
                 <CrossLink href="/insights/the-hormone-found-after-its-drug" label="The hormone found after its drug — ghrelin as the hunger signal" />
-                <CrossLink href="/research?q=How%20do%20GHRH%20analogs%20and%20ghrelin-receptor%20GHRPs%20differ%20in%20mechanism%2C%20and%20why%20are%20they%20synergistic%20when%20combined%3F" label="Ask the research agent about the two pathways" />
               </ul>
             </div>
 
@@ -351,9 +350,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

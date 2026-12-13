@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -392,7 +392,6 @@ export default function Article() {
                 <CrossLink href="/insights/insulin-to-the-peptide-boom" label="From insulin to the peptide boom — the century this story sits in" />
                 <CrossLink href="/insights/is-there-a-glp-4" label="There is no GLP-4 — the proglucagon family tree" />
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case — glucagon as the third axis" />
-                <CrossLink href="/research?q=Why%20did%20glucagon%20receptor%20antagonists%20increase%20liver%20fat%2C%20and%20what%20does%20glucagon%20agonism%20add%20to%20retatrutide%20and%20survodutide%3F" label="Ask the research agent about glucagon" />
               </ul>
             </div>
 
@@ -403,9 +402,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -207,7 +207,6 @@ export default function Article() {
                 <CrossLink href="/families/reproductive-gonadal" label="The gonadotropins behind fertility medicine" />
                 <CrossLink href="/catalog" label="See the evidence-graded catalog" />
                 <CrossLink href="/insights/insulins-forgotten-twin" label="Insulin’s forgotten twin: amylin" />
-                <CrossLink href="/research?q=How%20did%20peptide%20drug%20development%20progress%20from%20the%20discovery%20of%20insulin%20in%201922%20to%20today%27s%20incretin%20boom%3F" label="Ask the research agent about the timeline" />
               </ul>
             </div>
 
@@ -217,9 +216,10 @@ export default function Article() {
               drugs and brands are named to tell the story, not to endorse them.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

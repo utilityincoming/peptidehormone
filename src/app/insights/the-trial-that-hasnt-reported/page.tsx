@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -339,7 +339,6 @@ export default function Article() {
                 <CrossLink href="/hormones/tb-500" label="TB-500 — the fragment sold under its parent's name" />
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — why identity is the first question" />
                 <CrossLink href="/insights/what-you-can-actually-get" label="What you can actually get — the regulatory map" />
-                <CrossLink href="/research?q=What%20controlled%20human%20evidence%20exists%20for%20BPC-157%20as%20of%202026%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -352,9 +351,10 @@ export default function Article() {
               the evidence &ndash; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -249,7 +249,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn't reported — how to read the headline" />
                 <CrossLink href="/insights/early-adopters-catalog" label="The community found it first — who feels these shifts first" />
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
-                <CrossLink href="/research?q=What%20did%20the%20July%202026%20FDA%20compounding%20advisory%20vote%20and%20the%20GLP-1%20shortage%20delisting%20actually%20change%20about%20peptide%20availability%3F" label="Ask the research agent about the 2026 rule changes" />
               </ul>
             </div>
 
@@ -261,9 +260,10 @@ export default function Article() {
               status against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

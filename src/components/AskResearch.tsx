@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { track } from "@vercel/analytics";
 
 export function AskResearch({ topic, question, source }: {
-  topic: string; question: string; source: "profile" | "comparison" | "essay";
+  topic?: string; question?: string; source: "profile" | "comparison" | "essay" | "home" | "status" | "family" | "primer" | "404" | "tool";
 }) {
   const link = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
@@ -18,5 +18,5 @@ export function AskResearch({ topic, question, source }: {
     return () => observer.disconnect();
   }, [source]);
   return <a ref={link} className="mt-4 inline-block py-2 text-sm font-medium text-accent underline underline-offset-4"
-    href={"/research?draft=" + encodeURIComponent(question)}>Ask the Research agent about {topic} →</a>;
+    href={question ? "/research?draft=" + encodeURIComponent(question) : "/research"}>Ask the agent{topic ? " about " + topic : ""} →</a>;
 }

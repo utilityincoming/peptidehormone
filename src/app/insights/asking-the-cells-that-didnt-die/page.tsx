@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -263,7 +263,6 @@ export default function Article() {
                 <CrossLink href="/hormones/mots-c" label="MOTS-c — the metabolic sibling" />
                 <CrossLink href="/families/mitochondrial" label="Mitochondrial-derived peptides — the family" />
                 <CrossLink href="/insights/the-peptide-exercise-writes" label="The peptide exercise writes — MOTS-c and the mitochondrial signals" />
-                <CrossLink href="/research?q=What%20controlled%20human%20evidence%20exists%20for%20humanin%20or%20its%20analog%20HNG%20beyond%20preclinical%20cytoprotection%20and%20associative%20blood-level%20studies%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -275,9 +274,10 @@ export default function Article() {
               Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

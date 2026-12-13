@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -253,7 +253,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-touch-deficit" label="The touch deficit — oxytocin and its replication problem" />
                 <CrossLink href="/insights/the-pulse-is-the-message" label="The pulse is the message — another posterior/pituitary axis" />
                 <CrossLink href="/families/neuropeptides" label="The neuropeptides family" />
-                <CrossLink href="/research?q=How%20do%20vasopressin%20and%20oxytocin%20differ%20by%20only%20two%20residues%20yet%20produce%20different%20physiology%2C%20and%20how%20do%20the%20V1%20and%20V2%20receptors%20split%20vasopressin%27s%20actions%3F" label="Ask the research agent about the twin hormones" />
               </ul>
             </div>
 
@@ -264,9 +263,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

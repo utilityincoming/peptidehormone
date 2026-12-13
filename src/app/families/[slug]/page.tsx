@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -303,26 +304,6 @@ export default async function FamilyHub({
                 </details>
               )}
             </section>
-            <div className="reference-card bg-panel/40 p-6">
-              <h3 className="font-display text-base font-semibold">Ask the research agent</h3>
-              <p className="mt-2 text-sm leading-6 text-ink/55">
-                Grounded answers with citations from PubChem, UniProt,
-                ClinicalTrials.gov, and PubMed.
-              </p>
-              <ul className="mt-4 space-y-2">
-                {family.questions.map((q) => (
-                  <li key={q}>
-                    <Link
-                      href={`/research?q=${encodeURIComponent(q)}`}
-                      className="group flex items-start gap-2 text-sm leading-6 text-ink/75 transition-colors hover:text-accent"
-                    >
-                      <span className="mt-0.5 text-ink/30 transition-colors group-hover:text-accent" aria-hidden>→</span>
-                      <span>{q}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
             <div className="reference-card p-6">
               <h3 className="font-display text-base font-semibold">Other families</h3>
@@ -347,9 +328,12 @@ export default async function FamilyHub({
             </p>
           </aside>
         </Container>
+        <Container className="border-t border-ink/10 pb-8">
+          <AskResearch source="family" topic={family.name} question={family.questions[0]} />
+        </Container>
       </main>
 
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

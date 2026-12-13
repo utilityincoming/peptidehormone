@@ -219,7 +219,7 @@ export default async function ComparePairPage({
           </p>
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

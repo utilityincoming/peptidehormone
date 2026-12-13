@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -257,7 +257,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-ways-to-ask-for-growth" label="Two ways to ask for growth — the accelerators this brake opposes" />
                 <CrossLink href="/insights/peptide-half-life-engineering" label="Half-life engineering — the same durability problem" />
                 <CrossLink href="/families/growth-repair" label="The growth & repair family" />
-                <CrossLink href="/research?q=How%20does%20somatostatin-receptor%20subtype%20selectivity%20%28SSTR2%20vs%20SSTR5%29%20explain%20the%20different%20clinical%20profiles%20of%20octreotide%2C%20lanreotide%20and%20pasireotide%3F" label="Ask the research agent about SSTR selectivity" />
               </ul>
             </div>
 
@@ -268,9 +267,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

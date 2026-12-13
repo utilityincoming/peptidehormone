@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -377,7 +377,6 @@ export default function Article() {
                 <CrossLink href="/hormones/glucagon" label="Glucagon — the hormone that gels" />
                 <CrossLink href="/hormones/pramlintide" label="Pramlintide — formulated so it does not fibrillate" />
                 <CrossLink href="/hormones/insulin" label="Insulin — including the analog that precipitates by design" />
-                <CrossLink href="/research?q=How%20do%20pH%2C%20net%20charge%2C%20and%20a%20second%20peptide%20change%20aggregation%20and%20deamidation%20of%20a%20therapeutic%20peptide%3F" label="Ask the research agent about aggregation and deamidation" />
               </ul>
             </div>
 
@@ -391,9 +390,10 @@ export default function Article() {
               incompatibility; verify any claim against the linked sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

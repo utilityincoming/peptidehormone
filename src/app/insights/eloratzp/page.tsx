@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -250,10 +250,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-molecule-that-is-both-halves" label="Amycretin — the unimolecular rival" />
                 <CrossLink href="/compare/eloralintide-vs-tirzepatide" label="Eloralintide vs tirzepatide, side by side" />
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case — the other large number" />
-                <CrossLink
-                  href="/research?q=What%20did%20the%20EloraTZP%20phase%202b%20trial%20show%20versus%20tirzepatide%20alone%3F"
-                  label="Ask the research agent about EloraTZP"
-                />
               </ul>
             </div>
 
@@ -265,9 +261,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

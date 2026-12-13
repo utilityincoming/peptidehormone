@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -202,7 +202,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-last-three-words" label="KPV — the other 'smallest active fragment' story" />
                 <CrossLink href="/insights/getting-the-molecule-in" label="Why peptides need the needle — and when a tripeptide escapes it" />
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — how far you can shrink a peptide and keep a function" />
-                <CrossLink href="/research?q=What%20independent%2C%20non-Khavinson-group%20evidence%20exists%20that%20the%20tripeptide%20AED%20%28Cartalax%29%20regulates%20chondrocyte%20gene%20expression%20or%20treats%20osteoarthritis%20in%20humans%3F" label="Ask the research agent what independent evidence exists" />
               </ul>
             </div>
 
@@ -215,9 +214,10 @@ export default function Article() {
               primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

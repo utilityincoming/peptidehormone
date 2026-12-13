@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -172,7 +172,6 @@ export default function Article() {
                 <CrossLink href="/families/muscle-tgfb" label="The muscle & TGF-β family" />
                 <CrossLink href="/insights/four-ways-to-hear-a-hormone" label="Four ways to hear a hormone — the receptor classes" />
                 <CrossLink href="/insights/bigger-not-stronger" label="Bigger, but not stronger — the myostatin endpoint" />
-                <CrossLink href="/research?q=Which%20ligands%20signal%20through%20the%20activin%20type%20II%20receptors%2C%20and%20how%20does%20GDF-11%20differ%20from%20myostatin%3F" label="Ask the research agent about the receptor" />
               </ul>
             </div>
 
@@ -183,9 +182,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

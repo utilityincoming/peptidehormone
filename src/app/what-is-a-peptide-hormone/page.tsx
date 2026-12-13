@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -216,9 +217,12 @@ export default function WhatIsAPeptideHormone() {
             </div>
           </article>
         </Container>
+        <Container className="max-w-3xl pb-10">
+          <AskResearch source="primer" topic="peptide hormones" question="How do peptide hormones signal through receptors on a cell’s surface? Compare insulin and GLP-1." />
+        </Container>
       </main>
 
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -400,7 +400,6 @@ export default function Article() {
                 <CrossLink href="/insights/what-you-can-actually-get" label="Cataloged vs. reachable — the sourcing standard this site applies" />
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — why longer peptides are harder to make cleanly" />
                 <CrossLink href="/methodology" label="Methodology — how this reference grades evidence and sources" />
-                <CrossLink href="/research?q=What%20can%20and%20can%27t%20a%20peptide%20certificate%20of%20analysis%20show%2C%20and%20how%20do%20HPLC%20purity%20and%20net%20peptide%20content%20differ%3F" label="Ask the research agent about peptide quality testing" />
               </ul>
             </div>
 
@@ -412,9 +411,10 @@ export default function Article() {
               explain the science; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

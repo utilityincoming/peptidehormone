@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -292,10 +292,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-door-swings-both-ways" label="The door swings both ways — the July 2026 votes" />
                 <CrossLink href="/insights/how-peptide-compounding-rules-work" label="How the compounding rules actually work" />
                 <CrossLink href="/insights/what-you-can-actually-get" label="What you can actually get — vote versus status" />
-                <CrossLink
-                  href="/research?q=What%20did%20the%20July%202026%20PCAC%20vote%20on%20epitalon%20decide%2C%20and%20what%20did%20it%20leave%20unresolved%3F"
-                  label="Ask the research agent about the Epitalon vote"
-                />
               </ul>
             </div>
 
@@ -312,9 +308,10 @@ export default function Article() {
               you need a quotation.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

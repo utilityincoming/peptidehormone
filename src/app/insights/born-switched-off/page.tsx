@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -177,7 +177,6 @@ export default function Article() {
                 <CrossLink href="/hormones/myostatin" label="Myostatin reference" />
                 <CrossLink href="/hormones/follistatin" label="Follistatin - the endogenous trap" />
                 <CrossLink href="/insights/the-complexity-ladder" label="Why you can't just buy a myostatin inhibitor" />
-                <CrossLink href="/research?q=How%20is%20latent%20myostatin%20activated%20by%20furin%20and%20BMP-1%2Ftolloid%20proteases%3F" label="Ask the research agent about activation" />
               </ul>
             </div>
 
@@ -187,9 +186,10 @@ export default function Article() {
               the science; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

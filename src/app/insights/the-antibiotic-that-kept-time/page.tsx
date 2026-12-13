@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -250,10 +250,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-guts-full-report" label="The gut's full report — the meal hormones" />
                 <CrossLink href="/insights/the-first-word" label="The first word — secretin, the other gut founder" />
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
-                <CrossLink
-                  href="/research?q=How%20does%20motilin%20pace%20the%20migrating%20motor%20complex%2C%20why%20is%20erythromycin%20a%20motilin%20receptor%20agonist%2C%20and%20how%20well%20do%20motilin%20agonists%20like%20camicinal%20work%20for%20gastroparesis%3F"
-                  label="Ask the research agent about motilin"
-                />
               </ul>
             </div>
 
@@ -265,9 +261,10 @@ export default function Article() {
               against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

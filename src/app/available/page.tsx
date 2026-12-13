@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -145,6 +146,14 @@ export default function AvailablePage() {
           </p>
         </Container>
 
+        <section aria-labelledby="ask-evidence" className="border-t border-ink/10 bg-panel/50">
+          <Container className="py-8 sm:py-10">
+            <h2 id="ask-evidence" className="font-display text-2xl font-semibold">What has been studied in people?</h2>
+            <p className="mt-2 max-w-xl text-secondary">Choose a molecule from the list and ask which findings come from human trials, animal studies or laboratory work.</p>
+            <AskResearch source="status" />
+          </Container>
+        </section>
+
         <section aria-labelledby="without-a-link" className="border-t border-ink/[0.06]">
           <Container className="py-12 md:py-14">
             <Kicker>Source checks</Kicker>
@@ -172,17 +181,11 @@ export default function AvailablePage() {
                 </ol>
               </div>
             </div>
-            <p className="mt-8 max-w-2xl text-sm leading-6 text-ink/65">
-              For the literature behind any molecule here, the{" "}
-              <Link href="/research" className="font-medium text-accent hover:underline">research agent</Link>{" "}
-              answers from PubMed, ClinicalTrials.gov, UniProt and PubChem, with linked citations. A{" "}
-              <Link href="/research/pass" className="font-medium text-accent hover:underline">Research Pass</Link>{" "}
-              gives a year of unlimited questions.
-            </p>
+
           </Container>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

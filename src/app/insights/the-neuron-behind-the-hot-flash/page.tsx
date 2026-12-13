@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -343,7 +343,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-rest-of-the-cascade" label="The rest of the cascade — LH, FSH and hCG downstream" />
                 <CrossLink href="/insights/the-body-keeps-time" label="The body keeps time — pulsatility across the hormone systems" />
                 <CrossLink href="/families/reproductive-gonadal" label="The reproductive & gonadal family" />
-                <CrossLink href="/research?q=How%20do%20KNDy%20neurons%20and%20neurokinin%20B%20cause%20menopausal%20hot%20flashes%2C%20and%20what%20did%20the%20fezolinetant%20and%20elinzanetant%20trials%20show%3F" label="Ask the research agent about KNDy neurons and hot flashes" />
               </ul>
             </div>
 
@@ -354,9 +353,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

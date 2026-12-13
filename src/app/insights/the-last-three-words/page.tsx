@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -212,7 +212,6 @@ export default function Article() {
                 <CrossLink href="/insights/wrong-end-of-the-hormone" label="Why KPV is not a desire peptide — the HSDD record" />
                 <CrossLink href="/insights/getting-the-molecule-in" label="Why peptides need the needle — and why KPV's oral route is the exception" />
                 <CrossLink href="/insights/keep-one-clause" label="Keep one clause — the fragment design playbook" />
-                <CrossLink href="/research?q=What%20controlled%20human%20evidence%20exists%20for%20KPV%20%28alpha-MSH%2011-13%29%20beyond%20preclinical%20colitis%20and%20wound-healing%20models%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -224,9 +223,10 @@ export default function Article() {
               linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

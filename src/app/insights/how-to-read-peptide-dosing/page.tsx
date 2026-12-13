@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -354,7 +354,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-numbers-one-trial" label="Two numbers, one trial — why every obesity study reports both" />
                 <CrossLink href="/insights/the-week-is-not-flat" label="The week is not flat — reading cagrilintide's clock" />
                 <CrossLink href="/tools/cycle-planner" label="Cycle planner — the same ranges, with provenance" />
-                <CrossLink href="/research?q=What%20is%20the%20labeled%20maintenance%20dose%20versus%20the%20titration%20start%20for%20this%20peptide%20product%3F" label="Ask the research agent for a labeled or trial regimen" />
               </ul>
             </div>
 
@@ -369,9 +368,10 @@ export default function Article() {
               do not transfer; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

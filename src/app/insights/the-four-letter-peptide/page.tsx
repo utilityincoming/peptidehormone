@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -343,7 +343,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-body-keeps-time" label="The body keeps time — why rhythm is a signal" />
                 <CrossLink href="/insights/a-switch-not-a-supply" label="A switch, not a supply — repair signaling, honestly graded" />
                 <CrossLink href="/families/repair" label="The repair & regenerative family" />
-                <CrossLink href="/research?q=What%20is%20the%20independent%20evidence%20that%20epitalon%20%28Ala-Glu-Asp-Gly%29%20activates%20telomerase%20or%20restores%20melatonin%20rhythm%20in%20humans%3F" label="Ask the research agent about epitalon's evidence" />
               </ul>
             </div>
 
@@ -354,9 +353,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

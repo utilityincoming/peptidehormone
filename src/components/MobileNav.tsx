@@ -6,7 +6,6 @@ import SectionNavLink from "@/components/SectionNavLink";
 import { usePathname } from "next/navigation";
 
 const MORE_LINKS: { href: string; label: string }[] = [
-  { href: "/research", label: "Research agent" },
   { href: "/glossary", label: "Glossary" },
   { href: "/methodology", label: "Methodology" },
 ];

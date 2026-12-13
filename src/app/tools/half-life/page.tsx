@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
@@ -78,13 +79,7 @@ export default async function HalfLifePage({
                 half-lives regardless of how often you dose. Dosing more frequently
                 raises the plateau; it does not arrive sooner.
               </p>
-              <p>
-                Not sure of a compound&rsquo;s half-life? Ask the{" "}
-                <Link href="/research" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
-                  research agent
-                </Link>
-                , which can surface values and trials from the literature.
-              </p>
+              <AskResearch source="tool" topic="half-life evidence" />
             </div>
             <p className="mt-6 rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
               A simplified one-compartment model for understanding pharmacokinetic
@@ -123,7 +118,7 @@ export default async function HalfLifePage({
 
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }
