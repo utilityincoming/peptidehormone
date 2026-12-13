@@ -13,7 +13,7 @@ import type { Insight } from "@/lib/insights";
 import { regulatoryFor } from "./regulatory";
 import { comparisonEditorial } from "./compare-editorials";
 import { comparisonTrials } from "./comparison-trials";
-import { comparisonFacts } from "./compare";
+import { compareMetaDescription, comparisonFacts } from "./compare";
 import { referencesFor } from "@/lib/references";
 import { sameAsUrls, identifierProps } from "@/lib/identifiers";
 import { ALL_TERMS, termSameAs, type GlossaryTerm } from "@/lib/glossary";
@@ -471,7 +471,7 @@ export function compareLd(
     "@id": url,
     url,
     name: `${a.name} vs ${b.name}`,
-    description: `${a.name} vs ${b.name} — type, evidence, receptor, molecular weight, and half-life.`,
+    description: compareMetaDescription(a, b),
     inLanguage: "en",
     isPartOf: SITE_REF,
     publisher: ORG_REF,

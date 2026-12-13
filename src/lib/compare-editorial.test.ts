@@ -83,3 +83,38 @@ test("dedicated comparisons preserve source types in either order", async () => 
     assert.equal(byUrl.has(BPC_TB_SOURCES.knee.url), sources === BPC_TB_SOURCES);
   }
 });
+
+test("both orders share a complete, unique description for every comparison", async () => {
+  const { compareLd } = await import("./jsonld");
+  const descriptions = new Set<string>();
+  for (const [left, right] of uniqueComparePairs()) {
+    const a = getHormone(left)!;
+    const b = getHormone(right)!;
+    const pair = left + "-vs-" + right;
+    const description = compareMetaDescription(a, b);
+    assert.equal(compareMetaDescription(b, a), description, pair);
+    assert.match(description, /^[^…]+[.?]$/);
+    assert.ok(description.length <= 158, description);
+    assert.ok(!descriptions.has(description), pair);
+    descriptions.add(description);
+    const ld = compareLd(a, b, pair, compareFaq(a, b));
+    const graph = ld["@graph"] as { "@type": string; description: string }[];
+    assert.equal(graph.find(n => n["@type"] === "MedicalWebPage")?.description, description, pair);
+  }
+});
+
+test("brand questions stay on the corresponding molecule profiles", async () => {
+  const { aliasFaq, aliasesFor } = await import("./aliases");
+  const { hormoneFaq } = await import("./hormones");
+  for (const [left, right] of uniqueComparePairs()) {
+    const a = getHormone(left)!;
+    const b = getHormone(right)!;
+    for (const h of [a, b]) {
+      const alias = aliasFaq(h);
+      if (!alias) continue;
+      assert.deepEqual(hormoneFaq(h).filter(f => f.q === alias.q), [alias]);
+      const oldQuestion = `Is ${h.name} the same as ${aliasesFor(h.slug)[0]}?`;
+      assert.ok(!compareFaq(a, b).some(f => f.q === alias.q || f.q === oldQuestion));
+    }
+  }
+});
