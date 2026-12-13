@@ -118,15 +118,20 @@ console.log("\nSingle-use codes (KV)");
 const useVercel = has("KV_REST_API_URL") && has("KV_REST_API_TOKEN");
 const kvUrl = (useVercel ? env.KV_REST_API_URL : env.UPSTASH_REDIS_REST_URL)?.trim();
 const kvTok = (useVercel ? env.KV_REST_API_TOKEN : env.UPSTASH_REDIS_REST_TOKEN)?.trim();
-if (!kvUrl) bad("KV_REST_API_URL or UPSTASH_REDIS_REST_URL missing");
-if (!kvTok) bad("KV_REST_API_TOKEN or UPSTASH_REDIS_REST_TOKEN missing");
-if (!kvUrl || !kvTok) bad("KV required for checkout");
-else {
-  try {
-    const r = await fetch(kvUrl, { method: "POST", headers: { Authorization: `Bearer ${kvTok}`, "Content-Type": "application/json" }, body: JSON.stringify(["PING"]) });
-    const j = await r.json();
-    void (r.ok && j.result === "PONG" ? ok(`KV reachable at ${new URL(kvUrl).host}`) : bad(`KV check failed (HTTP ${r.status})`));
-  } catch { bad("KV unreachable"); }
+if (env.AGENT_STORE === "postgres") {
+  if (!has("DATABASE_URL")) bad("Postgres requires DATABASE_URL");
+  else ok("Postgres selected. Run npm run check:agent to verify connectivity.");
+} else {
+  if (!kvUrl) bad("KV_REST_API_URL or UPSTASH_REDIS_REST_URL missing");
+  if (!kvTok) bad("KV_REST_API_TOKEN or UPSTASH_REDIS_REST_TOKEN missing");
+  if (!kvUrl || !kvTok) bad("KV required for checkout");
+  else {
+    try {
+      const r = await fetch(kvUrl, { method: "POST", headers: { Authorization: `Bearer ${kvTok}`, "Content-Type": "application/json" }, body: JSON.stringify(["PING"]) });
+      const j = await r.json();
+      void (r.ok && j.result === "PONG" ? ok(`KV reachable at ${new URL(kvUrl).host}`) : bad(`KV check failed (HTTP ${r.status})`));
+    } catch { bad("KV unreachable"); }
+  }
 }
 
 console.log(`\n${process.exitCode ? "Fix the ✖ items above, then restart the dev server (env changes need a restart)." : "No blocking problems found. Restart the dev server if you just changed .env.local."}\n`);

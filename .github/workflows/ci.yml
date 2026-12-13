@@ -12,6 +12,14 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture
+        ports:
+          - 5432/tcp
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -22,7 +30,9 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm run check:voice
-      - name: Test the agent against disposable Redis
+      - name: Test the agent against disposable Redis and Postgres
+        env:
+          AGENT_TEST_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
         run: |
           sudo apt-get install -y redis-server redis-tools
           redis-server --bind 127.0.0.1 --port 6391 --daemonize yes --save "" --appendonly no

@@ -1,5 +1,5 @@
 // Shared request limiter for the billed routes (research chat, checkout).
-// Uses the Upstash/Vercel KV REST store when configured so the window is the
+// Uses the shared store when configured so the window is the
 // same on every serverless instance. With no store (local dev) it falls back
 // to process memory.
 

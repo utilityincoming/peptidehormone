@@ -40,7 +40,16 @@ async function audit(path) {
   try {
     const response = await page.goto(origin + path, { waitUntil: "load" });
     if (response.status() !== 200) throw Error("HTTP " + response.status());
-    if (path === "/research") await page.locator('[data-agent-state="idle"]').waitFor();
+    if (path === "/research") {
+      // The composer is idle even while /api/pass is pending. Capture the
+      // settled session UI on both revisions, including offline CI builds.
+      const agent = page.locator('[data-agent-state="idle"]');
+      await agent.waitFor();
+      await agent.getByRole("button", { name: "Retry connection" })
+        .or(agent.getByText(/^You have [0-9]+ questions? today[.]$/))
+        .or(agent.getByText("Research Pass active.", { exact: true }))
+        .first().waitFor();
+    }
     await page.evaluate(() => document.fonts.ready);
     const shot = await page.screenshot({
       path: target + "/" + file,

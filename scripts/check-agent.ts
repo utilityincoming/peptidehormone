@@ -1,4 +1,4 @@
-// Exercise the same Redis operation as GET /api/pass with a fresh ID.
+// Exercise the same store operation as GET /api/pass with a fresh ID.
 // No reservation, model call, payment or user session is created.
 import { randomUUID } from "node:crypto";
 import { loadEnvConfig } from "@next/env";
@@ -14,12 +14,12 @@ async function main() {
     problems.push("Configure an existing model provider.");
   }
   if (!storeEnabled(storeConfig())) {
-    problems.push("Missing a complete KV_REST_API_URL + KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN pair.");
+    problems.push(env.AGENT_STORE === "postgres" ? "Missing DATABASE_URL." : "Missing a complete KV_REST_API_URL + KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN pair.");
   } else {
     try {
       const {code, status} = await admission(randomUUID(), randomUUID(), SESSION_LIMIT, "status");
       if (code !== "status" || status.remaining !== SESSION_LIMIT) throw new Error();
-      console.log("Redis session check passed.");
+      console.log(storeConfig().database ? "Postgres session check passed." : "Redis session check passed.");
     } catch (error) {
       problems.push(error instanceof StoreError ? error.reason : "session_read_failed");
     }
