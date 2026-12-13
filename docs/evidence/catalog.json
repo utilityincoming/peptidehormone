@@ -1,0 +1,322 @@
+{
+  "glp-1": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "gip": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "glucagon": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "amylin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "insulin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "semaglutide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "tirzepatide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "liraglutide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "exenatide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "retatrutide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "survodutide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "brenipatide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "pramlintide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "cagrilintide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "eloralintide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "amycretin": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "maridebart-cafraglutide": {
+    "tier": "Investigational",
+    "status": "investigational"
+  },
+  "growth-hormone": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "igf-1": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "igf-2": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "mgf": {
+    "tier": "Preclinical",
+    "status": "unapproved"
+  },
+  "igf-1-lr3": {
+    "tier": "Preclinical",
+    "status": "unapproved"
+  },
+  "ghrh": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "ghrelin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "somatostatin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "alpha-msh": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "acth": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "oxytocin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "vasopressin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "crh": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "trh": {
+    "tier": "Established",
+    "status": "withdrawn"
+  },
+  "pyy": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "cck": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "secretin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "motilin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "gnrh": {
+    "tier": "Established",
+    "status": "withdrawn"
+  },
+  "lh": {
+    "tier": "Established",
+    "status": "withdrawn"
+  },
+  "fsh": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "kisspeptin": {
+    "tier": "Established",
+    "status": "investigational"
+  },
+  "hcg": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "leptin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "adiponectin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "pth": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "calcitonin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "pthrp": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "anp": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "bnp": {
+    "tier": "Established",
+    "status": "withdrawn"
+  },
+  "cnp": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "apelin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "elabela": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "myostatin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "activin-a": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "follistatin": {
+    "tier": "Established",
+    "status": "endogenous"
+  },
+  "thymosin-alpha-1": {
+    "tier": "Clinical",
+    "status": "unapproved"
+  },
+  "thymosin-beta-4": {
+    "tier": "Established",
+    "status": "unapproved"
+  },
+  "ghk-cu": {
+    "tier": "Limited",
+    "status": "unapproved"
+  },
+  "glutathione": {
+    "tier": "Established",
+    "status": "unapproved"
+  },
+  "bpc-157": {
+    "tier": "Preclinical",
+    "status": "restricted"
+  },
+  "tb-500": {
+    "tier": "Preclinical",
+    "status": "restricted"
+  },
+  "leuprolide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "goserelin": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "cetrorelix": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "octreotide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "lanreotide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "pasireotide": {
+    "tier": "Established",
+    "status": "approved"
+  },
+  "tesamorelin": {
+    "tier": "Clinical",
+    "status": "approved"
+  },
+  "cjc-1295": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "sermorelin": {
+    "tier": "Clinical",
+    "status": "withdrawn"
+  },
+  "ipamorelin": {
+    "tier": "Preclinical",
+    "status": "restricted"
+  },
+  "pt-141": {
+    "tier": "Clinical",
+    "status": "approved"
+  },
+  "mots-c": {
+    "tier": "Preclinical",
+    "status": "restricted"
+  },
+  "humanin": {
+    "tier": "Preclinical",
+    "status": "unapproved"
+  },
+  "epitalon": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "selank": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "ss-31": {
+    "tier": "Clinical",
+    "status": "approved"
+  },
+  "aod-9604": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "kpv": {
+    "tier": "Preclinical",
+    "status": "restricted"
+  },
+  "dsip": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "semax": {
+    "tier": "Limited",
+    "status": "restricted"
+  },
+  "ara-290": {
+    "tier": "Investigational",
+    "status": "investigational"
+  }
+}

@@ -1,3 +1,4 @@
+import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -57,6 +58,7 @@ export default async function InsightsIndex() {
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
           <InsightsBrowser />
+          <EvidenceUpdates />
         </Container>
       </main>
       <SiteFooter />
