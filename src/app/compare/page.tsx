@@ -69,9 +69,7 @@ export default function CompareIndex() {
         <Container className="py-12 md:py-16">
           <h1 className="font-display text-4xl font-semibold sm:text-5xl">Comparisons</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/65">
-            Native hormone next to the analog engineered from it, or two analogs
-            that share a receptor. Every page is generated from the catalog — no
-            new claims. For a custom lineup, use the{" "}
+            Compare molecules within a signaling family, trace an analog to its parent, or explore selected pairs across families. For a custom lineup, use the{" "}
             <Link href="/tools/compare" className="text-accent hover:underline">
               interactive tool
             </Link>

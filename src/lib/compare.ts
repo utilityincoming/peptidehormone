@@ -2,6 +2,7 @@
 // plus a small allowlist of high-intent cross-lineage pairs. Selected pairs
 // carry sourced editorial content in addition to the catalog fields.
 
+import { referencesFor } from "./references";
 import { composeMetaDescription } from "./meta";
 import { HORMONES, getHormone, type Hormone } from "./hormones";
 import { aliasesFor } from "./aliases";
@@ -39,6 +40,14 @@ function undirectedKey(a: string, b: string): string {
   return a < b ? `${a}\0${b}` : `${b}\0${a}`;
 }
 
+// New pairs need two quantified axes, context and independent sources on
+// both sides. Keep published lineage and editorial URLs even with missing data.
+export function comparisonReady(h: Hormone) {
+  return Boolean(h.mw && h.mw > 0 && h.halfLifeMin && h.halfLifeMin > 0 &&
+    h.receptor.trim() && h.mechanism.trim().length >= 150 && h.facts.length >= 2 &&
+    new Set(referencesFor(h.slug).map(r => r.pmid)).size >= 2);
+}
+
 /** Both directions of every static pair, for generateStaticParams. */
 export function staticComparePairs(): [string, string][] {
   const undirected = new Set<string>();
@@ -63,6 +72,13 @@ export function staticComparePairs(): [string, string][] {
   }
   for (const [a, b] of EXTRA_PAIRS) add(a, b);
 
+  const eligible = HORMONES.filter(comparisonReady);
+  for (const a of eligible) {
+    for (const b of eligible) {
+      if (a.slug < b.slug && a.family === b.family) add(a.slug, b.slug);
+    }
+  }
+
   const out: [string, string][] = [];
   for (const key of undirected) {
     const [x, y] = key.split("\0");
@@ -71,18 +87,8 @@ export function staticComparePairs(): [string, string][] {
   return out;
 }
 
-/**
- * The one direction of a pair that search engines should index. Both
- * `/compare/a-vs-b` and `/compare/b-vs-a` render (readers do type either), but
- * they carry the same content, so only one may be canonical: the parent/native
- * molecule first when one is the parent of the other, otherwise alphabetical.
- * The reverse route points its canonical here and stays out of the sitemap.
- */
+/** Stable alphabetical slug order, including parent and child records. */
 export function canonicalComparePair(a: string, b: string): [string, string] {
-  const ha = getHormone(a);
-  const hb = getHormone(b);
-  if (hb?.parent === a) return [a, b];
-  if (ha?.parent === b) return [b, a];
   return a < b ? [a, b] : [b, a];
 }
 

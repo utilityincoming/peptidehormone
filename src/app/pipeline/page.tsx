@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import Link from "next/link";
 import { Container, SiteFooter, SiteHeader } from "@/components/site";
 import { Kicker } from "@/components/Kicker";
@@ -69,7 +71,8 @@ function PipelineRow({ hormone }: { hormone: Hormone }) {
 
 export default function Pipeline() {
   return <>
-    <SiteHeader />
+    <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd([{ name: "Home", path: "/" }, { name: "Clinical pipeline", path: "/pipeline" }]) }} />
+      <SiteHeader />
     <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
       <Container className="page-intro">
         <h1 className="page-title">The peptide trial pipeline</h1>

@@ -10,6 +10,7 @@ import type { Hormone } from "@/lib/hormones";
 import { hormoneFaq } from "@/lib/hormones";
 import type { Family } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
+import { regulatoryFor } from "./regulatory";
 import { referencesFor } from "@/lib/references";
 import { sameAsUrls, identifierProps } from "@/lib/identifiers";
 import { ALL_TERMS, termSameAs, type GlossaryTerm } from "@/lib/glossary";
@@ -205,7 +206,13 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
     author: ORG_REF, publisher: ORG_REF, image: `${url}/opengraph-image`,
     ...(citation.length ? { citation } : {}),
   };
-  return graph([page, article, substance, faqPage, crumbs]);
+  const nodes = [page, article, substance, crumbs];
+  if (faqPage.mainEntity instanceof Array && faqPage.mainEntity.length) nodes.push(faqPage);
+  if (regulatoryFor(h.slug)?.status === "approved") {
+    nodes.push({ "@type": "Drug", "@id": url + "#drug", name: h.name, url, activeIngredient: h.name });
+    page.mainEntity = { "@id": url + "#drug" };
+  }
+  return graph(nodes);
 }
 
 // ── Family hub: CollectionPage + ItemList of members + breadcrumb ──
@@ -413,7 +420,11 @@ export function compareLd(
 ): Node {
   const url = `${SITE_URL}/compare/${pair}`;
   const page: Node = {
-    "@type": "WebPage",
+    "@type": "MedicalWebPage",
+    citation: [a, b].flatMap(h => referencesFor(h.slug).map(r => ({
+      "@type": "ScholarlyArticle", headline: r.title, datePublished: r.year,
+      url: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
+    }))),
     "@id": url,
     url,
     name: `${a.name} vs ${b.name}`,

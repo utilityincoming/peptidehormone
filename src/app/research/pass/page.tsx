@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -13,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ResearchPassPage() {
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research Pass", path: "/research/pass" }]) }} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Container className="py-16 md:py-20">

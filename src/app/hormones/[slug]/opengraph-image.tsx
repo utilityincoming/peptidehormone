@@ -15,12 +15,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const h = getHormone(slug);
   const family = h ? getFamily(h.family) : undefined;
-  const title = h ? (h.abbr ? `${h.name} (${h.abbr})` : h.name) : "Peptide hormone";
+  const title = h ? (h.abbr && h.abbr !== h.name ? `${h.name} (${h.abbr})` : h.name) : "Peptide hormone";
   return new ImageResponse(
     ogImage({
       eyebrow: family?.name ?? "Peptide hormone",
       title,
-      subtitle: h?.summary,
+      subtitle: h ? `${h.evidence ?? "Established"} evidence · ${h.summary}` : undefined,
       accent: accentHex(family?.accent),
     }),
     { ...size, fonts: await ogFonts() },
