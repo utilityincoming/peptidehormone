@@ -36,14 +36,33 @@ export function aliasesFor(slug: string): string[] {
   return ALIASES[slug] ?? [];
 }
 
+const profileSnippets: Partial<Record<string, { title: string; description: string }>> = {
+  tesamorelin: {
+    title: "Tesamorelin (Egrifta) for HIV lipodystrophy",
+    description: "Tesamorelin reduces excess abdominal fat in adults with HIV-associated lipodystrophy. See what the 26-week Egrifta trial measured and how GHRH works.",
+  },
+  sermorelin: {
+    title: "Sermorelin (Geref) and its FDA approval history",
+    description: "Sermorelin is a 29-amino-acid fragment of GHRH. Learn what the two Geref products were approved for and why their approvals ended in 2009.",
+  },
+  "ghk-cu": {
+    title: "GHK-Cu copper peptide and the evidence for skin use",
+    description: "GHK-Cu binds copper to three amino acids. Explore the evidence for topical use, the limits of skin studies and the FDA status of injectable GHK-Cu.",
+  },
+};
+
 /** Search-facing document title. H1 on the page stays the catalog name. */
 export function hormoneMetaTitle(h: Hormone): string {
+  const snippet = profileSnippets[h.slug];
+  if (snippet) return snippet.title;
   const aliases = aliasesFor(h.slug);
   if (aliases.length) return `${h.name} (${aliases.join(", ")})`;
   return h.abbr ? `${h.name} (${h.abbr})` : h.name;
 }
 
 export function hormoneMetaDescription(h: Hormone): string {
+  const snippet = profileSnippets[h.slug];
+  if (snippet) return snippet.description;
   const aliases = aliasesFor(h.slug);
   const suffix = aliases.length
     ? ` Also known as ${

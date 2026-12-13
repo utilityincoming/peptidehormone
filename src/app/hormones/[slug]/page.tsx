@@ -39,6 +39,8 @@ import { GlossaryTip } from "@/components/GlossaryTip";
 import { relatedMolecules } from "@/lib/related";
 
 const essayLinkLabels: Readonly<Record<string, string>> = {
+  "a-switch-not-a-supply": "How GHK-Cu affects skin remodeling in experimental studies",
+  "two-ways-to-ask-for-growth": "How GHRH and ghrelin stimulate growth hormone release",
   "when-the-drug-works-too-well": "Stopping Ozempic and the return of appetite",
   "the-clock-you-cant-audit": "Epitalon and the evidence for longevity",
 };
@@ -247,6 +249,16 @@ export default async function HormonePage({
                 </details>
               )}
             </section>
+
+            {(h.slug === "sermorelin" || h.slug === "tesamorelin") && (
+              <p className="article-prose mt-5">
+                Both peptides stimulate the pituitary through the GHRH receptor.{" "}
+                <Link className="text-accent underline" href={compareHref("sermorelin", "tesamorelin")}>
+                  Compare sermorelin and tesamorelin
+                </Link>{" "}
+                by sequence, clinical use and FDA history.
+              </p>
+            )}
 
             {h.thread && (
               <blockquote className="my-8 border-l-2 border-accent/50 pl-5 text-lg leading-8 text-ink/60">

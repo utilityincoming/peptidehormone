@@ -154,6 +154,27 @@ export default async function ComparePairPage({
             </details>
           )}
 
+          {canonicalPair === "sermorelin-vs-tesamorelin" && (
+            <section className="mt-8 max-w-prose" aria-labelledby="ghrh-evidence">
+              <h2 id="ghrh-evidence" className="font-display text-2xl font-semibold">Sermorelin and tesamorelin in human studies</h2>
+              <p className="mt-4">
+                Sermorelin reproduces the first 29 amino acids of GHRH. Tesamorelin preserves all 44 and modifies
+                the N-terminus. Both stimulate growth hormone release, but the clinical questions differed.
+              </p>
+              <p className="mt-4">
+                <a className="text-accent underline" href="https://pubmed.ncbi.nlm.nih.gov/18031173/">The pediatric sermorelin review</a>{" "}
+                describes testing pituitary reserve and treating growth hormone deficiency in children.
+                The Geref approvals ended in 2009.
+              </p>
+              <p className="mt-4">
+                In the <a className="text-accent underline" href="https://pubmed.ncbi.nlm.nih.gov/18057338/">26-week tesamorelin trial</a>,
+                CT scans showed a 15.2% fall in visceral fat in the tesamorelin group and a 5.0% rise with placebo
+                in adults with HIV and excess abdominal fat. The trial had no sermorelin arm, so it cannot establish
+                which peptide would reduce visceral fat more.
+              </p>
+            </section>
+          )}
+
           {editorial?.id === "bpc-tb" && <BpcTbComparison />}
           {editorial?.id === "sema-tirz" && <SemaTirzComparison />}
 

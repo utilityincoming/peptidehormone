@@ -284,6 +284,7 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "30899019", title: "Acromegaly", source: "Nature reviews. Disease primers", year: "2019" },
   ],
   tesamorelin: [
+    { pmid: "18057338", title: "Metabolic effects of a growth hormone-releasing factor in patients with HIV.", source: "The New England Journal of Medicine", year: "2007" },
     { pmid: "22298602", title: "Tesamorelin: a growth hormone-releasing factor analogue for HIV-associated lipodystrophy", source: "The Annals of pharmacotherapy", year: "2012" },
     { pmid: "21668043", title: "Tesamorelin: a review of its use in the management of HIV-associated lipodystrophy", source: "Drugs", year: "2011" },
     { pmid: "38905488", title: "Efficacy and safety of tesamorelin in people with HIV on integrase inhibitors", source: "AIDS (London, England)", year: "2024" },

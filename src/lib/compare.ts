@@ -157,6 +157,9 @@ export function compareMetaTitle(a: Hormone, b: Hormone): string {
 
 export function compareMetaDescription(a: Hormone, b: Hormone): string {
   const editorial = comparisonEditorial(a.slug, b.slug);
+  if (compareHref(a.slug, b.slug) === "/compare/sermorelin-vs-tesamorelin") {
+    return "Sermorelin uses 29 amino acids of GHRH and tesamorelin uses 44. Compare Geref and Egrifta, their FDA histories and the outcomes studied in humans.";
+  }
   if (editorial) return editorial.description;
   // Clamped by the shared composer: the old concatenation ran 250–345 characters,
   // twice what a result snippet shows, so Google rewrote it from page text.
