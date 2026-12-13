@@ -137,6 +137,11 @@ export default async function ComparePairPage({
                     <a href={trial.url} className="font-semibold text-accent underline">{trial.name}</a>
                     <span className="text-sm text-secondary">{trial.publication}</span>
                   </h3>
+                  {trial.registration && (
+                    <a className="text-sm text-accent underline" href={trial.registration.url}>
+                      Trial registration · {trial.registration.id}
+                    </a>
+                  )}
                   <p>{trial.design}</p>
                   <p>{trial.outcome}</p>
                 </article>

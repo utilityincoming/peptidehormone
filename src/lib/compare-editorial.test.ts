@@ -62,3 +62,24 @@ test("comparison citations include PK links and both mechanisms when reading lis
     }
   }
 });
+
+test("dedicated comparisons preserve source types in either order", async () => {
+  const { compareLd } = await import("./jsonld");
+  const { BPC_TB_SOURCES, SEMA_TIRZ_SOURCES } = await import("./compare-editorials");
+  for (const [a, b, sources] of [
+    [bpc, tb, BPC_TB_SOURCES], [tb, bpc, BPC_TB_SOURCES],
+    [sema, tirz, SEMA_TIRZ_SOURCES], [tirz, sema, SEMA_TIRZ_SOURCES],
+  ] as const) {
+    const ld = compareLd(a, b, [a.slug, b.slug].sort().join("-vs-"), compareFaq(a, b));
+    const graph = ld["@graph"] as { "@type": string; citation: { url: string; "@type": string; name: string }[] }[];
+    const citations = graph.find(node => node["@type"] === "MedicalWebPage")!.citation;
+    const byUrl = new Map(citations.map(item => [item.url, item]));
+    assert.equal(byUrl.size, citations.length);
+    for (const source of Object.values(sources)) {
+      assert.equal(byUrl.get(source.url)?.["@type"], source.type);
+      assert.equal(byUrl.get(source.url)?.name, source.title);
+    }
+    assert.equal(byUrl.has(SEMA_TIRZ_SOURCES.surmount5.url), sources === SEMA_TIRZ_SOURCES);
+    assert.equal(byUrl.has(BPC_TB_SOURCES.knee.url), sources === BPC_TB_SOURCES);
+  }
+});
