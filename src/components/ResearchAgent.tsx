@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from "react";
 import Link from "next/link";
+import { ShareAnswer } from "./ShareAnswer";
 import { responseLines } from "@/lib/response-lines";
 import { track } from "@vercel/analytics";
 import { useSearchParams } from "next/navigation";
@@ -16,6 +17,7 @@ type AnswerState = "complete" | "no-grounding" | "citation-failed" | "stopped";
 const storageKey = "research-transcript-v1";
 
 interface Msg {
+  proof?: string;
   state?: AnswerState;
   searches?: SearchLog[];
   citations?: Citation[];
@@ -105,6 +107,12 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   }, [ready, loading, messages, partial]);
 
   useEffect(() => {
+    const draft = searchParams.get("draft");
+    if (ready && draft && !sentInitial.current) {
+      sentInitial.current = true;
+      setInput(draft.slice(0, 1000));
+      return;
+    }
     const q = searchParams.get("q");
     if (!ready || !q || sentInitial.current) return;
     sentInitial.current = true;
@@ -123,7 +131,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   useEffect(() => {
     const transcript = scrollRef.current;
     if (!transcript) return;
-    if (!messages.length) {
+    if (!messages.length && status?.remaining !== 0) {
       transcript.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
@@ -131,7 +139,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
       top: transcript.scrollHeight,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
-  }, [messages, loading]);
+  }, [messages, loading, status?.remaining]);
 
   async function send(text: string) {
     const trimmed = text.trim();
@@ -142,7 +150,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     fragment.current = "";
     setElapsed(0);
     setRateLimited(false);
-    track("research_question_submitted");
+    track("agent_question_submitted");
     setError(null);
     setInput("");
 
@@ -195,7 +203,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           : data.grounding === "empty" || data.grounding === "unsearched" ? "no-grounding"
           : !data.citesRecord || data.citations?.some((c: Citation) => !c.resolved) ? "citation-failed" : "complete";
         setMessages([...next, {
-          role: "assistant", content: data.content, state, searches: data.searches,
+          role: "assistant", content: data.content, proof: data.proof, state, searches: data.searches,
           citations: data.citations, weakest: data.weakest,
         }]);
         if (data.quota && typeof data.quota.remaining === "number") {
@@ -232,7 +240,8 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     setError(null);
     setInput("");
     const url = new URL(window.location.href);
-    if (url.searchParams.has("q")) {
+    if (url.searchParams.has("q") || url.searchParams.has("draft")) {
+      url.searchParams.delete("draft");
       url.searchParams.delete("q");
       window.history.replaceState(window.history.state, "", url);
     }
@@ -330,6 +339,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                       <ol className="list-inside list-decimal">{m.citations?.map(c =>
                         <li key={c.url}>{markdown().a({ href: c.url, children: c.url })} · {c.resolved ? "Retrieved" : "Unresolved"}</li>)}</ol>
                     </div>}
+                    {m.proof && <ShareAnswer content={m.content} proof={m.proof} />}
                     <p className="figure-note mt-3">Weakest cited source tier · {m.weakest ? TIERS[m.weakest]?.label ?? "Unknown" : "Unknown"}</p>
                   </div>
                 ),
@@ -346,7 +356,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           )}
           {offline && <p role="status">You’re offline. Reconnect to send your question.</p>}
           {error && <p role="alert" className="mt-3 rounded-xl border border-accent-rose p-4 text-sm text-accent-rose">{error}</p>}
-          {exhausted && status && (
+          {status && (exhausted || (metered && status.remaining === 0)) && (
             <PassPanel status={status} onRedeemed={onRedeemed} className="mt-8" />
           )}
         </div>
@@ -426,6 +436,14 @@ function PassPanel({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  const [price, setPrice] = useState("");
+  useEffect(() => {
+    track("quota_hit");
+    if (status.checkoutUrl === "/research/pass") {
+      fetch("/api/pass/price").then(r => r.json()).then(data => setPrice(data.price || "")).catch(() => {});
+    }
+  }, [status.checkoutUrl]);
+
   async function redeem(e: FormEvent) {
     e.preventDefault();
     if (!code.trim() || busy) return;
@@ -438,7 +456,7 @@ function PassPanel({
         body: JSON.stringify({ code }),
       });
       const data = await res.json();
-      if (res.ok) onRedeemed();
+      if (res.ok) { track("code_redeemed"); onRedeemed(); }
       else setErr(data?.error ?? "That code isn't valid.");
     } catch {
       setErr("Network error. Please try again.");
@@ -454,10 +472,13 @@ function PassPanel({
         You&rsquo;ve used today&rsquo;s {status.limit} free questions
       </h2>
       <p className="mt-3 max-w-xl text-sm leading-6 text-ink/65">
-        Every answer here runs live lookups against PubChem, UniProt, ClinicalTrials.gov
-        and PubMed, which is what a Research Pass pays for. Your free allowance resets at
-        midnight UTC. A pass removes the limit on this device.
+        Free questions reset at midnight UTC. A one-time payment gives this browser one year of unlimited questions with citations and evidence tiers.
       </p>
+      <p className="mt-2 min-h-6 font-semibold">{price && `${price} for one year`}</p>
+      <details className="mt-2 text-sm leading-6">
+        <summary className="cursor-pointer font-medium">Example cited answer</summary>
+        <p>In the STEP 1 randomized trial, adults with overweight or obesity without diabetes lost more weight on semaglutide than on placebo. Both groups received lifestyle support. <a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/33567185/">Wilding et al., NEJM, 2021</a> · Human trial</p>
+      </details>
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
         {status.checkoutUrl && (
           <a
@@ -467,7 +488,7 @@ function PassPanel({
             Get a Research Pass
           </a>
         )}
-        <form data-pass-code aria-busy={busy} onSubmit={redeem} className="flex flex-1 items-center gap-2">
+        <form data-pass-code aria-busy={busy} onSubmit={redeem} className="flex min-w-0 flex-1 items-center gap-2">
           <input
             value={code}
             onChange={(e) => setCode(e.target.value)}

@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -129,6 +130,9 @@ export default async function ComparePairPage({
             Reference values for the native or representative form — educational
             only, not medical or dosing advice.
           </p>
+
+          <AskResearch source="comparison" topic={`${a.name} vs ${b.name}`}
+            question={`What human trial evidence compares ${a.name} with ${b.name}? Separate direct comparisons from indirect evidence and cite the studies.`} />
 
           {timelines.length > 0 && (
             <details className="reference-card mt-6 max-w-3xl p-4">

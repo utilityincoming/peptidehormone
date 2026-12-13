@@ -1,3 +1,5 @@
+import { answerProof } from "@/lib/shared-answer";
+import { storeConfig, storeEnabled } from "@/lib/store";
 import { answerSources, recordLookup, type SearchLog } from "@/lib/research-sources";
 import type { Tier } from "@/lib/evidence/types";
 import { NextRequest } from "next/server";
@@ -262,6 +264,8 @@ export async function POST(request: NextRequest) {
     return {
       role: "assistant",
       content: finalText,
+      ...(pass.secret && storeEnabled(storeConfig()) && lastStop !== "refusal"
+        ? { proof: answerProof(finalText, pass.secret) } : {}),
       grounding: records.size ? "records" : searches.some(s => s.outcome === "failed") ? "failed" : searches.length ? "empty" : "unsearched",
       searches,
       ...answerSources(finalText, records),
