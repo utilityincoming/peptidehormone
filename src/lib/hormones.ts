@@ -2902,6 +2902,27 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
       a: `The reported circulating half-life of ${label} is ${h.halfLife}.`,
     });
   }
+  if (h.slug === "tesamorelin") {
+    faq.push({
+      q: "Does tesamorelin cause weight loss?",
+      a: "Egrifta is approved to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. The pivotal trial measured visceral fat on CT scans. A change in that fat depot cannot be read as the same percentage change in body weight. The FDA label excludes weight-loss management.",
+    });
+  }
+  if (h.slug === "sermorelin") {
+    faq.push({
+      q: "Why was Geref discontinued?",
+      a: "The sponsor stopped marketing Geref in 2008. Both US approvals ended in 2009. In 2013 the FDA determined that safety or effectiveness concerns were not the reason for taking these products off the market. That finding did not reinstate either approval.",
+    });
+  }
+  if (h.slug === "ghk-cu") {
+    faq.push({
+      q: "What is the difference between GHK and GHK-Cu?",
+      a: "GHK stands for glycine, histidine and lysine in sequence. GHK-Cu is the complex that forms when this tripeptide binds copper. A study of a particular copper complex or formulation applies to the material tested.",
+    }, {
+      q: "Do topical GHK-Cu studies establish the safety of injections?",
+      a: "No. Skin penetration depends on the formulation. Topical studies cannot establish the safety of injecting GHK-Cu or show how other organs would respond.",
+    });
+  }
   const regulatory = regulatoryFaq(h);
   if (regulatory) faq.push(regulatory);
   const brand = aliasFaq(h);

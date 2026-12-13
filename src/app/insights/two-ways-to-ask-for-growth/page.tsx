@@ -149,8 +149,7 @@ export default function Article() {
               <P>
                 Native GHRH is a 44-residue peptide, and its business end is the
                 first 29 residues — GRF(1&ndash;29), the fragment that retains full
-                activity. Nearly every GHRH drug is that fragment, re-engineered for
-                survival in the blood.{" "}
+                activity. Two analogs illustrate how differently that sequence can be used.{" "}
                 <Link href="/hormones/sermorelin" className={LINK}>Sermorelin</Link>{" "}
                 is GRF(1&ndash;29) essentially unmodified. FDA approved diagnostic Geref in 1990
                 and a separate product for pediatric growth hormone deficiency in 1997. Marketing
@@ -159,7 +158,8 @@ export default function Article() {
               </P>
               <P>
                 <Link href="/hormones/tesamorelin" className={LINK}>Tesamorelin</Link>{" "}
-                is the same fragment with a stabilizing group on the N-terminus, and
+                retains all 44 residues of GHRH and carries a stabilizing group at the N-terminus. See the{" "}
+                <Link href="/compare/sermorelin-vs-tesamorelin" className={LINK}>sermorelin and tesamorelin comparison</Link> for the two sequences. In the US,
                 the FDA approved <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505" className={LINK}>Egrifta in 2010</a>
                 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. The
                 ghrelin receptor agonist <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/205598s000lbl.pdf" className={LINK}>Macrilen</a> has a separate diagnostic indication. In a randomized study of 412 people with HIV-associated
