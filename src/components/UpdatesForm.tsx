@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState, type FormEvent } from "react";
 
 export default function UpdatesForm({confirm = false}: {confirm?:boolean}) {
@@ -19,7 +20,7 @@ export default function UpdatesForm({confirm = false}: {confirm?:boolean}) {
     } catch { setStatus(503); }
     finally { setBusy(false); }
   }
-  return <form method="post" onSubmit={submit} aria-busy={busy} className="@container">
+  return <form data-updates method="post" onSubmit={submit} aria-busy={busy} className="@container">
     {!confirm && <label className="text-sm" htmlFor="updates-email">Email address</label>}
     <div className="mt-1 flex flex-col gap-2 @md:flex-row">
       {!confirm && <input id="updates-email" type="email" name="email" required autoComplete="email" maxLength={254}
@@ -28,7 +29,7 @@ export default function UpdatesForm({confirm = false}: {confirm?:boolean}) {
         {busy ? "Please wait…" : confirm ? "Confirm subscription" : "Send confirmation"}
       </button>
     </div>
-    <p role="status" className="mt-2 text-sm">
+    <p role="status" data-error={status >= 400 || undefined} className="mt-2 text-sm">
       {status === 200 ? "You’re subscribed to evidence updates." :
         status === 202 ? "Check your email for a link that expires in 24 hours." :
         status === 429 ? "Too many requests. Please try again in an hour." :
@@ -38,3 +39,9 @@ export default function UpdatesForm({confirm = false}: {confirm?:boolean}) {
     </p>
   </form>;
 }
+
+UpdatesForm.states = {
+  ...controlStates("[data-updates] button", "[data-updates] input:invalid"),
+  loading: "[data-updates][aria-busy=true]",
+  error: "[data-updates] [data-error]",
+};
