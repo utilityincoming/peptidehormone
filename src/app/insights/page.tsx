@@ -37,7 +37,8 @@ export default async function InsightsIndex() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <section className="border-b border-ink/[0.06]" aria-labelledby="insights-title">
-          <Container className="page-intro">
+          {/* Keep the summary and count links from rewrapping when Geist arrives on narrow screens. */}
+          <Container className="page-intro max-md:[font-family:system-ui,sans-serif]">
             <div>
               <h1 id="insights-title" className="page-title">
                 Insights
