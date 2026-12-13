@@ -58,7 +58,7 @@ test("compares label-reported binding independently of receptor action", async (
   await expect(page).toHaveURL(/pasireotide-vs-somatostatin/);
   await page.getByLabel("Show differing rows only").check();
   const row = page.getByRole("row", {name: /^SSTR4 /});
-  await expect(row.getByRole("cell").last()).toContainText("Unknown");
+  await expect(row.getByRole("cell").first()).toContainText("Unknown");
   await expect(row.getByRole("link", {name:"IC50 >100 nM"})).toHaveAttribute("href", /dailymed/);
   await expect(row.getByRole("link", {name:"IC50 1.5 nM"})).toBeVisible();
 });
