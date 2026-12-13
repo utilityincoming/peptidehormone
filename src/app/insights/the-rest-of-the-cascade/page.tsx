@@ -53,9 +53,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="Feeling better than the number">
               <P>
-                A man on testosterone therapy can have textbook labs and still feel
-                like he is chasing something. Testosterone mid-range, estradiol in the
-                window, everything the chart asks for. He adds hCG, and a few weeks
+                Take a common account from men on testosterone therapy. A man gets his results back. Testosterone is mid-range and estradiol is in the expected window. He adds hCG, and a few weeks
                 later reports what the chart never promised: a steadier mood, a clearer
                 head, drive and motivation the testosterone reading alone hadn&rsquo;t
                 restored. It is a common enough account in clinic and in the
@@ -280,8 +278,7 @@ export default function Article() {
 
             <Section title="What the evidence actually supports">
               <P>
-                The site&rsquo;s creed &ndash; bullish on the science, sceptical on the
-                page &ndash; sorts this cleanly. Graded by what the data will bear:
+                Check the endpoint in each paper before carrying a finding from fertility to mood.
               </P>
               <Bullets
                 items={[
@@ -307,9 +304,7 @@ export default function Article() {
                 allowed to be true at once.
               </P>
               <P>
-                None of this is a recommendation. hCG and testosterone are prescription
-                decisions with real trade-offs, and what you have just read is an
-                account of mechanism, not a protocol.
+                Coviello and colleagues measured testosterone inside the testis. The men’s mood was never the endpoint of that experiment.
               </P>
             </Section>
 
@@ -327,17 +322,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-neuron-behind-the-hot-flash" label="The neuron behind the hot flash — KNDy and GnRH" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. The strongest evidence here
-              concerns hCG&rsquo;s maintenance of intratesticular testosterone and
-              estradiol&rsquo;s role in male physiology; the neurosteroid account of a
-              mood benefit is mechanistic and has not been established by controlled
-              trials in this setting. On testosterone therapy, estradiol is present only
-              through peripheral aromatization, not the testis&rsquo;s own output.
-              Verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

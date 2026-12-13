@@ -76,14 +76,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="Four letters from the pineal gland">
               <P>
-                <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link> is four
-                amino acids — Ala-Glu-Asp-Gly — and it carries one of the largest claims
-                in peptide science: that so small a molecule can reach into a cell, switch
-                on the enzyme that rebuilds the ends of its chromosomes, and bend the
-                trajectory of ageing. It did not start as a designed drug. It started as
-                epithalamin, a crude extract of the pineal gland — the brain&rsquo;s
-                melatonin clock — boiled out of tissue by a St. Petersburg research school,
-                then run down to a single defined tetrapeptide said to be the active core.
+                The St Petersburg group began with epithalamin, an extract of pineal tissue. The researchers proposed that four amino acids carried its activity. They called the synthetic sequence Ala-Glu-Asp-Gly <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>.
               </P>
               <P>
                 That move should feel familiar. It is the same one behind{" "}
@@ -95,8 +88,7 @@ export default function Article() {
                 : take a tissue extract, find the shortest sequence that seems to do the
                 work, and call it the signal. Epitalon is the pineal entry in that
                 catalogue. The mechanism is a genuine pleasure to trace. The evidence is a
-                room with one door, and that is the whole story. Bullish on the science,
-                sceptical on the page.
+                room with one door, and that is the whole story.
               </P>
             </Section>
 
@@ -226,13 +218,6 @@ export default function Article() {
                 <CrossLink href="/methodology" label="How this site grades evidence" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -257,11 +257,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                None of this makes TB-500 a scam, and none of it erases thymosin β4&rsquo;s
-                science. It means the right question to ask of any &ldquo;it&rsquo;s basically
-                thymosin β4&rdquo; claim is the one the whole reference keeps returning to: what
-                is the best evidence <Em>for the thing in the vial</Em>, and which rung is it
-                on? Real biology, borrowed name, missing trial.
+                Check the sequence in the methods section. If the experiment used all 43 residues of thymosin β4, its result belongs to the full peptide. The short fragment still needs its own trial.
               </P>
             </Section>
 
@@ -290,15 +286,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-complexity-ladder" label="Where trust starts to mean something" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. TB-500 is a research compound, not an approved treatment, and
-              regulatory and anti-doping status varies by jurisdiction; it is named to explain
-              the science, not to endorse use. Thymosin β4 and TB-500 are related but not
-              identical — verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

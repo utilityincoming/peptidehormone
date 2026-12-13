@@ -80,7 +80,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="Four letters">
               <P>
-                Most of the molecules on this site are long enough to have a shape.{" "}
+                Start with the sequence.{" "}
                 <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link> is 31
                 residues on a fatty-acid tether;{" "}
                 <Link href="/hormones/vasopressin" className={LINK}>vasopressin</Link> is a
@@ -214,11 +214,11 @@ export default function Article() {
               <P>
                 The second claim is older, and physiologically more coherent. The pineal gland
                 makes melatonin at night, and the size of that nocturnal peak falls with age.
-                Melatonin is a rhythm signal, and — as this site has argued about{" "}
+                For a signal like melatonin, check the{" "}
                 <Link href="/insights/the-body-keeps-time" className={LINK}>
                   hormonal timing
                 </Link>{" "}
-                generally — a flattened rhythm can matter as much as a lowered level.
+                as well as the concentration. A flatter curve loses the distinction between day and night.
               </P>
               <P>
                 The Khavinson network&rsquo;s clinical collaborators in Kyiv reported that
@@ -288,8 +288,7 @@ export default function Article() {
                 stake in the result, getting the same answer — is largely missing.
               </P>
               <P>
-                None of that proves the claims false. It means they are unresolved. This is
-                the gap this site keeps returning to: a{" "}
+                That leaves the claims unresolved. A{" "}
                 <Link href="/insights/mechanism-is-not-proof" className={LINK}>
                   mechanism is not proof
                 </Link>
@@ -313,12 +312,7 @@ export default function Article() {
 
             <Section title="A short sentence, a long claim">
               <P>
-                Epitalon is worth knowing about for honest reasons. It is a genuine
-                curiosity: a four-residue peptide proposed to act without a receptor, inside the
-                nucleus, on two of ageing biology&rsquo;s central threads — telomere maintenance
-                and the fading pineal rhythm. Either claim, properly replicated, would be
-                important. Neither has been. The interesting experiment is still waiting for an
-                independent lab to run it; until then, the molecule is a hypothesis in a vial.
+                When you open the human papers, check which molecule the participants received. In much of the human work it was epithalamin, the calf pineal extract. The four letters AEDG belong to the synthetic peptide.
               </P>
               <Bullets
                 items={[
@@ -345,13 +339,6 @@ export default function Article() {
                 <CrossLink href="/families/repair" label="The repair & regenerative family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

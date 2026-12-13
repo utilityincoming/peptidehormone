@@ -119,6 +119,7 @@ export default function Article() {
                 <Em>provenance</Em>, not confidence.
               </P>
               <GradeLegend />
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["eloralintide", "eloratzp"]} /></p>
             </Section>
 
             <Section title="A receptor assembled from parts">
@@ -376,14 +377,8 @@ export default function Article() {
                   ],
                 ]}
               />
-              <Callout label="Selectivity is proven; the efficacy is not">
-                The molecule is a genuine piece of engineering and the monotherapy number is
-                real, peer-reviewed and placebo-controlled. The combination number is a
-                press release with a discontinuation rate attached. Phase 3 will decide
-                whether a selective amylin agonist is the field&rsquo;s second pillar or its
-                best adjuvant. Until then, eloralintide is a drug that has proved the
-                amylin note can be played alone, and has not yet proved it plays more
-                sweetly.
+              <Callout label="Two sources for two estimates">
+                The 48-week monotherapy result appeared in <Em>The Lancet</Em>. The combination figure comes from a sponsor release. Look for the discontinuation rate beside the weight change.
               </Callout>
             </Section>
 
@@ -417,15 +412,6 @@ export default function Article() {
                 <CrossLink href="/insights/is-there-a-glp-4" label="There is no GLP-4" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized
-              and simplified from the public record. The structural reading above is taken
-              from the public registry record and the Lilly discovery paper; residue
-              positions are as reported there. Not medical advice. Compounds are named to
-              explain the science, not to endorse any use.{" "}
-              <StatusNote of={["eloralintide", "eloratzp"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

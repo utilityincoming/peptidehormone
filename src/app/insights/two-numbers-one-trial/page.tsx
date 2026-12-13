@@ -112,6 +112,7 @@ export default function Article() {
                 glance which one you are being shown, and whether a comparison between
                 two drugs is fair.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide", "cagrisema", "semaglutide", "tirzepatide"]} /></p>
             </Section>
 
             <Section title="What goes wrong in the middle of a trial">
@@ -136,7 +137,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Question one: what happened to everyone we assigned the drug?">
+            <Section title="Question one: what happened to everyone assigned the drug?">
               <P>
                 The first choice is to use the weights as they really were. Someone who
                 stopped at month four and regained most of the loss is counted at their
@@ -294,7 +295,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The short version">
+            <Section title="Which estimate to quote">
               <Bullets
                 items={[
                   ["Two numbers, two questions", "What happened to everyone assigned the drug, and what the drug does if everyone stays on it."],
@@ -322,14 +323,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn't reported" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how clinical trial results are analysed and
-              reported, summarized and simplified from the public record. Not medical
-              advice. Trial figures are quoted to explain the method, not to rank or
-              endorse any drug.{" "}
-              <StatusNote of={["retatrutide", "cagrisema", "semaglutide", "tirzepatide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

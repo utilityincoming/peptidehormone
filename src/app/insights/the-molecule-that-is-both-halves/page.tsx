@@ -100,8 +100,7 @@ export default function Article() {
                 at once: a weekly injection, and — the part that makes it stand out —
                 a daily pill. This is the honest read of where it is, what its 2025
                 numbers do and don&rsquo;t show, and what you give up by writing a
-                combination as a single word. Bullish on the science, sceptical on the
-                page.
+                combination as a single word.
               </P>
             </Section>
 
@@ -162,8 +161,7 @@ export default function Article() {
                 the ceiling. And the tolerability signal is the familiar one — adverse
                 events were mostly gastrointestinal and rose with dose, which is what a
                 drug pulling two satiety levers at once should do, and what longer, larger
-                trials will have to price in through discontinuation rates we do not yet
-                have.
+                trials will have to price in through discontinuation rates that remain unpublished.
               </P>
               <Callout label="The cross-trial trap">
                 The single most common error in reading this field is lining up weight-loss
@@ -231,14 +229,7 @@ export default function Article() {
 
             <Section title="Its place on the frontier">
               <P>
-                Amycretin is a promising sketch that has earned a phase 3, not a finished
-                drug. The biology is sound and the early signal is strong on both the
-                needle and, more surprisingly, the pill. What does not yet exist is the
-                evidence that it beats the combination it compresses, or the triple
-                agonists it will be measured against, or that its tolerability holds over
-                the years obesity is now understood to require treatment. The 2025
-                readouts move it from idea to candidate. They do not settle the ranking,
-                and the honest reader should resist every table that pretends they do.
+                If you want to rank amycretin against a two-drug combination, look for a trial that assigned people to each treatment. The 2025 readouts lack that comparison.
               </P>
               <Bullets
                 items={[
@@ -271,13 +262,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-signal-you-cant-turn-up" label="The signal you can’t turn up — leptin resistance, mechanistically" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

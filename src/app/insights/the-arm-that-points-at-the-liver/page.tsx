@@ -95,6 +95,7 @@ export default function Article() {
                 sabotage. The reason it works is that glucagon has a second job the
                 diabetes framing ignores.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["survodutide"]} /></p>
             </Section>
 
             <Section title="Why glucagon earns a seat">
@@ -221,9 +222,7 @@ export default function Article() {
               <Callout label="The frontier's real bottleneck">
                 Availability moves faster than evidence. That a molecule is{" "}
                 <Em>reachable this month</Em> is real information — it just is not the
-                same information as what it does over years. Survodutide is a good
-                bet on the biology and an open question on the page. Bullish on one,
-                sceptical on the other.
+                same information as what it does over years.
               </Callout>
             </Section>
 
@@ -274,13 +273,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-we-tried-to-block" label="The hormone we tried to block — why glucagon blockers fattened the liver" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and trial evidence, summarized from
-              public scientific literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. <StatusNote of={["survodutide"]} />{" "}
-              Specific compounds and trials are named to explain the science; verify
-              any claim against primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

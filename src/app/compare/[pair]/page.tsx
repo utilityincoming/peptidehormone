@@ -130,8 +130,7 @@ export default async function ComparePairPage({
 
           <p className="mt-4 text-xs leading-5 text-ink/40">
             {[a, b].some((h) => h.halfLifeMin != null) && "Half-life bars are on a logarithmic scale across the molecules shown. "}
-            Reference values for the native or representative form — educational
-            only, not medical or dosing advice.
+            Reference values for the native or representative form.
           </p>
 
           <AskResearch source="comparison" topic={`${a.name} vs ${b.name}`}

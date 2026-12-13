@@ -91,11 +91,7 @@ export default function Article() {
             </p>
             <Section title="First, the claim that prompted this piece">
               <P>
-                In September 2026 the phrase &ldquo;first human study of BPC-157&rdquo;
-                started circulating again. It is worth being exact about what it can and
-                cannot refer to, because the molecule has had a &ldquo;first human
-                study&rdquo; announced roughly once a year since 2021, and each time the
-                thing being announced was something else.
+                In September 2026 the phrase “first human study of BPC-157” started circulating again. It has turned up roughly once a year since 2021. Check which experiment each headline names.
               </P>
               <P>
                 We checked the primary record rather than the headlines. PubMed, searched
@@ -209,7 +205,7 @@ export default function Article() {
                 </a>
                 ). Its status is &ldquo;unknown&rdquo; and no result was ever posted or
                 published. A decade later, that is the only human pharmacokinetic study of
-                BPC-157 that has ever been planned, and we still do not have one.{" "}
+                BPC-157 that has ever been planned, and its results are still pending.{" "}
                 <Grade g="reference" />
               </P>
             </Section>
@@ -309,8 +305,7 @@ export default function Article() {
                 <a href={REF.wada} target="_blank" rel="noopener noreferrer" className={LINK}>
                   WADA
                 </a>
-                ). Both are true. The honest date for the first human evidence is 2027,
-                not last month.
+                ). Check the registry again in 2027 for a result. A projected completion date is still a projection.
               </Callout>
             </Section>
 
@@ -341,15 +336,6 @@ export default function Article() {
                 <CrossLink href="/insights/what-you-can-actually-get" label="What you can actually get — the regulatory map" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference for research and laboratory contexts only. Not medical
-              advice, and not a recommendation to use BPC-157. BPC-157 is not approved by
-              any drug regulator for human use, is not on the FDA 503A
-              bulk-substances list, and is prohibited in sport at all
-              times under WADA S0. Specific studies, trials and votes are named to explain
-              the evidence &ndash; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

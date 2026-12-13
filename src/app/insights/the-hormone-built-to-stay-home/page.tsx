@@ -174,7 +174,7 @@ export default function Article() {
                 ).
               </P>
               <P>
-                The schedule is the catch, and it is the same law{" "}
+                Check the exposure time in the experiment you’re reading. The schedule matters, and it is the same law{" "}
                 <Link href="/insights/teriparatide-backwards" className={LINK}>teriparatide obeys</Link>:
                 intermittent PTHrP builds bone, continuous PTHrP dissolves it — which is why the
                 drug is a daily pulse and the tumor&rsquo;s steady leak is a disease. One sequence,
@@ -223,14 +223,6 @@ export default function Article() {
                 <CrossLink href="/families/calcium-bone" label="The calcium & bone family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. Abaloparatide is an approved osteoporosis drug used under medical
-              supervision; it is named here to explain the biology, not to recommend use. Verify
-              any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

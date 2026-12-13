@@ -13,7 +13,11 @@ Use each at most once per page as a rhetorical device. Repeated data fields, cit
 5. A short qualification about uncertainty or study design.
 6. A plain next step with a text arrow.
 
-Use the collective credit “Edited by the Peptide Hormone editorial team.” Do not infer a personal identity, degree or clinical review.
+Credit Peptide Hormone. Attribute a writer only where one is recorded. Show the evidence and publish corrections.
+
+Name the experiment and its limits. Identify the developing lab, sponsor, population or model when it matters. Use “we” for editorial choices. Give the reader a concrete check in each essay. Open with a particular and close on an observation. Keep summaries within 22 words and avoid “can” in summaries and ledes. Preserve uncertainty where the record leaves a question open.
+
+Keep the shared reference note in the footer. Keep status, endpoints and source limitations beside the claims they qualify.
 
 ## Prohibited language
 

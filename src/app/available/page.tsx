@@ -140,10 +140,7 @@ export default function AvailablePage() {
               );
             })}
           </div>
-          <p className="mt-6 text-xs leading-5 text-ink/40">
-            Not medical advice or an endorsement to obtain or use any compound. Regulatory status
-            varies by jurisdiction.
-          </p>
+          <p className="mt-6 text-xs leading-5 text-ink/60">Regulatory status varies by jurisdiction.</p>
         </Container>
 
         <section aria-labelledby="ask-evidence" className="border-t border-ink/10 bg-panel/50">

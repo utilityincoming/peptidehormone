@@ -95,15 +95,14 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The short answer">
               <P>
-                Apelin is a peptide hormone. A 77-amino-acid precursor is cut into
+                A 77-amino-acid precursor is cut into
                 active pieces, and the piece that dominates in human blood and heart
                 is thirteen amino acids long, capped by a pyroglutamate so enzymes
                 nibble it more slowly. It binds one receptor, a class A
                 G-protein-coupled receptor called the apelin receptor. The gene is
                 still often called <Em>APJ</Em>; the recommended name is <Em>APLNR</Em>.
                 When the peptide binds, the receptor couples mainly through
-                G<sub>i</sub>, which lowers cAMP inside the cell, and it can also
-                recruit β-arrestin, which takes the receptor off the membrane.
+                G<sub>i</sub>, which lowers cAMP inside the cell, and it also recruits β-arrestin, which takes the receptor off the membrane.
               </P>
               <P>
                 The instruction that matters for the circulation is unusual. Apelin
@@ -411,13 +410,7 @@ export default function Article() {
                 anyone would treat on.
               </P>
               <P>
-                So the state of the art is easy to state and easy to overread. The
-                peptide is real, the receptor is real, and a controlled infusion
-                changes human hemodynamics in the direction heart-failure physiology
-                wants. No approved drug captures that. The gap is the half-life, the
-                receptor&rsquo;s habit of leaving the membrane, and the absence of an
-                outcomes trial. Bullish on the physiology. The medicine is still a
-                hypothesis.
+                The infusion was still running when the investigators measured cardiac output. Look for hospital admissions in the same paper and you’ll see the limit of that experiment.
               </P>
               <Bullets
                 items={[
@@ -447,13 +440,6 @@ export default function Article() {
                 <CrossLink href="/hormones/vasopressin" label="Vasopressin reference (the peptide apelin opposes)" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

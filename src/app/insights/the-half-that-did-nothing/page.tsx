@@ -76,8 +76,7 @@ export default function Article() {
                 up, and — the part this molecule cares about — it mobilizes fat.{" "}
                 <Link href="/hormones/aod-9604" className={LINK}>AOD-9604</Link> is the tail
                 end of that hormone, the C-terminal fragment hGH(176-191), isolated on a clean
-                and appealing theory: that the fat-burning lives in this fragment, and can be
-                cut away from everything else GH does. A fat-loss drug with none of growth
+                and appealing theory: that the fat-burning lives in this fragment, separate from the other actions of GH. A fat-loss drug with none of growth
                 hormone&rsquo;s growth, no IGF-1 rise, no glucose problem.
               </P>
               <P>
@@ -87,7 +86,7 @@ export default function Article() {
                 <Link href="/insights/epo-without-the-blood" className={LINK}>ARA-290</Link>{" "}
                 does with erythropoietin&rsquo;s tissue-protective one: keep the clause you
                 want, drop the rest. AOD-9604 is the same design — and the instructive case
-                where it did not pay off. Bullish on the method, sceptical on this result.
+                where it did not pay off.
               </P>
             </Section>
 
@@ -145,12 +144,7 @@ export default function Article() {
                 marketplace will happily sell the first as if it were the second.
               </P>
               <P>
-                Set it beside its successful cousins and the contrast is the whole point. KPV
-                kept a clause that still works; ARA-290 kept one whose mechanism is elegant and
-                whose clinic is merely unproven. AOD-9604 kept a clause that, when finally
-                tested properly in humans, was hollow. Three applications of the same smart
-                design, three different verdicts — and only this one has a negative trial
-                sitting under the claim.
+                The obesity trial put the claim to a direct test. People who received AOD-9604 lost no more weight than those on placebo within the trial’s margin of uncertainty.
               </P>
               <Bullets
                 items={[
@@ -179,13 +173,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-active-site-sold-as-the-whole" label="The active site, sold as the whole — TB-500 vs thymosin β4" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -78,14 +78,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="Seventy molecules, four listeners">
               <P>
-                The molecules in this reference look unrelated to the point of chaos. A gut
-                peptide that times the stomach, a hormone that builds bone, a signal from fat
-                that reports how much of it there is, a pituitary burst that orders puberty —
-                nothing in the list seems to belong with anything else. But hormones do not act
-                by existing; they act by being <Em>heard</Em>, and the machinery that hears them
-                is not chaotic at all. Almost the entire catalog collapses into four ways a cell
-                can receive a peptide. Learn the four and the field reorganizes along lines the
-                molecule names hide.
+                Take two signals that reach the same cell. Insulin binds a receptor with a built-in kinase. GLP-1 binds a receptor that calls on a G protein. Follow the next step inside the membrane and you start to see how four receptor systems handle most of the peptides in the catalog.
               </P>
               <P>
                 The claim worth holding onto is stronger than &ldquo;there are four
@@ -244,12 +237,7 @@ export default function Article() {
                 rungs, and the receptor story only ever buys you the first.
               </P>
               <P>
-                So the four listeners are a map of the mechanism, not a verdict on the molecules.
-                The receptor class
-                tells you how a hormone will move, how it will break, and whether it can be
-                drugged — the whole grammar of how the catalog signals — while leaving the
-                question of benefit where it belongs, with the trials. Bullish on the science;
-                the science here is how a cell listens.
+                Follow the insulin signal across the membrane. The enzyme that adds phosphate groups sits on the inner face of the receptor itself.
               </P>
               <Bullets
                 items={[
@@ -277,12 +265,6 @@ export default function Article() {
                 <CrossLink href="/insights/why-good-hormones-make-bad-drugs" label="Why good hormones make bad drugs — the druggability failure modes" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on receptor signaling, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Receptor classifications are named to explain
-              mechanism; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -69,7 +69,7 @@ export default function Article() {
                 A good reference is exhaustive about identity. It will give you a
                 peptide&rsquo;s sequence, its receptor, the <Term slug="second-messenger">second messenger</Term> it trips, the
                 half-life the native form is stuck with and the trick an analog uses to
-                escape it. That is the field you can <Em>read</Em>. It is complete, it is
+                escape it. Those are the facts you <Em>read</Em> off the page. It is complete, it is
                 stable, and — this is the quiet part — it is the same today as it was last
                 quarter.
               </P>
@@ -228,13 +228,9 @@ export default function Article() {
               </P>
             </Section>
 
-            <Callout label="The real insight">
-              The highest-value fact on a reference page usually isn&rsquo;t another spec —
-              it&rsquo;s whether you can act on the ones already there. Identity is settled and
-              everywhere. <Em>Reachability</Em> is scarce, it moves, and publishing it as dated data,
-              with no seller attached, is how a reference stays useful at the exact moment a reader
-              has stopped reading and started deciding.
-            </Callout>
+            <Callout label="Check the date">
+                The sequence stays the same after an FDA decision. The date beside the entry tells you when the regulatory record was last checked.
+              </Callout>
 
             <div className="rounded-2xl border border-accent/25 bg-accent/[0.05] p-6 sm:p-7">
               <h3 className="font-display text-lg font-semibold">Research-use status, molecule by molecule</h3>
@@ -279,13 +275,6 @@ export default function Article() {
                 <CrossLink href="/catalog" label="Browse the full catalog" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on peptide availability. Not
-              medical advice and not an endorsement to obtain or use any compound — regulatory
-              status varies by jurisdiction and by whether a compound is handled as an approved
-              drug or a research reagent.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

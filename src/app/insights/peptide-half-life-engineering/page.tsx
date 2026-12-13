@@ -81,6 +81,7 @@ export default function Article() {
                 these molecules are far harder to manufacture than their sequences suggest.
               </P>
               <HalfLifeLadder />
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} /></p>
             </Section>
 
             <Section title="Two ways the body throws a peptide away">
@@ -265,9 +266,7 @@ export default function Article() {
                 <Link href="/insights/glp-1-in-a-pill" className={LINK}>the oral pill</Link>{" "}
                 and through{" "}
                 <Link href="/insights/is-there-a-glp-4" className={LINK}>every sideways move</Link>{" "}
-                this field has made instead of counting upward. The receptor was solved
-                years ago. Almost everything since has been a delivery problem wearing a
-                pharmacology costume.
+                this field has made instead of counting upward. A weekly injection and a daily tablet deliver semaglutide to the same receptor.
               </P>
             </Section>
 
@@ -282,15 +281,6 @@ export default function Article() {
                 <CrossLink href="/hormones/maridebart-cafraglutide" label="Maridebart cafraglutide — the monthly scaffold" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and pharmacokinetics, summarized and
-              simplified from the public record; half-life figures are approximate
-              population averages that vary by individual and by study. Nothing here is
-              dosing guidance or medical advice. Compounds are named to explain the
-              science.{" "}
-              <StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

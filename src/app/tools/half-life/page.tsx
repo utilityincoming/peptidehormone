@@ -84,9 +84,7 @@ export default async function HalfLifePage({
             <p className="mt-6 rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
               A simplified one-compartment model for understanding pharmacokinetic
               behavior. Real compounds have absorption phases, multi-compartment
-              distribution, and nonlinear clearance this does not capture. Educational
-              only — not medical advice, dosing guidance, or a recommendation to use
-              any substance.
+              distribution, and nonlinear clearance this does not capture.
             </p>
           </section>
 

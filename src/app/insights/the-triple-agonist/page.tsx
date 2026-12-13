@@ -148,6 +148,7 @@ export default function Article() {
                 metabolic system so their effects add up — a chord instead of a louder
                 single note.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide"]} /></p>
             </Section>
 
             <Section title="The glucagon paradox">
@@ -337,15 +338,7 @@ export default function Article() {
 
             <Section title="The bigger shift">
               <P>
-                Step back and the trajectory is clear. Peptide medicine began by{" "}
-                <Em>replacing</Em> a missing hormone, moved to{" "}
-                <Em>re-engineering</Em> a single signal for durability, and has now
-                arrived at <Em>composing</Em> several signals into one molecule. The
-                frontier is no longer a stronger agonist — it&rsquo;s the right
-                combination, in the right ratio, of the hormones the body already uses.
-                The instrument didn&rsquo;t get louder. It learned to play chords. Phase
-                3 says the chord can be played at scale. It does not yet say which note
-                did the work.
+                Look at the trial arms and you’ll find no group that received retatrutide with just one receptor switched off. Without that comparison, the weight change belongs to the whole molecule.
               </P>
             </Section>
 
@@ -368,16 +361,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case — what the phase 3 data support" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence,
-              summarized from public scientific literature and clinical-trial
-              disclosures and simplified in places. Not individualized medical advice
-              or a prescription. Where a dose or regimen appears it is reported from
-              its source as research literacy — so you can read the evidence yourself
-              — not an instruction to dose. Compounds are named to explain the science.{" "}
-              <StatusNote of={["retatrutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

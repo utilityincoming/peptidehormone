@@ -70,6 +70,7 @@ export default function Article() {
                 behave, and it quietly dismantles the idea that drug design is just a matter
                 of pushing harder.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["maridebart-cafraglutide", "tirzepatide"]} /></p>
             </Section>
 
             <Section title="What GIP normally does">
@@ -170,11 +171,7 @@ export default function Article() {
                 it is an open question the industry is probing from both ends at once — the
                 same spirit in which the{" "}
                 <Link href="/insights/the-triple-agonist" className={LINK}>triple agonist</Link>{" "}
-                found a use for glucagon, the hormone that raises blood sugar. The frontier
-                keeps making the same point in new costumes: a hormone&rsquo;s meaning
-                isn&rsquo;t fixed by its label. It depends on the dose, the duration, the
-                tissue, and the company it keeps — and the molecules that read that nuance
-                best are the ones redrawing the edge.
+                found a use for glucagon, the hormone that raises blood sugar. To isolate the contribution of GIP, a comparison would have to hold the GLP-1 signal steady.
               </P>
             </Section>
 
@@ -192,14 +189,6 @@ export default function Article() {
                 <CrossLink href="/insights/read-by-the-brain" label="Read by the brain — where the incretins act" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized
-              and simplified from the public record; the mechanisms behind GIP agonism versus
-              antagonism are an area of active, unsettled research. Not medical advice.
-              Compounds are named to explain the science.{" "}
-              <StatusNote of={["maridebart-cafraglutide", "tirzepatide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

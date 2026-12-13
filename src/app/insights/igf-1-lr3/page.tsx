@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Is there human clinical evidence for IGF-1 LR3?",
-    a: "There are no controlled human trials of IGF-1 LR3. The closest anchor is mecasermin (Increlex), FDA-approved recombinant human IGF-1 for severe primary IGF-1 deficiency — the same core molecule acting on the same receptor. Its label documents hypoglycemia, tonsillar/lymphoid hypertrophy, intracranial hypertension, systemic hypersensitivity, and a contraindication in active or suspected malignancy. That label is the best-characterized window we have into what sustained IGF-1R agonism does in humans.",
+    a: "There are no controlled human trials of IGF-1 LR3. The closest anchor is mecasermin (Increlex), FDA-approved recombinant human IGF-1 for severe primary IGF-1 deficiency — the same core molecule acting on the same receptor. Its label documents hypoglycemia, tonsillar/lymphoid hypertrophy, intracranial hypertension, systemic hypersensitivity, and a contraindication in active or suspected malignancy. That label is the clearest published account of what sustained IGF-1R agonism does in humans.",
   },
   {
     q: "What dose of IGF-1 LR3 do people use?",
@@ -218,7 +218,7 @@ export default function Article() {
                 primary IGF-1 deficiency. It has a real label, real trials, and a
                 documented adverse-event profile. LR3 is a modified analog of the same
                 core molecule acting on the same receptor, so mecasermin&rsquo;s label is
-                the best-characterized window we have into what sustained IGF-1R agonism
+                the best-characterized window into what sustained IGF-1R agonism
                 does in humans (
                 <a href={REF.increlex} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Increlex prescribing information
@@ -346,7 +346,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The bottom line">
+            <Section title="What the human data cover">
               <P>
                 IGF-1 LR3 is a well-defined molecule with a poorly-defined human profile.
                 What&rsquo;s solid is the biochemistry: an 83-residue, ~9,100 Da IGF-1
@@ -396,15 +396,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-gene-the-parents-fight-over" label="The gene the parents fight over — IGF-2 imprinting" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference for research and laboratory contexts only. Not medical
-              advice, and not a recommendation to use IGF-1 LR3 or any IGF-1 analog. IGF-1
-              and its analogs are not approved for performance or body-composition use and
-              are prohibited in sport at all times under WADA S2. Specific compounds,
-              trials, and labels are named to explain the science &ndash; verify any claim
-              against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

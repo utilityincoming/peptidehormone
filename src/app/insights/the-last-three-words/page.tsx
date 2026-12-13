@@ -165,9 +165,7 @@ export default function Article() {
 
             <Section title="What the evidence will and won&rsquo;t support">
               <P>
-                The biology is a pleasure to follow, which is exactly where the site&rsquo;s creed
-                &mdash; bullish on the science, sceptical on the page &mdash; has to earn its
-                keep. The anti-inflammatory effect is real, and tellingly it turns up in models
+                The anti-inflammatory effect is real, and tellingly it turns up in models
                 that share nothing but the mechanism.
               </P>
               <Bullets
@@ -189,14 +187,7 @@ export default function Article() {
                 true.
               </P>
               <P>
-                &alpha;-MSH has now been taken apart in two opposite directions, and the contrast
-                is the lesson. Bremelanotide &mdash;{" "}
-                <Link href="/hormones/pt-141" className={LINK}>PT-141</Link> &mdash; sharpened the
-                receptor message until it hit a single receptor&rsquo;s job, and won an approval
-                for desire. KPV threw the receptor message away and kept the one effect that never
-                needed a receptor at all. Two ways to get a single, usable meaning out of a
-                molecule that said too much: focus the sentence, or keep only its last three
-                words.
+                Compare KPV with bremelanotide (<Link href="/hormones/pt-141" className={LINK}>PT-141</Link>). The receptor signal behind the approved drug comes from the middle of α-MSH. KPV starts at residue 11, two places beyond that region.
               </P>
             </Section>
 
@@ -214,14 +205,6 @@ export default function Article() {
                 <CrossLink href="/insights/keep-one-clause" label="Keep one clause — the fragment design playbook" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific literature and
-              simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. KPV is an unapproved research peptide; the anti-inflammatory
-              findings described here are preclinical &mdash; cell and animal models &mdash; and
-              have not been confirmed in controlled human trials. Verify any claim against the
-              linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

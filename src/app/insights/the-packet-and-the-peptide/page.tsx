@@ -80,7 +80,8 @@ export default function Article() {
                 of a two-day meeting on{" "}
                 <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>, the
                 pineal tetrapeptide Ala-Glu-Asp-Gly. The committee recommended adding the
-                non-salt form to the 503A bulk-substances list, 7–4 with one abstention. FDA
+                non-salt form to the 503A bulk-substances list, 7–4 with one abstention, according to the webcast tally recorded by{" "}
+                <a href={REF.meeting} className={LINK}>McDermott Will &amp; Emery</a>. FDA
                 review staff had recommended against it. Accounts of the day, including{" "}
                 <a href="https://americanpeptide.co/blogs/blog/epitalon-nomination-did-not-capture-full-record" target="_blank" rel="nofollow noopener noreferrer" className={LINK}>
                   a widely circulated meeting report
@@ -106,6 +107,7 @@ export default function Article() {
                 </Link>
                 .
               </Callout>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["epitalon"]} /></p>
             </Section>
 
             <Section title="What the packet actually put in front of FDA">
@@ -294,19 +296,6 @@ export default function Article() {
                 <CrossLink href="/insights/what-you-can-actually-get" label="What you can actually get — vote versus status" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on a public advisory-committee meeting and the
-              evidence discussed in it, summarized from the meeting record as reported and
-              from the scientific literature, and simplified in places. Not legal advice,
-              not individualized medical advice, and not a prescription. <StatusNote of={["epitalon"]} />{" "}
-              A committee recommendation is not a change in regulatory status. The vote
-              tally is taken from the 23–24 July 2026 webcast as recorded by{" "}
-              <a href={REF.meeting} className={LINK}>McDermott Will &amp; Emery</a>.
-              Meeting details of FDA’s briefing and public comment follow contemporaneous
-              accounts of that session; verify them against the official transcript when
-              you need a quotation.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

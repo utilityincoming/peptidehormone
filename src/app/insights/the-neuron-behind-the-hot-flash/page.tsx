@@ -313,12 +313,7 @@ export default function Article() {
                 remove one.
               </P>
               <P>
-                The pattern is the mirror of what usually happens here. Most stories in
-                this catalog are about supplying a peptide: making it last, getting it
-                in, engineering its half-life. This one is about silencing one, and for
-                that job a pill that sits in the receptor is the better tool. The
-                peptides did the scientific work. They marked the cell, the circuit and
-                the receptor. The drug that resulted contains none of them.
+                You’ll find neurokinin B on the circuit diagram. Fezolinetant blocks its receptor. There is no kisspeptin in the tablet.
               </P>
               <Bullets
                 items={[
@@ -345,13 +340,6 @@ export default function Article() {
                 <CrossLink href="/families/reproductive-gonadal" label="The reproductive & gonadal family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

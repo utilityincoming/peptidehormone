@@ -98,8 +98,7 @@ export default function Article() {
                 thyroid. Same architecture, different glands. And the architecture itself —
                 a chain that amplifies on the way down and reports back on the way up — is
                 the thing worth understanding, because it explains both how the body governs
-                these hormones and how doctors read them. Bullish on the science, plainly
-                told.
+                these hormones and how doctors read them.
               </P>
             </Section>
 
@@ -207,18 +206,9 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="The architecture, complete">
+            <Section title="Four signals from the hypothalamus">
               <P>
-                Set the four hypothalamic releasing hormones side by side — GnRH for
-                reproduction, GHRH for growth, CRH for stress, TRH for the thyroid — and the
-                hypothalamus turns out to command the body with a small vocabulary of short
-                peptides, each addressing one axis through the same three-tier chain. Two of
-                those axes run on rhythm, as the{" "}
-                <Link href="/insights/the-pulse-is-the-message" className={LINK}>pulse</Link>{" "}
-                stories showed; all four run on the cascade-and-feedback architecture this one
-                does. Potency without size, control by chain of command, and diagnosis by
-                provocation — the design that lets a few molecules at the top of the brain set
-                the tone of the whole slow body.
+                Watch what happens after a <Link href="/insights/the-pulse-is-the-message" className={LINK}>pulse</Link> of CRH. The pituitary releases ACTH, the adrenal cortex releases cortisol, and cortisol turns down the next signal at both glands.
               </P>
               <Bullets
                 items={[
@@ -247,13 +237,6 @@ export default function Article() {
                 <CrossLink href="/families/neuropeptides" label="The neuropeptides family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and tests are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

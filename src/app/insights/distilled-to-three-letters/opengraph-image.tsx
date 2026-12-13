@@ -14,7 +14,7 @@ export default async function Image() {
       eyebrow: "Insight · mechanism",
       title: insight.title,
       subtitle:
-        "A whole cartilage extract reduced to one tripeptide — Ala-Glu-Asp — and the boldest claim in peptide science: that it tunes chondrocyte genes. Bullish on the science, sceptical on the page.",
+        "A whole cartilage extract reduced to one tripeptide — Ala-Glu-Asp — and the developers’ hypothesis: that it tunes chondrocyte genes.",
       accent: "#2C5F86",
     }),
     { ...size, fonts: await ogFonts() },

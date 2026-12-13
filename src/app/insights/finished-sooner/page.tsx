@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "Is cagrilintide approved?",
-    a: "No. Cagrilintide is investigational, alone and as the cagrilintide half of CagriSema. Novo Nordisk submitted the combination to the FDA in December 2025; no decision had been announced when this page was reviewed. The only amylin drug with a U.S. label is pramlintide (Symlin, 2005), a mealtime injection used with insulin. There is no patient leaflet that tells a prospective user what a week of cagrilintide is supposed to feel like. This page is that missing orientation, from the public trial record. It is not a dosing guide and not medical advice.",
+    a: "No. Cagrilintide is investigational, alone and as the cagrilintide half of CagriSema. Novo Nordisk submitted the combination to the FDA in December 2025; no decision had been announced when this page was reviewed. The only amylin drug with a U.S. label is pramlintide (Symlin, 2005), a mealtime injection used with insulin. There is no patient leaflet that tells a prospective user what a week of cagrilintide is supposed to feel like.",
   },
 ];
 
@@ -75,7 +75,7 @@ export default function Article() {
                 The nickname is short, the reputation is that it is “strong,” and the number
                 attached to it is usually the one from the combination trial. That packaging
                 is why it has not traveled the way semaglutide did. A drug becomes ordinary
-                when a lot of people can stay on it and still recognize their week. Cagrilintide
+                when enough people stay on it and still recognize their week. Cagrilintide
                 is ordinary in neither sense: it is investigational, and the experience it
                 produces is a poor match for the GLP-1 story people use to explain it.
               </P>
@@ -95,6 +95,7 @@ export default function Article() {
                 sentence. It is a second satiety system. More brake is not the same feeling
                 as a stronger version of the first brake.
               </Callout>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["cagrilintide", "cagrisema", "pramlintide", "semaglutide"]} /></p>
             </Section>
 
             <Section title="Two kinds of less hungry">
@@ -312,15 +313,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-numbers-one-trial" label="Why one trial reports two percentages" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and published trial results, summarized from
-              the public record. Doses appear only as the doses those trials studied, so the
-              monotherapy result is not confused with the combination. Not a dosing guide,
-              not medical advice, and not an endorsement of any use. Someone who cannot keep
-              fluids down, or who is using insulin or a GLP-1 and becomes acutely ill, needs
-              a clinician. <StatusNote of={["cagrilintide", "cagrisema", "pramlintide", "semaglutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

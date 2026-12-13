@@ -298,9 +298,7 @@ export default function Article() {
                 of these compounds is without pharmacological risks — the ghrelin
                 mimetics can raise appetite, blood sugar, and fluid retention, exactly
                 as a hunger hormone acting through its own receptor would predict.
-                Every one of them is banned in sport by WADA. Bullish on the biology,
-                which is excellent; sceptical on the page, which keeps promising the
-                outcome and delivering the marker.
+                Every one of them is banned in sport by WADA. If you see a rise in IGF-1, look for a separate measurement of strength.
               </P>
               <Bullets
                 items={[
@@ -342,13 +340,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-found-after-its-drug" label="The hormone found after its drug — ghrelin as the hunger signal" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

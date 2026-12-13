@@ -153,23 +153,10 @@ export default function Article() {
 
             <Section title="From anecdote to evidence — and that's the win">
               <P>
-                None of this is an argument that the early adopters were right about
-                everything, or that forum experience substitutes for a trial. It is the
-                opposite, and better: the exciting arc is <Em>anecdote maturing into
-                evidence</Em>. The directional hunches that the community surfaced are
-                being run through real pharmacology, real safety work, and real trials —
-                which is how you keep the signal, drop the noise, and make the whole thing
-                safer and more effective than the first generation ever was.
+                A forum post records what one person noticed. To test the same observation in a trial, researchers first have to decide what to measure and when.
               </P>
-              <Callout label="The through-line">
-                The best-ROI idea the early adopters had — foundation first, then layer
-                deliberately — turns out to be exactly right, and it is finally getting
-                the rigor it deserves. That is the optimistic center of this whole field:
-                a motivated community pointed at the right targets, and the science is now
-                catching up and doing it properly. This{" "}
-                <Link href="/catalog" className={LINK}>catalog</Link> exists to hold both
-                at once — the history that got us here, and the evidence grade that tells
-                you where each compound actually stands today.
+              <Callout label="Check the comparison group">
+                Take a claim from a forum to the <Link href="/catalog" className={LINK}>catalog</Link>. Open the cited trial and look for what happened to people who received the comparator.
               </Callout>
             </Section>
 
@@ -185,13 +172,6 @@ export default function Article() {
                 <CrossLink href="/catalog" label="See the evidence-graded catalog" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              An editorial history, summarized and simplified from the public record. Not
-              medical advice or a recommendation to use any compound or hormone; hormonal
-              optimization belongs with a qualified clinician and appropriate monitoring.
-              Compounds and categories are named to tell the story, not to endorse them.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

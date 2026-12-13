@@ -227,11 +227,7 @@ export default function Article() {
                 wearing a different accessory and treating a different disease.
               </P>
               <P>
-                So the useful question isn&rsquo;t &ldquo;did calcitonin work?&rdquo; — it&rsquo;s
-                which calcitonin you mean: the faded osteoporosis drug, the enduring cancer
-                blood test, or the receptor now doing its most consequential work inside the
-                amylin agonists. Same hormone, three very different verdicts. The receptor
-                outlived the drug.
+                In a blood sample, calcitonin still helps track medullary thyroid cancer. In a cell membrane, its receptor takes on a second job when a partner protein joins it and amylin binds.
               </P>
             </Section>
 
@@ -260,15 +256,6 @@ export default function Article() {
                 <CrossLink href="/families/calcium-bone" label="The calcium & bone family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, regulatory history and the state of the
-              evidence, summarized and simplified from the public record. Not individualized
-              medical advice or a prescription. Regulatory status varies by jurisdiction; the
-              2012 restriction described here is the European Medicines Agency&rsquo;s. Compounds
-              are named to explain the science, not to endorse use — verify any claim against the
-              linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

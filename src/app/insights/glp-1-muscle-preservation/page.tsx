@@ -91,7 +91,7 @@ export default function Article() {
                   Neeland et&nbsp;al., 2024, review
                 </a>
                 ). Read that not as a warning but as an opening: it turns body
-                composition into the next thing we get to <Em>engineer</Em>.
+                composition into something drug designers aim to <Em>engineer</Em>.
               </P>
               <Callout label="Why this is the fun part">
                 Muscle is metabolic gold. It is the body&rsquo;s largest site of glucose
@@ -222,11 +222,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                It&rsquo;s a beautiful example of this site&rsquo;s whole premise: an
-                elegant, real mechanism — the TGF-&beta; brake — meeting a great problem
-                at exactly the right moment. The biology is understood, the early human
-                data is strong, and the trajectory points somewhere genuinely good:
-                weight loss that spares, and sometimes builds, the muscle underneath.
+                When the next trial reports lean mass preserved on a DXA scan, look for the timed walk or the grip test. A scanner never asks anyone to climb a stair.
               </P>
             </Section>
 
@@ -247,13 +243,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-famine-without-the-slowdown" label="The famine without the slowdown — semaglutide and ageing" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -75,24 +75,15 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="Bullish on the science, sceptical on the page">
+            <Section title="Two measurements in one trial">
               <P>
-                Every deep-dive on this site ends the same way: <Em>bullish on the science,
-                sceptical on the page.</Em> It is not a hedge. It is a claim that two things
-                people routinely merge are actually separate and graded on different evidence.
-                &ldquo;The science&rdquo; is the mechanism — the receptor, the pathway, the
-                plausible chain of cause and effect. &ldquo;The page&rdquo; is the benefit —
-                the thing the molecule is sold to do in an actual person. A compound can have
-                landmark-grade science and an empty page, and most of the peptide world lives
-                in exactly that gap.
+                Ask what changed in the MK-677 trial. If you read the body composition table,
+                the answer is lean mass. If you read the strength tests, there was no improvement.
               </P>
               <P>
-                This piece is the map of the gap: the ladder the whole reference grades
-                against, told as an argument rather than a{" "}
-                <Link href="/methodology" className={LINK}>standard</Link>. Learn to read the
-                rung a claim actually sits on and the field reorganizes itself — the genuinely
-                proven separates from the merely promising, and the sentence &ldquo;it
-                works&rdquo; splits into the several very different things it can mean.
+                We <Link href="/methodology" className={LINK}>grade each claim separately</Link>.
+                A binding assay answers a question about a receptor. It leaves the patient’s
+                experience unmeasured.
               </P>
             </Section>
 
@@ -233,8 +224,7 @@ export default function Article() {
 
             <Section title="Why the low rungs are still worth telling">
               <P>
-                None of this is a counsel of dismissal, and that is the half that keeps the
-                site bullish. Mechanism, cell data, animal efficacy — these are real science,
+                Mechanism, cell data, animal efficacy — these are real science,
                 frequently beautiful, and they are where discovery actually happens. A molecule
                 sitting on a low rung is not a fraud; it is the frontier working as it should,
                 a candidate that has earned attention and not yet earned a verdict. The sin is
@@ -253,18 +243,11 @@ export default function Article() {
 
             <Section title="Reading the rung">
               <P>
-                Almost every confusing peptide claim resolves into a question about rungs. The
-                molecule with a brilliant mechanism and no human data; the trial whose marker
-                soared while its outcome sat still; the breakthrough nobody outside one lab has
-                reproduced; the phase 3 that has started but not finished — each is a low rung
-                wearing a high rung&rsquo;s clothes. There is one question that cuts through all
-                of them, and it is worth carrying to every page on this site and every claim
-                off it: <Em>what is the best evidence, and which rung is it on?</Em> Answer that
-                honestly and the rest follows.
+                Open the MK-677 paper at the strength tests. Now go back to the lean mass table. Both sets of numbers came from the same people.
               </P>
               <Bullets
                 items={[
-                  ["Science and benefit are graded separately", "'Bullish on the science, sceptical on the page' means the mechanism can be real while the proof of benefit is absent — different claims, different evidence."],
+                  ["Science and benefit are graded separately", "A mechanism can be real while the proof of benefit is absent — different claims, different evidence."],
                   ["Evidence comes in rungs", "Plausible mechanism → cell data → animal efficacy → human surrogate markers → controlled human outcome → independent replication. Each rung up is rarer and more predictive; confidence should track the highest real rung."],
                   ["The surrogate trap", "A marker can move while the outcome doesn't follow or worsens — CAST (arrhythmia suppression, more deaths); MK-677 (IGF-1 and lean mass up, strength flat). A moving marker is a promissory note."],
                   ["The cross-trial and replication traps", "You can't rank numbers across separate trials (amycretin), and a result no independent lab has reproduced is unaudited, not proven (epitalon). Enrolled is not reported."],
@@ -291,12 +274,6 @@ export default function Article() {
                 <CrossLink href="/insights/why-good-hormones-make-bad-drugs" label="Why good hormones make bad drugs — the druggability failure modes" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how clinical evidence is weighed, summarized from public
-              scientific literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Specific trials are named to
-              explain the standard; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

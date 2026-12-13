@@ -229,14 +229,6 @@ export default function Article() {
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose — four kinds of milligram" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how to read pharmacokinetic claims in peptide marketing,
-              drawn from public literature. Not a dosing schedule, a stack, or medical advice.
-              Half-lives are cited from the papers named above; a catalog&rsquo;s morning or
-              bedtime label is described as a claim, not endorsed. Verify the numbers against
-              the linked sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

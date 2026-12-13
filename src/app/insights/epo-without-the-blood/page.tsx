@@ -134,7 +134,7 @@ export default function Article() {
                 thickens the blood and carries real cardiovascular risk, which is precisely why
                 EPO is dangerous as a doping agent and carefully dosed as an anemia drug. A
                 protective signal that leaves hematocrit untouched removes that liability.
-                ARA-290 is a clean demonstration of a move this site keeps meeting — take a
+                ARA-290 is an example of a recurring design — take a
                 hormone that does several things and keep only the clause you want, as{" "}
                 <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link> does with
                 α-MSH&rsquo;s anti-inflammatory clause.
@@ -215,13 +215,6 @@ export default function Article() {
                 <CrossLink href="/methodology" label="How this site grades evidence" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

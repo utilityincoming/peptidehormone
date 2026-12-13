@@ -124,6 +124,7 @@ export default function Article() {
                 otherwise. Where the bull case rests on sponsor topline or cross-trial
                 inference, it says so.
               </Callout>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide"]} /></p>
             </Section>
 
             <Section title="Pillar one: the ceiling moved">
@@ -320,10 +321,7 @@ export default function Article() {
                 weight.
               </P>
               <Callout label="The page vs the science">
-                The science is strong: published, replicated, five-for-five in phase 3.
-                The page — gray-market vials, nickname-driven search, an unapproved
-                molecule sold as a generation — is where the risk lives. Bullish on the
-                science, sceptical on the page. That is the whole case in one line.
+                The trial record names retatrutide. The nickname “GLP-3” on a vial tells you nothing about its contents.
               </Callout>
             </Section>
 
@@ -389,16 +387,6 @@ export default function Article() {
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence,
-              summarized from public scientific literature and clinical-trial
-              disclosures and simplified in places. Not individualized medical advice
-              or a prescription. Where a dose or regimen appears it is reported from
-              its source as research literacy — so you can read the evidence yourself
-              — not an instruction to dose. Compounds are named to explain the science.{" "}
-              <StatusNote of={["retatrutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

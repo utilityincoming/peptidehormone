@@ -186,14 +186,7 @@ export default function Article() {
 
             <Section title="Telling them apart">
               <P>
-                That is the whole job, for a reader in 2026: separating the molecule
-                from the marketing. It is why every entry in this{" "}
-                <Link href="/catalog" className={LINK}>catalog</Link> carries an honest
-                evidence badge — <Em>Established</Em> for the insulin-grade science,{" "}
-                <Em>Preclinical</Em> or <Em>Limited</Em> for the compounds whose claims
-                outrun their data — and why the biology comes before the benefits. The
-                history is genuinely miraculous. The trick is not to let the hype borrow
-                its credibility.
+                Open the <Link href="/catalog" className={LINK}>catalog</Link> and compare the evidence grade beside insulin with the one beside a peptide tested only in mice. The date that matters for the second molecule is the date of its own human trial.
               </P>
             </Section>
 
@@ -209,12 +202,6 @@ export default function Article() {
                 <CrossLink href="/insights/insulins-forgotten-twin" label="Insulin’s forgotten twin: amylin" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              An editorial history, summarized and simplified from the public record.
-              Not medical advice or a recommendation to use any compound. Specific
-              drugs and brands are named to tell the story, not to endorse them.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

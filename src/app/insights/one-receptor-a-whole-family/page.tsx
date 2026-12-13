@@ -123,8 +123,7 @@ export default function Article() {
                 rejuvenation claim did not collapse because the biology was fantastical -
                 it stalled because the measurement could not tell two near-twins apart. The
                 field&rsquo;s fix was not louder claims but a mass-spec method precise
-                enough to resolve them. That is the whole creed of this site: bullish on
-                the mechanism, sceptical on the readout until it is clean (
+                enough to resolve them. (
                 <a href={REF.rejuv} target="_blank" rel="noopener noreferrer" className={LINK}>
                   GDF-11 in aging, review
                 </a>
@@ -154,9 +153,7 @@ export default function Article() {
                 <a href={REF.bimagrumab} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lach-Trifilieff et&nbsp;al., MCB
                 </a>
-                ). And the reason there is a dial to turn at all is the fact this whole
-                piece turns on: the muscle brake was never one molecule. It was always a
-                family sharing a door.
+                ). Block the shared receptor and activin loses a route into the cell along with myostatin.
               </P>
             </Section>
 
@@ -174,13 +171,6 @@ export default function Article() {
                 <CrossLink href="/insights/bigger-not-stronger" label="Bigger, but not stronger — the myostatin endpoint" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -67,7 +67,7 @@ export function siteLd(): Node {
       name: "Peptide Hormone",
       url: SITE_URL,
       description:
-        "An independent, research-grade reference on the peptide hormone system. Educational only — not medical advice.",
+        "A reference on peptide hormones with sources and evidence grades.",
       logo: { "@type": "ImageObject", url: LOGO },
       image: `${SITE_URL}/opengraph-image`,
     },
@@ -473,7 +473,7 @@ export function methodologyLd(): Node {
     name: "Methodology & standards",
     crumb: "Methodology",
     description:
-      "How Peptide Hormone sources its references, grades evidence, classifies molecules, and bounds its scope — the standard behind an independent, research-grade reference.",
+      "How Peptide Hormone checks sources, grades evidence, classifies molecules and publishes corrections.",
   });
 }
 

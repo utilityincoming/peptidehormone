@@ -100,6 +100,11 @@ export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
         </nav>
       </Container>
       <Container className="border-t border-ink/[0.06] py-6 text-xs">
+        <p data-reference-note className="mb-4 max-w-3xl leading-5 text-secondary">
+          Reference material on mechanism, summarized from public literature and trial disclosures.
+          Not medical advice, and not a prescription. Doses appear as reported by their source.
+          Verify any claim against the linked record.
+        </p>
         <p className="text-muted">© {process.env.BUILD_YEAR} Peptide Hormone</p>
       </Container>
     </footer>

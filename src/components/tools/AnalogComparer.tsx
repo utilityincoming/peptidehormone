@@ -166,8 +166,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
       <p className="text-xs leading-5 text-ink/40">
         Half-life bars are on a logarithmic scale across the molecules shown, so a
         minutes-long native peptide and a once-weekly analog stay legible together.
-        Reference values for the native or representative form — educational only,
-        not medical or dosing advice.
+        Reference values for the native or representative form.
       </p>
     </div>
   );

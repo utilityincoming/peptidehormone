@@ -58,8 +58,7 @@ export default function Article() {
             <Section title="A pattern that keeps repeating">
               <P>
                 Read enough of these deep-dives and the same shape appears in every family. A
-                hormone with a <Em>vivid, unmistakable</Em> physiological effect — the kind you
-                can feel or measure in minutes — turns out to be nearly impossible to turn into a
+                hormone with a <Em>vivid, unmistakable</Em> physiological effect — the kind you feel or measure in minutes — turns out to be nearly impossible to turn into a
                 drug.{" "}
                 <Link href="/insights/the-brake-and-the-alarm" className={LINK}>Cholecystokinin</Link>{" "}
                 ends your meal, yet a CCK agonist in trials produced no weight loss (
@@ -175,15 +174,10 @@ export default function Article() {
                 on the strength of the story alone — the{" "}
                 <Link href="/insights/the-first-word" className={LINK}>secretin-for-autism</Link>{" "}
                 episode, dismantled by trial after trial. The first case is a mechanism waiting for
-                the right disease; the second is a mechanism mistaken for a result. Telling them
-                apart is the whole job.
+                the right disease; the second is a mechanism mistaken for a result.
               </P>
-              <Callout label="The through-line">
-                Physiology is not a bank of knobs you can turn up. It compensates, it desensitizes,
-                it guards a floor more fiercely than a ceiling, and it answers only where there is a
-                real gap to fill. A clear mechanism is the <Em>start</Em> of a drug programme, not
-                the end of one — which is why this reference stays bullish on the biology and
-                careful about the pill. Vivid biology, uncooperative pharmacology.
+              <Callout label="A meal and a trial">
+                In Jordan’s 2008 trial, a CCK agonist failed to produce lasting weight loss. The signal that ends lunch had to hold up over months.
               </Callout>
             </Section>
 
@@ -200,13 +194,6 @@ export default function Article() {
                 <CrossLink href="/insights/four-ways-to-hear-a-hormone" label="Four ways to hear a hormone — the receptor classes" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational synthesis of themes drawn from the linked deep-dives, summarized from the
-              public record. Not individualized medical advice. Each example&rsquo;s primary
-              citations live in its own article; the named trials are linked above. Verify any
-              claim against those sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

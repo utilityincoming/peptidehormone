@@ -52,7 +52,7 @@ export default function Article() {
               <P>
                 When skin repairs a wound, fibroblasts produce collagen and help reshape the scaffold around them.
                 One way to study that second job is to measure enzymes that break down parts of the scaffold.
-                A higher enzyme reading can mean more turnover even when the amount of collagen stays the same.
+                An increase in turnover alone tells you little about how much collagen remains.
               </P>
               <P>
                 In a <a className={LINK} href={REF.mmp2}>fibroblast culture experiment</a>, Siméon and colleagues

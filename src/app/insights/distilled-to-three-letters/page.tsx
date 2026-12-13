@@ -162,9 +162,7 @@ export default function Article() {
 
             <Section title="What the evidence will and won&rsquo;t support">
               <P>
-                The mechanism is a pleasure to follow, which is exactly where the
-                site&rsquo;s creed &mdash; bullish on the science, sceptical on the page
-                &mdash; has to earn its keep. Cartalax is sold and studied as an oral
+                Cartalax is sold and studied as an oral
                 capsule, and the human data behind it is thinner than the confident
                 marketing implies.
               </P>
@@ -176,20 +174,13 @@ export default function Article() {
                 ]}
               />
               <P>
-                So both halves of the honest sentence are true at once. Cartalax sits on a
-                mechanistic idea that is one of the most interesting in the field &mdash;
-                distil a tissue to a tripeptide, and have that tripeptide tune the genes of
-                the cells that build the tissue &mdash; and on a human evidence base that is
-                open-label, subjective, and effectively single-source. The elegance is real;
-                the proof, for now, is not. Treat the arresting mechanism as a reason to
-                watch the independent literature, not as a result that has already come in.
+                Look for blinding in the knee study. The patients knew they were receiving Cartalax alongside conventional treatment. That matters when the outcome you’re reading is a pain score.
               </P>
               <Callout label="One small tell">
                 The source lecture even expands the sequence inconsistently &mdash; writing
                 &ldquo;Alanine&ndash;Glutamine&ndash;Asparagine&rdquo; where the accepted
                 reading of A&ndash;E&ndash;D is Alanine&ndash;Glutamic acid&ndash;Aspartic
-                acid. A translation slip, not a scandal &mdash; but a reminder to verify
-                even the primary claims against more than one source.
+                acid. Check the middle letter. E stands for glutamic acid. Glutamine takes Q.
               </Callout>
             </Section>
 
@@ -204,15 +195,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — how far you can shrink a peptide and keep a function" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Cartalax (AED) is an unapproved research
-              peptide sold abroad as a supplement; the cartilage and bone findings described
-              here are largely preclinical and single-source, and the human results are
-              open-label and use subjective endpoints. Verify any claim against the linked
-              primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

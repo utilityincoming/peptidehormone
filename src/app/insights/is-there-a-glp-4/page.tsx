@@ -67,6 +67,7 @@ export default function Article() {
                 progress means a higher number is exactly the intuition the field is leaving
                 behind.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["cagrilintide", "amycretin", "maridebart-cafraglutide", "retatrutide", "orforglipron"]} /></p>
             </Section>
 
             <Section title="The number that was never a version">
@@ -231,14 +232,7 @@ export default function Article() {
                 honest evidence badges rather than settled ones.
               </P>
               <P>
-                But the shape of the future is already clear, and it isn&rsquo;t a number.
-                The instrument that learned to play{" "}
-                <Link href="/insights/the-triple-agonist" className={LINK}>chords</Link>{" "}
-                isn&rsquo;t about to play a higher note — it&rsquo;s growing new strings,
-                learning to bend them the other way, and finding out it can be played
-                without the needle. That&rsquo;s a richer frontier than GLP-4 ever
-                promised. The best part of this field is that the interesting direction
-                turned out to be sideways.
+                The next change to those receptor <Link href="/insights/the-triple-agonist" className={LINK}>chords</Link> is already in trials. Tirzepatide activates the GIP receptor. Maridebart cafraglutide blocks it.
               </P>
             </Section>
 
@@ -254,14 +248,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-gip-paradox" label="The GIP paradox: agonist and antagonist, same result" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized
-              and simplified from the public record. Not medical advice. Compounds and
-              investigational candidates are named to explain the science, not to endorse
-              any use.{" "}
-              <StatusNote of={["cagrilintide", "amycretin", "maridebart-cafraglutide", "retatrutide", "orforglipron"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>
