@@ -40,11 +40,11 @@ export function ComparisonScroll({ label, className, children, disabled = false 
   if (children == null) return <p data-scroll-empty>Choose comparison records to see the table.</p>;
   return <>
     <span className="sr-only" id={hint}>Use Left and Right to scroll across columns, or Home and End to reach either edge.</span>
-    <div data-comparison-scroll role="region" aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
+    <div data-comparison-scroll role="region" data-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
       {children}
     </div>
     <span className="sr-only" role="status">{position}</span>
   </>;
 }
 
-ComparisonScroll.states = { ...controlStates("[data-comparison-scroll]", "[data-scroll-empty]"), disabled: "[data-comparison-scroll][aria-disabled=true]" };
+ComparisonScroll.states = { ...controlStates("[data-comparison-scroll]", "[data-scroll-empty]"), disabled: "[data-comparison-scroll][data-disabled=true]" };

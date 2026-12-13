@@ -84,6 +84,8 @@ export default function CheckoutForm() {
               if (result?.type === "success") {
                 setError(null);
                 setPaid(true);
+                // A full page load after payment, so the success page renders fresh from the server.
+                // eslint-disable-next-line @next/next/no-location-assign-relative-destination
                 window.location.assign("/research/pass/success");
               } else if (result?.error?.message) {
                 setError(result.error.message);
