@@ -52,7 +52,7 @@ else ok("Research provider configured");
 // ── Metering ──
 console.log("\nMetering (Research Pass)");
 if (!has("PASS_SECRET")) {
-  warn("PASS_SECRET unset — metering is OFF; no quota, no 402, no upgrade panel, webhook cannot mint codes");
+  warn("PASS_SECRET unset — agent sessions and code issuance are unavailable");
 } else {
   void (env.PASS_SECRET.length < 16 ? warn(`PASS_SECRET is short (${env.PASS_SECRET.length} chars) — use 32+ random chars`) : ok(`PASS_SECRET ${mask(env.PASS_SECRET)}`));
   const fd = env.PASS_FREE_DAILY;
@@ -115,7 +115,9 @@ else {
 
 // ── KV ──
 console.log("\nSingle-use codes (KV)");
-const kvUrl = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL, kvTok = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+const useVercel = has("KV_REST_API_URL") && has("KV_REST_API_TOKEN");
+const kvUrl = (useVercel ? env.KV_REST_API_URL : env.UPSTASH_REDIS_REST_URL)?.trim();
+const kvTok = (useVercel ? env.KV_REST_API_TOKEN : env.UPSTASH_REDIS_REST_TOKEN)?.trim();
 if (!kvUrl) bad("KV_REST_API_URL or UPSTASH_REDIS_REST_URL missing");
 if (!kvTok) bad("KV_REST_API_TOKEN or UPSTASH_REDIS_REST_TOKEN missing");
 if (!kvUrl || !kvTok) bad("KV required for checkout");
@@ -123,8 +125,8 @@ else {
   try {
     const r = await fetch(kvUrl, { method: "POST", headers: { Authorization: `Bearer ${kvTok}`, "Content-Type": "application/json" }, body: JSON.stringify(["PING"]) });
     const j = await r.json();
-    void (r.ok && j.result === "PONG" ? ok(`KV reachable at ${new URL(kvUrl).host}`) : bad(`KV responded ${r.status}: ${JSON.stringify(j).slice(0, 120)}`));
-  } catch (e) { bad(`KV unreachable: ${e.message}`); }
+    void (r.ok && j.result === "PONG" ? ok(`KV reachable at ${new URL(kvUrl).host}`) : bad(`KV check failed (HTTP ${r.status})`));
+  } catch { bad("KV unreachable"); }
 }
 
 console.log(`\n${process.exitCode ? "Fix the ✖ items above, then restart the dev server (env changes need a restart)." : "No blocking problems found. Restart the dev server if you just changed .env.local."}\n`);

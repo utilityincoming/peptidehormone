@@ -1,5 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test.beforeEach(async ({page}) => {
+  await page.route("**/api/pass", route => route.fulfill({ json: {
+    enabled: true, token: "fixture", remaining: 5, limit: 5, pass: false, checkoutUrl: null
+  }}));
+});
+
 const url = "https://pubmed.ncbi.nlm.nih.gov/123/";
 const agent = (page: Page) => page.locator("[data-agent-state]");
 async function ask(page: Page, question: string) {
@@ -8,6 +14,7 @@ async function ask(page: Page, question: string) {
 }
 
 test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local history", async ({ page }, info) => {
+  await page.clock.install();
   const answers = [
     { grounding: "empty", content: "No matching record was retrieved.", searches: [{ source: "PubMed", query: "fixture", outcome: "empty" }] },
     { grounding: "records", content: `See [the record](${url}).`, citesRecord: true, citations: [{ url, tier: "clinical", resolved: true }], weakest: "clinical" },
@@ -31,10 +38,12 @@ test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local h
     }
   }
   await page.setViewportSize(info.project.use.viewport!);
+  await page.clock.fastForward(21000);
   await ask(page, "Find a clinical study");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "complete");
   await expect(page.getByText("Weakest cited source tier · Clinical")).toBeVisible();
   await expect(agent(page).locator(`a[href="${url}"]`)).toHaveCount(2);
+  await page.clock.fastForward(21000);
   await ask(page, "Check another reference");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "citation-failed");
   await expect(page.getByText("(unresolved)", {exact: true})).toBeVisible();
@@ -51,6 +60,8 @@ test("Gate 2 · searches, cited-source tiers, unresolved records and tab-local h
 test("Gate 2 · offline, throttled and failed requests preserve the draft for retry", async ({ context, page }) => {
   await page.route("**/api/chat", route => route.fulfill({ status: 429, json: {} }));
   await page.goto("/research");
+  await expect(page.getByText("You have 5 questions today.")).toBeVisible();
+  await page.clock.install();
   await context.setOffline(true);
   await expect(agent(page)).toHaveAttribute("data-agent-state", "offline");
   const input = page.getByRole("textbox", { name: "Research question" });
@@ -60,6 +71,7 @@ test("Gate 2 · offline, throttled and failed requests preserve the draft for re
   await ask(page, "Retry this question");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "rate-limited");
   await expect(input).toHaveValue("Retry this question");
+  await page.clock.fastForward(21000);
   await page.route("**/api/chat", route => route.fulfill({ status: 502, json: {error: "Try again."} }));
   await ask(page, "Retry this question");
   await expect(agent(page)).toHaveAttribute("data-agent-state", "error");
@@ -155,4 +167,24 @@ test("a held question survives reload and resumes once without a second draft", 
   await expect(page.getByText("Test reservation",{exact:true})).toHaveCount(1);
   await expect(page.getByText("You have 4 questions today.")).toBeVisible();
   expect(claims).toBe(1);
+});
+
+test("status outage blocks requests and retry keeps the draft without submitting", async ({page}) => {
+  let attempts = 0;
+  let sent = 0;
+  await page.route("**/api/pass", route => route.fulfill(++attempts === 1
+    ? { status: 503, json: { enabled: false } }
+    : { json: { enabled: true, token: "fixture", remaining: 5, limit: 5, pass: false, checkoutUrl: null } }));
+  await page.route("**/api/chat", route => { sent++; return route.abort(); });
+  await page.goto("/research?draft=Study%20question");
+  const draft = page.getByLabel("Research question");
+  await expect(page.getByText(/temporarily unavailable/)).toBeVisible();
+  await expect(draft).toHaveValue("Study question");
+  const button = page.getByRole("button", {name:"Ask",exact:true});
+  await expect(button).toBeDisabled();
+  await draft.press("Enter");
+  await page.getByRole("button", {name:"Retry connection"}).click();
+  await expect(button).toBeEnabled();
+  await expect(draft).toHaveValue("Study question");
+  expect(sent).toBe(0);
 });

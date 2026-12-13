@@ -73,5 +73,14 @@ describe("incrWindow", () => {
 
 it("rejects malformed KV responses instead of treating them as cache misses", async () => {
   await assert.rejects(claimOnce("key", 60, { url: "https://kv.example", token: "x" }, fakeFetch(undefined).f));
-  assert.equal(storeConfig({ KV_REST_API_TOKEN: "", UPSTASH_REDIS_REST_TOKEN: "up" }).token, "up");
+  assert.equal(storeConfig({ KV_REST_API_TOKEN: "", UPSTASH_REDIS_REST_URL: "https://up.example", UPSTASH_REDIS_REST_TOKEN: "up" }).token, "up");
+});
+
+describe("Redis integration pairs", () => {
+  it("never combines a stale endpoint with another integration's credential", () => {
+    const env = {KV_REST_API_URL:"https://old.example", UPSTASH_REDIS_REST_TOKEN:"token"};
+    assert.equal(storeEnabled(storeConfig(env)), false);
+    assert.deepEqual(storeConfig({...env,UPSTASH_REDIS_REST_URL:"https://new.example/"}),
+      {url:"https://new.example",token:"token"});
+  });
 });

@@ -35,3 +35,19 @@ Pass the first full experiment date as `npm run gsc -- --experiment-start=YYYY-M
 Compare historic Vercel unique visitors for agent_question_submitted against the same event during the test. This measures attempts. Report the new accepted-question and repeat-session counters separately if the old period has no equivalent. Mark missing comparisons unknown. Never substitute zero. Use weekly observations of traffic mix and queue saturation to interpret the result. Under the new visitor events, returning share is experiment_return / experiment_visitor and second-question rate is experiment_second_question / experiment_asker.
 
 Extend only if comparable unique askers rose and returning share held or improved. If the agreed cost ceiling is exceeded, set BILLING_ENABLED=true and redeploy. Verify embedded checkout, receipts, redemption and updated funding language. Without a ceiling or comparable data, record an inconclusive result and review manually. No automatic change of billing mode or pricing is scheduled.
+
+## Session troubleshooting
+
+An HTTP 503 from GET /api/pass prevents signed submissions. Leave the experiment clock stopped until a fresh browser receives the signed session cookie, a token and five questions. Keep billing paused while restoring the session service.
+
+In Vercel, open the project linked to this repository, check **Settings → Environment Variables** for **Production**, then filter **Logs** for the /api/pass request. Check variable names without copying any secret values into issues or chat. In a trusted environment with the same configuration, run `npm run check:agent` to exercise the session script without spending a question.
+
+| Server log reason | What to check |
+|---|---|
+| signing_key_missing | Restore the original PASS_SECRET. Rotating it invalidates existing codes. |
+| store_missing | Connect an existing Redis database with one complete REST pair. Use KV_REST_API_URL and KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN. A standalone REDIS_URL is a different protocol. |
+| store_auth | Check that the URL and read/write token belong to the same database. The complete KV pair takes precedence. |
+| store_unreachable or store_http | Check the configured REST endpoint, Redis service availability, connection restrictions and usage limits. |
+| store_command or session_read_failed | Check Redis script support and write access. PING alone does not exercise EVAL, sorted sets or expiry. |
+
+After a configuration change, redeploy Production. On /research, Retry connection refreshes the signed session in place. It never sends the draft. Do not bypass Redis with per-instance counters. That would break the global budget and one-time queue pickup.

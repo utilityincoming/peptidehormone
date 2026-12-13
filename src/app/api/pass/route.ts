@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { admission, ipHash, issueSession, SESSION_COOKIE, SESSION_LIMIT, SESSION_SECONDS } from "@/lib/agent-limits";
 import { billingEnabled } from "@/lib/billing";
 import { NextRequest } from "next/server";
@@ -14,7 +15,7 @@ import {
   verifyMintedCode,
 } from "@/lib/pass";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
-import { kv } from "@/lib/store";
+import { kv, StoreError } from "@/lib/store";
 
 // Research Pass status + redemption. See src/lib/pass.ts for the model.
 //
@@ -37,22 +38,29 @@ function sameOrigin(request: Request): boolean {
   }
 }
 
+const missingConfigSalt = randomBytes(32).toString("hex");
+
 export async function GET(request: NextRequest) {
   const cfg = passConfig();
   const empty = { enabled: false, pass: false, remaining: null, limit: null, checkoutUrl: null };
   const headers = new Headers({ "Cache-Control": "private, no-store" });
-  if (!meteringEnabled(cfg)) return Response.json(empty, { headers });
+  const hash = ipHash(clientIp(request), cfg.secret || missingConfigSalt);
+  const unavailable = (reason: string) => {
+    console.warn(JSON.stringify({ route: "/api/pass", reason, ipHash: hash }));
+    return Response.json(empty, { headers, status: 503 });
+  };
+  if (!meteringEnabled(cfg)) return unavailable("signing_key_missing");
   const session = issueSession(cfg.secret, request.cookies.get(SESSION_COOKIE)?.value);
   const paid = hasPass(request.cookies.get(PASS_COOKIE)?.value, cfg.secret);
   const billing = billingEnabled();
   const limit = billing && paid ? 0 : billing ? Math.max(1, cfg.freeDaily) : SESSION_LIMIT;
   try {
-    const { status } = await admission(session.id, ipHash(clientIp(request), cfg.secret), limit, "status");
+    const { status } = await admission(session.id, hash, limit, "status");
     headers.set("Set-Cookie", cookieHeader(SESSION_COOKIE, session.cookie, SESSION_SECONDS));
     return Response.json({ enabled: true, pass: billing && paid, billing, ...status,
       token: session.token, checkoutUrl: billing ? cfg.checkoutUrl ?? null : null }, { headers });
-  } catch {
-    return Response.json(empty, { headers, status: 503 });
+  } catch (error) {
+    return unavailable(error instanceof StoreError ? error.reason : "session_read_failed");
   }
 }
 

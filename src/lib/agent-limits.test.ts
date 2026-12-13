@@ -132,3 +132,30 @@ test("the status cookie and token carry a held request through chat once, even a
   assert.equal((await ask(true)).status,409);
   assert.equal(modelCalls,2);
 });
+
+test("session diagnostics never expose Redis error bodies or issue a token during outages", async t => {
+  const { GET } = await import("../app/api/pass/route");
+  const env = { ...process.env };
+  t.after(() => { process.env = env; });
+  process.env.PASS_SECRET = "fixture";
+  delete process.env.KV_REST_API_URL;
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  const log = t.mock.method(console,"warn", () => {});
+  const status = () => GET(new NextRequest("https://example.org/api/pass"));
+  assert.equal((await status()).status,503);
+  assert.equal(JSON.parse(log.mock.calls[0].arguments[0]).reason,"store_missing");
+  Object.assign(process.env, { KV_REST_API_URL:"https://redis.invalid", KV_REST_API_TOKEN:"private-fixture" });
+  let http = 401;
+  t.mock.method(globalThis,"fetch",async () => Response.json({ error:"private-fixture" },{status:http}));
+  for (const [code, reason] of [[401,"store_auth"],[200,"store_command"],[503,"store_http"]] as const) {
+    http=code;
+    const response=await status();
+    assert.equal(response.status,503);
+    assert.equal(response.headers.get("set-cookie"),null);
+    assert.equal(response.headers.get("cache-control"),"private, no-store");
+    assert.doesNotMatch(await response.text(),/private-fixture|store_|token/);
+    const message=log.mock.calls.at(-1)!.arguments[0];
+    assert.doesNotMatch(message,/private-fixture/);
+    assert.equal(JSON.parse(message).reason,reason);
+  }
+});

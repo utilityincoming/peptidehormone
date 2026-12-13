@@ -54,7 +54,7 @@ export function unpack(value: string, id: string, secret: string) {
 // future slot reserves capacity ahead of tomorrow's new arrivals, in order.
 // One outstanding hold per session. An unclaimed slot lapses at UTC midnight.
 export const ADMIT = `
-local sess,ip,clock,queue,cursor = unpack(KEYS)
+local sess,ip,clock,queue,cursor = KEYS[1],KEYS[2],KEYS[3],KEYS[4],KEYS[5]
 local now,limit,ipLimit,budget,day,cool = tonumber(ARGV[1]),tonumber(ARGV[2]),tonumber(ARGV[3]),tonumber(ARGV[4]),tonumber(ARGV[5]),tonumber(ARGV[6])
 local mode,body,nonce = ARGV[7],ARGV[8],ARGV[9]
 local today = math.floor(now/day)
