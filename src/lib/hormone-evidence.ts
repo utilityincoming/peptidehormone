@@ -32,9 +32,6 @@ const HALF_LIFE_TIER: Record<string, Tier> = {
   glutathione: "community",
   // Animal / mechanistic literature, or only thin human data.
   humanin: "preclinical",
-  selank: "preclinical",
-  semax: "preclinical",
-  dsip: "preclinical",
   adiponectin: "preclinical",
   pthrp: "preclinical",
   myostatin: "preclinical",

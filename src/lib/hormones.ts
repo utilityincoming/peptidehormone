@@ -164,9 +164,19 @@ const BASE: Entry[] = [
     mechanism:
       "Amylin is released alongside insulin and complements it: it slows gastric emptying, suppresses inappropriate glucagon secretion, and promotes satiety. Together with insulin it shapes the post-meal glucose excursion.",
     facts: [
-      "Amylin and insulin are co-packaged and co-secreted — a built-in partnership.",
-      "Amylin-pathway agonism is studied as an adjunct to incretin therapy for added satiety.",
-      "Native human amylin aggregates readily, which shaped the design of stabilized analogs.",
+      {
+        text: "In 1987, Cooper and colleagues reported a 37-residue peptide isolated from amyloid deposits in human pancreatic islets.",
+        sources: [
+          { label: "Islet amyloid isolation", url: "https://doi.org/10.1073/pnas.84.23.8628" },
+        ],
+      },
+      {
+        text: "A physiology review describes the role of beta-cell amylin in gastric emptying and control of food intake.",
+        sources: [
+          { label: "Amylin review", url: "https://pubmed.ncbi.nlm.nih.gov/26071095/" },
+        ],
+      },
+      "The sequence of the drug pramlintide differs from human amylin at three positions.",
     ],
     questions: [
       "What does amylin add to insulin in post-meal glucose control?",
@@ -329,22 +339,37 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "glp-1",
-    summary: "A GLP-1 receptor agonist derived from Gila monster venom (exendin-4).",
+    summary: "The synthetic form of exendin-4, a GLP-1 receptor agonist first isolated from Gila monster venom.",
     class: "GLP-1 receptor agonist (exendin-4, 39 aa)",
     source: "Synthetic exendin-4; originally from Gila monster venom",
     receptor: "GLP-1 receptor (GLP-1R)",
     receptorActions: { GLP1R: "agonist" },
     mechanism:
-      "Exenatide is the synthetic form of exendin-4, a peptide from Gila monster venom that fully activates GLP-1R but — unlike human GLP-1 — is naturally resistant to DPP-4. That built-in resistance gives a far longer half-life than native GLP-1 without any acylation.",
+      "Exenatide activates the GLP-1 receptor and increases glucose-dependent insulin secretion. Its sequence differs from human GLP-1 at the second residue, where glycine makes exendin-4 resistant to cleavage by DPP-4.",
     facts: [
-      "Exendin-4's natural DPP-4 resistance is the discovery that made long-acting GLP-1 therapy feasible.",
-      "Shares only ~53% identity with human GLP-1 yet fully activates the receptor.",
-      "Available in immediate-release and extended-release (microsphere) formulations.",
+      {
+        text: "Eng and colleagues isolated the 39-residue exendin-4 from the venom of Heloderma suspectum in 1992.",
+        sources: [
+          { label: "Isolation paper", url: "https://pubmed.ncbi.nlm.nih.gov/1313797/" },
+        ],
+      },
+      {
+        text: "A comparison of GLP-1 and exendin-4 describes how their susceptibility to DPP-4 differs.",
+        sources: [
+          { label: "Peptide comparison", url: "https://pubmed.ncbi.nlm.nih.gov/12832104/" },
+        ],
+      },
+      {
+        text: "The Byetta prescribing information reports a mean terminal half-life of 2.4 hours for immediate-release exenatide.",
+        sources: [
+          { label: "Byetta §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f" },
+        ],
+      },
     ],
     narrative: [
-      "The entire long-acting GLP-1 class begins with a lizard. The Gila monster eats a few times a year and somehow keeps its blood sugar stable through months of fasting; in its venom, John Eng found exendin-4, a peptide that fully activates the human GLP-1 receptor but shares only about half its sequence with human GLP-1. That divergence turns out to be the point — the lizard peptide is shaped so that DPP-4, the enzyme that erases human GLP-1 in two minutes, cannot cut it. Nature had already solved the durability problem; the drug industry just had to copy the answer.",
-      "Exenatide is that copy. As Byetta, a twice-daily injection, it became the first GLP-1 receptor agonist approved, in 2005 — proof that incretin biology could be a medicine, not just a physiology lecture. A microsphere formulation (Bydureon) later stretched it to once weekly, the same durability ladder the rest of the class would climb. For a few years the lizard peptide defined what an incretin drug was.",
-      "Its legacy is double. Scientifically, exendin-4 taught the field that a GLP-1 agonist did not have to look like GLP-1 — the pharmacophore could come from a different evolutionary branch and still work. Commercially, exenatide was the pioneer the weekly analogs displaced: semaglutide's acylation-and-albumin strategy bought a longer half-life with a human-like sequence, and the lizard retreated to a historical footnote. But every weekly incretin injection since is, in a sense, standing on scales.",
+      "In 1992, John Eng and colleagues isolated a 39-residue peptide from Gila monster venom. They called it exendin-4.",
+      "The second residue matters. Native GLP-1 has alanine at that position and DPP-4 readily cleaves it. Exendin-4 has glycine there and resists that cleavage.",
+      "The drug exenatide reproduces the exendin-4 sequence. Its time in circulation also depends on the formulation. The immediate-release injection and the extended-release product have different concentration profiles.",
     ],
     questions: [
       "Why is exendin-4 resistant to DPP-4 when native GLP-1 is not?",
@@ -796,9 +821,14 @@ const BASE: Entry[] = [
     mechanism:
       "GH is released in pulses set by the balance of hypothalamic GHRH (stimulatory) and somatostatin (inhibitory). Much of its anabolic effect is indirect, mediated by IGF-1 produced in the liver, while it also exerts direct metabolic actions such as lipolysis.",
     facts: [
-      "The axis is pulsatile and feedback-regulated — timing matters as much as amount.",
-      "Releasing-peptide approaches (GHRH analogs, secretagogues) work with the body's own pulse; exogenous GH overrides it.",
-      "IGF-1 provides negative feedback that limits unbounded GH output.",
+      {
+        text: "Surya and colleagues compared continuous infusion with pulses of the same daily amount of GH over three days in nine adults with abdominal obesity.",
+        sources: [
+          { label: "GH delivery study", url: "https://pubmed.ncbi.nlm.nih.gov/19470622/" },
+        ],
+      },
+      "Continuous infusion produced a larger rise in circulating IGF-1. Only the pulsatile regimen significantly increased the measured rate of fat breakdown.",
+      "This short experiment measured metabolic responses. It leaves long-term growth and clinical outcomes open.",
     ],
     questions: [
       "How do GHRH and somatostatin together shape GH pulses?",
@@ -836,17 +866,22 @@ const BASE: Entry[] = [
     family: "growth-repair",
     type: "endogenous",
     evidence: "Established",
-    summary: "IGF-1's imprinted sibling — the dominant growth factor before birth.",
+    summary: "A growth factor involved in fetal development whose gene expression varies by tissue and promoter.",
     class: "Single-chain growth factor (67 aa)",
     source: "Liver and many tissues; highly expressed in fetal life",
     receptor: "IGF-1R and insulin receptor isoform A (IR-A); cleared by the IGF-2/M6P receptor",
     receptorActions: { IGF1R: "agonist", INSR_A: "agonist", IGF2R: "clearance" },
     mechanism:
-      "IGF-2 is the principal driver of fetal growth and is the more abundant of the two IGFs in adult human serum. It signals for growth through IGF-1R and, distinctively, through the insulin receptor's A isoform. A third receptor — the IGF-2/mannose-6-phosphate receptor — does not signal at all: it binds IGF-2 and routes it for degradation, acting as a clearance valve on how much is available.",
+      "IGF-2 promotes fetal growth through signaling that includes IGF-1R and insulin receptor isoform A. IGF2R binds IGF-2 and participates in its clearance. Which parental copy of IGF2 is expressed depends in part on the promoter in use.",
     facts: [
-      "IGF2 is an imprinted gene expressed almost exclusively from the paternal allele; losing that imprinting drives overgrowth syndromes and is common in cancer.",
-      "Unlike IGF-1, IGF-2 is a high-affinity ligand for insulin receptor isoform A — a route to growth signalling that bypasses IGF-1R.",
-      "Its dedicated 'receptor,' the mannose-6-phosphate receptor, is a non-signalling sink that clears IGF-2 rather than relaying it — buffering a tumour can overwhelm to cause hypoglycaemia.",
+      {
+        text: "In human fetal liver, IGF2 expression comes mainly from the imprinted P3 and P4 promoters. The P1 promoter supports expression from both parental copies in liver.",
+        sources: [
+          { label: "IGF2 regulation review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221339/" },
+        ],
+      },
+      "IGF-2 also activates insulin receptor isoform A in cell experiments.",
+      "The mannose-6-phosphate receptor IGF2R participates in clearance of IGF-2.",
     ],
     questions: [
       "Why is IGF-2 imprinted, and what happens when that imprinting is lost?",
@@ -946,17 +981,27 @@ const BASE: Entry[] = [
     slug: "ghrelin",
     name: "Ghrelin",
     family: "growth-repair",
-    summary: "Stomach-derived hunger signal that also amplifies GH pulses.",
+    summary: "A stomach-derived hormone involved in appetite and growth hormone release.",
     class: "Acylated peptide hormone (28 aa)",
     source: "Stomach (X/A-like cells)",
     receptor: "Growth hormone secretagogue receptor (GHS-R1a)",
     receptorActions: { GHSR: "agonist" },
     mechanism:
-      "Ghrelin acts at GHS-R1a — a different receptor from GHRH — to amplify GH secretion, and centrally to drive appetite. Its activity depends on a unique acyl modification, making the acylating enzyme GOAT part of its biology.",
+      "Acylated ghrelin activates the growth hormone secretagogue receptor GHS-R1a. This receptor participates in appetite signaling and stimulates pituitary growth hormone release through a pathway distinct from the GHRH receptor.",
     facts: [
-      "Ghrelin is the endogenous ligand for the receptor that synthetic GH secretagogues (GHRPs) target.",
-      "It is one of the few clearly orexigenic (hunger-promoting) circulating hormones.",
-      "Its acyl modification is required for GHS-R1a activity — an unusual structural requirement.",
+      {
+        text: "The original discovery group identified an acylated peptide in rat stomach that stimulated growth hormone release.",
+        sources: [
+          { label: "Kojima et al.", url: "https://pubmed.ncbi.nlm.nih.gov/10604470/" },
+        ],
+      },
+      {
+        text: "Wren and colleagues compared intravenous ghrelin with saline in a blinded crossover study. The nine healthy volunteers consumed a mean 28% more energy during ghrelin infusion.",
+        sources: [
+          { label: "Human food-intake experiment", url: "https://pubmed.ncbi.nlm.nih.gov/11739476/" },
+        ],
+      },
+      "The buffet measured intake during a single experiment. Longer-term weight change was outside its scope.",
     ],
     questions: [
       "How does ghrelin signaling differ from the GHRH pathway?",
@@ -970,7 +1015,7 @@ const BASE: Entry[] = [
     name: "Somatostatin",
     abbr: "SST",
     family: "growth-repair",
-    summary: "The brake on the growth-hormone axis — and much else.",
+    summary: "An inhibitory hormone that regulates pituitary and gastrointestinal secretion.",
     class: "Cyclic peptide (14 and 28 aa forms)",
     source: "Hypothalamus, pancreatic delta cells, GI tract",
     receptor: "Somatostatin receptors SSTR1–SSTR5",
@@ -978,9 +1023,19 @@ const BASE: Entry[] = [
     mechanism:
       "Somatostatin inhibits GH (and TSH) release from the pituitary and broadly suppresses endocrine and exocrine secretion across the GI tract and pancreas. It is the inhibitory counterweight that, opposing GHRH, sculpts GH pulses.",
     facts: [
-      "Any account of GH timing has to include somatostatin — it sets the troughs between pulses.",
-      "Its broad inhibitory reach extends well beyond GH, into gut and pancreatic secretion.",
-      "Stable somatostatin analogs are long-established tools in endocrinology.",
+      {
+        text: "In eight postmenopausal volunteers, Veldhuis and colleagues measured a rebound in GH release after stopping a somatostatin infusion. The rebound was larger during estradiol treatment than during placebo.",
+        sources: [
+          { label: "Human withdrawal study", url: "https://pubmed.ncbi.nlm.nih.gov/14715838/" },
+        ],
+      },
+      "Somatostatin also regulates gastrointestinal and pancreatic secretion.",
+      {
+        text: "A receptor review describes the five somatostatin receptor subtypes and differences in their tissue distribution.",
+        sources: [
+          { label: "Receptor review", url: "https://pubmed.ncbi.nlm.nih.gov/39116368/" },
+        ],
+      },
     ],
     questions: [
       "How does somatostatin shape the pulsatile pattern of GH?",
@@ -997,17 +1052,27 @@ const BASE: Entry[] = [
     name: "Alpha-melanocyte-stimulating hormone",
     abbr: "α-MSH",
     family: "melanocortins",
-    summary: "The core melanocortin ligand — pigment, appetite, inflammation.",
+    summary: "A peptide derived from POMC that acts on several melanocortin receptors.",
     class: "POMC-derived peptide (13 aa)",
     source: "Pituitary and hypothalamic POMC neurons; skin",
     receptor: "Melanocortin receptors MC1R, MC3R, MC4R, MC5R",
     receptorActions: { MC1R: "agonist", MC3R: "agonist", MC4R: "agonist", MC5R: "agonist" },
     mechanism:
-      "Cleaved from pro-opiomelanocortin (POMC), α-MSH activates several melanocortin receptors with strikingly different physiology by tissue: pigmentation via MC1R on melanocytes, energy balance via hypothalamic MC4R, and anti-inflammatory signaling more broadly.",
+      "Processing of the precursor POMC produces α-MSH. In skin, melanocytes respond through MC1R. The magnitude of a pigment response also depends on cell state and the conditions used to grow the cells.",
     facts: [
-      "The same ligand family produces different effects purely by which receptor it reaches.",
-      "POMC is processed tissue-specifically into α-MSH, ACTH, and other active peptides.",
-      "Receptor selectivity across MC1R–MC5R is the central design question for any melanocortin agonist.",
+      {
+        text: "Researchers identified MC1R in subsets of human hair follicle melanocytes and examined their response to α-MSH.",
+        sources: [
+          { label: "Follicular melanocytes", url: "https://pubmed.ncbi.nlm.nih.gov/15498881/" },
+        ],
+      },
+      {
+        text: "Hedley and colleagues found that α-MSH increased both melanin content and enzyme activity under only one of the culture conditions tested in adult skin melanocytes.",
+        sources: [
+          { label: "Skin melanocyte study", url: "https://pubmed.ncbi.nlm.nih.gov/9523335/" },
+        ],
+      },
+      "Results from these pigment cells cannot establish an appetite effect in people.",
     ],
     questions: [
       "How does receptor selectivity determine a melanocortin agonist's effects?",
@@ -1044,17 +1109,27 @@ const BASE: Entry[] = [
     slug: "oxytocin",
     name: "Oxytocin",
     family: "neuropeptides",
-    summary: "Parturition, lactation, and social bonding from a 9-residue peptide.",
+    summary: "A nine-residue hormone involved in uterine contractions and milk ejection.",
     class: "Cyclic nonapeptide (9 aa)",
     source: "Hypothalamus (PVN/SON); released from the posterior pituitary",
     receptor: "Oxytocin receptor (OXTR), a class A GPCR",
     receptorActions: { OXTR: "agonist" },
     mechanism:
-      "Synthesized in the hypothalamus and released from the posterior pituitary, oxytocin drives uterine contraction in labor and milk ejection in lactation, and acts centrally in social and affiliative behavior. It differs from vasopressin by only two amino acids.",
+      "The hypothalamus produces oxytocin and the posterior pituitary releases it into blood. Oxytocin stimulates uterine muscle contractions and contraction of cells surrounding milk-producing glands. Researchers have separately tested intranasal oxytocin for behavioral outcomes.",
     facts: [
-      "Oxytocin and vasopressin differ by just two residues yet act on distinct receptor families.",
-      "Its central (behavioral) and peripheral (reproductive) roles reflect receptor distribution, not different ligands.",
-      "It is a textbook example of how small sequence differences encode large functional ones.",
+      {
+        text: "Obstetric use relies on oxytocin’s effects on uterine muscle. A review of labor and the peripartum period describes that physiology.",
+        sources: [
+          { label: "Peripartum review", url: "https://pubmed.ncbi.nlm.nih.gov/38462255/" },
+        ],
+      },
+      {
+        text: "Sikich and colleagues enrolled 290 participants aged 3–17 in a 24-week placebo-controlled trial of intranasal oxytocin for autism. The primary outcome was change on a modified social withdrawal scale.",
+        sources: [
+          { label: "SOARS-B trial", url: "https://pubmed.ncbi.nlm.nih.gov/34644471/" },
+        ],
+      },
+      "Mean scores on that scale fell 3.7 points with oxytocin and 3.5 with placebo. The adjusted difference was −0.2 points (95% CI −1.5 to 1.0).",
     ],
     questions: [
       "Why do oxytocin and vasopressin differ so much despite near-identical sequences?",
@@ -1126,9 +1201,19 @@ const BASE: Entry[] = [
     mechanism:
       "TRH stimulates the anterior pituitary to release TSH (and prolactin), setting the tone of the thyroid axis. At just three residues it is among the smallest peptide hormones, showing that potency does not require length.",
     facts: [
-      "TRH is only three amino acids — minimal size, full hormonal activity.",
-      "It drives both TSH and prolactin secretion.",
-      "It sits atop the hypothalamic–pituitary–thyroid axis.",
+      {
+        text: "TRH consists of pyroglutamate, histidine and proline with an amidated C terminus.",
+        sources: [
+          { label: "TRH chemistry review", url: "https://pubmed.ncbi.nlm.nih.gov/16472189/" },
+        ],
+      },
+      {
+        text: "A clinical study measured both TSH and prolactin after TRH stimulation in people with primary empty sella and in controls.",
+        sources: [
+          { label: "Pituitary response study", url: "https://pubmed.ncbi.nlm.nih.gov/8796337/" },
+        ],
+      },
+      "TSH then stimulates the thyroid gland to produce thyroid hormones.",
     ],
     questions: [
       "How does TRH set thyroid-axis tone?",
@@ -1196,9 +1281,19 @@ const BASE: Entry[] = [
     mechanism:
       "When acidic chyme enters the duodenum, S-cells release secretin, which stimulates the pancreas and bile ducts to secrete bicarbonate-rich fluid, neutralizing acid to protect the mucosa and create the pH range digestive enzymes need.",
     facts: [
-      "Secretin was the first hormone ever discovered, giving the field its name.",
-      "Its trigger is duodenal acidity — a direct chemical feedback loop.",
-      "It is the prototype of the secretin/glucagon peptide superfamily.",
+      {
+        text: "In 1902, Bayliss and Starling showed that injecting an extract of intestinal mucosa stimulated pancreatic secretion in dogs.",
+        sources: [
+          { label: "Original experiment", url: "https://pubmed.ncbi.nlm.nih.gov/16992627/" },
+        ],
+      },
+      {
+        text: "Acid entering the duodenum triggers secretin release. Secretin promotes bicarbonate secretion, helping neutralize the acid.",
+        sources: [
+          { label: "Bicarbonate physiology review", url: "https://pubmed.ncbi.nlm.nih.gov/38221598/" },
+        ],
+      },
+      "The pancreatic response was the observation that led the investigators to propose a blood-borne signal.",
     ],
     questions: [
       "How does duodenal acidity trigger secretin release?",
@@ -1266,11 +1361,21 @@ const BASE: Entry[] = [
     receptor: "LH/choriogonadotropin receptor (LHCGR)",
     receptorActions: { LHCGR: "agonist" },
     mechanism:
-      "Driven by GnRH pulses, LH triggers ovulation in females and stimulates gonadal steroid (testosterone, estrogen) production in both sexes. It shares an alpha subunit with FSH, TSH, and hCG; its beta subunit confers specificity.",
+      "Pituitary LH stimulates steroid production in the gonads. At midcycle a surge in LH triggers ovulation. LH and hCG bind the same receptor, but the responses measured in laboratory cells differ.",
     facts: [
-      "LH and hCG act on the same receptor (LHCGR), so hCG can substitute for an LH signal.",
+      {
+        text: "Recombinant hCG was more potent than recombinant LH in HEK293 cells and a mouse Leydig tumor cell line. The investigators measured several responses, including recruitment of β-arrestin.",
+        sources: [
+          { label: "Cell signaling study", url: "https://pubmed.ncbi.nlm.nih.gov/28424471/" },
+        ],
+      },
       "The glycoprotein hormones share an alpha subunit; the beta subunit sets identity.",
-      "The mid-cycle LH surge is the immediate trigger for ovulation.",
+      {
+        text: "In 2016 the FDA withdrew approval of Luveris, a recombinant LH product, at EMD Serono’s request. The notice gives no role to hCG in that decision.",
+        sources: [
+          { label: "FDA withdrawal notice", url: "https://www.federalregister.gov/documents/2016/04/12/2016-08336/emd-serono-withdrawal-of-approval-of-a-new-drug-application-for-luveris" },
+        ],
+      },
     ],
     questions: [
       "How do LH and FSH divide the work at the gonad?",
@@ -1411,17 +1516,27 @@ const BASE: Entry[] = [
     family: "calcium-bone",
     type: "endogenous",
     evidence: "Established",
-    summary: "The fast-acting hormone that raises blood calcium.",
+    summary: "A parathyroid hormone that helps restore blood calcium when ionized calcium falls.",
     class: "Peptide hormone (84 aa)",
     source: "Parathyroid glands",
     receptor: "PTH1 receptor (PTH1R), a class B GPCR",
     receptorActions: { PTH1R: "agonist" },
     mechanism:
-      "Released within minutes of a fall in blood calcium, PTH acts on bone and kidney to raise it — mobilizing calcium from bone, increasing renal reabsorption, and stimulating activation of vitamin D. Its effect on bone is paradoxically dual: continuous exposure is catabolic, but intermittent exposure is anabolic.",
+      "A fall in ionized calcium increases parathyroid hormone secretion. PTH promotes calcium reabsorption and vitamin D activation in the kidney and influences bone remodeling. The timing and duration of exposure matter for the bone response.",
     facts: [
-      "PTH is the body's fastest defense against low blood calcium.",
-      "Intermittent PTH builds bone; continuous PTH breaks it down — a striking pulsatility effect.",
-      "It raises calcium partly by activating vitamin D in the kidney.",
+      {
+        text: "Schmitt and colleagues sampled blood every minute in seven healthy volunteers. During the first 30 minutes of induced hypocalcemia, pulsatile PTH secretion increased while tonic secretion initially stayed steady.",
+        sources: [
+          { label: "Calcium clamp experiment", url: "https://pubmed.ncbi.nlm.nih.gov/8954021/" },
+        ],
+      },
+      {
+        text: "Neer and colleagues studied daily PTH(1–34) in postmenopausal women with previous vertebral fractures. New vertebral fractures occurred in 5% of the 20 microgram group and 14% of the placebo group.",
+        sources: [
+          { label: "Fracture trial", url: "https://pubmed.ncbi.nlm.nih.gov/11346808/" },
+        ],
+      },
+      "The fracture trial studied intermittent exposure to a fragment of PTH. Its findings apply to that preparation and population.",
     ],
     questions: [
       "Why does intermittent vs continuous PTH have opposite effects on bone?",
@@ -1437,17 +1552,27 @@ const BASE: Entry[] = [
     family: "calcium-bone",
     type: "endogenous",
     evidence: "Established",
-    summary: "The calcium-lowering counterpart to PTH.",
+    summary: "A thyroid C-cell hormone that inhibits osteoclast-mediated bone resorption.",
     class: "Peptide hormone (32 aa)",
     source: "Thyroid parafollicular (C) cells",
     receptor: "Calcitonin receptor, a class B GPCR",
     receptorActions: { CALCR: "agonist" },
     mechanism:
-      "Calcitonin lowers blood calcium chiefly by inhibiting osteoclast-mediated bone resorption, opposing PTH. Its physiological role in adult humans is comparatively modest, but the pathway is pharmacologically useful.",
+      "Calcitonin acts on osteoclasts, the cells that resorb bone. Inhibiting resorption reduces the movement of calcium from bone into blood. Kidney function and intestinal absorption also contribute to calcium balance.",
     facts: [
-      "Calcitonin opposes PTH — lowering rather than raising calcium.",
-      "It works mainly by restraining osteoclasts (the bone-resorbing cells).",
-      "Its everyday role in human calcium balance is smaller than PTH's.",
+      {
+        text: "In rat osteoclasts, Kajiya and colleagues found that calcitonin inhibited proton extrusion, a process involved in bone resorption.",
+        sources: [
+          { label: "Osteoclast study", url: "https://pubmed.ncbi.nlm.nih.gov/12632184/" },
+        ],
+      },
+      {
+        text: "A review of calcitonin pharmacology describes the reduction in calcium release from bone when osteoclast activity falls.",
+        sources: [
+          { label: "Calcitonin review", url: "https://pubmed.ncbi.nlm.nih.gov/10519914/" },
+        ],
+      },
+      "Calcium regulation in adults also involves PTH, vitamin D, the kidneys and the intestine.",
     ],
     questions: [
       "How does calcitonin lower blood calcium?",
@@ -1799,18 +1924,28 @@ const BASE: Entry[] = [
     type: "endogenous",
     evidence: "Established",
     summary:
-      "The cell's main thiol tripeptide — a redox buffer and enzyme cofactor, made enzymatically rather than released as a hormone.",
+      "Glutathione is a tripeptide that participates in cellular redox reactions.",
     class: "Tripeptide (γ-L-glutamyl-L-cysteinylglycine)",
     source: "Synthesized in the cytosol of nearly every cell by glutamate-cysteine ligase and glutathione synthetase",
     receptor: "No hormone receptor; functions as a cofactor and as a substrate for glutathione peroxidases, transferases, and reductases",
     receptorActions: "indirect",
     mechanism:
-      "Glutathione is kept at millimolar concentrations inside cells, mostly in the reduced form (GSH). Its cysteine thiol donates electrons to peroxides through the glutathione peroxidases, conjugates electrophiles through the glutathione S-transferases, and is restored from the oxidized dimer (GSSG) by glutathione reductase at the expense of NADPH. Two ATP-dependent enzymes build it: glutamate-cysteine ligase, which is rate-limiting, and glutathione synthetase. The unusual γ-glutamyl bond is what keeps ordinary peptidases from cutting it; outside the cell, γ-glutamyl transpeptidase breaks that bond and clears circulating GSH within minutes. That intracellular redox job is settled biochemistry. It is not a secreted signal, and claims that an injected or oral dose reproduces the intracellular pool are a separate, much thinner question.",
+      "Glutamate, cysteine and glycine form glutathione. The thiol group on cysteine participates in oxidation and reduction. Cells regenerate reduced glutathione from its oxidized form.",
     facts: [
-      "GSH is a tripeptide, but it is assembled by enzymes, not cut from a preprohormone, and it is not a hormone.",
-      "The reduced thiol (GSH) and the oxidized dimer (GSSG) are the pair cells use to buffer oxidative stress.",
+      {
+        text: "Glutathione synthesis takes place in the cytosol. Cysteine availability and glutamate cysteine ligase activity help determine the rate.",
+        sources: [
+          { label: "Synthesis review", url: "https://pubmed.ncbi.nlm.nih.gov/22995213/" },
+        ],
+      },
+      {
+        text: "Two glutathione molecules form a disulfide bond during oxidation. Researchers measure reduced glutathione (GSH) and the oxidized form (GSSG) separately.",
+        sources: [
+          { label: "Biochemistry and measurement review", url: "https://pubmed.ncbi.nlm.nih.gov/18796312/" },
+        ],
+      },
       "Circulating glutathione is short-lived because γ-glutamyl transpeptidase degrades it outside the cell.",
-      "The core biochemistry is textbook. Marketing claims for systemic 'detox' or skin lightening from exogenous glutathione are not that biochemistry.",
+      "A clinical claim about supplementation also needs evidence for the formulation, population and outcome in question.",
     ],
     questions: [
       "How do cells make glutathione, and why is the bond a γ-glutamyl link?",
@@ -1935,24 +2070,38 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "gnrh",
-    summary: "A depot GnRH agonist; same flare-then-suppression mechanism as leuprolide.",
+    summary: "A gonadotropin-releasing hormone agonist delivered through a sustained-release implant.",
     class: "GnRH receptor agonist (decapeptide analog)",
     source: "Synthetic analog of GnRH",
     receptor: "GnRH receptor (GnRHR)",
     receptorActions: { GNRHR: "agonist" },
     mechanism:
-      "Goserelin is a GnRH agonist delivered as a slow-release implant. Like other agonists, continuous exposure desensitizes the GnRH receptor after an initial flare, producing sustained suppression of the gonadotropins and downstream sex steroids.",
+      "Goserelin stimulates pituitary GnRH receptors. The initial rise in gonadotropins gives way to suppression during sustained exposure as the pituitary response diminishes. The implant releases goserelin over weeks.",
     facts: [
-      "Delivered as a subcutaneous depot implant for steady, long-term exposure.",
-      "Shares the agonist flare-then-desensitization mechanism with leuprolide.",
-      "Illustrates the pulsatility principle: continuous GnRH signaling suppresses the axis.",
+      {
+        text: "The Zoladex 3.6 mg implant has a 28-day administration interval. Drug release continues during that interval.",
+        sources: [
+          { label: "Zoladex §§2 and 12", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3" },
+        ],
+      },
+      {
+        text: "Section 8.6 describes a different preparation. With goserelin solution, the serum elimination half-life was 4.2 hours in subjects with normal renal function.",
+        sources: [
+          { label: "Solution pharmacokinetics", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3" },
+        ],
+      },
+      "Renal function also affected clearance in the solution study. The reported half-life reached 12.1 hours in participants with severe renal impairment.",
     ],
     questions: [
       "How does continuous goserelin exposure differ from natural pulsatile GnRH?",
     ],
     mw: 1269.4,
-    halfLife: "~4–5 h (implant depot)",
-    halfLifeMin: 270,
+    halfLife: "4.2 h (solution, normal renal function)",
+    pkNote: "The model uses the solution estimate in subjects with creatinine clearance above 70 mL/min. It does not model the sustained release of goserelin from an implant.",
+    pkSources: [
+      { label: "Zoladex §8.6", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3" },
+    ],
+    halfLifeMin: 252,
   },
   {
     slug: "cetrorelix",
@@ -2309,17 +2458,27 @@ const BASE: Entry[] = [
     family: "mitochondrial",
     type: "endogenous",
     evidence: "Preclinical",
-    summary: "A mitochondrial-encoded peptide linked to metabolism and exercise biology.",
+    summary: "A mitochondrial-derived peptide studied in exercise and metabolic research.",
     class: "Mitochondrial-derived peptide (16 aa, encoded in 12S rRNA)",
     source: "Encoded in mitochondrial DNA",
-    receptor: "No classical receptor; acts via AMPK and metabolic signaling",
+    receptor: "Metabolic signaling under study. No established surface receptor.",
     receptorActions: "unidentified",
     mechanism:
-      "MOTS-c is a short peptide encoded within mitochondrial DNA that signals to the rest of the cell, acting partly through AMPK to influence glucose metabolism and insulin sensitivity. In animal studies it behaves as an exercise-mimetic, though human evidence remains early.",
+      "The sequence of MOTS-c lies within the mitochondrial 12S rRNA gene. Researchers have investigated how the peptide affects cellular responses to metabolic stress. The exercise paper combined intervention experiments in mice with measurements of endogenous MOTS-c in humans.",
     facts: [
-      "It is encoded in mitochondrial — not nuclear — DNA, an unusual origin for a signaling peptide.",
-      "It acts substantially through AMPK and metabolic-stress pathways rather than a single surface receptor.",
-      "Evidence is largely preclinical; human metabolic roles are still being mapped.",
+      {
+        text: "Reynolds and colleagues measured running time and distance in young male CD-1 mice. Every mouse in the higher-dose group reached the sprint stage, compared with one in six controls.",
+        sources: [
+          { label: "Mouse performance experiments, Fig. 2", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/" },
+        ],
+      },
+      {
+        text: "In the human arm of the same paper, exercise increased endogenous MOTS-c in skeletal muscle and circulation.",
+        sources: [
+          { label: "Exercise study", url: "https://pubmed.ncbi.nlm.nih.gov/33473109/" },
+        ],
+      },
+      "The human measurements do not establish that administering the peptide improves athletic performance.",
     ],
     questions: [
       "What makes mitochondrial-derived peptides like MOTS-c unusual?",
@@ -2334,17 +2493,27 @@ const BASE: Entry[] = [
     family: "mitochondrial",
     type: "endogenous",
     evidence: "Preclinical",
-    summary: "A cytoprotective mitochondrial-derived peptide studied in stress and ageing.",
-    class: "Mitochondrial-derived peptide (24 aa, encoded in 16S rRNA)",
-    source: "Encoded in mitochondrial DNA",
+    summary: "A peptide identified in a screen for factors that protected cultured neuronal cells.",
+    class: "Mitochondrial-derived peptide (24 residues in the original report)",
+    source: "Identified through a neuronal cell survival screen",
     receptor: "Proposed receptors incl. a trimeric receptor and intracellular targets",
     receptorActions: { HN_COMPLEX: "cellActivation" },
     mechanism:
-      "Humanin is a mitochondrial-encoded peptide with broad cytoprotective and anti-apoptotic effects, studied in neuroprotection, metabolic stress, and ageing. Several signaling routes have been proposed, but its full mechanism and human physiology are still being characterized.",
+      "Hashimoto and colleagues screened for factors that protected cultured neuronal cells from death associated with familial Alzheimer’s disease mutations. Later work implicated a receptor complex containing CNTFRα, WSX-1 and gp130 in a neuronal response to humanin.",
     facts: [
-      "Like MOTS-c, it is encoded in mitochondrial DNA — part of the emerging mitochondrial-derived-peptide class.",
-      "Its hallmark is cytoprotection — limiting cell death under stress.",
-      "The evidence base is mostly preclinical; human roles remain under study.",
+      {
+        text: "Hashimoto and colleagues used an F11 neuronal hybrid cell line engineered to express mutant amyloid precursor protein. Humanin protected the cells against death in that model.",
+        sources: [
+          { label: "Original cell screen", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/" },
+        ],
+      },
+      {
+        text: "Follow-up experiments implicated a cytokine receptor complex in the neuronal response. Identifying a receptor complex and establishing where the peptide is translated are separate questions.",
+        sources: [
+          { label: "Receptor study", url: "https://pubmed.ncbi.nlm.nih.gov/19386761/" },
+        ],
+      },
+      "The screen measured survival of cultured cells. Whether that effect translates to patients remains unresolved.",
     ],
     questions: [
       "What is humanin's cytoprotective role?",
@@ -2396,17 +2565,22 @@ const BASE: Entry[] = [
     family: "neuropeptides",
     type: "research",
     evidence: "Limited",
-    summary: "A synthetic anxiolytic/nootropic peptide derived from tuftsin.",
+    summary: "A synthetic heptapeptide based on tuftsin and studied for effects on neurotransmission.",
     class: "Synthetic heptapeptide (tuftsin analog)",
     source: "Synthetic; based on the immunopeptide tuftsin",
-    receptor: "No single established receptor; effects on GABA/serotonin and immune signaling proposed",
+    receptor: "No single receptor established in the cited gene-expression study",
     receptorActions: "unidentified",
     mechanism:
-      "Selank is a synthetic heptapeptide based on the immune-active fragment tuftsin, developed (largely in Russia) as an anxiolytic and nootropic. Proposed effects touch GABAergic, serotonergic, and immune signaling, but well-controlled independent human evidence is limited.",
+      "Selank extends the tuftsin sequence by three residues. A study in rats examined the expression of genes related to neurotransmission, including genes for GABA receptor subunits. The authors proposed a possible effect on GABA signaling.",
     facts: [
-      "Derived from tuftsin, an endogenous immunomodulatory peptide fragment.",
-      "Developed primarily outside large international trial programs; independent evidence is limited.",
-      "Mechanism is proposed across several systems rather than firmly established.",
+      {
+        text: "The investigators measured expression of 84 genes in rat frontal cortex one and three hours after exposure to Selank or GABA.",
+        sources: [
+          { label: "Rat gene-expression study", url: "https://pubmed.ncbi.nlm.nih.gov/26924987/" },
+        ],
+      },
+      "The panel included genes for transporters, ion channels and several receptor subunits.",
+      "A change in gene expression leaves both direct receptor binding and clinical effects on anxiety unresolved.",
     ],
     questions: [
       "What does the evidence actually show for selank?",
@@ -2414,7 +2588,7 @@ const BASE: Entry[] = [
     ],
     mw: 751.9,
     mwApprox: true,
-    halfLife: "Minutes in plasma (CNS effects outlast)",
+    pkNote: "The cited rat study does not establish a human plasma half-life for Selank or how long any effect in the brain lasts.",
   },
   {
     slug: "ss-31",
@@ -2536,25 +2710,34 @@ const BASE: Entry[] = [
     family: "neuropeptides",
     type: "research",
     evidence: "Limited",
-    summary: "A naturally occurring nonapeptide named for a sleep effect that never fully replicated.",
-    class: "Endogenous nonapeptide (Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu)",
-    source: "Isolated from mammalian brain and blood; distribution poorly mapped",
+    summary: "A nine-residue peptide named for a proposed effect on delta-wave sleep.",
+    class: "Nonapeptide (Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu)",
+    source: "Originally reported in rabbit cerebral venous blood",
     receptor: "No established receptor; no defined signaling pathway",
     receptorActions: "unidentified",
     mechanism:
-      "DSIP was isolated in the 1970s from the cerebral venous blood of sleeping rabbits and named for the delta-wave sleep it appeared to induce. Decades later it remains, in the words of its own review literature, an 'unresolved riddle': it is genuinely endogenous, yet no receptor, no biosynthetic gene, and no consistent physiological role have been pinned down, and the original sleep effect has proven hard to reproduce.",
+      "The original report described a peptide isolated from rabbit cerebral venous blood. Later investigators used antibodies to detect DSIP-like material in human plasma. An antibody signal alone cannot identify the sequence of the molecule that produced it.",
     facts: [
-      "It is one of the rare 'research peptides' that is unambiguously endogenous — the puzzle is what, if anything, it actually does.",
-      "Reported effects sprawl across sleep, stress buffering, thermoregulation, and antioxidant activity, but none are firmly established.",
-      "Its plasma half-life is extremely short, which complicates any simple dose-to-effect story.",
+      {
+        text: "The review traces the original isolation report to rabbit cerebral venous blood in 1977. Its authors judged the evidence for a natural sleep factor weak.",
+        sources: [
+          { label: "DSIP review", url: "https://pubmed.ncbi.nlm.nih.gov/16539679/" },
+        ],
+      },
+      {
+        text: "A radioimmunoassay detected DSIP-like material in unextracted human plasma. The authors described the finding as immunoreactivity.",
+        sources: [
+          { label: "Human plasma assay", url: "https://pubmed.ncbi.nlm.nih.gov/6895671/" },
+        ],
+      },
+      "The physiological role of DSIP in sleep remains unresolved.",
     ],
     questions: [
       "Why has DSIP's namesake sleep effect been so hard to replicate?",
       "What would it take to establish a receptor and pathway for DSIP?",
     ],
     mw: 848.8,
-    halfLife: "~7 min (rapidly degraded)",
-    halfLifeMin: 7,
+    pkNote: "The cited plasma assay does not establish an elimination half-life for sequence-confirmed DSIP in people.",
   },
   {
     slug: "semax",
@@ -2562,24 +2745,29 @@ const BASE: Entry[] = [
     family: "melanocortins",
     type: "research",
     evidence: "Limited",
-    summary: "A Russian ACTH(4-10)-derived nootropic that acts through neurotrophins, not the adrenal axis.",
+    summary: "An ACTH-derived synthetic peptide studied in rat brain tissue.",
     class: "Synthetic heptapeptide — ACTH(4-7) extended with Pro-Gly-Pro",
     source: "Synthetic; based on the melanocortin fragment ACTH(4-10)",
-    receptor: "No classical melanocortin-receptor role; drives BDNF/neurotrophin signaling centrally",
+    receptor: "Specific binding reported in rat basal forebrain. Receptor identity remains unresolved.",
     receptorActions: "unidentified",
     mechanism:
-      "Semax is an engineered fragment of ACTH(4-10) — the melanocortin sequence stripped of its cortisol-releasing hormone activity and capped with a C-terminal Pro-Gly-Pro that resists peptidase cleavage. Rather than acting as a melanocortin hormone, it upregulates BDNF and its receptor TrkB and shifts dopaminergic and serotonergic tone, the basis of the nootropic and neuroprotective effects studied largely in Russian programs, where it is a registered drug.",
+      "Semax contains the ACTH(4–7) sequence followed by Pro-Gly-Pro. Dolotov and colleagues measured binding in rat basal forebrain and examined levels of brain-derived neurotrophic factor (BDNF) in two brain regions.",
     facts: [
-      "It keeps the neuroactive core of ACTH(4-10) while shedding the steroidogenic hormone activity — a fragment repurposed away from its parent's endocrine role.",
-      "Its central effects run through BDNF/TrkB and monoamine systems, not the melanocortin receptors.",
-      "Registered and used clinically in Russia; independent Western trial evidence remains limited.",
+      {
+        text: "Three hours after intranasal Semax, Dolotov and colleagues reported higher BDNF protein levels in rat basal forebrain. They found no corresponding increase in the cerebellum.",
+        sources: [
+          { label: "Rat brain study", url: "https://pubmed.ncbi.nlm.nih.gov/16635254/" },
+        ],
+      },
+      "The experiment measured a protein concentration. It did not establish whether BDNF mediates a cognitive effect in humans.",
+      "Evidence for a clinical effect would require a defined patient population and a controlled comparison.",
     ],
     questions: [
       "How does Semax keep ACTH's neuroactivity while dropping its hormonal effect?",
       "How robust is the evidence that Semax raises BDNF?",
     ],
     mw: 813.9,
-    halfLife: "Minutes in plasma (CNS effects outlast)",
+    pkNote: "The cited rat study does not establish a human plasma half-life for Semax or how long any effect in the brain lasts.",
   },
   {
     slug: "ara-290",
@@ -2680,7 +2868,7 @@ const THREADS: Record<string, string> = {
   glucagon:
     "Insulin's opposite number. Metabolism reads better as an argument the body keeps having with itself than as a switch.",
   amylin:
-    "Released in the same breath as insulin and overlooked for a century — proof that even a well-mapped system still holds unread sentences.",
+    "In 1987, researchers isolated a 37-residue peptide from amyloid deposits in human pancreatic islets.",
   insulin:
     "The molecule that proved a peptide could be a medicine at all. Everything else in this catalog is written in the language it opened.",
   semaglutide:
@@ -2690,7 +2878,7 @@ const THREADS: Record<string, string> = {
   liraglutide:
     "The daily precursor that established the trick — do not armour the peptide, tether it to something the body has already decided to keep.",
   exenatide:
-    "A lizard's venom turned out to hold a durable copy of a human sentence. The class began as a loan from another species.",
+    "The Gila monster peptide has glycine where human GLP-1 has alanine. That difference changes how DPP-4 handles it.",
   retatrutide:
     "The same peptide reached three receptors. The weight trial measured their combined effect.",
   survodutide:
@@ -2710,11 +2898,11 @@ const THREADS: Record<string, string> = {
 
   // ── Growth & repair ──
   "growth-hormone":
-    "Delivered in pulses, not a stream — the timing carries as much information as the molecule, which is what makes it so hard to copy.",
+    "In the same nine adults, continuous and pulsed growth hormone exposure had different effects on IGF-1 and fat breakdown.",
   "igf-1":
     "The messenger that does the growing while growth hormone takes the name — most signals in the body are relayed before they act.",
   "igf-2":
-    "The other insulin-like growth factor, and the one the body built a whole receptor to take back — knowing how to withdraw a signal is as designed as knowing how to send it.",
+    "The same gene has several promoters. Which one is active matters when tracing IGF-2 to a parental copy.",
   mgf:
     "Two preparations called MGF gave different results in the same receptor assay.",
   "igf-1-lr3":
@@ -2722,9 +2910,9 @@ const THREADS: Record<string, string> = {
   ghrh:
     "One rung up the axis — the signal that asks for a signal, and the point at which the pituitary reveals itself as a relay rather than a source.",
   ghrelin:
-    "The only well-established hormone that stimulates hunger rather than fullness — the counterweight that keeps appetite a balance.",
+    "All nine volunteers ate more at the buffet during ghrelin infusion than during saline infusion.",
   somatostatin:
-    "The system's brake. A growth axis with no off-switch would not be a physiology; it would be a tumour.",
+    "Growth hormone release rose when investigators stopped a somatostatin infusion.",
   octreotide:
     "One octreotide study captured the peptide bound to SSTR2. Another resolved it bound to SSTR5.",
   lanreotide:
@@ -2744,7 +2932,7 @@ const THREADS: Record<string, string> = {
 
   // ── Melanocortins ──
   "alpha-msh":
-    "One short peptide the body uses to colour, to calm, and to say enough — the melanocortin system's oldest sentence, spoken wherever a receptor is listening.",
+    "Even in cells from adult human skin, the culture medium changed the pigment response to α-MSH.",
   acth:
     "Proof of the family's reach: the same POMC lineage that pigments skin also carries the body's alarm to the adrenal.",
   "pt-141":
@@ -2752,21 +2940,21 @@ const THREADS: Record<string, string> = {
   kpv:
     "PepT1 carried three residues into intestinal cells. The investigators tracked the inflammatory signals that followed.",
   semax:
-    "A piece of a peptide can come to mean something its parent never did, and act on a system the parent never touched.",
+    "Three hours after exposure, the investigators saw a BDNF increase in one rat brain region and none in the other.",
 
   // ── Neuropeptides ──
   oxytocin:
-    "Nine residues running parturition, milk, and attachment. The disproportion between the size of the molecule and the size of the job is the whole field in miniature.",
+    "In the social withdrawal trial, scores fell by nearly the same amount in the oxytocin and placebo groups.",
   vasopressin:
     "Two residues apart from oxytocin and responsible for something else entirely — the clearest lesson in how little it takes to change a meaning.",
   crh:
     "The opening word of the stress response — an alarm routed through three relays, each one a chance to modulate it.",
   trh:
-    "A tripeptide at the top of the thyroid axis — the shortest sentence in the catalog, and among the most consequential.",
+    "Three residues form TRH, which stimulates release of both TSH and prolactin from the pituitary.",
   selank:
-    "An endogenous fragment given a longer life by synthesis. The neuropeptide biology is real; the human evidence is thin, and mostly from one research tradition.",
+    "The investigators measured gene expression in rat frontal cortex at one and three hours.",
   dsip:
-    "A peptide keeps whatever name its first experiment gave it, long after the finding itself stops holding up.",
+    "An antibody recognized material in human plasma. Identifying the nine residues requires another measurement.",
 
   // ── Gut & appetite ──
   pyy:
@@ -2774,7 +2962,7 @@ const THREADS: Record<string, string> = {
   cck:
     "One signal coordinating gallbladder, pancreas, and appetite at once. Economy, not specialisation, is the organising principle here.",
   secretin:
-    "The first molecule ever called a hormone. Every entry in this catalog descends from what it proved in 1902.",
+    "An intestinal extract stimulated pancreatic secretion after the researchers injected it into the bloodstream.",
   motilin:
     "The housekeeping signal between meals — evidence that the gut has work to do precisely when it has nothing to digest.",
 
@@ -2782,7 +2970,7 @@ const THREADS: Record<string, string> = {
   gnrh:
     "Its message is carried in the rhythm rather than the molecule: pulse it and the axis wakes, hold it steady and the axis shuts down.",
   lh:
-    "A surge rather than a level — one of the few endocrine signals whose meaning is written entirely in its shape over time.",
+    "LH and hCG bind the same receptor. In a cell assay, the response depended on which hormone bound it.",
   fsh:
     "The slow counterpart to LH's surge, and half of why the reproductive axis needs two gonadotropins rather than one.",
   kisspeptin:
@@ -2792,7 +2980,7 @@ const THREADS: Record<string, string> = {
   leuprolide:
     "Turning a pulsed signal into a constant one shuts the axis off. The clinical trick is the physiology read exactly backwards.",
   goserelin:
-    "The same inversion in depot form: continuous stimulation as a means of suppression, delivered on a schedule a body can keep.",
+    "A 28-day implant interval and a 4.2-hour elimination estimate describe different formulations of goserelin.",
   cetrorelix:
     "Blocking the receptor outright rather than exhausting it — the same endpoint reached without the flare that precedes it.",
 
@@ -2804,9 +2992,9 @@ const THREADS: Record<string, string> = {
 
   // ── Calcium & bone ──
   pth:
-    "Minute-to-minute custody of blood calcium, because the margin between a working nerve and a failing one is narrower than most physiology allows.",
+    "During the first half hour of low calcium, the parathyroid glands increased the size and frequency of their secretory bursts.",
   calcitonin:
-    "The opposing hand on the same dial. Calcium is held steady by two signals disagreeing, which is how the body holds most things steady.",
+    "An osteoclast acidifies the space against bone. Calcitonin changes that process.",
   pthrp:
     "A developmental signal that speaks through PTH's receptor — and, when a tumour reactivates it, the same words in the wrong context.",
 
@@ -2838,7 +3026,7 @@ const THREADS: Record<string, string> = {
   "ghk-cu":
     "The skin study depends on which form of GHK the researchers used and what carried it through the skin.",
   glutathione:
-    "The shortest peptide almost every cell makes, and it is not a message at all. It is the spare chemistry the cell keeps on hand for itself.",
+    "The cysteine in glutathione supplies the thiol group that participates in redox reactions.",
   "bpc-157":
     "The placebo group is missing from every published human report.",
   "tb-500":
@@ -2852,9 +3040,9 @@ const THREADS: Record<string, string> = {
 
   // ── Mitochondrial ──
   "mots-c":
-    "Encoded by the mitochondrion rather than the nucleus. The cell's other genome turns out to be writing signals of its own.",
+    "The mice received MOTS-c before testing. In the human study, the investigators measured what exercise did to MOTS-c levels.",
   humanin:
-    "The peptide that started the search: written in mitochondrial DNA, and the reason anyone thought to look for more.",
+    "The screen asked which cells survived expression of a mutant protein.",
 };
 
 // Catalog hooks, sourcing verdicts and monograph openings have separate editorial roles.
@@ -2873,7 +3061,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "amylin": {
     card: "Blood sugar rises more slowly when this pancreatic partner accompanies insulin.",
-    lead: "Amylin leaves the beta cell alongside insulin, but the native hormone clumps, so every drug made from it is an edited copy.",
+    lead: "Pancreatic beta cells release amylin alongside insulin after a meal.",
   },
   "insulin": {
     card: "The pancreatic hormone that lowers blood glucose.",
@@ -2895,7 +3083,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "exenatide": {
     card: "A diabetes drug with an unlikely ancestor in Gila monster venom.",
-    lead: "The first GLP-1 drug came from Gila monster venom rather than human biology, and it works because the enzyme that clears native GLP-1 cannot cut it.",
+    lead: "A peptide isolated from Gila monster venom resists the enzyme that rapidly cleaves human GLP-1.",
   },
   "retatrutide": {
     card: "Three receptor targets in one investigational obesity drug.",
@@ -2934,7 +3122,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "growth-hormone": {
     card: "The pituitary hormone that supports growth after birth.",
-    lead: "Replacing pituitary growth hormone in genuine deficiency is settled medicine, while its use for ageing or muscle rests on no comparable evidence.",
+    lead: "In a study of nine adults, the pattern of growth hormone delivery influenced which metabolic responses investigators observed.",
   },
   "igf-1": {
     card: "A growth factor that carries the liver’s answer to the pituitary.",
@@ -2942,7 +3130,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "igf-2": {
     card: "Before birth, this related growth factor takes a leading role.",
-    lead: "The growth factor that dominates before birth is normally made only from the father's copy of the gene, and one of its three receptors exists only to clear it.",
+    lead: "In fetal liver, IGF2 expression usually favors the paternal copy, while one liver promoter supports expression from both copies.",
   },
   "mgf": {
     card: "Under load, muscle makes a local variant of a familiar growth factor.",
@@ -2959,15 +3147,15 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "ghrelin": {
     card: "Before a meal, the stomach signals hunger.",
-    lead: "The stomach's hunger signal was found after the drugs that mimic it, and one of those, macimorelin, is approved as a diagnostic while ghrelin itself is not a product.",
+    lead: "Nine volunteers consumed an average of 28% more energy at a buffet during ghrelin infusion than during saline infusion.",
   },
   "somatostatin": {
     card: "The endocrine brake on growth hormone secretion.",
-    lead: "The body's broadest hormonal brake lasts only minutes in blood, so medicine uses three longer-lived analogs and never markets the native peptide.",
+    lead: "Somatostatin suppresses pituitary growth hormone release, and researchers have measured the rebound after an infusion ends.",
   },
   "alpha-msh": {
     card: "Pigmentation and appetite depend in part on the same melanocortin.",
-    lead: "One short peptide sets pigment, appetite and inflammation, and each drug taken from it keeps only the part it needs.",
+    lead: "In cultured human melanocytes, the pigment response to α-MSH depended on the growth medium.",
   },
   "acth": {
     card: "The pituitary signal for adrenal cortisol production.",
@@ -2976,7 +3164,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "oxytocin": {
     card: "Labor and milk release depend on the same nine residues.",
     availability: "Approved oxytocin products induce labor and help control postpartum bleeding.",
-    lead: "Its obstetric uses are proven and routine, while no spray or injection has shown a bonding or intimacy benefit in a registered trial.",
+    lead: "A 24-week trial in autistic children and adolescents found no significant difference in social withdrawal with intranasal oxytocin versus placebo.",
   },
   "vasopressin": {
     card: "The water-conserving hormone released when blood becomes concentrated.",
@@ -2988,7 +3176,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "trh": {
     card: "Three residues start the pituitary’s thyroid response.",
-    lead: "The first hypothalamic hormone ever sequenced, once approved as a thyroid-axis diagnostic and since discontinued in the US.",
+    lead: "The hypothalamus releases a three-residue peptide that stimulates pituitary secretion of thyroid-stimulating hormone and prolactin.",
   },
   "pyy": {
     card: "A meal ends, and this intestinal hormone helps signal fullness.",
@@ -3000,7 +3188,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "secretin": {
     card: "A digestive hormone that coordinates bicarbonate release.",
-    lead: "The first hormone ever discovered now helps measure the pancreas’s response to stimulation.",
+    lead: "In 1902, Bayliss and Starling followed a chemical signal from the small intestine to the pancreas.",
   },
   "motilin": {
     card: "The fasting gut’s signal to clear its contents.",
@@ -3012,7 +3200,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "lh": {
     card: "The pituitary hormone whose midcycle surge triggers ovulation.",
-    lead: "The ovulation trigger itself is no longer sold as a US drug, because its sibling hCG does the same job at the gonad and lasts far longer.",
+    lead: "A surge in pituitary LH triggers ovulation, and the same receptor also responds to hCG.",
   },
   "fsh": {
     card: "The pituitary hormone supporting ovarian follicles and sperm production.",
@@ -3037,11 +3225,11 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "pth": {
     card: "The parathyroid hormone that defends blood calcium.",
-    lead: "Given as a constant excess it dissolves bone, and given as a daily pulse it builds bone, which is how the same hormone became an osteoporosis drug.",
+    lead: "In seven healthy volunteers, blood samples taken every minute showed how PTH secretion changed as calcium fell.",
   },
   "calcitonin": {
     card: "When calcium rises, this thyroid hormone slows bone resorption.",
-    lead: "The calcium-lowering counterpart to PTH plays a modest part in human calcium balance, yet its salmon form is still approved for Paget's disease and osteoporosis.",
+    lead: "Calcitonin inhibits bone resorption by osteoclasts, one of several processes that regulate blood calcium in adults.",
   },
   "pthrp": {
     card: "Bone development uses a local signal that some tumors release systemically.",
@@ -3096,7 +3284,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "glutathione": {
     card: "Inside cells, this small antioxidant helps keep oxidation in check.",
     availability: "Established cellular antioxidant. Its biological role alone cannot establish benefits from an injectable product.",
-    lead: "Every cell makes its own glutathione as a redox buffer, and that role says nothing about whether an injected or oral product adds to it.",
+    lead: "Glutathione links glutamate, cysteine and glycine in a tripeptide that helps cells manage oxidative stress.",
   },
   "bpc-157": {
     card: "A much-discussed repair peptide with little controlled human evidence.",
@@ -3113,7 +3301,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "goserelin": {
     card: "An implant for suppressing sex hormones in hormone-sensitive disease.",
-    lead: "An implanted GnRH agonist that works exactly as leuprolide does, flare first and then suppression, and differs mainly in how it is delivered.",
+    lead: "The Zoladex implant releases goserelin over weeks, with an initial rise in gonadotropins followed by suppression.",
   },
   "cetrorelix": {
     card: "During ovarian stimulation, blocking a premature LH surge preserves timing.",
@@ -3159,11 +3347,11 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "mots-c": {
     card: "An exercise-metabolism candidate encoded inside mitochondria.",
     availability: "Exercise and metabolic research remains largely preclinical for the native peptide.",
-    lead: "A peptide encoded in mitochondrial DNA that improves metabolism and exercise capacity in mice, with almost no human data on the native form.",
+    lead: "In a treadmill test of young CD-1 mice, every mouse in the higher-dose MOTS-c group reached the sprint stage.",
   },
   "humanin": {
-    card: "Cell-survival research traces this peptide to mitochondrial DNA.",
-    lead: "A protective peptide encoded in mitochondrial DNA, well documented in cells and animals, with evidence that has not moved beyond the preclinical stage and no settled receptor.",
+    card: "A neuronal cell survival screen led researchers to humanin.",
+    lead: "Humanin protected cultured neuronal cells in a screen involving mutations linked to familial Alzheimer’s disease.",
   },
   "epitalon": {
     card: "The telomerase result comes from cultured human fibroblasts.",
@@ -3171,9 +3359,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Khavinson and colleagues reported telomere elongation in cultured human fibroblasts exposed to Epitalon.",
   },
   "selank": {
-    card: "An anxiety drug in Russia with limited independent clinical evidence.",
-    availability: "Used for anxiety in Russia, with limited independent human evidence.",
-    lead: "A tuftsin-derived peptide used for anxiety in Russia, with little independent human evidence and no approval anywhere else.",
+    card: "A tuftsin derivative studied in anxiety research.",
+    availability: "The rat gene-expression study leaves human anxiety outcomes unresolved.",
+    lead: "A study of Selank measured expression of 84 genes involved in neurotransmission in rat frontal cortex.",
   },
   "ss-31": {
     card: "A Barth syndrome drug with accelerated US approval.",
@@ -3191,14 +3379,14 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Researchers traced KPV uptake in cultured cells and measured inflammation in mice with chemically induced colitis.",
   },
   "dsip": {
-    card: "A sleep-research peptide named for an effect that proved difficult to reproduce.",
-    availability: "Experimental sleep peptide with inconsistent human findings and no established treatment role.",
-    lead: "Named for a sleep effect that never reliably replicated in people, and still without an established receptor or treatment role.",
+    card: "Researchers named this peptide for a proposed effect on sleep.",
+    availability: "Experimental sleep peptide with unresolved physiological activity.",
+    lead: "Researchers detected DSIP-like material in human blood, but the identity of the circulating material remains uncertain.",
   },
   "semax": {
-    card: "A Russian nootropic derived from an adrenal hormone fragment.",
-    availability: "Used as a nootropic in Russia. Independent controlled human evidence is limited.",
-    lead: "An ACTH-derived peptide used as a nootropic in Russia that acts through brain neurotrophins, with little independent controlled human evidence.",
+    card: "A rat study measured BDNF in two brain regions.",
+    availability: "Researchers have studied this ACTH fragment in rats. Human cognitive benefit remains uncertain.",
+    lead: "In rats, Semax increased BDNF levels in the basal forebrain while levels in the cerebellum showed no increase.",
   },
   "ara-290": {
     card: "Corneal nerve fibers and pain scores tell different stories in sarcoidosis.",
