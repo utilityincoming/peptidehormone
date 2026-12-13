@@ -28,6 +28,11 @@ export function ComparisonScroll({ label, className, children, disabled = false 
     const region = event.currentTarget;
     const control = event.target;
     if (control === region || !control.matches(":focus-visible")) return;
+    // Native focus scrolling treats the area behind the sticky header as visible.
+    const header = document.querySelector("header");
+    const top = (header?.getBoundingClientRect().bottom ?? 0) + 4;
+    const offset = control.getBoundingClientRect().top - top;
+    if (offset < 0) window.scrollBy({ top: offset, behavior: "instant" });
     const rowLabel = control.closest("tr")?.firstElementChild;
     if (!rowLabel || getComputedStyle(rowLabel).position !== "sticky" || rowLabel.contains(control)) return;
     const left = rowLabel.getBoundingClientRect().right + 4;
