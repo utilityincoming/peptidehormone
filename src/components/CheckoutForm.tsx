@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { track } from "@vercel/analytics";
 
 // Embedded Stripe Checkout form for the Research Pass. Stripe.js is loaded
 // from js.stripe.com (never bundled — PCI requirement); the `dahlia` build
@@ -54,6 +55,7 @@ export default function CheckoutForm() {
   const [paid, setPaid] = useState(false);
   const [available, setAvailable] = useState(false);
   const started = useRef(false);
+  useEffect(() => { track("checkout_viewed"); }, []);
 
   useEffect(() => {
     if (!ready || started.current) return;

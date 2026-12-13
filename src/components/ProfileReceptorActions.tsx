@@ -1,3 +1,4 @@
+import { AskResearch } from "@/components/AskResearch";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
@@ -31,6 +32,8 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
             : "The catalog has no documented direct receptor action for this peptide."}</p>
         </div>
       )}
+      <AskResearch source="profile" topic={hormone.name}
+        question={`Which effects of ${hormone.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
     </section>
   );
 }
