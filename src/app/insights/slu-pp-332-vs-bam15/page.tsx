@@ -11,7 +11,6 @@ import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 
 const insight = getInsight("slu-pp-332-vs-bam15")!;
-const description = "SLU-PP-332 vs BAM15: ERR agonism, mitochondrial uncoupling, mouse results, missing human evidence, and why an untested stack is not exercise in a pill. Includes SLU-PP-915, the orally bioavailable ERR successor.";
 export const metadata: Metadata = insightMetadata(insight, "SLU-PP-332 vs BAM15: mechanisms, evidence and safety");
 const REF = {
   exercise: "https://pubmed.ncbi.nlm.nih.gov/36988910/",

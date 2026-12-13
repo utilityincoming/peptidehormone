@@ -7,6 +7,7 @@ import {
   uniqueComparePairs,
   canonicalComparePair,
   compareFaq,
+  comparisonReady,
 } from "./compare";
 import { HORMONES, getHormone } from "./hormones";
 
@@ -88,7 +89,7 @@ describe("staticComparePairs", () => {
 });
 
 describe("canonicalComparePair", () => {
-  it("puts the parent/native molecule first regardless of input order", () => {
+  it("sorts native and analog slugs alphabetically", () => {
     assert.deepEqual(canonicalComparePair("glp-1", "semaglutide"), ["glp-1", "semaglutide"]);
     assert.deepEqual(canonicalComparePair("semaglutide", "glp-1"), ["glp-1", "semaglutide"]);
   });
@@ -134,4 +135,14 @@ describe("compareFaq", () => {
     assert.match(blob, /liraglutide/i);
     assert.match(blob, new RegExp(a.receptor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   });
+});
+
+it("requires two positive measurements, two references and substantive mechanism data", () => {
+  const h = getHormone("oxytocin")!;
+  assert.ok(comparisonReady(h));
+  for (const change of [{mw:0}, {halfLifeMin:undefined}, {facts:["one"]}, {mechanism:"short"}, {slug:"unreferenced"}]) {
+    assert.ok(!comparisonReady({...h, ...change}));
+  }
+  for (const [a,b] of uniqueComparePairs()) assert.ok(a < b);
+  assert.ok(uniqueComparePairs().some(([a,b]) => a === "oxytocin" && b === "vasopressin"));
 });

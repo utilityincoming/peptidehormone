@@ -90,7 +90,7 @@ export default async function HormonePage({
 
   // Long-form insights that treat this molecule directly — surfaced only when
   // one applies, so the cross-link stays a signal rather than boilerplate.
-  const deepDives = insightsForHormone(h.slug).slice(0, 3);
+  const deepDives = insightsForHormone(h.slug);
 
   // Per-claim provenance tiers for the quantitative properties, and the computed
   // page-level floor - the Standard, surfaced where the claims actually sit.
@@ -555,7 +555,7 @@ export default async function HormonePage({
           {/* ── Sidebar ── */}
           <aside className="min-w-0 space-y-8">
             <section className="reference-card p-5">
-              <h2 className="font-display text-lg font-semibold">Compare {h.abbr ?? h.name}</h2>
+              <h2 className="font-display text-lg font-semibold">Related comparisons for {h.abbr ?? h.name}</h2>
               <ul className="mt-2 divide-y divide-ink/10 text-sm">
                 {comparisons.map(([a, b]) => {
                   const other = getHormone(a === h.slug ? b : a);
@@ -573,13 +573,13 @@ export default async function HormonePage({
             </section>
 
 
-            {deepDives.length > 0 && (
+            {deepDives.length > 0 ? (
               <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
                 <span className={`font-mono text-[11px] uppercase tracking-wide ${accent}`}>
                   {deepDives.length > 1 ? "Deep-dives" : "Deep-dive"}
                 </span>
                 <h3 className="mt-2 font-display text-base font-semibold">
-                  Go deeper on {h.abbr ?? h.name}
+                  Essays citing {h.abbr ?? h.name}
                 </h3>
                 <ul className="mt-4 space-y-4">
                   {deepDives.map((ins) => (
@@ -599,6 +599,11 @@ export default async function HormonePage({
                   ))}
                 </ul>
               </div>
+            ) : (
+              <section className="reference-card p-5">
+                <h3 className="font-semibold">Essays citing {h.abbr ?? h.name}</h3>
+                <p className="mt-2 text-sm">No dedicated essay yet. <Link href="/insights" className="underline">Explore all Insights</Link></p>
+              </section>
             )}
 
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

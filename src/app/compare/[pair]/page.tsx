@@ -1,7 +1,8 @@
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { referencesFor } from "@/lib/references";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { CompareTable } from "@/components/tools/CompareTable";
@@ -65,6 +66,7 @@ export default async function ComparePairPage({
   const b = getHormone(parsed[1]);
   if (!a || !b) notFound();
 
+  if (a.slug > b.slug) permanentRedirect("/compare/" + comparePairPath(b.slug, a.slug));
   const faqs = compareFaq(a, b);
   const editorial = comparisonEditorial(a.slug, b.slug);
   const pairs = uniqueComparePairs();
@@ -80,7 +82,7 @@ export default async function ComparePairPage({
     );
     return records.length ? [{ hormone: h, basis: row.basis, records }] : [];
   });
-  const reverse = comparePairPath(b.slug, a.slug);
+
   // Deep-dives that treat either molecule — closes the compare ↔ insights loop.
   // Molecule a's pieces first, then b's, deduped; primary-subject order preserved.
   const deepDives = Array.from(
@@ -186,12 +188,23 @@ export default async function ComparePairPage({
             </section>
           )}
 
+          <section className="mt-12">
+            <h2 className="font-display text-2xl font-semibold">Mechanisms and sources</h2>
+            <p className="mt-2 text-sm text-secondary">These references cover each molecule separately. A side-by-side comparison cannot establish relative efficacy.</p>
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
+              {[a, b].map(h => <article key={h.slug} className="reference-card p-5">
+                <h3 className="font-display text-xl font-semibold"><Link href={`/hormones/${h.slug}`}>{h.name}</Link></h3>
+                <p className="mt-3 leading-7">{h.mechanism}</p>
+                <ul className="mt-4 space-y-3 text-sm text-accent">
+                  {referencesFor(h.slug).map(r => <li key={r.pmid}>
+                    <a className="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`}>{r.title}</a> ({r.year})
+                  </li>)}
+                </ul>
+              </article>)}
+            </div>
+          </section>
           <p className="mt-10 text-sm text-ink/50">
-            Prefer the other order?{" "}
-            <Link href={`/compare/${reverse}`} className="text-accent hover:underline">
-              {b.name} vs {a.name}
-            </Link>
-            . Or open the{" "}
+            Open the{" "}
             <Link
               href={`/tools/compare?ids=${a.slug},${b.slug}`}
               className="text-accent hover:underline"

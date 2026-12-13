@@ -63,3 +63,9 @@ describe("hormoneLd: scope", () => {
     }
   });
 });
+
+it("adds Drug only for approved records", () => {
+  const drug = (slug: string) => graphOf(hormoneLd(getHormone(slug)!)).some(n => n["@type"] === "Drug");
+  assert.equal(drug("semaglutide"), true);
+  assert.equal(drug("retatrutide"), false);
+});

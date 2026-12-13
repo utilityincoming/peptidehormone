@@ -1,7 +1,7 @@
 // Google Search Console — organic query expansion report.
 //
 // Pulls Search Analytics data for a verified property and writes a prioritized
-// worklist: striking-distance queries (positions 5-20, one nudge from the top),
+// worklist: striking-distance queries (positions 8-20, one nudge from the top),
 // low-CTR high-impression queries (title/meta rewrite candidates), emerging
 // queries (rising in the last window), and a full ranked query dump.
 //
@@ -234,15 +234,18 @@ async function main() {
     position: r.position,
   }))
 
-  // 1. Striking distance — positions 5-20, ordered by impressions (biggest upside).
+  // 1. Striking distance — positions 8-20, ordered by impressions (biggest upside).
   const strikingDistance = q
-    .filter((r) => r.position >= 5 && r.position <= 20)
+    .filter((r) => r.position >= 8 && r.position <= 20)
     .sort((a, b) => b.impressions - a.impressions)
 
   // 2. Low-CTR opportunities — decent impressions, CTR well below what the
   //    position "should" earn. Title/meta rewrite candidates. For sparse data
   //    we just flag anything with impressions but very few clicks.
   const minImpr = totals.impressions > 500 ? 20 : 3
+  const pages = await fetchQueries(token, startDate, endDate, ["page"])
+  const pageOpportunities = pages.filter(r => r.impressions >= minImpr && r.ctr < 0.02)
+    .sort((a, b) => b.impressions - a.impressions || a.ctr - b.ctr)
   const lowCtr = q
     .filter((r) => r.impressions >= minImpr && r.position <= 15 && r.ctr < 0.02)
     .sort((a, b) => b.impressions - a.impressions)
@@ -309,7 +312,7 @@ ${
     ? '> ⚠ **Very little data yet.** This property is new — treat everything below as early signal, not conclusions. Re-run weekly and watch what accretes.\n'
     : ''
 }
-## 1. Striking distance (positions 5–20)
+## 1. Striking distance (positions 8–20)
 One improvement — better title, a dedicated section, an internal link — can push these into the top 5 where the clicks are. Highest-ROI list here.
 
 ${mdTable(
@@ -317,6 +320,12 @@ ${mdTable(
   strikingDistance
     .slice(0, 40)
     .map((r) => [r.query, r.impressions, r.clicks, pct(r.ctr), round(r.position)]),
+)}
+
+## Pages with CTR below 2% and at least ${minImpr} impressions
+${mdTable(
+  ['Page', 'Impr.', 'Clicks', 'CTR', 'Pos.'],
+  pageOpportunities.map(r => [r.keys[0], r.impressions, r.clicks, pct(r.ctr), round(r.position)]),
 )}
 
 ## 2. Low-CTR rewrite candidates (pos ≤15, CTR <2%)

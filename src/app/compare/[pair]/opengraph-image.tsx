@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getHormone } from "@/lib/hormones";
-import { parseComparePair, staticComparePairs, comparePairPath } from "@/lib/compare";
+import { parseComparePair, uniqueComparePairs, comparePairPath } from "@/lib/compare";
 
 export function generateStaticParams() {
-  return staticComparePairs().map(([a, b]) => ({ pair: comparePairPath(a, b) }));
+  return uniqueComparePairs().map(([a, b]) => ({ pair: comparePairPath(a, b) }));
 }
 
 export const alt = "Peptide hormone comparison";
@@ -19,9 +19,9 @@ export default async function Image({ params }: { params: Promise<{ pair: string
   const title = a && b ? `${a.abbr ?? a.name} vs ${b.abbr ?? b.name}` : "Comparison";
   return new ImageResponse(
     ogImage({
-      eyebrow: "Comparison",
+      eyebrow: "Comparison · Receptors and evidence",
       title,
-      subtitle: a && b ? `${a.summary} ${b.summary}` : undefined,
+      subtitle: a && b ? `Evidence grades · ${a.evidence ?? "Established"} / ${b.evidence ?? "Established"}` : undefined,
     }),
     { ...size, fonts: await ogFonts() },
   );

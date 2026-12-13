@@ -55,6 +55,7 @@ test("pair picker opens curated and custom pairs with evidence-aware differences
 
 test("compares label-reported binding independently of receptor action", async ({page}) => {
   await page.goto("/compare/somatostatin-vs-pasireotide");
+  await expect(page).toHaveURL(/pasireotide-vs-somatostatin/);
   await page.getByLabel("Show differing rows only").check();
   const row = page.getByRole("row", {name: /^SSTR4 /});
   await expect(row.getByRole("cell").last()).toContainText("Unknown");
@@ -84,8 +85,8 @@ test("full-length thymosin binding values stay with the assayed form", async ({ 
     ["IL-22 binding protein", "Kd 9.69 µM"],
   ]) {
     const row = matrix.getByRole("row", {name: new RegExp("^" + target)});
-    await expect(row.getByRole("cell").first().getByRole("link", {name: value})).toHaveAttribute("href", /41467542/);
-    await expect(row.getByRole("cell").last()).toContainText("Affinity · Unknown");
+    await expect(row.getByRole("cell").last().getByRole("link", {name: value})).toHaveAttribute("href", /41467542/);
+    await expect(row.getByRole("cell").first()).toContainText("Affinity · Unknown");
     await expect(row.locator(".action-label")).toHaveText(["Unknown", "Unknown"]);
   }
 });

@@ -22,6 +22,10 @@ export function GET() {
     "",
     `> An editorially independent, research-grade reference on the peptide hormone system — ${HORMONES.length} molecules across ${FAMILIES.length} signaling families, each sourced from PubMed and graded on a five-tier evidence ladder.`,
     "",
+    `- [Catalog](${SITE}/catalog)`,
+    `- [Comparisons](${SITE}/compare) · ${uniqueComparePairs().length} pairs`,
+    `- [Evidence methodology](${SITE}/methodology)`,
+    "",
     "Educational reference only, not medical advice. Every monograph cites its PubMed references by PMID and carries an explicit evidence tier (Established through Limited) and molecule type (endogenous, analog, or research peptide). Sourced, not asserted.",
   ];
 
