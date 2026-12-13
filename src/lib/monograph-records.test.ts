@@ -14,7 +14,7 @@ test("only explicit estimates get half-life claims and model inputs", () => {
     assert.doesNotMatch(JSON.stringify(hormoneLd(h)), /The reported circulating half-life/);
   }
   assert.equal(halfLifeTier({ ...getHormone("insulin")!, slug: "new-entry" }), undefined);
-  for (const slug of ["mgf", "igf-1-lr3", "survodutide", "amycretin", "lanreotide", "bpc-157"]) {
+  for (const slug of ["mgf", "igf-1-lr3", "survodutide", "amycretin", "kpv", "epitalon", "ara-290", "ghk-cu", "aod-9604", "bpc-157"]) {
     const h = getHormone(slug)!;
     assert.ok(h.pkNote);
     assert.equal(halfLifeTier(h), undefined);
@@ -67,4 +67,44 @@ test("FDA safety history stays separate from recommendations and approval", () =
   }
   assert.match(regulatoryFor("kisspeptin")!.source!.url, /fda.gov\/drugs\/human-drug-compounding/);
   assert.match(regulatoryFor("kisspeptin")!.basis, /specifically for compounded kisspeptin-10/);
+});
+
+test("outcomes retain the matching experiment, sponsor or product record", () => {
+  for (const [slug, phrase, record] of [
+    ["retatrutide", "efficacy estimand", "investor.lilly.com"],
+    ["maridebart-cafraglutide", "465-person", "40549887"],
+    ["pramlintide", "25, 28 and 29", "4aea30ff"],
+    ["kpv", "colitis", "18061177"],
+    ["cjc-1295", "nine to eleven days", "16352683"],
+    ["aod-9604", "536 people", "PMC3130908"],
+    ["ipamorelin", "P = 0.15", "25331030"],
+    ["ara-290", "P = 0.157", "28475703"],
+    ["ghk-cu", "palmitoylated", "39963574"],
+    ["epitalon", "fibroblast", "12937682"],
+    ["tb-500", "Ac-LKKTETQ", "22962027"],
+    ["lanreotide", "human SSTR2", "6e4a41fd"],
+    ["octreotide", "SSTR2", "35210615"],
+    ["pasireotide", "SSTR5", "a09a25fc"],
+    ["brenipatide", "asthma", "NCT07219173"],
+    ["cagrilintide", "nausea", "34798060"],
+    ["sermorelin", "determined", "2013-04827"],
+    ["ss-31", "open-label extension", "dailymed.nlm.nih.gov"],
+  ]) {
+    const h = getHormone(slug)!;
+    const index = h.facts.findIndex(f => f.includes(phrase));
+    assert.ok(h.factSources[index]?.some(r => r.url.includes(record)), slug);
+    assert.ok(JSON.stringify(hormoneLd(h)).includes(record), slug);
+  }
+});
+
+test("depot release, effective half-life and immediate-release models stay distinct", () => {
+  const depot = getHormone("lanreotide")!;
+  assert.match(depot.halfLife!, /23–30 days.*Somatuline Depot/);
+  assert.equal(halfLifeTier(depot), "clinical");
+  assert.equal(depot.halfLifeMin, undefined);
+  assert.match(getHormone("pasireotide")!.pkNote!, /accumulation/);
+  const injection = getHormone("octreotide")!;
+  assert.match(injection.halfLife!, /1.7–1.9 h/);
+  assert.equal(injection.halfLifeMin, 108);
+  assert.doesNotMatch(getHormone("cjc-1295")!.halfLife!, /without DAC/);
 });

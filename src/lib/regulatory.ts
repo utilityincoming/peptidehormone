@@ -175,7 +175,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   retatrutide: {
     status: "investigational",
-    basis: "Phase 3 obesity and diabetes results published (TRIUMPH-1, TRIUMPH-2). Lilly has said it plans a U.S. BLA in Q1 2027. Not approved.",
+    basis: "Phase 3 obesity and diabetes results published (TRIUMPH-1, TRIUMPH-2). Not approved.",
   },
   survodutide: {
     status: "investigational",
@@ -183,7 +183,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   brenipatide: {
     status: "investigational",
-    basis: "Phase 3 RENEW program (Eli Lilly) in alcohol use disorder and major depressive disorder; Phase 2 across psychiatric, addiction, gut and airway indications. No approval.",
+    basis: "Phase 3 RENEW trials study alcohol use disorder and major depressive disorder. Brenipatide remains investigational.",
   },
   pramlintide: {
     status: "approved",

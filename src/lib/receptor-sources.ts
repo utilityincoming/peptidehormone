@@ -25,13 +25,6 @@ const SIGNIFOR_BINDING = {
   url: label("a09a25fc-a5a3-0c82-e053-2995a90a5d74"),
   finding: "Binding to human SSTR subtypes in the same assay. Values are mean IC50 in nM.",
 };
-const HIGH_SSTR2: ReceptorSource = {
-  actions: { SSTR2: "agonist" },
-  title: "Somatostatin analog receptor pharmacology",
-  url: "https://pubmed.ncbi.nlm.nih.gov/39733775/",
-  finding: "The article describes octreotide and lanreotide as activating somatostatin analogs with high affinity for SSTR2.",
-};
-
 // Attach a citation only when both the target and the reported direction match.
 export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[] | undefined>> = {
   tirzepatide: [{
@@ -225,7 +218,12 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     title: "Octreotide-bound active SSTR5",
     url: "https://pubmed.ncbi.nlm.nih.gov/38885377/",
     finding: "Cryo-EM and functional analysis characterized the octreotide–SSTR5–Gi complex.",
-  }, HIGH_SSTR2],
+  }, {
+    actions: { SSTR2: "agonist" },
+    title: "Octreotide-bound active SSTR2",
+    url: "https://pubmed.ncbi.nlm.nih.gov/35210615/",
+    finding: "Cryo-EM resolved octreotide bound to active SSTR2 in a complex with Gi3.",
+  }],
   "pasireotide": [{
     actions: { SSTR1: "agonist", SSTR2: "agonist", SSTR3: "agonist", SSTR5: "agonist" },
     ...SIGNIFOR_BINDING,
@@ -249,11 +247,11 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132413#section=Mechanism-of-Action",
     finding: "The record describes GHRH receptor binding and stimulation of growth hormone secretion.",
   }],
-  "lanreotide": [HIGH_SSTR2, {
-    actions: { SSTR5: "agonist" },
-    title: "PubChem · lanreotide mechanism of action",
-    url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918011#section=Mechanism-of-Action",
-    finding: "The mechanism record identifies SSTR2 and SSTR5 as mediators of lanreotide action.",
+  "lanreotide": [{
+    actions: { SSTR2: "agonist", SSTR5: "agonist" },
+    title: "Somatuline Depot prescribing information, §12.1",
+    url: label("6e4a41fd-a753-4362-87ee-8cc56ed3660d"),
+    finding: "The label reports high affinity for human SSTR2 and SSTR5 and links activity at these receptors to growth hormone inhibition.",
   }],
   "ara-290": [{
     actions: { IRR: "agonist" },

@@ -36,6 +36,8 @@ const EXTRA_PAIRS: [string, string][] = [
     .map((slug): [string, string] => ["tesamorelin", slug]),
   ...["gnrh", "lh", "fsh", "hcg", "leuprolide", "goserelin", "cetrorelix"]
     .map((slug): [string, string] => ["kisspeptin", slug]),
+  // ARA-290 has a review estimate without a human modeling cohort.
+  ["ara-290", "ss-31"],
   ["semaglutide", "tirzepatide"],
   ["tirzepatide", "retatrutide"],
   ["survodutide", "tirzepatide"],
