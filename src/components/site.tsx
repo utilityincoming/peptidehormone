@@ -31,7 +31,6 @@ export function Wordmark({ className = "" }: { className?: string }) {
 
 const PRIMARY_LINKS = [
   { href: "/catalog", label: "Catalog" },
-  { href: "/families", label: "Families" },
   { href: "/insights", label: "Insights" },
   { href: "/pipeline", label: "Pipeline" },
   { href: "/tools", label: "Tools" },
@@ -67,17 +66,22 @@ export function SiteHeader() {
 export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
   return (
     <footer className="site-colophon border-t border-ink/[0.06] bg-surface-deep">
-      <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
+      <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Wordmark />
           <p className="mt-4 text-sm leading-6 text-muted">
             An independent reference on peptide hormones and the research behind them.
           </p>
+          {agent && (
+            <Link href="/research" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
+              Ask the agent →
+            </Link>
+          )}
         </div>
-        <div className="flex gap-14 text-sm">
+        <nav aria-label="Footer" className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 text-sm sm:grid-cols-[max-content_max-content] sm:gap-x-16 md:shrink-0 lg:gap-x-24">
           <div>
-            <p className="font-medium text-muted"><Link href="/families" className="hover:text-ink">Families</Link></p>
-            <ul className="mt-3 space-y-2 text-secondary">
+            <p className="font-medium text-ink"><Link href="/families" className="hover:underline">Families</Link></p>
+            <ul className="mt-2 text-secondary [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center">
               {FAMILIES.slice(0, 3).map((f) => (
                 <li key={f.slug}>
                   <Link href={`/families/${f.slug}`} className="hover:text-ink">{f.name}</Link>
@@ -86,19 +90,14 @@ export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
             </ul>
           </div>
           <div>
-            <p className="font-medium text-muted">Explore</p>
-            <ul className="mt-3 space-y-2 text-secondary">
-              {agent && <li><Link href="/research" className="text-accent hover:underline">Ask the agent →</Link></li>}
+            <p className="font-medium text-ink">Explore</p>
+            <ul className="mt-2 text-secondary [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center">
               <li><Link href="/catalog" className="hover:text-ink">Catalog</Link></li>
               <li><Link href="/insights" className="hover:text-ink">Insights</Link></li>
-              <li><Link href="/compare" className="hover:text-ink">Comparisons</Link></li>
               <li><Link href="/tools" className="hover:text-ink">Tools</Link></li>
-              <li><Link href="/glossary" className="hover:text-ink">Glossary</Link></li>
-              <li><Link href="/available" className="hover:text-ink">Research-use status</Link></li>
-              <li><Link href="/methodology" className="hover:text-ink">Methodology</Link></li>
             </ul>
           </div>
-        </div>
+        </nav>
       </Container>
       <Container className="border-t border-ink/[0.06] py-6 text-xs">
         <p className="text-muted">PeptideHormone.com © {process.env.BUILD_YEAR}</p>
