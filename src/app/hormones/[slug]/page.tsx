@@ -12,7 +12,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HORMONES, getHormone, hormonesByFamily, halfLifeForLink, hormoneFaq } from "@/lib/hormones";
 import { hormoneMetaTitle, hormoneMetaDescription, aliasesFor } from "@/lib/aliases";
-import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
+import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { referencesFor } from "@/lib/references";
 import { getFamily } from "@/lib/families";
 import { insightsForHormone } from "@/lib/insights";
@@ -141,7 +141,7 @@ export default async function HormonePage({
               {h.slug === "eloralintide" ? (
                 <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
                   <a className="profile-compare" href="#eloralintide-evidence-watch">Read the phase 2 evidence</a>
-                  <Link className="py-2 text-sm font-semibold underline underline-offset-4" href={`/compare/${comparePairPath("amylin", h.slug)}`}>
+                  <Link className="py-2 text-sm font-semibold underline underline-offset-4" href={compareHref("amylin", h.slug)}>
                     Compare with amylin
                   </Link>
                 </nav>
@@ -562,7 +562,7 @@ export default async function HormonePage({
                   const other = getHormone(a === h.slug ? b : a);
                   return (
                     <li key={comparePairPath(a, b)}>
-                      <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
+                      <Link href={compareHref(a, b)} className="block py-2 text-accent hover:underline">
                         {h.abbr ?? h.name} vs {other?.abbr ?? other?.name}
                       </Link>
                     </li>

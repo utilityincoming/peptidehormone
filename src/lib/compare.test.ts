@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   comparePairPath,
+  compareHref,
   parseComparePair,
   staticComparePairs,
   uniqueComparePairs,
@@ -10,6 +11,13 @@ import {
   comparisonReady,
 } from "./compare";
 import { HORMONES, getHormone } from "./hormones";
+
+describe("compareHref", () => {
+  it("always links in canonical order", () => {
+    assert.equal(compareHref("tirzepatide", "retatrutide"), "/compare/retatrutide-vs-tirzepatide");
+    assert.equal(compareHref("retatrutide", "tirzepatide"), "/compare/retatrutide-vs-tirzepatide");
+  });
+});
 
 describe("comparePairPath", () => {
   it("builds a-vs-b from two slugs", () => {

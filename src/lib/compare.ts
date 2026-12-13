@@ -12,6 +12,12 @@ export function comparePairPath(a: string, b: string): string {
   return `${a}-vs-${b}`;
 }
 
+/** Link target for a comparison, always in canonical (alphabetical) order so it never redirects. */
+export function compareHref(a: string, b: string): string {
+  const [first, second] = a < b ? [a, b] : [b, a];
+  return `/compare/${comparePairPath(first, second)}`;
+}
+
 export function parseComparePair(pair: string): [string, string] | null {
   const parts = pair.split("-vs-");
   if (parts.length !== 2) return null;

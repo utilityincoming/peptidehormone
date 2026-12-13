@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { getHormone, hormonesByFamily, type Hormone } from "@/lib/hormones";
-import { comparePairPath, uniqueComparePairs } from "@/lib/compare";
+import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { insightsForFamily } from "@/lib/insights";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -261,7 +261,7 @@ export default async function FamilyHub({
               <ul className="mt-3 grid gap-2 text-sm">
                 {familyPair && (
                   <li>
-                    <SidebarAction href={`/compare/${comparePairPath(...familyPair)}`} kicker="Featured comparison">
+                    <SidebarAction href={compareHref(...familyPair)} kicker="Featured comparison">
                       {getHormone(familyPair[0])?.name} <span className="font-normal text-muted">vs</span> {getHormone(familyPair[1])?.name}
                     </SidebarAction>
                   </li>
@@ -292,7 +292,7 @@ export default async function FamilyHub({
                       <ul className="mt-1 divide-y divide-ink/10">
                         {pairs.map(([a, b]) => (
                           <li key={comparePairPath(a, b)}>
-                            <Link href={`/compare/${comparePairPath(a, b)}`} className="block py-2 text-accent hover:underline">
+                            <Link href={compareHref(a, b)} className="block py-2 text-accent hover:underline">
                               {getHormone(a)?.name} vs {getHormone(b)?.name}
                             </Link>
                           </li>
