@@ -2,9 +2,11 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import { kv } from "@/lib/store";
 
-export const metadata = { title: "Shared research answer", robots: {index:false, follow:false}, referrer: "no-referrer" as const };
+export const metadata = { title: "Shared research answer", description: "Read a time-limited answer from the Peptide Hormone research agent.", robots: {index:false, follow:false}, referrer: "no-referrer" as const };
 
 export default async function Answer({params}: {params: Promise<{id:string}>}) {
   const {id} = await params;
@@ -12,6 +14,9 @@ export default async function Answer({params}: {params: Promise<{id:string}>}) {
   const answer = await kv("GET", "answer:" + id).catch(() => null);
   if (typeof answer !== "string") notFound();
   return <>
+    <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd([
+      {name:"Home",path:"/"}, {name:"Research",path:"/research"}, {name:"Shared answer",path:"/research/answers/" + id},
+    ]) }} />
     <SiteHeader />
     <main id="main" className="flex-1">
       <Container className="py-12">

@@ -128,7 +128,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   useEffect(() => {
     const transcript = scrollRef.current;
     if (!transcript) return;
-    if (!messages.length) {
+    if (!messages.length && status?.remaining !== 0) {
       transcript.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
@@ -136,7 +136,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
       top: transcript.scrollHeight,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
-  }, [messages, loading]);
+  }, [messages, loading, status?.remaining]);
 
   async function send(text: string) {
     const trimmed = text.trim();
@@ -237,7 +237,8 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     setError(null);
     setInput("");
     const url = new URL(window.location.href);
-    if (url.searchParams.has("q")) {
+    if (url.searchParams.has("q") || url.searchParams.has("draft")) {
+      url.searchParams.delete("draft");
       url.searchParams.delete("q");
       window.history.replaceState(window.history.state, "", url);
     }
