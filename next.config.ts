@@ -21,6 +21,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { BUILD_YEAR: String(new Date().getUTCFullYear()) },
   poweredByHeader: false,
   images: {
     // No remote images are used; keep the optimizer closed to third-party hosts.

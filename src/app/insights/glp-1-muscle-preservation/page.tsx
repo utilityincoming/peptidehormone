@@ -385,7 +385,7 @@ function TrialTable() {
         </tbody>
       </table>
       <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        Phase-2 data as reviewed October 2026. Evidence grade varies — one peer-reviewed,
+        Phase-2 data as reviewed {insight.reviewed}. Evidence grade varies — one peer-reviewed,
         two topline/interim, and interim figures are routinely revised on full
         publication. All are body-composition, not yet functional-outcome, results.
       </figcaption>
