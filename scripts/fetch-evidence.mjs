@@ -16,7 +16,7 @@
  *   PubMed E-utilities esearch — Title/Abstract hits for the molecule's name,
  *     abbreviation and verified brand aliases; plus the last-five-year slice.
  *
- * No dependencies. Node 18+. Writes src/lib/evidence-live.ts.
+ * Node 26 with tsx for the local editorial snapshot. Writes src/lib/evidence-live.ts.
  *   node scripts/fetch-evidence.mjs            # refresh everything
  *   node scripts/fetch-evidence.mjs bpc-157    # one molecule (debug, no write)
  *
@@ -187,6 +187,11 @@ ${lines.join("\n")}
 
 async function main() {
   const only = process.argv[2];
+  if (!only || only === "--digest-only") {
+    const { tsImport } = await import("tsx/esm/api");
+    await tsImport("./evidence-digest.ts", import.meta.url);
+    if (only) return;
+  }
   const aliases = readAliases();
   const catalog = readCatalog().filter((h) => !only || h.slug === only);
   const retrieved = new Date().toISOString().slice(0, 10);

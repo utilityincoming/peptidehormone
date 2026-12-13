@@ -1,3 +1,4 @@
+import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { Kicker } from "@/components/Kicker";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -92,12 +93,13 @@ export function CrossLink({ href, label }: { href: string; label: string }) {
  */
 export function AlsoOn({ essay }: { essay: string }) {
   const groups = alsoOnFor(essay);
-  if (!groups.length) return null;
+  if (!groups.length) return <EvidenceUpdates />;
   const names = (slugs: string[]) => {
     const n = slugs.map((s) => getHormone(s)?.name ?? s);
     return n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`;
   };
   return (
+    <>
     <aside className="mb-6 text-sm leading-6 text-secondary" aria-label="Other essays on this molecule">
       {groups.map((g) => (
         <p key={g.molecules.join()} className="mt-2">
@@ -111,6 +113,8 @@ export function AlsoOn({ essay }: { essay: string }) {
         </p>
       ))}
     </aside>
+    <EvidenceUpdates />
+    </>
   );
 }
 

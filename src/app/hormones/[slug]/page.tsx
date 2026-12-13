@@ -1,3 +1,4 @@
+import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { sequenceFor } from "@/lib/sequences";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
@@ -647,6 +648,7 @@ export default async function HormonePage({
             </p>
             {note ? <div className="source-utility"><SupplierBlock note={note} endogenous={h.type === "endogenous"} /></div>
               : <ResearchSources name={h.abbr ?? h.name} />}
+            <EvidenceUpdates />
           </aside>
         </Container>
       </main>
