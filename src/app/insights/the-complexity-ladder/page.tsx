@@ -294,8 +294,7 @@ export default function Article() {
                 failings, and the asymmetry is in the available information, not the person holding it.
               </P>
               <P>
-                The commodity peptides are everywhere and easy to check, so trust there is nearly free
-                and largely settled. Trust and availability only become live variables as you climb the
+                The commodity peptides are everywhere and easy to check, so verification usually costs little. Trust and availability only become live variables as you climb the
                 complexity ladder into folded, expressed, assembled molecules — and at that altitude
                 the question stops being &ldquo;is this real&rdquo; and becomes &ldquo;has a real,
                 competitive, accountable supply chain formed around this yet.&rdquo; For the frontier
@@ -310,7 +309,7 @@ export default function Article() {
             <Callout label="The real insight">
               Reliability isn&rsquo;t a property a molecule has; it&rsquo;s what a market does to a
               molecule it can both make and check. Short peptides clear both bars cheaply, so trust
-              there is nearly free. Climb into folded biologics — where correctness lives in the fold
+              there costs little. Climb into folded biologics — where correctness lives in the fold
               and only a bioassay can confirm it — and both bars get expensive at once. That is where
               trust and availability finally start to mean something. <Em>Complexity, not fraud,</Em>{" "}
               is the axis.

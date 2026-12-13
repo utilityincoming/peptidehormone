@@ -2,7 +2,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { Kicker } from "@/components/Kicker";
-import { NO_AFFILIATE } from "@/lib/trust";
+import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -56,7 +56,7 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "independent",
     title: "How this is funded",
-    body: `${NO_AFFILIATE} The methodology sets out how the reference is funded.`,
+    body: fundingStatement(),
   },
 ];
 

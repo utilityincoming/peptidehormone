@@ -287,7 +287,7 @@ export default function HalfLifeCalculator({
           <p className="text-xs leading-5 text-ink/40">
             A one-compartment, first-order model. &ldquo;Dose&rdquo; is relative —
             results scale with whatever amount you enter. Find a compound&rsquo;s
-            half-life via the research agent or the literature.
+            half-life in the published literature.
           </p>
         </div>
 

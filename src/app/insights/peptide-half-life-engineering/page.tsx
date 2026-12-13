@@ -176,8 +176,8 @@ export default function Article() {
                 and a receptor called FcRn reaches into those compartments, grabs albumin
                 and antibodies specifically, and carries them back out to the bloodstream
                 before they can be broken down. It is a salvage system, and it is the
-                reason albumin and IgG survive for around three weeks while a naked peptide
-                of the same journey lasts minutes.
+                reason albumin and IgG survive for around three weeks while an unmodified peptide
+                in circulation may last only minutes.
               </P>
               <SalvageLoop />
               <P>
@@ -240,7 +240,7 @@ export default function Article() {
 
             <Section title="What a week actually buys">
               <P>
-                Stretching a half-life is not simply a convenience upgrade. It changes the
+                Extending a half-life changes the
                 shape of the exposure curve, and with it the character of the drug. Short
                 half-lives mean tall peaks and deep troughs; a long one flattens the ride,
                 which for this class matters directly, since the peaks are where much of

@@ -1,4 +1,4 @@
-import { NO_AFFILIATE } from "@/lib/trust";
+import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -163,7 +163,7 @@ export default function Methodology() {
                 property: every individual claim carries its own tier, describing{" "}
                 <Em>where the number came from</Em> — its provenance — not how confident or
                 promising it is. A well-replicated rodent study is still <Em>preclinical</Em>.
-                Downgrading is free; upgrading requires a source.
+                Raising an evidence grade requires a source.
               </P>
               <ClaimTierStandard />
             </Section>
@@ -228,12 +228,7 @@ export default function Methodology() {
             </Section>
 
             <Section kicker="Funding" title="Independence &amp; funding">
-              <P>
-                {NO_AFFILIATE} It hosts no storefront, sells no peptides, and no page earns
-                a commission when a reader buys something. The only thing the site sells is the optional{" "}
-                <Link href="/research/pass" className={LINK}>Research Pass</Link> for the
-                research agent, which buys more questions, not a conclusion.
-              </P>
+              <P>{fundingStatement()}</P>
               <P>
                 The{" "}
                 <Link href="/available" className={LINK}>research-use status index</Link>{" "}
@@ -242,10 +237,7 @@ export default function Methodology() {
                 no supplier.
               </P>
               <P>
-                What stays walled off is the science. No evidence tier, no molecule&rsquo;s
-                grading, and no line of mechanism is ever softened, promoted, or reordered to
-                move product. The day a conclusion bends to a seller is the day this project
-                stops being worth reading.
+                The evidence for a claim determines its grade. Suppliers have no role in editorial decisions.
               </P>
             </Section>
 

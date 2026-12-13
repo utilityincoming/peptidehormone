@@ -74,7 +74,7 @@ export const SEQUENCES: PeptideSequence[] = [
     form: "Glucagon (29 aa)",
     residues: "HSQGTFTSDYSKYLDSRRAQDFVQWLMNT",
     source: "UniProt P01275, glucagon peptide",
-    marks: termini(29, "Free C-terminus."),
+    marks: termini(29, "Unmodified C-terminus."),
   },
   {
     slug: "gip",
@@ -82,7 +82,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "YAEGTFISDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ",
     source: "UniProt P09681, mature GIP",
     marks: [
-      ...termini(42, "Free C-terminus."),
+      ...termini(42, "Unmodified C-terminus."),
       { at: 2, kind: "modification", label: "Ala2", detail: "DPP-4 also cuts GIP after this alanine." },
     ],
   },
@@ -278,7 +278,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "FVPIFTYGELQRMQEKERNKGQ",
     source: "UniProt P12872, motilin (residues 26–47)",
     marks: [
-      ...termini(22, "Free C-terminus (Gln22)."),
+      ...termini(22, "Unmodified C-terminus (Gln22)."),
     ],
   },
   {
@@ -307,7 +307,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SLRRSSCFGGRMDRIGAQSGLGCNSFRY",
     source: "UniProt P01160, atrial natriuretic peptide (residues 124–151)",
     marks: [
-      ...termini(28, "Free C-terminal tyrosine (Tyr28)."),
+      ...termini(28, "Unmodified C-terminal tyrosine (Tyr28)."),
       { at: [7, 23], kind: "disulfide", label: "Cys7–Cys23", detail: "The 17-residue ring that defines the natriuretic peptide family." },
     ],
   },
@@ -317,7 +317,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SPKMVQGSGCFGRKMDRISSSSGLGCKVLRRH",
     source: "UniProt P16860, brain natriuretic peptide 32 (residues 103–134)",
     marks: [
-      ...termini(32, "Free C-terminus (His32)."),
+      ...termini(32, "Unmodified C-terminus (His32)."),
       { at: [10, 26], kind: "disulfide", label: "Cys10–Cys26", detail: "The shared natriuretic-peptide ring, here within a longer chain." },
     ],
   },
@@ -338,7 +338,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF",
     source: "UniProt P01189, corticotropin (residues 138–176)",
     marks: [
-      ...termini(39, "Free C-terminus (Phe39)."),
+      ...termini(39, "Unmodified C-terminus (Phe39)."),
       { at: 6, kind: "modification", label: "His6-Phe-Arg-Trp9", detail: "The melanocortin message motif; residues 1–13 are the α-MSH sequence." },
     ],
   },
@@ -357,7 +357,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "QRPRLSHKGPMPF",
     source: "UniProt Q9ULZ1, apelin-13 (residues 65–77)",
     marks: [
-      ...termini(13, "Free C-terminal phenylalanine (Phe13)."),
+      ...termini(13, "Unmodified C-terminal phenylalanine (Phe13)."),
       { at: 1, kind: "modification", label: "pGlu1", detail: "The dominant circulating form carries an N-terminal pyroglutamate ([Pyr1]apelin-13)." },
     ],
   },
@@ -367,7 +367,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "QRPVNLTMRRKLRKHNCLQRRCMPLHSRVPFP",
     source: "UniProt P0DMC3, apelin-receptor early endogenous ligand (residues 23–54)",
     marks: [
-      ...termini(32, "Free C-terminus (Pro32)."),
+      ...termini(32, "Unmodified C-terminus (Pro32)."),
     ],
   },
   {
@@ -385,7 +385,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
     source: "UniProt P62328, thymosin beta-4 (chain, residues 2–44)",
     marks: [
-      ...termini(43, "Free C-terminus (Ser43)."),
+      ...termini(43, "Unmodified C-terminus (Ser43)."),
       { at: 1, kind: "modification", label: "N-acetyl-Ser1", detail: "N-terminal serine is acetylated after the initiator methionine is removed." },
       { at: 17, kind: "modification", label: "LKKTETQ (17–23)", detail: "The fragment marketed as TB-500 is the N-acetylated form of this stretch." },
     ],
@@ -419,7 +419,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "GEPPPGKPADDAGLV",
     source: "PubChem CID 9941957 (formula C62H98N16O22); a partial sequence of gastric protein BPC",
     marks: [
-      ...termini(15, "Free C-terminus (Val15)."),
+      ...termini(15, "Unmodified C-terminus (Val15)."),
     ],
   },
   {
@@ -428,7 +428,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "LKKTETQ",
     source: "FDA 2026 evaluation: Ac-LKKTETQ, thymosin β4 residues 17–23",
     marks: [
-      ...termini(7, "Free C-terminus (Gln7)."),
+      ...termini(7, "Unmodified C-terminus (Gln7)."),
       { at: 1, kind: "modification", label: "N-acetyl-Leu1", detail: "N-terminal acetylation is what distinguishes TB-500 from the bare LKKTETQ fragment." },
     ],
   },
@@ -438,7 +438,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "MEHFPGP",
     source: "PubChem CID 122178; synthetic heptapeptide",
     marks: [
-      ...termini(7, "Free C-terminus (Pro7)."),
+      ...termini(7, "Unmodified C-terminus (Pro7)."),
       { at: 1, kind: "modification", label: "MEHF (1–4)", detail: "Residues 1–4 are the ACTH(4–7) fragment; the Pro-Gly-Pro tail is added for stability." },
     ],
   },
@@ -448,7 +448,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "WAGGDASGE",
     source: "PubChem CID 68816; delta sleep-inducing peptide",
     marks: [
-      ...termini(9, "Free C-terminus (Glu9)."),
+      ...termini(9, "Unmodified C-terminus (Glu9)."),
     ],
   },
   {
@@ -457,7 +457,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "AEDG",
     source: "ChEBI:230091; synthetic tetrapeptide",
     marks: [
-      ...termini(4, "Free C-terminus (Gly4)."),
+      ...termini(4, "Unmodified C-terminus (Gly4)."),
     ],
   },
   {
@@ -466,7 +466,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "KPV",
     source: "ChEBI:160254; the C-terminal tripeptide of α-MSH",
     marks: [
-      ...termini(3, "Free C-terminus (Val3)."),
+      ...termini(3, "Unmodified C-terminus (Val3)."),
     ],
   },
   {
@@ -475,7 +475,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "GHK",
     source: "DrugBank DB14683; copper-binding tripeptide",
     marks: [
-      ...termini(3, "Free C-terminus (Lys3)."),
+      ...termini(3, "Unmodified C-terminus (Lys3)."),
       { at: 2, kind: "modification", label: "His2 · Cu²⁺", detail: "The histidine imidazole anchors the coordinated copper(II) ion." },
     ],
   },
@@ -485,7 +485,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "FPTIPLSRLFDNAMLRAHRLHQLAFDTYQEFEEAYIPKEQKYSFLQNPQTSLCFSESIPTPSNREETQQKSNLELLRISLLLIQSWLEPVQFLRSVFANSLVYGASDSNVYDLLKDLEEGIQTLMGRLEDGSPRTGQIFKQTYSKFDTNSHNDDALLKNYGLLYCFRKDMDKVETFLRIVQCRSVEGSCGF",
     source: "UniProt P01241, somatotropin (chain, residues 27–217)",
     marks: [
-      ...termini(191, "Free C-terminus (Phe191)."),
+      ...termini(191, "Unmodified C-terminus (Phe191)."),
       { at: [53, 165], kind: "disulfide", label: "Cys53–Cys165", detail: "The large loop closing the four-helix bundle." },
       { at: [182, 189], kind: "disulfide", label: "Cys182–Cys189", detail: "The small C-terminal loop." },
     ],
@@ -496,7 +496,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "GPETLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
     source: "UniProt P05019, insulin-like growth factor 1 (chain, residues 49–118)",
     marks: [
-      ...termini(70, "Free C-terminus (Ala70)."),
+      ...termini(70, "Unmodified C-terminus (Ala70)."),
       { at: [6, 48], kind: "disulfide", label: "Cys6–Cys48", detail: "One of three disulfides holding the insulin-like fold." },
       { at: [18, 61], kind: "disulfide", label: "Cys18–Cys61", detail: "The interchain-equivalent bridge of the insulin fold." },
       { at: [47, 52], kind: "disulfide", label: "Cys47–Cys52", detail: "The intrachain A-domain bridge." },
@@ -508,7 +508,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "AYRPSETLCGGELVDTLQFVCGDRGFYFSRPASRVSRRSRGIVEECCFRSCDLALLETYCATPAKSE",
     source: "UniProt P01344, insulin-like growth factor 2 (chain, residues 25–91)",
     marks: [
-      ...termini(67, "Free C-terminus (Glu67)."),
+      ...termini(67, "Unmodified C-terminus (Glu67)."),
       { at: [9, 47], kind: "disulfide", label: "Cys9–Cys47", detail: "One of three disulfides of the insulin-like fold." },
       { at: [21, 60], kind: "disulfide", label: "Cys21–Cys60", detail: "The interchain-equivalent bridge of the insulin fold." },
       { at: [46, 51], kind: "disulfide", label: "Cys46–Cys51", detail: "The intrachain A-domain bridge." },
@@ -520,7 +520,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNFVALGAPLAPRDAGSQRPRKKEDNVLVESHEKSLGEADKADVNVLTKAKSQ",
     source: "UniProt P01270, parathyroid hormone (chain, residues 32–115)",
     marks: [
-      ...termini(84, "Free C-terminus (Gln84)."),
+      ...termini(84, "Unmodified C-terminus (Gln84)."),
       { at: 1, kind: "modification", label: "PTH(1–34)", detail: "The N-terminal 34 residues carry the full receptor-activating potency — the teriparatide fragment." },
     ],
   },
@@ -653,7 +653,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "XXXKXF",
     source: "PubChem CID 9941444; head-to-tail cyclo(Hyp(carbamate)-Phg-D-Trp-Lys-Tyr(Bzl)-Phe)",
     marks: [
-      { at: 1, kind: "modification", label: "Hyp1 carbamate (X)", detail: "(4R)-hydroxyproline bearing a 2-aminoethyl-carbamate; the ring is head-to-tail cyclic (no free termini)." },
+      { at: 1, kind: "modification", label: "Hyp1 carbamate (X)", detail: "(4R)-hydroxyproline bearing a 2-aminoethyl-carbamate; the ring is head-to-tail cyclic (no open termini)." },
       { at: 2, kind: "modification", label: "Phg2 (X)", detail: "L-phenylglycine." },
       { at: 3, kind: "modification", label: "D-Trp3 (X)", detail: "D-tryptophan — the somatostatin β-turn residue." },
       { at: 5, kind: "modification", label: "Tyr(Bzl)5 (X)", detail: "O-benzyl-L-tyrosine. The broad receptor coverage comes from this unnatural set." },
@@ -718,7 +718,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "DFGLDCDEHSTESRCCRYPLTVDFEAFGWDWIIAPKRYKANYCSGECEFVFLQKYPHTHLVHQANPRGSAGPCCTPTKMSPINMLYFNGKEQIIYGKIPAMVVDRCGCS",
     source: "UniProt O14793, growth/differentiation factor 8 (chain, residues 267–375)",
     marks: [
-      ...termini(109, "Free C-terminus (Ser109)."),
+      ...termini(109, "Unmodified C-terminus (Ser109)."),
       { at: [6, 16], kind: "disulfide", label: "Cys6–Cys16", detail: "One of four intramolecular disulfides forming the TGF-β cystine knot." },
       { at: [15, 74], kind: "disulfide", label: "Cys15–Cys74", detail: "The knot-threading disulfide." },
       { at: 73, kind: "disulfide", label: "Cys73 (interchain)", detail: "Links to the second monomer — myostatin circulates as a disulfide-bonded homodimer." },
@@ -730,7 +730,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "GLECDGKVNICCKKQFFVSFKDIGWNDWIIAPSGYHANYCEGECPSHIAGTSGSSLSFHSTVINHYRMRGHSPFANLKSCCVPTKLRPMSMLYYDDGQNIIKKDIQNMIVEECGCS",
     source: "UniProt P08476, inhibin beta A chain (residues 311–426)",
     marks: [
-      ...termini(116, "Free C-terminus (Ser116)."),
+      ...termini(116, "Unmodified C-terminus (Ser116)."),
       { at: [4, 12], kind: "disulfide", label: "Cys4–Cys12", detail: "One of four intramolecular disulfides of the TGF-β cystine knot." },
       { at: [11, 81], kind: "disulfide", label: "Cys11–Cys81", detail: "The knot-threading disulfide." },
       { at: 80, kind: "disulfide", label: "Cys80 (interchain)", detail: "Links two βA chains — activin A is the βA–βA homodimer." },
@@ -742,7 +742,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "MRWQEMGYIFYPRKLR",
     source: "PubChem CID 146675088; mitochondrial-derived peptide (12S rRNA ORF)",
     marks: [
-      ...termini(16, "Free C-terminus (Arg16)."),
+      ...termini(16, "Unmodified C-terminus (Arg16)."),
     ],
   },
   {
@@ -751,7 +751,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "MAPRGFSCLLLLTSEIDLPVKRRA",
     source: "PubChem CID 16131438; mitochondrial-derived peptide (16S rRNA ORF)",
     marks: [
-      ...termini(24, "Free C-terminus (Ala24)."),
+      ...termini(24, "Unmodified C-terminus (Ala24)."),
     ],
   },
   {
@@ -760,7 +760,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "TKPRPGP",
     source: "PubChem CID 11765600; Thr-Lys-Pro-Arg-Pro-Gly-Pro",
     marks: [
-      ...termini(7, "Free C-terminus (Pro7)."),
+      ...termini(7, "Unmodified C-terminus (Pro7)."),
       { at: 1, kind: "modification", label: "TKPR (1–4)", detail: "Residues 1–4 are tuftsin; the Pro-Gly-Pro tail is added for stability." },
     ],
   },
@@ -770,7 +770,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "QEQLERALNSS",
     source: "PubChem CID 91810664; pyroGlu-Glu-Gln-Leu-Glu-Arg-Ala-Leu-Asn-Ser-Ser",
     marks: [
-      ...termini(11, "Free C-terminus (Ser11)."),
+      ...termini(11, "Unmodified C-terminus (Ser11)."),
       { at: 1, kind: "modification", label: "pGlu1", detail: "N-terminal pyroglutamate; the 11-mer copies erythropoietin's helix-B face." },
     ],
   },
@@ -780,7 +780,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "YLRIVQCRSVEGSCGF",
     source: "PubChem CID 71300630; an N-terminal Tyr on human growth hormone residues 177–191 (UniProt P01241)",
     marks: [
-      ...termini(16, "Free C-terminus (Phe16)."),
+      ...termini(16, "Unmodified C-terminus (Phe16)."),
       { at: 1, kind: "modification", label: "Tyr1 (added)", detail: "A tyrosine prepended to the hGH C-terminal fragment; residues 2–16 are hGH(177–191)." },
       { at: [7, 14], kind: "disulfide", label: "Cys7–Cys14", detail: "The same small loop that closes the C-terminus of growth hormone (its Cys182–Cys189)." },
     ],
@@ -791,7 +791,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "ECG",
     source: "PubChem CID 124886; γ-L-glutamyl-L-cysteinylglycine",
     marks: [
-      ...termini(3, "Free C-terminus (Gly3)."),
+      ...termini(3, "Unmodified C-terminus (Gly3)."),
       { at: 1, kind: "modification", label: "γ-Glu1", detail: "The glutamate links through its side-chain (γ) carboxyl, not the usual α — which is why peptidases can't cleave it." },
     ],
   },
@@ -867,7 +867,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "SDAAVDTSSEITTKDLKEKKEVVEEAEN",
     source: "UniProt P06454 residues 2–29; PubChem CID 16130571 (N-acetylated)",
     marks: [
-      ...termini(28, "Free C-terminus (Asn28)."),
+      ...termini(28, "Unmodified C-terminus (Asn28)."),
       { at: 1, kind: "modification", label: "Ac-Ser1", detail: "The N-terminal serine is acetylated, as in the processed prothymosin α peptide." },
     ],
   },
@@ -877,7 +877,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "MFPAMPLSSLFVNGPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
     source: "Mature IGF-1 (UniProt P05019, residues 49–118) with Arg in place of Glu3 and the 13-residue N-terminal extension of Long R3 IGF-I",
     marks: [
-      ...termini(83, "Free C-terminus (Ala83)."),
+      ...termini(83, "Unmodified C-terminus (Ala83)."),
       { at: 1, kind: "modification", label: "Extension 1–13", detail: "Met-Phe-Pro-Ala-Met-Pro-Leu-Ser-Ser-Leu-Phe-Val-Asn, ahead of the IGF-1 chain." },
       { at: 16, kind: "modification", label: "Arg16", detail: "Arginine replaces Glu3 of mature IGF-1. Together with the extension, this weakens IGF-binding-protein capture." },
       { at: [19, 61], kind: "disulfide", label: "Cys19–Cys61", detail: "The IGF-1 Cys6–Cys48 bridge, shifted by the 13-residue extension." },
@@ -891,7 +891,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "YQPPSTNKNTKSQRRKGSTFEERK",
     source: "UniProt P05019 isoform 4 (IGF-1Ec): the C-terminal 24 residues of the Ec E-domain, the peptide sold as MGF",
     marks: [
-      ...termini(24, "Free C-terminus (Lys24)."),
+      ...termini(24, "Unmodified C-terminus (Lys24)."),
       { at: 1, kind: "modification", label: "Ec E-peptide", detail: "This is the C-terminal E-domain peptide, not the 70-residue IGF-1 core." },
     ],
   },
@@ -901,7 +901,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "ETTTQGPGVLLPLPKGACTGWMAGIPGHPGHNGAPGRDGRDGTPGEKGEKGDPGLIGPKGDIGETGVPGAEGPRGFPGIQGRKGEPGEGAYVYRSAFSVGLETYVTIPNMPIRFTKIFYNQQNHYDGSTGKFHCNIPGLYYFAYHITVYMKDVKVSLFKKDKAMLFTYDQYQENNVDQASGSVLLHLEVGDQVWLQVYGEGERNGLYADNDNDSTFTGFLLYHDTN",
     source: "UniProt Q15848, adiponectin chain (residues 19–244)",
     marks: [
-      ...termini(226, "Free C-terminus (Asn226)."),
+      ...termini(226, "Unmodified C-terminus (Asn226)."),
       { at: 18, kind: "modification", label: "Cys18", detail: "Interchain disulfide (precursor Cys36) that holds the hexamer and the high-molecular-weight form." },
     ],
   },
@@ -911,7 +911,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "GNCWLRQAKNGRCQVLYKTELSKEECCSTGRLSTSWTEEDVNDNTLFKWMIFNGGAPNCIPCKETCENVDCGPGKKCRMNKKNKPRCVCAPDCSNITWKGPVCGLDGKTYRNECALLKARCKEQPELEVQYQGRCKKTCRDVFCPGSSTCVVDQTNNAYCVTCNRICPEPASSEQYLCGNDGVTYSSACHLRKATCLLGRSIGLAYEGKCIKAKSCEDIQCTGGKKCLWDFKVGRGRCSLCDELCPDSKSDEPVCASDNATYASECAMKEAACSSGVLLEVKHSGSCNSISEDTEEEEEDEDQDYSFPISSILEW",
     source: "UniProt P19883, follistatin chain (residues 30–344), the 315-residue form",
     marks: [
-      ...termini(315, "Free C-terminus (Trp315)."),
+      ...termini(315, "Unmodified C-terminus (Trp315)."),
       { at: [3, 26], kind: "disulfide", label: "Cys3–Cys26", detail: "A disulfide of the follistatin domains." },
       { at: [13, 59], kind: "disulfide", label: "Cys13–Cys59", detail: "A disulfide of the follistatin domains." },
       { at: [27, 62], kind: "disulfide", label: "Cys27–Cys62", detail: "A disulfide of the follistatin domains." },

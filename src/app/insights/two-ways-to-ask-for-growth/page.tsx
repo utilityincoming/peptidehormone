@@ -280,7 +280,7 @@ export default function Article() {
               <P>
                 MK-677 is the clearest window, because it was studied for a year. In
                 healthy older adults it restored GH and IGF-1 toward young-adult levels
-                and added about a kilogram of fat-free mass — and strength and physical
+                and added about a kilogram of mass excluding fat — and strength and physical
                 function did not improve, while fasting glucose rose (
                 <a href={REF.nass} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Nass et&nbsp;al., Ann&nbsp;Intern&nbsp;Med, 2008
@@ -295,7 +295,7 @@ export default function Article() {
                 The self-limiting feedback that makes secretagogues attractive is also
                 a cap: IGF-1 feedback means you are coaxing a gland, not commanding it,
                 so an older or already-maximal axis has little room to give. And none
-                of these compounds is a free lunch pharmacologically — the ghrelin
+                of these compounds is without pharmacological risks — the ghrelin
                 mimetics can raise appetite, blood sugar, and fluid retention, exactly
                 as a hunger hormone acting through its own receptor would predict.
                 Every one of them is banned in sport by WADA. Bullish on the biology,

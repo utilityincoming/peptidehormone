@@ -27,7 +27,7 @@ const REF = {
 const FAQS = [
   {
     q: "What is leptin?",
-    a: "Leptin is a hormone secreted by fat tissue in proportion to how much fat you carry. It travels to the hypothalamus and signals energy sufficiency — enough fuel in the tank — which restrains appetite and permits normal energy expenditure. Its discovery in 1994 proved that adipose tissue is an endocrine organ, not inert storage. Crucially, leptin is a signal of plenty whose most powerful effects appear in its absence: when fat stores and leptin fall, the body mounts a hunger-and-conservation response, which is why starvation, not overfeeding, is where leptin speaks loudest.",
+    a: "Leptin is a hormone secreted by fat tissue in proportion to how much fat you carry. It travels to the hypothalamus and signals energy sufficiency — enough fuel in the tank — which restrains appetite and permits normal energy expenditure. Its discovery in 1994 proved that adipose tissue is an endocrine organ, not inert storage. Crucially, leptin is a signal of plenty whose strongest effects appear in its absence: when fat stores and leptin fall, the body mounts a hunger-and-conservation response, which is why starvation, not overfeeding, is where leptin speaks loudest.",
   },
   {
     q: "If leptin controls appetite, why isn't it a weight-loss drug?",
@@ -142,7 +142,7 @@ export default function Article() {
               </P>
               <P>
                 The deeper asymmetry is what reframed the hormone. Evolution never
-                needed a strong brake on getting fat; it needed a powerful alarm for
+                needed a strong brake on getting fat; it needed a strong alarm for
                 getting <Em>thin</Em>. So leptin&rsquo;s most forceful action is in its
                 absence: when stores fall and leptin drops, the body reads famine and
                 mounts the full defense — ravenous hunger, a quieted metabolism,

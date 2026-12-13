@@ -216,7 +216,7 @@ export default function Article() {
                 fits a life.
               </P>
               <P>
-                But a single molecule fixes something a combination keeps free: the
+                But a single molecule fixes something a combination leaves adjustable: the
                 <Em> ratio</Em>. CagriSema can, in principle, dial cagrilintide and
                 semaglutide independently — more amylin for tolerability, more GLP-1 for
                 potency, tuned to the person or the trial. Amycretin welds the two

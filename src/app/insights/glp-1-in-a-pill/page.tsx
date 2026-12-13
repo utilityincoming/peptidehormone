@@ -215,7 +215,7 @@ export default function Article() {
                 &ldquo;undruggable&rdquo; by pills.
               </P>
               <P>
-                That reputation is now falling, and not effortlessly — more than one
+                That view has changed slowly — more than one
                 small-molecule GLP-1 candidate has stumbled on tolerability or been dropped,
                 a reminder that finding a pebble that turns the lock <Em>cleanly</Em> is
                 genuinely hard. But the existence proof is in. A small molecule can activate

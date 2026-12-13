@@ -9,7 +9,7 @@ import CheckoutForm from "@/components/CheckoutForm";
 export const metadata: Metadata = pageMetadata({
   path: "/research/pass",
   title: "Research Pass",
-  description: !billingEnabled() ? "The Research Pass is not yet on sale. The agent accepts a limited number of questions each day." : "One year of unlimited access to the PeptideHormone research assistant — cited answers grounded in PubMed, ClinicalTrials.gov, UniProt and PubChem. Educational reference only.",
+  description: !billingEnabled() ? "The Research Pass is not yet on sale. The agent accepts a limited number of questions each day." : "A Research Pass covers one year of questions without a personal daily limit. Shared capacity and network protections apply.",
   robots: { index: false },
 });
 
@@ -36,9 +36,9 @@ export default function ResearchPassPage() {
             </div>
           ) : <>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/65">
-            One year of unlimited access to the research assistant: cited answers grounded in
-            PubMed, ClinicalTrials.gov, UniProt and PubChem, with no daily limit. Educational
-            reference only, not medical advice. After payment, copy your single-use code from the confirmation page.
+            A Research Pass covers one year of questions without a personal daily limit.
+            Network limits and shared capacity still apply. Answers are for education only.
+            After payment, copy your single-use code from the confirmation page.
           </p>
           <p className="mt-4 text-sm">
             <a className="underline" href="/research/pass/success">Lost your code?</a> · <a className="underline" href="#terms">Terms and refunds</a>

@@ -86,7 +86,7 @@ export default function Article() {
                 For most of the history of physiology the heart had one job: move
                 blood. Then, in 1981, a deceptively simple experiment reassigned it. An
                 extract of atrial muscle, injected into rats, produced a rapid and
-                powerful flush of sodium and water from the kidney (
+                rapid loss of sodium and water from the kidney (
                 <a href={REF.debold} target="_blank" rel="noopener noreferrer" className={LINK}>
                   de&nbsp;Bold et&nbsp;al., 1981
                 </a>

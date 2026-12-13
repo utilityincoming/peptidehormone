@@ -169,7 +169,7 @@ export default function Article() {
               <P>
                 Then came the second discovery, which is more interesting. The analogs do
                 not merely quiet secretion; they slow the tumor itself. In the CLARINET
-                trial, lanreotide roughly doubled progression-free survival against placebo
+                trial, lanreotide roughly doubled the median time to progression or death against placebo
                 in metastatic enteropancreatic neuroendocrine tumors — the median was not
                 even reached on the drug, versus 18 months on placebo (
                 <a href={REF.clarinet} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -199,7 +199,7 @@ export default function Article() {
                 ).
               </P>
               <P>
-                But breadth is never free, and pasireotide pays for it in the pancreas. SSTR5
+                Pasireotide also affects the pancreas. SSTR5
                 also sits on the insulin-secreting beta cell, so the same receptor activity
                 that controls Cushing&rsquo;s also throttles insulin — and in that trial the
                 <Em> majority</Em> of patients developed hyperglycemia, many frankly diabetic.
@@ -213,7 +213,7 @@ export default function Article() {
               <Callout label="The engineering read">
                 A somatostatin analog is defined by its receptor fingerprint. Grip SSTR2 and
                 you get the growth-hormone and neuroendocrine-tumor effects. Add SSTR5 and you
-                unlock Cushing&rsquo;s — and acquire the hyperglycemia, because SSTR5 is on the
+                can treat Cushing&rsquo;s disease but also risk hyperglycemia, because SSTR5 is on the
                 beta cell too. There is no &ldquo;stronger&rdquo; here, only &ldquo;which
                 subtypes, and what they cost.&rdquo;
               </Callout>
@@ -238,7 +238,7 @@ export default function Article() {
                   ["The native hormone can't be a drug", "A ~2-minute half-life and rebound hypersecretion make it useless outside a short infusion. The analogs are engineered to last weeks — the brake made durable."],
                   ["Receptor selectivity is the whole story", "Native somatostatin hits all five SSTRs. Octreotide and lanreotide narrow to SSTR2 (+some 5), turning a universal off-switch into a targeted one."],
                   ["Anti-secretory and antiproliferative", "They quiet the hormone (acromegaly GH, carcinoid flushing) and slow the tumor — CLARINET showed lanreotide roughly doubling PFS in neuroendocrine tumors. SSTR2 is both valve and growth brake."],
-                  ["Pasireotide shows breadth has a price", "Its broad profile (SSTR1/2/3/5) unlocks Cushing's via SSTR5 — but the same SSTR5 on the beta cell drives hyperglycemia in most patients. Broader is a different drug, not a better one."],
+                  ["Pasireotide shows breadth has a price", "Its broad profile (SSTR1/2/3/5) can treat Cushing's disease via SSTR5 — but the same SSTR5 on the beta cell drives hyperglycemia in most patients. Broader is a different drug, not a better one."],
                 ]}
               />
             </Section>

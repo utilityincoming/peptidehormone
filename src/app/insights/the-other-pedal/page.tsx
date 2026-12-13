@@ -136,7 +136,7 @@ export default function Article() {
             <Section title="Supplying it from outside">
               <P>
                 If the accelerator is IGF-1, the obvious move is to add more of it. The problem
-                is that native IGF-1 is almost never free: it circulates{" "}
+                is that native IGF-1 is almost never unbound: it circulates{" "}
                 <a href={REF.igfbp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   bound to IGF-binding proteins
                 </a>{" "}
@@ -146,7 +146,7 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["IGF-1 LR3 — the escape artist", "Long R3 IGF-1 adds two changes to the sequence — an arginine swap at position 3 and a 13-residue N-terminal extension — that between them cripple binding-protein capture. It stays free, hits the receptor far more fully, and outlasts free native IGF-1 in the dish, which is exactly why it is a standard cell-culture reagent — though, as its own deep-dive explains, staying free is not what lengthens its half-life."],
+                  ["IGF-1 LR3 — the escape artist", "Long R3 IGF-1 adds two changes to the sequence — an arginine swap at position 3 and a 13-residue N-terminal extension — that between them cripple binding-protein capture. It stays unbound, hits the receptor far more fully, and outlasts unbound native IGF-1 in the dish, which is exactly why it is a standard cell-culture reagent — though, as its own deep-dive explains, staying unbound is not what lengthens its half-life."],
                   ["des(1-3)IGF-1 — the same idea, subtracted", "Its sister analog reaches the same end by deletion, dropping the first three residues so the binding proteins lose their grip. Two routes, one goal: an IGF-1 the buffer can't hold."],
                   ["MGF / PEG-MGF — the local pulse, bottled", "The synthetic MGF sold for research is the E-domain peptide itself. Native it lasts only minutes, so a pegylated form is offered to stretch it — an attempt to supply the mechano-pulse a muscle would otherwise have to earn under load."],
                 ]}

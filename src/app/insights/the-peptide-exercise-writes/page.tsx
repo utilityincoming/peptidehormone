@@ -77,7 +77,7 @@ export default function Article() {
             <Section title="The peptide is the receipt, not the order">
               <P>
                 Search for MOTS-c and you will find it sold as a pre-workout — a vial
-                you inject to unlock an exercise you have not done yet. That framing has
+                promoted as a substitute for exercise. That framing has
                 the arrow pointing the wrong way. In the human data,{" "}
                 <Link href="/hormones/mots-c" className={LINK}>MOTS-c</Link> is something
                 the working muscle <Em>writes</Em>, not something it waits to receive.

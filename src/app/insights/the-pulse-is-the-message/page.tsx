@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "What is the difference between a GnRH agonist and a GnRH antagonist?",
-    a: "Both end in suppression, by opposite routes. An agonist (leuprolide, goserelin) overstimulates the receptor until it desensitizes, so suppression is preceded by a testosterone or estrogen flare and takes days to set in. An antagonist (cetrorelix, degarelix, relugolix) blocks the receptor directly, so gonadotropins fall immediately with no flare. The flare-free profile is why antagonists are used when an initial hormone surge would be harmful, such as in advanced prostate cancer or to prevent a premature LH surge during IVF.",
+    a: "Both end in suppression, by opposite routes. An agonist (leuprolide, goserelin) overstimulates the receptor until it desensitizes, so suppression is preceded by a testosterone or estrogen flare and takes days to set in. An antagonist (cetrorelix, degarelix, relugolix) blocks the receptor directly, so gonadotropins fall immediately with no flare. The absence of a flare is why antagonists are used when an initial hormone surge would be harmful, such as in advanced prostate cancer or to prevent a premature LH surge during IVF.",
   },
   {
     q: "Why does GnRH have to be delivered in pulses?",
@@ -238,7 +238,7 @@ export default function Article() {
                 Kisspeptin also pointed toward a gentler kind of drug. The problem with
                 triggering ovulation in IVF is the trigger itself: the standard{" "}
                 <Link href="/hormones/hcg" className={LINK}>hCG</Link> bolus is a
-                powerful, long-lasting LH-like jolt that can tip high responders into
+                strong, long-lasting LH-like jolt that can tip high responders into
                 ovarian hyperstimulation syndrome. Kisspeptin does something the axis
                 recognizes as physiological. It asks the hypothalamus to release its
                 own GnRH, producing a self-limiting LH surge rather than an imposed
@@ -282,7 +282,7 @@ export default function Article() {
                 items={[
                   ["The signal is the rhythm, not the level", "GnRH is pulsatile, and the pituitary decodes frequency. Knobil's monkeys proved it: pulsed GnRH switches the axis on, the same GnRH given continuously switches it off."],
                   ["The agonist paradox", "Leuprolide and goserelin stimulate so constantly that the receptor desensitizes. After an initial flare they suppress the axis. A super-agonist used, deliberately, as an off switch."],
-                  ["Antagonists are the clean mirror", "Cetrorelix and relugolix block the receptor for immediate, flare-free suppression. Relugolix is oral and beat injected leuprolide head-to-head, the small-molecule move the GLP-1 field is also making."],
+                  ["Antagonists are the clean mirror", "Cetrorelix and relugolix block the receptor for immediate, suppression without a flare. Relugolix is oral and beat injected leuprolide head-to-head, the small-molecule move the GLP-1 field is also making."],
                   ["Kisspeptin is the gate", "It sets the pulse one storey above GnRH. Genetics revealed it: lose the receptor and puberty never starts, over-activate it and puberty comes early."],
                   ["The frontier works with the rhythm", "Kisspeptin triggers ovulation by asking the hypothalamus for its own surge, maturing eggs with far less hyperstimulation risk than an hCG bolus. Speak the axis's language instead of shouting over it."],
                 ]}

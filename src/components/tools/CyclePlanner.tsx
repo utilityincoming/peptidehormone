@@ -212,7 +212,7 @@ export default function CyclePlanner({
       <section aria-labelledby="goals-h" className="cp-no-print">
         <Kicker>Research goals</Kicker>
         <h2 id="goals-h" className="mb-3 text-xs font-medium uppercase tracking-wide text-ink/40">
-          Lists grouped by the job being sold
+          Lists by research goal
         </h2>
         <div className="flex flex-wrap gap-2">
           {GOALS.map((g) => {

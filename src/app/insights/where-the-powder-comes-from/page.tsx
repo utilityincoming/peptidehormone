@@ -129,7 +129,7 @@ export default function Article() {
               <P>
                 Here is where the strategy turns. Because so much upstream peptide is
                 Chinese-origin, a &ldquo;made in USA&rdquo; claim very often describes the{" "}
-                <Em>last step</Em> of the journey, not the whole of it. The common shape:
+                <Em>last step</Em> in production, not the entire process. The common shape:
                 import bulk peptide, reconstitute or re-handle it domestically,
                 re-lyophilize, vial, label — then stamp the flag on the box. None of that
                 is illegal, or even necessarily bad. But notice what it did. It did not

@@ -110,7 +110,7 @@ export default function Article() {
                 </a>
                 ). Within a decade the &ldquo;love hormone&rdquo; was everywhere —
                 sprays for couples, add-ons for intimacy, a whole industry built on a
-                nine-residue molecule. The marketing was effortless because the animal
+                nine-residue molecule. The marketing was easy because the animal
                 biology behind it is genuinely profound: oxytocin released in the brain
                 is central to pair-bond formation in socially monogamous mammals (
                 <a href={REF.pairbond} target="_blank" rel="noopener noreferrer" className={LINK}>

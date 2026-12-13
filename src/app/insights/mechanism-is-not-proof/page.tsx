@@ -246,7 +246,7 @@ export default function Article() {
                 So the discipline is not scepticism for its own sake; it is calibration. Say
                 which rung a claim sits on, plainly, and a reader can be genuinely excited about
                 the biology while staying honest about the benefit. The standard the whole
-                catalog runs on captures it in one line: downgrading a claim is free, but
+                catalog runs on captures it in one line: a lower grade needs no new source, but
                 upgrading it requires a source.
               </P>
             </Section>
@@ -268,7 +268,7 @@ export default function Article() {
                   ["Evidence comes in rungs", "Plausible mechanism → cell data → animal efficacy → human surrogate markers → controlled human outcome → independent replication. Each rung up is rarer and more predictive; confidence should track the highest real rung."],
                   ["The surrogate trap", "A marker can move while the outcome doesn't follow or worsens — CAST (arrhythmia suppression, more deaths); MK-677 (IGF-1 and lean mass up, strength flat). A moving marker is a promissory note."],
                   ["The cross-trial and replication traps", "You can't rank numbers across separate trials (amycretin), and a result no independent lab has reproduced is unaudited, not proven (epitalon). Enrolled is not reported."],
-                  ["Low rungs are real science — just label them", "Mechanism and animal data are where discovery lives; the error is selling them as proof. Grade the rung plainly: downgrade is free, upgrade needs a source."],
+                  ["Low rungs are real science — just label them", "Mechanism and animal data are where discovery lives; the error is selling them as proof. Grade the rung plainly: a higher grade needs a source."],
                 ]}
               />
             </Section>

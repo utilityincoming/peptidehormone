@@ -157,7 +157,7 @@ export default function AvailablePage() {
         <section aria-labelledby="without-a-link" className="border-t border-ink/[0.06]">
           <Container className="py-12 md:py-14">
             <Kicker>Source checks</Kicker>
-            <h2 id="without-a-link" className="font-display text-2xl font-semibold">Finding a supplier without a link from us</h2>
+            <h2 id="without-a-link" className="font-display text-2xl font-semibold">How to read a lot report</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/65">{NO_AFFILIATE}</p>
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               <div>

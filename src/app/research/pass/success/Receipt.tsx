@@ -42,7 +42,7 @@ export default function Receipt() {
       {code ? <>
         <p className="font-medium text-accent">Payment confirmed</p>
         <code className="my-3 block select-all break-all text-lg font-semibold">{code}</code>
-        <p>Copy this single-use code. When your free questions run out, enter it in the Research Pass box on the device you want to use for the next year.</p>
+        <p>Keep this single-use code. When passes are active, enter it in the Research Pass box on the device you want to use for the next year.</p>
       </> : code === undefined ? "Checking your payment…" :
         "No confirmed payment found in this browser. If you just paid, check your email or refresh this page in a few minutes. Please don’t pay again."}
     </div>

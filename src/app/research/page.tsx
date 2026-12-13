@@ -10,7 +10,7 @@ import ResearchAgent from "@/components/ResearchAgent";
 export const metadata: Metadata = pageMetadata({
   path: "/research",
   title: "Research agent",
-  description: "Ask the peptide hormone research agent — grounded answers with linked citations from PubChem, UniProt, ClinicalTrials.gov, and PubMed.",
+  description: "Ask about a peptide hormone, receptor or study. Answers come with their sources attached.",
 });
 
 export default function ResearchPage() {

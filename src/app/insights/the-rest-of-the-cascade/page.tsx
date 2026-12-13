@@ -264,7 +264,7 @@ export default function Article() {
               <Callout label="This molecule has overpromised before">
                 &ldquo;hCG makes you feel great&rdquo; has been sold before. The Simeons
                 protocol paired hCG injections with near-starvation and promised
-                effortless weight loss and a sense of wellbeing, and it sold for
+                weight loss without effort and a sense of wellbeing, and it sold for
                 decades. Put to controlled test, a{" "}
                 <a href={REF.lijesen} target="_blank" rel="noopener noreferrer" className={LINK}>
                   criteria-based meta-analysis

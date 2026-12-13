@@ -245,7 +245,7 @@ export default function Article() {
               </P>
               <P>
                 So the four listeners are a map of the mechanism, not a verdict on the molecules.
-                That is exactly the right use of them, and a genuinely powerful one: the class
+                The receptor class
                 tells you how a hormone will move, how it will break, and whether it can be
                 drugged — the whole grammar of how the catalog signals — while leaving the
                 question of benefit where it belongs, with the trials. Bullish on the science;

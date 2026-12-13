@@ -342,7 +342,7 @@ export default function Article() {
                   ["The gut is an endocrine organ, and it sends a timed report", "CCK at the start of the meal, secretin for acid, GLP-1 and PYY from the distal L-cells for satiety and the ileal brake, motilin between meals. Appetite is answered by the whole sequence, not one signal."],
                   ["GLP-1 and PYY share a cell but not a receptor", "The L-cell co-secretes both; the drugs copied GLP-1 and left PYY, which suppresses appetite through the independent Y2 pathway. A second, stackable door into satiety."],
                   ["Surgery is the proof that the chorus, not the solo, drives appetite", "Gastric bypass raises the whole post-meal peptide profile several-fold, and blocking those hormones eases the effect. A single-agonist drug reproduces one line of what surgery performs in full."],
-                  ["The frontier is rebuilding the report, not perfecting one peptide", "GLP-1-plus-PYY 'medical bypass' pairs, tri-hormone GOP infusions, amylin stacks: each adds back a signal the gut sends for free. Well-founded in mechanism, not yet finished as medicine."],
+                  ["The frontier is rebuilding the report, not perfecting one peptide", "GLP-1-plus-PYY 'medical bypass' pairs, tri-hormone GOP infusions, amylin stacks: each adds back a signal the gut sends naturally. Well-founded in mechanism, not yet finished as medicine."],
                   ["A real satiety signal is not automatically a drug", "CCK's short life and tachyphylaxis, PYY's nausea, secretin's famous null trials in autism. The family is a catalog of why the gut's own report is hard to bottle, and why the controlled test is the only arbiter."],
                 ]}
               />

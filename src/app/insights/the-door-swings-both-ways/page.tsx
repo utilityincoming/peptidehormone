@@ -163,7 +163,7 @@ export default function Article() {
                 A Pharmacy Compounding Advisory Committee recommendation is <Em>advice</Em>.
                 It is one step in a longer machine: the committee votes, the FDA weighs that
                 vote against its own review, and any actual change to the 503A list happens
-                through notice-and-comment rulemaking that is slow, public, and free to land
+                through notice-and-comment rulemaking that is slow, public, and may land
                 differently from the committee. Between the July vote and a final rule sits an
                 indefinite gap in which the legal status of these peptides has not moved at
                 all. None of the six is on the 503A list, so none may be compounded, and
