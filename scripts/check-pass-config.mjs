@@ -7,7 +7,7 @@
  * Reads .env.local (and .env) the way Next.js does, then reports whether each
  * subsystem is on and, where it can, whether the credentials actually work:
  * Stripe key + Price ID, Resend key + sender, KV reachability. Never prints a
- * secret — only its prefix and length.
+ * secret — only its presence.
  */
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -25,19 +25,25 @@ for (const f of [".env", ".env.local"]) {
     const k = line.slice(0, eq).trim();
     let v = line.slice(eq + 1).trim();
     if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
-    env[k] = v;
+    if (!(k in process.env)) env[k] = v;
   }
 }
 
 const ok = (m) => console.log(`  ✔ ${m}`);
 const warn = (m) => console.log(`  ▲ ${m}`);
 const bad = (m) => { console.log(`  ✖ ${m}`); process.exitCode = 1; };
-const mask = (v) => (v ? `${v.slice(0, 8)}… (${v.length} chars)` : "(unset)");
+const mask = (v) => (v ? "configured" : "(unset)");
 const has = (k) => Boolean(env[k]?.trim());
 const placeholder = (v) => !v || /\.\.\.$|^price_\.\.\.$|^(pk|sk|whsec|re)_(test|live)?_?\.\.\.$/.test(v);
 
 console.log(`\nResearch Pass config check — ${existsSync(resolve(root, ".env.local")) ? ".env.local found" : "no .env.local (using process env only)"}\n`);
 
+for (const key of ["PASS_SECRET", "PASS_CHECKOUT_URL", "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "RESEND_API_KEY", "PASS_EMAIL_FROM"]) {
+  if (placeholder(env[key]?.trim())) bad(`${key} missing or a placeholder`);
+}
+if (!env.NEXT_PUBLIC_SITE_URL) warn("NEXT_PUBLIC_SITE_URL unset — return links default to https://peptidehormone.com");
+else if (!/^https?:\/\/[^/]+\/?$/.test(env.NEXT_PUBLIC_SITE_URL)) bad("NEXT_PUBLIC_SITE_URL must be a site origin");
+if (!env.STRIPE_WEBHOOK_SECRET?.startsWith("whsec_")) bad("STRIPE_WEBHOOK_SECRET must be a webhook signing secret");
 // ── Research agent ──
 console.log("Research agent");
 void (has("ANTHROPIC_API_KEY") ? ok(`ANTHROPIC_API_KEY ${mask(env.ANTHROPIC_API_KEY)}`) : bad("ANTHROPIC_API_KEY unset — /api/chat returns 500"));
@@ -65,13 +71,14 @@ void (placeholder(sk) ? bad(`STRIPE_SECRET_KEY ${mask(sk)} — set the sk_ key; 
 if (pk && sk && /^pk_(test|live)_/.test(pk) && /^sk_(test|live)_/.test(sk) && pk.split("_")[1] !== sk.split("_")[1]) bad(`Key mode mismatch: publishable is ${pk.split("_")[1]}, secret is ${sk.split("_")[1]}`);
 void (placeholder(wh) ? warn(`STRIPE_WEBHOOK_SECRET ${mask(wh)} — the webhook refuses every event with a 500, so no purchase is fulfilled`) : ok(`STRIPE_WEBHOOK_SECRET ${mask(wh)}`));
 
-const routeSrc = readFileSync(resolve(root, "src/app/api/create-checkout-session/route.ts"), "utf8");
+const routeSrc = readFileSync(resolve(root, "src/lib/checkout.ts"), "utf8");
 const priceMatch = routeSrc.match(/"(price_[A-Za-z0-9]+)"/);
 const priceId = env.STRIPE_PRICE_ID?.trim() || priceMatch?.[1];
 if (env.STRIPE_PRICE_ID?.trim()) ok(`STRIPE_PRICE_ID overrides the route default: ${priceId}`);
-void (placeholder(priceId) ? bad(`Price ID in src/app/api/create-checkout-session/route.ts is still "${priceId}" — paste your real price_… id`) : ok(`Price ID in route: ${priceId}`));
+void (placeholder(priceId) ? bad(`Price ID in src/lib/checkout.ts is still "${priceId}" — paste your real price_… id`) : ok(`Price ID in route: ${priceId}`));
 
-if (sk && /^sk_(test|live)_/.test(sk) && priceId && !placeholder(priceId)) {
+if (sk?.startsWith("sk_test_") && priceId === priceMatch?.[1]) bad("STRIPE_PRICE_ID missing or live default — use a matching test price");
+if (!placeholder(sk) && /^sk_(test|live)_/.test(sk) && priceId && !placeholder(priceId)) {
   try {
     const r = await fetch(`https://api.stripe.com/v1/prices/${priceId}`, { headers: { Authorization: `Bearer ${sk}` } });
     const j = await r.json();
@@ -80,18 +87,18 @@ if (sk && /^sk_(test|live)_/.test(sk) && priceId && !placeholder(priceId)) {
       ok(`Stripe accepted the key; price ${priceId} is ${mode}, ${j.unit_amount / 100} ${j.currency?.toUpperCase()}, active=${j.active}`);
       if (mode === "recurring") bad('Price is recurring but the route uses mode "payment" — change mode to "subscription"');
       if (!j.active) bad("Price is archived/inactive");
-    } else bad(`Stripe rejected: ${j.error?.message ?? r.status}${/live mode/.test(j.error?.message ?? "") ? " → create a TEST-mode Price and set STRIPE_PRICE_ID to it (or switch to live keys)" : ""}`);
+    } else bad(`Stripe rejected price or key (HTTP ${r.status}). Check STRIPE_PRICE_ID and key modes.${/live mode/.test(j.error?.message ?? "") ? " → create a TEST-mode Price and set STRIPE_PRICE_ID to it (or switch to live keys)" : ""}`);
   } catch (e) { warn(`Could not reach Stripe: ${e.message}`); }
 }
 
 // ── Email ──
 console.log("\nFulfilment email (Resend)");
 const rk = env.RESEND_API_KEY, from = env.PASS_EMAIL_FROM;
-if (!rk && !from) warn("RESEND_API_KEY / PASS_EMAIL_FROM unset — purchased codes are LOGGED, not emailed");
+if (!rk && !from) warn("Only browser receipt available");
 else {
   void (!rk ? bad("PASS_EMAIL_FROM set but RESEND_API_KEY missing") : ok(`RESEND_API_KEY ${mask(rk)}`));
   void (!from ? bad("RESEND_API_KEY set but PASS_EMAIL_FROM missing") : /@/.test(from) ? ok(`PASS_EMAIL_FROM = ${from}`) : bad(`PASS_EMAIL_FROM "${from}" is not an email address`));
-  if (rk && from) {
+  if (!placeholder(rk) && from) {
     try {
       const r = await fetch("https://api.resend.com/domains", { headers: { Authorization: `Bearer ${rk}` } });
       const j = await r.json();
@@ -107,9 +114,10 @@ else {
 
 // ── KV ──
 console.log("\nSingle-use codes (KV)");
-const kvUrl = env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL, kvTok = env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN;
-if (!kvUrl && !kvTok) warn("KV unset — purchased codes are REUSABLE until you link Vercel KV");
-else if (!kvUrl || !kvTok) bad("KV needs both URL and TOKEN");
+const kvUrl = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL, kvTok = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+if (!kvUrl) bad("KV_REST_API_URL or UPSTASH_REDIS_REST_URL missing");
+if (!kvTok) bad("KV_REST_API_TOKEN or UPSTASH_REDIS_REST_TOKEN missing");
+if (!kvUrl || !kvTok) bad("KV required for checkout");
 else {
   try {
     const r = await fetch(kvUrl, { method: "POST", headers: { Authorization: `Bearer ${kvTok}`, "Content-Type": "application/json" }, body: JSON.stringify(["PING"]) });
