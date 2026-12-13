@@ -8,7 +8,10 @@ test("search counts alone cannot establish a trial phase", () => {
   for (const { slug } of HORMONES) {
     const { stage, group, note } = pipelinePosition(slug);
     assert.ok(stage === null || [0, 4, 5].includes(stage), slug);
-    if (group !== 0) assert.ok(note.length, slug);
+    if (stage === null || stage === 0) {
+      assert.equal(group, 1, slug);
+      assert.ok(note.length, slug);
+    }
     assert.doesNotMatch(readoutReason(slug), /unknown/i);
     if (regulatoryFor(slug)?.status === "approved") {
       assert.equal(pipelinePosition(slug, 3).stage, 5, slug);

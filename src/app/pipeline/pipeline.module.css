@@ -20,16 +20,15 @@
   border-bottom: 1px solid var(--card-rule);
 }
 .table td {
+  border-right: 1px solid var(--card-rule);
   color: var(--text-secondary);
 }
 .table summary {
   cursor: pointer;
   font-weight: 600;
 }
-.table details p {
-  margin-top: 0.6rem;
-}
 .table .milestone {
+  font-weight: 600;
   color: var(--accent-teal);
   background: color-mix(in oklab, var(--accent-teal) 11%, var(--surface));
   box-shadow: inset 0 2px var(--accent-teal);
@@ -126,12 +125,6 @@
   display: inline-block;
   font-size: 0.75rem;
   margin-top: 0.35rem;
-}
-.table td {
-  border-right: 1px solid var(--card-rule);
-}
-.table .milestone {
-  font-weight: 600;
 }
 .table details[open] {
   font-weight: 400;

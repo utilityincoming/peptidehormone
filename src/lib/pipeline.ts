@@ -1,31 +1,28 @@
 import { LIVE_EVIDENCE } from "./evidence-live";
-import { regulatoryFor } from "./regulatory";
+import { regulatoryFor, type RegulatoryEntry } from "./regulatory";
+
+// Stage numbers index the ladder. Only curated records can promote a molecule.
+function documentedStage(reg: RegulatoryEntry | undefined, phase: 1 | 2 | 3 | undefined, excluded: boolean) {
+  if (reg?.status === "approved") return 5;
+  if (reg?.milestone === "combination-filed") return 4;
+  if (reg?.milestone === "preclinical") return 0;
+  if (excluded || reg?.noRegisteredDrugTrial) return null;
+  return phase ?? null;
+}
+
+function noTrialNote(reg: RegulatoryEntry | undefined, matches?: number) {
+  if (matches === undefined) return "Registry snapshot unavailable.";
+  if (reg?.status === "withdrawn") return "Former US product withdrawn. No trial record verified here.";
+  if (reg?.status === "endogenous") return "No verified intervention with the native hormone.";
+  return matches ? "No match verifies a trial of this molecule." : "No registered study in this search.";
+}
 
 export function pipelinePosition(slug: string, phase?: 1 | 2 | 3, excluded = false) {
   const reg = regulatoryFor(slug);
   const trials = LIVE_EVIDENCE[slug]?.trials;
-  const stage =
-    reg?.status === "approved"
-      ? 5
-      : reg?.milestone === "combination-filed"
-        ? 4
-        : reg?.milestone === "preclinical"
-          ? 0
-          : excluded || reg?.noRegisteredDrugTrial
-            ? null
-            : (phase ?? null);
-  const group = stage && stage > 0 ? 0 : trials ? 1 : 2;
-  const note = !group
-    ? ""
-    : !trials
-      ? "Registry snapshot unavailable."
-      : reg?.status === "withdrawn"
-        ? "Former US product withdrawn. No trial record verified here."
-        : reg?.status === "endogenous"
-          ? "No verified intervention with the native hormone."
-          : trials.total
-            ? "No match verifies a trial of this molecule."
-            : "No registered study in this search.";
+  const stage = documentedStage(reg, phase, excluded);
+  const group = stage !== null && stage > 0 ? 0 : 1;
+  const note = group === 1 ? noTrialNote(reg, trials?.total) : "";
   const counts = trials ? [trials.phase1, trials.phase2, trials.phase3, trials.phase4] : [];
   const matches = trials
     ? String(trials.total) + counts.map((n, i) => (n ? " · P" + (i + 1) + " " + n : "")).join("")

@@ -1,4 +1,5 @@
 "use client";
+import { controlStates } from "@/lib/interaction-states";
 import { useState, type ReactNode } from "react";
 import { stages, groups } from "@/lib/pipeline-labels";
 import { COMPOUND_TIERS } from "@/lib/evidence/compound";
@@ -42,7 +43,7 @@ export function Ladder({ rows }: { rows: Row[] }) {
       <div className={styles.filters}>
         <label>
           Family
-          <select value={family} onChange={(e) => setFamily(e.target.value)}>
+          <select id="pipeline-family" value={family} onChange={(e) => setFamily(e.target.value)}>
             <option value="">All families</option>
             {Array.from(new Set(rows.map((r) => r.family)))
               .sort()
@@ -59,7 +60,9 @@ export function Ladder({ rows }: { rows: Row[] }) {
             ))}
           </select>
         </label>
-        <span role="status">{visible.length} molecules</span>
+        <span role="status" data-pipeline-empty={visible.length === 0 || undefined}>
+          {visible.length} {visible.length === 1 ? "molecule" : "molecules"}
+        </span>
       </div>
       <div
         className={styles.scroll}
@@ -136,3 +139,5 @@ export function Ladder({ rows }: { rows: Row[] }) {
     </>
   );
 }
+
+Ladder.states = controlStates("#pipeline-family", "[data-pipeline-empty]");
