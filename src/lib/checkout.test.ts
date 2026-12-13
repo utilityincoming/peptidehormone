@@ -17,7 +17,7 @@ test("paid pass only, Stripe retry after delivery failure and event/session dedu
   Object.assign(process.env, { STRIPE_SECRET_KEY:"sk_test_fixture", KV_REST_API_URL:"https://kv.test",
     KV_REST_API_TOKEN:"fixture", RESEND_API_KEY:"test", PASS_EMAIL_FROM:"test@example.org" });
   const session = { id:"cs_test", mode:"payment", payment_status:"paid", livemode:false,
-    metadata:{product:"research-pass"}, customer_email:"test@example.org" } as Stripe.Checkout.Session;
+    metadata:{product:"research-pass"}, customer_email:"test@example.org" } as unknown as Stripe.Checkout.Session;
   assert.equal(paidPass(session), true);
   assert.equal(paidPass({...session, metadata:{}}), false);
   assert.equal(paidPass({...session, payment_status:"unpaid"}), false);

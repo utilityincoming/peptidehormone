@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useEffect, useState, type FormEvent } from "react";
 
 export default function Receipt() {
@@ -14,6 +15,14 @@ export default function Receipt() {
       .catch(() => { if (!controller.signal.aborted) setCode(null); });
     return () => controller.abort();
   }, []);
+  useEffect(() => {
+    if (!code) return;
+    try {
+      if (sessionStorage.getItem("receipt-seen")) return;
+      sessionStorage.setItem("receipt-seen", "yes");
+    } catch { /* Storage is optional. */ }
+    track("checkout_completed");
+  }, [code]);
   async function recover(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = new FormData(event.currentTarget).get("email");
