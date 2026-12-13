@@ -368,22 +368,54 @@ const BASE: Entry[] = [
     receptor: "GIP + GLP-1 + glucagon receptors",
     receptorActions: { GLP1R: "agonist", GIPR: "agonist", GCGR: "agonist" },
     mechanism:
-      "Retatrutide (LY3437943) engages three receptors — GIP, GLP-1, and glucagon — from a single 39-residue acylated peptide injected once weekly. The GLP-1 and GIP arms do the familiar incretin work: satiety, slowed gastric emptying, glucose-dependent insulin. The glucagon arm adds what the earlier dual agonists never had — energy expenditure and hepatic fat oxidation — spending calories rather than only reducing intake. Its in vitro activity is deliberately balanced between the glucagon and GLP-1 receptors, with extra GIP activity — a tuning choice so the glucose-raising edge of glucagon stays covered by incretin insulin. Like the rest of the class, the dose is titrated slowly over weeks rather than started where it lands. Phase 3 results are published; it is not approved.",
+      "Retatrutide activates GIP, GLP-1 and glucagon receptors. The developing group studied food intake and energy expenditure in animals. In the human trials, participants received the intact peptide.",
     facts: [
-      "A 'triple agonist' — incretin co-agonism extended to a third receptor. Its code name is LY3437943; 'GLP-3' is the media nickname, not an official class.",
+      "LY3437943 is the development code for retatrutide. The nickname GLP-3 refers to its three receptor targets.",
       "The molecule is a 39-residue peptide carrying Aib substitutions for protease resistance, an α-methyl-leucine, and a C20 fatty diacid conjugated at Lys17 through a γ-glutamate/OEG linker — the albumin tether that stretches the half-life to roughly six days for once-weekly dosing (Coskun et al., Cell Metabolism 2022).",
-      "In vitro it shows balanced glucagon and GLP-1 receptor activity with extra GIP activity; in animals, the GCGR-mediated increase in energy expenditure added to GIPR/GLP-1R-driven intake reduction — the design rationale for recruiting weight loss from both sides of the energy ledger (Coskun et al., Cell Metabolism 2022).",
-      "In a phase 2 obesity trial, the highest dose produced roughly a quarter of body weight lost by 48 weeks — the steepest curve reported for an incretin-class agent at the time. The class-typical costs came with it: gastrointestinal events rising with dose, and a dose-dependent heart-rate increase peaking at 24 weeks before declining (Jastreboff et al., NEJM 2023).",
-      "Phase 3 has reported. In TRIUMPH-1, mean weight fell 25.0% at 12 mg versus 3.9% on placebo at 80 weeks on the treatment-regimen analysis that counts everyone randomized (Jastreboff et al., NEJM 2026). The larger on-treatment figure is a different analysis of the same trial. Still investigational; Lilly has said it plans a U.S. filing in Q1 2027.",
-      "The liver is where the glucagon arm shows up most dramatically: in the phase 2 MASLD substudy, liver fat fell ~82% at 12 mg by 24 weeks, and 86% of participants on that dose reached normal liver fat (<5%) versus none on placebo (Sanyal et al., Nature Medicine 2024).",
-      "Knee osteoarthritis has a published phase 3 result (Schnitzer et al., NEJM 2026). MASH and heart failure with preserved ejection fraction remain under study.",
-      "In the phase 3 TRANSCEND-T2D-2 head-to-head, retatrutide 12 mg beat Ozempic (semaglutide) 2 mg at 80 weeks — A1C down 2.2 vs 1.8 points, weight down 20.9% vs 9.4% (Lilly topline, Oct 2026; superiority controlled for type 1 error on the primary A1C endpoint).",
-      "TRIUMPH-1 compared the whole molecule with placebo, so it does not isolate what the glucagon or GIP arm contributes. Retatrutide remains investigational and not approved for any use.",
+      {
+        text: "Coskun and colleagues tested receptor activation in cells and examined the contribution of glucagon signaling to energy expenditure in animals.",
+        sources: [
+          { label: "Discovery study", url: "https://pubmed.ncbi.nlm.nih.gov/35985340/" },
+        ],
+      },
+      {
+        text: "In the phase 2 obesity trial, mean weight change at week 48 was −24.2% at 12 mg and −2.1% with placebo. Gastrointestinal adverse events increased with dose.",
+        sources: [
+          { label: "Phase 2 obesity trial", url: "https://pubmed.ncbi.nlm.nih.gov/37366315/" },
+        ],
+      },
+      {
+        text: "In TRIUMPH-1, 2,339 participants underwent randomization. Mean weight fell 25.0% with 12 mg versus 3.9% with placebo at 80 weeks in the treatment-regimen analysis.",
+        sources: [
+          { label: "TRIUMPH-1", url: "https://pubmed.ncbi.nlm.nih.gov/42814954/" },
+        ],
+      },
+      {
+        text: "In the 98-person phase 2 liver substudy, mean relative liver fat change at week 24 was −82.4% with 12 mg versus +0.3% with placebo.",
+        sources: [
+          { label: "MASLD substudy", url: "https://pubmed.ncbi.nlm.nih.gov/38858523/" },
+        ],
+      },
+      {
+        text: "TRIUMPH-2 studied adults with obesity and type 2 diabetes. A separate phase 3 trial studied knee osteoarthritis pain in people with obesity.",
+        sources: [
+          { label: "TRIUMPH-2", url: "https://pubmed.ncbi.nlm.nih.gov/42810372/" },
+          { label: "Knee osteoarthritis trial", url: "https://pubmed.ncbi.nlm.nih.gov/43001755/" },
+        ],
+      },
+      {
+        text: "On October 28, 2026, Lilly reported the 80-week TRANSCEND-T2D-2 efficacy estimand for adults with type 2 diabetes. A1C, the primary endpoint, fell 2.2 percentage points with retatrutide 12 mg versus 1.8 with semaglutide 2 mg. Mean weight fell 20.9% versus 9.4%.",
+        sources: [
+          { label: "Lilly sponsor release", url: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-delivered-greater-a1c-reduction-and-more" },
+          { label: "Trial protocol", url: "https://clinicaltrials.gov/study/NCT06260722" },
+        ],
+      },
+      "The placebo comparison in TRIUMPH-1 leaves the contribution of each receptor unresolved. Retatrutide remains investigational.",
     ],
     narrative: [
-      "Metabolic peptides started as a single note. A GLP-1 agonist activates one receptor; tirzepatide added a second, the GIP receptor, from one molecule. Retatrutide adds a third — the glucagon receptor — turning the chord into a triad. All three signals travel on one acylated peptide, engineered like its predecessors to resist the enzymes that clear the native hormones in minutes so a weekly dose can hold.",
-      "The third note is the interesting one. Glucagon on its own raises blood glucose — the opposite of what a diabetes drug wants — but it also spends energy, nudging the body's resting burn upward, and pushes the liver to oxidize its own stored fat. The design bet is that the GLP-1 and GIP arms supply enough glucose-dependent insulin to hold blood sugar in check while the glucagon arm quietly turns up expenditure. Together the three recruit weight loss from both sides of the ledger: less taken in, more spent. The ledger's second column is where the clearest proof sits — in a phase 2 substudy the top dose cut liver fat by more than four-fifths in 24 weeks, emptying the organ faster than any scale reading could show.",
-      "The phase 2 lead held at phase 3 scale, with a caveat the headlines skip. In the published obesity trial, people assigned 12 mg lost 25.0% of body weight at 80 weeks against 3.9% on placebo — the analysis that counts everyone, not only those who stayed on the drug. The sponsor's on-treatment figure is larger, and diabetes and knee-pain trials have published too. Lilly has said it plans a U.S. filing in early 2027. That is not an approval, and it is not a head-to-head against tirzepatide. Retatrutide is no longer a wager that phase 3 might fail to show weight loss. It is a wager that a filing becomes a medicine, and that the third receptor — not just a stronger incretin — is what the extra loss is made of.",
+      "Three results often appear side by side for retatrutide. They come from different populations and answer different questions.",
+      "The liver substudy measured the relative change in liver fat at 24 weeks. A fall of 82.4% in that measure says nothing directly about the proportion of people whose fibrosis improved.",
+      "For body weight, check the comparator. TRIUMPH-1 used placebo. TRANSCEND-T2D-2 compared two active drugs in adults with type 2 diabetes, and the figures here come from Lilly’s announcement.",
     ],
     questions: [
       "What does adding glucagon agonism contribute in a tri-agonist?",
@@ -455,29 +487,55 @@ const BASE: Entry[] = [
     evidence: "Investigational",
     parent: "glp-1",
     summary:
-      "A long-acting dual GIP/GLP-1 agonist aimed at the brain's reward circuitry rather than the scale.",
+      "An investigational GIP and GLP-1 receptor agonist in trials for alcohol use disorder and major depressive disorder.",
     class: "GIP/GLP-1 dual agonist (acylated peptide)",
     source: "Synthetic; engineered long-acting dual agonist (Eli Lilly)",
     receptor: "GIP + GLP-1 receptors",
     receptorActions: { GLP1R: "agonist", GIPR: "agonist" },
     mechanism:
-      "Brenipatide engages the same two receptors as tirzepatide — GIP and GLP-1 — from a single acylated peptide, but is engineered for a far longer duration; Lilly’s 2026 Phase 1 poster supports weekly maintenance dosing. Its development is unusual for the class: the lead RENEW program studies neuropsychiatric and addiction indications, betting that incretin co-agonism modulates the dopamine reward pathways behind craving and mood, not only appetite. It is investigational.",
+      "Brenipatide activates GIP and GLP-1 receptors. One hypothesis is that incretin signaling influences dopamine pathways involved in reward. The phase 1 pharmacokinetic study did not establish that mechanism in people.",
     facts: [
-      "A dual GIP/GLP-1 agonist — the same receptor pair as tirzepatide — with a roughly 9–12.5-day half-life; Lilly’s 2026 Phase 1 poster supports weekly maintenance dosing.",
-      "Phase 3 first in psychiatry: the RENEW program runs two 1,100-participant trials in alcohol use disorder (RENEW-ALC) and two 1,000-participant trials of adjunctive treatment in major depressive disorder (RENEW-MDD), each 56 weeks, reading out from 2028.",
-      "Phase 2 trials span bipolar disorder, schizophrenia, opioid use disorder, smoking relapse, irritable bowel syndrome, asthma, and COPD; obesity, the class's home ground, is still at Phase 1.",
-      "The wager is that GIP/GLP-1 signalling reaches the brain's dopamine reward circuitry, extending the class from metabolism into addiction and mood.",
+      {
+        text: "Lilly’s phase 1 poster describes multiple ascending doses in study NCT06606106. It reports pharmacokinetics and weight change.",
+        sources: [
+          { label: "Goldsmith et al., poster P-175", url: "https://assets.ctfassets.net/mpejy6umgthp/1DBu0eLHcS9NjjpujOaamF/f0d57d38b14a73d659c3504020088e79/Brenipatide_a_GIP_GLP-1_Receptor_Agonist_DV-041369-MDD.pdf" },
+        ],
+      },
+      {
+        text: "Two phase 3 RENEW studies evaluate brenipatide in alcohol use disorder.",
+        sources: [
+          { label: "RENEW-ALC-1", url: "https://clinicaltrials.gov/study/NCT07219966" },
+          { label: "RENEW-ALC-2", url: "https://clinicaltrials.gov/study/NCT07219953" },
+        ],
+      },
+      {
+        text: "Two other phase 3 protocols study adjunctive treatment for major depressive disorder.",
+        sources: [
+          { label: "RENEW-MDD-1", url: "https://clinicaltrials.gov/study/NCT07412756" },
+          { label: "RENEW-MDD-2", url: "https://clinicaltrials.gov/study/NCT07775300" },
+        ],
+      },
+      {
+        text: "A separate phase 2 protocol compares brenipatide with placebo in adults with uncontrolled moderate to severe asthma.",
+        sources: [
+          { label: "Asthma protocol", url: "https://clinicaltrials.gov/study/NCT07219173" },
+        ],
+      },
       "Developed by Eli Lilly and investigational — not approved for any use.",
     ],
     narrative: [
-      "For a decade the incretin story was a metabolic one: hold blood sugar, quiet appetite, lower weight. Brenipatide shares the machinery — two receptors, GIP and GLP-1, read by one engineered peptide, armoured to outlast the enzymes that clear the native hormones — yet it is pointed somewhere else. Lilly is leading its development not with obesity but with alcohol use disorder and major depression — the two Phase 3 arms of the RENEW program — with bipolar disorder, schizophrenia, opioid use disorder and smoking relapse following at Phase 2, chasing the growing evidence that these gut signals also speak to the brain's reward system.",
-      "The design choices follow the ambition. A drug intended for long-term use in addiction and mood disorders needs durable exposure; Lilly’s 2026 Phase 1 poster reported a roughly 9–12.5-day half-life and supported weekly maintenance dosing. It also reported safety and body-weight pharmacodynamic data, but not efficacy for either psychiatric indication. Whether co-agonism that reshapes metabolism can also quiet the dopamine loops behind addiction and mood is the open question the RENEW trials exist to settle — a bet that the incretin sentence, once written for the pancreas, can be read by the brain.",
+      "In the phase 1 study, the investigators measured plasma concentrations after repeated injections. They also tracked body weight as an indicator of incretin activity.",
+      "An effect on weight would leave the clinical questions in RENEW open. The alcohol studies and the depression studies each have their own endpoints.",
     ],
     questions: [
       "How does brenipatide's dual GIP/GLP-1 agonism differ from tirzepatide's beyond dosing interval?",
       "What is the rationale for studying an incretin agonist in addiction and mood disorders?",
     ],
-    halfLife: "9.08–12.5 days (Phase 1 sponsor poster; weekly dosing supported)",
+    halfLife: "9.08–12.5 days (phase 1 sponsor poster)",
+    pkNote: "Lilly’s 2026 phase 1 poster reports mean half-lives ranging from 9.08 to 12.5 days after repeated weekly doses.",
+    pkSources: [
+      { label: "Sponsor poster P-175", url: "https://assets.ctfassets.net/mpejy6umgthp/1DBu0eLHcS9NjjpujOaamF/f0d57d38b14a73d659c3504020088e79/Brenipatide_a_GIP_GLP-1_Receptor_Agonist_DV-041369-MDD.pdf" },
+    ],
     mw: 4900,
     mwApprox: true,
   },
@@ -488,29 +546,43 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "amylin",
-    summary: "The first amylin analog — native amylin with its self-aggregation edited out.",
+    summary: "A 37-residue amylin analog with three proline substitutions.",
     class: "Amylin analog (synthetic 37 aa peptide)",
     source: "Synthetic analog of human amylin",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
     receptorActions: { AMY: "agonist" },
     mechanism:
-      "Pramlintide is a synthetic amylin analog carrying three proline substitutions — borrowed from non-aggregating rodent amylin — that prevent the fibril formation which makes native human amylin undruggable. At amylin receptors it reproduces amylin's biology: slowing gastric emptying, suppressing post-meal glucagon, and promoting satiety. It is approved as an adjunct to mealtime insulin, the two hormones' natural partnership rebuilt as a drug.",
+      "Pramlintide acts at amylin receptors. The Symlin label describes slower gastric emptying, reduced post-meal glucagon secretion and increased satiety. Its approved use is alongside mealtime insulin.",
     facts: [
-      "The proline substitutions solve amylin's self-aggregation problem — the core engineering that made a stable amylin drug possible.",
-      "Approved as an adjunct to mealtime insulin in type 1 and type 2 diabetes.",
-      "Complements insulin rather than replacing it — amylin and insulin are co-secreted natively.",
+      {
+        text: "The Symlin prescribing information identifies proline at positions 25, 28 and 29 in place of alanine, serine and serine in human amylin.",
+        sources: [
+          { label: "Symlin §11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff" },
+        ],
+      },
+      {
+        text: "The US indication covers people with type 1 or type 2 diabetes using mealtime insulin who have not achieved the desired glucose control despite optimal insulin therapy.",
+        sources: [
+          { label: "Symlin §1", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff" },
+        ],
+      },
+      "The three substitutions change the peptide’s tendency to aggregate in solution.",
     ],
     narrative: [
-      "Insulin has a co-pilot almost nobody has heard of. Every time the beta cell releases insulin, it releases amylin in the same granules — a second hormone that handles the jobs insulin can't: slowing the meal's arrival, silencing glucagon after eating, and telling the brain the meal is over. In type 1 diabetes both are lost at once, yet for a century only one was replaced. Pramlintide is the attempt to replace the other — the first, and still the only, amylin drug.",
-      "The engineering problem was vicious. Native human amylin clumps into fibrils — the same tendency that deposits it as amyloid in the diabetic pancreas — making it impossible to formulate. The fix was borrowed from rodents, whose amylin never aggregates: three proline substitutions at the fibril-forming positions broke the clumping while keeping the receptor pharmacology. Symlin, a mealtime injection beside insulin, reached approval in 2005. The fibril edited out, the co-pilot restored.",
-      "Commercially it was a quiet drug — a separate injection at every meal, for a benefit measured in smoother glucose curves rather than dramatic numbers. But pramlintide is the proof of concept the amylin renaissance is built on. Cagrilintide took the same axis and stretched it from 48 minutes to a week; amycretin folded it into a single molecule with GLP-1. The forgotten twin's drug came first, and everything the amylin field is now betting started with three prolines.",
+      "Pancreatic beta cells release amylin with insulin. The two peptides play different roles in the response to a meal.",
+      "In pramlintide, proline replaces one alanine and two serines. The sequence changes help stabilize the analog in solution.",
+      "The clinical trials assessed pramlintide alongside insulin. That distinction matters when interpreting changes in glucose after meals.",
     ],
     questions: [
       "How do pramlintide's proline substitutions prevent the aggregation seen with native human amylin?",
       "What does pramlintide add when paired with mealtime insulin?",
     ],
     mw: 3949.4,
-    halfLife: "~48 min",
+    halfLife: "~48 min (healthy participants)",
+    pkNote: "The Symlin label reports an approximate half-life of 48 minutes in healthy individuals.",
+    pkSources: [
+      { label: "Symlin §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff" },
+    ],
     halfLifeMin: 48,
   },
   {
@@ -520,23 +592,43 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Investigational",
     parent: "amylin",
-    summary: "A long-acting amylin analog built for once-weekly dosing and GLP-1 pairing.",
+    summary: "A long-acting amylin analog studied alone and in combination with semaglutide.",
     class: "Long-acting amylin analog (acylated peptide)",
     source: "Synthetic; engineered long-acting amylin analog",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
     receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
     mechanism:
-      "Cagrilintide is an acylated amylin analog engineered for once-weekly dosing. It agonizes amylin receptors to drive satiety and slow gastric emptying, and is studied both on its own and — as the combination known as CagriSema — alongside semaglutide, stacking an amylin axis onto a GLP-1 axis for additive appetite suppression. It is investigational.",
+      "Cagrilintide activates amylin receptors, which pair the calcitonin receptor with an accessory protein. It also activates the calcitonin receptor alone. Researchers have studied its effects on body weight with and without semaglutide.",
     facts: [
-      "Designed for once-weekly dosing, unlike the mealtime-injected first-generation amylin analog pramlintide. Reported human half-life is about 159–195 hours, so the level is not flat across the week.",
-      "A drug on its own. In phase 2 it cut weight by a mean 6.0–10.8% at 26 weeks. The −20.4% figure is CagriSema, the combination with semaglutide, not this molecule.",
-      "The feeling is meal termination — eating starts, then stops early — with nausea living next to that signal. It is not a stronger copy of a GLP-1.",
-      "Investigational — under clinical study, not approved alone or in combination.",
+      {
+        text: "Structural studies examine how cagrilintide binds amylin receptors and the calcitonin receptor.",
+        sources: [
+          { label: "Receptor study", url: "https://pubmed.ncbi.nlm.nih.gov/40204768/" },
+        ],
+      },
+      {
+        text: "In the 26-week phase 2 study, mean weight loss across cagrilintide dose groups was 6.0–10.8% versus 3.0% with placebo under the trial-product estimand.",
+        sources: [
+          { label: "Monotherapy trial", url: "https://pubmed.ncbi.nlm.nih.gov/34798060/" },
+        ],
+      },
+      {
+        text: "In that trial, 20–47% of participants across the cagrilintide groups reported nausea, compared with 18% on placebo.",
+        sources: [
+          { label: "Phase 2 safety results", url: "https://pubmed.ncbi.nlm.nih.gov/34798060/" },
+        ],
+      },
+      {
+        text: "At week 68 in REDEFINE 1, mean weight fell 20.4% with cagrilintide plus semaglutide versus 3.0% with placebo.",
+        sources: [
+          { label: "Combination trial", url: "https://pubmed.ncbi.nlm.nih.gov/40544433/" },
+        ],
+      },
     ],
     narrative: [
-      "Every incretin story on this page starts from a gut hormone; cagrilintide starts from the pancreas's quieter second secretion. Amylin is co-released with insulin after every meal and does the jobs insulin cannot — slowing gastric emptying, suppressing post-meal glucagon, telling the brain the meal is enough. Native human amylin is a terrible drug: it clumps into fibrils in the vial. Cagrilintide is that same hormone rebuilt as a week-long molecule, its aggregation engineered out and a fatty-acid chain added for albumin binding, so a single injection can hold the amylin note for days rather than minutes.",
-      "The clinical logic is stacking, not replacing. Semaglutide plays the GLP-1 axis; cagrilintide plays the amylin axis. On their own each suppresses appetite and slows the gut. Together, as the combination known as CagriSema, they are meant to add up to more than either alone — two distinct satiety signals run in parallel, in two separate pens. The phase 3 REDEFINE trials are where that arithmetic is being tested at scale.",
-      "Cagrilintide itself is one molecule. CagriSema is the combination, and the −20.4% at 68 weeks belongs to both drugs together; cagrilintide alone, in phase 2, was a mean 6.0% to 10.8% at 26 weeks, in the liraglutide range. The experience is also its own: a meal that ends early, a stomach that empties slowly, and a level that fades across the week because the half-life is about a week, not a flat line from injection to injection. Amycretin is the later attempt to write GLP-1 and amylin into one chain. That is a different product, with the ratio welded in.",
+      "The phase 2 trial measured weight change with cagrilintide alone over 26 weeks. Its groups received different doses, so a range of mean changes appears in the report.",
+      "REDEFINE 1 followed participants for 68 weeks. Its largest group received cagrilintide together with semaglutide. That group accounts for the widely quoted 20.4% mean reduction.",
+      "Check which arm supplied the number before attributing it to cagrilintide. In REDEFINE 1, 302 participants received cagrilintide alone and 2,108 received the combination.",
     ],
     questions: [
       "Why is amylin agonism combined with GLP-1 agonism in CagriSema?",
@@ -648,22 +740,37 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Investigational",
     parent: "glp-1",
-    summary: "GLP-1 agonism paired with GIP receptor antagonism — the opposite GIP direction to tirzepatide.",
+    summary: "An investigational conjugate that activates GLP-1 receptors and blocks GIP receptors.",
     class: "GLP-1 agonist–GIP-antagonist peptide–antibody conjugate",
     source: "Synthetic; anti-GIP-receptor antibody conjugated to GLP-1 peptides",
     receptor: "GLP-1 receptor (agonist) + GIP receptor (antagonist)",
     receptorActions: { GLP1R: "agonist", GIPR: "antagonist" },
     mechanism:
-      "Maridebart cafraglutide pairs GLP-1 receptor agonism with GIP receptor antagonism on a single peptide–antibody conjugate — an anti-GIP-receptor antibody carrying GLP-1 peptides. It blocks the very GIP receptor that tirzepatide activates, yet also drives weight loss, and its antibody scaffold gives a long half-life that enables once-monthly dosing. It is investigational.",
+      "Maridebart cafraglutide links GLP-1 receptor agonist peptides to an antibody that blocks the GIP receptor. Tirzepatide activates the GIP receptor. Each drug combines two actions in a different molecule.",
     facts: [
-      "Turns the GIP receptor off while turning GLP-1 on — the opposite GIP direction to tirzepatide, and both approaches reduce weight.",
-      "Built as a peptide–antibody conjugate, whose long half-life supports once-monthly dosing.",
-      "Investigational — phase 2 reported, larger trials ongoing.",
+      {
+        text: "The developing group tested AMG 133 as an intact peptide–antibody conjugate.",
+        sources: [
+          { label: "AMG 133 study", url: "https://pubmed.ncbi.nlm.nih.gov/38316982/" },
+        ],
+      },
+      {
+        text: "In the 465-person obesity cohort of Amgen’s phase 2 trial, mean weight loss at week 52 ranged from 12.3% to 16.2% across active groups versus 2.5% with placebo under the treatment-policy estimand.",
+        sources: [
+          { label: "Phase 2 trial", url: "https://pubmed.ncbi.nlm.nih.gov/40549887/" },
+        ],
+      },
+      {
+        text: "The phase 3 MARITIME-1 study is testing weight management in adults without type 2 diabetes.",
+        sources: [
+          { label: "MARITIME-1", url: "https://clinicaltrials.gov/study/NCT06858839" },
+        ],
+      },
     ],
     narrative: [
-      "Read the incretin story left to right and it looks like a march toward more: semaglutide plays one receptor, tirzepatide two, retatrutide three. Maridebart cafraglutide breaks the pattern by turning one of the notes the wrong way. It agonizes the GLP-1 receptor like the rest of the class, but at the GIP receptor it does the opposite of what tirzepatide does — it blocks it. Two drugs, the same receptor, opposite directions, and both take weight off. That contradiction is the single most instructive puzzle on the metabolic frontier, and this molecule is built around it.",
-      "The design is also a departure in form. Where the others are acylated peptides tethered to albumin, maridebart is a peptide–antibody conjugate: GLP-1 peptides carried on an anti-GIP-receptor antibody. The antibody is not just a passenger — it is the reason the GIP arm blocks rather than activates, and it is the reason the whole molecule lingers. An antibody scaffold is recycled by the same salvage machinery that keeps native antibodies in circulation for weeks, so the dosing interval stretches from weekly toward once a month.",
-      "How the paradox resolves is still open. Sustained GIP agonism may desensitize the receptor until it behaves as if blocked, making agonism and antagonism converge; or the two may act in different tissues; or the field simply does not yet understand what the GIP receptor contributes to weight. Maridebart is the clean experiment — a deliberate, durable GIP blockade set beside GLP-1 agonism — and its trials are where that question gets answered rather than argued.",
+      "The phase 2 trial enrolled two cohorts. One included people with obesity and the other included people with obesity and type 2 diabetes. The weight estimates below refer to the first cohort.",
+      "The trial compared doses and schedules of the conjugate with placebo. Every active arm delivered both the antibody and its attached peptides.",
+      "To measure what GIP receptor blockade adds, the comparison would have to hold GLP-1 activity and other treatment differences constant.",
     ],
     questions: [
       "How can GIP antagonism (maridebart) and GIP agonism (tirzepatide) both aid weight loss?",
@@ -1654,17 +1761,27 @@ const BASE: Entry[] = [
     family: "repair",
     type: "endogenous",
     evidence: "Limited",
-    summary: "An endogenous copper-binding tripeptide studied mainly in skin biology.",
+    summary: "GHK-Cu is the copper complex of the three-residue peptide GHK.",
     class: "Copper-binding tripeptide (Gly-His-Lys, with Cu²⁺)",
     source: "Endogenous; declines with age in plasma",
-    receptor: "No classical receptor; acts via copper delivery and gene-expression effects",
+    receptor: "Copper binding and gene expression have been studied without establishing a single receptor.",
     receptorActions: "indirect",
     mechanism:
-      "GHK is a naturally occurring tripeptide that avidly binds copper. The GHK-Cu complex influences skin remodeling, collagen synthesis, and antioxidant gene expression, giving it a real role in dermatology — though many broader, systemic claims rest on limited human evidence.",
+      "Glycine, histidine and lysine form GHK. Binding copper produces GHK-Cu. Skin studies differ in which form they tested, how it was formulated and whether they measured penetration or a clinical outcome.",
     facts: [
-      "GHK is endogenous and its plasma level declines with age.",
-      "It acts substantially through copper delivery and gene-expression effects, not a single receptor.",
-      "Topical/dermatological evidence is the strongest; broader systemic claims are not well established.",
+      {
+        text: "A review of topical formulations distinguishes copper-bound GHK from palmitoylated GHK and discusses how each crosses the skin.",
+        sources: [
+          { label: "Topical formulation review", url: "https://pubmed.ncbi.nlm.nih.gov/39963574/" },
+        ],
+      },
+      {
+        text: "The review of GHK-Cu describes fibroblast and gene-expression findings. A gene-expression change alone does not show a clinical benefit.",
+        sources: [
+          { label: "GHK-Cu review", url: "https://pubmed.ncbi.nlm.nih.gov/29986520/" },
+        ],
+      },
+      "A topical study leaves the benefits and safety of systemic administration unresolved.",
     ],
     questions: [
       "What is actually established about GHK-Cu in skin versus broader claims?",
@@ -1672,7 +1789,7 @@ const BASE: Entry[] = [
     ],
     mw: 340.4,
     mwApprox: true,
-    halfLife: "Minutes in plasma (poorly characterized)",
+    pkNote: "The topical formulation review does not establish a circulating half-life for injected GHK-Cu.",
   },
   {
     slug: "glutathione",
@@ -1764,10 +1881,15 @@ const BASE: Entry[] = [
     receptor: "No established receptor; fragment effects cannot be assumed equivalent to thymosin β4",
     receptorActions: "unidentified",
     mechanism:
-      "FDA's 2026 evaluation describes TB-500 as Ac-LKKTETQ, the N-acetylated fragment corresponding to residues 17–23 of thymosin β4. Commercial naming is inconsistent. Findings for the full-length 43-amino-acid peptide or unacetylated LKKTETQ cannot establish the fragment's clinical effects. Human recovery benefits are not established.",
+      "Researchers identified an acetylated seven-residue fragment of thymosin β4 in a product labeled TB-500. A finding about full-length thymosin β4 needs separate confirmation for that fragment.",
     facts: [
-      "TB-500 is derived from thymosin β4 but is not identical to the full endogenous peptide.",
-      "Its claims lean on thymosin β4 biology; direct human evidence for TB-500 is limited.",
+      {
+        text: "High-resolution mass spectrometry identified Ac-LKKTETQ, the N-terminally acetylated fragment corresponding to residues 17–23 of human thymosin β4.",
+        sources: [
+          { label: "Analytical identification", url: "https://pubmed.ncbi.nlm.nih.gov/22962027/" },
+        ],
+      },
+      "The analytical study established the identity of the material examined. It did not test tissue repair in people.",
       "AminoClub’s lot TB0002 names thymosin β4 without specifying the seven-residue sequence. Peptira’s lot TB5-10-006 identifies thymosin β4 by LC-MS. Neither report establishes Ac-LKKTETQ.",
     ],
     questions: [
@@ -1872,25 +1994,44 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "somatostatin",
-    summary: "A long-acting somatostatin analog used to suppress GH and other hormones.",
+    summary: "A somatostatin analog available as an immediate-release injection and a long-acting depot.",
     class: "Somatostatin analog (cyclic octapeptide)",
     source: "Synthetic analog of somatostatin",
-    receptor: "Somatostatin receptors (SSTR2 and SSTR5 preferential)",
+    receptor: "Somatostatin receptors including SSTR2 and SSTR5",
     receptorActions: { SSTR2: "agonist", SSTR5: "agonist" },
     mechanism:
-      "Octreotide reproduces somatostatin's inhibitory action but with a far longer half-life than the native peptide's ~2 minutes. By preferentially engaging SSTR2/SSTR5 it suppresses growth hormone and several gut hormones, which is why it is used in acromegaly and neuroendocrine tumors.",
+      "Octreotide activates somatostatin receptors and inhibits the release of growth hormone. Separate structural studies captured it bound to SSTR2 and SSTR5. The two clinical formulations differ in how quickly they release the peptide.",
     facts: [
-      "Native somatostatin is too short-lived to be a practical drug; octreotide solves the half-life problem.",
-      "It is receptor-subtype-selective (SSTR2/5), unlike native somatostatin's broad SSTR coverage.",
-      "Long-acting (LAR) depot formulations act over roughly a month.",
+      {
+        text: "Cryo-electron microscopy resolved octreotide bound to active human SSTR2 in a complex with a G protein.",
+        sources: [
+          { label: "SSTR2 structure", url: "https://pubmed.ncbi.nlm.nih.gov/35210615/" },
+        ],
+      },
+      {
+        text: "A separate group resolved the octreotide–SSTR5 complex and tested receptor activation.",
+        sources: [
+          { label: "SSTR5 structure", url: "https://pubmed.ncbi.nlm.nih.gov/38885377/" },
+        ],
+      },
+      {
+        text: "The four-week interval in the Sandostatin LAR Depot label describes the injection schedule. The immediate-release product has separate pharmacokinetic data.",
+        sources: [
+          { label: "Sandostatin LAR Depot", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0b7fe9e-7000-4b79-ba3b-291ce92c14f9" },
+        ],
+      },
     ],
     questions: [
       "How does octreotide overcome somatostatin's very short half-life?",
       "Why does receptor-subtype selectivity matter for somatostatin analogs?",
     ],
     mw: 1019.2,
-    halfLife: "~1.5 h (subcutaneous; LAR depot ~monthly)",
-    halfLifeMin: 90,
+    halfLife: "1.7–1.9 h (Sandostatin Injection)",
+    pkNote: "The label reports an apparent plasma half-life of 1.7–1.9 hours for Sandostatin Injection. The model uses the midpoint of 1.8 hours. The LAR depot releases octreotide over weeks.",
+    pkSources: [
+      { label: "Sandostatin Injection §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e2c9856-1836-49f0-9472-4dbeeb408f39" },
+    ],
+    halfLifeMin: 108,
   },
   {
     slug: "lanreotide",
@@ -1899,23 +2040,37 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "somatostatin",
-    summary: "A depot somatostatin analog, similar in action to octreotide.",
+    summary: "A sustained-release somatostatin analog used in acromegaly and gastroenteropancreatic neuroendocrine tumors.",
     class: "Somatostatin analog (cyclic octapeptide)",
     source: "Synthetic analog of somatostatin",
-    receptor: "Somatostatin receptors (SSTR2 and SSTR5 preferential)",
+    receptor: "Somatostatin receptors, with high affinity for SSTR2 and SSTR5",
     receptorActions: { SSTR2: "agonist", SSTR5: "agonist" },
     mechanism:
-      "Lanreotide is a somatostatin analog formulated as a long-acting depot (autogel) that releases over weeks, suppressing growth hormone and neuroendocrine secretion much like octreotide. Its prolonged depot kinetics are the practical contrast with the native peptide's minutes-long half-life.",
+      "Lanreotide binds human SSTR2 and SSTR5 with high affinity. The Somatuline Depot label identifies activity at these receptors as the likely basis for inhibition of growth hormone release.",
     facts: [
-      "Delivered as an extended-release depot acting over weeks.",
-      "Shares octreotide's SSTR2/5-preferential profile.",
-      "Used in acromegaly and neuroendocrine tumors.",
+      {
+        text: "Somatuline Depot releases lanreotide gradually after deep subcutaneous injection. Its label reports pharmacokinetics for this formulation.",
+        sources: [
+          { label: "Somatuline Depot §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d" },
+        ],
+      },
+      {
+        text: "The label reports higher binding affinity for human SSTR2 and SSTR5 than for SSTR1, SSTR3 or SSTR4.",
+        sources: [
+          { label: "Somatuline Depot §12.1", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d" },
+        ],
+      },
+      "Binding affinity describes how readily a ligand binds. The duration of release from the depot is a separate property of the formulation.",
     ],
     questions: [
       "How does lanreotide's depot delivery change somatostatin pharmacology?",
     ],
     mw: 1096.3,
-    pkNote: "The Autogel depot releases lanreotide over weeks. Release duration and elimination half-life measure different processes.",
+    halfLife: "23–30 days (Somatuline Depot)",
+    pkNote: "The Somatuline Depot label reports 23–30 days after one deep subcutaneous injection in healthy subjects. Sustained release contributes to this estimate, so it cannot be used as a simple elimination constant.",
+    pkSources: [
+      { label: "Somatuline Depot §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d" },
+    ],
   },
   {
     slug: "pasireotide",
@@ -1924,23 +2079,37 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Established",
     parent: "somatostatin",
-    summary: "A broader-spectrum somatostatin analog hitting more receptor subtypes.",
+    summary: "A somatostatin analog with activity at four human receptor subtypes.",
     class: "Somatostatin analog (cyclic hexapeptide)",
     source: "Synthetic analog of somatostatin",
     receptor: "Somatostatin receptors (SSTR1, 2, 3, and 5)",
     receptorActions: { SSTR1: "agonist", SSTR2: "agonist", SSTR3: "agonist", SSTR5: "agonist" },
     mechanism:
-      "Pasireotide binds a wider range of somatostatin receptor subtypes than octreotide — including SSTR1, 2, 3, and 5 — giving it a different activity profile, notably more SSTR5 engagement that underlies its use in conditions octreotide addresses less well.",
+      "The Signifor label reports binding to SSTR1, SSTR2, SSTR3 and SSTR5. Pasireotide inhibits ACTH secretion from corticotroph cells, reducing the stimulus for adrenal cortisol production.",
     facts: [
-      "Its broader SSTR-subtype coverage is the key distinction from octreotide and lanreotide.",
-      "Greater SSTR5 affinity drives a different clinical profile.",
-      "Illustrates how analog receptor-selectivity engineering changes effects.",
+      {
+        text: "Table 2 of the Signifor label reports the strongest binding to SSTR5 among the subtypes tested.",
+        sources: [
+          { label: "Signifor §12.1", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74" },
+        ],
+      },
+      {
+        text: "The Cushing disease study measured urinary free cortisol. The clinical endpoint and the receptor binding data come from separate experiments.",
+        sources: [
+          { label: "Signifor §14", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74" },
+        ],
+      },
+      "A binding assay alone cannot predict how much a patient’s cortisol level will change.",
     ],
     questions: [
       "How does pasireotide's broader receptor profile differ from octreotide's?",
     ],
     mw: 1047.2,
-    halfLife: "~12 h",
+    halfLife: "~12 h (effective, subcutaneous Signifor)",
+    pkNote: "The label calculates an effective half-life of about 12 hours from drug accumulation in healthy volunteers receiving subcutaneous pasireotide. This estimate excludes Signifor LAR.",
+    pkSources: [
+      { label: "Signifor §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74" },
+    ],
     halfLifeMin: 720,
   },
 
@@ -1984,17 +2153,22 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Limited",
     parent: "ghrh",
-    summary: "A long-acting GHRH analog engineered to stretch GH pulses.",
-    class: "GHRH(1-29) analog (with or without a drug-affinity complex)",
+    summary: "A long-acting GHRH analog studied in healthy adults in its albumin-binding form.",
+    class: "GHRH(1–29) analog with a drug affinity complex (DAC)",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
     receptorActions: { GHRHR: "agonist" },
     mechanism:
-      "CJC-1295 is a modified GHRH(1-29) that resists DPP-4 degradation and, in its drug-affinity-complex (DAC) form, binds circulating albumin to extend its half-life from minutes to days — sustaining GHRH-receptor stimulation and elevating GH and IGF-1 over a prolonged window. Because it drives the pituitary rather than replacing GH, secretion stays broadly pulsatile and feedback-regulated.",
+      "The drug affinity complex (DAC) allows CJC-1295 to bind circulating albumin. The modified GHRH sequence stimulates pituitary growth hormone release. Human pharmacokinetic estimates here apply to the long-acting preparation.",
     facts: [
-      "Two forms circulate under one name: the DAC version is long-acting (days), while the widely sold 'no-DAC' form (modified GRF 1-29) acts over roughly half an hour.",
-      "A 2006 human study showed the DAC form sustained GH and IGF-1 elevations for about a week per dose.",
-      "It is an unapproved research compound; controlled long-term human safety and efficacy data are sparse.",
+      "The name CJC-1295 also appears on products described as no-DAC. Assigning a half-life to those products requires a defined sequence and a separate measurement.",
+      {
+        text: "In healthy adults, a single injection raised mean GH concentrations for at least six days and mean IGF-1 concentrations for nine to eleven days.",
+        sources: [
+          { label: "Human CJC-1295 study", url: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
+        ],
+      },
+      "The study measured circulating hormones in healthy volunteers. It leaves long-term clinical benefit unresolved.",
     ],
     questions: [
       "How does the DAC modification extend CJC-1295's half-life?",
@@ -2002,7 +2176,11 @@ const BASE: Entry[] = [
     ],
     mw: 3647,
     mwApprox: true,
-    halfLife: "~6-8 days (DAC form); ~30 min without DAC",
+    halfLife: "5.8–8.1 days (DAC form)",
+    pkNote: "The investigators estimated 5.8–8.1 days for long-acting CJC-1295 after subcutaneous administration in healthy adults. This estimate covers the albumin-binding form only.",
+    pkSources: [
+      { label: "Human pharmacokinetics", url: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
+    ],
   },
   {
     slug: "sermorelin",
@@ -2011,17 +2189,28 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Clinical",
     parent: "ghrh",
-    summary: "The GHRH(1-29) fragment once approved to assess and treat GH deficiency.",
+    summary: "Sermorelin is GHRH(1–29), formerly marketed in the United States as Geref.",
     class: "GHRH(1-29) analog — the shortest fully active GHRH fragment",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
     receptorActions: { GHRHR: "agonist" },
     mechanism:
-      "Sermorelin is GHRH(1-29), the minimal N-terminal fragment that retains full GHRH activity, stimulating pituitary GH release. Formerly approved (as Geref) for assessing and treating growth hormone deficiency, it drives endogenous, feedback-regulated GH rather than supplying it directly; it was later withdrawn from the US market for commercial rather than safety reasons.",
+      "Sermorelin corresponds to the first 29 residues of human growth hormone-releasing hormone. It activates GHRH receptors on pituitary cells, stimulating the release of endogenous growth hormone.",
     facts: [
-      "GHRH(1-29) is the shortest fragment that keeps full GH-releasing potency — the basis of sermorelin's design.",
-      "The FDA approved diagnostic Geref in 1990 and a separate product for pediatric growth hormone deficiency in 1997. Marketing ended in 2008 before formal withdrawal in 2009.",
-      "Its very short half-life produces a brief, physiologic GH pulse.",
+      "The two Geref approvals covered different uses of the same peptide.",
+      {
+        text: "The FDA approved diagnostic Geref in 1990 and the product for children with growth hormone deficiency in 1997.",
+        sources: [
+          { label: "Diagnostic Geref", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863" },
+          { label: "Pediatric Geref", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020443" },
+        ],
+      },
+      {
+        text: "Marketing ended in 2008 and the approvals were withdrawn in 2009. In 2013 FDA determined that safety or effectiveness concerns had not prompted removal from sale.",
+        sources: [
+          { label: "Federal Register determination", url: "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm" },
+        ],
+      },
     ],
     questions: [
       "Why is GHRH(1-29) sufficient for full GHRH activity?",
@@ -2039,24 +2228,43 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Preclinical",
     parent: "ghrelin",
-    summary: "A selective GH secretagogue that mimics ghrelin at GHS-R.",
+    summary: "A growth hormone secretagogue studied in endocrine experiments and a postoperative bowel recovery trial.",
     class: "Synthetic pentapeptide GH secretagogue (GHRP)",
     source: "Synthetic ghrelin-receptor agonist",
     receptor: "Growth hormone secretagogue receptor (GHS-R1a)",
     receptorActions: { GHSR: "agonist" },
     mechanism:
-      "Ipamorelin is a synthetic pentapeptide that activates the ghrelin receptor GHS-R1a to trigger GH release, working through the secretagogue pathway rather than the GHRH receptor. It was engineered for selectivity — releasing GH with little effect on cortisol or prolactin, unlike earlier GHRPs — which is why it is often paired with a GHRH analog for additive, still-pulsatile GH output.",
+      "Ipamorelin activates the ghrelin receptor. A human infusion study tracked growth hormone release, while a separate postoperative trial measured how soon patients tolerated a meal after bowel resection.",
     facts: [
-      "Introduced as 'the first selective growth hormone secretagogue' — its calling card is minimal cortisol and prolactin release.",
-      "Foundational efficacy data are largely preclinical (rodent); it was trialed in humans for postoperative ileus, but development was discontinued.",
-      "Its GHS-R pathway is synergistic with GHRH analogs because the two act on different receptors.",
+      {
+        text: "The original selectivity experiment compared ACTH and cortisol responses to ipamorelin and GHRH in swine.",
+        sources: [
+          { label: "Animal pharmacology", url: "https://pubmed.ncbi.nlm.nih.gov/9849822/" },
+        ],
+      },
+      {
+        text: "In the phase 2 bowel resection trial, median time to the first tolerated meal was 25.3 hours with ipamorelin and 32.6 hours with placebo (P = 0.15). Key and secondary efficacy analyses found no significant difference.",
+        sources: [
+          { label: "Postoperative trial", url: "https://pubmed.ncbi.nlm.nih.gov/25331030/" },
+        ],
+      },
+      {
+        text: "In healthy men, growth hormone peaked about 40 minutes after the start of an ipamorelin infusion.",
+        sources: [
+          { label: "Human infusion study", url: "https://pubmed.ncbi.nlm.nih.gov/10496658/" },
+        ],
+      },
     ],
     questions: [
       "How does ipamorelin's selectivity differ from earlier GHRPs?",
       "Why are GHS-R agonists and GHRH analogs often combined?",
     ],
     mw: 711.9,
-    halfLife: "~2 h",
+    halfLife: "~2 h (infusion in healthy men)",
+    pkNote: "A dose-escalation study in healthy men reported a terminal half-life of two hours after infusion.",
+    pkSources: [
+      { label: "Human pharmacokinetics", url: "https://pubmed.ncbi.nlm.nih.gov/10496658/" },
+    ],
     halfLifeMin: 120,
   },
 
@@ -2153,24 +2361,34 @@ const BASE: Entry[] = [
     family: "repair",
     type: "research",
     evidence: "Limited",
-    summary: "A synthetic tetrapeptide promoted for longevity; limited independent evidence.",
+    summary: "A synthetic tetrapeptide studied for telomerase activity in cultured human cells.",
     class: "Synthetic tetrapeptide (Ala-Glu-Asp-Gly)",
     source: "Synthetic; modeled on a pineal peptide preparation",
     receptor: "No established receptor; proposed effects on telomerase and pineal signaling",
     receptorActions: "unidentified",
     mechanism:
-      "Epitalon is a synthetic tetrapeptide promoted for anti-ageing effects, with proposed influence on telomerase activity and pineal/melatonin signaling. Much of the supporting work comes from a small number of research groups, and rigorous, independent human evidence is limited.",
+      "Epitalon, also spelled Epithalon, is the tetrapeptide Ala-Glu-Asp-Gly. A developing-group experiment measured telomerase activity and telomere length in cultured fibroblasts. Human lifespan was outside that experiment.",
     facts: [
-      "Its claims (telomerase, longevity) rest on limited and largely single-source evidence.",
-      "No well-established receptor or mechanism in humans.",
-      "A clear case for reading the evidence badge rather than the marketing.",
+      {
+        text: "The developing group reported telomerase activity and telomere elongation after adding Epithalon to telomerase-negative human fetal fibroblast cultures.",
+        sources: [
+          { label: "Fibroblast experiment", url: "https://pubmed.ncbi.nlm.nih.gov/12937682/" },
+        ],
+      },
+      {
+        text: "Epithalamin is a bovine pineal extract. Results reported for the extract cannot be assigned to synthetic AEDG without a separate test.",
+        sources: [
+          { label: "Review of peptide identity", url: "https://pubmed.ncbi.nlm.nih.gov/40141333/" },
+        ],
+      },
+      "The experiment measured telomeres in cells. It did not follow people over time.",
     ],
     questions: [
       "What is actually established about epitalon versus what is claimed?",
       "Why is the longevity evidence for epitalon considered limited?",
     ],
     mw: 390.4,
-    halfLife: "Minutes (rapidly cleared)",
+    pkNote: "The fibroblast experiment provides no measurement of clearance in people.",
   },
   {
     slug: "selank",
@@ -2205,17 +2423,32 @@ const BASE: Entry[] = [
     family: "repair",
     type: "research",
     evidence: "Clinical",
-    summary: "A mitochondria-targeting peptide that stabilizes cardiolipin — newly approved.",
+    summary: "Elamipretide is a cardiolipin-binding peptide with accelerated FDA approval for a defined Barth syndrome population.",
     class: "Synthetic mitochondria-targeting tetrapeptide (Szeto-Schiller)",
     source: "Synthetic; not derived from an endogenous hormone",
-    receptor: "No cell-surface receptor; binds cardiolipin in the inner mitochondrial membrane",
+    receptor: "Cardiolipin in the inner mitochondrial membrane",
     receptorActions: "indirect",
     mechanism:
-      "SS-31 concentrates in the inner mitochondrial membrane and binds cardiolipin, helping preserve cristae structure and electron-transport efficiency while reducing reactive oxygen species. Because it protects mitochondrial energetics rather than acting on a surface receptor, it is studied wherever mitochondrial dysfunction is central — cardiomyopathy, mitochondrial myopathy, and neurodegeneration.",
+      "Elamipretide binds cardiolipin in the inner mitochondrial membrane. Researchers have studied how that interaction affects mitochondrial structure and function. The clinical record for Barth syndrome measures muscle strength.",
     facts: [
-      `After roughly a decade of clinical development, elamipretide received FDA accelerated approval as Forzinity on ${FORZINITY_FDA_APPROVAL_DATE} for muscle strength in patients with Barth syndrome weighing at least 30 kg.`,
-      "Its molecular target is cardiolipin, a lipid unique to the inner mitochondrial membrane, rather than a classical receptor.",
-      "It is sold in the research-peptide market as 'SS-31', though the underlying molecule now also exists in an approved, trial-backed form.",
+      {
+        text: `On ${FORZINITY_FDA_APPROVAL_DATE}, the FDA granted accelerated approval to Forzinity to improve muscle strength in adults and children with Barth syndrome weighing at least 30 kg.`,
+        sources: [
+          { label: "FDA approval letter", url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" },
+        ],
+      },
+      {
+        text: "Cardiolipin in the inner mitochondrial membrane is the molecular target studied in the elamipretide literature.",
+        sources: [
+          { label: "Mechanism review", url: "https://pubmed.ncbi.nlm.nih.gov/39940712/" },
+        ],
+      },
+      {
+        text: "Ten participants entered the open-label extension. The FDA used improvement in knee extensor muscle strength as an intermediate clinical endpoint. Continued approval may depend on confirmation of clinical benefit.",
+        sources: [
+          { label: "Forzinity §§1 and 14", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75" },
+        ],
+      },
     ],
     questions: [
       "How does binding cardiolipin protect mitochondrial function?",
@@ -2231,17 +2464,27 @@ const BASE: Entry[] = [
     family: "growth-repair",
     type: "research",
     evidence: "Limited",
-    summary: "A growth-hormone fragment marketed for fat loss; weak human data.",
+    summary: "A modified growth hormone fragment investigated for its effects on fat metabolism.",
     class: "Modified hGH(176-191) C-terminal fragment",
     source: "Synthetic fragment of human growth hormone",
     receptor: "No established receptor; a proposed lipolytic action separate from GH's growth effects",
     receptorActions: { GHR: "inactive" },
     mechanism:
-      "AOD-9604 is a synthetic analog of growth hormone's C-terminal region (residues 176-191, plus an added tyrosine) — the fragment linked to GH's lipolytic activity but not its growth-promoting or glucose effects. The design aim was to isolate fat metabolism from the rest of GH biology, but controlled human obesity trials did not show a significant weight benefit.",
+      "AOD-9604 derives from the C-terminal region of growth hormone. Investigators measured fat oxidation in mice and tested receptor binding separately in cells expressing human growth hormone receptors.",
     facts: [
-      "It is the 'lipolytic fragment' of GH, engineered to separate fat metabolism from GH's growth and glucose actions.",
-      "Human obesity trials failed to demonstrate significant efficacy, and it was never approved as a weight-loss drug.",
-      "It persists in the research-peptide market on claims that outrun the controlled data.",
+      {
+        text: "The preclinical work compared obese ob/ob mice with lean C57BL/6J mice. It also tested whether the fragment competed for binding at the human GH receptor.",
+        sources: [
+          { label: "Mouse and cell study", url: "https://pubmed.ncbi.nlm.nih.gov/11673763/" },
+        ],
+      },
+      {
+        text: "Witkamp’s 2011 review reports that development stopped in 2007 after a 24-week obesity trial in 536 people showed insufficient efficacy.",
+        sources: [
+          { label: "Secondary account", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" },
+        ],
+      },
+      "The review gives a development outcome. It supplies no arm-level estimate of the difference from placebo.",
     ],
     questions: [
       "What is the proposed lipolytic mechanism of AOD-9604?",
@@ -2249,7 +2492,7 @@ const BASE: Entry[] = [
     ],
     mw: 1815,
     mwApprox: true,
-    halfLife: "Minutes in plasma (effects outlast clearance)",
+    pkNote: "The cited animal work and clinical review provide no human elimination estimate for this fragment.",
   },
   {
     slug: "kpv",
@@ -2257,24 +2500,34 @@ const BASE: Entry[] = [
     family: "melanocortins",
     type: "research",
     evidence: "Preclinical",
-    summary: "The anti-inflammatory C-terminal tripeptide of α-MSH.",
+    summary: "A three-residue fragment of α-MSH studied in intestinal cells and mouse models of colitis.",
     class: "Tripeptide (Lys-Pro-Val) — α-MSH(11-13)",
     source: "Synthetic; the C-terminal fragment of α-MSH",
-    receptor: "Anti-inflammatory action largely receptor-independent; gut uptake via the PepT1 transporter",
+    receptor: "PepT1 mediates cellular uptake. No direct receptor is established here.",
     receptorActions: "indirect",
     mechanism:
-      "KPV is the C-terminal tripeptide of α-MSH (residues 11-13) and carries much of α-MSH's anti-inflammatory activity without its pigmentation or appetite effects. In cell and animal models it dampens NF-κB signaling and pro-inflammatory cytokines, and in the gut it is taken up intact via the PepT1 transporter — an effect that appears largely independent of the classical melanocortin receptors.",
+      "KPV consists of the final three residues of α-MSH. In intestinal epithelial and immune cells, the transporter PepT1 carried KPV into the cell. Researchers then measured inflammatory signaling and cytokine secretion.",
     facts: [
-      "It reproduces α-MSH's anti-inflammatory effect while dropping the pigment- and appetite-related actions of the parent peptide.",
-      "Much of its activity is receptor-independent and, in the intestine, mediated by the PepT1 peptide transporter.",
-      "Evidence is preclinical — cell and rodent models, notably colitis; controlled human data are absent.",
+      {
+        text: "In cultured cells, investigators linked PepT1 uptake to lower NF-κB and MAP kinase signaling.",
+        sources: [
+          { label: "Cell experiments", url: "https://pubmed.ncbi.nlm.nih.gov/18061177/" },
+        ],
+      },
+      {
+        text: "The same paper reported lower inflammatory cytokine expression in mice with DSS- or TNBS-induced colitis.",
+        sources: [
+          { label: "Mouse experiments", url: "https://pubmed.ncbi.nlm.nih.gov/18061177/" },
+        ],
+      },
+      "These experiments leave human efficacy and effects on appetite or pigmentation unresolved.",
     ],
     questions: [
       "How does KPV keep α-MSH's anti-inflammatory effect without pigmentation?",
       "What role does the PepT1 transporter play in KPV's gut activity?",
     ],
     mw: 342.4,
-    halfLife: "Minutes (poorly characterized)",
+    pkNote: "The cited uptake and colitis experiments do not establish a human plasma half-life.",
   },
   {
     slug: "dsip",
@@ -2335,17 +2588,33 @@ const BASE: Entry[] = [
     family: "repair",
     type: "research",
     evidence: "Investigational",
-    summary: "An EPO-derived peptide with erythropoietin's tissue protection but none of its blood effects.",
+    summary: "An erythropoietin-derived peptide designed to investigate tissue protection without stimulating red blood cell production.",
     class: "Synthetic 11-mer from erythropoietin's helix-B domain",
     source: "Synthetic; models the helix-B surface of erythropoietin",
-    receptor: "Innate repair receptor — the EPOR/β-common (CD131) heteroreceptor",
+    receptor: "Proposed innate repair receptor (EPOR–CD131)",
     receptorActions: { IRR: "agonist" },
     mechanism:
-      "Erythropoietin protects tissue through a receptor distinct from the one that raises red cells: the innate repair receptor, an EPOR/β-common-chain heteromer that appears on injured and inflamed tissue. ARA-290 is a short peptide reproducing only the helix-B face of EPO that engages this receptor — delivering EPO's anti-inflammatory, tissue-protective signaling with no erythropoietic (hematocrit-raising) action, and therefore none of EPO's thrombotic liability.",
+      "Cibinetide, also called ARA-290, was designed to study tissue protection through a proposed EPOR–CD131 receptor complex. The clinical study in sarcoidosis measured nerve fibers in the cornea and skin alongside pain scores.",
     facts: [
-      "It decouples EPO's two jobs: tissue protection (kept) from red-cell production (dropped) — the entire design rationale.",
-      "Human phase 2 trials targeted neuropathic pain — notably sarcoidosis-associated small-fiber neuropathy — and diabetic complications.",
-      "The evidence is promising but unsettled: an investigational clinical-stage peptide, not an approved drug.",
+      {
+        text: "An islet transplant experiment examined graft function in mice. The human sarcoidosis trial examined different outcomes.",
+        sources: [
+          { label: "Mouse graft study", url: "https://pubmed.ncbi.nlm.nih.gov/32345869/" },
+        ],
+      },
+      {
+        text: "Culver and colleagues randomized 64 people with sarcoidosis and nerve fiber loss. At day 28 the 4 mg group showed an increase in corneal nerve fiber area relative to placebo (P = 0.012).",
+        sources: [
+          { label: "Phase 2b trial", url: "https://pubmed.ncbi.nlm.nih.gov/28475703/" },
+          { label: "Registry", url: "https://clinicaltrials.gov/study/NCT02039687" },
+        ],
+      },
+      {
+        text: "Pain improved across groups. Among participants with moderate to severe pain, the difference between 4 mg and placebo was statistically inconclusive (P = 0.157).",
+        sources: [
+          { label: "Pain subgroup", url: "https://pubmed.ncbi.nlm.nih.gov/28475703/" },
+        ],
+      },
     ],
     questions: [
       "How does the innate repair receptor differ from the classical erythropoietin receptor?",
@@ -2353,8 +2622,10 @@ const BASE: Entry[] = [
     ],
     mw: 1257,
     mwApprox: true,
-    halfLife: "~2 min (effects outlast clearance)",
-    halfLifeMin: 2,
+    pkNote: "A review cites a plasma half-life of about two minutes for ARA-290. Its abstract does not specify a human study population or route for that figure.",
+    pkSources: [
+      { label: "Mechanism review", url: "https://pubmed.ncbi.nlm.nih.gov/25728128/" },
+    ],
   },
 ];
 
@@ -2421,21 +2692,21 @@ const THREADS: Record<string, string> = {
   exenatide:
     "A lizard's venom turned out to hold a durable copy of a human sentence. The class began as a loan from another species.",
   retatrutide:
-    "Three receptors from one chain. The open question on this frontier is no longer whether signals can be combined, but how many.",
+    "The same peptide reached three receptors. The weight trial measured their combined effect.",
   survodutide:
     "A biopsy could meet the MASH endpoint while showing no change in fibrosis.",
   brenipatide:
-    "The same two-receptor sentence tirzepatide speaks, pointed at the brain instead of the scale — a gut signal being read for what it might say about craving.",
+    "A plasma concentration curve gives a time course. It cannot tell us whether participants drink less.",
   pramlintide:
-    "What disqualifies a hormone as a drug is often a single residue. Correct it, and a molecule the body already makes becomes prescribable.",
+    "Three positions distinguish pramlintide from human amylin. All three contain proline in the analog.",
   cagrilintide:
-    "The amylin axis rebuilt on a weekly clock, on the wager that the incretins were never the only lever worth pulling.",
+    "Of the 3,417 participants in REDEFINE 1, 302 received cagrilintide alone.",
   eloralintide:
     "The monotherapy trial used placebo as its comparator. The combination study included tirzepatide alone.",
   amycretin:
     "Two hormones written into one chain rather than mixed in one syringe — the difference between a combination and a molecule.",
   "maridebart-cafraglutide":
-    "Turning the GIP receptor off also works, which makes this the most instructive puzzle on the metabolic frontier.",
+    "Every active arm delivered the antibody and the GLP-1 peptides together.",
 
   // ── Growth & repair ──
   "growth-hormone":
@@ -2455,21 +2726,21 @@ const THREADS: Record<string, string> = {
   somatostatin:
     "The system's brake. A growth axis with no off-switch would not be a physiology; it would be a tumour.",
   octreotide:
-    "A natural off-switch too fleeting to prescribe, redrawn until it lasts long enough for a clinic to use.",
+    "One octreotide study captured the peptide bound to SSTR2. Another resolved it bound to SSTR5.",
   lanreotide:
-    "The braking signal again, this time formulated to release over weeks: in this field, delivery is as much of the invention as the sequence.",
+    "The depot continues to release lanreotide as the body clears the drug from blood.",
   pasireotide:
-    "Deliberately less selective than its predecessors, on the logic that a broader grip on the receptor family answers what a narrow one cannot.",
+    "The binding table measures affinity at four receptors. The clinical trial measures urinary free cortisol.",
   tesamorelin:
     "Proof the axis can be addressed at its top: ask the pituitary properly and the body still does the arithmetic itself.",
   "cjc-1295":
-    "Built to stretch a pulse — an interesting question about whether an axis tuned by its timing can be lengthened without being flattened.",
+    "After a single injection, the rise in mean IGF-1 lasted nine to eleven days.",
   sermorelin:
-    "The shortest fragment of GHRH that still carries the whole instruction, and a clean demonstration that most of a peptide is scaffolding.",
+    "The diagnostic product tested the pituitary response. The pediatric product used that response to treat growth hormone deficiency.",
   ipamorelin:
-    "Selectivity as the design goal: the ghrelin receptor spoken to precisely, to see what the hunger signal does when isolated from hunger.",
+    "The bowel surgery trial measured time to a tolerated meal. A peak in growth hormone answers a different question.",
   "aod-9604":
-    "A fragment marketed far beyond its evidence. The underlying question — whether one region of GH carries its fat-handling alone — remains genuinely open, and largely unanswered in humans.",
+    "The mouse experiment measured fat oxidation. The human program had to show a difference in body weight.",
 
   // ── Melanocortins ──
   "alpha-msh":
@@ -2479,7 +2750,7 @@ const THREADS: Record<string, string> = {
   "pt-141":
     "Followed past appetite into desire — the melanocortin family surfacing somewhere nobody thought to look, and approved for it.",
   kpv:
-    "Three residues from the tail of α-MSH, still carrying the anti-inflammatory half of the message. Brevity taken to its limit.",
+    "PepT1 carried three residues into intestinal cells. The investigators tracked the inflammatory signals that followed.",
   semax:
     "A piece of a peptide can come to mean something its parent never did, and act on a system the parent never touched.",
 
@@ -2565,19 +2836,19 @@ const THREADS: Record<string, string> = {
   "thymosin-beta-4":
     "An actin-binding protein that turns out to matter in healing — a reminder that structural molecules can carry signals too.",
   "ghk-cu":
-    "Copper is not usually thought of as a signal; a three-residue carrier makes it one. The marketing has run a long way ahead of the literature.",
+    "The skin study depends on which form of GHK the researchers used and what carried it through the skin.",
   glutathione:
     "The shortest peptide almost every cell makes, and it is not a message at all. It is the spare chemistry the cell keeps on hand for itself.",
   "bpc-157":
     "The placebo group is missing from every published human report.",
   "tb-500":
-    "A synthetic fragment sold under the name of the protein it came from. The parent biology is genuine; the fragment's own human evidence is not yet there.",
+    "The mass spectrometer identified a seven-residue fragment in the sample. No healing outcome was measured.",
   epitalon:
-    "Four residues carrying a very large claim. The longevity literature here is thin, largely from one group, and has not been independently reproduced.",
+    "The human material in the telomerase experiment was a fibroblast culture.",
   "ss-31":
-    "Aimed at a membrane lipid rather than a receptor — a different way to address a cell, and now an approved one.",
+    "The FDA based accelerated approval on knee extensor strength measured during an open-label extension.",
   "ara-290":
-    "Erythropoietin's tissue-protective half, separated from its blood-building half. Splitting one molecule's two jobs is a strategy the field is only starting to use.",
+    "A microscope counts nerve fibers. Only the participant reports how much the pain changed.",
 
   // ── Mitochondrial ──
   "mots-c":
@@ -2629,7 +2900,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "retatrutide": {
     card: "Three receptor targets in one investigational obesity drug.",
     availability: "Investigational obesity and diabetes drug with reported phase 3 outcomes.",
-    lead: "One weekly peptide on three receptor arms, with phase 3 obesity and diabetes outcomes reported and no approval yet.",
+    lead: "In TRIUMPH-1, participants assigned to retatrutide 12 mg lost a mean 25% of body weight over 80 weeks.",
   },
   "survodutide": {
     card: "Obesity and liver disease share a candidate in this dual agonist.",
@@ -2638,16 +2909,16 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "brenipatide": {
     card: "Alcohol use disorder and depression are the targets of its psychiatric trials.",
-    lead: "The incretin machinery of tirzepatide pointed at addiction and depression instead of weight, with Phase 3 trials in alcohol use disorder and depression under way.",
+    lead: "The RENEW program is testing a dual incretin agonist in alcohol use disorder and major depressive disorder.",
   },
   "pramlintide": {
     card: "At mealtimes, this amylin analog supplements insulin therapy.",
-    lead: "The first amylin analog to reach patients, a mealtime add-on to insulin since 2005 whose weekly successors are now in late trials.",
+    lead: "Three proline substitutions distinguish pramlintide, a mealtime adjunct to insulin, from human amylin.",
   },
   "cagrilintide": {
     card: "For weight management, a weekly partner for semaglutide.",
     availability: "Investigational weight-management peptide studied with semaglutide in phase 3.",
-    lead: "A weekly amylin analog whose case rests on pairing with semaglutide, and which is not approved alone or in combination.",
+    lead: "Cagrilintide on its own and cagrilintide paired with semaglutide have separate weight-loss estimates.",
   },
   "eloralintide": {
     card: "An amylin analog studied alone and alongside tirzepatide.",
@@ -2659,7 +2930,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "maridebart-cafraglutide": {
     card: "An obesity candidate that blocks the receptor tirzepatide stimulates.",
-    lead: "A monthly obesity candidate that blocks the GIP receptor tirzepatide activates, so the two drugs cannot both be right about GIP for the same reason.",
+    lead: "In a phase 2 trial, participants lost weight on a conjugate that blocks GIP receptors and activates GLP-1 receptors.",
   },
   "growth-hormone": {
     card: "The pituitary hormone that supports growth after birth.",
@@ -2820,7 +3091,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "ghk-cu": {
     card: "A copper-binding peptide used in skin care.",
     availability: "Skin care is the main use. Evidence for systemic repair remains limited.",
-    lead: "A copper-carrying tripeptide with a real record in skin, and only limited evidence for the systemic repair it is sold for by injection.",
+    lead: "Skin research on GHK includes copper complexes and other derivatives whose formulations affect how much reaches the skin.",
   },
   "glutathione": {
     card: "Inside cells, this small antioxidant helps keep oxidation in check.",
@@ -2834,7 +3105,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "tb-500": {
     card: "A recovery-market fragment often confused with full-length thymosin β4.",
-    lead: "A short synthetic fragment of thymosin β4 sold for recovery on the full protein's record, with no human trial of the fragment itself.",
+    lead: "Mass spectrometry identified an acetylated seven-residue fragment of thymosin β4 in the TB-500 sample researchers examined.",
   },
   "leuprolide": {
     card: "For hormone suppression, the first response is a surge.",
@@ -2850,15 +3121,15 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "octreotide": {
     card: "An acromegaly drug modeled on the body’s own inhibitory hormone.",
-    lead: "The first long-acting somatostatin analog, still a standard medical treatment for acromegaly and hormone-secreting neuroendocrine tumors.",
+    lead: "Octreotide suppresses growth hormone release, and the length of exposure depends on the formulation.",
   },
   "lanreotide": {
     card: "A depot formulation releases lanreotide over weeks to treat acromegaly.",
-    lead: "A depot somatostatin analog approved for the same core uses as octreotide, differing mainly in how it is given.",
+    lead: "The Somatuline Depot label describes sustained release of lanreotide after a single deep subcutaneous injection.",
   },
   "pasireotide": {
     card: "For Cushing disease, a somatostatin analog with a broader receptor profile.",
-    lead: "A somatostatin analog with a wider receptor reach that works on Cushing's disease where octreotide does not, at the cost of high blood sugar.",
+    lead: "The Signifor prescribing information separates receptor binding measurements from clinical outcomes in Cushing disease.",
   },
   "tesamorelin": {
     card: "In HIV-associated lipodystrophy, excess abdominal fat is the treatment target.",
@@ -2868,17 +3139,17 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "cjc-1295": {
     card: "A growth hormone research peptide sold under one name in two distinct forms.",
     availability: "Growth hormone stimulation has limited human evidence. Check whether the tested material includes DAC.",
-    lead: "A GHRH analog that stretches growth hormone release for days when it carries DAC and for minutes when it does not, with sparse controlled human data either way.",
+    lead: "After one injection of long-acting CJC-1295, mean growth hormone levels rose for at least six days in healthy volunteers.",
   },
   "sermorelin": {
     card: "Growth hormone deficiency once had a diagnostic and therapeutic agent in sermorelin.",
     availability: "Formerly approved for testing pituitary function and treating childhood growth hormone deficiency. The branded product was discontinued.",
-    lead: "The minimal GHRH fragment the FDA approved in 1990 and 1997, unmarketed since 2008 and formally withdrawn in 2009.",
+    lead: "The FDA first approved Geref as a diagnostic agent in 1990 and approved a pediatric treatment product in 1997.",
   },
   "ipamorelin": {
     card: "A growth hormone secretagogue once studied for bowel recovery after surgery.",
     availability: "Growth hormone research peptide with mainly preclinical evidence. Human bowel-recovery development was discontinued.",
-    lead: "A selective growth hormone secretagogue whose only human development program, for postoperative ileus, was discontinued.",
+    lead: "After bowel surgery, a phase 2 trial found no statistically significant difference in time to a tolerated meal with ipamorelin versus placebo.",
   },
   "pt-141": {
     card: "A treatment for acquired, generalized low sexual desire in premenopausal women.",
@@ -2895,9 +3166,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "A protective peptide encoded in mitochondrial DNA, well documented in cells and animals, with evidence that has not moved beyond the preclinical stage and no settled receptor.",
   },
   "epitalon": {
-    card: "Longevity claims hinge on human studies with limited independent replication.",
+    card: "The telomerase result comes from cultured human fibroblasts.",
     availability: "Longevity research peptide with limited independent human evidence.",
-    lead: "A tetrapeptide sold for longevity whose telomerase and lifespan claims come almost entirely from the group that developed it and have not been independently replicated.",
+    lead: "Khavinson and colleagues reported telomere elongation in cultured human fibroblasts exposed to Epitalon.",
   },
   "selank": {
     card: "An anxiety drug in Russia with limited independent clinical evidence.",
@@ -2907,17 +3178,17 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "ss-31": {
     card: "A Barth syndrome drug with accelerated US approval.",
     availability: "Barth syndrome is the indication for accelerated FDA approval of elamipretide.",
-    lead: "Accelerated FDA approval for Barth syndrome makes elamipretide the rare mitochondrial peptide with a human trial record, though the research-market vial is not that product.",
+    lead: "The FDA granted accelerated approval to Forzinity to improve muscle strength in people with Barth syndrome weighing at least 30 kg.",
   },
   "aod-9604": {
     card: "Weight-loss trials put this growth hormone fragment to the test.",
     availability: "Weight-loss research fragment with weak human efficacy data.",
-    lead: "A growth hormone fragment sold for fat loss after its own human obesity trials failed to show a significant effect.",
+    lead: "A 2011 review reports that obesity development stopped after a 24-week trial in 536 people showed insufficient efficacy.",
   },
   "kpv": {
     card: "Intestinal inflammation research follows three residues from a much larger hormone.",
     availability: "Intestinal inflammation candidate with evidence from cell and animal models.",
-    lead: "The anti-inflammatory tail of α-MSH, promising in cell and animal models of gut inflammation and untested in human trials.",
+    lead: "Researchers traced KPV uptake in cultured cells and measured inflammation in mice with chemically induced colitis.",
   },
   "dsip": {
     card: "A sleep-research peptide named for an effect that proved difficult to reproduce.",
@@ -2930,9 +3201,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "An ACTH-derived peptide used as a nootropic in Russia that acts through brain neurotrophins, with little independent controlled human evidence.",
   },
   "ara-290": {
-    card: "In neuropathic pain research, an EPO derivative leaves red cell production behind.",
+    card: "Corneal nerve fibers and pain scores tell different stories in sarcoidosis.",
     availability: "Investigational neuropathy treatment with completed phase 2 studies in sarcoidosis.",
-    lead: "An EPO-derived peptide that keeps the tissue protection and drops the blood effects, with phase 2 neuropathy data in sarcoidosis and no approval.",
+    lead: "In a 28-day sarcoidosis trial, one cibinetide group gained corneal nerve fiber area while the pain comparison remained inconclusive.",
   },
 };
 
@@ -3059,11 +3330,11 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
     faq.push(
       {
         q: "What is LY3537031?",
-        a: "LY3537031 is Eli Lilly's investigational code name for brenipatide, a long-acting dual GIP/GLP-1 agonist aimed at the brain's reward circuitry rather than the scale. It is not an amylin analog.",
+        a: "LY3537031 is Lilly’s development code for brenipatide, an investigational dual GIP and GLP-1 receptor agonist. It is not an amylin analog.",
       },
       {
         q: "Is brenipatide (LY3537031) in clinical trials?",
-        a: "Yes. The Phase 3 RENEW program studies alcohol use disorder and major depressive disorder. Phase 2 trials span bipolar disorder, schizophrenia, opioid use disorder, smoking relapse, irritable bowel syndrome, asthma, and COPD; obesity remains at Phase 1. It is not approved for any use.",
+        a: "Yes. The phase 3 RENEW studies cover alcohol use disorder and major depressive disorder. A separate phase 2 trial studies asthma. Brenipatide is not approved.",
       },
     );
   }

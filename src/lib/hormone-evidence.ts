@@ -24,18 +24,14 @@ const CLINICAL_HALF_LIFE = new Set([
   "oxytocin", "vasopressin", "crh", "trh", "pyy", "cck", "secretin", "motilin",
   "gnrh", "lh", "fsh", "kisspeptin", "hcg", "leptin", "pth", "calcitonin",
   "anp", "bnp", "cnp", "apelin", "elabela", "leuprolide", "goserelin", "cetrorelix",
-  "octreotide", "pasireotide", "tesamorelin", "cjc-1295", "sermorelin",
-  "ipamorelin", "pt-141", "ss-31", "ara-290",
+  "octreotide", "lanreotide", "pasireotide", "tesamorelin", "cjc-1295", "sermorelin",
+  "ipamorelin", "pt-141", "ss-31",
 ]);
 const HALF_LIFE_TIER: Record<string, Tier> = {
   // Poorly characterized in humans - no rigorous PK behind the figure.
-  "ghk-cu": "community",
   glutathione: "community",
-  "aod-9604": "community",
-  kpv: "community",
   // Animal / mechanistic literature, or only thin human data.
   humanin: "preclinical",
-  epitalon: "preclinical",
   selank: "preclinical",
   semax: "preclinical",
   dsip: "preclinical",
