@@ -84,7 +84,7 @@ const BASE: Entry[] = [
     name: "Glucagon-like peptide-1",
     abbr: "GLP-1",
     family: "incretins-metabolic",
-    summary: "The incretin that anchors the modern metabolic toolkit.",
+    summary: "An intestinal hormone that amplifies glucose-stimulated insulin secretion.",
     class: "Proglucagon-derived peptide (~30–31 aa)",
     source: "Intestinal L-cells (and some CNS neurons)",
     receptor: "GLP-1 receptor (GLP-1R), a class B GPCR",
@@ -92,9 +92,14 @@ const BASE: Entry[] = [
     mechanism:
       "Released from gut L-cells in response to nutrients, GLP-1 binds GLP-1R on pancreatic beta cells to amplify glucose-dependent insulin secretion. It also slows gastric emptying and signals satiety centrally. Native GLP-1 is degraded within minutes by DPP-4, which is why long-acting receptor agonists are engineered for protease resistance.",
     facts: [
-      "Glucose-dependence is the safety crux: GLP-1 augments insulin only when glucose is elevated, limiting hypoglycemia risk relative to insulin secretagogues.",
+      "GLP-1 has a stronger effect on insulin secretion at higher glucose concentrations.",
       "Co-agonism with GIP (and, in some candidates, glucagon) is an active design strategy aimed at additive metabolic effects.",
-      "The very short native half-life is the central pharmacological problem its agonists are built to solve.",
+      {
+        text: "DPP-4 removes the first two amino acids of active GLP-1, sharply reducing its ability to stimulate insulin release.",
+        sources: [
+          { label: "Holst, physiology review", url: "https://pubmed.ncbi.nlm.nih.gov/17928588/" },
+        ],
+      },
     ],
     questions: [
       "How does GLP-1 receptor agonism produce weight loss beyond glucose control?",
@@ -119,7 +124,12 @@ const BASE: Entry[] = [
       "GIP is secreted from K-cells after a meal and, like GLP-1, potentiates glucose-dependent insulin release. Beyond the islet it has actions on adipose tissue and the CNS that differ from GLP-1, which is why GIP/GLP-1 co-agonism is studied for effects neither achieves alone.",
     facts: [
       "GIP's adipose and central actions are an area of active investigation and debate.",
-      "The incretin effect — far more insulin from oral than IV glucose — reflects combined GLP-1 and GIP signaling.",
+      {
+        text: "Nauck and colleagues compared oral and intravenous glucose in six volunteers at matched blood glucose levels. The extra insulin response after oral glucose measures the combined incretin effect. The experiment did not isolate the contribution of GIP.",
+        sources: [
+          { label: "Nauck et al.", url: "https://pubmed.ncbi.nlm.nih.gov/3522621/" },
+        ],
+      },
       "Whether GIPR agonism or antagonism is metabolically preferable is not fully settled.",
     ],
     questions: [
@@ -143,7 +153,12 @@ const BASE: Entry[] = [
     facts: [
       "Glucagon and GLP-1 are both cleaved from the same proglucagon precursor, tissue-specifically.",
       "Its energy-expenditure effect is the rationale for including controlled glucagon agonism in some metabolic candidates.",
-      "Counter-regulation makes glucagon central to understanding hypoglycemia.",
+      {
+        text: "Glucagon promotes both glycogen breakdown and the production of new glucose in the liver.",
+        sources: [
+          { label: "Glucose metabolism review", url: "https://pubmed.ncbi.nlm.nih.gov/12626323/" },
+        ],
+      },
     ],
     questions: [
       "Why include glucagon agonism in a triple incretin co-agonist?",
@@ -190,7 +205,7 @@ const BASE: Entry[] = [
     slug: "insulin",
     name: "Insulin",
     family: "incretins-metabolic",
-    summary: "The anabolic master switch for glucose uptake and storage.",
+    summary: "A pancreatic hormone that promotes glucose uptake in muscle and fat.",
     class: "Two-chain peptide hormone (51 aa, A+B chains)",
     source: "Pancreatic islet beta cells",
     receptor: "Insulin receptor (a receptor tyrosine kinase)",
@@ -200,7 +215,12 @@ const BASE: Entry[] = [
     facts: [
       "Insulin's receptor is a tyrosine kinase, unlike the GPCRs used by most peptide hormones here.",
       "The incretins act upstream — they amplify glucose-stimulated insulin secretion rather than replacing insulin.",
-      "It was the first peptide hormone sequenced and the first produced by recombinant DNA.",
+      {
+        text: "Leonard Thompson received insulin in Toronto in January 1922.",
+        sources: [
+          { label: "Wellington, historical account", url: "https://pubmed.ncbi.nlm.nih.gov/33261522/" },
+        ],
+      },
     ],
     questions: [
       "How does insulin signaling differ mechanistically from GPCR-based hormones?",
@@ -317,13 +337,18 @@ const BASE: Entry[] = [
       "Liraglutide is a GLP-1 analog with a C16 fatty-acid acylation that promotes albumin binding and self-association, giving a ~13-hour half-life suited to once-daily dosing. It signals through the same GLP-1R cascade as native GLP-1.",
     facts: [
       "About 97% sequence identity to native GLP-1, with one substitution and a fatty-acid chain.",
-      "Once-daily — an intermediate step between native GLP-1 and the weekly analogs.",
+      {
+        text: "In LEADER, the combined cardiovascular endpoint occurred in 608 of 4,668 participants taking liraglutide (13.0%) and 694 of 4,672 taking placebo (14.9%).",
+        sources: [
+          { label: "Marso et al., LEADER", url: "https://pubmed.ncbi.nlm.nih.gov/27295427/" },
+        ],
+      },
       "Approved for type 2 diabetes and weight management.",
     ],
     narrative: [
-      "Where exenatide borrowed its durability from a lizard, liraglutide built its own from chemistry. The molecule is nearly native GLP-1 — about 97% sequence identity, a single amino-acid swap — with a C16 fatty-acid chain grafted on. The chain does two jobs at once: it latches the peptide onto circulating albumin, sheltering it from the kidney, and it makes the peptides self-associate into slow-dissolving heaps at the injection site. Together those tricks stretch a two-minute hormone into a thirteen-hour drug — once-daily dosing from a molecule that still looks, to the receptor, like the hormone itself.",
-      "As Victoza in 2010 it was the first human-sequence GLP-1 analog, and for years it set the bar: better glucose control than anything before it, then a cardiovascular-outcome win in LEADER that first proved the class could protect the heart, not just the pancreas. As Saxenda it became the first GLP-1 approved for weight management — at a higher daily dose, in a population that had never had a pharmacological answer worth the name.",
-      "Its position now is the pioneer left holding the middle. Semaglutide kept liraglutide's human-sequence playbook and swapped the C16 chain for a C18 plus a DPP-4-shielding substitution, stretching thirteen hours into a week. The daily pen was beaten by its own student. But liraglutide remains the proof of concept for everything after: that a chemist could keep the native hormone's face, change only its lifespan, and turn two minutes of biology into a decade of medicine.",
+      "Liraglutide differs from human GLP-1 at one amino acid position. A fatty acid attached to a lysine residue promotes self-association at the injection site and binding to albumin in circulation.",
+      "In LEADER, investigators added liraglutide or placebo to standard care. They recorded the time to the first cardiovascular death, nonfatal heart attack or nonfatal stroke.",
+      "The trial counted those events together. The result applies to that combined outcome in people with type 2 diabetes at high cardiovascular risk.",
     ],
     questions: [
       "How does liraglutide's half-life compare to native GLP-1 and to weekly analogs?",
@@ -850,8 +875,12 @@ const BASE: Entry[] = [
     mechanism:
       "GH stimulates hepatic IGF-1, which carries out much of GH's tissue-growth effect and feeds back negatively on the pituitary and hypothalamus to restrain further GH release. IGF-1 circulates bound to IGF-binding proteins that modulate its availability.",
     facts: [
-      "IGF-1 is the principal effector of GH's growth-promoting actions.",
-      "Its negative feedback is why sustained secretagogue exposure does not produce limitless GH.",
+      {
+        text: "The IGF-1 receptor belongs to the same family of receptor tyrosine kinases as the insulin receptor.",
+        sources: [
+          { label: "Insulin and IGF receptor review", url: "https://pubmed.ncbi.nlm.nih.gov/39930003/" },
+        ],
+      },
       "IGF-binding proteins are a key layer controlling how much IGF-1 is bioavailable.",
     ],
     questions: [
@@ -968,7 +997,12 @@ const BASE: Entry[] = [
       "GHRH from the hypothalamus stimulates pituitary somatotrophs to synthesize and secrete GH, opposed by somatostatin. GHRH analogs are studied as a way to amplify endogenous, still-pulsatile GH rather than supplying GH exogenously.",
     facts: [
       "GHRH and the ghrelin/GHS-R pathway act on different receptors and are synergistic.",
-      "Because GHRH works through the pituitary, the resulting GH retains feedback regulation.",
+      {
+        text: "GHRH stimulates both synthesis and release of growth hormone in pituitary somatotrophs.",
+        sources: [
+          { label: "GHRH review", url: "https://pubmed.ncbi.nlm.nih.gov/2874984/" },
+        ],
+      },
       "Somatostatin opposition is essential to the pulsatile pattern.",
     ],
     questions: [
@@ -1093,7 +1127,12 @@ const BASE: Entry[] = [
     mechanism:
       "ACTH, another POMC product, acts selectively at MC2R on the adrenal cortex to stimulate cortisol synthesis — the endocrine arm of the melanocortin family and the output of the HPA stress axis below CRH.",
     facts: [
-      "MC2R is unusual in responding essentially only to ACTH, not the MSH peptides.",
+      {
+        text: "ACTH acts at melanocortin receptor 2 (MC2R) on cells of the adrenal cortex.",
+        sources: [
+          { label: "ACTH receptor review", url: "https://pubmed.ncbi.nlm.nih.gov/27547198/" },
+        ],
+      },
       "ACTH ties the melanocortin family directly into the HPA stress axis.",
       "It shares the POMC precursor with α-MSH but has a distinct receptor and role.",
     ],
@@ -1152,7 +1191,12 @@ const BASE: Entry[] = [
     mechanism:
       "Released in response to rising plasma osmolality, vasopressin acts at renal V2 receptors to promote water reabsorption and at V1 receptors to cause vasoconstriction. It is the primary hormonal regulator of water balance.",
     facts: [
-      "V2 (renal) and V1 (vascular) actions explain its dual role in water balance and blood pressure.",
+      {
+        text: "Renal V2 receptors mediate water retention. V1a receptors on vascular smooth muscle mediate vasoconstriction.",
+        sources: [
+          { label: "Birnbaumer, receptor review", url: "https://pubmed.ncbi.nlm.nih.gov/11091117/" },
+        ],
+      },
       "It differs from oxytocin by two residues, illustrating sequence-level specificity.",
       "Osmoreceptor-driven release ties it tightly to plasma osmolality.",
     ],
@@ -1169,16 +1213,20 @@ const BASE: Entry[] = [
     name: "Corticotropin-releasing hormone",
     abbr: "CRH",
     family: "neuropeptides",
-    summary: "The apex of the HPA stress axis.",
+    summary: "A hypothalamic peptide that stimulates ACTH release.",
     class: "Hypothalamic releasing peptide (41 aa)",
     source: "Hypothalamus (paraventricular nucleus)",
     receptor: "CRH receptors CRHR1 and CRHR2",
     receptorActions: { CRHR1: "agonist", CRHR2: "agonist" },
     mechanism:
-      "CRH from the hypothalamus drives pituitary release of ACTH, which in turn stimulates adrenal cortisol — making CRH the top of the hypothalamic–pituitary–adrenal (HPA) stress axis. Cortisol feeds back to restrain CRH and ACTH.",
+      "Hypothalamic neurons release CRH into the pituitary portal vessels. Blood carries CRH to the anterior pituitary, where it stimulates corticotrophs to secrete ACTH.",
     facts: [
-      "CRH sits one step above ACTH in the HPA cascade.",
-      "Glucocorticoid negative feedback closes the loop on CRH output.",
+      {
+        text: "The adrenal cortex releases cortisol in response to ACTH. Rising cortisol inhibits both hypothalamic CRH and pituitary ACTH release.",
+        sources: [
+          { label: "Miller, HPA axis review", url: "https://pubmed.ncbi.nlm.nih.gov/29719288/" },
+        ],
+      },
       "It links neural stress signals to systemic endocrine responses.",
     ],
     questions: [
@@ -1234,11 +1282,15 @@ const BASE: Entry[] = [
     receptor: "Y2 receptor (for the circulating PYY3-36 form)",
     receptorActions: { NPY2R: "agonist" },
     mechanism:
-      "Released after meals from the same L-cells that produce GLP-1, PYY (as PYY3-36) acts at Y2 receptors to reduce appetite. It is one of several converging gut signals that report fullness to the brain.",
+      "After a meal, L-cells in the intestine release peptide YY. Two major forms circulate in the blood. DPP-4 cleaves PYY1–36 to produce PYY3–36, which acts on Y2 receptors involved in appetite regulation.",
     facts: [
       "PYY and GLP-1 are co-secreted, directly linking this family to the incretin axis.",
-      "The truncated PYY3-36 form is the physiologically relevant circulating species.",
-      "Satiety is multi-signal — PYY is one contributor, not the single 'fullness hormone'.",
+      {
+        text: "Batterham and colleagues described a rise in PYY3–36 proportional to meal calories. In a separate experiment, they measured food intake after infusing PYY3–36 in volunteers.",
+        sources: [
+          { label: "Batterham et al.", url: "https://pubmed.ncbi.nlm.nih.gov/12167864/" },
+        ],
+      },
     ],
     questions: [
       "How does PYY3-36 reduce appetite via the Y2 receptor?",
@@ -1260,9 +1312,13 @@ const BASE: Entry[] = [
     mechanism:
       "Released in response to dietary fat and protein, CCK stimulates gallbladder contraction and pancreatic enzyme secretion and signals satiety. Its peripheral (CCK1) and central (CCK2) receptors separate its digestive and neural roles.",
     facts: [
-      "CCK couples nutrient sensing to the mechanics of digestion (bile and enzymes).",
+      {
+        text: "CCK coordinates bile delivery from the gallbladder with digestive enzyme secretion by the pancreas.",
+        sources: [
+          { label: "CCK review", url: "https://pubmed.ncbi.nlm.nih.gov/17940422/" },
+        ],
+      },
       "CCK1 vs CCK2 distribution splits its digestive and central effects.",
-      "It was one of the earliest gut peptides linked to meal-ending satiety.",
     ],
     questions: [
       "How does CCK coordinate gallbladder and pancreatic responses to a meal?",
@@ -1310,11 +1366,15 @@ const BASE: Entry[] = [
     receptor: "Motilin receptor (a class A GPCR)",
     receptorActions: { MLNR: "agonist" },
     mechanism:
-      "Motilin is released cyclically in the fasting state and drives the migrating motor complex — the rhythmic 'housekeeping' contractions that sweep residual contents through the gut between meals. Its role is timing, distinct from the post-meal satiety peptides.",
+      "Motilin concentrations rise and fall cyclically during fasting. Peaks coincide with phase III contractions that begin in the stomach and propagate into the small intestine.",
     facts: [
-      "Motilin governs the fasting (interdigestive) motility pattern, not the fed state.",
+      {
+        text: "During fasting, motilin peaks accompany phase III of the gastric migrating motor complex.",
+        sources: [
+          { label: "Gastrointestinal signaling review", url: "https://pubmed.ncbi.nlm.nih.gov/34153172/" },
+        ],
+      },
       "Certain macrolide antibiotics act as motilin-receptor agonists — an off-target pharmacology.",
-      "Its between-meal role distinguishes it from the post-meal gut peptides.",
     ],
     questions: [
       "What is the migrating motor complex and how does motilin pace it?",
@@ -1336,10 +1396,14 @@ const BASE: Entry[] = [
     receptor: "GnRH receptor (GnRHR), a class A GPCR",
     receptorActions: { GNRHR: "agonist" },
     mechanism:
-      "GnRH is released in pulses that drive the anterior pituitary to secrete LH and FSH. Pulse frequency encodes the signal: pulsatile delivery stimulates the axis, while continuous exposure desensitizes the receptor and paradoxically suppresses it.",
+      "Hypothalamic neurons release GnRH in pulses into the pituitary portal circulation. Pulse frequency influences how much LH and FSH the anterior pituitary releases.",
     facts: [
-      "Pulse frequency, not just amount, is the information GnRH carries.",
-      "Continuous GnRH-agonist exposure suppresses the axis via receptor desensitization — the basis of agonist 'down-regulation'.",
+      {
+        text: "GnRH stimulates the anterior pituitary to produce the gonadotropins LH and FSH.",
+        sources: [
+          { label: "GnRH review", url: "https://pubmed.ncbi.nlm.nih.gov/17940457/" },
+        ],
+      },
       "It sits at the top of the hypothalamic–pituitary–gonadal (HPG) axis.",
     ],
     questions: [
@@ -1395,7 +1459,12 @@ const BASE: Entry[] = [
     mechanism:
       "FSH promotes ovarian follicle maturation in females and supports spermatogenesis via Sertoli cells in males. With LH it forms the two-gonadotropin output of the pituitary under pulsatile GnRH control.",
     facts: [
-      "FSH and LH are co-secreted but act on different gonadal targets.",
+      {
+        text: "In the testes, FSH acts on Sertoli cells, which support developing sperm cells. LH stimulates testosterone production in Leydig cells.",
+        sources: [
+          { label: "Gonadotropins and spermatogenesis review", url: "https://pubmed.ncbi.nlm.nih.gov/34884539/" },
+        ],
+      },
       "GnRH pulse frequency biases the relative output of FSH vs LH.",
       "It shares the common glycoprotein alpha subunit with LH, hCG, and TSH.",
     ],
@@ -1432,19 +1501,23 @@ const BASE: Entry[] = [
     name: "Human chorionic gonadotropin",
     abbr: "hCG",
     family: "reproductive-gonadal",
-    summary: "LH-like hormone: sustains the corpus luteum in pregnancy, and a clinical stand-in for LH at the gonad.",
+    summary: "A placental hormone that sustains the corpus luteum in early pregnancy.",
     class: "Glycoprotein hormone (α/β heterodimer)",
     source: "Placental syncytiotrophoblast",
     receptor: "LH/choriogonadotropin receptor (LHCGR)",
     receptorActions: { LHCGR: "agonist" },
     mechanism:
-      "Produced by the placenta in early pregnancy, hCG acts on the same LHCGR receptor as LH to maintain the corpus luteum and its progesterone output until the placenta takes over. Its presence is the basis of pregnancy testing. Because it reads as an LH signal at the gonad, hCG is also given therapeutically to drive it directly: in men on testosterone therapy it keeps the Leydig cells producing the intratesticular testosterone — and the wider steroid output — that exogenous testosterone suppresses, preserving testis size and, with added FSH activity from hMG or recombinant FSH, fertility.",
+      "Placental hCG stimulates progesterone secretion by the corpus luteum until the placenta takes over progesterone production. In the testes, hCG activates LH receptors on Leydig cells, stimulating testosterone production.",
     facts: [
       "hCG and LH share the LHCGR receptor — functionally hCG provides an LH-like signal.",
       "Its longer half-life than LH suits the sustained support the corpus luteum needs.",
       "Detection of the hCG beta subunit underlies pregnancy tests.",
-      "In men on testosterone therapy, hCG maintains the intratesticular testosterone and testis size that exogenous testosterone suppresses.",
-      "Paired with FSH activity (hMG or recombinant FSH), hCG restores the Sertoli-cell arm needed for spermatogenesis.",
+      {
+        text: "Coviello and colleagues studied intratesticular testosterone in 29 healthy men receiving testosterone plus hCG or placebo for three weeks. They found a dose-dependent effect on intratesticular testosterone. The study did not establish whether hCG preserved fertility.",
+        sources: [
+          { label: "Coviello et al.", url: "https://pubmed.ncbi.nlm.nih.gov/15713727/" },
+        ],
+      },
     ],
     questions: [
       "How does hCG sustain the corpus luteum in early pregnancy?",
@@ -1466,10 +1539,15 @@ const BASE: Entry[] = [
     receptor: "Leptin receptor (LepR / ObR; JAK2-STAT3 signaling)",
     receptorActions: { LEPR: "agonist" },
     mechanism:
-      "Leptin is secreted from fat in proportion to fat mass and acts on hypothalamic neurons to suppress appetite and permit energy expenditure — a signal of energy sufficiency. In common obesity the signal is high but the response is blunted (leptin resistance), so more leptin does not restore appetite control.",
+      "Fat cells release leptin into the circulation in amounts that generally reflect the size of fat stores. In the hypothalamus, leptin acts on neurons that regulate appetite and energy expenditure.",
     facts: [
-      "Leptin is a satiety signal of plenty, not of hunger — low leptin (starvation) drives the strongest behavioral response.",
-      "Leptin resistance, not deficiency, characterizes common obesity; rare congenital deficiency responds dramatically to replacement.",
+      {
+        text: "Ahima and colleagues studied the fall in leptin during fasting in mice and its contribution to hormonal responses to food deprivation.",
+        sources: [
+          { label: "Ahima et al.", url: "https://pubmed.ncbi.nlm.nih.gov/8717038/" },
+        ],
+      },
+      "Common obesity often coincides with high leptin concentrations and a reduced response to the hormone.",
       "It links adipose tissue to the same hypothalamic circuits that the melanocortin and incretin systems act on.",
     ],
     questions: [
@@ -1487,16 +1565,21 @@ const BASE: Entry[] = [
     family: "adipokines",
     type: "endogenous",
     evidence: "Established",
-    summary: "An adipokine that improves insulin sensitivity — and falls as fat rises.",
+    summary: "A hormone secreted by fat cells and associated with insulin sensitivity.",
     class: "Adipokine (circulates as trimers, hexamers, and HMW multimers)",
     source: "Adipocytes",
     receptor: "Adiponectin receptors AdipoR1 and AdipoR2",
     receptorActions: { ADIPOR1: "agonist", ADIPOR2: "agonist" },
     mechanism:
-      "Adiponectin enhances insulin sensitivity and fatty-acid oxidation, acting in part through AMPK. Unusually among adipokines, its circulating level is inversely related to fat mass — it falls in obesity and rises with metabolic improvement.",
+      "Adiponectin binds the receptors AdipoR1 and AdipoR2. In skeletal muscle, signaling through AMP-activated protein kinase promotes glucose uptake and fatty acid oxidation.",
     facts: [
-      "Its inverse relationship to fat mass is the opposite of leptin's.",
-      "It circulates as several multimer sizes; the high-molecular-weight form is considered the most metabolically active.",
+      {
+        text: "Arita and colleagues reported lower circulating adiponectin in people with obesity.",
+        sources: [
+          { label: "Arita et al.", url: "https://pubmed.ncbi.nlm.nih.gov/22925674/" },
+        ],
+      },
+      "Adiponectin circulates as trimers, hexamers and larger complexes.",
       "Higher adiponectin generally tracks with better insulin sensitivity.",
     ],
     questions: [
@@ -1595,10 +1678,15 @@ const BASE: Entry[] = [
     receptor: "PTH1 receptor (PTH1R) — shared with PTH",
     receptorActions: { PTH1R: "agonist" },
     mechanism:
-      "PTHrP shares PTH's N-terminus and acts on the same PTH1 receptor, but functions largely as a local (paracrine) signal in development — notably in cartilage and bone growth. When tumors secrete it systemically, it drives the most common form of malignancy-associated hypercalcemia.",
+      "PTHrP and PTH share a region of sequence similarity near the N terminus and activate the same PTH1 receptor. In growth plates, PTHrP regulates the maturation of cartilage cells.",
     facts: [
       "PTHrP and PTH act on the same receptor but in different contexts — development vs minute-to-minute calcium control.",
-      "Tumor secretion of PTHrP is the leading cause of hypercalcemia of malignancy.",
+      {
+        text: "Tumors that secrete PTHrP into the bloodstream may cause hypercalcemia even without direct invasion of bone.",
+        sources: [
+          { label: "PTHrP and malignancy review", url: "https://pubmed.ncbi.nlm.nih.gov/35953108/" },
+        ],
+      },
       "It is essential to normal endochondral bone growth.",
     ],
     questions: [
@@ -1624,9 +1712,14 @@ const BASE: Entry[] = [
     receptor: "Natriuretic peptide receptor A (NPR-A, a guanylyl cyclase)",
     receptorActions: { NPR1: "agonist" },
     mechanism:
-      "Atrial stretch from volume overload releases ANP, which binds NPR-A to raise cGMP, promoting sodium and water excretion and vasodilation — reducing the blood volume and pressure that triggered it. It is a direct negative-feedback brake on cardiac load.",
+      "As the atria fill, their walls stretch and atrial muscle cells release ANP. In the kidney, ANP promotes the excretion of sodium and water, reducing circulating blood volume.",
     facts: [
-      "ANP signals through a membrane guanylyl-cyclase receptor (cGMP), not a GPCR — a different second-messenger system from most of this catalog.",
+      {
+        text: "ANP activates NPR-A, a receptor with guanylyl cyclase activity that raises intracellular cyclic GMP.",
+        sources: [
+          { label: "ANP physiology review", url: "https://pubmed.ncbi.nlm.nih.gov/33530911/" },
+        ],
+      },
       "Its trigger is mechanical: atrial wall stretch.",
       "It opposes the renin-angiotensin system's salt-and-water retention.",
     ],
@@ -1651,9 +1744,14 @@ const BASE: Entry[] = [
     receptor: "Natriuretic peptide receptor A (NPR-A)",
     receptorActions: { NPR1: "agonist" },
     mechanism:
-      "BNP is released from the ventricles under pressure or volume load and, like ANP, raises cGMP via NPR-A to promote natriuresis and vasodilation. Because its level rises with ventricular wall stress, BNP (and its NT-proBNP fragment) is widely measured to assess heart failure.",
+      "Ventricular wall stress stimulates BNP release. BNP activates NPR-A, a receptor that produces cyclic GMP. Signaling through this pathway promotes sodium excretion in the kidney and relaxes vascular smooth muscle.",
     facts: [
-      "BNP and NT-proBNP are standard blood biomarkers of heart failure.",
+      {
+        text: "Blood assays measure BNP or the inactive N-terminal fragment of its precursor, NT-proBNP. Both help clinicians assess suspected heart failure.",
+        sources: [
+          { label: "NT-proBNP review", url: "https://pubmed.ncbi.nlm.nih.gov/15948107/" },
+        ],
+      },
       "It is ventricular in origin, in contrast to ANP's atrial source.",
       "It shares the NPR-A receptor and cGMP mechanism with ANP.",
     ],
@@ -1678,10 +1776,15 @@ const BASE: Entry[] = [
     receptor: "Natriuretic peptide receptor B (NPR-B)",
     receptorActions: { NPR2: "agonist" },
     mechanism:
-      "Unlike ANP and BNP, CNP acts mainly locally through NPR-B, influencing vascular tone and — importantly — endochondral bone growth at the growth plate, where its pathway is a target in some skeletal disorders.",
+      "CNP activates NPR-B on cartilage cells in the growth plate. The receptor generates cyclic GMP, which helps regulate the proliferation and enlargement of cartilage cells as long bones grow.",
     facts: [
       "CNP signals through NPR-B, a different receptor from ANP/BNP's NPR-A.",
-      "It is a key regulator of long-bone growth at the growth plate.",
+      {
+        text: "Chusho and colleagues found impaired endochondral ossification in mice lacking CNP. This process normally replaces cartilage with bone as long bones grow.",
+        sources: [
+          { label: "Chusho et al.", url: "https://pubmed.ncbi.nlm.nih.gov/11259675/" },
+        ],
+      },
       "Its role is more paracrine (local) than systemic.",
     ],
     questions: [
@@ -1698,18 +1801,26 @@ const BASE: Entry[] = [
     family: "cardiovascular",
     type: "endogenous",
     evidence: "Established",
-    summary: "The APJ peptide that strengthens the heartbeat while lowering pressure.",
+    summary: "An apelin receptor ligand studied in human blood flow and cardiac function experiments.",
     class: "Preproapelin-derived peptide; circulating form is [Pyr1]apelin-13",
     source: "Endothelium, heart, fat, and hypothalamic neurons",
     receptor: "Apelin receptor (APLNR, also called APJ), a class A GPCR",
     receptorActions: { APLNR: "agonist" },
     mechanism:
-      "Apelin is cut from a 77-amino-acid precursor into several active lengths. The dominant circulating form, [Pyr1]apelin-13, binds the apelin receptor and, through Gi, strengthens cardiac contraction while dilating vessels, so output rises as pressure falls. Longer forms such as apelin-36 lean more on β-arrestin and pull the receptor inside the cell. A second endogenous ligand, elabela, uses the same receptor.",
+      "Several peptide lengths derived from the apelin precursor activate APJ. Their cardiovascular effects depend on the form tested and the route of administration. Elabela also activates this receptor.",
     facts: [
-      "The receptor was cloned in 1993 as an angiotensin-receptor lookalike that does not bind angiotensin; apelin was isolated in 1998.",
-      "[Pyr1]apelin-13 is the main form in human plasma and heart. Apelin-36 is a weaker immediate agonist and a stronger driver of receptor internalization.",
-      "ACE2 clips the C-terminal phenylalanine of apelin-13 with catalytic efficiency comparable to angiotensin II, which is why the native peptide lasts only minutes.",
-      "In people, intravenous [Pyr1]apelin-13 raises cardiac output and lowers peripheral resistance, including in heart failure and, acutely, in pulmonary arterial hypertension. No APJ agonist is an approved drug.",
+      {
+        text: "In 1998, Tatemoto and colleagues reported isolating apelin from bovine stomach extracts.",
+        sources: [
+          { label: "Tatemoto et al.", url: "https://pubmed.ncbi.nlm.nih.gov/9792798/" },
+        ],
+      },
+      {
+        text: "Japp and colleagues found that intravenous [Pyr1]apelin-13 increased cardiac index and lowered mean arterial pressure. In a separate experiment, intracoronary apelin-36 increased the maximum rate of rise of left ventricular pressure.",
+        sources: [
+          { label: "Japp et al.", url: "https://pubmed.ncbi.nlm.nih.gov/20385929/" },
+        ],
+      },
     ],
     questions: [
       "Why does apelin raise cardiac output while lowering blood pressure?",
@@ -1728,17 +1839,22 @@ const BASE: Entry[] = [
     family: "cardiovascular",
     type: "endogenous",
     evidence: "Established",
-    summary: "The second ligand of the apelin receptor, required for early heart development.",
+    summary: "An apelin receptor ligand implicated in heart formation in zebrafish.",
     class: "APELA-derived peptide (mature form ~32 aa)",
     source: "Embryo; adult endothelium, kidney, and prostate",
     receptor: "Apelin receptor (APLNR / APJ)",
     receptorActions: { APLNR: "agonist" },
     mechanism:
-      "Elabela, also called Toddler, is encoded by APELA, a gene once annotated as non-coding. It shares little sequence with apelin and still activates the same receptor. In the embryo it is required for heart formation at a stage when apelin is dispensable for that step. In adults it can dilate vessels and support cardiac contraction, the same hemodynamic direction as apelin.",
+      "The APELA gene encodes a peptide that activates the same receptor as apelin. Zebrafish embryos lacking the peptide show defects in early cell movements and heart development.",
     facts: [
-      "Found independently in 2013 (elabela) and 2014 (Toddler) and treated by IUPHAR as a second endogenous apelin-receptor ligand.",
+      {
+        text: "Chng and colleagues reported rudimentary or absent hearts in zebrafish embryos lacking Elabela. Pauli and colleagues described disrupted cell movements during gastrulation in zebrafish lacking the same peptide, which they called Toddler.",
+        sources: [
+          { label: "Chng et al.", url: "https://pubmed.ncbi.nlm.nih.gov/24316148/" },
+          { label: "Pauli et al.", url: "https://pubmed.ncbi.nlm.nih.gov/24407481/" },
+        ],
+      },
       "The precursor is cleaved to shorter active pieces, including forms of about 32, 22, and 11 residues.",
-      "Sequence identity with apelin is low. The receptor reads a shared shape, not a shared sentence.",
     ],
     questions: [
       "Why does the apelin receptor have two endogenous ligands?",
@@ -1758,17 +1874,22 @@ const BASE: Entry[] = [
     family: "muscle-tgfb",
     type: "endogenous",
     evidence: "Established",
-    summary: "The TGF-β-family brake that limits skeletal muscle mass.",
+    summary: "A member of the TGF-β family that limits skeletal muscle growth.",
     class: "TGF-β superfamily growth/differentiation factor (secreted dimer)",
     source: "Skeletal muscle",
     receptor: "Activin type II receptors (ActRIIB) → Smad2/3",
     receptorActions: { ACVR2B: "agonist" },
     mechanism:
-      "Myostatin signals through activin type II receptors and the Smad2/3 pathway to restrain muscle growth — a negative regulator. Animals and rare humans lacking functional myostatin develop pronounced muscle hypertrophy, which is why blocking it is pursued therapeutically.",
+      "Myostatin activates a receptor complex that includes an activin type II receptor. Downstream signaling through Smad2 and Smad3 limits skeletal muscle growth.",
     facts: [
-      "Loss of myostatin causes dramatic muscle overgrowth across species — the clearest evidence of its braking role.",
+      {
+        text: "McPherron and colleagues found that individual muscles in mice lacking GDF-8 weighed two to three times as much as in wild-type mice.",
+        sources: [
+          { label: "McPherron et al.", url: "https://pubmed.ncbi.nlm.nih.gov/9139826/" },
+        ],
+      },
       "It signals through activin type II receptors and Smad2/3, not a GPCR.",
-      "Blocking myostatin is a leading strategy for muscle preservation, including during incretin-driven weight loss.",
+      "The mouse experiments examined lifelong loss of myostatin. They leave open how much strength an adult gains from blocking the protein.",
     ],
     questions: [
       "How does myostatin restrain muscle growth at the molecular level?",
@@ -1794,7 +1915,12 @@ const BASE: Entry[] = [
     facts: [
       "Activin A and myostatin converge on the same activin type II receptors.",
       "It has wide-ranging roles beyond muscle, including in reproduction and fibrosis.",
-      "Receptor-level (ActRII) blockade affects activin and myostatin together.",
+      {
+        text: "A receptor-directed inhibitor may interrupt signaling from several ligands that bind that receptor, including activin A and myostatin.",
+        sources: [
+          { label: "Myostatin and activin receptor review", url: "https://pubmed.ncbi.nlm.nih.gov/34520530/" },
+        ],
+      },
     ],
     questions: [
       "How does activin A overlap with myostatin signaling?",
@@ -1816,10 +1942,14 @@ const BASE: Entry[] = [
     receptor: "Ligand trap — binds activin/myostatin, no signaling receptor of its own",
     receptorActions: "indirect",
     mechanism:
-      "Follistatin does not signal through a receptor; it binds activin and myostatin directly and neutralizes them. By removing the brake, raising follistatin increases muscle mass — making it a focus of gene-therapy and muscle-disease research.",
+      "Follistatin binds extracellular activin and myostatin. This reduces the amount of each ligand available to activate type II receptors on nearby cells, limiting downstream Smad signaling.",
     facts: [
-      "Follistatin is a ligand trap, not a receptor agonist — it works by sequestering activin and myostatin.",
-      "Increasing follistatin raises muscle mass by relieving the myostatin/activin brake.",
+      {
+        text: "Follistatin binds activin and reduces its availability to cell surface receptors.",
+        sources: [
+          { label: "Follistatin review", url: "https://pubmed.ncbi.nlm.nih.gov/9785474/" },
+        ],
+      },
       "It is studied in muscular dystrophy and muscle-wasting research.",
     ],
     questions: [
@@ -1844,10 +1974,17 @@ const BASE: Entry[] = [
     source: "Originally isolated from thymic extracts; thymalfasin is the synthetic drug form",
     receptor: "No direct receptor target established by the cited experiments",
     receptorActions: "unidentified",
-    mechanism: "Laboratory studies have implicated Toll-like receptor signaling in some effects observed in experimental models. Those findings establish pathway involvement under the conditions studied. Direct binding to TLR9 was outside what those experiments established.",
+    mechanism: "Experiments in dendritic cells implicated Toll-like receptor signaling in the immune response to thymosin α1. They did not establish direct binding of thymosin α1 to TLR9.",
     facts: [
       "Thymalfasin is the drug name for synthetic thymosin α1. Zadaxin is a brand name used in some jurisdictions.",
       "Thymalin is a thymic peptide mixture. Thymosin β4 is a distinct actin-binding peptide.",
+      {
+        text: "The TESTS trial assessed death from any cause within 28 days in adults with sepsis. The investigators found no statistically significant difference between groups.",
+        sources: [
+          { label: "Wu et al., TESTS", url: "https://pubmed.ncbi.nlm.nih.gov/39814420/" },
+          { label: "Published correction", url: "https://pubmed.ncbi.nlm.nih.gov/40447307/" },
+        ],
+      },
     ],
     questions: [
       "What did the corrected TESTS phase 3 sepsis trial find about 28-day mortality?",
@@ -1861,16 +1998,26 @@ const BASE: Entry[] = [
     family: "repair",
     type: "endogenous",
     evidence: "Established",
-    summary: "An endogenous actin-sequestering peptide involved in wound healing.",
+    summary: "An actin-binding peptide studied in models of tissue repair.",
     class: "Actin-binding peptide (43 aa)",
     source: "Widespread; abundant intracellularly",
     receptor: "No classical receptor; sequesters monomeric (G-)actin",
     receptorActions: "indirect",
     mechanism:
-      "Thymosin β4 is the major intracellular store of monomeric actin, buffering the actin available for cytoskeletal remodeling. Through effects on cell migration, angiogenesis, and inflammation it supports tissue repair, which underlies its study in wound healing and the existence of fragment-based research compounds.",
+      "Thymosin β4 binds individual actin molecules and limits their incorporation into filaments. Changes in the pool of available actin affect how cells reorganize their cytoskeleton during movement.",
     facts: [
-      "Tβ4 works by binding monomeric actin, not by activating a surface receptor.",
-      "Its repair effects come from modulating cell migration, angiogenesis, and inflammation.",
+      {
+        text: "Weber and colleagues measured a 1:1 complex between thymosin β4 and monomeric actin in vitro.",
+        sources: [
+          { label: "Weber et al.", url: "https://pubmed.ncbi.nlm.nih.gov/1627561/" },
+        ],
+      },
+      {
+        text: "Philp and colleagues reported faster skin wound repair in diabetic and aged mice. The experiment leaves human wound healing unresolved.",
+        sources: [
+          { label: "Philp et al.", url: "https://pubmed.ncbi.nlm.nih.gov/12581423/" },
+        ],
+      },
       "It is the endogenous molecule that the research compound TB-500 is derived from — they are not identical.",
     ],
     questions: [
@@ -2049,10 +2196,14 @@ const BASE: Entry[] = [
     receptor: "GnRH receptor (GnRHR)",
     receptorActions: { GNRHR: "agonist" },
     mechanism:
-      "Leuprolide is a long-acting GnRH agonist. Because GnRH normally signals in pulses, continuous agonist exposure first causes a transient surge ('flare') and then desensitizes the receptor — paradoxically shutting the axis down. Depot formulations exploit this to maintain chronic suppression.",
+      "Leuprolide activates GnRH receptors on pituitary gonadotrophs. Continued stimulation desensitizes these cells, reducing LH and FSH release and lowering gonadal sex hormone production.",
     facts: [
-      "It suppresses the reproductive axis by overriding GnRH's required pulsatility — continuous stimulation desensitizes the receptor.",
-      "An initial hormonal 'flare' precedes suppression — a direct consequence of the agonist mechanism.",
+      {
+        text: "In men, the early rise in LH stimulates testosterone release before continued leuprolide exposure suppresses it.",
+        sources: [
+          { label: "Leuprorelin review", url: "https://pubmed.ncbi.nlm.nih.gov/1794035/" },
+        ],
+      },
       "Depot formulations release the drug over months to sustain the effect.",
     ],
     questions: [
@@ -2862,21 +3013,21 @@ const PROPS: Record<string, Pick<Hormone, "mw" | "mwApprox" | "halfLife" | "half
 const THREADS: Record<string, string> = {
   // ── Incretins & metabolic ──
   "glp-1":
-    "Two minutes of life, and the whole modern metabolic class built to prolong them — the clearest case in biology of brevity being the design, not the flaw.",
+    "DPP-4 cuts native GLP-1 near its N terminus. The intact hormone has a circulating half-life of about two minutes.",
   gip:
-    "The body rarely says anything important only once. GIP is the second voice in the incretin conversation, and the one still being argued over.",
+    "When six volunteers drank glucose, they secreted more insulin than when an infusion reproduced the same blood glucose profile.",
   glucagon:
-    "Insulin's opposite number. Metabolism reads better as an argument the body keeps having with itself than as a switch.",
+    "In the liver, glucagon stimulates the breakdown of glycogen. In the gut, cells process the same precursor into GLP-1.",
   amylin:
     "In 1987, researchers isolated a 37-residue peptide from amyloid deposits in human pancreatic islets.",
   insulin:
-    "The molecule that proved a peptide could be a medicine at all. Everything else in this catalog is written in the language it opened.",
+    "In January 1922, Leonard Thompson became the first person treated with insulin for diabetes.",
   semaglutide:
     "Two substitutions and a fatty side chain extend the time a GLP-1 analog spends in circulation.",
   tirzepatide:
     "SURMOUNT-5 tells us how much weight people lost on each drug. The contribution of each receptor remains open.",
   liraglutide:
-    "The daily precursor that established the trick — do not armour the peptide, tether it to something the body has already decided to keep.",
+    "A 16-carbon fatty acid helps liraglutide bind albumin, extending its half-life to about 13 hours and allowing once-daily use.",
   exenatide:
     "The Gila monster peptide has glycine where human GLP-1 has alanine. That difference changes how DPP-4 handles it.",
   retatrutide:
@@ -2900,7 +3051,7 @@ const THREADS: Record<string, string> = {
   "growth-hormone":
     "In the same nine adults, continuous and pulsed growth hormone exposure had different effects on IGF-1 and fat breakdown.",
   "igf-1":
-    "The messenger that does the growing while growth hormone takes the name — most signals in the body are relayed before they act.",
+    "Growth hormone stimulates the liver to produce IGF-1. Circulating IGF-1 feeds back on the pituitary to limit further growth hormone release.",
   "igf-2":
     "The same gene has several promoters. Which one is active matters when tracing IGF-2 to a parental copy.",
   mgf:
@@ -2908,7 +3059,7 @@ const THREADS: Record<string, string> = {
   "igf-1-lr3":
     "A phosphorylation measurement in cultured cells tells us little about how long LR3 circulates in people.",
   ghrh:
-    "One rung up the axis — the signal that asks for a signal, and the point at which the pituitary reveals itself as a relay rather than a source.",
+    "When GHRH reaches the anterior pituitary, somatotrophs release stored growth hormone.",
   ghrelin:
     "All nine volunteers ate more at the buffet during ghrelin infusion than during saline infusion.",
   somatostatin:
@@ -2934,7 +3085,7 @@ const THREADS: Record<string, string> = {
   "alpha-msh":
     "Even in cells from adult human skin, the culture medium changed the pigment response to α-MSH.",
   acth:
-    "Proof of the family's reach: the same POMC lineage that pigments skin also carries the body's alarm to the adrenal.",
+    "Pituitary cells cut ACTH from a larger protein called POMC. ACTH activates MC2R in the adrenal cortex, stimulating cortisol production.",
   "pt-141":
     "Followed past appetite into desire — the melanocortin family surfacing somewhere nobody thought to look, and approved for it.",
   kpv:
@@ -2946,9 +3097,9 @@ const THREADS: Record<string, string> = {
   oxytocin:
     "In the social withdrawal trial, scores fell by nearly the same amount in the oxytocin and placebo groups.",
   vasopressin:
-    "Two residues apart from oxytocin and responsible for something else entirely — the clearest lesson in how little it takes to change a meaning.",
+    "Vasopressin differs from oxytocin at two of nine positions. It promotes water reabsorption through renal V2 receptors and constricts blood vessels through V1a receptors.",
   crh:
-    "The opening word of the stress response — an alarm routed through three relays, each one a chance to modulate it.",
+    "Hypothalamic CRH triggers pituitary ACTH release. ACTH stimulates adrenal cortisol production, and cortisol feeds back on the pituitary to reduce ACTH release.",
   trh:
     "Three residues form TRH, which stimulates release of both TSH and prolactin from the pituitary.",
   selank:
@@ -2958,27 +3109,27 @@ const THREADS: Record<string, string> = {
 
   // ── Gut & appetite ──
   pyy:
-    "Secreted in proportion to the size of a meal, not merely its arrival — the gut reports quantity, and the brain reads it as fullness.",
+    "The rise in circulating PYY3–36 after a meal tracks how many calories the meal contained.",
   cck:
-    "One signal coordinating gallbladder, pancreas, and appetite at once. Economy, not specialisation, is the organising principle here.",
+    "After a meal, CCK stimulates the gallbladder to contract and the pancreas to release digestive enzymes.",
   secretin:
     "An intestinal extract stimulated pancreatic secretion after the researchers injected it into the bloodstream.",
   motilin:
-    "The housekeeping signal between meals — evidence that the gut has work to do precisely when it has nothing to digest.",
+    "Between meals, peaks in motilin coincide with the strong gastric contractions of phase III of the migrating motor complex.",
 
   // ── Reproductive & gonadal ──
   gnrh:
-    "Its message is carried in the rhythm rather than the molecule: pulse it and the axis wakes, hold it steady and the axis shuts down.",
+    "Pulses of GnRH stimulate LH and FSH release. Continuous exposure to a GnRH agonist eventually suppresses both.",
   lh:
     "LH and hCG bind the same receptor. In a cell assay, the response depended on which hormone bound it.",
   fsh:
-    "The slow counterpart to LH's surge, and half of why the reproductive axis needs two gonadotropins rather than one.",
+    "In ovarian follicles, FSH stimulates granulosa cells to convert androgens into estrogens.",
   kisspeptin:
     "The gate above the gate. Finding it rewrote where the reproductive axis was thought to begin.",
   hcg:
-    "An embryonic signal that borrows the LH receptor to keep a pregnancy going — biology reusing a channel rather than building one.",
+    "LH and hCG bind the same receptor, LHCGR. In early pregnancy, hCG sustains progesterone production by the corpus luteum.",
   leuprolide:
-    "Turning a pulsed signal into a constant one shuts the axis off. The clinical trick is the physiology read exactly backwards.",
+    "Leuprolide initially raises LH and FSH. With sustained exposure, the pituitary becomes less responsive and both hormone levels fall.",
   goserelin:
     "A 28-day implant interval and a 4.2-hour elimination estimate describe different formulations of goserelin.",
   cetrorelix:
@@ -2986,9 +3137,9 @@ const THREADS: Record<string, string> = {
 
   // ── Adipokines ──
   leptin:
-    "Fat tissue turns out to be an endocrine organ reporting on itself. That discovery ended the idea of adipose as inert storage.",
+    "Leptin falls during fasting. That decline signals an energy deficit even before fat stores run low.",
   adiponectin:
-    "A feedback loop pointing the wrong way: the signal that would help most is the one that thins out exactly when it is needed.",
+    "Fat cells secrete adiponectin, yet people with more body fat generally have less of it in circulation.",
 
   // ── Calcium & bone ──
   pth:
@@ -2996,33 +3147,33 @@ const THREADS: Record<string, string> = {
   calcitonin:
     "An osteoclast acidifies the space against bone. Calcitonin changes that process.",
   pthrp:
-    "A developmental signal that speaks through PTH's receptor — and, when a tumour reactivates it, the same words in the wrong context.",
+    "PTHrP acts locally through the PTH1 receptor in developing cartilage. When a tumor releases enough PTHrP into circulation, blood calcium rises.",
 
   // ── Cardiovascular ──
   anp:
-    "The heart as an endocrine gland: stretched by volume, it releases a hormone to reduce the volume stretching it.",
+    "Stretching the walls of the atria releases ANP, which increases sodium excretion by the kidneys.",
   bnp:
-    "A signal so faithful to cardiac strain that medicine measures it instead of asking the heart directly.",
+    "Cleaving proBNP produces two fragments. BNP acts on blood vessels and kidneys, while NT-proBNP circulates as an inactive marker.",
   cnp:
-    "The natriuretic peptide that mostly stayed out of the bloodstream, working locally in vessel wall and growth plate instead.",
+    "CNP acts locally through NPR-B in growth plate cartilage, where long bones lengthen.",
   apelin:
-    "A stronger beat and a lower pressure from the same short peptide — and a receptor that waited five years to learn the name of its ligand.",
+    "During brief infusions of [Pyr1]apelin-13, cardiac index rose and mean arterial pressure fell in both healthy volunteers and people with heart failure.",
   elabela:
-    "The second sentence the apelin receptor knows, written in a different sequence and spoken first, while the heart is still being built.",
+    "Two groups studying zebrafish embryos gave the same peptide different names. The Elabela paper followed heart formation and the Toddler paper tracked cell movement.",
 
   // ── Muscle & TGF-β ──
   myostatin:
-    "The body writes brakes as carefully as accelerators. Muscle has a ceiling because something is actively holding it there.",
+    "In mice lacking myostatin, individual muscles weighed two to three times as much as those of wild-type mice.",
   "activin-a":
-    "Shares myostatin's receptors and much else besides — which is precisely why blocking this pathway is harder than it first appears.",
+    "Activin A and myostatin share type II receptors. Blocking a shared receptor affects both signals.",
   follistatin:
-    "The body's own antagonist to its own brake. Before anyone thought to inhibit myostatin, the physiology had already done it.",
+    "Follistatin binds activin A directly, keeping it from reaching its receptor.",
 
   // ── Repair ──
   "thymosin-alpha-1":
     "Changing an immune marker and helping someone survive sepsis are different clinical outcomes.",
   "thymosin-beta-4":
-    "An actin-binding protein that turns out to matter in healing — a reminder that structural molecules can carry signals too.",
+    "In experiments with muscle actin, one molecule of thymosin β4 bound one actin monomer.",
   "ghk-cu":
     "The skin study depends on which form of GHK the researchers used and what carried it through the skin.",
   glutathione:
@@ -3049,15 +3200,15 @@ const THREADS: Record<string, string> = {
 const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability">> = {
   "glp-1": {
     card: "The gut hormone behind a class of diabetes drugs.",
-    lead: "The incretin the modern metabolic drugs are built from, though the native hormone lasts about two minutes and is not itself a medicine.",
+    lead: "After a meal, intestinal L-cells release GLP-1, which amplifies insulin secretion as blood glucose rises.",
   },
   "gip": {
     card: "After meals, a second incretin joins GLP-1 in stimulating insulin release.",
-    lead: "Established incretin physiology, yet drug makers now push its receptor in opposite directions: tirzepatide activates it and maridebart cafraglutide blocks it.",
+    lead: "Tirzepatide activates the GIP receptor, while the investigational drug maridebart cafraglutide blocks it.",
   },
   "glucagon": {
     card: "Fasting calls on the liver to release glucose.",
-    lead: "Approved for decades as a rescue for severe low blood sugar, glucagon now has a receptor that new obesity drugs deliberately switch on.",
+    lead: "During fasting, glucagon helps maintain blood glucose by increasing glucose output from the liver.",
   },
   "amylin": {
     card: "Blood sugar rises more slowly when this pancreatic partner accompanies insulin.",
@@ -3065,7 +3216,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "insulin": {
     card: "The pancreatic hormone that lowers blood glucose.",
-    lead: "The best-understood peptide hormone in medicine, where a century of use has left delivery and dosing, not mechanism, as the open problems.",
+    lead: "A rise in blood glucose prompts pancreatic beta cells to release insulin.",
   },
   "semaglutide": {
     card: "For diabetes and obesity, a weekly injection built from a short-lived gut hormone.",
@@ -3079,7 +3230,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "liraglutide": {
     card: "Diabetes and obesity treatment came in a daily injection before weekly options arrived.",
-    lead: "The once-daily analog that proved a fatty-acid chain could keep a GLP-1 drug in circulation, since overtaken by weekly successors built the same way.",
+    lead: "The LEADER trial followed 9,340 people with type 2 diabetes and high cardiovascular risk for a median of 3.8 years.",
   },
   "exenatide": {
     card: "A diabetes drug with an unlikely ancestor in Gila monster venom.",
@@ -3126,7 +3277,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "igf-1": {
     card: "A growth factor that carries the liver’s answer to the pituitary.",
-    lead: "Most of growth hormone's growth effect arrives as IGF-1, and the approved drug, mecasermin, treats only severe primary IGF-1 deficiency.",
+    lead: "Growth hormone stimulates IGF-1 production in the liver and in tissues such as bone.",
   },
   "igf-2": {
     card: "Before birth, this related growth factor takes a leading role.",
@@ -3143,7 +3294,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "ghrh": {
     card: "Growth hormone release begins with this signal from the hypothalamus.",
-    lead: "The hypothalamic go signal for growth hormone, whose short native life is why every drug built on it is a trimmed or armoured copy.",
+    lead: "GHRH and somatostatin have opposing effects on growth hormone release from pituitary cells.",
   },
   "ghrelin": {
     card: "Before a meal, the stomach signals hunger.",
@@ -3159,7 +3310,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "acth": {
     card: "The pituitary signal for adrenal cortisol production.",
-    lead: "The pituitary order for cortisol is established physiology, and its approved forms split between a diagnostic, cosyntropin, and a repository gel, Acthar.",
+    lead: "ACTH links the anterior pituitary to the cortisol-producing cells of the adrenal cortex.",
   },
   "oxytocin": {
     card: "Labor and milk release depend on the same nine residues.",
@@ -3168,11 +3319,11 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "vasopressin": {
     card: "The water-conserving hormone released when blood becomes concentrated.",
-    lead: "One hormone holds water at the kidney and squeezes vessels elsewhere, and the drugs made from it each choose one of those jobs.",
+    lead: "A rise in plasma osmolality stimulates vasopressin release and helps the kidneys conserve water.",
   },
   "crh": {
     card: "Under stress, the hypothalamus sends this instruction to the pituitary.",
-    lead: "The top of the stress axis reached medicine only as a diagnostic for Cushing's syndrome, and that product has since been discontinued.",
+    lead: "During a stress response, CRH travels through the pituitary portal vessels to reach cells that release ACTH.",
   },
   "trh": {
     card: "Three residues start the pituitary’s thyroid response.",
@@ -3180,11 +3331,11 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "pyy": {
     card: "A meal ends, and this intestinal hormone helps signal fullness.",
-    lead: "A post-meal satiety signal from the gut with no product of its own, and analogs that have reached only early-phase obesity trials.",
+    lead: "After a meal, intestinal L-cells release peptide YY alongside GLP-1.",
   },
   "cck": {
     card: "After a fatty meal, bile delivery and pancreatic digestion work together.",
-    lead: "Its CCK-8 fragment is approved to test gallbladder and pancreatic function, and no CCK-based appetite drug has followed it.",
+    lead: "Fat and protein entering the small intestine stimulate CCK release.",
   },
   "secretin": {
     card: "A digestive hormone that coordinates bicarbonate release.",
@@ -3192,11 +3343,11 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "motilin": {
     card: "The fasting gut’s signal to clear its contents.",
-    lead: "The hormone that paces the gut between meals, known clinically through an antibiotic that happens to hit its receptor rather than through any drug of its own.",
+    lead: "Eating interrupts the recurring waves of stomach and intestinal contractions associated with motilin.",
   },
   "gnrh": {
     card: "Reproductive signaling changes direction when pulses become continuous exposure.",
-    lead: "The reproductive axis listens to the rhythm of this signal, not its level: pulses switch it on, and steady exposure switches it off.",
+    lead: "The timing of GnRH exposure changes how the pituitary responds.",
   },
   "lh": {
     card: "The pituitary hormone whose midcycle surge triggers ovulation.",
@@ -3204,7 +3355,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "fsh": {
     card: "The pituitary hormone supporting ovarian follicles and sperm production.",
-    lead: "The hormone that ripens follicles and drives sperm production, and an established fertility drug in recombinant and urinary forms.",
+    lead: "FSH acts on granulosa cells in ovarian follicles and on Sertoli cells in the testes.",
   },
   "kisspeptin": {
     card: "A reproductive signal linking pubertal timing to the hypothalamus.",
@@ -3213,15 +3364,15 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "hcg": {
     card: "Early pregnancy relies on this placental signal to sustain progesterone.",
-    lead: "The pregnancy hormone that keeps the corpus luteum alive, and an approved fertility drug that stands in for LH because it lasts far longer.",
+    lead: "Pregnancy tests detect hCG, a hormone released by placental tissue after implantation.",
   },
   "leptin": {
     card: "An energy-reserve signal sent by fat cells.",
-    lead: "Metreleptin replaces leptin where it is missing, in generalised lipodystrophy, but common obesity runs on high leptin and a blunted response.",
+    lead: "Circulating leptin reflects both the size of fat stores and recent food intake.",
   },
   "adiponectin": {
     card: "Metabolic health tracks a fat-derived signal that often falls as fat mass rises.",
-    lead: "An adipokine that improves insulin sensitivity and falls as fat rises, well described in biology and still without a drug that delivers it.",
+    lead: "Adiponectin circulates in clusters of different sizes, and their distribution varies with insulin sensitivity.",
   },
   "pth": {
     card: "The parathyroid hormone that defends blood calcium.",
@@ -3233,48 +3384,48 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "pthrp": {
     card: "Bone development uses a local signal that some tumors release systemically.",
-    lead: "A local developmental signal that shares PTH's receptor, and the cause of the high calcium of many cancers when tumours release it into blood.",
+    lead: "PTHrP regulates cartilage development and also accounts for some cases of high blood calcium in people with cancer.",
   },
   "anp": {
     card: "When the atria stretch, the kidneys excrete more sodium.",
-    lead: "The heart's own salt-excretion signal, released when the atria stretch, and a drug in Japan as carperitide but not in the US.",
+    lead: "Atrial muscle cells store ANP in granules and release it as the heart fills.",
   },
   "bnp": {
     card: "A clinical marker of ventricular stress.",
-    lead: "A routine heart-failure blood test whose drug form, nesiritide, was approved for acute heart failure and now has no current US label.",
+    lead: "Blood tests for heart failure measure either BNP or NT-proBNP, two products of the same precursor.",
   },
   "cnp": {
     card: "At the growth plate, this natriuretic peptide supports bone lengthening.",
-    lead: "The natriuretic peptide that matters most for bone growth, and the basis of vosoritide, approved since 2021 to increase growth in achondroplasia.",
+    lead: "In mice lacking CNP, impaired cartilage replacement by bone limits skeletal growth.",
   },
   "apelin": {
     card: "A cardiovascular peptide linking heart contraction and blood vessel tone.",
-    lead: "The apelin receptor raises cardiac output while lowering pressure in human infusion studies, and no drug that targets it has been approved.",
+    lead: "Japp and colleagues tested two forms of apelin in short cardiovascular experiments, including a study in people with heart failure.",
   },
   "elabela": {
     card: "An embryonic cardiovascular signal sharing apelin’s receptor.",
-    lead: "A second ligand of the apelin receptor, coded by a gene once thought non-coding, essential for the embryonic heart and barely studied in adults.",
+    lead: "The gene that encodes Elabela was once classified as noncoding.",
   },
   "myostatin": {
-    card: "Remove this constraint on muscle growth and the phenotype is visible.",
-    lead: "Animals and children born without working myostatin carry striking muscle, and the first antibody to block it, apitegromab, was approved in 2026 for spinal muscular atrophy.",
+    card: "Mice lacking myostatin develop larger skeletal muscles.",
+    lead: "McPherron and colleagues traced muscle enlargement in mice lacking myostatin to changes in both muscle fiber size and number.",
   },
   "activin-a": {
     card: "Muscle growth and reproductive signaling intersect in the activin family.",
-    lead: "A TGF-β signal that shares myostatin's receptors, reached in medicine through sotatercept, an activin ligand trap approved for pulmonary arterial hypertension.",
+    lead: "Activin A signals through some of the same receptors as myostatin in skeletal muscle.",
   },
   "follistatin": {
     card: "A binding protein that limits activin and myostatin activity.",
-    lead: "The body's own trap for myostatin and activin, with no approved product and gene-therapy delivery that has reached only early human trials.",
+    lead: "Follistatin limits signaling by binding several proteins in the TGF-β family, including myostatin.",
   },
   "thymosin-alpha-1": {
-    card: "In sepsis, the largest trial tested whether immune modulation improved survival.",
-    lead: "A defined thymic peptide sold abroad as thymalfasin, whose largest trial, in sepsis, found no difference in 28-day mortality, and which has no approved US product.",
+    card: "The TESTS trial measured survival in adults with sepsis.",
+    lead: "In the TESTS trial, investigators found no statistically significant difference in 28-day mortality between thymosin α1 and placebo.",
   },
   "thymosin-beta-4": {
     card: "A tissue-repair research peptide with a role in cell movement.",
     availability: "Tissue-repair candidate with human eye-drop trials and no approved US product.",
-    lead: "The cell's main actin buffer, tested in human eye-drop trials for tissue repair, with no approved US product and fragments sold on its record.",
+    lead: "Thymosin β4 binds individual actin molecules, limiting how much actin is available to assemble into filaments.",
   },
   "ghk-cu": {
     card: "A copper-binding peptide used in skin care.",
@@ -3297,7 +3448,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "leuprolide": {
     card: "For hormone suppression, the first response is a surge.",
-    lead: "A GnRH agonist that shuts the reproductive axis down by never letting it rest, after an initial flare, and a mainstay of prostate cancer and endometriosis care.",
+    lead: "Depot formulations release leuprolide over weeks or months to sustain suppression after an initial hormone surge.",
   },
   "goserelin": {
     card: "An implant for suppressing sex hormones in hormone-sensitive disease.",

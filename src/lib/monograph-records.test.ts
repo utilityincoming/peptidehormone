@@ -109,6 +109,17 @@ test("outcomes retain the matching experiment, sponsor or product record", () =>
     ["secretin", "Bayliss", "16992627"],
     ["trh", "pyroglutamate", "16472189"],
     ["exenatide", "Heloderma", "1313797"],
+    ["liraglutide", "608 of 4,668", "27295427"],
+    ["gip", "six volunteers", "3522621"],
+    ["hcg", "29 healthy men", "15713727"],
+    ["myostatin", "wild-type mice", "9139826"],
+    ["apelin", "intracoronary", "20385929"],
+    ["elabela", "zebrafish", "24316148"],
+    ["elabela", "gastrulation", "24407481"],
+    ["thymosin-beta-4", "in vitro", "1627561"],
+    ["thymosin-beta-4", "aged mice", "12581423"],
+    ["thymosin-alpha-1", "28 days", "39814420"],
+    ["thymosin-alpha-1", "28 days", "40447307"],
   ]) {
     const h = getHormone(slug)!;
     const index = h.facts.findIndex(f => f.includes(phrase));
@@ -131,4 +142,14 @@ test("depot release, effective half-life and immediate-release models stay disti
   assert.match(injection.halfLife!, /1.7–1.9 h/);
   assert.equal(injection.halfLifeMin, 108);
   assert.doesNotMatch(getHormone("cjc-1295")!.halfLife!, /without DAC/);
+});
+
+test("published cardiovascular, gut and pituitary comparisons survive copy edits", () => {
+  const pairs = staticComparePairs();
+  for (const [a, b] of [
+    ["anp", "apelin"], ["bnp", "apelin"], ["cnp", "apelin"],
+    ["pyy", "cck"], ["crh", "oxytocin"],
+  ]) {
+    assert.ok(pairs.some(([x, y]) => x === a && y === b), a);
+  }
 });
