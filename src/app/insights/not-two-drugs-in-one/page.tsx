@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Is tirzepatide just a GLP-1 drug plus a GIP drug?",
-    a: "No. Laboratory studies show it is not an even mix. At the doses used clinically it engages the GIP receptor more fully than the GLP-1 receptor, and at the GLP-1 receptor it signals differently from natural GLP-1, favoring the cAMP pathway over beta-arrestin recruitment. It is better described as a GIP-like molecule with an unusual, partial style of GLP-1 activity.",
+    a: "No. Willard and colleagues found an imbalance in their 2020 receptor assays. At the doses used clinically it engages the GIP receptor more fully than the GLP-1 receptor, and at the GLP-1 receptor it signals differently from natural GLP-1, favoring the cAMP pathway over beta-arrestin recruitment. It is better described as a GIP-like molecule with an unusual, partial style of GLP-1 activity.",
   },
   {
     q: "What does biased agonism mean?",
@@ -322,13 +322,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

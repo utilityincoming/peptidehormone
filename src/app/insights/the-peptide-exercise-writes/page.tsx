@@ -255,11 +255,7 @@ export default function Article() {
                 own record that it happened.
               </P>
               <P>
-                That is the whole premise of this site in miniature. A genuinely elegant
-                mechanism — a peptide the mitochondrial genome writes to help the cell
-                survive an energy crisis — is more interesting, and more honest, than the
-                shortcut it gets marketed as. Understand the arrow, and the timing question
-                answers itself: build the stimulus, and let the cell keep its own receipts.
+                Check the direction of the experiment. The participants exercised, then the investigators measured MOTS-c. Nobody in that comparison received the peptide before a workout.
               </P>
             </Section>
 
@@ -293,14 +289,6 @@ export default function Article() {
                 <CrossLink href="/insights/a-mechanism-in-search-of-a-disease" label="A mechanism in search of a disease — elamipretide (SS-31)" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. MOTS-c performance claims are largely
-              preclinical, and the peptide is prohibited in tested sport; specific
-              compounds and trials are named to explain the science — verify any claim
-              against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

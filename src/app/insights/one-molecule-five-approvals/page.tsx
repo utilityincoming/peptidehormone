@@ -136,6 +136,7 @@ export default function Article() {
                 approval the claim belongs to, and what that trial had to count.
               </P>
               <ClaimTable />
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["semaglutide", "tirzepatide", "ss-31", "retatrutide", "survodutide"]} /></p>
             </Section>
 
             <Section title="Three kinds of thing a trial can measure">
@@ -330,7 +331,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                The same discipline applies with more force to peptides that have never
+                As you read the label, match each indication to its approval date. The same discipline applies with more force to peptides that have never
                 been through any of this. An approved drug has cleared at least one
                 endpoint in at least one trial. A research peptide sold on the strength
                 of its mechanism has cleared none, which is the argument of{" "}
@@ -341,7 +342,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The short version">
+            <Section title="Reading the indication">
               <Bullets
                 items={[
                   ["Approval attaches to a claim", "Each line on a label rests on its own trial with its own endpoint."],
@@ -368,14 +369,6 @@ export default function Article() {
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — current regulatory status" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how drug approvals are structured, summarized and
-              simplified from FDA&rsquo;s public pages and the published trials. Not medical
-              or regulatory advice. Drugs are named to explain the method, not to endorse
-              any use.{" "}
-              <StatusNote of={["semaglutide", "tirzepatide", "ss-31", "retatrutide", "survodutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

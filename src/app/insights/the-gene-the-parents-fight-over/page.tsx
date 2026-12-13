@@ -96,8 +96,7 @@ export default function Article() {
                 only one parent&rsquo;s copy, buffered by a receptor whose only job is to
                 destroy it, and capable of signaling growth through the insulin receptor.
                 Three unusual facts, and each one is a window into how growth is controlled
-                before the familiar hormones ever take over. Bullish on the science, which
-                here is genuinely strange.
+                before the familiar hormones ever take over.
               </P>
             </Section>
 
@@ -203,16 +202,9 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="Completing the picture">
+            <Section title="Where IGF-2 goes">
               <P>
-                Set the two insulin-like growth factors side by side and the division of labor
-                is almost poetic. IGF-1 is the postnatal growth factor, obedient to the
-                growth-hormone axis, the one the muscle and anti-aging stories are built on.
-                IGF-2 is the prenatal one, deaf to growth hormone and answerable instead to a
-                parental tug-of-war older than the endocrine system itself — signaling through a
-                borrowed insulin receptor and buffered by a receptor that only destroys. The
-                sibling that grew first turns out to be the one that reveals how strange the
-                control of growth really is.
+                One of the three receptors takes IGF-2 out of circulation. Each molecule it sends for degradation is one fewer available to signal growth.
               </P>
               <Bullets
                 items={[
@@ -240,13 +232,6 @@ export default function Article() {
                 <CrossLink href="/families/growth-repair" label="The growth & repair family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific conditions are named to explain the science; verify any claim against
-              the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

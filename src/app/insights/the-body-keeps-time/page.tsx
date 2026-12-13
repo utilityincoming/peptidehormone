@@ -90,8 +90,7 @@ export default function Article() {
                 the clock and a whole cluster of endocrine paradoxes resolves at once: why a
                 stimulant can suppress, why the same hormone builds a tissue or dissolves it,
                 why injecting a hormone can be worse than coaxing the gland to make its own.
-                The body keeps time, and timing is a signal. Bullish on the science; this
-                is biology over benefits at its clearest.
+                The body keeps time, and timing is a signal.
               </P>
             </Section>
 
@@ -222,14 +221,7 @@ export default function Article() {
 
             <Section title="Reading the clock">
               <P>
-                The endocrine system is usually taught as a set of levels — this hormone high,
-                that one low. That picture is real but incomplete. Laid over it is a layer of
-                rhythm, and for the master controls the rhythm is not decoration; it is the
-                message. Once you see it, the paradoxes stop being paradoxes: the stimulant
-                that suppresses, the hormone that both builds and destroys, the injection that
-                underperforms the gland&rsquo;s own output. All of them are what happens when a
-                clock is read as a level, or a level is mistaken for a clock. The body keeps
-                time, and so, increasingly, do the drugs that work with it.
+                The pituitary gets a rest between pulses of GnRH. Take the pauses away and the gland gradually stops answering.
               </P>
               <Bullets
                 items={[
@@ -258,12 +250,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-built-to-stay-home" label="The hormone built to stay home — PTHrP, PTH’s developmental twin" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Specific hormones and drugs are named to
-              explain the science; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

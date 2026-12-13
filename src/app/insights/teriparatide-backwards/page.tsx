@@ -91,8 +91,7 @@ export default function Article() {
                 osteitis fibrosa. For most of the twentieth century this was the whole
                 reputation of PTH where bone was concerned — a catabolic hormone, the agent
                 of a bone-wasting disease. Which is why the drug built from it is one of
-                the most counterintuitive objects in endocrinology. Bullish on the science,
-                sceptical on the easy story.
+                the most counterintuitive objects in endocrinology.
               </P>
             </Section>
 
@@ -206,15 +205,7 @@ export default function Article() {
 
             <Section title="The pulse, in a second axis">
               <P>
-                Step back and PTH joins a small, revealing club: hormones whose meaning lives
-                in time rather than concentration. The reproductive axis reads the frequency
-                of GnRH; the skeleton reads the duration of PTH. In both, the same molecule
-                flips a system&rsquo;s behavior end to end depending only on whether it
-                arrives as a pulse or a plateau, and in both the most useful drugs are the ones
-                that write to that rhythm deliberately. Teriparatide is what it looks like to
-                take a hormone with a fearsome catabolic reputation and, by changing nothing
-                but the clock, turn it into the first drug that builds the very tissue its
-                parent was known for dissolving.
+                Put the two exposure curves side by side. On the daily teriparatide curve you’ll see hours between pulses. That gap matters to bone.
               </P>
               <Bullets
                 items={[
@@ -245,13 +236,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-built-to-stay-home" label="The hormone built to stay home — PTHrP, PTH’s developmental twin" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

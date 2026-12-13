@@ -177,10 +177,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                CCK is the kind of molecule this reference likes best: biology so vivid you can
-                feel both ends of it — the quiet &ldquo;enough&rdquo; at the table and the jolt of
-                fear in a lab — and a pharmacology that, for all that vividness, politely refused
-                to cooperate. Vivid biology, uncooperative pharmacology.
+                In the laboratory, a short fragment of CCK triggers panic in volunteers. At the dinner table the signal that brings a meal to a close travels through the other receptor.
               </P>
             </Section>
 
@@ -209,14 +206,6 @@ export default function Article() {
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. CCK-4&rsquo;s panic-inducing effect is described from experimental
-              human studies; it is a research probe, not a treatment, and nothing here is a
-              suggestion to use any compound. Verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

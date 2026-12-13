@@ -124,8 +124,7 @@ export default async function ComparePage({
             <p className="mt-6 rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
               Reference-grade approximations for the native or representative form of
               each molecule. Engineered formulations (depots, extended-release) differ
-              substantially. Educational only — not medical advice, dosing guidance,
-              or a recommendation to use any substance.
+              substantially.
             </p>
           </section>
 

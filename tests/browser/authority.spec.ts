@@ -21,12 +21,14 @@ test("one agent invitation per route, one shared funding line and editorial cred
     await response.dispose();
     doc.querySelectorAll("style,script").forEach((node: {remove():void}) => node.remove());
     const text=doc.querySelector("body").text.replace(/\s+/g," ");
+    expect(doc.querySelectorAll("footer [data-reference-note]").length,path).toBe(1);
+    expect(text.match(/Not medical advice/gi)?.length,path).toBe(1);
     const links=doc.querySelectorAll('a[href="/research"],a[href^="/research?"]');
     expect(links.length,path).toBe(path==="/research" ? 0 : 1);
     expect(doc.querySelectorAll('a[href^="/research?q="]').length,path).toBe(0);
     if (/^\/(hormones|insights)\//.test(path)) {
       const credit = doc.querySelector("[data-editor]")?.text;
-      expect(credit,path).toMatch(path.startsWith("/hormones/") ? /^Reviewed by the editorial team · .+/ : /Published \d{4}-\d{2}-\d{2}/);
+      expect(credit,path).toMatch(path.startsWith("/hormones/") ? /^Peptide Hormone · .+/ : /^(Peptide Hormone|By .+) · Published \d{4}-\d{2}-\d{2}/);
       expect(links[0].text,path).toContain("Ask the agent about");
     }
     if (path.startsWith("/hormones/")) {
@@ -43,4 +45,25 @@ test("one agent invitation per route, one shared funding line and editorial cred
     expect(doc.querySelectorAll("h1,h2,h3,h4,h5,h6").some((h:{text:string})=>/^free\b/i.test(h.text.trim())),path).toBe(false);
   }
   for(let i=0;i<paths.length;i+=4) await Promise.all(paths.slice(i,i+4).map(check));
+});
+
+test("every essay keeps its source checks and a single shared note", async ({ request }, info) => {
+  if (info.project.name !== "desktop") return;
+  test.setTimeout(120000);
+  const { readdirSync, existsSync } = await import("node:fs");
+  const root = "src/app/insights";
+  const essays = readdirSync(root).filter(slug => existsSync(`${root}/${slug}/page.tsx`));
+  expect(essays.length).toBeGreaterThan(0);
+  for (const slug of essays) {
+    const response = await request.get(`/insights/${slug}`);
+    expect(response.status(), slug).toBe(200);
+    const doc = parse(await response.text());
+    await response.dispose();
+    doc.querySelectorAll("script,style,svg").forEach((node: {remove():void}) => node.remove());
+    const text = doc.querySelector("article").text.replace(/\s+/g, " ");
+    expect(text, slug).toMatch(/\b(you|your)\b/i);
+    expect(text.match(/\bthis site\b/gi)?.length ?? 0, slug).toBeLessThanOrEqual(1);
+    expect(text, slug).not.toMatch(/\bstudies\s+show\b|medical advice|bullish on/i);
+    expect(doc.querySelectorAll("footer [data-reference-note]").length, slug).toBe(1);
+  }
 });

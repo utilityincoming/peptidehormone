@@ -213,8 +213,7 @@ export default function Article() {
 
             <Section title="The evidence, and its limits">
               <P>
-                This is where the creed &mdash; bullish on the science, sceptical on the page
-                &mdash; has to earn its keep, because the biology is easy to fall for. The
+                The
                 mechanism is real and unusually well characterised for so young a molecule: the Bax
                 brake, the IGFBP-3 tie-in, and the trimeric receptor are each grounded in primary
                 work, and an effect that shows up through two independent routes is more likely a
@@ -228,14 +227,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                The gap between those three lines is the whole story. Humanin is one of the more
-                remarkable ideas in the catalog &mdash; a survival hormone the mitochondrion writes
-                in its own genome and speaks two ways at once &mdash; and one of the least tested in
-                people. Both halves of that sentence are true, and the marketing that has begun to
-                attach itself to the peptide tends to quote only the first. The honest summary is
-                that we found humanin by asking the cells that survived what they were holding on
-                to, and we are still, twenty-odd years later, working out whether we can hand it to
-                the ones that didn&rsquo;t.
+                The clue came from neurons that had survived. If you follow the humanin literature forward from that 2001 screen, the missing experiment is still a controlled trial of neuroprotection in people.
               </P>
             </Section>
 
@@ -265,14 +257,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-peptide-exercise-writes" label="The peptide exercise writes — MOTS-c and the mitochondrial signals" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific literature and
-              simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Humanin is an unapproved research peptide; the cytoprotective findings
-              described here are preclinical &mdash; cell and animal models, often using the
-              engineered analog HNG &mdash; and the human data is associative, not interventional.
-              Verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

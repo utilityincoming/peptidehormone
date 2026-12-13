@@ -28,6 +28,8 @@ test("every secondary essay has one indexed destination and a link back", () => 
   for (const post of INSIGHTS) {
     assert.ok(getFamily(post.family), post.slug);
     assert.ok(post.summary.trim().split(/\s+/).length <= 22, post.slug);
+    assert.doesNotMatch(post.summary, /\bcan\b/i, post.slug);
+    assert.doesNotMatch(post.dek, /\bcan\b/i, post.slug);
     assert.match(post.published, /^\d{4}-\d{2}-\d{2}$/);
     const canonical = canonicalEssay(post);
     assert.ok(INDEX_ESSAYS.some((p) => p.slug === canonical), post.slug);

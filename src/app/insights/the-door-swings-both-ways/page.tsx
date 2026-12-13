@@ -78,9 +78,7 @@ export default function Article() {
               <P>
                 A molecule&rsquo;s biology is climate: its sequence, its receptor, its
                 half-life don&rsquo;t change from one quarter to the next.{" "}
-                <Link href="/insights/what-you-can-actually-get" className={LINK}>
-                  What you can actually get
-                </Link>{" "}
+                <Link href="/insights/what-you-can-actually-get" className={LINK}>Access</Link>{" "}
                 is weather — it moves, sometimes fast, and almost nobody charts it. For most
                 of this field the weather is set by two forces: who is allowed to compound a
                 molecule, and where the raw powder{" "}
@@ -97,7 +95,7 @@ export default function Article() {
                 research peptides that had been pushed <Em>out</Em> of compounding reach got
                 a federal committee&rsquo;s nod to come partway back in. Reading the
                 availability map now means reading both doors — and not mistaking a vote for
-                a rule. Bullish on the science, sceptical on the paperwork.
+                a rule.
               </P>
             </Section>
 
@@ -215,15 +213,7 @@ export default function Article() {
 
             <Section title="Reading the weather">
               <P>
-                The through-line of this whole series is that reachability is information the
-                spec sheets omit, and that it changes while the biology stays still. 2026 is
-                the year that point became impossible to miss: the peptide world is being
-                sorted, in public, into two legal regimes pulling apart — the approved
-                incretins herded toward pharmacy-only dispensing, the research peptides
-                contested at the 503A line, and the whole supply chain audited from the
-                source. A reference can publish that as data without becoming a store. What it
-                cannot do is pretend the door has stopped moving, because in 2026 it is moving
-                both ways at once.
+                A pharmacist checking the rule the day after the July 2026 vote still had the previous list. Look for the date of the final rule before you count those six peptides as additions.
               </P>
               <Bullets
                 items={[
@@ -251,14 +241,6 @@ export default function Article() {
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on the regulatory and supply context around peptides,
-              summarized from public agency actions, dockets and reporting and simplified in
-              places. Regulatory status changes; dates and decisions are described to explain
-              how availability moves, not as legal or medical advice. Verify any current
-              status against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

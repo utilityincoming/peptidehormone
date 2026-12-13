@@ -204,10 +204,9 @@ export default function WhatIsAPeptideHormone() {
             </Section>
 
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
-              <p className="font-display text-base font-semibold">Education, not a protocol</p>
+              <p className="font-display text-base font-semibold">How to check a grade</p>
               <p className="mt-2 text-sm leading-6 text-ink/60">
-                This page explains what peptide hormones are and how they work. It is
-                not medical advice and not a recommendation to take anything. For how
+                For how
                 this reference is sourced, graded, and bounded, see{" "}
                 <Link href="/methodology" className="text-accent hover:underline">
                   methodology &amp; standards

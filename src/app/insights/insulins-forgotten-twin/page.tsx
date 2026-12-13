@@ -74,6 +74,7 @@ export default function Article() {
                 </a>
                 ). The twin was discovered as debris.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["cagrilintide", "amycretin", "pramlintide"]} /></p>
             </Section>
 
             <Section title="A receptor borrowed, not built">
@@ -183,7 +184,7 @@ export default function Article() {
                 <Link href="/insights/the-triple-agonist" className={LINK}>triple agonist</Link>{" "}
                 made with glucagon — recruit another arm of the body&rsquo;s own machinery
                 into the chord — except the arm here isn&rsquo;t a third incretin. It&rsquo;s
-                insulin&rsquo;s original partner, brought back into the fold. When we ask{" "}
+                insulin&rsquo;s original partner, brought back into the fold. When you ask{" "}
                 <Link href="/insights/is-there-a-glp-4" className={LINK}>what comes after the triple agonist</Link>,
                 amylin is the clearest answer: not a bigger number, but a hormone the body
                 was already using all along.
@@ -212,13 +213,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-discovered-twice" label="The hormone discovered twice — amylin’s two lives" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized
-              and simplified from the public record. Not medical advice. Compounds are named
-              to explain the science, not to endorse any use.{" "}
-              <StatusNote of={["cagrilintide", "amycretin", "pramlintide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

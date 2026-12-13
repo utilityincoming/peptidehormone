@@ -82,7 +82,7 @@ export default function Article() {
                 <Link href="/hormones/growth-hormone" className={LINK}>Growth hormone</Link> gets
                 the headline, but it does surprisingly little of the growing itself. It travels
                 to the liver and instructs it to make IGF-1, and IGF-1 is what actually reaches
-                tissue and drives it to grow. Most of what we credit to GH is really IGF-1
+                tissue and drives it to grow. Much of the growth attributed to GH is really IGF-1
                 carrying the message the last mile &mdash; the axis is a{" "}
                 <Em>relay</Em>, not a broadcast.
               </P>
@@ -167,8 +167,7 @@ export default function Article() {
 
             <Section title="Why the accelerator is the harder pedal">
               <P>
-                Here is where the site&rsquo;s creed &mdash; bullish on the science, sceptical on
-                the page &mdash; has to earn its keep. The IGF-1 route is real, potent, and
+                The IGF-1 route is real, potent, and
                 genuinely riskier than releasing the brake, for one structural reason: a growth
                 signal is not muscle-specific.
               </P>
@@ -205,13 +204,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-ways-to-ask-for-growth" label="Two ways to ask for growth — GH versus IGF-1" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific literature
-              and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Specific compounds are named to explain the science; several
-              claims here describe active, unsettled research &mdash; verify any of them against
-              the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

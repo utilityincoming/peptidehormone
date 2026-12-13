@@ -189,7 +189,7 @@ export default function Article() {
                 <Link href="/insights/the-molecule-that-is-both-halves" className={LINK}>
                   the amylin-based drugs
                 </Link>{" "}
-                this reference keeps meeting.
+                now in development.
               </P>
               <Bullets
                 items={[
@@ -238,15 +238,6 @@ export default function Article() {
                 <CrossLink href="/families/adipokines" label="The adipokines & energy-balance family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. Leptin replacement (metreleptin) is approved only for specific
-              conditions such as generalized lipodystrophy, not for common obesity; the
-              reduced-weight and amylin findings are research results. Verify any claim against
-              the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

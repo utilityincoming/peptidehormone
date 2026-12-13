@@ -176,7 +176,7 @@ export default function Article() {
                 of people.
               </P>
               <P>
-                On September 19, 2025, the FDA granted Forzinity accelerated approval to improve
+                Look for the condition attached to the approval and you’ll find a second trial. On September 19, 2025, the FDA granted Forzinity accelerated approval to improve
                 muscle strength in adults and children with Barth syndrome weighing at least 30 kg.
                 The <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>FDA approval letter</a> identifies the
                 improvement in knee extensor strength measured by handheld dynamometry as the
@@ -233,14 +233,6 @@ export default function Article() {
                 <CrossLink href="/families/mitochondrial" label="The mitochondrial-biology family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. Regulatory status varies by jurisdiction; elamipretide&rsquo;s
-              approval is for Barth syndrome, and its trials in other indications did not meet
-              their primary endpoints. Verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

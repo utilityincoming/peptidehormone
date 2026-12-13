@@ -170,13 +170,7 @@ export default function Article() {
 
             <Section title="Chronic is the honest word">
               <P>
-                That word - <Em>chronic</Em> - is the one that dissolves the shame. We do
-                not ask why a blood-pressure pill stops working once you stop swallowing
-                it. Nobody feels like a failure for needing thyroid hormone every morning,
-                or for the fact that a statin&rsquo;s benefit vanishes weeks after the last
-                dose. We understand those as management of ongoing conditions, not as
-                dependencies to be embarrassed about. Obesity, the withdrawal data says,
-                behaves the same way.
+                A blood-pressure pill stops working when you stop taking it. The withdrawal trials put obesity alongside other chronic conditions that need ongoing management.
               </P>
               <Callout label="Not addiction - a different thing entirely">
                 It is worth being precise, because the language of &ldquo;can&rsquo;t quit&rdquo;
@@ -240,12 +234,7 @@ export default function Article() {
 
             <Section title="The frontier: making maintenance easy">
               <P>
-                Here is the genuinely hopeful part, and it is where this site likes to
-                live. The hard scientific problem - can we reliably strip large amounts of
-                fat from the human body? - is essentially solved. The frontier has moved
-                to a friendlier question: can we make <Em>keeping it off</Em> so low-
-                burden that staying on treatment stops feeling like a burden at all? A lot
-                of very good work is pointed straight at that.
+                For people who have lost weight, the practical question is how much of each week goes into maintaining that loss. Drug developers are testing longer intervals and oral formulations.
               </P>
               <Bullets
                 items={[
@@ -277,13 +266,6 @@ export default function Article() {
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide reference" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on the physiology of weight regulation and the
-              published withdrawal-trial evidence, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Verify any claim against the linked
-              primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

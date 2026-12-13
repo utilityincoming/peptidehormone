@@ -125,7 +125,7 @@ export default function Article() {
             <Section title="The document everyone asks for">
               <P>
                 Ask how to judge a peptide source and the answer arrives in three
-                letters: check the COA. This site says it too. The{" "}
+                letters: check the COA. The{" "}
                 <Link href="/insights/what-you-can-actually-get" className={LINK}>
                   availability layer
                 </Link>{" "}
@@ -372,8 +372,7 @@ export default function Article() {
 
             <Section title="Reading order">
               <P>
-                Put together, a certificate is read from the outside in: first whether
-                it applies, then what was measured, then what was never measured.
+                If the lot numbers differ, stop there. Even a perfect chromatogram belongs to the sample the laboratory received.
               </P>
               <Bullets
                 items={[
@@ -402,14 +401,6 @@ export default function Article() {
                 <CrossLink href="/methodology" label="Methodology — how this reference grades evidence and sources" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on analytical quality testing, summarized from public
-              scientific literature and regulatory guidance and simplified in places. Not
-              individualized medical advice, and not an endorsement of using research-grade
-              material in people. Specific studies and guidance documents are named to
-              explain the science; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

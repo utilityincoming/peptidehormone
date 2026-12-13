@@ -356,17 +356,6 @@ export default function Article() {
                 <CrossLink href="/tools/cycle-planner" label="Cycle planner — the same ranges, with provenance" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how published regimens are reported, summarized from
-              public labels, trial publications, and regulatory alerts and simplified in
-              places. Not individualized medical advice or a prescription. Where a dose or
-              regimen appears it is reported from its source as research literacy — so you
-              can read the evidence yourself — not an instruction to dose. Follow the
-              approved product label and instructions from a licensed prescriber and
-              dispensing pharmacist. Specific products are named to explain why milligrams
-              do not transfer; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

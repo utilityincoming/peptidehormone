@@ -80,9 +80,7 @@ export default function Article() {
               <P>
                 &ldquo;FDA panel backs BPC-157.&rdquo; &ldquo;Peptides removed from the
                 do-not-compound list.&rdquo; &ldquo;Compounded semaglutide is over.&rdquo;
-                Headlines like these arrive every few months, and each one leaves a
-                reader to guess at the same thing: can a pharmacy lawfully make this for a patient
-                today, yes or no?
+                Before you act on a headline, check whether the pharmacy has legal authority to fill that prescription today.
               </P>
               <P>
                 The answer is never in the headline, because it does not depend on the
@@ -371,7 +369,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The short version">
+            <Section title="Four checks for a pharmacy">
               <Bullets
                 items={[
                   ["A compounded drug is an unapproved drug with a legal exemption", "The exemption has conditions, and every one of them has to be met."],
@@ -399,15 +397,6 @@ export default function Article() {
                 <CrossLink href="/hormones/bpc-157" label="BPC-157 — current regulatory status" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how United States federal compounding law is
-              structured, summarized and simplified from the statute and FDA&rsquo;s public
-              pages. It is not legal or medical advice, state law adds its own
-              requirements, and the rules change; check the linked primary sources for the
-              current position. Compounds are named to explain the rules, not to endorse
-              obtaining or using any of them.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

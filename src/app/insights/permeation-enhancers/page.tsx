@@ -152,7 +152,6 @@ export default function Article() {
               <CrossLink href="/methodology" label="How this reference grades evidence" />
             </ul>
           </div>
-          <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">Educational reference on mechanism and the state of the evidence, summarized and simplified from the public record. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Compounds and products are named to explain the science, not to endorse use or substitution.</p>
         </article>
         <EssayClose post={insight} />
       </Container>

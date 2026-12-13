@@ -30,11 +30,11 @@ export const metadata: Metadata = {
     template: "%s · Peptide Hormone",
   },
   description:
-    "An independent, research-grade catalog of peptide science — every signaling family, the molecules that matter, and the evidence behind them: sourced, evidence-graded, and cross-linked, with pharmacokinetic tools. Not medical advice.",
+    "A catalog of peptide hormones with mechanisms, evidence grades, linked records and pharmacokinetic tools.",
   openGraph: {
     title: "Peptide Hormone",
     description:
-      "The research-grade catalog of peptide science — families, molecules, and the evidence behind them. Independent, citation-grounded, not medical advice.",
+      "The catalog of peptide science — families, molecules, and the evidence behind them. Each entry links to its sources.",
     url: "https://peptidehormone.com",
     siteName: "Peptide Hormone",
     type: "website",

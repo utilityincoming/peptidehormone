@@ -101,6 +101,7 @@ export default function Article() {
                 kind of molecule. Understanding why the second approach is the real
                 revolution is the whole story.
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["semaglutide", "orforglipron"]} /></p>
             </Section>
 
             <Section title="Route one: smuggle the peptide through">
@@ -257,13 +258,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-1-signaling" label="What GLP-1 does: how the hormone actually works" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized
-              and simplified from the public record. Not medical advice. Compounds are named
-              to explain the science, not to endorse any use.{" "}
-              <StatusNote of={["semaglutide", "orforglipron"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

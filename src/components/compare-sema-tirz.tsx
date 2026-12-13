@@ -17,8 +17,7 @@ export function SemaTirzComparison() {
       <div>
         <p className="text-xs leading-6 text-ink/50">
           Evidence synthesis:{" "}
-          <time dateTime={SEMA_TIRZ_COMPARISON.updated}>2026-11-14</time> · Editorial,
-          not a clinical guideline or dosing advice.
+          <time dateTime={SEMA_TIRZ_COMPARISON.updated}>2026-11-14</time>
         </p>
         <nav aria-label="On this comparison" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a className={LINK} href="#same-brake">The same brake</a>
@@ -218,14 +217,6 @@ export function SemaTirzComparison() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-xs leading-5 text-ink/40">
-            Educational synthesis of public scientific literature and clinical-trial
-            disclosures, simplified in places. Not individualized medical advice or a
-            prescription, and not a statement that any product is safe or effective for
-            you. Gastrointestinal effects, dosing and escalation are individual and
-            belong with a prescriber. Verify any claim against the linked primary
-            sources.
-          </p>
         </Section>
       </div>
     </div>

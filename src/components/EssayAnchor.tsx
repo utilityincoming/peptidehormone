@@ -16,7 +16,7 @@ export function EssayAnchor({ post }: { post: Insight }) {
       <span>{subject ? subject.name : family?.name ?? "Peptide science"}</span>
       {subject && <SequenceAnchor hormone={subject} />}
     </div>
-    <p data-editor className="mt-3 text-sm text-secondary">{post.writer && <>By {post.writer} · </>}<EssayDates post={post} /></p>
+    <p data-editor className="mt-3 text-sm text-secondary">{post.writer ? `By ${post.writer}` : "Peptide Hormone"} · <EssayDates post={post} /></p>
     </>
   );
 }

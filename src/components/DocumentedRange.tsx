@@ -31,7 +31,7 @@ const TIER: Record<Evidence, CompoundTier> = {
 // prescribing.
 const PROSE: Record<Evidence, (name: string) => string> = {
   clinical: (name) =>
-    `A published maintenance or target span for ${name}, from the labeled product or the trial that reported it. Titration, when used, starts lower. This box is that span — not a dose to pick and not a prescription.`,
+    `A published maintenance or target span for ${name}, from the labeled product or the trial that reported it. Titration, when used, starts lower.`,
   emerging: (name) =>
     `A reference range from early human and strong preclinical work. ${name} has no approved human dosing, so treat this as investigational rather than clinical guidance.`,
   preclinical: (name) =>

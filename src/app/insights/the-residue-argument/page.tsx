@@ -150,6 +150,7 @@ export default function Article() {
                 to do with each other. That recurrence is the real lesson of
                 peptide drug design: a hormone and a drug can be one letter apart.
               </Callout>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["semaglutide", "exenatide", "leuprolide", "vasopressin"]} /></p>
             </Section>
 
             <Section title="The lizard found the residue first">
@@ -270,15 +271,11 @@ export default function Article() {
                 ]}
               />
               <P>
-                None of this is a reason to fear a changed residue — it is the
-                reason the drugs work at all. It is a reason to read the structure,
-                not the marketing: the difference between a hormone you make and a
-                drug you inject can come down to a single letter, and that letter
-                is doing something specific.
+                Compare the residue beside the DPP-4 cut in the two sequences. Where you see alanine in native GLP-1, semaglutide has Aib.
               </P>
             </Section>
 
-            <Section title="The short version">
+            <Section title="The bond beside the substitution">
               <Bullets
                 items={[
                   ["Natural GLP-1 dies in two minutes", "DPP-4 clips its N-terminus; the cut peptide stops working."],
@@ -315,17 +312,6 @@ export default function Article() {
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — the monograph" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on how peptide drugs are engineered from their
-              parent hormones, summarized and simplified from the public record.
-              Not individualized medical advice or a prescription. Where a dose or
-              regimen appears it is reported from its source as research literacy —
-              so you can read the evidence yourself — not an instruction to dose.
-              Structures are quoted to explain the chemistry, not to rank or
-              endorse any drug.{" "}
-              <StatusNote of={["semaglutide", "exenatide", "leuprolide", "vasopressin"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

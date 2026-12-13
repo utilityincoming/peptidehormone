@@ -231,13 +231,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-1-in-a-pill" label="Oral GLP-1: two routes from the needle to the pill" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Specific
-              compounds are named to explain the science; verify any claim against
-              primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

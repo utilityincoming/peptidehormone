@@ -587,10 +587,6 @@ export default function CyclePlanner({
                   Export protocol PDF
                 </button>
               </div>
-              <p className="mt-4 border-t border-ink/10 pt-3 text-[11px] leading-4 text-ink/40">
-                Educational reference only — not medical advice. Verify legality and third-party
-                testing in your region, and review any protocol with a qualified clinician.
-              </p>
             </div>
           </div>
         </section>
@@ -645,11 +641,9 @@ export default function CyclePlanner({
           ⚠ Research use only
         </p>
         <p className="mt-2 text-[13px] leading-6 text-ink/55">
-          Not FDA-approved for human use. Educational only — not medical advice, a prescription, or a
-          recommendation to acquire or use any substance. Most peptides listed here are research
+          Not FDA-approved for human use. Most peptides listed here are research
           compounds with limited or no human safety data. Dosing figures are illustrative reference
-          ranges from the published and community literature, not protocols. Consult a licensed
-          clinician and verify the legal status of any compound in your jurisdiction.
+          ranges from the published and community literature, not protocols.
         </p>
       </aside>
 

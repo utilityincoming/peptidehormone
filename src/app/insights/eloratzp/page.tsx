@@ -102,6 +102,7 @@ export default function Article() {
                 tirzepatide plus a second receptor family, in the harder population —
                 obesity with type 2 diabetes — where every class loses less weight.
               </Callout>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["eloralintide", "eloratzp", "tirzepatide"]} /></p>
             </Section>
 
             <Section title="What the 48-week readout actually said">
@@ -193,9 +194,7 @@ export default function Article() {
 
             <Section title="What phase 3 has to survive">
               <P>
-                Lilly says phase 3 of a co-formulated EloraTZP begins in Q4 2026. Until
-                those trials enroll, report, and publish, the honest label is a
-                conference topline in 367 people.
+                If you cite the 48-week result in 367 adults, name the source. Lilly announced it at EASD. Participants in the combination arms received two injections. The sponsor proposes a single formulation for phase 3.
               </P>
               <Bullets
                 items={[
@@ -217,11 +216,8 @@ export default function Article() {
                   ],
                 ]}
               />
-              <Callout label="Until then">
-                EloraTZP has shown that stacking a selective amylin agonist on
-                tirzepatide can move weight and A1C past tirzepatide 15 mg in type 2
-                diabetes. It has not shown that the stack is livable, publishable, or
-                better than the other two ways of putting amylin next to an incretin.
+              <Callout label="The missing row">
+                In one combination arm, 27% stopped treatment because of adverse events. The sponsor release leaves you looking for the dose beside that number.
               </Callout>
             </Section>
 
@@ -252,14 +248,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-3-bull-case" label="The GLP-3 bull case — the other large number" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              {" "}<StatusNote of={["eloralintide", "eloratzp", "tirzepatide"]} />{" "}
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "Is bremelanotide approved for men as well as women?",
-    a: "Its approval (Vyleesi, FDA 2019) covers premenopausal women with acquired, generalized hypoactive sexual desire disorder, based on the phase-3 RECONNECT trials. Earlier PT-141 studies showed pro-erectile and desire effects in men, but bremelanotide is not approved for male sexual dysfunction. For men the approved peptide-adjacent options for erection remain the PDE5 inhibitors, which work through vasculature rather than brain.",
+    a: "Its approval (Vyleesi, FDA 2019) covers premenopausal women with acquired, generalized hypoactive sexual desire disorder, based on the phase-3 RECONNECT trials. Wessells and colleagues reported an erectile response in men in an early PT-141 study in 2003. Diamond and colleagues reported subjective arousal in women in 2006, but bremelanotide is not approved for male sexual dysfunction. For men the approved peptide-adjacent options for erection remain the PDE5 inhibitors, which work through vasculature rather than brain.",
   },
   {
     q: "Can couples use oxytocin together with bremelanotide?",
@@ -383,12 +383,9 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="A couples strategy, honestly stated">
+            <Section title="What the trials measured">
               <P>
-                Put the two halves together and a sensible strategy for couples emerges —
-                one that uses the evidence rather than the legend. The drive half has a
-                clinically validated lever; the bonding half has a behavioral one. Each
-                works through the mechanism it claims:
+                A study of touch and a trial of bremelanotide ask different questions. The distinction matters when you read the results side by side.
               </P>
               <Bullets
                 items={[
@@ -400,16 +397,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                That is the whole picture, minus the legend. Oxytocin is real, its
-                bonding role is real, and its release is controllable — by behavior, not
-                by bottle. Delivery science is genuinely advancing — smarter devices,
-                tuned timing, transporters like RAGE that a future analog might ride —
-                but none of it has produced bonding evidence yet. The only peptide
-                hormone in this space with phase-3 clinical evidence sits in the
-                melanocortin system, works on desire, and is approved for the woman in
-                the room. Couples get the honest version of the science: touch for the
-                bond, and if desire is the missing piece, medicine that has actually
-                been tested.
+                Read the questions women answered in RECONNECT and you’ll find ratings of sexual desire and distress. Neither scale measured the bond between partners.
               </P>
             </Section>
 
@@ -428,13 +416,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-residues-apart" label="Two residues apart — oxytocin and vasopressin" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

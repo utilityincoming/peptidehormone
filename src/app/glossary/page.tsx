@@ -141,10 +141,6 @@ export default function GlossaryPage() {
             </ul>
           </div>
 
-          <p className="mt-10 text-xs leading-5 text-ink/40">
-            Educational reference only — not medical advice. Definitions summarize public
-            scientific usage and may simplify active areas of research.
-          </p>
         </Container>
       </main>
       <SiteFooter />

@@ -99,20 +99,15 @@ export default function WhyPeptides() {
 
             <Section kicker="Editorial standards" title="What a reference owes you">
               <P>
-                That is a genuinely thrilling place to be standing, and it is exactly the
-                condition under which people get sold things. A frontier is loud. The gap
-                between what a molecule has been shown to do and what it is described as
-                doing is widest precisely where the science is newest — and a reader
-                arriving with a real question deserves better than to be marketed at.
+                A paper reports a change in a mouse. By the time the finding reaches a product
+                description, the mouse has sometimes disappeared. Check the species in the
+                methods section before you carry a result over to people.
               </P>
               <P>
-                So the discipline is the other half of the work, not a disclaimer bolted
-                onto it. {MOLECULES} molecules across {FAMILY_COUNT} signaling families,
+                The catalog covers {MOLECULES} molecules across {FAMILY_COUNT} signaling families,
                 every mechanism traced to primary literature and cited by PMID, every
                 compound carrying a visible rigor grade from <Em>Established</Em> down to{" "}
-                <Em>Limited</Em> so you can calibrate before you read. Where the evidence
-                is thin, the page says thin. Where a figure comes from a rodent, it says
-                rodent. Downgrading a claim is free here; upgrading one requires a source.
+                <Em>Limited</Em> so you can calibrate before you read. Raising a grade requires a source.
               </P>
               <P>
                 {NO_AFFILIATE} The{" "}
@@ -125,20 +120,20 @@ export default function WhyPeptides() {
               </P>
             </Section>
 
+            <Section kicker="Method" title="Who makes this.">
+              <P>
+                One person maintains Peptide Hormone. Each entry links a claim to what a lab measured,
+                a trial registered or a regulator decided. The authority rests with the records in
+                those repositories. If you spot a mismatch, send the page and the record to{" "}
+                <a href="mailto:corrections@peptidehormone.com" className={LINK}>corrections@peptidehormone.com</a>.
+                The point is to correct the public entry so the next reader gets the better account.
+              </P>
+            </Section>
+
             <Section kicker="Evidence limits" title="The two truths">
               <P>
-                So every page holds two things at once. We are <Em>bullish on the
-                science</Em> — a signaling system this old, this economical, and this
-                suddenly writable has earned real enthusiasm, and pretending otherwise
-                would be its own kind of dishonesty. And we are <Em>sceptical on the
-                page</Em> — because enthusiasm that outruns its citations is just
-                marketing with better vocabulary.
-              </P>
-              <P>
-                Where the science is settled, we say so plainly. Where it is unsettled, we
-                call it the frontier rather than a sure thing, and we tell you which one
-                you are reading. The wonder is real. It is also earned, page by page,
-                citation by citation.
+                A receptor experiment tells you where a molecule binds. To find out whether
+                anyone felt better, open the trial and look for the outcome it measured.
               </P>
               <ul className="space-y-2.5 text-[15px] leading-7">
                 <CrossLink href="/catalog" label="Browse the catalog — every molecule, graded and cross-linked" />
@@ -147,19 +142,6 @@ export default function WhyPeptides() {
               </ul>
             </Section>
 
-            <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
-              <p className="font-display text-base font-semibold">Education, not a protocol</p>
-              <p className="mt-2 text-sm leading-6 text-ink/60">
-                This page explains why the peptide hormone system matters and why this
-                reference is built the way it is. It is not medical advice, and it is not
-                a protocol — nothing here is a recommendation to take anything. For how
-                the reference is built and where it stops, see{" "}
-                <Link href="/methodology" className="text-accent hover:underline">
-                  methodology &amp; standards
-                </Link>
-                .
-              </p>
-            </div>
           </article>
         </Container>
       </main>

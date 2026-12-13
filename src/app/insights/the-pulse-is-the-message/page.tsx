@@ -268,15 +268,7 @@ export default function Article() {
 
             <Section title="Frequency, not amount">
               <P>
-                Step back and the reproductive axis is the clearest case in physiology
-                of a signal that lives in time rather than in concentration. Its
-                hormones are famous (testosterone, estrogen, the LH surge of ovulation),
-                but the control layer above them is a rhythm, and almost every drug in
-                the family is a way of writing to that rhythm or jamming it. Read the
-                pulse and the paradoxes resolve: why a stimulant suppresses, why an
-                antagonist is kinder than an agonist, why puberty waits on a single
-                gene, and why the gentlest fertility trigger is the one that asks the
-                hypothalamus to speak for itself.
+                On a plot of GnRH release, put your finger in the gap between peaks. Shorten that interval and the pituitary changes the balance of LH and FSH it releases.
               </P>
               <Bullets
                 items={[
@@ -306,13 +298,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-neuron-behind-the-hot-flash" label="The neuron behind the hot flash — the pulse generator after menopause" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

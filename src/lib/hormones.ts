@@ -2612,7 +2612,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   },
   "secretin": {
     card: "A digestive hormone that coordinates bicarbonate release.",
-    lead: "The first hormone ever discovered now works mainly as a diagnostic, making the pancreas show what it can do.",
+    lead: "The first hormone ever discovered now helps measure the pancreas’s response to stimulation.",
   },
   "motilin": {
     card: "The fasting gut’s signal to clear its contents.",
@@ -2736,7 +2736,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "The first long-acting somatostatin analog, still a standard medical treatment for acromegaly and hormone-secreting neuroendocrine tumors.",
   },
   "lanreotide": {
-    card: "Acromegaly treatment can use a depot that releases drug over weeks.",
+    card: "A depot formulation releases lanreotide over weeks to treat acromegaly.",
     lead: "A depot somatostatin analog approved for the same core uses as octreotide, differing mainly in how it is given.",
   },
   "pasireotide": {

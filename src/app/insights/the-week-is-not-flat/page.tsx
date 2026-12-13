@@ -105,6 +105,7 @@ export default function Article() {
                 </Link>
                 .
               </P>
+              <p className="text-sm leading-6 text-secondary"><StatusNote of={["cagrilintide", "pramlintide", "semaglutide"]} /></p>
             </Section>
 
             <Section title="The ramp is a large part of the trial">
@@ -178,7 +179,7 @@ export default function Article() {
                 left open rather than assumed.
               </P>
               <P>
-                A half-life of about a week does put a bound on the feeling. After the last
+                If you trace the concentration curve, the next injection falls before the previous one has cleared. A half-life of about a week does put a bound on the feeling. After the last
                 injection the level keeps halving on that same clock. It is not gone the next
                 morning, and it is not a permanent edit. Someone who has rearranged eating
                 around the drug is rearranged around a level that will fall. The{" "}
@@ -237,16 +238,6 @@ export default function Article() {
                 <CrossLink href="/tools/half-life" label="Half-life calculator — the shape of a weekly clock" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reading of published pharmacokinetics and trial design. The
-              within-week fall of about half is what a 159–195 hour half-life implies at a
-              seven-day interval. It is not a personal curve, and nothing here is a schedule
-              to follow. Not individualized medical advice or a prescription. Where a dose or
-              regimen appears it is reported from its source as research literacy — so you
-              can read the evidence yourself — not an instruction to dose.{" "}
-              <StatusNote of={["cagrilintide", "pramlintide", "semaglutide"]} />
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

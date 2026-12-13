@@ -379,16 +379,6 @@ export default function Article() {
                 <CrossLink href="/hormones/insulin" label="Insulin — including the analog that precipitates by design" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and product labeling and simplified in places. Not
-              individualized medical advice or a prescription. Nothing here is a
-              mixing procedure, a rescue procedure, or a dosing instruction. Follow
-              the approved product label and the dispensing pharmacist. Specific
-              products are named because their labels already document the
-              incompatibility; verify any claim against the linked sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

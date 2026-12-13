@@ -241,15 +241,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-complexity-ladder" label="Why complexity governs availability" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Strategic and educational reference on peptide manufacturing, provenance,
-              and lyophilization chemistry, summarized from the public record — including
-              the Morgan Lewis analysis of China&rsquo;s 2026 Implementing Regulations.
-              Not medical advice, and not an endorsement of any purchase; regulatory
-              status varies by jurisdiction and by whether a compound is sold as an
-              approved drug or a research reagent.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

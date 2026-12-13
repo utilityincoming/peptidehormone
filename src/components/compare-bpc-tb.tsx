@@ -182,9 +182,6 @@ export function BpcTbComparison() {
           <CrossLink href="/methodology" label="Methodology — how to read evidence tiers" />
         </ul>
       </Section>
-      <p className="border-t border-ink/10 pt-6 text-xs leading-6 text-ink/45">
-        Educational reference only — not medical or dosing advice. Nothing here recommends self-administration of investigational or unapproved peptides. Clinical decisions belong with a qualified healthcare professional.
-      </p>
     </div>
   );
 }

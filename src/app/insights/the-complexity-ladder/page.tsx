@@ -82,7 +82,7 @@ export default function Article() {
                 one exception, Long R3 IGF-1, is an 83-residue growth-factor analog sold as a
                 laboratory reagent. Not one antibody, not one ligand trap. That is not an editorial
                 choice about what deserves attention; it is a physical fact about which molecules a
-                competitive supply chain can reliably deliver and a buyer can independently check.
+                competitive supply chain delivers reliably and a buyer verifies independently.
                 The thing that sorts them is complexity.
               </P>
               <P>
@@ -306,14 +306,9 @@ export default function Article() {
               </P>
             </Section>
 
-            <Callout label="The real insight">
-              Reliability isn&rsquo;t a property a molecule has; it&rsquo;s what a market does to a
-              molecule it can both make and check. Short peptides clear both bars cheaply, so trust
-              there costs little. Climb into folded biologics — where correctness lives in the fold
-              and only a bioassay can confirm it — and both bars get expensive at once. That is where
-              trust and availability finally start to mean something. <Em>Complexity, not fraud,</Em>{" "}
-              is the axis.
-            </Callout>
+            <Callout label="What the mass misses">
+                A misfolded antibody might weigh exactly what the specification says. The cell assay asks whether it still works.
+              </Callout>
 
             {/* Cross-links */}
             <AlsoOn essay="the-complexity-ladder" />
@@ -363,14 +358,6 @@ export default function Article() {
                 ))}
               </div>
             </section>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational and strategic reference on peptide and protein manufacturing, verification,
-              and supply. Regulatory status varies by jurisdiction; the compounds discussed range from
-              approved drugs to investigational and discontinued research reagents, and are described
-              as objects of study, not products to obtain. Not medical advice, and not an endorsement
-              to obtain or use any compound.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

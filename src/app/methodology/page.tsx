@@ -21,7 +21,7 @@ const REFERENCE_COUNT = Object.values(REFERENCES).reduce((n, list) => n + list.l
 export const metadata: Metadata = pageMetadata({
   path: "/methodology",
   title: "Methodology & standards",
-  description: "How Peptide Hormone sources references, grades evidence, classifies molecules and bounds its scope: the standard behind an independent reference.",
+  description: "How Peptide Hormone checks sources, grades evidence, classifies molecules and publishes corrections.",
 });
 
 /* What each rung of the compound ladder means. Keyed by CompoundTier and
@@ -62,10 +62,9 @@ export default function Methodology() {
               Methodology &amp; standards
             </h1>
             <p className="mt-5 text-lg leading-8 text-ink/70">
-              PeptideHormone claims to be <Em>sourced, not asserted</Em>. This page is
-              the receipt: how every monograph is referenced, how evidence is graded,
-              how molecules are classified, and exactly where the reference stops and a
-              clinician begins.
+              Open a monograph and pick a number. Follow the citation to see who measured
+              it, in which species and under what conditions. Those details determine
+              how far the claim travels.
             </p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
               {MOLECULES} molecules · {FAMILY_COUNT} signaling families · {REFERENCE_COUNT} peer-reviewed references
@@ -77,17 +76,9 @@ export default function Methodology() {
           <article className="space-y-12">
             <Section kicker="Scope" title="What this is">
               <P>
-                PeptideHormone is an editorially independent, research-grade reference on the
-                peptide hormone system — the endogenous signals that run the body and the
-                engineered molecules redrawing the edge of research. It is a{" "}
-                <Em>reference</Em>, not a store and not a clinic: no products, no
-                storefront, no sponsored conclusions. The whole point of the project is to
-                be the calm, checkable layer in a category that is loud with marketing and
-                thin on rigor.
-              </P>
-              <P>
-                That only means something if the rigor is visible. Everything below is the
-                method you can hold the rest of the site to.
+                There are no supplier links, referral codes or sponsored placements. We publish
+                corrections on the page where the claim appeared. To check a grade, open the
+                cited record and compare the molecule, population and outcome with the claim.
               </P>
             </Section>
 
@@ -159,8 +150,7 @@ export default function Methodology() {
                 forum lore. Grading all three as one number would flatter the weakest of them.
               </P>
               <P>
-                So underneath the catalog badge sits a finer standard, shared with our sister
-                property: every individual claim carries its own tier, describing{" "}
+                The catalog badge covers the molecule. The tier beside an individual claim describes{" "}
                 <Em>where the number came from</Em> — its provenance — not how confident or
                 promising it is. A well-replicated rodent study is still <Em>preclinical</Em>.
                 Raising an evidence grade requires a source.
@@ -211,23 +201,15 @@ export default function Methodology() {
               a reference and a sales page.
             </Callout>
 
-            <Section kicker="Clinical scope" title="Research-grade, not medical">
+            <Section kicker="Clinical scope" title="Which product did the source describe?">
               <P>
-                This is reference material for understanding biology. It is{" "}
-                <Em>not</Em> medical advice, not dosing guidance, not a diagnosis, and not
-                a recommendation to obtain or use any compound. Nothing here substitutes
-                for a licensed clinician who knows your situation. Regulatory status varies
-                by jurisdiction and by whether a given compound is handled as an approved
-                drug or a research reagent — a distinction that is your responsibility to
-                check, not ours to wave away.
-              </P>
-              <P>
-                We hold this line deliberately. The moment a reference starts telling you
-                what to take, it has stopped being a reference.
+                Check the jurisdiction and the formulation on the label. An approval covers
+                the named drug product and indication. A research reagent with the same
+                sequence has a separate regulatory status.
               </P>
             </Section>
 
-            <Section kicker="Funding" title="Independence &amp; funding">
+            <Section kicker="Funding" title="How the reference is funded">
               <P>{fundingStatement()}</P>
               <P>
                 The{" "}
@@ -243,9 +225,7 @@ export default function Methodology() {
 
             <Section kicker="Feedback" title="Corrections &amp; contact">
               <P>
-                A reference is only as good as its willingness to be wrong in public. If
-                you find an error — a misread mechanism, a stale reference, a mis-graded
-                tier — tell us and we will fix it or show our work.
+                If you find a stale citation, a misread mechanism or a grade the evidence no longer supports, send the record. We correct the entry or explain why the grade stands.
               </P>
               <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
                 <p className="text-[15px] leading-7 text-ink/75">
@@ -272,12 +252,7 @@ export default function Methodology() {
               </ul>
             </div>
 
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference only — not medical advice, diagnosis, or treatment, and
-              not an endorsement of any purchase or use. Evidence tiers and molecule classes
-              are editorial judgments about the public literature and can change as the
-              science does.
-            </p>
+
           </article>
         </Container>
       </main>

@@ -83,12 +83,12 @@ export default function Article() {
                 body&rsquo;s brake failed a stranger way: they worked. You could see the
                 muscle grow on the scan. The trouble was that the person carrying it was
                 no stronger than before. For roughly fifteen years that gap — between a
-                muscle you can measure and a muscle you can use — was the defining problem
+                change on a scan and a change in strength — was the defining problem
                 of the whole field, and two molecules from one company, ACE-083 and
                 ACE-031, are the cleanest way to understand it.
               </P>
               <P>
-                Both aimed at the same elegant target this site keeps returning to: the{" "}
+                Both aimed at the same target, the{" "}
                 <Link href="/hormones/myostatin" className={LINK}>myostatin</Link> and{" "}
                 <Link href="/hormones/activin-a" className={LINK}>activin</Link> pathway
                 that actively restrains how much muscle you keep (the mechanics are in{" "}
@@ -320,13 +320,6 @@ export default function Article() {
                 <CrossLink href="/hormones/follistatin" label="Follistatin reference (what ACE-083 was built from)" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and clinical-trial disclosures and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose.
-              Specific compounds and trials are named to explain the science; verify any
-              claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -274,14 +274,6 @@ export default function Article() {
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, history and the state of the evidence,
-              summarized and simplified from the public record. Not individualized medical
-              advice or a prescription. The brown-fat/satiation work is early-stage research,
-              not an approved use; secretin is not a treatment for autism. Verify any claim
-              against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

@@ -241,7 +241,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The only human number we actually have">
+            <Section title="The human mortality estimate">
               <P>
                 There is no human lifespan trial of semaglutide and there will not be
                 one for a long time; the drug is too new and the endpoint too slow.
@@ -296,13 +296,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-ways-to-bottle-a-gland" label="Another longevity headline, audited" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on a single preclinical study and its context,
-              summarized from public scientific literature and press releases and
-              simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Mouse results are not human
-              results; verify any claim against the primary paper.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

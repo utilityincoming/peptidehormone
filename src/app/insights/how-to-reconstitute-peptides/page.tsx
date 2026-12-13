@@ -77,11 +77,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The vial is not a recipe">
               <P>
-                Reconstitution means adding a specified liquid to a dry, usually
-                lyophilized drug so it returns to solution. It sounds like making a drink
-                from powder. It is closer to rebuilding the last stage of a pharmaceutical
-                formulation: the liquid controls the final concentration, while the way it
-                enters the vial can affect sterility and physical stability.
+                A vial of freeze-dried medicine leaves the factory without most of its water. The liquid specified on the label sets the final concentration. How it enters the vial matters for sterility and stability.
               </P>
               <P>
                 That is why there is no responsible universal instruction that begins
@@ -293,13 +289,6 @@ export default function Article() {
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose — four kinds of milligram" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and regulatory guidance and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Follow the approved product label and instructions from a licensed
-              prescriber and dispensing pharmacist. Specific products are named to explain
-              why formulations differ; verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

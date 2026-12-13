@@ -358,8 +358,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                 ))}
               </div>
               <p className="mt-8 text-xs leading-5 text-secondary">
-                Educational reference only — not medical advice. The agent can be
-                wrong; verify against the cited sources.{" "}
+                Check the answer against its citations.{" "}
                 <Link href="/insights/mechanism-is-not-proof#what-did-the-experiment-measure" className="text-accent underline">See what each experiment measured</Link>
               </p>
             </div>

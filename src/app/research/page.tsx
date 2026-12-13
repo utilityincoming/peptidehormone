@@ -3,7 +3,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { SiteHeader } from "@/components/site";
+import { SiteHeader, SiteFooter } from "@/components/site";
 import { BLOCKED_SUPPLIER_HOSTS } from "@/lib/blocked-hosts";
 import ResearchAgent from "@/components/ResearchAgent";
 
@@ -24,6 +24,7 @@ export default function ResearchPage() {
           <ResearchAgent vendorHosts={[...BLOCKED_SUPPLIER_HOSTS]} />
         </Suspense>
       </main>
+      <SiteFooter agent={false} />
     </>
   );
 }

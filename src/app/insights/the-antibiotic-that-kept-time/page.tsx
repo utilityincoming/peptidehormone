@@ -252,14 +252,6 @@ export default function Article() {
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism and the state of the evidence, summarized and
-              simplified from the public record. Not individualized medical advice or a
-              prescription. The prokinetic use of erythromycin is off-label and dose-dependent;
-              compounds are named to explain the science, not to endorse use. Verify any claim
-              against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

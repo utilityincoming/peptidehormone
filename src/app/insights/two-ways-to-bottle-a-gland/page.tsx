@@ -71,7 +71,7 @@ export default function Article() {
                 that it does this work early and then leaves. From about puberty the thymus{" "}
                 <Em>involutes</Em> &mdash; its working tissue is steadily replaced by fat,
                 so that output of fresh, naive T-cells falls decade by decade. Much of what
-                we call immune ageing is that shutdown.
+                is called immune ageing is that shutdown.
               </P>
               <P>
                 So there is an obvious, decades-old idea: if the thymus is what winds down,
@@ -223,15 +223,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — how far you can shrink a peptide and keep a function" />
               </ul>
             </div>
-
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference on mechanism, summarized from public scientific
-              literature and simplified in places. Not individualized medical advice or a prescription. Where a dose or regimen appears it is reported from its source as research literacy — so you can read the evidence yourself — not an instruction to dose. Thymosin α1 (thymalfasin/Zadaxin) is an
-              approved drug in some countries and unapproved in others; thymalin is a thymic
-              polypeptide extract used mainly in the former USSR and not approved as a drug in
-              the US or EU. The longevity figures described here come from open, largely
-              single-institute studies. Verify any claim against the linked primary sources.
-            </p>
           </article>
           <EssayClose post={insight} />
         </Container>

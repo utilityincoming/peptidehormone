@@ -20,13 +20,13 @@ export function GET() {
   const out: string[] = [
     "# Peptide Hormone",
     "",
-    `> An editorially independent, research-grade reference on the peptide hormone system — ${HORMONES.length} molecules across ${FAMILIES.length} signaling families, each sourced from PubMed and graded on a five-tier evidence ladder.`,
+    `> A reference on the peptide hormone system — ${HORMONES.length} molecules across ${FAMILIES.length} signaling families, each sourced from PubMed and graded on a five-tier evidence ladder.`,
     "",
     `- [Catalog](${SITE}/catalog)`,
     `- [Comparisons](${SITE}/compare) · ${uniqueComparePairs().length} pairs`,
     `- [Evidence methodology](${SITE}/methodology)`,
     "",
-    "Educational reference only, not medical advice. Every monograph cites its PubMed references by PMID and carries an explicit evidence tier (Established through Limited) and molecule type (endogenous, analog, or research peptide). Sourced, not asserted.",
+    "Every monograph cites its PubMed references by PMID and carries an explicit evidence tier (Established through Limited) and molecule type (endogenous, analog, or research peptide).",
   ];
 
   for (const fam of FAMILIES) {
@@ -90,7 +90,7 @@ export function GET() {
     `- [Glossary](${SITE}/glossary): plain-language definitions of the peptide-science vocabulary — receptors, agonism, pharmacokinetics, and molecule classes — each term linked to its record in the wider knowledge graph.`,
     "",
     "## About",
-    `- [Why peptides](${SITE}/why-peptides): why this reference exists — the body's own signaling language, the engineering now rewriting it, and the two truths every page is held to (bullish on the science, sceptical on the page).`,
+    `- [Why peptides](${SITE}/why-peptides): how peptide signals work, who maintains the reference and how to submit a correction.`,
     `- [Methodology & standards](${SITE}/methodology): how references are sourced from PubMed, how evidence is graded, how molecules are classified, and where the reference stops.`,
     "",
   );

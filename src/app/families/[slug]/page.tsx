@@ -321,11 +321,6 @@ export default async function FamilyHub({
               </ul>
             </div>
 
-            <p className="rounded-2xl border border-ink/[0.06] bg-surface-deep p-5 text-xs leading-5 text-ink/40">
-              Educational reference only. Not medical advice, diagnosis, or
-              treatment. Mechanisms are summarized from public scientific
-              literature and may simplify active areas of research.
-            </p>
           </aside>
         </Container>
         <Container className="border-t border-ink/10 pb-8">
