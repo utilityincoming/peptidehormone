@@ -100,7 +100,7 @@ export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
         </nav>
       </Container>
       <Container className="border-t border-ink/[0.06] py-6 text-xs">
-        <p className="text-muted">PeptideHormone.com © {process.env.BUILD_YEAR}</p>
+        <p className="text-muted">© {process.env.BUILD_YEAR} Peptide Hormone</p>
       </Container>
     </footer>
   );
