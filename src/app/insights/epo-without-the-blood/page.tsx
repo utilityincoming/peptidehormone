@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -213,7 +213,6 @@ export default function Article() {
                 <CrossLink href="/insights/a-switch-not-a-supply" label="A switch, not a supply — repair signaling, honestly graded" />
                 <CrossLink href="/families/repair" label="The repair & regenerative family" />
                 <CrossLink href="/methodology" label="How this site grades evidence" />
-                <CrossLink href="/research?q=How%20does%20ARA-290%20%28cibinetide%29%20separate%20erythropoietin%27s%20tissue-protective%20signaling%20from%20its%20red-cell%20effect%2C%20and%20what%20does%20the%20clinical%20evidence%20actually%20show%3F" label="Ask the research agent about ARA-290" />
               </ul>
             </div>
 
@@ -224,9 +223,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

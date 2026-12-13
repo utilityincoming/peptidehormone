@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -207,10 +207,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-first-word" label="The first word — secretin, the other gut founder" />
                 <CrossLink href="/insights/the-signal-you-cant-turn-up" label="The signal you can't turn up — leptin and the set-point" />
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
-                <CrossLink
-                  href="/research?q=How%20does%20cholecystokinin%20signal%20satiety%20through%20the%20CCK-1%20receptor%20and%20the%20vagus%2C%20why%20did%20CCK-1%20agonists%20fail%20for%20obesity%2C%20and%20why%20does%20CCK-4%20induce%20panic%20through%20the%20CCK-2%20receptor%3F"
-                  label="Ask the research agent about CCK"
-                />
               </ul>
             </div>
 
@@ -222,9 +218,10 @@ export default function Article() {
               suggestion to use any compound. Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -318,7 +318,6 @@ export default function Article() {
                 <CrossLink href="/insights/one-receptor-a-whole-family" label="One receptor, a whole family — why selectivity is hard" />
                 <CrossLink href="/insights/the-complexity-ladder" label="Why you can't just buy a myostatin inhibitor" />
                 <CrossLink href="/hormones/follistatin" label="Follistatin reference (what ACE-083 was built from)" />
-                <CrossLink href="/research?q=What%20does%20apitegromab%27s%20phase%203%20SAPPHIRE%20trial%20show%20for%20motor%20function%20in%20spinal%20muscular%20atrophy%3F" label="Ask the research agent about apitegromab's SMA data" />
               </ul>
             </div>
 
@@ -329,9 +328,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

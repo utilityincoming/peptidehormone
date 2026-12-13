@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -198,10 +198,6 @@ export default function Article() {
                 <CrossLink href="/insights/a-mechanism-in-search-of-a-disease" label="A mechanism in search of a disease — elamipretide" />
                 <CrossLink href="/insights/the-body-keeps-time" label="The body keeps time — pulsatility and desensitization" />
                 <CrossLink href="/insights/four-ways-to-hear-a-hormone" label="Four ways to hear a hormone — the receptor classes" />
-                <CrossLink
-                  href="/research?q=What%20are%20the%20recurring%20mechanistic%20reasons%20that%20physiologically%20important%20hormones%20fail%20to%20become%20useful%20drugs%20%E2%80%94%20homeostatic%20compensation%2C%20receptor%20desensitization%2C%20deficiency-only%20efficacy%2C%20and%20indication%20mismatch%3F"
-                  label="Ask the research agent about druggability"
-                />
               </ul>
             </div>
 
@@ -212,9 +208,10 @@ export default function Article() {
               claim against those sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -246,7 +246,7 @@ export default function Article() {
                 So the discipline is not scepticism for its own sake; it is calibration. Say
                 which rung a claim sits on, plainly, and a reader can be genuinely excited about
                 the biology while staying honest about the benefit. The standard the whole
-                catalog runs on captures it in one line: downgrading a claim is free, but
+                catalog runs on captures it in one line: a lower grade needs no new source, but
                 upgrading it requires a source.
               </P>
             </Section>
@@ -268,7 +268,7 @@ export default function Article() {
                   ["Evidence comes in rungs", "Plausible mechanism → cell data → animal efficacy → human surrogate markers → controlled human outcome → independent replication. Each rung up is rarer and more predictive; confidence should track the highest real rung."],
                   ["The surrogate trap", "A marker can move while the outcome doesn't follow or worsens — CAST (arrhythmia suppression, more deaths); MK-677 (IGF-1 and lean mass up, strength flat). A moving marker is a promissory note."],
                   ["The cross-trial and replication traps", "You can't rank numbers across separate trials (amycretin), and a result no independent lab has reproduced is unaudited, not proven (epitalon). Enrolled is not reported."],
-                  ["Low rungs are real science — just label them", "Mechanism and animal data are where discovery lives; the error is selling them as proof. Grade the rung plainly: downgrade is free, upgrade needs a source."],
+                  ["Low rungs are real science — just label them", "Mechanism and animal data are where discovery lives; the error is selling them as proof. Grade the rung plainly: a higher grade needs a source."],
                 ]}
               />
             </Section>
@@ -289,7 +289,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-first-word" label="The first word — secretin’s debunked autism fad" />
                 <CrossLink href="/insights/a-mechanism-in-search-of-a-disease" label="A mechanism in search of a disease — elamipretide (SS-31)" />
                 <CrossLink href="/insights/why-good-hormones-make-bad-drugs" label="Why good hormones make bad drugs — the druggability failure modes" />
-                <CrossLink href="/research?q=How%20should%20I%20weigh%20mechanistic%2C%20animal%2C%20surrogate-marker%20and%20controlled-outcome%20evidence%20when%20judging%20whether%20a%20peptide%20actually%20works%3F" label="Ask the research agent to grade a claim" />
               </ul>
             </div>
 
@@ -299,9 +298,10 @@ export default function Article() {
               explain the standard; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -39,7 +39,7 @@ export function passEmailText({ code, researchUrl }: PassEmail): string {
     "",
     `Your access code: ${code}`,
     "",
-    `Open ${researchUrl}, ask a question, and when the free allowance runs out enter`,
+    `Open ${researchUrl}, ask a question, and when passes are active and you reach the daily limit enter`,
     "the code in the \"Have a code?\" box. The pass is stored on that device for a year.",
     "",
     "Educational reference only — not medical advice.",
@@ -57,7 +57,7 @@ export function passEmailHtml({ code, researchUrl }: PassEmail): string {
     <h1 style="font-size:22px;margin:0 0 16px">Thanks for buying a Research Pass</h1>
     <p style="font-size:15px;line-height:1.6;margin:0 0 20px;color:#c9c9d1">Your access code:</p>
     <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;letter-spacing:.06em;background:#15161c;border:1px solid #2a2b33;border-radius:10px;padding:14px 18px;margin:0 0 24px">${esc(code)}</p>
-    <p style="font-size:15px;line-height:1.6;margin:0 0 24px;color:#c9c9d1">Open the research agent, ask a question, and when the free allowance runs out enter the code in the &ldquo;Have a code?&rdquo; box. The pass is stored on that device for a year.</p>
+    <p style="font-size:15px;line-height:1.6;margin:0 0 24px;color:#c9c9d1">Open the research agent, ask a question, and when passes are active and you reach the daily limit enter the code in the &ldquo;Have a code?&rdquo; box. The pass is stored on that device for a year.</p>
     <p style="margin:0 0 32px"><a href="${esc(researchUrl)}" style="display:inline-block;background:#7c83ff;color:#0b0c10;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open the research agent</a></p>
     <p style="font-size:12px;line-height:1.6;color:#7d7e88;margin:0">Educational reference only &mdash; not medical advice.<br>PeptideHormone.com</p>
   </div>

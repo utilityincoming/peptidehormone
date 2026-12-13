@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -77,7 +77,7 @@ export default function Article() {
             <Section title="The peptide is the receipt, not the order">
               <P>
                 Search for MOTS-c and you will find it sold as a pre-workout — a vial
-                you inject to unlock an exercise you have not done yet. That framing has
+                promoted as a substitute for exercise. That framing has
                 the arrow pointing the wrong way. In the human data,{" "}
                 <Link href="/hormones/mots-c" className={LINK}>MOTS-c</Link> is something
                 the working muscle <Em>writes</Em>, not something it waits to receive.
@@ -291,7 +291,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-other-pedal" label="The IGF-1 accelerator on muscle" />
                 <CrossLink href="/insights/asking-the-cells-that-didnt-die" label="Asking the cells that didn’t die — humanin" />
                 <CrossLink href="/insights/a-mechanism-in-search-of-a-disease" label="A mechanism in search of a disease — elamipretide (SS-31)" />
-                <CrossLink href="/research?q=What%20does%20the%20human%20evidence%20show%20for%20MOTS-c%20as%20an%20exercise%20mimetic%2C%20and%20how%20does%20its%20timing%20around%20training%20work%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -303,9 +302,10 @@ export default function Article() {
               against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

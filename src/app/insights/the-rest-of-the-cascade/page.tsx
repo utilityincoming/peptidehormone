@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -264,7 +264,7 @@ export default function Article() {
               <Callout label="This molecule has overpromised before">
                 &ldquo;hCG makes you feel great&rdquo; has been sold before. The Simeons
                 protocol paired hCG injections with near-starvation and promised
-                effortless weight loss and a sense of wellbeing, and it sold for
+                weight loss without effort and a sense of wellbeing, and it sold for
                 decades. Put to controlled test, a{" "}
                 <a href={REF.lijesen} target="_blank" rel="noopener noreferrer" className={LINK}>
                   criteria-based meta-analysis
@@ -325,7 +325,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-pulse-is-the-message" label="The pulse is the message — how rhythm, not level, runs the axis" />
                 <CrossLink href="/insights/a-switch-not-a-supply" label="A switch, not a supply — the replace-versus-restore distinction, on repair biology" />
                 <CrossLink href="/insights/the-neuron-behind-the-hot-flash" label="The neuron behind the hot flash — KNDy and GnRH" />
-                <CrossLink href="/research?q=Is%20there%20any%20controlled%20human%20evidence%20that%20adding%20hCG%20to%20testosterone%20therapy%20improves%20mood%20or%20wellbeing%2C%20or%20is%20the%20reported%20benefit%20better%20explained%20by%20estradiol%20and%20expectancy%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -340,9 +339,10 @@ export default function Article() {
               Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

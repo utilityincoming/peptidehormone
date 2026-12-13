@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -246,7 +246,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-last-three-words" label="What KPV actually does, and how" />
                 <CrossLink href="/families/melanocortins" label="One family, five receptors, split jobs" />
                 <CrossLink href="/hormones/alpha-msh" label="The parent hormone" />
-                <CrossLink href="/research?q=Summarize%20the%20RECONNECT%20phase%203%20trials%20of%20bremelanotide%20for%20HSDD%20and%20any%20evidence%20on%20KPV%20and%20sexual%20function" label="Ask the research agent for primary sources" />
               </ul>
             </div>
 
@@ -257,9 +256,10 @@ export default function Article() {
               catalog.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

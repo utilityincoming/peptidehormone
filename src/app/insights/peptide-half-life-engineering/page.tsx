@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -176,8 +176,8 @@ export default function Article() {
                 and a receptor called FcRn reaches into those compartments, grabs albumin
                 and antibodies specifically, and carries them back out to the bloodstream
                 before they can be broken down. It is a salvage system, and it is the
-                reason albumin and IgG survive for around three weeks while a naked peptide
-                of the same journey lasts minutes.
+                reason albumin and IgG survive for around three weeks while an unmodified peptide
+                in circulation may last only minutes.
               </P>
               <SalvageLoop />
               <P>
@@ -240,7 +240,7 @@ export default function Article() {
 
             <Section title="What a week actually buys">
               <P>
-                Stretching a half-life is not simply a convenience upgrade. It changes the
+                Extending a half-life changes the
                 shape of the exposure curve, and with it the character of the drug. Short
                 half-lives mean tall peaks and deep troughs; a long one flattens the ride,
                 which for this class matters directly, since the peaks are where much of
@@ -280,7 +280,6 @@ export default function Article() {
                 <CrossLink href="/insights/getting-the-molecule-in" label="Why peptides need the needle: the delivery problem" />
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — the week-long analog" />
                 <CrossLink href="/hormones/maridebart-cafraglutide" label="Maridebart cafraglutide — the monthly scaffold" />
-                <CrossLink href="/research?q=What%20molecular%20strategies%20such%20as%20lipidation%2C%20albumin%20binding%2C%20and%20antibody%20scaffolds%20extend%20a%20peptide%27s%20half-life%20from%20minutes%20to%20days%3F" label="Ask the research agent about half-life design" />
               </ul>
             </div>
 
@@ -293,9 +292,10 @@ export default function Article() {
               <StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

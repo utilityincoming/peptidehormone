@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -236,10 +236,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-molecule-that-is-both-halves" label="The molecule that is both halves — the amylin drugs" />
                 <CrossLink href="/insights/insulins-forgotten-twin" label="Insulin's forgotten twin — what amylin does" />
                 <CrossLink href="/families/adipokines" label="The adipokines & energy-balance family" />
-                <CrossLink
-                  href="/research?q=What%20are%20the%20mechanisms%20of%20leptin%20resistance%20%E2%80%94%20saturable%20blood-brain-barrier%20transport%20and%20SOCS-3%20feedback%20%E2%80%94%20and%20how%20does%20amylin%20restore%20leptin%20sensitivity%3F"
-                  label="Ask the research agent about leptin resistance"
-                />
               </ul>
             </div>
 
@@ -252,9 +248,10 @@ export default function Article() {
               the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

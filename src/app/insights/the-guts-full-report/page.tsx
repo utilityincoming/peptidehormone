@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -342,7 +342,7 @@ export default function Article() {
                   ["The gut is an endocrine organ, and it sends a timed report", "CCK at the start of the meal, secretin for acid, GLP-1 and PYY from the distal L-cells for satiety and the ileal brake, motilin between meals. Appetite is answered by the whole sequence, not one signal."],
                   ["GLP-1 and PYY share a cell but not a receptor", "The L-cell co-secretes both; the drugs copied GLP-1 and left PYY, which suppresses appetite through the independent Y2 pathway. A second, stackable door into satiety."],
                   ["Surgery is the proof that the chorus, not the solo, drives appetite", "Gastric bypass raises the whole post-meal peptide profile several-fold, and blocking those hormones eases the effect. A single-agonist drug reproduces one line of what surgery performs in full."],
-                  ["The frontier is rebuilding the report, not perfecting one peptide", "GLP-1-plus-PYY 'medical bypass' pairs, tri-hormone GOP infusions, amylin stacks: each adds back a signal the gut sends for free. Well-founded in mechanism, not yet finished as medicine."],
+                  ["The frontier is rebuilding the report, not perfecting one peptide", "GLP-1-plus-PYY 'medical bypass' pairs, tri-hormone GOP infusions, amylin stacks: each adds back a signal the gut sends naturally. Well-founded in mechanism, not yet finished as medicine."],
                   ["A real satiety signal is not automatically a drug", "CCK's short life and tachyphylaxis, PYY's nausea, secretin's famous null trials in autism. The family is a catalog of why the gut's own report is hard to bottle, and why the controlled test is the only arbiter."],
                 ]}
               />
@@ -366,7 +366,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-first-word" label="The first word — secretin, the hormone that named the field" />
                 <CrossLink href="/insights/the-antibiotic-that-kept-time" label="The antibiotic that kept time — motilin, the between-meal signal" />
                 <CrossLink href="/insights/the-brake-and-the-alarm" label="The brake and the alarm — CCK, satiety and panic" />
-                <CrossLink href="/research?q=How%20do%20GLP-1%20and%20PYY%20co-secreted%20from%20intestinal%20L-cells%20work%20together%2C%20and%20what%20is%20the%20evidence%20for%20combination%20gut-hormone%20therapy%20mimicking%20bariatric%20surgery%3F" label="Ask the research agent about the gut-hormone chorus" />
               </ul>
             </div>
 
@@ -377,9 +376,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

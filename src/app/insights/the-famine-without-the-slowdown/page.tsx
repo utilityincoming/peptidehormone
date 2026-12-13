@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -294,7 +294,6 @@ export default function Article() {
                 <CrossLink href="/insights/glp-1-muscle-preservation" label="The lean-mass problem in people" />
                 <CrossLink href="/insights/bigger-not-stronger" label="Why size was never the finish line" />
                 <CrossLink href="/insights/two-ways-to-bottle-a-gland" label="Another longevity headline, audited" />
-                <CrossLink href="/research?q=Summarize%20the%202026%20Nature%20study%20on%20late-life%20semaglutide%20and%20lifespan%20in%20female%20mice%20and%20its%20calorie-restriction%20comparison" label="Ask the research agent for primary sources" />
               </ul>
             </div>
 
@@ -305,9 +304,10 @@ export default function Article() {
               results; verify any claim against the primary paper.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

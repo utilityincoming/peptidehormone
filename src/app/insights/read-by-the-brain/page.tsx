@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -252,7 +252,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-gip-paradox" label="The GIP paradox — why this receptor resists simple stories" />
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn't reported — how to read the headline" />
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
-                <CrossLink href="/research?q=What%20is%20the%20evidence%20that%20GIP%2FGLP-1%20agonists%20like%20brenipatide%20act%20on%20the%20brain%27s%20reward%20circuitry%20to%20treat%20addiction%20and%20depression%2C%20and%20how%20strong%20is%20it%3F" label="Ask the research agent about incretins and the brain" />
               </ul>
             </div>
 
@@ -263,9 +262,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

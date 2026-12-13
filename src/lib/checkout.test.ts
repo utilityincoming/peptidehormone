@@ -49,6 +49,9 @@ test("a purchase fails closed without storage and unlocks exactly once with KV",
   const redeem = () => POST(new NextRequest("https://example.org/api/pass", {
     method:"POST", body:JSON.stringify({code:mintCode("fixture", "cs_test")}),
   }));
+  process.env.BILLING_ENABLED = "false";
+  assert.equal((await redeem()).status, 409);
+  process.env.BILLING_ENABLED = "true";
   assert.equal((await redeem()).status, 503);
   process.env.KV_REST_API_URL = "https://kv.test";
   process.env.KV_REST_API_TOKEN = "test";

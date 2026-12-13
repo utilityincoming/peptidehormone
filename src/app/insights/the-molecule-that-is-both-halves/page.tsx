@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -216,7 +216,7 @@ export default function Article() {
                 fits a life.
               </P>
               <P>
-                But a single molecule fixes something a combination keeps free: the
+                But a single molecule fixes something a combination leaves adjustable: the
                 <Em> ratio</Em>. CagriSema can, in principle, dial cagrilintide and
                 semaglutide independently — more amylin for tolerability, more GLP-1 for
                 potency, tuned to the person or the trial. Amycretin welds the two
@@ -269,7 +269,6 @@ export default function Article() {
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
                 <CrossLink href="/insights/the-receptor-outlived-the-drug" label="The receptor outlived the drug — calcitonin and the amylin receptor" />
                 <CrossLink href="/insights/the-signal-you-cant-turn-up" label="The signal you can’t turn up — leptin resistance, mechanistically" />
-                <CrossLink href="/research?q=What%20does%20amycretin%27s%20early-phase%20evidence%20actually%20show%2C%20and%20how%20does%20a%20unimolecular%20GLP-1%20plus%20amylin%20agonist%20compare%20with%20the%20CagriSema%20combination%3F" label="Ask the research agent about amycretin" />
               </ul>
             </div>
 
@@ -280,9 +279,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

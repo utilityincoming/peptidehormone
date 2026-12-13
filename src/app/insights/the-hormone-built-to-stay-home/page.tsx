@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -221,10 +221,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-body-keeps-time" label="The body keeps time — why timing changes the message" />
                 <CrossLink href="/insights/the-receptor-outlived-the-drug" label="The receptor outlived the drug — calcitonin, the calcium counterpart" />
                 <CrossLink href="/families/calcium-bone" label="The calcium & bone family" />
-                <CrossLink
-                  href="/research?q=How%20does%20the%20PTHrP%E2%80%93Indian%20Hedgehog%20feedback%20loop%20pace%20the%20growth%20plate%2C%20and%20why%20does%20the%20same%20PTHrP%20cause%20humoral%20hypercalcemia%20of%20malignancy%20when%20tumors%20secrete%20it%3F"
-                  label="Ask the research agent about PTHrP"
-                />
               </ul>
             </div>
 
@@ -236,9 +232,10 @@ export default function Article() {
               any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { EditorCredit } from "@/components/EditorCredit";
+import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { sequenceFor } from "@/lib/sequences";
@@ -137,6 +139,7 @@ export default async function HormonePage({
               <div>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
                 <p>{h.lead}</p>
+                <EditorCredit />
               </div>
               {h.slug === "eloralintide" ? (
                 <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
@@ -607,26 +610,6 @@ export default async function HormonePage({
               </section>
             )}
 
-            <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
-              <h3 className="font-display text-base font-semibold">Ask the research agent</h3>
-              <p className="mt-2 text-sm leading-6 text-ink/55">
-                Grounded answers with citations from PubChem, UniProt,
-                ClinicalTrials.gov, and PubMed.
-              </p>
-              <ul className="mt-4 space-y-2">
-                {h.questions.map((q) => (
-                  <li key={q}>
-                    <Link
-                      href={`/research?q=${encodeURIComponent(q)}`}
-                      className="group flex items-start gap-2 text-sm leading-6 text-ink/75 transition-colors hover:text-accent"
-                    >
-                      <span className="mt-0.5 text-ink/30 transition-colors group-hover:text-accent" aria-hidden>→</span>
-                      <span>{q}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
             {related.length > 0 && family && (
               <div className="rounded-2xl border border-ink/10 p-6">
@@ -656,9 +639,12 @@ export default async function HormonePage({
             <EvidenceUpdates />
           </aside>
         </Container>
+        <Container className="border-t border-ink/10 pb-8">
+          <AskResearch source="profile" topic={h.name} question={`Which effects of ${h.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
+        </Container>
       </main>
 
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

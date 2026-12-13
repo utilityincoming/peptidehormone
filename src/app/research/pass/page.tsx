@@ -1,3 +1,4 @@
+import { billingEnabled } from "@/lib/billing";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/meta";
@@ -8,7 +9,7 @@ import CheckoutForm from "@/components/CheckoutForm";
 export const metadata: Metadata = pageMetadata({
   path: "/research/pass",
   title: "Research Pass",
-  description: "One year of unlimited access to the PeptideHormone research assistant — cited answers grounded in PubMed, ClinicalTrials.gov, UniProt and PubChem. Educational reference only.",
+  description: !billingEnabled() ? "The Research Pass is not yet on sale. The agent accepts a limited number of questions each day." : "A Research Pass covers one year of questions without a personal daily limit. Shared capacity and network protections apply.",
   robots: { index: false },
 });
 
@@ -26,10 +27,18 @@ export default function ResearchPassPage() {
           <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">
             Unlimited research questions
           </h1>
+          {!billingEnabled() ? (
+            <div className="mt-5 max-w-xl space-y-4 leading-7 text-secondary">
+              <p>The Research Pass is not yet on sale. It will cover one year of questions without a daily personal limit.</p>
+              <p>The agent is free during this test. You can ask up to five questions in 24 hours.</p>
+              <a className="inline-block text-accent underline underline-offset-4" href="/research">Ask the agent →</a>
+              <p className="text-sm">Already have a code? <a className="underline" href="/research/pass/success">Recover your code</a>.</p>
+            </div>
+          ) : <>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/65">
-            One year of unlimited access to the research assistant: cited answers grounded in
-            PubMed, ClinicalTrials.gov, UniProt and PubChem, with no daily limit. Educational
-            reference only, not medical advice. After payment, copy your single-use code from the confirmation page.
+            A Research Pass covers one year of questions without a personal daily limit.
+            Network limits and shared capacity still apply. Answers are for education only.
+            After payment, copy your single-use code from the confirmation page.
           </p>
           <p className="mt-4 text-sm">
             <a className="underline" href="/research/pass/success">Lost your code?</a> · <a className="underline" href="#terms">Terms and refunds</a>
@@ -42,9 +51,10 @@ export default function ResearchPassPage() {
             <p>This one-time payment provides educational software access for one year in the browser where you redeem the code. There is no automatic renewal or physical shipment. Clearing cookies removes browser access.</p>
             <p>For help with access or a refund request, contact <a className="underline" href="mailto:corrections@peptidehormone.com">corrections@peptidehormone.com</a> with your receipt. Leave out card details.</p>
           </section>
+          </>}
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={billingEnabled()} />
     </>
   );
 }

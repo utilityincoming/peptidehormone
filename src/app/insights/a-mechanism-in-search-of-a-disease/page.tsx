@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -231,10 +231,6 @@ export default function Article() {
                 <CrossLink href="/insights/asking-the-cells-that-didnt-die" label="Asking the cells that didn't die — humanin" />
                 <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism is not proof — the evidence ladder" />
                 <CrossLink href="/families/mitochondrial" label="The mitochondrial-biology family" />
-                <CrossLink
-                  href="/research?q=How%20does%20elamipretide%20(SS-31)%20stabilize%20cardiolipin%2C%20why%20did%20MMPOWER-3%20and%20ReCLAIM-2%20miss%20their%20primary%20endpoints%2C%20and%20how%20strong%20is%20the%20evidence%20in%20Barth%20syndrome%3F"
-                  label="Ask the research agent about elamipretide"
-                />
               </ul>
             </div>
 
@@ -246,9 +242,10 @@ export default function Article() {
               their primary endpoints. Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

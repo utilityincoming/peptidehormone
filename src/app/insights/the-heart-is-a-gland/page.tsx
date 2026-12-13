@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -86,7 +86,7 @@ export default function Article() {
                 For most of the history of physiology the heart had one job: move
                 blood. Then, in 1981, a deceptively simple experiment reassigned it. An
                 extract of atrial muscle, injected into rats, produced a rapid and
-                powerful flush of sodium and water from the kidney (
+                rapid loss of sodium and water from the kidney (
                 <a href={REF.debold} target="_blank" rel="noopener noreferrer" className={LINK}>
                   de&nbsp;Bold et&nbsp;al., 1981
                 </a>
@@ -286,7 +286,6 @@ export default function Article() {
                 <CrossLink href="/families/cardiovascular" label="The cardiovascular & natriuretic family" />
                 <CrossLink href="/insights/peptide-half-life-engineering" label="Half-life engineering — the other side of protecting a peptide" />
                 <CrossLink href="/insights/what-is-apelin" label="A stronger beat at a lower pressure — apelin and the heart" />
-                <CrossLink href="/research?q=How%20do%20the%20natriuretic%20peptides%20ANP%2C%20BNP%20and%20CNP%20differ%2C%20and%20why%20does%20neprilysin%20inhibition%20(sacubitril)%20work%20better%20than%20giving%20recombinant%20BNP%3F" label="Ask the research agent about the natriuretic peptides" />
               </ul>
             </div>
 
@@ -297,9 +296,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

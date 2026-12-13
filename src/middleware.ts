@@ -1,3 +1,4 @@
+import { billingEnabled } from "@/lib/billing";
 import { NextRequest, NextResponse } from "next/server";
 
 // Per-request script nonce so script-src can omit 'unsafe-inline'.
@@ -53,7 +54,7 @@ function csp(nonce: string, stripe: boolean): string {
 
 export function middleware(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
-  const stripe = request.nextUrl.pathname === "/research/pass";
+  const stripe = billingEnabled() && request.nextUrl.pathname === "/research/pass";
   const policy = csp(nonce, stripe);
   const requestHeaders = new Headers(request.headers);
   // Next stamps its own scripts from the nonce in this request header.

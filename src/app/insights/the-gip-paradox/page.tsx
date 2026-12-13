@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -190,7 +190,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-body-keeps-time" label="The body keeps time: receptor desensitization" />
                 <CrossLink href="/insights/not-two-drugs-in-one" label="Why tirzepatide isn’t two drugs in one — imbalanced and biased agonism" />
                 <CrossLink href="/insights/read-by-the-brain" label="Read by the brain — where the incretins act" />
-                <CrossLink href="/research?q=How%20can%20a%20GIP%20receptor%20agonist%20and%20a%20GIP%20receptor%20antagonist%20both%20produce%20weight%20loss%3F" label="Ask the research agent about the paradox" />
               </ul>
             </div>
 
@@ -202,9 +201,10 @@ export default function Article() {
               <StatusNote of={["maridebart-cafraglutide", "tirzepatide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

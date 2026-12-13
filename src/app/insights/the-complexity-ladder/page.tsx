@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -294,8 +294,7 @@ export default function Article() {
                 failings, and the asymmetry is in the available information, not the person holding it.
               </P>
               <P>
-                The commodity peptides are everywhere and easy to check, so trust there is nearly free
-                and largely settled. Trust and availability only become live variables as you climb the
+                The commodity peptides are everywhere and easy to check, so verification usually costs little. Trust and availability only become live variables as you climb the
                 complexity ladder into folded, expressed, assembled molecules — and at that altitude
                 the question stops being &ldquo;is this real&rdquo; and becomes &ldquo;has a real,
                 competitive, accountable supply chain formed around this yet.&rdquo; For the frontier
@@ -310,7 +309,7 @@ export default function Article() {
             <Callout label="The real insight">
               Reliability isn&rsquo;t a property a molecule has; it&rsquo;s what a market does to a
               molecule it can both make and check. Short peptides clear both bars cheaply, so trust
-              there is nearly free. Climb into folded biologics — where correctness lives in the fold
+              there costs little. Climb into folded biologics — where correctness lives in the fold
               and only a bioassay can confirm it — and both bars get expensive at once. That is where
               trust and availability finally start to mean something. <Em>Complexity, not fraud,</Em>{" "}
               is the axis.
@@ -325,7 +324,6 @@ export default function Article() {
                 <CrossLink href="/available" label="Research-use status of catalog peptides" />
                 <CrossLink href="/insights/glp-1-muscle-preservation" label="Muscle loss on GLP-1: keeping muscle while losing weight" />
                 <CrossLink href="/hormones/myostatin" label="Myostatin — the brake itself" />
-                <CrossLink href="/research?q=Why%20are%20small%2C%20well-characterized%20peptides%20easier%20to%20source%20reliably%20than%20large%20glycosylated%20proteins%3F" label="Ask the research agent about sourcing complexity" />
               </ul>
             </div>
 
@@ -374,9 +372,10 @@ export default function Article() {
               to obtain or use any compound.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

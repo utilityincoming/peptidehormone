@@ -8,7 +8,7 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return new ImageResponse(
     ogImage({
-      eyebrow: "Free tool · no sign-up",
+      eyebrow: "Research timeline",
       title: "Read a seller list as a set of clocks.",
       subtitle: "Same receptor or two, a measured half-life or a costume, reference ranges beside the evidence rung.",
       accent: "#865C27",

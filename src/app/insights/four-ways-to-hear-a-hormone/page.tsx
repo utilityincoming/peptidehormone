@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -245,7 +245,7 @@ export default function Article() {
               </P>
               <P>
                 So the four listeners are a map of the mechanism, not a verdict on the molecules.
-                That is exactly the right use of them, and a genuinely powerful one: the class
+                The receptor class
                 tells you how a hormone will move, how it will break, and whether it can be
                 drugged — the whole grammar of how the catalog signals — while leaving the
                 question of benefit where it belongs, with the trials. Bullish on the science;
@@ -275,7 +275,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-heart-is-a-gland" label="The heart is a gland — the guanylyl-cyclase natriuretic peptides" />
                 <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism is not proof — why a receptor is the bottom rung" />
                 <CrossLink href="/insights/why-good-hormones-make-bad-drugs" label="Why good hormones make bad drugs — the druggability failure modes" />
-                <CrossLink href="/research?q=Which%20receptor%20class%20does%20this%20peptide%20signal%20through%2C%20and%20what%20does%20that%20predict%20about%20its%20speed%20and%20druggability%3F" label="Ask the research agent about a receptor" />
               </ul>
             </div>
 
@@ -285,9 +284,10 @@ export default function Article() {
               mechanism; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

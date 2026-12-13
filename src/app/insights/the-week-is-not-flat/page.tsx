@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -235,10 +235,6 @@ export default function Article() {
                 <CrossLink href="/insights/peptide-half-life-engineering" label="How a peptide is made to last a week" />
                 <CrossLink href="/insights/insulins-forgotten-twin" label="Amylin, the signal being prolonged" />
                 <CrossLink href="/tools/half-life" label="Half-life calculator — the shape of a weekly clock" />
-                <CrossLink
-                  href="/research?q=What%20is%20the%20human%20half-life%20of%20cagrilintide%20and%20how%20did%20phase%202%20structure%20dose%20escalation%20and%20follow-up%3F"
-                  label="Ask the research agent about the clock"
-                />
               </ul>
             </div>
 
@@ -252,9 +248,10 @@ export default function Article() {
               <StatusNote of={["cagrilintide", "pramlintide", "semaglutide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

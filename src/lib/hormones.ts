@@ -671,7 +671,7 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
       "How can a receptor regulate a hormone by degrading rather than signalling it?",
     ],
     mw: 7471,
-    halfLife: "Short when free; extended in IGFBP/ALS ternary complexes",
+    halfLife: "Short when unbound; extended in IGFBP/ALS ternary complexes",
   },
   {
     slug: "mgf",
@@ -707,16 +707,16 @@ const BASE: Omit<Hormone, "card" | "lead">[] = [
     type: "analog",
     evidence: "Preclinical",
     parent: "igf-1",
-    summary: "IGF-1 re-engineered to slip past its binding proteins — free, unbuffered signal at the receptor.",
+    summary: "IGF-1 re-engineered to slip past its binding proteins — unbound, unbuffered signal at the receptor.",
     class: "83-aa IGF-1 analog (Arg³ substitution + 13-aa N-terminal extension)",
     source: "Synthetic analog of IGF-1",
     receptor: "IGF-1 receptor (IGF-1R), a receptor tyrosine kinase",
     receptorActions: { IGF1R: "agonist" },
     mechanism:
-      "Native IGF-1 travels almost entirely bound to IGF-binding proteins, which buffer its activity and clear it within minutes. LR3 carries two changes — arginine for glutamate at position 3, and a 13-residue N-terminal extension — that together cripple that binding. The analog stays free, delivers the same message to IGF-1R with far more of it reaching the receptor, and — in preclinical and cell-culture work — outlasts free native IGF-1.",
+      "Native IGF-1 travels almost entirely bound to IGF-binding proteins, which buffer its activity and clear it within minutes. LR3 carries two changes — arginine for glutamate at position 3, and a 13-residue N-terminal extension — that together cripple that binding. The analog stays unbound, delivers the same message to IGF-1R with far more of it reaching the receptor, and — in preclinical and cell-culture work — outlasts unbound native IGF-1.",
     facts: [
-      "Both modifications serve one goal — escape the IGFBPs. Free and unbuffered, LR3 is markedly more potent than native IGF-1, and is a standard cell-culture reagent for exactly that reason.",
-      "A widely repeated half-life claim is backwards: for native IGF-1, binding to IGFBP-3 and the acid-labile subunit is what extends circulating half-life (~12–16 h bound vs ~10–15 min free), so evading the IGFBPs should shorten persistence, not lengthen it. Any longer-lasting activity is attributed to protease resistance and in-vitro availability, and no human PK for LR3 has been published.",
+      "Both modifications serve one goal — escape the IGFBPs. Unbound and unbuffered, LR3 is markedly more potent than native IGF-1, and is a standard cell-culture reagent for exactly that reason.",
+      "A widely repeated half-life claim is backwards: for native IGF-1, binding to IGFBP-3 and the acid-labile subunit is what extends circulating half-life (~12–16 h bound vs ~10–15 min unbound), so evading the IGFBPs should shorten persistence, not lengthen it. Any longer-lasting activity is attributed to protease resistance and in-vitro availability, and no human PK for LR3 has been published.",
       "The unbuffered, systemic exposure is the point and the problem: sustained IGF-1R activation is mitogenic, the core safety concern that keeps it research-only.",
       "des(1-3)IGF-1, which instead deletes the first three residues, is the sister analog built on the same idea of dodging the binding proteins.",
     ],
@@ -2252,7 +2252,7 @@ const PROPS: Record<string, Pick<Hormone, "mw" | "mwApprox" | "halfLife" | "half
   amylin: { mw: 3903.3, halfLife: "~13 min (native)", halfLifeMin: 13 },
   insulin: { mw: 5807.6, halfLife: "~4–6 min", halfLifeMin: 5 },
   "growth-hormone": { mw: 22124, mwApprox: true, halfLife: "~10–20 min", halfLifeMin: 15 },
-  "igf-1": { mw: 7649, halfLife: "~12–16 h bound to IGFBPs (~10 min free)", halfLifeMin: 720 },
+  "igf-1": { mw: 7649, halfLife: "~12–16 h bound to IGFBPs (~10 min unbound)", halfLifeMin: 720 },
   ghrh: { mw: 5039.6, halfLife: "~7–50 min", halfLifeMin: 10 },
   ghrelin: { mw: 3370.9, halfLife: "~30 min (acyl-ghrelin)", halfLifeMin: 30 },
   somatostatin: { mw: 1637.9, halfLife: "~1–3 min (very short)", halfLifeMin: 2 },
@@ -2330,7 +2330,7 @@ const THREADS: Record<string, string> = {
   mgf:
     "The same growth message the muscle already knows, re-spliced on the spot when the fibre is worked — a local dialect the tissue writes for itself, and one the field is still learning to read.",
   "igf-1-lr3":
-    "Native IGF-1 spends its life held; this is the version engineered to travel free. A signal's reach is set as much by what carries it as by what it says.",
+    "Native IGF-1 spends its life held; this is the version engineered to travel unbound. A signal's reach is set as much by what carries it as by what it says.",
   ghrh:
     "One rung up the axis — the signal that asks for a signal, and the point at which the pituitary reveals itself as a relay rather than a source.",
   ghrelin:

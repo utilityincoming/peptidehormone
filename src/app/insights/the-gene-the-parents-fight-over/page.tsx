@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -238,7 +238,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-other-pedal" label="The other pedal — the IGF-1 accelerator" />
                 <CrossLink href="/insights/igf-1-lr3" label="The half-life, backwards — IGF-1 LR3" />
                 <CrossLink href="/families/growth-repair" label="The growth & repair family" />
-                <CrossLink href="/research?q=Why%20is%20IGF-2%20genomically%20imprinted%2C%20how%20does%20the%20parental%20tug-of-war%20theory%20explain%20it%2C%20and%20how%20does%20the%20IGF-2%2FM6P%20receptor%20regulate%20it%20by%20degradation%3F" label="Ask the research agent about IGF-2 imprinting" />
               </ul>
             </div>
 
@@ -249,9 +248,10 @@ export default function Article() {
               the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

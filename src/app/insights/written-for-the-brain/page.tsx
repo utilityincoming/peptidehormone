@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -226,7 +226,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-last-three-words" label="The last three words — KPV, a fragment kept for one clause" />
                 <CrossLink href="/insights/the-touch-deficit" label="The touch deficit — a neuropeptide and its replication problem" />
                 <CrossLink href="/families/neuropeptides" label="The neuropeptides family" />
-                <CrossLink href="/research?q=What%20does%20the%20independent%20evidence%20actually%20show%20for%20semax%20and%20selank%2C%20and%20why%20are%20they%20registered%20in%20Russia%20but%20not%20the%20US%20or%20Europe%3F" label="Ask the research agent about semax and selank" />
               </ul>
             </div>
 
@@ -237,9 +236,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

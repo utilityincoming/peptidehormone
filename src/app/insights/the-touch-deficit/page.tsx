@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -110,7 +110,7 @@ export default function Article() {
                 </a>
                 ). Within a decade the &ldquo;love hormone&rdquo; was everywhere —
                 sprays for couples, add-ons for intimacy, a whole industry built on a
-                nine-residue molecule. The marketing was effortless because the animal
+                nine-residue molecule. The marketing was easy because the animal
                 biology behind it is genuinely profound: oxytocin released in the brain
                 is central to pair-bond formation in socially monogamous mammals (
                 <a href={REF.pairbond} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -426,7 +426,6 @@ export default function Article() {
                 <CrossLink href="/families/neuropeptides" label="The neuropeptide family" />
                 <CrossLink href="/families/melanocortins" label="The melanocortin family (drive half of the circuit)" />
                 <CrossLink href="/insights/two-residues-apart" label="Two residues apart — oxytocin and vasopressin" />
-                <CrossLink href="/research?q=What%20evidence%20supports%20behavioral%20oxytocin%20release%20(touch%2C%20hugs)%20for%20couples%2C%20and%20how%20does%20bremelanotide%20compare%20for%20desire%3F" label="Ask the research agent for current evidence" />
               </ul>
             </div>
 
@@ -437,9 +436,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

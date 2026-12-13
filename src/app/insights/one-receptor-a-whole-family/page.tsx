@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -144,7 +144,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["Hit one ligand - precise, but leaky", "An antibody against myostatin alone is the cleanest intervention, with the least collateral. But activin A and GDF-11 still signal through the open receptor, so a single-ligand block leaves part of the brake engaged."],
-                  ["Hit the receptor - powerful, but broad", "Bimagrumab blocks the type II receptor itself, shutting the whole committee out together - which is why it produces the strongest hypertrophy and can build muscle even on its own (Lach-Trifilieff et al.). The cost is reach: activin does real jobs elsewhere, and the receptor cannot tell muscle's business from the body's."],
+                  ["Receptor blockade affects several ligands", "Bimagrumab blocks the type II receptor itself, shutting the whole committee out together - which is why it produces the strongest hypertrophy and can build muscle even on its own (Lach-Trifilieff et al.). The cost is reach: activin does real jobs elsewhere, and the receptor cannot tell muscle's business from the body's."],
                   ["Layer the ligands - tune the net", "Between the two extremes, pairing a myostatin blocker with an activin blocker widens the net one ligand at a time - trading a little selectivity for more effect without going all the way to the receptor."],
                 ]}
               />
@@ -172,7 +172,6 @@ export default function Article() {
                 <CrossLink href="/families/muscle-tgfb" label="The muscle & TGF-β family" />
                 <CrossLink href="/insights/four-ways-to-hear-a-hormone" label="Four ways to hear a hormone — the receptor classes" />
                 <CrossLink href="/insights/bigger-not-stronger" label="Bigger, but not stronger — the myostatin endpoint" />
-                <CrossLink href="/research?q=Which%20ligands%20signal%20through%20the%20activin%20type%20II%20receptors%2C%20and%20how%20does%20GDF-11%20differ%20from%20myostatin%3F" label="Ask the research agent about the receptor" />
               </ul>
             </div>
 
@@ -183,9 +182,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

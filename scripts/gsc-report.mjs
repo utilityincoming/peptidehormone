@@ -195,10 +195,27 @@ async function main() {
     )
   }
 
-  console.log(`\nGSC query report for ${SITE_URL} (last ${DAYS} days)\n`)
+  if (!flags["experiment-start"]) console.log(`\nGSC query report for ${SITE_URL} (last ${DAYS} days)\n`)
 
   const { token, clientEmail } = await getAccessToken(KEY_FILE)
   console.log(`✓ Authenticated as ${clientEmail}`)
+
+  if (flags["experiment-start"]) {
+    const date = flags["experiment-start"]
+    const epoch = Date.parse(date + "T00:00:00Z")
+    if (!Number.isFinite(epoch) || ymd(new Date(epoch)) !== date) fail("Use --experiment-start=YYYY-MM-DD")
+    const day = offset => ymd(new Date(epoch + offset * 86400000))
+    const adjacent = /\b(agent|chatbot|assistant|ask|research tool|research ai|peptide ai|ai peptide|peptide research|peptide database)\b/i
+    for (const [name, from, to] of [["baseline",-28,-1],["experiment",0,27]]) {
+      if (day(from) > ymd(new Date())) continue
+      const end = day(to) < ymd(new Date()) ? day(to) : ymd(new Date())
+      const rows = await fetchQueries(token, day(from), end)
+      const matched = rows.filter(r => adjacent.test(r.keys[0]))
+      const totals = matched.reduce((a,r) => ({ clicks:a.clicks+r.clicks, impressions:a.impressions+r.impressions }), {clicks:0,impressions:0})
+      console.log(JSON.stringify({name, from:day(from), to:end, partial:end !== day(to), queries:matched.length, ...totals}))
+    }
+    return
+  }
 
   const end = new Date()
   const start = new Date(end.getTime() - DAYS * 86400_000)

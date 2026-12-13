@@ -30,10 +30,10 @@ export default async function Answer({params}: {params: Promise<{id:string}>}) {
                 ? <a href={href} rel="nofollow noreferrer">{children}</a> : <>{children}</>,
             }}>{answer}</ReactMarkdown>
           </div>
-          <a className="mt-8 inline-block text-accent underline" href="/research">Ask the Research agent →</a>
+          <a className="mt-8 inline-block text-accent underline" href="/research">Ask the agent →</a>
         </article>
       </Container>
     </main>
-    <SiteFooter />
+    <SiteFooter agent={false} />
   </>;
 }

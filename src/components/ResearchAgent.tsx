@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from
 import Link from "next/link";
 import { ShareAnswer } from "./ShareAnswer";
 import { responseLines } from "@/lib/response-lines";
+import { measure } from "@/lib/experiment";
 import { track } from "@vercel/analytics";
 import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -28,6 +29,11 @@ interface Msg {
 
 /** What /api/pass reports: whether metering is on, and where this reader stands. */
 interface PassStatus {
+  token?: string;
+  billing?: boolean;
+  busy?: boolean;
+  readyAt?: number;
+  cooldown?: number;
   enabled: boolean;
   pass: boolean;
   remaining: number | null;
@@ -54,8 +60,22 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   const scrollRef = useRef<HTMLDivElement>(null);
   const sentInitial = useRef(false);
 
-  // Research Pass status — drives the allowance line and the upgrade panel.
-  // A failed fetch leaves it null and the UI degrades to the unmetered look.
+  const trap = useRef<HTMLInputElement>(null);
+  const [seconds, setSeconds] = useState(0);
+  const [queued, setQueued] = useState(0);
+  const startedAt = useRef(0);
+
+  function countdown(value = 0) {
+    startedAt.current = Date.now() + value * 1000;
+    setSeconds(value);
+  }
+  useEffect(() => {
+    if (!seconds) return;
+    const timer = setInterval(() => setSeconds(Math.max(0, Math.ceil((startedAt.current - Date.now()) / 1000))), 250);
+    return () => clearInterval(timer);
+  }, [seconds]);
+
+  // Refresh the signed session and any pending reservation on page load.
   useEffect(() => {
     let cancelled = false;
     fetch("/api/pass")
@@ -63,6 +83,8 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
       .then((s: PassStatus | null) => {
         if (!cancelled && s) {
           setStatus(current => current ?? s);
+          countdown(s.cooldown);
+          setQueued(s.readyAt || 0);
           if (s.enabled && !s.pass && s.remaining === 0) setExhausted(true);
         }
       })
@@ -107,18 +129,22 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
   }, [ready, loading, messages, partial]);
 
   useEffect(() => {
-    const draft = searchParams.get("draft");
+    const draft = searchParams.get("draft") || searchParams.get("q");
     if (ready && draft && !sentInitial.current) {
       sentInitial.current = true;
-      setInput(draft.slice(0, 1000));
-      return;
+      setInput(draft.slice(0, 500));
     }
-    const q = searchParams.get("q");
-    if (!ready || !q || sentInitial.current) return;
-    sentInitial.current = true;
-    if (!messages.some(m => m.role === "user" && m.content === q)) void send(q);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, searchParams]);
+
+  // The browser resumes a reserved turn, even after a reload. No open
+  // connection, repeated model calls or daily polling while it waits.
+  useEffect(() => {
+    if (!queued || !ready || offline || loading || seconds) return;
+    const delay = Math.min(2147483000, Math.max(0, queued - Date.now() + 1000));
+    const timer = setTimeout(() => void send("", true), delay);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queued, ready, offline, loading, seconds]);
 
   const waiting = loading && !partial;
   useEffect(() => {
@@ -141,20 +167,22 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
     });
   }, [messages, loading, status?.remaining]);
 
-  async function send(text: string) {
+  async function send(text: string, resume = false) {
     const trimmed = text.trim();
-    if (!trimmed || active.current || exhausted) return;
+    if (active.current || seconds || (!resume && (!trimmed || exhausted || queued || status?.remaining === 0))) return;
     if (!navigator.onLine) { setInput(trimmed); setOffline(true); return; }
     const controller = new AbortController();
     active.current = controller;
     fragment.current = "";
     setElapsed(0);
     setRateLimited(false);
-    track("agent_question_submitted");
+    if (!resume) track("agent_question_submitted");
+    if (status?.token) countdown(20);
+    if (resume) setQueued(0);
     setError(null);
     setInput("");
 
-    const next: Msg[] = [...messages, { role: "user", content: trimmed }];
+    const next: Msg[] = resume ? messages : [...messages, { role: "user", content: trimmed }];
     setMessages(next);
     setLoading(true);
 
@@ -163,7 +191,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/x-ndjson, application/json" },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ token: status?.token, website: trap.current?.value ?? "", resume, messages: next.slice(-40).map(({ role, content }) => ({ role, content })) }),
       });
       let data;
       if (res.ok && res.body && res.headers.get("content-type")?.includes("application/x-ndjson")) {
@@ -182,13 +210,23 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
         data = await res.json();
       }
       controller.signal.throwIfAborted();
-      if (res.status === 402) {
+      if (data.quota) {
+        setStatus(s => s ? { ...s, ...data.quota } : s);
+        if (data.quota.readyAt) setQueued(data.quota.readyAt);
+        if (data.quota.cooldown && !res.ok) countdown(data.quota.cooldown);
+      }
+      if (res.ok && !resume && status?.billing === false) measure("ask");
+      if (res.status === 202) {
+        setMessages(messages);
+        return;
+      }
+      if (res.status === 402 || data.code === "quota_exhausted") {
         // Out of free questions — drop the unsent turn and show the panel.
         setMessages(messages);
         setInput(trimmed);
         setExhausted(true);
         setStatus(s => ({
-          enabled: true, pass: false, remaining: 0,
+          ...s, enabled: true, pass: false, remaining: 0,
           limit: data.quota?.limit ?? s?.limit ?? null,
           checkoutUrl: data.checkoutUrl ?? s?.checkoutUrl ?? null,
         }));
@@ -196,19 +234,19 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
         setMessages(messages);
         setInput(trimmed);
         setRateLimited(res.status === 429);
-        setError(res.status === 429 ? "Too many questions at once. Wait a moment, then send this question again." : data?.error ?? "The answer could not be loaded. Try sending your question again.");
+        setError(res.status === 429 && !data?.error ? "Too many questions at once. Wait a moment, then send this question again." : data?.error ?? "The answer could not be loaded. Try sending your question again.");
       } else {
         if (typeof data.content !== "string" || !data.content.trim()) throw new Error("Incomplete answer");
         const state: AnswerState = data.grounding === "failed" ? "citation-failed"
           : data.grounding === "empty" || data.grounding === "unsearched" ? "no-grounding"
           : !data.citesRecord || data.citations?.some((c: Citation) => !c.resolved) ? "citation-failed" : "complete";
-        setMessages([...next, {
+        track("agent_answer_received");
+        const history: Msg[] = resume && data.question ? [...next, { role: "user", content: data.question }] : next;
+        setMessages([...history, {
           role: "assistant", content: data.content, proof: data.proof, state, searches: data.searches,
           citations: data.citations, weakest: data.weakest,
         }]);
-        if (data.quota && typeof data.quota.remaining === "number") {
-          setStatus((s) => (s ? { ...s, remaining: data.quota.remaining } : s));
-        }
+
       }
     } catch {
       if (active.current !== controller) return;
@@ -298,6 +336,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
+                    disabled={Boolean(seconds || queued || exhausted || status?.remaining === 0)}
                     onClick={() => send(s)}
                     className="rounded-xl border border-ink/10 bg-panel/40 p-4 text-left text-sm leading-6 text-ink/75 transition-colors hover:border-accent/50 hover:text-ink"
                   >
@@ -305,7 +344,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                   </button>
                 ))}
               </div>
-              <p className="mt-8 text-xs leading-5 text-ink/40">
+              <p className="mt-8 text-xs leading-5 text-secondary">
                 Educational reference only — not medical advice. The agent can be
                 wrong; verify against the cited sources.{" "}
                 <Link href="/insights/mechanism-is-not-proof#what-did-the-experiment-measure" className="text-accent underline">See what each experiment measured</Link>
@@ -356,7 +395,7 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           )}
           {offline && <p role="status">You’re offline. Reconnect to send your question.</p>}
           {error && <p role="alert" className="mt-3 rounded-xl border border-accent-rose p-4 text-sm text-accent-rose">{error}</p>}
-          {status && (exhausted || (metered && status.remaining === 0)) && (
+          {!queued && status && (exhausted || (metered && status.remaining === 0)) && (
             <PassPanel status={status} onRedeemed={onRedeemed} className="mt-8" />
           )}
         </div>
@@ -374,7 +413,9 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           }}
           className="mx-auto flex w-full max-w-3xl items-end gap-3 px-6 py-4"
         >
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden ref={trap} />
           <textarea
+            maxLength={500}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
@@ -391,20 +432,25 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
           />
           {loading ? <button type="button" onClick={() => active.current?.abort()} className="min-h-11 rounded-xl border border-ink/30 px-4">Stop</button> : <button
             type="submit"
-            disabled={offline || !input.trim() || exhausted}
+            disabled={offline || !input.trim() || Boolean(seconds || queued || exhausted || status?.remaining === 0)}
             className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 hover:brightness-110 font-medium text-surface-deep transition-opacity disabled:opacity-40"
           >
-            Ask
+            {seconds ? `Ask (${seconds}s)` : "Ask"}
           </button>}
         </form>
-        {metered && status && typeof status.remaining === "number" && (
-          <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-ink/40">
-            {status.remaining} of {status.limit} free questions left today
+        {queued > 0 ? (
+          <p role="status" className="mx-auto max-w-3xl px-6 pb-3 text-sm text-secondary">
+            Your question is queued for {new Date(queued).toISOString().slice(0, 10)} UTC. Keep this tab open or return in this browser that day. The encrypted question and context expire at the end of that day.
+          </p>
+        ) : status?.busy && <p role="status" className="mx-auto max-w-3xl px-6 pb-2 text-sm text-secondary">The agent is busy, expect a short wait.</p>}
+        {!queued && metered && status && typeof status.remaining === "number" && status.remaining > 0 && (
+          <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-secondary">
+            You have {status.remaining} {status.remaining === 1 ? "question" : "questions"} today.
           </p>
         )}
         {status?.enabled && status.pass && (
-          <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-ink/40">
-            Research Pass active — no daily limit.
+          <p className="mx-auto w-full max-w-3xl px-6 pb-3 text-xs leading-5 text-secondary">
+            Research Pass active.
           </p>
         )}
       </div>
@@ -465,14 +511,17 @@ function PassPanel({
     }
   }
 
+  if (!status.billing && !status.checkoutUrl) {
+    return <p role="status" className={className}>That&apos;s your {status.limit} for today. Back tomorrow.</p>;
+  }
   return (
     <div className={`rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 ${className}`}>
       <p className="text-xs font-medium uppercase tracking-wide text-accent/80">Research Pass</p>
       <h2 className="mt-2 font-display text-xl font-semibold text-ink">
-        You&rsquo;ve used today&rsquo;s {status.limit} free questions
+        That&apos;s your {status.limit} for today. Back tomorrow.
       </h2>
       <p className="mt-3 max-w-xl text-sm leading-6 text-ink/65">
-        Free questions reset at midnight UTC. A one-time payment gives this browser one year of unlimited questions with citations and evidence tiers.
+        One payment covers a year of questions without a daily personal limit.
       </p>
       <p className="mt-2 min-h-6 font-semibold">{price && `${price} for one year`}</p>
       <details className="mt-2 text-sm leading-6">
@@ -485,7 +534,7 @@ function PassPanel({
             href={status.checkoutUrl}
             className="inline-flex h-11 items-center justify-center rounded-xl bg-accent px-5 font-medium text-surface-deep"
           >
-            Get a Research Pass
+            Research Pass
           </a>
         )}
         <form data-pass-code aria-busy={busy} onSubmit={redeem} className="flex min-w-0 flex-1 items-center gap-2">
@@ -503,7 +552,7 @@ function PassPanel({
             disabled={busy || !code.trim()}
             className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border border-accent/50 px-4 text-sm font-medium text-accent transition-opacity disabled:opacity-40"
           >
-            {busy ? "Checking code…" : "Unlock"}
+            {busy ? "Checking code…" : "Redeem code"}
           </button>
         </form>
       </div>

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -136,7 +136,7 @@ export default function Article() {
             <Section title="Supplying it from outside">
               <P>
                 If the accelerator is IGF-1, the obvious move is to add more of it. The problem
-                is that native IGF-1 is almost never free: it circulates{" "}
+                is that native IGF-1 is almost never unbound: it circulates{" "}
                 <a href={REF.igfbp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   bound to IGF-binding proteins
                 </a>{" "}
@@ -146,7 +146,7 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["IGF-1 LR3 — the escape artist", "Long R3 IGF-1 adds two changes to the sequence — an arginine swap at position 3 and a 13-residue N-terminal extension — that between them cripple binding-protein capture. It stays free, hits the receptor far more fully, and outlasts free native IGF-1 in the dish, which is exactly why it is a standard cell-culture reagent — though, as its own deep-dive explains, staying free is not what lengthens its half-life."],
+                  ["IGF-1 LR3 — the escape artist", "Long R3 IGF-1 adds two changes to the sequence — an arginine swap at position 3 and a 13-residue N-terminal extension — that between them cripple binding-protein capture. It stays unbound, hits the receptor far more fully, and outlasts unbound native IGF-1 in the dish, which is exactly why it is a standard cell-culture reagent — though, as its own deep-dive explains, staying unbound is not what lengthens its half-life."],
                   ["des(1-3)IGF-1 — the same idea, subtracted", "Its sister analog reaches the same end by deletion, dropping the first three residues so the binding proteins lose their grip. Two routes, one goal: an IGF-1 the buffer can't hold."],
                   ["MGF / PEG-MGF — the local pulse, bottled", "The synthetic MGF sold for research is the E-domain peptide itself. Native it lasts only minutes, so a pegylated form is offered to stretch it — an attempt to supply the mechano-pulse a muscle would otherwise have to earn under load."],
                 ]}
@@ -203,7 +203,6 @@ export default function Article() {
                 <CrossLink href="/insights/igf-1-lr3" label="The half-life, backwards — the IGF-1 LR3 reference" />
                 <CrossLink href="/insights/glp-1-muscle-preservation" label="The other pedal: releasing the brake" />
                 <CrossLink href="/insights/two-ways-to-ask-for-growth" label="Two ways to ask for growth — GH versus IGF-1" />
-                <CrossLink href="/research?q=What%20does%20the%20human%20evidence%20show%20for%20IGF-1%20analogs%20like%20LR3%20or%20MGF%20building%20skeletal%20muscle%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -214,9 +213,10 @@ export default function Article() {
               the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

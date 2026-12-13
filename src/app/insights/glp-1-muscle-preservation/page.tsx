@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -245,7 +245,6 @@ export default function Article() {
                 <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism is not proof - why lean mass on a scan is a surrogate" />
                 <CrossLink href="/families/muscle-tgfb" label="The muscle & TGF-β family" />
                 <CrossLink href="/insights/the-famine-without-the-slowdown" label="The famine without the slowdown — semaglutide and ageing" />
-                <CrossLink href="/research?q=What%20does%20the%20clinical%20trial%20evidence%20show%20for%20myostatin%20inhibitors%20preserving%20lean%20mass%20during%20GLP-1%20weight%20loss%3F" label="Ask the research agent for current trials" />
               </ul>
             </div>
 
@@ -256,9 +255,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

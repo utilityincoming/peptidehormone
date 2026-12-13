@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -387,7 +387,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-hormone-we-tried-to-block" label="The hormone we tried to block — glucagon's century" />
                 <CrossLink href="/insights/early-adopters-catalog" label="Early adopters — the gray market ahead of the evidence" />
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
-                <CrossLink href="/research?q=Does%20retatrutide%20cause%20more%20weight%20loss%20than%20tirzepatide%20in%20head-to-head%20trials%3F" label="Ask the research agent about the ceiling race" />
               </ul>
             </div>
 
@@ -401,9 +400,10 @@ export default function Article() {
               <StatusNote of={["retatrutide"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

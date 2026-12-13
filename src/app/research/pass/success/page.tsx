@@ -20,6 +20,6 @@ export default function Success() {
         </div>
       </Container>
     </main>
-    <SiteFooter />
+    <SiteFooter agent={false} />
   </>;
 }

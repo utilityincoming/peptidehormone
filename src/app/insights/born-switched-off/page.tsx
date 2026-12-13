@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -57,7 +57,7 @@ export default function Article() {
                 body&rsquo;s governor on skeletal muscle - the signal that holds growth
                 below its genetic ceiling. Knock it out and the ceiling lifts: the
                 famously muscular whippets, cattle, and the rare children born without
-                working myostatin all tell the same story. A signal that powerful is
+                working myostatin all tell the same story. A signal that strong is
                 dangerous to leave lying around switched on. So the body does something
                 telling with it.
               </P>
@@ -121,7 +121,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["Catch it latent - apitegromab", "Scholar Rock's antibody (SRK-015) binds the pro and latent forms and blocks that second, arming cut - so myostatin never gets released in the first place. Because only myostatin is stored this way, going after the latent form is the most selective move available."],
-                  ["Trap it once free - follistatin", "The body's own antagonist waits at the next altitude down, binding the mature ligand after release and neutralizing it. Raising follistatin is the endogenous way to mop up whatever does get armed."],
+                  ["Trap it after release - follistatin", "The body's own antagonist waits at the next altitude down, binding the mature ligand after release and neutralizing it. Raising follistatin is the endogenous way to mop up whatever does get armed."],
                   ["Block the dock - bimagrumab", "At the bottom of the pathway sits the receptor itself; an antibody there shuts out myostatin and its relatives together. Broadest effect, lowest selectivity."],
                 ]}
               />
@@ -149,7 +149,7 @@ export default function Article() {
                 itself stored latent, wrapped by its prodomain and tethered in the tissue
                 until a local signal frees it. Storing the finished molecule inert, then
                 arming it on the spot with a proteolytic cut, lets the body pre-position a
-                powerful signal and spend the energy of making it long before it needs the
+                strong signal and spend the energy of making it long before it needs the
                 effect (
                 <a href={REF.jci} target="_blank" rel="noopener noreferrer" className={LINK}>
                   myostatin pathway review, JCI
@@ -177,7 +177,6 @@ export default function Article() {
                 <CrossLink href="/hormones/myostatin" label="Myostatin reference" />
                 <CrossLink href="/hormones/follistatin" label="Follistatin - the endogenous trap" />
                 <CrossLink href="/insights/the-complexity-ladder" label="Why you can't just buy a myostatin inhibitor" />
-                <CrossLink href="/research?q=How%20is%20latent%20myostatin%20activated%20by%20furin%20and%20BMP-1%2Ftolloid%20proteases%3F" label="Ask the research agent about activation" />
               </ul>
             </div>
 
@@ -187,9 +186,10 @@ export default function Article() {
               the science; verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }
@@ -204,7 +204,7 @@ function ActivationDiagram() {
   const states = [
     { title: "Pro-myostatin", sub: "made, folded shut", color: "var(--accent-purple)" },
     { title: "Latent complex", sub: "prodomain still shields it", color: "var(--accent-blue)" },
-    { title: "Active myostatin", sub: "free to signal", color: "var(--accent-teal)" },
+    { title: "Active myostatin", sub: "able to signal", color: "var(--accent-teal)" },
     { title: "ActRIIB", sub: "the receptor", color: "var(--accent-rose)" },
   ];
   const gates = [

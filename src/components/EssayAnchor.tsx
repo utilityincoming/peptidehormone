@@ -1,3 +1,4 @@
+import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { getHormone } from "@/lib/hormones";
 import type { Insight } from "@/lib/insights";
@@ -15,8 +16,15 @@ export function EssayAnchor({ post }: { post: Insight }) {
       <span>{subject ? subject.name : family?.name ?? "Peptide science"}</span>
       {subject && <SequenceAnchor hormone={subject} />}
     </div>
+    <EditorCredit />
+    </>
+  );
+}
+
+export function EssayClose({ post }: { post: Insight }) {
+  const subject = post.hormones?.[0] && getHormone(post.hormones[0]);
+  return (
     <AskResearch source="essay" topic={subject ? subject.name : post.title}
       question={`Which human studies support the claims in “${post.title}” about ${subject ? subject.name : post.summary} and what remains uncertain? Cite the sources.`} />
-    </>
   );
 }

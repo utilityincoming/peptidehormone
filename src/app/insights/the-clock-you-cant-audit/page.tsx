@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -224,7 +224,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-ways-to-bottle-a-gland" label="Two ways to bottle a gland — thymalin vs thymosin α1" />
                 <CrossLink href="/families/repair" label="The repair & regenerative family" />
                 <CrossLink href="/methodology" label="How this site grades evidence" />
-                <CrossLink href="/research?q=What%20is%20actually%20established%20about%20epitalon%27s%20telomerase%20and%20longevity%20claims%2C%20and%20how%20much%20of%20the%20evidence%20is%20independently%20replicated%3F" label="Ask the research agent about epitalon's evidence" />
               </ul>
             </div>
 
@@ -235,9 +234,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

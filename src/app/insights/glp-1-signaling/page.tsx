@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -229,7 +229,6 @@ export default function Article() {
                 <CrossLink href="/tools/half-life?t12=1.5&unit=min" label="Model GLP-1's half-life & dosing" />
                 <CrossLink href="/insights/mechanism-is-not-proof" label="Mechanism is not proof — how to grade a GLP-1 claim by its evidence rung" />
                 <CrossLink href="/insights/glp-1-in-a-pill" label="Oral GLP-1: two routes from the needle to the pill" />
-                <CrossLink href="/research?q=What%20does%20the%20clinical%20trial%20evidence%20show%20for%20GLP-1%2FGIP%20co-agonism%3F" label="Ask the research agent for current trials" />
               </ul>
             </div>
 
@@ -240,9 +239,10 @@ export default function Article() {
               primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

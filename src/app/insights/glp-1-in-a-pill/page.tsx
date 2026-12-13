@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -215,7 +215,7 @@ export default function Article() {
                 &ldquo;undruggable&rdquo; by pills.
               </P>
               <P>
-                That reputation is now falling, and not effortlessly — more than one
+                That view has changed slowly — more than one
                 small-molecule GLP-1 candidate has stumbled on tolerability or been dropped,
                 a reminder that finding a pebble that turns the lock <Em>cleanly</Em> is
                 genuinely hard. But the existence proof is in. A small molecule can activate
@@ -255,7 +255,6 @@ export default function Article() {
                 <CrossLink href="/insights/is-there-a-glp-4" label="There is no GLP-4" />
                 <CrossLink href="/insights/where-the-powder-comes-from" label="Where the powder comes from" />
                 <CrossLink href="/insights/glp-1-signaling" label="What GLP-1 does: how the hormone actually works" />
-                <CrossLink href="/research?q=How%20does%20oral%20semaglutide%20use%20the%20absorption%20enhancer%20SNAC%20to%20cross%20the%20stomach%20lining%2C%20and%20why%20is%20its%20bioavailability%20so%20low%3F" label="Ask the research agent about oral absorption" />
               </ul>
             </div>
 
@@ -266,9 +265,10 @@ export default function Article() {
               <StatusNote of={["semaglutide", "orforglipron"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -245,7 +245,6 @@ export default function Article() {
                 <CrossLink href="/insights/two-ways-to-ask-for-growth" label="Two ways to ask for growth — the growth releasing hormone" />
                 <CrossLink href="/insights/the-off-switch" label="The off switch — somatostatin and pasireotide in Cushing's" />
                 <CrossLink href="/families/neuropeptides" label="The neuropeptides family" />
-                <CrossLink href="/research?q=How%20do%20the%20HPA%20and%20thyroid%20axes%20work%20as%20three-tier%20feedback%20cascades%2C%20and%20why%20are%20they%20tested%20with%20dexamethasone%20suppression%20and%20stimulation%20tests%3F" label="Ask the research agent about the axes" />
               </ul>
             </div>
 
@@ -256,9 +255,10 @@ export default function Article() {
               claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

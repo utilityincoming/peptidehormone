@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -178,7 +178,6 @@ export default function Article() {
                 <CrossLink href="/families/repair" label="Repair & regenerative — the family, graded honestly" />
                 <CrossLink href="/tools/cycle-planner" label="Cycle planner — on/off weeks against a supply estimate" />
                 <CrossLink href="/insights/when-the-drug-works-too-well" label="Time off, the other way — why GLP-1 breaks are hard for the opposite reason" />
-                <CrossLink href="/research?q=Is%20there%20any%20controlled%20human%20evidence%20comparing%20intermittent%20versus%20continuous%20GHK-Cu%20dosing%2C%20or%20is%20the%20cycling%20rationale%20purely%20mechanistic%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -190,9 +189,10 @@ export default function Article() {
               trials. Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

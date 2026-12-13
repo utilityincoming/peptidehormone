@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -313,7 +313,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-triple-agonist" label="What is retatrutide? The triple agonist explained" />
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose: four kinds of milligram" />
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — the monograph" />
-                <CrossLink href="/research?q=Why%20does%20changing%20one%20amino%20acid%20extend%20a%20peptide%27s%20half-life%3F" label="Ask the research agent about residue engineering" />
               </ul>
             </div>
 
@@ -328,9 +327,10 @@ export default function Article() {
               <StatusNote of={["semaglutide", "exenatide", "leuprolide", "vasopressin"]} />
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

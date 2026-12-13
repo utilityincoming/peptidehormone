@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -258,10 +258,6 @@ export default function Article() {
                 <CrossLink href="/insights/insulins-forgotten-twin" label="Insulin's forgotten twin — what amylin does" />
                 <CrossLink href="/insights/teriparatide-backwards" label="Teriparatide, backwards — PTH, the calcium counterpart" />
                 <CrossLink href="/families/calcium-bone" label="The calcium & bone family" />
-                <CrossLink
-                  href="/research?q=How%20does%20the%20calcitonin%20receptor%20combine%20with%20RAMPs%20to%20form%20the%20amylin%20receptor%2C%20and%20what%20are%20dual%20amylin%20and%20calcitonin%20receptor%20agonists%20%28DACRAs%29%3F"
-                  label="Ask the research agent about the receptor"
-                />
               </ul>
             </div>
 
@@ -274,9 +270,10 @@ export default function Article() {
               linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

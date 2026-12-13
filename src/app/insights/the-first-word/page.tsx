@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import type { Metadata } from "next";
@@ -272,10 +272,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-guts-full-report" label="The gut's full report — the other meal hormones" />
                 <CrossLink href="/insights/the-antibiotic-that-kept-time" label="The antibiotic that kept time — motilin, the fasting signal" />
                 <CrossLink href="/families/gut-appetite" label="The gut & appetite family" />
-                <CrossLink
-                  href="/research?q=How%20did%20Bayliss%20and%20Starling%27s%201902%20secretin%20experiment%20establish%20the%20concept%20of%20a%20hormone%2C%20and%20what%20is%20the%20evidence%20for%20secretin%27s%20role%20in%20brown-fat%20thermogenesis%20and%20satiation%3F"
-                  label="Ask the research agent about secretin"
-                />
               </ul>
             </div>
 
@@ -287,9 +283,10 @@ export default function Article() {
               against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

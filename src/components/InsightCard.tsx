@@ -16,7 +16,7 @@ export function InsightCard({ post, inlineCover = false }: { post: Insight; inli
       </h2>
       <p className="mt-2 text-sm leading-6 text-secondary">{post.summary}</p>
       <p className="mt-auto pt-4 text-xs text-muted">
-        By Peptide Hormone · {post.updated ? <time dateTime={post.updated}>Updated {post.updated}</time> : <>Reviewed {post.reviewed}</>}
+        Peptide Hormone editorial team · {post.updated ? <time dateTime={post.updated}>Updated {post.updated}</time> : <>Reviewed {post.reviewed}</>}
       </p>
     </article>
   );

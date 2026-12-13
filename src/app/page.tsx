@@ -1,7 +1,8 @@
+import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { Kicker } from "@/components/Kicker";
-import { NO_AFFILIATE } from "@/lib/trust";
+import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -55,7 +56,7 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "independent",
     title: "How this is funded",
-    body: `${NO_AFFILIATE} The methodology sets out how the reference is funded.`,
+    body: fundingStatement(),
   },
 ];
 
@@ -188,7 +189,6 @@ export default function Home() {
                 <Link href="/catalog" className="hover:underline">Catalog <span aria-hidden>→</span></Link>
                 <Link href="/pipeline" className="hover:underline">Trial pipeline →</Link>
                 <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
-                <Link href="/research" prefetch={false} className="underline underline-offset-2">Research agent</Link>
                 <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Analog comparison</Link>
               </div>
               <p className="mt-4 text-sm text-secondary">
@@ -198,6 +198,17 @@ export default function Home() {
                 </Link>
               </p>
             </div>
+          </Container>
+        </section>
+
+        <section className="border-b border-ink/10 bg-panel/50" aria-labelledby="agent-example">
+          <Container className="py-7 sm:py-9">
+            <Kicker>Research question</Kicker>
+            <h2 id="agent-example" className="max-w-2xl font-display text-2xl font-semibold">
+              Why does semaglutide stay in the blood longer than GLP-1?
+            </h2>
+            <p className="mt-2 max-w-2xl text-secondary">Semaglutide binds to albumin and resists breakdown by DPP-4. The agent can show you the studies behind each finding.</p>
+            <AskResearch source="home" topic="semaglutide" question="Why does semaglutide stay in the blood longer than GLP-1? Cite the evidence for albumin binding and resistance to DPP-4." />
           </Container>
         </section>
 
@@ -542,7 +553,7 @@ export default function Home() {
 
       </main>
 
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

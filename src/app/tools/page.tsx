@@ -11,7 +11,7 @@ import { collectionLd } from "@/lib/jsonld";
 import { TOOLS } from "@/lib/tools";
 
 const DESCRIPTION =
-  "Explore free peptide research tools for modeling half-life, comparing hormone analogs, and reviewing research timelines.";
+  "Model half-life, compare hormone analogs and review research timelines.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/tools",

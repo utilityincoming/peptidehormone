@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -26,7 +26,7 @@ const REF = {
 const FAQS = [
   {
     q: "Did the FDA approve Epitalon in 2026?",
-    a: "No. On 23–24 July 2026 the Pharmacy Compounding Advisory Committee recommended adding Epitalon free base to the 503A bulk-substances list, 7–4 with one abstention, against the recommendation of FDA review staff. A committee recommends. Rulemaking decides. Until a final rule lists the substance, a pharmacy may not compound it from bulk on the strength of that vote.",
+    a: "No. On 23–24 July 2026 the Pharmacy Compounding Advisory Committee recommended adding the non-salt form of Epitalon to the 503A bulk-substances list, 7–4 with one abstention, against the recommendation of FDA review staff. A committee recommends. Rulemaking decides. Until a final rule lists the substance, a pharmacy may not compound it from bulk on the strength of that vote.",
   },
   {
     q: "Why did FDA’s Epitalon review focus on insomnia?",
@@ -80,7 +80,7 @@ export default function Article() {
                 of a two-day meeting on{" "}
                 <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>, the
                 pineal tetrapeptide Ala-Glu-Asp-Gly. The committee recommended adding the
-                free base to the 503A bulk-substances list, 7–4 with one abstention. FDA
+                non-salt form to the 503A bulk-substances list, 7–4 with one abstention. FDA
                 review staff had recommended against it. Accounts of the day, including{" "}
                 <a href="https://americanpeptide.co/blogs/blog/epitalon-nomination-did-not-capture-full-record" target="_blank" rel="nofollow noopener noreferrer" className={LINK}>
                   a widely circulated meeting report
@@ -226,7 +226,7 @@ export default function Article() {
               </P>
               <P>
                 The nominations were also inconsistent about which substance they had
-                named, free base or acetate, and the certificates of analysis did not line
+                named, base or acetate salt, and the certificates of analysis did not line
                 up cleanly with either. Missing impurity, aggregation, bioburden,
                 endotoxin, and injectable-quality information is a characterization gap.
                 It sits under a different factor from “does the peptide lengthen
@@ -276,7 +276,7 @@ export default function Article() {
                   ["The literature", "Telomerase in fibroblasts, a mouse maximum-lifespan nudge, a non-randomized mortality series — mostly one research network, answering different questions from a bulks dossier."],
                   ["The hazard", "Telomerase activation is the proposed benefit and the theoretical cancer concern. Limited animal studies did not show promotion. They also did not test continuous exposure."],
                   ["The exposure counts", "Thousands of vials and hundreds of thousands of doses are real-world data. Without a population, a dose, and active follow-up they are not a safety rate."],
-                  ["The vote", "7–4 with one abstention recommended the free base for the 503A list, against staff, under a standard below drug approval. The recommendation is not a listing, and it is not an audit of the science."],
+                  ["The vote", "7–4 with one abstention recommended the non-salt form for the 503A list, against staff, under a standard below drug approval. The recommendation is not a listing, and it is not an audit of the science."],
                 ]}
               />
             </Section>
@@ -292,10 +292,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-door-swings-both-ways" label="The door swings both ways — the July 2026 votes" />
                 <CrossLink href="/insights/how-peptide-compounding-rules-work" label="How the compounding rules actually work" />
                 <CrossLink href="/insights/what-you-can-actually-get" label="What you can actually get — vote versus status" />
-                <CrossLink
-                  href="/research?q=What%20did%20the%20July%202026%20PCAC%20vote%20on%20epitalon%20decide%2C%20and%20what%20did%20it%20leave%20unresolved%3F"
-                  label="Ask the research agent about the Epitalon vote"
-                />
               </ul>
             </div>
 
@@ -312,9 +308,10 @@ export default function Article() {
               you need a quotation.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }
@@ -331,7 +328,7 @@ function MismatchDiagram() {
     },
     {
       h: "What 7–4 decided",
-      rows: ["Recommend the free base", "Under the four factors", "Against FDA staff", "Not a listing, not an audit"],
+      rows: ["Recommend the non-salt form", "Under the four factors", "Against FDA staff", "Not a listing, not an audit"],
     },
   ];
 

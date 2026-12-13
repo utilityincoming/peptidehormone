@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import { ThymosinSepsisFigure } from "@/components/ThymosinClinicalEvidence";
 import type { Metadata } from "next";
@@ -221,7 +221,6 @@ export default function Article() {
                 <CrossLink href="/insights/distilled-to-three-letters" label="Cartalax — the same school's boldest 'short peptide tunes genes' claim, in full" />
                 <CrossLink href="/families/repair" label="Repair & regenerative — where the biology meets the most-hyped corner of the field" />
                 <CrossLink href="/insights/the-complexity-ladder" label="The complexity ladder — how far you can shrink a peptide and keep a function" />
-                <CrossLink href="/research?q=What%20independent%2C%20non-Khavinson-group%20randomised%20evidence%20exists%20that%20thymalin%20%28thymus%20polypeptide%20extract%29%20reduces%20mortality%20or%20restores%20immune%20function%20in%20humans%3F" label="Ask the research agent what independent thymalin evidence exists" />
               </ul>
             </div>
 
@@ -234,9 +233,10 @@ export default function Article() {
               single-institute studies. Verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

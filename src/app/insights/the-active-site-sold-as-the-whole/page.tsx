@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -288,10 +288,6 @@ export default function Article() {
                 <CrossLink href="/insights/the-half-that-did-nothing" label="The half that did nothing — AOD-9604's empty clause" />
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn't reported — BPC-157's human record" />
                 <CrossLink href="/insights/the-complexity-ladder" label="Where trust starts to mean something" />
-                <CrossLink
-                  href="/research?q=What%20controlled%20human%20evidence%20exists%20for%20TB-500%20%28Ac-LKKTETQ%29%2C%20and%20how%20does%20it%20differ%20from%20full-length%20thymosin%20%CE%B24%3F"
-                  label="Ask the research agent what the human data shows"
-                />
               </ul>
             </div>
 
@@ -304,9 +300,10 @@ export default function Article() {
               identical — verify any claim against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }

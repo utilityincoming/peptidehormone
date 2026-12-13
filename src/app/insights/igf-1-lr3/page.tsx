@@ -1,5 +1,5 @@
 import { insightMetadata } from "@/lib/meta";
-import { EssayAnchor } from "@/components/EssayAnchor";
+import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -36,7 +36,7 @@ const REF = {
 const FAQS = [
   {
     q: "Does IGF-1 LR3 last longer because it avoids the binding proteins?",
-    a: "No — this is the most common error in write-ups. For native IGF-1, being bound to IGFBP-3 and the acid-labile subunit is exactly what extends its circulating half-life to roughly 12–16 hours; the small free fraction clears in about 10–15 minutes. LR3 was engineered to evade those binding proteins, so on that axis it should behave more like free IGF-1 — cleared quickly, not slowly. Whatever longer activity it shows is attributed to protease resistance from its N-terminal extension, not to being unbound. There is no published human pharmacokinetic study, so the specific '20–30 hour' or '56–72 hour' figures quoted online are not human measurements.",
+    a: "No — this is the most common error in write-ups. For native IGF-1, being bound to IGFBP-3 and the acid-labile subunit is exactly what extends its circulating half-life to roughly 12–16 hours; the small unbound fraction clears in about 10–15 minutes. LR3 was engineered to evade those binding proteins, so on that axis it should behave more like unbound IGF-1 — cleared quickly, not slowly. Whatever longer activity it shows is attributed to protease resistance from its N-terminal extension, not to being unbound. There is no published human pharmacokinetic study, so the specific '20–30 hour' or '56–72 hour' figures quoted online are not human measurements.",
   },
   {
     q: "What is the molecular weight of IGF-1 LR3, and why does it matter?",
@@ -162,7 +162,7 @@ export default function Article() {
                 complex is too big to leave the bloodstream easily, and it shields IGF-1
                 from degradation and clearance. This is why endogenous IGF-1 has a
                 circulating <Term slug="half-life">half-life</Term> measured in hours &ndash; roughly 12&ndash;16 h
-                &ndash; while the small free fraction clears in about 10&ndash;15 minutes (
+                &ndash; while the small unbound fraction clears in about 10&ndash;15 minutes (
                 <a href={REF.igfbp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   IGFBP biology
                 </a>
@@ -175,11 +175,11 @@ export default function Article() {
               <HalfLifeFigure />
               <P>
                 LR3 was engineered specifically to evade the IGFBPs. Taken on its own,
-                that should make LR3 behave more like <Em>free</Em> IGF-1 &ndash; which
+                that should make LR3 behave more like <Em>unbound</Em> IGF-1 &ndash; which
                 is to say it should shorten circulating persistence, not lengthen it. The
-                frequent claim that reduced IGFBP binding &ldquo;keeps more peptide free
+                frequent claim that reduced IGFBP binding &ldquo;keeps more peptide unbound
                 and therefore extends the half-life&rdquo; has the causation reversed:
-                being free is the fast-clearance state, not the slow one.
+                being unbound is the fast-clearance state, not the slow one.
               </P>
               <P>
                 Whatever extended activity LR3 does show is better attributed to two
@@ -200,7 +200,7 @@ export default function Article() {
                 <Grade g="community" /> <Grade g="preclinical" />
               </P>
               <Callout label="The honest version">
-                LR3 is more protease-stable than free native IGF-1, and it evades the
+                LR3 is more protease-stable than unbound native IGF-1, and it evades the
                 binding proteins that normally sequester IGF-1. Its true human half-life
                 is unknown, and the specific durations quoted online are not human
                 measurements. If you take one correction from this piece: evading the
@@ -287,7 +287,7 @@ export default function Article() {
                 weaker, not stronger: the E-domain peptide&rsquo;s receptor has not been
                 definitively identified, and synthetic MGF is rapidly degraded in
                 circulation. Pointing from a thin-evidence compound to a thinner-evidence
-                one isn&rsquo;t an upgrade. The full accelerator story &ndash; systemic
+                one need not improve outcomes. The full accelerator story &ndash; systemic
                 IGF-1, the local pulse, and the analogs built to push it &ndash; is in{" "}
                 <Link href="/insights/the-other-pedal" className={LINK}>
                   the other pedal
@@ -394,7 +394,6 @@ export default function Article() {
                 <CrossLink href="/tools/half-life" label="Half-life & dosing calculator (correct molar mass)" />
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose — four kinds of milligram" />
                 <CrossLink href="/insights/the-gene-the-parents-fight-over" label="The gene the parents fight over — IGF-2 imprinting" />
-                <CrossLink href="/research?q=What%20does%20the%20human%20evidence%20actually%20show%20for%20IGF-1%20LR3%2C%20and%20what%20is%20its%20true%20half-life%3F" label="Ask the research agent what the human data shows" />
               </ul>
             </div>
 
@@ -407,9 +406,10 @@ export default function Article() {
               against the linked primary sources.
             </p>
           </article>
+          <EssayClose post={insight} />
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter agent={false} />
     </>
   );
 }
@@ -533,7 +533,7 @@ function StructureFigure() {
 }
 
 /* ── Half-life, the right way round ─────────────────────────────────────────
-   Persistence bars: bound native IGF-1 is the SLOW state (long bar), free is the
+   Persistence bars: bound native IGF-1 is the SLOW state (long bar), unbound is the
    FAST state (tiny bar), and LR3 sits near the fast end — a little longer for
    protease resistance, but with an uncertain, unmeasured tail in humans.
    Schematic, not to scale.                                                     */
@@ -547,7 +547,7 @@ function HalfLifeFigure() {
     highlight?: boolean;
   }[] = [
     { label: "Native IGF-1, bound", sub: "IGFBP-3 + ALS ternary complex · ~12–16 h", barW: 380, color: "var(--accent-blue)" },
-    { label: "Native IGF-1, free", sub: "the 1–3% free fraction · ~10–15 min", barW: 26, color: "var(--accent-amber)" },
+    { label: "Native IGF-1, unbound", sub: "the 1–3% unbound fraction · ~10–15 min", barW: 26, color: "var(--accent-amber)" },
     { label: "IGF-1 LR3", sub: "evades the IGFBPs → clears fast; protease-resistant tail; human t½ unknown", barW: 66, color: "var(--accent-teal)", dashedTail: 46, highlight: true },
   ];
   const rowH = 64, top = 30, x0 = 168;
@@ -558,7 +558,7 @@ function HalfLifeFigure() {
         viewBox={`0 0 560 ${H}`}
         className="mx-auto w-full max-w-lg"
         role="img"
-        aria-label="A schematic of circulating persistence. Native IGF-1 bound in the IGFBP-3 and acid-labile-subunit ternary complex is the slow state, lasting about 12 to 16 hours. Free native IGF-1 is the fast state, cleared in about 10 to 15 minutes. IGF-1 LR3 evades the binding proteins, so it sits near the fast, free end rather than the slow, bound end; a protease-resistant N-terminal extension adds a little persistence, but the true human half-life is unknown. Being free is the fast-clearance state, not the slow one."
+        aria-label="A schematic of circulating persistence. Native IGF-1 bound in the IGFBP-3 and acid-labile-subunit ternary complex is the slow state, lasting about 12 to 16 hours. Unbound native IGF-1 is the fast state, cleared in about 10 to 15 minutes. IGF-1 LR3 evades the binding proteins, so it sits near the fast, unbound end rather than the slow, bound end; a protease-resistant N-terminal extension adds a little persistence, but the true human half-life is unknown. Being unbound is the fast-clearance state, not the slow one."
       >
         {/* axis label */}
         <text x={x0} y={18} fill="var(--color-ink)" fillOpacity="0.4" fontSize="10.5" fontFamily="var(--font-mono, monospace)">circulating persistence &rarr;</text>
@@ -592,7 +592,7 @@ function HalfLifeFigure() {
       </EssayDiagram>
       <figcaption className="figure-caption">
         Schematic, not to scale. The binding proteins are what make bound IGF-1 slow;
-        strip them and you move <em>toward</em> the fast, free end &mdash; which is why
+        strip them and you move <em>toward</em> the fast, unbound end &mdash; which is why
         LR3 sits down here, not up with the ternary complex.
       </figcaption>
     </figure>
