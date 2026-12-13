@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { track } from "@vercel/analytics";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -46,14 +47,20 @@ export default function Receipt() {
         "No confirmed payment found in this browser. If you just paid, check your email or refresh this page in a few minutes. Please don’t pay again."}
     </div>
     <a href="/research" className="my-6 inline-block font-semibold text-accent underline">Open the Research agent →</a>
-    <form onSubmit={recover} className="border-t border-ink/15 pt-6">
+    <form method="post" data-recovery aria-busy={busy} onSubmit={recover} className="border-t border-ink/15 pt-6">
       <h2 className="font-display text-xl font-semibold">Lost your code?</h2>
       <label className="my-3 block text-sm" htmlFor="email">Enter your checkout email to recover an unused code.</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input className="min-w-0 flex-1 rounded-lg border border-ink/30 p-3" type="email" id="email" name="email" autoComplete="email" maxLength={254} required />
         <button disabled={busy} className="rounded-lg bg-accent px-5 py-3 font-medium text-surface-deep">{busy ? "Checking…" : "Email my code"}</button>
       </div>
-      <p role="status" className="mt-3 text-sm">{status}</p>
+      <p role="status" data-error={status && !status.startsWith("If") ? true : undefined} className="mt-3 text-sm">{status}</p>
     </form>
   </>;
 }
+
+Receipt.states = {
+  ...controlStates("[data-recovery] button", "[data-recovery] input:invalid"),
+  loading: "[data-recovery][aria-busy=true]",
+  error: "[data-recovery] [data-error]",
+};

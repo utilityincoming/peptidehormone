@@ -43,10 +43,11 @@ for (const key of ["PASS_SECRET", "PASS_CHECKOUT_URL", "NEXT_PUBLIC_STRIPE_PUBLI
 }
 if (!env.NEXT_PUBLIC_SITE_URL) warn("NEXT_PUBLIC_SITE_URL unset — return links default to https://peptidehormone.com");
 else if (!/^https?:\/\/[^/]+\/?$/.test(env.NEXT_PUBLIC_SITE_URL)) bad("NEXT_PUBLIC_SITE_URL must be a site origin");
-if (!env.STRIPE_WEBHOOK_SECRET?.startsWith("whsec_")) bad("STRIPE_WEBHOOK_SECRET must be a webhook signing secret");
+if (env.STRIPE_WEBHOOK_SECRET && !env.STRIPE_WEBHOOK_SECRET.startsWith("whsec_")) bad("STRIPE_WEBHOOK_SECRET must be a webhook signing secret");
 // ── Research agent ──
 console.log("Research agent");
-void (has("ANTHROPIC_API_KEY") ? ok(`ANTHROPIC_API_KEY ${mask(env.ANTHROPIC_API_KEY)}`) : bad("ANTHROPIC_API_KEY unset — /api/chat returns 500"));
+if (placeholder(env.ANTHROPIC_API_KEY) && placeholder(env.VENICE_API_KEY)) bad("Set VENICE_API_KEY or ANTHROPIC_API_KEY");
+else ok("Research provider configured");
 
 // ── Metering ──
 console.log("\nMetering (Research Pass)");
@@ -88,7 +89,7 @@ if (!placeholder(sk) && /^sk_(test|live)_/.test(sk) && priceId && !placeholder(p
       if (mode === "recurring") bad('Price is recurring but the route uses mode "payment" — change mode to "subscription"');
       if (!j.active) bad("Price is archived/inactive");
     } else bad(`Stripe rejected price or key (HTTP ${r.status}). Check STRIPE_PRICE_ID and key modes.${/live mode/.test(j.error?.message ?? "") ? " → create a TEST-mode Price and set STRIPE_PRICE_ID to it (or switch to live keys)" : ""}`);
-  } catch (e) { warn(`Could not reach Stripe: ${e.message}`); }
+  } catch (e) { bad(`Could not reach Stripe: ${e.message}`); }
 }
 
 // ── Email ──
@@ -108,7 +109,7 @@ else {
         const d = (j.data ?? []).find((x) => x.name === domain);
         void (!d ? bad(`Domain ${domain} is not added in Resend — emails from it will be rejected`) : d.status === "verified" ? ok(`Resend key valid; ${domain} verified`) : bad(`Resend domain ${domain} status is "${d.status}" — finish DNS verification`));
       }
-    } catch (e) { warn(`Could not reach Resend: ${e.message}`); }
+    } catch (e) { bad(`Could not reach Resend: ${e.message}`); }
   }
 }
 

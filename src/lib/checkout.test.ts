@@ -39,3 +39,29 @@ test("paid pass only, Stripe retry after delivery failure and event/session dedu
   assert.equal(sent, 2);
   assert.equal(db.get("pass:event:b"), "1");
 });
+
+test("a purchase fails closed without storage and unlocks exactly once with KV", async t => {
+  const { POST } = await import("../app/api/pass/route");
+  const { NextRequest } = await import("next/server");
+  process.env.PASS_SECRET = "fixture";
+  delete process.env.KV_REST_API_URL;
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  const redeem = () => POST(new NextRequest("https://example.org/api/pass", {
+    method:"POST", body:JSON.stringify({code:mintCode("fixture", "cs_test")}),
+  }));
+  assert.equal((await redeem()).status, 503);
+  process.env.KV_REST_API_URL = "https://kv.test";
+  process.env.KV_REST_API_TOKEN = "test";
+  let used = false;
+  t.mock.method(global, "fetch", async (_:string, init:RequestInit) => {
+    const args = JSON.parse(String(init.body));
+    if (args[0] === "EVAL") return Response.json({ result:1 });
+    assert.deepEqual(args.slice(2), ["1","NX"]);
+    const result = used ? null : "OK";
+    used = true;
+    return Response.json({result});
+  });
+  const success = await redeem();
+  assert.match(success.headers.get("set-cookie") ?? "", /ph_pass=.*HttpOnly/);
+  assert.equal((await redeem()).status, 409);
+});

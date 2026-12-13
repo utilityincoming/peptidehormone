@@ -1,10 +1,15 @@
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import Receipt from "./Receipt";
 
-export const metadata = { title: "Your Research Pass", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Research Pass", description: "View your single-use access code or recover an unused code by email.", robots: { index: false, follow: false } };
 
 export default function Success() {
   return <>
+    <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd([
+      {name:"Home",path:"/"}, {name:"Research Pass",path:"/research/pass"}, {name:"Receipt",path:"/research/pass/success"},
+    ]) }} />
     <SiteHeader />
     <main id="main" className="flex-1">
       <Container className="py-12 md:py-20">

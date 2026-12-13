@@ -14,6 +14,7 @@ import {
   remaining,
   verifyMintedCode,
 } from "@/lib/pass";
+import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { kv } from "@/lib/store";
 
 // Research Pass status + redemption. See src/lib/pass.ts for the model.
@@ -26,17 +27,6 @@ import { kv } from "@/lib/store";
 // PASS_CODES are admin codes and stay reusable.
 
 export const dynamic = "force-dynamic";
-
-// Redemption attempts are the one brute-forceable surface here; keep them
-// rare per IP. In-memory and per-instance, same trade-off as the chat route.
-const ATTEMPTS = new Map<string, number[]>();
-function tooManyAttempts(ip: string, limit = 10, windowMs = 10 * 60_000): boolean {
-  const now = Date.now();
-  const recent = (ATTEMPTS.get(ip) ?? []).filter((t) => now - t < windowMs);
-  recent.push(now);
-  ATTEMPTS.set(ip, recent);
-  return recent.length > limit;
-}
 
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -72,9 +62,13 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) {
     return Response.json({ error: "Cross-origin requests are not allowed." }, { status: 403 });
   }
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (tooManyAttempts(ip)) {
-    return Response.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
+  const ip = clientIp(request);
+  try {
+    if (await rateLimited("pass", ip, 10, 600000)) {
+      return Response.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
+    }
+  } catch {
+    return Response.json({ error: "Verification unavailable. Please try again later." }, { status: 503 });
   }
 
   let code: unknown;
