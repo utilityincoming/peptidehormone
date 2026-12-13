@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Is epitalon proven to extend lifespan?",
-    a: "No. Rodent studies from the developing group reported modest lifespan and tumor-incidence effects in particular mouse strains, and an observational human cohort reported lower mortality in older people given pineal and thymus peptide preparations. None of this amounts to a randomized, independently replicated human trial. Epitalon has no regulatory approval for any indication.",
+    a: "No. In female SHR mice, maximum lifespan rose 12.3% while mean lifespan and overall spontaneous tumor incidence were unchanged. The group reported fewer cases of leukemia. An observational human cohort reported lower mortality in older people given pineal and thymus peptide preparations. None of this amounts to a randomized, independently replicated human trial. Epitalon has no regulatory approval for any indication.",
   },
 ];
 
@@ -249,10 +249,10 @@ export default function Article() {
 
             <Section title="Mice, and one human cohort">
               <P>
-                The lifespan evidence follows the same pattern. In female SHR mice given
-                epitalon from middle age, Anisimov and colleagues reported slowed age-related
-                changes in some biomarkers, a modest increase in lifespan in the last survivors,
-                and fewer spontaneous tumors (
+                Anisimov and colleagues followed female Swiss-derived SHR mice from three months of age,
+                54 per group. Mean lifespan was unchanged. Maximum lifespan rose 12.3%.
+                The investigators reported fewer cases of leukemia, with no change in total
+                spontaneous tumor incidence (
                 <a href={REF.shrMice} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Anisimov et&nbsp;al., Biogerontology, 2003
                 </a>
@@ -327,6 +327,11 @@ export default function Article() {
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              The mice started at three months. Leukemia incidence fell, while overall spontaneous tumor incidence was unchanged.
+            </p>
 
             <AlsoOn essay="the-four-letter-peptide" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

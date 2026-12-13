@@ -17,7 +17,7 @@ export const metadata: Metadata = insightMetadata(insight, "Epitalon and Telomer
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
   telomerase: "https://pubmed.ncbi.nlm.nih.gov/12937682/", // Khavinson et al. 2003, Bull Exp Biol Med — epitalon induces telomerase and telomere elongation in human fetal fibroblasts
-  mice: "https://doi.org/10.1023/A:1025114230714", // Anisimov et al. 2003, Biogerontology — epitalon in SHR mice: no mean lifespan change, +max lifespan, fewer lymphomas
+  mice: "https://doi.org/10.1023/A:1025114230714", // Anisimov et al. 2003, Biogerontology — epitalon in SHR mice: no mean lifespan change, +max lifespan, lower leukemia incidence
   human: "https://pubmed.ncbi.nlm.nih.gov/14523363/", // Khavinson & Morozov 2003, Neuroendocrinol Lett — 266 elderly, thymalin/epithalamin, lower mortality (non-randomized)
 } as const;
 
@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "Is there evidence epitalon extends lifespan?",
-    a: "The lifespan data is almost entirely from one research network and is more modest than the marketing implies. In female mice, epitalon did not change mean lifespan; it raised maximum lifespan by about 12% and reduced the incidence of certain tumors. A human report followed 266 elderly people given pineal and thymic peptide extracts over several years and claimed lower mortality — but it was not a randomized, blinded, independently run trial, and no laboratory outside the originating school has replicated the lifespan findings.",
+    a: "The lifespan data is almost entirely from one research network and is more modest than the marketing implies. In female mice, epitalon did not change mean lifespan; maximum lifespan rose 12.3%. Leukemia incidence fell and overall spontaneous tumor incidence was unchanged. A human report followed 266 elderly people given pineal and thymic peptide extracts over several years and claimed lower mortality — but it was not a randomized, blinded, independently run trial, and no laboratory outside the originating school has replicated the lifespan findings.",
   },
   {
     q: "Why is the evidence for epitalon considered weak?",
@@ -121,19 +121,16 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The lifespan data, read honestly">
+            <Section title="Which mice lived longer?">
               <P>
-                The animal evidence is where the claim meets a measurable endpoint, and it
-                is more modest than the brochure. In female mice, epitalon did <Em>not</Em>{" "}
-                change mean lifespan. It raised <Em>maximum</Em> lifespan by about 12% and
-                lowered the incidence of certain tumors (
+                Anisimov and colleagues started with 54 female SHR mice in each group at
+                three months of age. Mean lifespan was unchanged. <Em>Maximum</Em> lifespan
+                rose 12.3%. Leukemia incidence fell, while total spontaneous tumor incidence
+                stayed the same (
                 <a href={REF.mice} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Anisimov et&nbsp;al., Biogerontology, 2003
                 </a>
-                ). Those are not nothing — a shift in maximum lifespan and a drop in
-                malignancy is a result worth having — but &ldquo;did not change how long
-                the average animal lived&rdquo; is not the sentence the longevity pages
-                quote.
+                ).
               </P>
               <P>
                 The human claim is bolder and the evidence underneath it is softer. A
@@ -150,12 +147,8 @@ export default function Article() {
                 lifespan results at all.
               </P>
               <Callout label="Maximum is not mean">
-                Watch which lifespan number a longevity claim is quoting. &ldquo;Lived
-                longer&rdquo; usually means the average animal lived longer (mean lifespan).
-                Epitalon&rsquo;s mouse data moved the <em>maximum</em> — the tail — while
-                leaving the mean flat. A tail effect plus fewer tumors is a real, narrow
-                finding. It is not the sweeping anti-ageing result the word &ldquo;lifespan&rdquo;
-                is doing the work of implying.
+                Check which animals contribute to each figure. The maximum comes from the
+                longest-lived mouse in each group. The mean includes every mouse.
               </Callout>
             </Section>
 
@@ -164,7 +157,7 @@ export default function Article() {
                 The weakness here is not that the mechanism is absurd — telomere biology is
                 real, and a small peptide influencing gene expression is not fantasy. The
                 weakness is structural. Almost every result, from the telomerase dish to
-                the mouse tumors to the human mortality curve, traces back to a single
+                the mouse leukemia finding to the human mortality curve, traces back to a single
                 research school and its collaborators. The studies tend to be open-label or
                 non-randomized. And the striking findings have not been independently
                 replicated by groups with no stake in the outcome.
@@ -186,7 +179,7 @@ export default function Article() {
                 Epitalon is best understood as a sincere, elegant hypothesis that has not
                 been allowed out of its own building. The pineal-extract lineage is a real
                 scientific tradition with real peptides in it; the telomerase result is a
-                real experiment; the mouse tumor data is a real, narrow effect. Stacked
+                real experiment; the mouse study found a difference in leukemia incidence. Stacked
                 against that is the absence of the one thing that turns an interesting
                 claim into a reliable one — independent replication — plus a mechanism
                 (telomerase induction) whose upside and its most feared downside are the
@@ -196,7 +189,7 @@ export default function Article() {
                 items={[
                   ["A defined peptide from a tissue extract", "Epitalon (Ala-Glu-Asp-Gly) is the distilled version of epithalamin, a crude pineal extract — the same 'white box from a black box' move as cartalax and thymalin."],
                   ["The telomerase result is real but in vitro", "It induced telomerase and lengthened telomeres in cultured human fibroblasts. That does not establish systemic telomerase activation in people — and telomerase is also a hallmark of cancer."],
-                  ["The mouse data moved maximum, not mean, lifespan", "Epitalon left average lifespan unchanged in mice; it raised maximum lifespan ~12% and cut some tumors. A narrow effect, not the sweeping claim."],
+                  ["The longest-lived mouse", "Maximum lifespan rose 12.3% in female SHR mice. Mean lifespan and overall spontaneous tumor incidence were unchanged. Leukemia incidence fell."],
                   ["The human mortality claim is non-randomized and single-source", "The 266-person report is not a blinded, independently run trial, and no outside lab has replicated the lifespan findings."],
                   ["Unaudited, not proven or debunked", "The honest verdict: an elegant mechanism and bold claims that have never left the network that produced them. Read the evidence grade, not the brochure."],
                 ]}
@@ -205,6 +198,11 @@ export default function Article() {
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              The earlier wording blurred the distinction between leukemia and total spontaneous tumor incidence in the SHR mice.
+            </p>
 
             <AlsoOn essay="the-clock-you-cant-audit" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

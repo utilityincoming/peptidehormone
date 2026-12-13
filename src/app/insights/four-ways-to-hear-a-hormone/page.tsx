@@ -18,7 +18,7 @@ export const metadata: Metadata = insightMetadata(insight, "The Four Peptide Hor
 const REF = {
   gpcr: "https://www.nobelprize.org/prizes/chemistry/2012/summary/", // Lefkowitz & Kobilka 2012 — GPCRs
   insr: "https://pubmed.ncbi.nlm.nih.gov/8276809/", // insulin receptor autophosphorylation / signalling
-  jak: "https://pubmed.ncbi.nlm.nih.gov/8232552/", // GH receptor activates JAK2
+  jak: "https://pubmed.ncbi.nlm.nih.gov/8343952/", // GH receptor activates JAK2
   npr: "https://pubmed.ncbi.nlm.nih.gov/1672777/", // natriuretic peptide receptor guanylyl cyclase
   adipo: "https://pubmed.ncbi.nlm.nih.gov/12802337/", // AdipoR1/R2 cloning — 7TM, not GPCR
 } as const;
@@ -143,7 +143,7 @@ export default function Article() {
                 receptor&rsquo;s own newly active tail becomes a docking scaffold that recruits
                 the PI3K/Akt and MAPK pathways (
                 <a href={REF.insr} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  receptor autophosphorylation, 1994
+                  Van Horn et&nbsp;al., 1994, insulin receptor and PI3K
                 </a>
                 ). No G-protein, no cAMP — a different machine entirely, built for growth and
                 fuel storage rather than a quick reversible nudge.
@@ -161,19 +161,15 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The receptor that walks to the nucleus">
+            <Section title="The signal that reaches the nucleus">
               <P>
-                The third way is the <Em>cytokine receptor</Em>, and it is the one that produces
-                the most counter-intuitive behavior. This receptor owns no enzyme of its own.
-                Binding simply clamps two receptor halves together, which brings two tethered{" "}
-                <Em>JAK</Em> kinases into contact; they activate, phosphorylate the receptor, and
-                recruit a <Em>STAT</Em> protein that — once tagged — detaches, travels into the
-                nucleus, and turns genes on directly (
+                The growth hormone receptor lacks its own kinase. In 1993 Argetsinger and
+                colleagues identified <Em>JAK2</Em> as a kinase associated with that receptor (
                 <a href={REF.jak} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  GH receptor activates JAK2, 1993
+                  Argetsinger et&nbsp;al., 1993, GH receptor and JAK2
                 </a>
-                ). The signal&rsquo;s destination is the genome, so its effects are
-                gene-expression effects, and they take <Em>hours</Em>, not seconds.
+                ). In this pathway, activated JAK2 phosphorylates the receptor and helps activate
+                STAT proteins. The STAT proteins travel to the nucleus and regulate gene expression.
               </P>
               <P>
                 Three catalog hormones you would never group by function are siblings here:{" "}
@@ -203,7 +199,7 @@ export default function Article() {
                 inner face directly manufactures cGMP, collapsing the whole relay into a single
                 protein — no G-protein, no borrowed kinase, no second cast member (
                 <a href={REF.npr} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  natriuretic peptide receptor-A, 1991
+                  Koller et&nbsp;al., 1991, CNP and receptor B
                 </a>
                 ). In this catalog that design belongs almost entirely to one family: the{" "}
                 <Link href="/insights/the-heart-is-a-gland" className={LINK}>natriuretic
@@ -252,6 +248,11 @@ export default function Article() {
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              The earlier citation concerned JAK1 in interferon signaling. The growth hormone receptor citation now points to the JAK2 experiment.
+            </p>
 
             <AlsoOn essay="four-ways-to-hear-a-hormone" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

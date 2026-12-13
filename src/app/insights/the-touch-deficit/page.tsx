@@ -28,7 +28,7 @@ const REF = {
   reconnect: "https://pubmed.ncbi.nlm.nih.gov/31599840/", // Kingsberg et al. 2019, RECONNECT trials
   vyleesiLabel: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/210557s002lbl.pdf",
   firstApproval: "https://pubmed.ncbi.nlm.nih.gov/31429064/", // Bremelanotide: First Approval, Drugs 2019
-  pt141men: "https://pubmed.ncbi.nlm.nih.gov/12851303/", // Wessells et al. 2003, Ann NY Acad Sci
+  pt141men: "https://pubmed.ncbi.nlm.nih.gov/12851303/", // Molinoff et al. 2003, Ann NY Acad Sci
   pt141women: "https://pubmed.ncbi.nlm.nih.gov/16839319/", // Diamond et al. 2006, Fertil Steril
   labeledcsf: "https://pubmed.ncbi.nlm.nih.gov/28289281/", // Lee et al. 2018, Mol Psychiatry (labeled IN reaches CSF/brain)
   breathpowered: "https://pubmed.ncbi.nlm.nih.gov/27107209/", // Quintana et al. 2016, Transl Psychiatry
@@ -49,8 +49,8 @@ const FAQS = [
     a: "Yes — and the field is pursuing them. Breath Powered low-dose nasal devices (8 IU, delivered on exhalation against closed nostrils) produced central amygdala effects with peripheral controls in place; aerosolized formulations raise CSF oxytocin more reliably than liquid sprays; and timing matters, because central effects peak hours after dosing and differ between women and men. The barrier also has inward transport — the RAGE transporter carries blood oxytocin into the brain and is required for maternal bonding in mice. All of this improves central reach, but none has yet produced trial evidence of better bonding or relationship outcomes, and chronic intranasal dosing impaired partner-preference formation in prairie voles — a caution against assuming more is better.",
   },
   {
-    q: "What actually releases oxytocin in couples?",
-    a: "Physical contact and interaction: hugs, warm partner contact, sex, and affectionate touch. In a well-known study, women reporting more frequent partner hugs had higher baseline oxytocin levels and lower blood pressure and heart rate. The hormone is released centrally during these behaviors — which is exactly the route no product can mimic.",
+    q: "What did the partner-hug study measure?",
+    a: "Light and colleagues asked 59 premenopausal women about hugs and measured oxytocin in plasma. More frequent hugs were associated with higher baseline plasma oxytocin. The study did not measure release in the brain or establish a duration for a hug.",
   },
   {
     q: "How long does oxytocin last in the bloodstream?",
@@ -62,11 +62,11 @@ const FAQS = [
   },
   {
     q: "Is bremelanotide approved for men as well as women?",
-    a: "Its approval (Vyleesi, FDA 2019) covers premenopausal women with acquired, generalized hypoactive sexual desire disorder, based on the phase-3 RECONNECT trials. Wessells and colleagues reported an erectile response in men in an early PT-141 study in 2003. Diamond and colleagues reported subjective arousal in women in 2006, but bremelanotide is not approved for male sexual dysfunction. For men the approved peptide-adjacent options for erection remain the PDE5 inhibitors, which work through vasculature rather than brain.",
+    a: "Its approval (Vyleesi, FDA 2019) covers premenopausal women with acquired, generalized hypoactive sexual desire disorder, based on the phase-3 RECONNECT trials. Molinoff and colleagues reported an erectile response in men in an early PT-141 study in 2003. Diamond and colleagues reported subjective arousal in women in 2006, but bremelanotide is not approved for male sexual dysfunction. For men the approved peptide-adjacent options for erection remain the PDE5 inhibitors, which work through vasculature rather than brain.",
   },
   {
     q: "Can couples use oxytocin together with bremelanotide?",
-    a: "No clinical trial has tested the combination. Mechanistically they address different halves of the intimacy circuit — bremelanotide stimulates melanocortin (MC4R) pathways tied to sexual desire and arousal, while oxytocin's bonding effects depend on central release that only behavior delivers. Anyone considering any peptide hormone therapy should do so under clinician supervision, not as a do-it-yourself stack.",
+    a: "No clinical trial has established a benefit for the combination. The bremelanotide trials measured desire and distress. Neither those outcomes nor plasma oxytocin measurements establish an effect on bonding.",
   },
 ];
 
@@ -293,36 +293,22 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The release that actually works: touch">
+            <Section title="What the hug study measured">
               <P>
-                Here is the twist that makes the whole story useful. The oxytocin system
-                of couples is not silent — it is just not druggable from the outside.
-                It is <Em>behaviorally drivable</Em>. Physical contact is the most
-                reliable oxytocin releaser human physiology knows: sex, warm partner
-                contact, and above all the humble hug. In a frequently cited study,
-                premenopausal women who reported more frequent partner hugs had higher
-                baseline oxytocin levels and lower blood pressure and heart rate, with
-                oxytocin mediating part of the blood-pressure difference (
+                Light and colleagues asked 59 premenopausal women how often they hugged
+                their partners. Women who reported more frequent hugs had higher baseline
+                plasma oxytocin and lower blood pressure (
                 <a href={REF.hugs} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Light et&nbsp;al., Biological Psychology, 2005
                 </a>
                 ).
               </P>
               <P>
-                Read that carefully: the measurable, replicable cardiovascular benefit
-                attributed to oxytocin in couples came from the body&rsquo;s{" "}
-                <Em>own</Em> release, triggered by behavior — not from a product. That
-                inverts the commercial premise. The bottle is trying to supply what the
-                behavior already provides, and doing it worse, because only the
-                behavioral route releases the peptide where bonding happens: inside the
-                brain.
+                Look at where the samples came from. The researchers drew blood.
+                They had no direct measure of oxytocin release in the brain.
+                The women reported their usual behavior, so the association leaves open
+                whether hugging caused the difference.
               </P>
-              <Callout label="The reframe">
-                For couples, the evidence-based oxytocin intervention is not a compound
-                at all — it is the contact itself: sustained hugs, skin-to-skin closeness,
-                affectionate touch, sex. The hormone is the mechanism; the behavior is
-                the dose. Nothing you can buy replicates the route.
-              </Callout>
             </Section>
 
             <Section title="Bremelanotide, the half with clinical evidence">
@@ -334,11 +320,9 @@ export default function Article() {
                 and it has something oxytocin lacks: an approved drug with phase-3
                 evidence.{" "}
                 <Link href="/hormones/pt-141" className={LINK}>Bremelanotide</Link>{" "}
-                (PT-141, brand name Vyleesi) is a cyclic heptapeptide agonist of
-                <Term slug="melanocortin">melanocortin</Term> receptors — principally MC4R, in the potency order MC1R &gt;
-                MC4R &gt; MC3R &gt; MC5R &gt; MC2R per the FDA label — acting{" "}
-                <Em>centrally</Em> on desire pathways rather than on vasculature, which
-                is what separates it from the PDE5 inhibitors (
+                (PT-141, brand name Vyleesi) is a cyclic heptapeptide that activates
+                several <Term slug="melanocortin">melanocortin</Term> receptors. The mechanism
+                by which it improves sexual desire remains unknown (see the{" "}
                 <a href={REF.vyleesiLabel} target="_blank" rel="noopener noreferrer" className={LINK}>
                   FDA label
                 </a>
@@ -363,12 +347,10 @@ export default function Article() {
                 well-powered, registered trials.
               </P>
               <P>
-                For men, the record is earlier and thinner: the original PT-141 studies
-                showed rapid, dose-dependent erectile responses in healthy men and in
-                men with erectile dysfunction — a central mechanism, since PDE5
-                non-responders were among those who responded (
+                Molinoff and colleagues reported a dose-dependent erectile response
+                to PT-141 in healthy men and men with erectile dysfunction (
                 <a href={REF.pt141men} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Wessells et&nbsp;al., 2003
+                  Molinoff et&nbsp;al., 2003
                 </a>
                 ) — and a parallel study showed a subjective arousal effect in women
                 with arousal disorder (
@@ -376,10 +358,7 @@ export default function Article() {
                   Diamond et&nbsp;al., 2006
                 </a>
                 ). But bremelanotide&rsquo;s approval is specifically for premenopausal
-                women with HSDD; the male indication was never developed. For a couple,
-                that asymmetry matters: the partner for whom the drug is approved and
-                studied is the woman, while for the man the same molecule remains
-                interesting-but-unapproved.
+                women with acquired, generalized HSDD.
               </P>
             </Section>
 
@@ -389,11 +368,9 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["Behavior first, because it is the real oxytocin route", "Sustained touch — hugs measured in tens of seconds, skin-to-skin closeness, sex — releases oxytocin centrally, where bonding happens. This is the only intervention with a plausible mechanism and actual human data (the Light hug study), and it costs nothing."],
-                  ["Where desire is the bottleneck, that is the druggable half", "Bremelanotide is the approved, phase-3-backed option for premenopausal women with distressing low desire, acting centrally through MC4R. It addresses drive and arousal — the precondition under which bonding behaviors happen at all."],
-                  ["Skip the bonding sprays and injections sold for couples", "Injected oxytocin lasts minutes and reaches the bonding circuit only in traces. Better nasal devices genuinely improve central delivery — but none has shown bonding or relationship benefit in a trial, and the behavioral studies that launched the category keep failing replication. Marketing-grade bonding sprays buy unproven pharmacology, not closeness."],
-                  ["Expect sex differences, in both directions", "Oxytocin's central effects differ between women and men in timing and direction; bremelanotide's evidence base exists in women, not men. A shared protocol should not assume two identical pharmacologies — because they aren't."],
-                  ["A prescription conversation, not a stack", "Anyone considering peptide hormones for intimacy belongs under clinician supervision. The reasonable question for a couple is not 'which peptides do we add?' but 'is the limiting factor drive, stress, health, or the relationship itself?' — a question a clinician can actually help answer."],
+                  ["The hug study", "The women reported hug frequency. The study supplied no threshold in seconds and no direct measurement of brain oxytocin."],
+                  ["The RECONNECT trials", "Premenopausal women with HSDD rated desire and related distress. Neither endpoint measured the strength of a relationship."],
+                  ["The early PT-141 study", "The researchers measured erectile response in men. That endpoint tells you little about desire or attachment."],
                 ]}
               />
               <P>
@@ -403,6 +380,11 @@ export default function Article() {
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
+
+            <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
+              <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
+              We corrected the PT-141 attribution to Molinoff and colleagues. The partner study measured oxytocin in blood and did not establish a duration for hugs.
+            </p>
 
             <AlsoOn essay="the-touch-deficit" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
