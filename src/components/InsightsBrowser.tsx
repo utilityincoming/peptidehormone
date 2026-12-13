@@ -5,12 +5,12 @@ import { useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { InsightCard } from "@/components/InsightCard";
 import { SearchIcon } from "@/components/SearchPresentation";
-import { INSIGHTS, recentInsights, featuredInsights, type Insight } from "@/lib/insights";
+import { INDEX_ESSAYS as INSIGHTS, featuredInsights, type Insight } from "@/lib/insights";
 import { FAMILIES, getFamily } from "@/lib/families";
 
-const RECENT = recentInsights();
+const RECENT = INSIGHTS.slice(0,4);
 const recentSlugs = new Set(RECENT.map((post) => post.slug));
-const FEATURED = featuredInsights().filter((post) => !recentSlugs.has(post.slug));
+const FEATURED = featuredInsights().filter((post) => INSIGHTS.includes(post) && !recentSlugs.has(post.slug));
 const FEATURED_SLUGS = new Set(FEATURED.map((i) => i.slug));
 
 // Only the families that actually carry a deep-dive, in canonical FAMILIES order,

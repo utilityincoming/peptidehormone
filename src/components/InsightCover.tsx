@@ -11,7 +11,7 @@ export function InsightCover({ slug, family, accent = "text-accent", className =
   return (
     <div aria-hidden="true" className={`relative overflow-hidden ${accent} ${className}`}>
       {inline ? (
-        <svg viewBox="0 0 320 180" className="absolute inset-0 size-full" fill="none" stroke="currentColor" strokeWidth="1.4">
+        <svg viewBox="0 0 320 180" className="absolute inset-0 size-full" fill="none" stroke="currentColor" strokeWidth="1">
           {insightChains(slug).map(({ pts, opacity, lit, r }, chain) => (
             <g key={chain} opacity={opacity}>
               <path d={`M${pts.map((p) => `${p.x} ${p.y}`).join(" L")}`} opacity=".55" />

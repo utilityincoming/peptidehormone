@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Insight } from "./insights";
+import { canonicalEssay, type Insight } from "./insights";
 
 // Meta-description composition. Catalog and family records keep a terse
 // `summary` / `tagline` for cards and heroes; those same one-liners were being
@@ -96,12 +96,12 @@ export function pageMetadata({ path, title, description, image = "/opengraph-ima
 }
 
 export function insightMetadata(insight: Insight, title: string): Metadata {
-  const path = `/insights/${insight.slug}`;
+  const path = `/insights/${canonicalEssay(insight)}`;
   // " — Reference Guide" was a keyword filler on most essay titles; it added
   // length without describing the page.
   title = title.replace(/\s+[—·|-]\s+Reference Guide$/, "");
   return pageMetadata({
-    path, title, cardTitle: insight.title, article: true, image: `${path}/opengraph-image`,
+    path, title, cardTitle: insight.title, article: true, image: `/insights/${insight.slug}/opengraph-image`,
     description: clampWords(insight.dek, MAX),
   });
 }

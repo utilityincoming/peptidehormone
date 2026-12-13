@@ -286,11 +286,12 @@ export function insightLd(
   faqs?: { q: string; a: string }[],
 ): Node {
   const url = `${SITE_URL}/insights/${insight.slug}`;
-  const modified = insight.updated;
+  const modified = insight.updated && insight.updated > insight.published ? insight.updated : undefined;
   const article: Node = {
     "@type": "Article",
     "@id": url,
     headline: insight.title,
+    datePublished: insight.published,
     description: insight.dek,
     url,
     inLanguage: "en",

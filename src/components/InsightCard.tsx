@@ -6,7 +6,7 @@ import { Kicker } from "./Kicker";
 
 export function InsightCard({ post, inlineCover = false }: { post: Insight; inlineCover?: boolean }) {
   const family = getFamily(post.family);
-  const label = ({ adipokines: "Adipokines", "muscle-tgfb": "Muscle signaling" } as Record<string, string>)[post.family] ?? family?.name ?? "Peptide science";
+  const label = family!.name;
   return (
     <article className="insight-card group relative">
       <InsightCover inline={inlineCover} slug={post.slug} family={post.family} accent={family?.accent} className="insight-cover mb-4 aspect-[16/9] rounded-sm" />
@@ -16,8 +16,13 @@ export function InsightCard({ post, inlineCover = false }: { post: Insight; inli
       </h2>
       <p className="mt-2 text-sm leading-6 text-secondary">{post.summary}</p>
       <p className="mt-auto pt-4 text-xs text-muted">
-        Peptide Hormone editorial team · {post.updated ? <time dateTime={post.updated}>Updated {post.updated}</time> : <>Reviewed {post.reviewed}</>}
+        <EssayDates post={post} />
       </p>
     </article>
   );
+}
+
+export function EssayDates({post}:{post:Insight}) {
+  return <>Published <time dateTime={post.published}>{post.published}</time>
+    {post.updated && post.updated > post.published && <> · Updated <time dateTime={post.updated}>{post.updated}</time></>}</>;
 }

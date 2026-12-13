@@ -2452,7 +2452,7 @@ const THREADS: Record<string, string> = {
   glutathione:
     "The shortest peptide almost every cell makes, and it is not a message at all. It is the spare chemistry the cell keeps on hand for itself.",
   "bpc-157":
-    "Thirty people entered the published human record without a single placebo comparison.",
+    "The placebo group is missing from every published human report.",
   "tb-500":
     "A synthetic fragment sold under the name of the protein it came from. The parent biology is genuine; the fragment's own human evidence is not yet there.",
   epitalon:

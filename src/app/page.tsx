@@ -66,7 +66,7 @@ const STATS: { n: string; label: string }[] = [
   { n: `${referenceCounts.molecules}`, label: "molecules" },
   { n: `${referenceCounts.families}`, label: "signaling families" },
   { n: `${referenceCounts.essays}`, label: "essays" },
-  { n: `${referenceCounts.comparisons}`, label: "comparisons" },
+  { n: `${referenceCounts.comparisons}`, label: "comparison pages" },
   { n: `${referenceCounts.tools}`, label: "tools" },
 ];
 
