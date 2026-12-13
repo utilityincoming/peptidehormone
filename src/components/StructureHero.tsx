@@ -29,7 +29,7 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
 
   return (
     <figure className="scientific-frame">
-      <InstrumentHeader label="Cryo-EM structures" reference={structures.map(s => s.id).join(" / ")} />
+      <InstrumentHeader model label="Cryo-EM structures" reference={structures.map(s => s.id).join(" / ")} />
       <div className={compactPayload ? "profile-structures" : "grid grid-cols-3 gap-2 sm:gap-4"}>
         {structures.map((s) => {
           const pep = peptidePath(s.peptide);

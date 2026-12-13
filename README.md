@@ -1,39 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Peptide Hormone
 
-## Getting Started
+[PeptideHormone.com](https://peptidehormone.com) is an independent educational reference. We grade claims, cite primary records, and keep suppliers, affiliate links and sponsorships out of the catalog.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node 26, npm and a recent Chromium. Run `npm ci`, copy `.env.example` to `.env.local` for optional integrations, and run `npm run dev`. Open [localhost:3000](http://localhost:3000). Catalog pages and tools work without API credentials. Keep credentials out of source control.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 App Router pages in `src/app` render on the server. React 19 client components handle the search palette, research conversation and interactive tools. Tailwind 4 and `globals.css` define the shared visual system.
+- `src/lib/hormones.ts`, `families.ts`, `references.ts`, `regulatory.ts` and `evidence/` hold curated facts. Review dates belong to their records. Automated count refreshes never establish efficacy or approval.
+- `src/lib/insights.ts` indexes authored essays. `compare.ts` defines published pairs. Keep the sitemap, canonical links and social cards aligned with those registries.
+- `src/middleware.ts` assigns a fresh CSP nonce on every request. Use `JsonLd` for structured data. Stripe origins are scoped to the embedded checkout document.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` and `npm test` | ESLint and TypeScript node:test suites |
+| `npm run build` and `npm start` | Compile and serve production locally |
+| `npx playwright install chromium` and `npm run test:browser` | Run desktop and mobile journeys against a completed build on port 3100. Set CHROMIUM_EXECUTABLE_PATH to reuse a local browser. |
+| `npm run check:pass` | Check checkout configuration and provider connectivity |
+| `npm run evidence:refresh` | Refresh trial and publication counts. Review the generated diff. |
+| `npm run check:identifiers` and `npm run check:structure` | Check external identifiers and deposited coordinates |
+| `npm run gsc` | Generate private Search Console reports with a read-only service account |
+| `npm run indexnow:ping` | Submit the deployed public sitemap after production succeeds |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [the UX audit](docs/ux-audit/README.md) for viewport and performance checks.
 
 ## Research Pass (metered research agent)
 
@@ -75,27 +68,8 @@ Readers without a pass get a signed, HttpOnly quota cookie that rolls over at UT
 midnight; the chat route returns `402` with `code: "quota_exhausted"` once it is spent.
 Redeeming a code at `POST /api/pass` sets the pass cookie. See `src/lib/pass.ts`.
 
-Purchases go through Stripe embedded Checkout at `/research/pass`. On
-`checkout.session.completed` the webhook mints a signed code from the session id
-(retries re-send the same code) and emails it via Resend when `RESEND_API_KEY` and
-`PASS_EMAIL_FROM` are set; otherwise the code is logged for manual delivery. Minted
-codes verify by signature; with Vercel KV linked (`KV_REST_API_URL`/`KV_REST_API_TOKEN`)
-each is redeemable exactly once. `STRIPE_INTEGRATION_TODO.md`
-lists the remaining Stripe setup.
+## Deploy
 
-## Search Console and indexing
+Connect the repository to Vercel using its Next.js preset and Node 26. Configure preview and production separately. Keep a stable random PASS_SECRET per environment and configure Stripe keys, the matching one-time Price, signed webhook, durable KV, and a verified Resend sender. See [.env.example](.env.example) and [the checkout checklist](STRIPE_INTEGRATION_TODO.md). Keep server keys private. NEXT_PUBLIC values are public and included in client builds.
 
-Crawl surface is defined in `src/app/robots.ts` (allows everything but `/api/`) and
-`src/app/sitemap.ts` (hubs, vendors, families, insights, molecules, tools, and one
-direction of each comparison pair). Every indexable page sets its own canonical URL;
-`/search` and `/research/pass` are `noindex`. Comparison pages render in both orders
-(`a-vs-b` and `b-vs-a`) but canonicalise to one — parent/native molecule first, otherwise
-alphabetical (`canonicalComparePair` in `src/lib/compare.ts`) — so Search Console does not
-report them as duplicates.
-
-| Variable | Purpose |
-| --- | --- |
-| `GOOGLE_SITE_VERIFICATION` | Content value of the Search Console HTML-tag verification. Emits `<meta name="google-site-verification">` site-wide; leave unset if the property is verified via DNS or Vercel. |
-
-After deploying, submit `https://peptidehormone.com/sitemap.xml` once under *Sitemaps* in
-Search Console; it is regenerated on every build.
+Run all four checks above, verify a preview using Stripe test credentials, and check a receipt and redemption before promoting. On production verify the canonical domain, CSP response and sitemap. Set GOOGLE_SITE_VERIFICATION only for HTML-based Search Console verification. Submit [the sitemap](https://peptidehormone.com/sitemap.xml) once. The IndexNow workflow reads it after successful production deployments.

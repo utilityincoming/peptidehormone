@@ -9,7 +9,7 @@ const sequence = data.sequence.split("");
 export function SequenceSignalHero({ compactPayload = false }: { compactPayload?: boolean }) {
   return (
     <figure className={`scientific-frame ${styles.plate}`}>
-      <InstrumentHeader label="OXTR backbone" reference="PDB 7RYC · 2.90 Å" />
+      <InstrumentHeader model label="OXTR backbone" reference="PDB 7RYC · 2.90 Å" />
       <div className={styles.sequence}>
         <p className={styles.label}>Mature oxytocin</p>
         <ol className={styles.residues} aria-label="Oxytocin amino acid sequence">

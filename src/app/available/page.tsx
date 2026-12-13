@@ -60,6 +60,9 @@ export default function AvailablePage() {
               {items.length} catalog molecules circulate mainly as research-use material, and {thin} of
               them rest on preclinical or limited evidence alone.
             </p>
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-secondary">
+              A research-use listing gives no approval for human use. The <Link href="/methodology" className="underline">evidence tiers</Link> describe how much research supports a claim. A laboratory finding alone cannot establish safety in people.
+            </p>
           </Container>
         </section>
 

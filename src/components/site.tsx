@@ -101,7 +101,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <Container className="border-t border-ink/[0.06] py-6 text-xs">
-        <p className="text-muted">PeptideHormone.com © 2027</p>
+        <p className="text-muted">PeptideHormone.com © {process.env.BUILD_YEAR}</p>
       </Container>
     </footer>
   );

@@ -107,6 +107,9 @@ export default async function CyclePlannerPage({
             research-use, not approved for human use.
           </p>
 
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-secondary">
+            The planner can show an unapproved compound alongside a medicine. A calculated timeline cannot establish a safe schedule or combination. Check the <Link className="underline" href="/methodology">evidence tiers</Link> to see which claims have human data.
+          </p>
           <p className="cp-no-print mt-5 text-sm text-secondary">
             Looking for the thymosin α1 research?{" "}
             <Link href="/insights/two-ways-to-bottle-a-gland#thymosin-alpha-1-evidence" className="text-accent underline underline-offset-2">
