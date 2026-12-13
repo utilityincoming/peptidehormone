@@ -14,7 +14,7 @@ test("only explicit estimates get half-life claims and model inputs", () => {
     assert.doesNotMatch(JSON.stringify(hormoneLd(h)), /The reported circulating half-life/);
   }
   assert.equal(halfLifeTier({ ...getHormone("insulin")!, slug: "new-entry" }), undefined);
-  for (const slug of ["mgf", "igf-1-lr3", "survodutide", "amycretin", "kpv", "epitalon", "ara-290", "ghk-cu", "aod-9604", "bpc-157"]) {
+  for (const slug of ["mgf", "igf-1-lr3", "survodutide", "amycretin", "kpv", "epitalon", "ara-290", "ghk-cu", "aod-9604", "bpc-157", "dsip", "selank", "semax"]) {
     const h = getHormone(slug)!;
     assert.ok(h.pkNote);
     assert.equal(halfLifeTier(h), undefined);
@@ -38,7 +38,7 @@ test("formulation and cohort limits survive in FAQ and structured data", () => {
     for (const link of h.pkSources!) assert.ok(graph.includes(link.url));
   }
   const pairs = staticComparePairs();
-  for (const [a, b] of [["tesamorelin", "ghrelin"], ["kisspeptin", "lh"]]) {
+  for (const [a, b] of [["tesamorelin", "ghrelin"], ["kisspeptin", "lh"], ["dsip", "trh"]]) {
     assert.ok(pairs.some(([x, y]) => x === a && y === b));
   }
 });
@@ -89,6 +89,26 @@ test("outcomes retain the matching experiment, sponsor or product record", () =>
     ["cagrilintide", "nausea", "34798060"],
     ["sermorelin", "determined", "2013-04827"],
     ["ss-31", "open-label extension", "dailymed.nlm.nih.gov"],
+    ["lh", "In 2016", "2016-08336"],
+    ["oxytocin", "290 participants", "34644471"],
+    ["semax", "Three hours", "16635254"],
+    ["selank", "84 genes", "26924987"],
+    ["dsip", "radioimmunoassay", "6895671"],
+    ["mots-c", "CD-1", "PMC7817689"],
+    ["goserelin", "4.2 hours", "294b168b"],
+    ["igf-2", "P3 and P4", "PMC9221339"],
+    ["glutathione", "Cysteine availability", "22995213"],
+    ["ghrelin", "28%", "11739476"],
+    ["somatostatin", "Veldhuis", "14715838"],
+    ["alpha-msh", "Hedley", "9523335"],
+    ["calcitonin", "rat osteoclasts", "12632184"],
+    ["pth", "Neer", "11346808"],
+    ["growth-hormone", "nine adults", "19470622"],
+    ["amylin", "Cooper", "10.1073/pnas.84.23.8628"],
+    ["humanin", "F11", "PMC33469"],
+    ["secretin", "Bayliss", "16992627"],
+    ["trh", "pyroglutamate", "16472189"],
+    ["exenatide", "Heloderma", "1313797"],
   ]) {
     const h = getHormone(slug)!;
     const index = h.facts.findIndex(f => f.includes(phrase));
@@ -98,6 +118,10 @@ test("outcomes retain the matching experiment, sponsor or product record", () =>
 });
 
 test("depot release, effective half-life and immediate-release models stay distinct", () => {
+  const solution = getHormone("goserelin")!;
+  assert.match(solution.halfLife!, /solution, normal renal function/);
+  assert.equal(solution.halfLifeMin, 252);
+  assert.match(regulatoryFor("lh")!.source!.url, /2016-08336/);
   const depot = getHormone("lanreotide")!;
   assert.match(depot.halfLife!, /23–30 days.*Somatuline Depot/);
   assert.equal(halfLifeTier(depot), "clinical");

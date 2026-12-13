@@ -293,7 +293,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   lh: {
     status: "withdrawn",
-    basis: "Lutropin alfa (Luveris) was approved for ovarian stimulation but has no current US label; LH activity is now supplied via hCG or menotropins (Menopur).",
+    basis: "The FDA withdrew approval of Luveris (lutropin alfa) in 2016 at the sponsor’s request. This action concerned the Luveris application.",
   },
   fsh: {
     status: "approved",
@@ -511,7 +511,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   semax: {
     status: "restricted",
-    basis: `Approved as a nootropic in Russia; no FDA approval or US trials. ${WITHDRAWN}`,
+    basis: WITHDRAWN,
   },
   "ara-290": {
     status: "investigational",
@@ -580,6 +580,7 @@ const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
   "thymosin-alpha-1": { label: "FDA review", url: "https://www.fda.gov/media/183820/download" },
   myostatin: dailymed("apitegromab"),
   "ghk-cu": FDA_SAFETY_RISKS,
+  lh: { label: "FDA withdrawal of Luveris approval", url: "https://www.federalregister.gov/documents/2016/04/12/2016-08336/emd-serono-withdrawal-of-approval-of-a-new-drug-application-for-luveris" },
   kisspeptin: FDA_SAFETY_RISKS,
   survodutide: { label: "SYNCHRONIZE-CVOT", url: "https://clinicaltrials.gov/study/NCT06077864" },
 };
