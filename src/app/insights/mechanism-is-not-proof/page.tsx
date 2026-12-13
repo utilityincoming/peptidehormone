@@ -26,7 +26,7 @@ const REF = {
 const FAQS = [
   {
     q: "What does 'the mechanism is real but it's not proven' mean?",
-    a: "It means the molecule genuinely does what the biology says — there is a receptor, a pathway, a plausible chain of cause and effect — but that is a different and much weaker claim than 'it produces the benefit people want.' Mechanism sits near the bottom of the evidence ladder: it is abundant, cheap to establish, and only loosely predictive of whether a drug helps a person. Proof of benefit sits near the top, and it takes controlled human trials that most peptide claims have never had.",
+    a: "It means the molecule does what the biology says — there is a receptor, a pathway, a plausible chain of cause and effect — but that is a different and much weaker claim than 'it produces the benefit people want.' Mechanism sits near the bottom of the evidence ladder: it is abundant, cheap to establish, and only loosely predictive of whether a drug helps a person. Proof of benefit sits near the top, and it takes controlled human trials that most peptide claims have never had.",
   },
   {
     q: "What is a surrogate marker, and why is it a trap?",
@@ -38,11 +38,11 @@ const FAQS = [
   },
   {
     q: "Why does independent replication matter so much?",
-    a: "Because replication is the audit. A striking result produced by one lab, and never reproduced by an unrelated group, is not proven — it is unaudited, which is a different and more honest word than either 'true' or 'false.' A claim is only as trustworthy as the number of independent people who can check it and get the same answer. When the finding and the people who produced it occupy the same room, the strongest-sounding claims deserve the most caution.",
+    a: "An independent group brings a new sample and a separate set of decisions about measurement and analysis. Replication tests whether the result survives those changes.",
   },
   {
     q: "If the evidence is weak, why cover these molecules at all?",
-    a: "Because low-rung evidence is still real science, and often genuinely exciting — mechanism and animal data are where discovery lives and the frontier works as it should. The problem is never having early evidence; it is selling early evidence as if it were proof. Grading a claim by its true rung, plainly, lets a reader stay excited about the biology while staying honest about the benefit. Downgrading a claim is free; upgrading it requires a source.",
+    a: "In the MK-677 trial, older adults gained lean mass without a corresponding improvement in strength. If you ask whether lean mass changed, the scan answers. For strength, read the performance tests.",
   },
 ];
 
@@ -196,13 +196,7 @@ export default function Article() {
                 about its own population; it does not hand you a league table.
               </P>
               <P>
-                The second is the top rung itself: <Em>independent replication</Em>. A striking
-                finding produced by a single group and never reproduced by anyone else is not
-                proven — it is <Em>unaudited</Em>, which is a more honest word than true or
-                false. The reasons a lone result tends to be wrong — small studies, small
-                effects, flexible analysis, and a stake in the answer — are the ones Ioannidis
-                laid out in the most-cited argument for why most published findings don&rsquo;t
-                hold up (
+                Independent replication matters because chance and bias affect individual studies. Ioannidis examined the roles of small samples, flexible analyses and financial interests (
                 <a href={REF.ioannidis} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Ioannidis, PLoS&nbsp;Med, 2005
                 </a>
@@ -210,7 +204,7 @@ export default function Article() {
                 <Link href="/insights/the-clock-you-cant-audit" className={LINK}>
                   Epitalon&rsquo;s
                 </Link>{" "}
-                telomerase and longevity claims are the clean example: elegant, bold, and
+                telomerase and longevity claims are one example. The results are
                 almost entirely confined to the network that produced them. And a rung below
                 even that is the one the{" "}
                 <Link href="/insights/the-trial-that-hasnt-reported" className={LINK}>
@@ -233,11 +227,7 @@ export default function Article() {
                 selling a receptor as a result.
               </P>
               <P>
-                So the discipline is not scepticism for its own sake; it is calibration. Say
-                which rung a claim sits on, plainly, and a reader can be genuinely excited about
-                the biology while staying honest about the benefit. The standard the whole
-                catalog runs on captures it in one line: a lower grade needs no new source, but
-                upgrading it requires a source.
+                In the MK-677 trial, the extra lean mass showed up on the scan. The strength tests supplied the missing comparison.
               </P>
             </Section>
 

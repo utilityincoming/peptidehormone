@@ -205,7 +205,7 @@ export default function Article() {
 
             <Section title="Does the GIP half earn its place?">
               <P>
-                If the molecule leans on GIP, the obvious question is whether GIP
+                If the molecule leans on GIP, the next question is whether GIP
                 contributes anything, since the role of the GIP receptor in metabolism
                 was contested for years. Three lines of evidence say it does, with the
                 usual caveat about where each one comes from.
@@ -239,7 +239,7 @@ export default function Article() {
                 </a>
                 ), which would let a person tolerate more of the drug.
               </P>
-              <Callout label="The genuinely strange part">
+              <Callout label="Two receptors, different responses">
                 The GIP receptor is the one target where both <Em>activating</Em> and{" "}
                 <Em>blocking</Em> it have produced weight loss alongside GLP-1 activity.
                 A selective GIP receptor <Em>agonist</Em> caused modest weight loss on
@@ -288,7 +288,7 @@ export default function Article() {
               <TheTwoReadings />
             </Section>
 
-            <Section title="Reading tirzepatide honestly">
+            <Section title="What tirzepatide changed">
               <P>
                 None of this diminishes the drug. It makes it more interesting. The
                 flat &ldquo;two is better than one&rdquo; summary hides the actual
@@ -301,7 +301,7 @@ export default function Article() {
                   ["Not a GLP-1 drug with GIP added", "Tirzepatide is built on the GIP sequence and modified to also hit the GLP-1 receptor, not the reverse."],
                   ["Imbalanced", "At clinical doses it occupies the GIP receptor more than the GLP-1 receptor. The two halves are not equal."],
                   ["Biased", "At the GLP-1 receptor it favors cAMP signaling over beta-arrestin, so it internalizes the receptor less than native GLP-1 does."],
-                  ["The GIP half contributes", "Human islets, clamp studies and mouse work all point to real GIP-receptor contributions, including a possible easing of nausea — though some of this is preclinical."],
+                  ["Three measurements", "Blocking GIP receptors reduced insulin release in human islets. A human clamp measured insulin sensitivity and beta-cell function. The mouse study tested insulin sensitivity with weight held constant."],
                   ["The trial is a result, not a mechanism", "SURMOUNT-5 shows tirzepatide produced more weight loss than semaglutide. It does not isolate which molecular feature caused the difference."],
                 ]}
               />

@@ -102,14 +102,7 @@ export default function Article() {
                 ).
               </P>
               <P>
-                The obvious reading, that{" "}
-                <Link href="/hormones/lh" className={LINK}>LH</Link> causes the flash,
-                was wrong, and people knew it quickly: women whose pituitary had been
-                removed, and who therefore made no LH at all, still had hot flashes.
-                So the flash and the pulse were not cause and effect. They were two
-                outputs of something upstream, something in the brain that ticked, and
-                that nobody could yet name. The clue sat there for three decades, until
-                a peptide found in a cancer lab led back to it.
+                Hot flushes were also <a href="https://pubmed.ncbi.nlm.nih.gov/922421/" className={LINK}>reported after pituitary removal</a>. That observation separates the symptom from the pituitary pulse of <Link href="/hormones/lh" className={LINK}>LH</Link>. Synchrony alone leaves open the possibility of a common upstream signal.
               </P>
             </Section>
 

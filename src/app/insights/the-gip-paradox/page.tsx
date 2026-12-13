@@ -134,7 +134,7 @@ export default function Article() {
                   ],
                   [
                     "It isn't settled yet",
-                    "the honest answer is that the field does not fully agree on GIP's contribution, and the two strategies are, in part, a live experiment being run at scale to find out",
+                    "the field does not fully agree on GIP's contribution, and the two strategies are, in part, a live experiment being run at scale to find out",
                   ],
                 ]}
               />
@@ -157,14 +157,7 @@ export default function Article() {
 
             <Section title="Why the paradox matters">
               <P>
-                Step back and the GIP puzzle is the cleanest possible refutation of the{" "}
-                <Link href="/insights/is-there-a-glp-4" className={LINK}>&ldquo;bigger number&rdquo; model</Link>{" "}
-                of this field. If two molecules can hit the same receptor in opposite
-                directions and both win, then &ldquo;more agonism&rdquo; was never the axis of
-                progress. What matters is <Em>net signaling</Em> in the right tissues over the
-                right timescale — a far more interesting design target than raw potency, and
-                one that rewards cleverness like maridebart&rsquo;s antibody trick over brute
-                force.
+                SURMOUNT-1 compared tirzepatide with placebo over 72 weeks. The phase 2 maridebart cafraglutide study compared its dosing regimens with placebo over 52 weeks. Both molecules act at GLP-1 receptors too. Neither comparison isolates the effect of changing GIP activity alone.
               </P>
               <P>
                 It also reframes GIP itself. Far from a settled &ldquo;second incretin,&rdquo;

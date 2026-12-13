@@ -113,14 +113,11 @@ export default function Article() {
 
             <Section title="Why a pre-disabled brake is a gift to drug designers">
               <P>
-                Here is where the biology becomes a strategy. If the live signal is only
-                the last step of a cascade, then every step before it is a place to
-                intervene - and the earlier you cut in, the more selective you can be. The
-                muscle-preservation programs map exactly onto the states of this pathway:
+                An antibody might bind the precursor, the mature ligand or its receptor. To judge selectivity, check which related proteins the researchers included in the binding assay.
               </P>
               <Bullets
                 items={[
-                  ["Catch it latent - apitegromab", "Scholar Rock's antibody (SRK-015) binds the pro and latent forms and blocks that second, arming cut - so myostatin never gets released in the first place. Because only myostatin is stored this way, going after the latent form is the most selective move available."],
+                  ["Before activation", "Apitegromab binds pro- and latent myostatin and limits release of the active ligand."],
                   ["Trap it after release - follistatin", "The body's own antagonist waits at the next altitude down, binding the mature ligand after release and neutralizing it. Raising follistatin is the endogenous way to mop up whatever does get armed."],
                   ["Block the dock - bimagrumab", "At the bottom of the pathway sits the receptor itself; an antibody there shuts out myostatin and its relatives together. Broadest effect, lowest selectivity."],
                 ]}
@@ -161,9 +158,7 @@ export default function Article() {
                 signals not by how much it makes but by <Em>when it lets them speak</Em>.
                 Native <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> is
                 controlled by how fast it is destroyed; myostatin, by how deliberately it
-                is switched on. Read the control system and the drug targets fall out of
-                it - which is the whole reason the pro-form, not the active one, became the
-                most selective way in.
+                is switched on. A precursor-binding antibody acts before the active ligand reaches its receptor.
               </P>
             </Section>
 
@@ -278,8 +273,8 @@ function ActivationDiagram() {
         })}
       </EssayDiagram>
       <figcaption className="figure-caption">
-        Two cuts in a fixed order arm the brake. Every state before the last is a place a
-        drug can intercept - and the earlier the altitude, the more selective the block.
+        Two cuts in a fixed order activate myostatin. Each precursor state offers
+        a place to intervene. The diagram shows timing, not comparative selectivity.
       </figcaption>
     </figure>
   );

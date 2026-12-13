@@ -111,13 +111,13 @@ export default function Article() {
                 <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>&rsquo;s
                 circulating half-life is roughly{" "}
                 <Link href="/tools/half-life?t12=1.5&unit=min" className={LINK}>one to two minutes</Link>.
-                The enzyme <Term slug="dpp-4">DPP-4</Term> severs it at the His7&ndash;Ala8 bond within minutes;
+                The enzyme <Term slug="dpp-4">DPP-4</Term> cuts after Ala8, removing His7 and Ala8 within minutes;
                 the kidney mops up the rest. A hormone this good and this short-lived
                 is a pharmacology problem disguised as a discovery.
               </Callout>
             </Section>
 
-            <Section title="The lizard that ate twice a year">
+            <Section title="A peptide in Gila monster venom">
               <P>
                 Enter the second character at that Bronx VA. John Eng, an
                 endocrinologist trained in the Yalow tradition of assay-building, had a
@@ -127,13 +127,7 @@ export default function Article() {
                 reads as: something in there is talking to the exocrine pancreas.
               </P>
               <P>
-                The animal itself is the clue. The Gila monster (<Em>Heloderma
-                suspectum</Em>) is a desert lizard that eats only a handful of enormous
-                meals a year and fasts, sometimes for months, between them. A pancreas
-                that swings from gorging to starving and back is exactly where you would
-                expect to find an unusually durable metabolic signal. In 1992 Eng
-                isolated it: <Em>exendin-4</Em>, a 39-residue peptide from the
-                lizard&rsquo;s salivary venom, about 53% identical to human GLP-1 — close
+                In a <a href="https://pubmed.ncbi.nlm.nih.gov/17872997/" className={LINK}>feeding study</a>, researchers described a lizard that eats meals weighing up to a third of its body mass. In 1992 John Eng and colleagues isolated <Em>exendin-4</Em> from the venom of the Gila monster (<Em>Heloderma suspectum</Em>). The 39-residue peptide was about 53% identical to human GLP-1 —
                 enough to activate the human GLP-1 receptor, foreign enough to behave
                 differently (
                 <a href={REF.eng} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -145,9 +139,7 @@ export default function Article() {
                 The difference that mattered was a single amino acid. Human GLP-1 has
                 alanine at position 2, the residue DPP-4 grabs. Exendin-4 has{" "}
                 <Em>glycine</Em> there. DPP-4 cannot get a grip, so the lizard peptide
-                survives in circulation for hours rather than minutes. Evolution had
-                already solved the exact problem that had defeated the drug developers —
-                in a venom gland, for reasons that have nothing to do with diabetes.
+                survives longer in circulation. The isolation paper leaves the evolutionary reason open.
               </P>
               <LineageDiagram />
               <P>
@@ -238,9 +230,7 @@ export default function Article() {
                 genealogy is almost visible. On the network&rsquo;s sources,{" "}
                 <Em>GLP-1</Em> is semaglutide, <Em>GLP-2</Em> is tirzepatide, and{" "}
                 <Em>GLP-3</Em> is retatrutide — a single-, double-, triple-receptor
-                stack sold as a numbered ladder. Every one of them is a great-great-
-                descendant of a lizard&rsquo;s meal schedule, refined through a fatty
-                acid, a swapped residue, an added receptor.
+                sold as a numbered ladder. Count the receptors each molecule activates and the nickname starts to make sense.
               </P>
               <BestSellers />
               <P>
@@ -252,7 +242,7 @@ export default function Article() {
                 these molecules ahead of the clinics, are their own stories in{" "}
                 <Link href="/insights/what-you-can-actually-get" className={LINK}>what you can actually get</Link>{" "}
                 and{" "}
-                <Link href="/insights/early-adopters-catalog" className={LINK}>the community found it first</Link>.
+                <Link href="/insights/early-adopters-catalog" className={LINK}>from a forum post to a trial</Link>.
               </P>
             </Section>
 
@@ -342,7 +332,7 @@ function CrossLink({ href, label }: { href: string; label: string }) {
 function LineageDiagram() {
   const steps: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "Human GLP-1", sub: "Ala at position 2 · half-life ~2 min", color: "var(--accent-blue)" },
-    { label: "DPP-4 clips it", sub: "His7–Ala8 bond severed in minutes", color: "var(--accent-purple)" },
+    { label: "DPP-4 clips it", sub: "His7 and Ala8 removed in minutes", color: "var(--accent-purple)" },
     { label: "Exendin-4 (Gila monster)", sub: "Gly at position 2 → enzyme can't grip", color: "var(--accent)", highlight: true },
     { label: "Exenatide · Byetta 2005", sub: "first GLP-1 drug — half-life in hours", color: "var(--accent-teal)" },
     { label: "The modern class", sub: "acylation + engineered residues → days", color: "var(--accent)" },

@@ -108,7 +108,7 @@ export default function Article() {
                 had moved the young direction.
               </P>
               <Callout label="The design choice that matters">
-                Starting at twenty months is the honest version of this experiment.
+                Starting at twenty months is one reading of this experiment.
                 A drug that only works when given to young animals for life is a
                 curiosity; a drug that works when given to the already-old is a
                 candidate. Semaglutide has now passed the same late-start test
@@ -243,25 +243,10 @@ export default function Article() {
 
             <Section title="The human mortality estimate">
               <P>
-                There is no human lifespan trial of semaglutide and there will not be
-                one for a long time; the drug is too new and the endpoint too slow.
-                What exists is SELECT: more than seventeen thousand adults with
-                cardiovascular disease and obesity but no diabetes, randomised to
-                semaglutide 2.4 mg or placebo and followed for about three years. The
-                trial was built to measure heart attacks and strokes, and it found a
-                20% reduction in those. Below the primary endpoint sat a secondary
-                one that got less attention: all-cause death fell by about 19% too,
-                and the reduction was not confined to cardiovascular death.
-                Non-cardiovascular deaths, including infections, came down as well.
+                In <a href="https://pubmed.ncbi.nlm.nih.gov/37952131/" className={LINK}>SELECT</a>, 17,604 adults with established cardiovascular disease, overweight or obesity and no diabetes received semaglutide or placebo. Over a mean 39.8 months, 6.5% versus 8.0% experienced the primary composite of cardiovascular death, nonfatal myocardial infarction or nonfatal stroke.
               </P>
               <P>
-                That is not a longevity trial and it should not be read as one. A
-                three-year mortality reduction in sick, heavy, middle-aged people is a
-                treatment effect, not a slowing of the clock. But it is the human
-                observation that sits closest to what the mouse paper is claiming,
-                and it points the same direction. When the epidemiology and the
-                mechanism agree, that is the moment a field earns the right to design
-                the real experiment.
+                In a <a href="https://pubmed.ncbi.nlm.nih.gov/39217559/" className={LINK}>separate analysis of deaths</a>, Scirica and colleagues reported an all-cause mortality hazard ratio of 0.81 (95% CI 0.71–0.93). Fewer infection deaths accounted for much of the difference in noncardiovascular mortality. The investigators counted deaths during follow-up. They did not measure a change in the rate of ageing.
               </P>
             </Section>
 
@@ -278,9 +263,7 @@ export default function Article() {
                 benefit holds when the restriction arm is pair-fed to the drug; which
                 of the ageing readouts come from central receptor action and which
                 from eating less; whether any of it translates to a human on a
-                weekly pen for thirty years. The mouse has said something genuinely
-                new about what calorie restriction is. It has not said anything
-                about how long you will live.
+                weekly pen for thirty years. The mouse experiment leaves human lifespan open.
               </P>
             </Section>
 

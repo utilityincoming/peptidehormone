@@ -155,13 +155,7 @@ export default function Article() {
                 <a href={REF.buckley} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Buckley et&nbsp;al., Sci&nbsp;Transl&nbsp;Med, 2018
                 </a>
-                ). Even then, bioavailability is around <Em>1%</Em> — so
-                the tablet must carry many times more drug than the injection to
-                compensate. And it is fragile: it works only taken on an empty stomach
-                under strict water and timing constraints, and absorption still varies
-                widely from person to person and day to day. That is the state of the art
-                for oral peptides — an enormous engineering effort to claw back a single
-                percent, under conditions most real-world users won&rsquo;t hold to.
+                ). The oral semaglutide formulation pairs the peptide with SNAC. For exposure estimates, check which tablet the participants swallowed, how much water they used and how long they waited before eating. The <Link href="/insights/permeation-enhancers" className={LINK}>formulation comparison</Link> follows those conditions.
               </P>
               <Callout label="Buyer beware">
                 A permeation enhancer or protease inhibitor validated for one peptide in
@@ -186,7 +180,7 @@ export default function Article() {
               <P>
                 The nose is the one needle-free route with a genuine, established track
                 record — but only within strict limits, and understanding those limits is
-                the whole point. The nasal mucosa is thin, richly vascularized, has real
+                the distinction. The nasal mucosa is thin, richly vascularized, has real
                 surface area across the turbinates, and drains straight into the
                 bloodstream, <Em>skipping first-pass metabolism by the liver</Em>. That
                 makes it attractive. It becomes <Em>efficacious</Em> only when three
@@ -216,7 +210,7 @@ export default function Article() {
                 the spray toward the throat in roughly fifteen to twenty minutes, so the
                 absorption window is short; the mucosa has its own enzymes; a head cold
                 can tank uptake; and you can only instill a few microliters per nostril.
-                The honest summary: the nose works for <Em>small, potent</Em> molecules
+                Check the sample: the nose works for <Em>small, potent</Em> molecules
                 where a low and somewhat variable absorbed fraction is still enough. It
                 is a real route — but a narrow one, not a general escape from the needle.
               </P>

@@ -56,9 +56,7 @@ export default function Article() {
               </P>
               <P>
                 In a <a className={LINK} href={REF.mmp2}>fibroblast culture experiment</a>, Siméon and colleagues
-                found that GHK-Cu increased expression of one such enzyme, matrix metalloproteinase 2 (MMP-2).
-                That result tells us how cells responded to the copper complex. It leaves two questions open.
-                How much active enzyme reached the matrix? And what did the tissue look like after remodeling?
+                found increased expression of matrix metalloproteinase 2 (MMP-2) in cultured fibroblasts exposed to GHK-Cu. The assay leaves a further question. How much of that enzyme was active in the surrounding tissue?
               </P>
             </Section>
 
@@ -103,7 +101,7 @@ export default function Article() {
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/hormones/ghk-cu" label="GHK-Cu — the reference monograph" />
-                <CrossLink href="/families/repair" label="Repair & regenerative — the family, graded honestly" />
+                <CrossLink href="/families/repair" label="Repair & regenerative — the family, evidence by molecule" />
               </ul>
             </div>
 

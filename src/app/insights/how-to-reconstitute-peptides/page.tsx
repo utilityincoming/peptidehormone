@@ -80,13 +80,7 @@ export default function Article() {
                 A vial of freeze-dried medicine leaves the factory without most of its water. The liquid specified on the label sets the final concentration. How it enters the vial matters for sterility and stability.
               </P>
               <P>
-                That is why there is no responsible universal instruction that begins
-                &ldquo;add this much bacteriostatic water to any peptide.&rdquo; A vial label
-                has to answer four questions first: <Em>what molecule and formulation is
-                this, what diluent is specified, what final concentration will result, and
-                how long is that exact solution stable?</Em> If the vial, pharmacy label,
-                and instructions do not answer them consistently, stop there. Do not use
-                online arithmetic to repair missing product information.
+                Two labels carry the name tesamorelin. EGRIFTA SV and EGRIFTA WR specify different diluents and different storage windows after mixing. Match the full product name to its instructions before you interpret a volume. If the vial, pharmacy label and instructions disagree, ask the dispensing pharmacist.
               </P>
               <Callout label="The governing rule">
                 For an approved or pharmacy-dispensed product, follow the instructions for

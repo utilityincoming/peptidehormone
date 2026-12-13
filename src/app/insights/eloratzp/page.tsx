@@ -107,10 +107,7 @@ export default function Article() {
 
             <Section title="What the 48-week readout actually said">
               <P>
-                Lilly randomised 367 adults with obesity and type 2 diabetes across ten
-                arms for 48 weeks and reported at EASD in Milan on 30 September 2026. It
-                is a press release and a conference presentation; the paper has not been
-                published (
+                In a sponsor disclosure at EASD on 30 September 2026, Lilly reported a 48-week comparison across ten arms in 367 adults with obesity and type 2 diabetes. The comparison here is eloralintide plus tirzepatide versus tirzepatide alone (
                 <a href={REF.eloraTzp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lilly, 30 September 2026
                 </a>
@@ -187,8 +184,7 @@ export default function Article() {
                 <Link href="/insights/the-note-without-the-incretin" className={LINK}>
                   The note without the incretin
                 </Link>
-                . This page is the stack: whether that amylin note is worth adding to
-                the best incretin Lilly already sells.
+                . Here the question is how much the combination adds to tirzepatide alone.
               </P>
             </Section>
 

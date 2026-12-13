@@ -124,20 +124,10 @@ export default function Article() {
                 <a href={REF.holst} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Holst, Physiol Rev, 2007
                 </a>
-                ). For decades that two-minute lifespan was the whole problem:
-                everyone knew what GLP-1 did, and nobody could keep it around long
-                enough to use.
+                ). DPP-4 removes the first two residues of active GLP-1, cutting just after alanine at position 8.
               </P>
               <P>
-                The solution, in the end, was one residue. DPP-4 only cuts when
-                it recognizes the amino acid at the eighth position. Change that
-                one residue to something the enzyme can&rsquo;t read, and the
-                peptide survives — still folded into almost the same shape, still
-                binding the same receptor, still carrying the same message.{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link>{" "}
-                does exactly this: it differs from human GLP-1 by two substitutions
-                (one of them that protective residue) and an attached fatty acid,
-                and it lasts a week instead of two minutes (
+                Lau and colleagues replaced that alanine with Aib in <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link>. The substitution impedes cleavage. A separate modification, the attached fatty diacid, promotes albumin binding (
                 <a href={REF.lau} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lau et&nbsp;al., J Med Chem, 2015
                 </a>
@@ -174,7 +164,7 @@ export default function Article() {
                 versions would copy. The full story of how a venom became a drug
                 class is its own piece —{" "}
                 <Link href="/insights/the-lizard-that-ate-twice-a-year" className={LINK}>
-                  the lizard that ate twice a year
+                  the Gila monster and exendin-4
                 </Link>{" "}
                 — and how the two-minute hormone was stretched to a weekly dose is{" "}
                 <Link href="/insights/peptide-half-life-engineering" className={LINK}>
@@ -305,7 +295,7 @@ export default function Article() {
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-                <CrossLink href="/insights/the-lizard-that-ate-twice-a-year" label="The lizard that ate twice a year — the venom behind the whole class" />
+                <CrossLink href="/insights/the-lizard-that-ate-twice-a-year" label="The Gila monster and exendin-4" />
                 <CrossLink href="/insights/peptide-half-life-engineering" label="How long does semaglutide last? Two minutes to seven days" />
                 <CrossLink href="/insights/the-triple-agonist" label="What is retatrutide? The triple agonist explained" />
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose: four kinds of milligram" />

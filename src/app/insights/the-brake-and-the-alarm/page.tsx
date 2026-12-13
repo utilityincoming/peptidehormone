@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: "Does CCK make you feel full, and can it be used for weight loss?",
-    a: "CCK does promote short-term satiety, which made it an obvious anti-obesity target. But a CCK-1 receptor agonist (GI181771X) taken into a clinical trial produced no weight loss. The satiety signal is brief and easily compensated for, so turning it on pharmacologically has not translated into durable weight loss.",
+    a: "CCK does promote short-term satiety, an effect measured during a meal. But a CCK-1 receptor agonist (GI181771X) taken into a clinical trial produced no weight loss. The satiety signal is brief and easily compensated for, so turning it on pharmacologically has not translated into durable weight loss.",
   },
   {
     q: "Can cholecystokinin cause panic attacks?",
@@ -92,20 +92,13 @@ export default function Article() {
                 signals — the brake on the meal.
               </P>
               <P>
-                That made it an irresistible obesity target. The logic is almost too clean:
-                satiety is the feeling that ends a meal, CCK produces satiety, so a CCK drug
-                should end meals sooner and shrink intake. For a hormone whose whole job is to
-                say &ldquo;enough,&rdquo; turning it into a weight-loss drug looked like a
-                formality.
+                The meal experiment ends when someone stops eating. The weight-loss trial ran for 24 weeks. Intake later in the day matters to the second result.
               </P>
             </Section>
 
             <Section title="The brake that wouldn't hold">
               <P>
-                It wasn&rsquo;t. A <Em>CCK-1 receptor agonist</Em>, GI181771X, was taken into a
-                clinical trial in overweight and obese patients and produced <Em>no weight
-                loss</Em> — no effect on body weight, waist circumference or cardiometabolic
-                markers (
+                Jordan and colleagues tested the CCK-1 receptor agonist GI181771X against placebo alongside a reduced-calorie diet. At 24 weeks there was no significant advantage in weight loss (
                 <a href={REF.obesity} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Jordan et&nbsp;al., Clin&nbsp;Pharmacol&nbsp;Ther, 2008
                 </a>

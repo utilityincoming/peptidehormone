@@ -80,15 +80,7 @@ export default function Article() {
                 produces is a poor match for the GLP-1 story people use to explain it.
               </P>
               <P>
-                Semaglutide’s cultural explanation is “the noise stopped.” Food is still
-                food; it just asks for less of your attention. That account is informal, and
-                it is also why the drug scaled. Friends could warn each other about nausea
-                in the first weeks and then describe a life that was smaller at the plate
-                and otherwise intact. Cagrilintide does not have that shared script. The only
-                approved amylin drug, pramlintide, is a mealtime injection paired with insulin,
-                known mostly to endocrinology clinics. A prospective user of the weekly analog
-                is usually meeting the hormone for the first time, through a second vial, with
-                the first drug’s expectations still in place.
+                One person describes thinking about food less often. Another describes leaving food on the plate halfway through dinner. A weight measurement would miss the distinction.
               </P>
               <Callout label="The mismatch">
                 If the hope is “semaglutide, but more of it,” cagrilintide is the wrong
@@ -279,12 +271,7 @@ export default function Article() {
                 you the shape of the experience. It cannot underwrite the product in front of you.
               </P>
               <P>
-                The orientation is short on purpose. Cagrilintide is highly active in the only
-                way that matters for a first month: it pulls a brake most people have never
-                felt as its own sensation, and it pulls harder when a GLP-1 is already pulled.
-                The weight loss on its own is in a range an older GLP-1 already reached. The
-                reason to understand it is the feeling, which is specific, physical, and easy
-                to misread as a broken version of a drug you already know.
+                A trial report gives you the proportion of participants who reported nausea. To learn when it started or how long it lasted, look for onset and duration by dose. A cumulative percentage leaves both questions open.
               </P>
             </Section>
 

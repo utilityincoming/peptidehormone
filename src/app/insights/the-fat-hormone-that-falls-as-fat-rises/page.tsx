@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: "What is the adiponectin paradox?",
-    a: "The term is used for two findings. The first is that a hormone made only by fat is lower in people with more fat. The second is that although high adiponectin goes with better metabolic health, in older people and in those with heart failure or kidney disease, higher adiponectin is associated with a higher risk of death. The likely explanation for the second is that illness and weight loss raise adiponectin, so it marks the disease instead of causing harm.",
+    a: "The term is used for two findings. The first is that a hormone made mainly by adipose tissue is lower in people with more fat. The second is that although high adiponectin goes with better metabolic health, in older people and in those with heart failure or kidney disease, higher adiponectin is associated with a higher risk of death. The likely explanation for the second is that illness and weight loss raise adiponectin, so it marks the disease instead of causing harm.",
   },
   {
     q: "Does low adiponectin cause type 2 diabetes?",
@@ -103,17 +103,15 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="Found four times in two years">
               <P>
-                In the mid-1990s, several laboratories went looking for what fat cells
-                make, and kept finding the same thing. One group cloned a protein
-                secreted only by fat cells and called it Acrp30 (
+                In 1995 Scherer and colleagues described a protein secreted by adipocytes and called it Acrp30 (
                 <a href={REF.scherer} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Scherer et&nbsp;al., 1995
                 </a>
-                ). Another found a fat-specific gene and called it AdipoQ (
+                ). Hu and colleagues found a fat-specific gene and called it AdipoQ (
                 <a href={REF.hu} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Hu et&nbsp;al., 1996
                 </a>
-                ). A third sequenced the messages in human fat tissue and found that
+                ). A third group sequenced the messages in human fat tissue and found that
                 one outnumbered all the others, so they named it apM1, for adipose most
                 abundant gene transcript (
                 <a href={REF.maeda} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -134,7 +132,7 @@ export default function Article() {
 
             <Section title="The first paradox">
               <P>
-                The obvious prediction was simple. A protein made only by fat should be
+                Adipose tissue is a principal source of adiponectin. You might expect its circulating concentration to be
                 higher in people with more fat. That is how{" "}
                 <Link href="/hormones/leptin" className={LINK}>leptin</Link> behaves,
                 the fat hormone discovered a year earlier: more fat, more leptin, in a

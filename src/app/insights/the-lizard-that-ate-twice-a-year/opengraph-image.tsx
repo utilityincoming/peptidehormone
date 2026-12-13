@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt =
-  "The lizard that ate twice a year — how exendin-4 from Gila monster venom became exenatide and the template for every GLP-1 drug after it";
+export const alt = "The Gila monster and exendin-4 — A Gila monster eats meals weighing up to a third of its body mass. Its venom contains exendin-4.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -13,8 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · history",
       title: insight.title,
-      subtitle:
-        "A Gila monster fasts between a few meals a year. The peptide that kept its pancreas intact became exenatide, the first GLP-1 drug — and the template for semaglutide, tirzepatide, retatrutide and cagrilintide. The whole lineage, from the source.",
+      subtitle: insight.summary,
       accent: "#34566A",
     }),
     { ...size, fonts: await ogFonts() },

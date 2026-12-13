@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Does IGF-1 LR3 have an approved human dose?",
-    a: "No. There are no controlled human trials of LR3. The range this reference documents is community convention, labeled anecdotal. The closest labeled product is mecasermin (Increlex), recombinant IGF-1, starting 0.04–0.08 mg/kg twice daily for severe primary IGF-1 deficiency — a different analog, a different population, and not a conversion factor.",
+    a: "On 13 December 2026 a ClinicalTrials.gov intervention search for IGF-1 LR3, Long R3 IGF-1 and IGF1-LR3 returned no matches. Trials indexed under other names remain possible. The mecasermin label gives no LR3 dose.",
   },
 ];
 
@@ -75,7 +75,7 @@ const KINDS: { kind: string; answers: string; example: string; blind: string }[]
   {
     kind: "Community",
     answers: "What a forum, vendor page, or knowledge-transfer document currently repeats.",
-    example: "IGF-1 LR3 100–500 mcg, labeled anecdotal in this reference.",
+    example: "The LR3 monograph labels community figures anecdotal.",
     blind: "Whether anyone measured it in people. Provenance is the grade, not confidence.",
   },
 ];
@@ -203,7 +203,7 @@ export default function Article() {
 
             <Section title="A protocol is a ramp, then a target">
               <P>
-                Investigational peptides do not have a label, so the honest object is
+                Investigational peptides do not have a label, so the relevant record is
                 the protocol. That still is not a start-at-target instruction.{" "}
                 <Link href="/hormones/cagrilintide" className={LINK}>Cagrilintide</Link>
                 &rsquo;s 26-week phase 2 assigned 0.3, 0.6, 1.2, 2.4, or 4.5 mg once
@@ -258,8 +258,7 @@ export default function Article() {
                 is no universal bacteriostatic-water recipe.
               </P>
               <P>
-                Other labeled peptides are honest in a different direction: the number
-                is small, or it is not a weekly habit at all.{" "}
+                Other products have smaller labeled amounts or longer dosing intervals.{" "}
                 <Link href="/insights/teriparatide-backwards" className={LINK}>Teriparatide</Link>
                 {" "}is 20 mcg subcutaneously once daily on the Forteo label (
                 <a href={REF.forteo} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -279,9 +278,7 @@ export default function Article() {
             <Section title="Community numbers, and the error that hospitalizes">
               <P>
                 <Link href="/insights/igf-1-lr3" className={LINK}>IGF-1 LR3</Link> is
-                the type specimen for a community milligram. This reference documents
-                100–500 mcg per administration and grades it anecdotal, because there
-                is no human trial and no approved dose. The closest labeled window
+                an example of the limits of a community figure. On 13 December 2026 a ClinicalTrials.gov intervention search for IGF-1 LR3, Long R3 IGF-1 and IGF1-LR3 returned no matches. Trials indexed under other names remain possible. The closest labeled window
                 onto IGF-1 receptor agonism is mecasermin (Increlex): start 0.04–0.08
                 mg/kg twice daily, maximum 0.12 mg/kg twice daily, for severe primary
                 IGF-1 deficiency (

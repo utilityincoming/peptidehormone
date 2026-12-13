@@ -107,7 +107,7 @@ export default function Article() {
                 dipeptide: it is the parent extract, sold as the extract, and the mechanistic
                 story attached to it is the same sweeping <Em>bioregulator</Em> hypothesis
                 the group applies to all its preparations &mdash; that short peptides enter
-                the cell nucleus and tune gene expression directly. That idea is genuinely
+                the cell nucleus and tune gene expression directly. That idea is
                 interesting and{" "}
                 <Link href="/insights/distilled-to-three-letters" className={LINK}>
                   covered in full elsewhere on this site
@@ -121,23 +121,10 @@ export default function Article() {
                 <a href={REF.longevity} target="_blank" rel="noopener noreferrer" className={LINK}>
                   266 older people over six to eight years
                 </a>
-                . Thymalin, given as short courses in the first two to three years, was
-                reported to lower mortality roughly two-fold versus controls; a subgroup
-                given thymalin plus the pineal peptide every year for six years showed a
-                figure near four-fold. Taken at face value, that is one of the largest
-                longevity effects ever claimed for anything. The design is where the reading
-                has to slow down.
+                . The authors describe stratified randomization. Table 2 reports mortality of 41.7% in the Thymalin arm (24 people) and 81.8% among 22 controls. The 266 figure spans several groups and centers.
               </Callout>
               <P>
-                Read the study the way you would any other. It is open, not double-blind;
-                its results come overwhelmingly from a single institute and its collaborators;
-                the endpoint that produced the headline is all-cause mortality in a modest
-                cohort followed with the assignment known. None of that makes the number
-                false. It makes it <Em>unaudited</Em> &mdash; a large effect from one group,
-                on a product that is itself a mixture, never reproduced at that scale by an
-                independent lab under blinded conditions. That is exactly the profile a
-                careful field files under &ldquo;interesting, unconfirmed,&rdquo; not under
-                &ldquo;established.&rdquo;
+                Look at the second center separately. At eight years the corresponding figures in Table 5 were 6.6% and 13.6%. The control risks alone show why pooling the centers into one headline percentage would obscure the comparison. Thymalin is a mixture. These results tell you little about isolated thymosin α1.
               </P>
             </Section>
 

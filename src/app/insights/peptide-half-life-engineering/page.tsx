@@ -72,13 +72,7 @@ export default function Article() {
                 staying power.
               </P>
               <P>
-                It is tempting to read that gap as chemistry brute-forced — a sturdier
-                molecule, harder to break. It isn&rsquo;t. Nearly every long-acting peptide
-                on the market is still perfectly destructible; it simply spends most of its
-                life attached to something the body has already committed to protecting.
-                Understanding that inversion explains the entire modern injectable class,
-                why the cadence keeps stretching from daily to weekly to monthly, and why
-                these molecules are far harder to manufacture than their sequences suggest.
+                Semaglutide has two ways to stay in circulation. Aib at position 8 makes cleavage by DPP-4 harder. A fatty diacid attached through a linker promotes albumin binding. Each modification addresses a different route of loss.
               </P>
               <HalfLifeLadder />
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} /></p>
@@ -95,7 +89,7 @@ export default function Article() {
                 items={[
                   [
                     "Proteases cut it",
-                    "the enzyme DPP-4 patrols the bloodstream and the capillary walls of the gut, and it snips two amino acids off the front end of anything presenting the right pattern. GLP-1 presents exactly that pattern. The clipped product still exists — it just no longer fits its receptor, which is a more elegant off switch than destruction",
+                    "the enzyme DPP-4 patrols the bloodstream and the capillary walls of the gut, and it snips two amino acids off the front end of anything presenting the right pattern. GLP-1 presents exactly that pattern. The clipped product still exists — it just no longer fits its receptor, which is a different off switch than destruction",
                   ],
                   [
                     "The kidney filters it out",
@@ -227,7 +221,7 @@ export default function Article() {
                 absorption and albumin binding stretch the curve together.
               </P>
               <P>
-                This produces a genuinely confusing consequence. When absorption is slower
+                This produces a confusing consequence. When absorption is slower
                 than elimination, the half-life you observe is really the release rate
                 wearing elimination&rsquo;s clothes — the number describes the depot, not
                 the drug. It is worth knowing before comparing two half-lives as though

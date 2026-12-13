@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Is vasopressin involved in bonding like oxytocin?",
-    a: "In animals, yes — and the evidence is striking. In prairie voles, the vasopressin V1a receptor is central to male pair-bonding, and transferring the V1aR gene into a promiscuous vole species increased partner preference. Vasopressin shapes social, territorial and aggressive behavior across species. But the same honesty the oxytocin story requires applies here: a vole is not a person, and human behavioral therapeutics built on this are still thin. Vasopressin's proven drugs act on the kidney and the blood vessel, not on behavior.",
+    a: "In voles, researchers measured partner preference after altering expression of the V1a receptor. The experiment leaves the effect on human relationships open.",
   },
 ];
 
@@ -90,9 +90,7 @@ export default function Article() {
             <Section title="Two residues apart">
               <P>
                 In 1953 Vincent du Vigneaud synthesized{" "}
-                <Link href="/hormones/oxytocin" className={LINK}>oxytocin</Link> — the first
-                peptide hormone ever made in a lab, the work that won a Nobel Prize — and
-                then did the same for{" "}
+                <Link href="/hormones/oxytocin" className={LINK}>oxytocin</Link>. His group later synthesized{" "}
                 <Link href="/hormones/vasopressin" className={LINK}>vasopressin</Link>. The
                 two molecules turned out to be almost the same object: nine amino acids
                 each, the same disulfide ring, both released from the posterior pituitary.
@@ -175,7 +173,7 @@ export default function Article() {
                 </a>
                 ), and the same drug later found a second life slowing polycystic kidney
                 disease. And vasopressin itself, used for its <Em>V1a</Em> arm, is a
-                vasopressor in the ICU — though the honest record keeps it modest: in
+                vasopressor in the ICU — though the trial record keeps it modest: in
                 septic shock it did not beat standard norepinephrine on mortality (
                 <a href={REF.vasst} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Russell et&nbsp;al., NEJM, 2008
@@ -192,9 +190,9 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="The behavior arm, honestly">
+            <Section title="Partner preference in voles">
               <P>
-                Vasopressin does have a brain life, and in animals it is genuinely dramatic.
+                Vasopressin does have a brain life, and in animals it is dramatic.
                 In prairie voles — a rare monogamous rodent — the V1a receptor is central to
                 male pair-bonding, and in a landmark experiment, transferring the V1aR gene
                 into the ventral forebrain of a <Em>promiscuous</Em> vole species increased
@@ -213,9 +211,7 @@ export default function Article() {
                 has to carry over. A vole is not a person; a bonding effect in a rodent
                 forebrain is not a human therapy; and the human behavioral pharmacology built
                 on this remains thin and inconsistent. Vasopressin&rsquo;s proven drugs act on
-                the nephron and the arteriole, not on affiliation. The behavior arm is real
-                biology and, so far, a poor drug target — the same shape of honest verdict the
-                love-hormone hype earned.
+                the nephron and the arteriole. The vole experiment measured partner preference.
               </P>
             </Section>
 
@@ -236,7 +232,7 @@ export default function Article() {
                   ["The receptor split is the pharmacology", "V2 (kidney, water), V1a (vessels, pressor), V1b (pituitary, stress). Nearly every vasopressin drug grips just one subtype."],
                   ["Read the axis through its failures", "Too little effective ADH → diabetes insipidus (dilute urine, thirst); too much → SIADH and hyponatremia. The drugs grab exactly those handles."],
                   ["A whole shelf of real drugs", "Desmopressin (V2: diabetes insipidus, bedwetting, and — via clotting-factor release — von Willebrand disease); the vaptans (V2 block: hyponatremia, ADPKD); vasopressin itself (V1a pressor in shock, though it didn't beat norepinephrine)."],
-                  ["The behavior arm is real but a poor drug target", "V1a drives vole pair-bonding and social behavior, but human behavioral therapeutics stay thin — the same honest verdict the oxytocin hype earned."],
+                  ["Partner preference", "The behavioral result came from voles. The clinical evidence above concerns kidney and vascular effects."],
                 ]}
               />
             </Section>

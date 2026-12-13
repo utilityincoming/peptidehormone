@@ -125,11 +125,7 @@ export default function Article() {
               </P>
               <SizeVsFunction />
               <P>
-                It is hard to overstate how counterintuitive that result felt at the time.
-                The intuition everyone brings to muscle — bigger is stronger — is right
-                for a healthy body under load. It is not a law of biology. ACE-083 had
-                separated the two variables cleanly, and shown that you can move one
-                without the other.
+                MRI answered the question about muscle volume in the ACE-083 trial. A person with FSHD also needs to know whether a larger muscle makes a daily task easier.
               </P>
             </Section>
 
@@ -271,26 +267,14 @@ export default function Article() {
                 pairing them with{" "}
                 <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link> or{" "}
                 <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link> so
-                the scale drops fat and spares lean mass. The early readouts are genuinely
-                exciting, and this site has covered them in{" "}
+                the scale drops fat and spares lean mass. The early body-composition results appear in{" "}
                 <Link href="/insights/glp-1-muscle-preservation" className={LINK}>
                   Muscle loss on GLP-1
                 </Link>
-                . But nearly every headline number so far is a body-composition figure —
-                kilograms of lean mass on a DEXA scan. That is a <Em>size</Em> readout.
-                It is exactly the measurement ACE-083 aced on its way to being shelved.
+                . A DXA result describes lean tissue. ACE-083 illustrates why a trial also needs a functional endpoint.
               </P>
               <P>
-                Here is the honest, and quietly optimistic, distinction. A person losing
-                weight is not a person with dystrophic muscle. Their fibers are healthy,
-                wired, and — if they are moving at all — under load. That is precisely the
-                intact system in which preserved mass has every reason to become preserved
-                strength. The biology is finally lined up in the drug&rsquo;s favor. What
-                remains is to <Em>prove</Em> it, by wiring strength, mobility and physical
-                function into the trials rather than trusting the scan to speak for them.
-                Apitegromab showed the pathway can deliver function when the setup is
-                right. The task now is to ask it to — and to keep the difference between
-                bigger and stronger in view every time a new lean-mass number lands.
+                A participant might retain more lean mass on a scan and still need both hands to rise from a chair. A timed chair-rise test alongside the scan would tell you whether that changed.
               </P>
             </Section>
 

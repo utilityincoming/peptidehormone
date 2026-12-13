@@ -137,7 +137,7 @@ export default function Article() {
                 narrow settings — Paget&rsquo;s disease, acute immobilization bone loss, and
                 cancer-related high calcium.
               </P>
-              <Callout label="The honest reading">
+              <Callout label="Reading the result">
                 This is not a scandal; it is a benefit–risk judgment on a drug whose benefit
                 was always small. A hormone can be real, its biology sound, and its medicine
                 still not worth a low cancer risk for a modest effect. Calcitonin-the-drug
@@ -164,7 +164,7 @@ export default function Article() {
               </P>
               <ReceptorSwapFigure />
               <P>
-                That is a genuinely unusual arrangement: the amylin receptor is not a separate
+                That is an unusual arrangement: the amylin receptor is not a separate
                 gene product but the calcitonin receptor wearing an accessory. Which means the{" "}
                 <Link href="/hormones/amylin" className={LINK}>amylin</Link> system — the
                 satiety signal from the pancreas that this reference keeps running into — is
@@ -219,12 +219,7 @@ export default function Article() {
 
             <Section title="The arc, read whole">
               <P>
-                It is tempting to file calcitonin under &ldquo;failed drug&rdquo; and move on.
-                That misreads it. The hormone is real, its receptor biology is real, and its
-                most important legacy was never the nasal spray — it was the receptor the spray
-                happened to act on. A molecule&rsquo;s medical life can outlast its own drug,
-                carried forward by the receptor it leaves behind, and show up decades later
-                wearing a different accessory and treating a different disease.
+                In a thyroid clinic, a blood test for calcitonin helps monitor medullary thyroid cancer. In the pancreas, the link to amylin starts with a different observation. Pair the calcitonin receptor with a RAMP and its response to amylin changes.
               </P>
               <P>
                 In a blood sample, calcitonin still helps track medullary thyroid cancer. In a cell membrane, its receptor takes on a second job when a partner protein joins it and amylin binds.

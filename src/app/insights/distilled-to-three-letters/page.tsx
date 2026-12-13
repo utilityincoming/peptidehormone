@@ -119,7 +119,7 @@ export default function Article() {
                 <Link href="/families/calcium-bone" className={LINK}>calcium &amp; bone</Link>{" "}
                 axis rather than to cartilage alone.
               </P>
-              <Callout label="Read the ovariectomy result honestly">
+              <Callout label="What the ovariectomy model tested">
                 Even inside the source&rsquo;s own data, the effect is modest and
                 temporary. Cartalax raised bone mineral density <Em>while it was being
                 given</Em> and then let go &mdash; the gain did not persist after the
@@ -145,7 +145,7 @@ export default function Article() {
                 acting as a tiny epigenetic dial rather than a hormone.
               </P>
               <P>
-                It is a genuinely elegant idea, and it is not physically absurd &mdash;
+                The proposed mechanism involves binding in the minor groove of DNA. For context,
                 sequence-specific minor-groove binding by small molecules is real, and{" "}
                 <a href={REF.epigenetic} target="_blank" rel="noopener noreferrer" className={LINK}>
                   peptides as epigenetic modulators
@@ -168,7 +168,7 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["The trials are open-label add-ons", "In knee-osteoarthritis patients, Cartalax was given on top of conventional treatment and reduced pain in 55–63% of cases. There is no blinding, no placebo arm, and the endpoint is subjective pain — a design that cannot separate the peptide from the attention, the co-treatment, and expectancy."],
+                  ["Pain during combined care", "The report describes Cartalax alongside conventional treatment for knee osteoarthritis. A change in pain during combined treatment leaves the contribution of each component unresolved."],
                   ["Nothing moved on the X-ray", "The relief, such as it was, showed up in how patients felt, mainly at the earliest disease stages. Radiological measures of the joint did not change over the study. A cartilage-regeneration claim wants a structural readout; this evidence does not have one."],
                   ["It has to survive being eaten", "A peptide swallowed is, chemically, food. A tripeptide is small enough to be a plausible substrate for the gut's PepT1 transporter rather than fully digested — the same loophole that lets KPV work orally — but whether an intact, meaningful dose of AED reaches cartilage or bone in a person is assumed here, not demonstrated."],
                 ]}

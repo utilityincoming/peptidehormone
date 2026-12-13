@@ -79,12 +79,7 @@ export default function Article() {
 
             <Section title="A receptor borrowed, not built">
               <P>
-                Here is the first genuinely elegant thing about amylin: it has no receptor
-                of its own. There is no gene that codes for a dedicated &ldquo;amylin
-                receptor.&rdquo; Instead, amylin hijacks a receptor that already exists for
-                another hormone — the{" "}
-                <Link href="/hormones/calcitonin" className={LINK}>calcitonin</Link> receptor
-                — and changes what it listens for by adding a single accessory protein.
+                An amylin receptor pairs a <Link href="/hormones/calcitonin" className={LINK}>calcitonin</Link> receptor with a receptor activity-modifying protein, or RAMP. Three RAMPs give three receptor combinations.
               </P>
               <AmylinReceptor />
               <P>

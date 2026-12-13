@@ -118,7 +118,7 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <Callout label="Why this is the honest part">
+              <Callout label="Which ligands still signal?">
                 When two molecules are 90% identical, the assay is the science. The
                 rejuvenation claim did not collapse because the biology was fantastical -
                 it stalled because the measurement could not tell two near-twins apart. The
@@ -142,8 +142,8 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["Hit one ligand - precise, but leaky", "An antibody against myostatin alone is the cleanest intervention, with the least collateral. But activin A and GDF-11 still signal through the open receptor, so a single-ligand block leaves part of the brake engaged."],
-                  ["Receptor blockade affects several ligands", "Bimagrumab blocks the type II receptor itself, shutting the whole committee out together - which is why it produces the strongest hypertrophy and can build muscle even on its own (Lach-Trifilieff et al.). The cost is reach: activin does real jobs elsewhere, and the receptor cannot tell muscle's business from the body's."],
+                  ["Myostatin blockade", "An antibody directed at myostatin does not block activin A directly."],
+                  ["Receptor blockade", "Bimagrumab targets activin type II receptors, interfering with signals from myostatin and activin A. The experiment does not rank every antibody by muscle growth."],
                   ["Layer the ligands - tune the net", "Between the two extremes, pairing a myostatin blocker with an activin blocker widens the net one ligand at a time - trading a little selectivity for more effect without going all the way to the receptor."],
                 ]}
               />

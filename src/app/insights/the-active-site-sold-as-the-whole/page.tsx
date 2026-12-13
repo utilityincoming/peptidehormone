@@ -35,15 +35,15 @@ const REF = {
 const FAQS = [
   {
     q: "What is TB-500?",
-    a: "TB-500 is a synthetic seven-amino-acid peptide, Ac-LKKTETQ — the acetylated fragment corresponding to residues 17–23 of thymosin β4. Those seven residues are thymosin β4's actin-binding active site. TB-500 is sold in the research-peptide market for recovery and healing on the strength of thymosin β4's biology, but it is a fragment of that peptide, not the peptide itself.",
+    a: "The analytical paper identified a synthetic seven-amino-acid peptide, Ac-LKKTETQ — the acetylated fragment corresponding to residues 17–23 of thymosin β4. Those seven residues are thymosin β4's actin-binding active site. TB-500 is sold in the research-peptide market for recovery and healing on the strength of thymosin β4's biology, but it is a fragment of that peptide, not the peptide itself.",
   },
   {
     q: "Is TB-500 the same as thymosin β4?",
-    a: "No. Thymosin β4 is a 43-residue endogenous peptide; TB-500 is seven of those residues. The fragment carries thymosin β4's actin-binding motif, but evidence generated for the full-length 43-residue peptide does not automatically transfer to a 7-residue fragment with a different size, stability and distribution. Treat them as related, not identical.",
+    a: "No. Thymosin β4 is a 43-residue endogenous peptide; The analyzed TB-500 sample contained a seven-residue fragment. A shared label does not establish the contents of another vial. The fragment carries thymosin β4's actin-binding motif, but evidence generated for the full-length 43-residue peptide does not automatically transfer to a 7-residue fragment with a different size, stability and distribution. Treat them as related, not identical.",
   },
   {
     q: "Does TB-500 actually work in humans?",
-    a: "There is no controlled human efficacy trial of TB-500. Its mechanism story borrows from thymosin β4, and the bare LKKTETQ motif has shown wound-healing activity in mice, but the human question has not been tested. Notably, even full-length thymosin β4's one pivotal human trial — an intravenous study in acute myocardial infarction (RGN-352) — was withdrawn before it enrolled a single patient.",
+    a: "The records here include no controlled human efficacy trial of the fragment. Its mechanism story borrows from thymosin β4, and the bare LKKTETQ motif has shown wound-healing activity in mice, but the human question has not been tested. Notably, even full-length thymosin β4's one pivotal human trial — an intravenous study in acute myocardial infarction (RGN-352) — was withdrawn before it enrolled a single patient.",
   },
   {
     q: "Why is most of the published literature on TB-500 about drug testing?",
@@ -92,11 +92,11 @@ export default function Article() {
                 That description does a quiet, consequential thing: it lends a seven-residue
                 synthetic fragment the entire biography of a 43-residue molecule it is only
                 a piece of. The two are related. They are not the same, and the difference
-                is the whole story.
+                is part of the story.
               </P>
               <P>
                 <Link href="/hormones/thymosin-beta-4" className={LINK}>Thymosin β4</Link> is a
-                real and well-characterized peptide. TB-500 is <Em>Ac-LKKTETQ</Em>: the
+                43-residue peptide. In the sample analyzed by Esposito and colleagues, TB-500 referred to <Em>Ac-LKKTETQ</Em>, the
                 acetylated form of residues 17–23 of thymosin β4 — the short stretch that is
                 its actin-binding active site (
                 <a href={REF.esposito} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -106,8 +106,7 @@ export default function Article() {
                 <a href={REF.ho} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Ho et&nbsp;al., J&nbsp;Chromatogr&nbsp;A, 2012
                 </a>
-                ). Keep the active site, drop the rest of the chain — it is a move this
-                reference has met before, and admires when it is done honestly.
+                ). A product name alone gives you no assurance that a second sample contains the same sequence.
               </P>
               <FragmentFigure />
               <P>
@@ -171,7 +170,7 @@ export default function Article() {
                 <a href={REF.philp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Philp et&nbsp;al., Wound&nbsp;Repair&nbsp;Regen, 2003
                 </a>
-                ). So the subtraction genuinely retained something: the active site, on its
+                ). So the subtraction retained an effect: the active site, on its
                 own, can still move a repair endpoint in a mouse. That is more than you can say
                 for{" "}
                 <Link href="/insights/the-half-that-did-nothing" className={LINK}>AOD-9604</Link>,
@@ -188,11 +187,7 @@ export default function Article() {
 
             <Section title="But the human evidence stops at the water's edge">
               <P>
-                Here is the half the marketing skips. There is <Em>no controlled human
-                efficacy trial of TB-500</Em>. The recovery, tendon-healing and
-                injury-repair claims attached to it in the research-peptide market rest on
-                thymosin β4&rsquo;s biology and on rodent data for the motif — not on a single
-                blinded human study of the compound being sold.
+                The papers linked here describe full-length thymosin β4 or animal experiments with a short motif. Neither establishes faster recovery from tendon injury in people given the analyzed fragment.
               </P>
               <P>
                 And the gap is not only at the fragment. Even full-length thymosin β4&rsquo;s
@@ -248,7 +243,7 @@ export default function Article() {
                   ],
                   [
                     "The fragment",
-                    "TB-500 — Ac-LKKTETQ, residues 17–23, the actin-binding active site. Real rodent wound-healing data for the motif; no controlled human trial.",
+                    "TB-500 — Ac-LKKTETQ, residues 17–23, the actin-binding active site. Real rodent wound-healing data for the motif; no controlled trial cited here.",
                   ],
                   [
                     "The borrowed part",
@@ -303,7 +298,7 @@ function FragmentFigure() {
         viewBox="0 0 600 232"
         className="w-full"
         role="img"
-        aria-label="Thymosin β4 is a 43-residue peptide; TB-500 is the acetylated 17–23 fragment (Ac-LKKTETQ), its actin-binding active site. The motif heals wounds in mice, but TB-500 has no controlled human trial."
+        aria-label="Thymosin β4 is a 43-residue peptide; TB-500 is the acetylated 17–23 fragment (Ac-LKKTETQ), its actin-binding active site. The motif heals wounds in mice, but TB-500 has no controlled trial cited here."
       >
         {/* parent label */}
         <text x="300" y="30" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5" fontFamily="var(--font-space-grotesk), sans-serif">Thymosin β4 — 43 residues</text>

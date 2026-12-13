@@ -49,13 +49,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The claim, stated fairly">
               <P>
-                Search for KPV alongside &ldquo;libido&rdquo; or &ldquo;HSDD&rdquo; and you will find
-                it: vendor copy that lists sexual desire among the tripeptide&rsquo;s benefits,
-                stack guides that pair it with PT-141 as if they were two strengths of the same
-                thing, forum threads asking whether KPV is &ldquo;the gentler PT-141.&rdquo; None of
-                it is malicious. It is a chain of reasonable-sounding steps that arrives somewhere
-                false, and it is worth walking the chain rather than just declaring the conclusion
-                wrong.
+                A question about KPV and sexual desire often starts with another drug’s label. Follow the name on the label back to the molecule the trial participants received.
               </P>
               <P>
                 Step one: <Em>hypoactive sexual desire disorder</Em> &ndash; persistent, distressing
@@ -72,49 +66,21 @@ export default function Article() {
                 thing.
               </P>
               <P>
-                Steps one to three are true. Step four is where it breaks, and it breaks for a
-                reason that is written into the two molecules&rsquo; sequences. They were not cut
-                from the same part of the hormone. They were cut from opposite ends, and the end
-                that KPV comes from was chosen <Em>because</Em> it does not do what bremelanotide
-                does.
+                Step four transfers a clinical finding between molecules. Compare their sequences before you carry the result across.
               </P>
             </Section>
 
             <Section title="Thirteen residues, two messages">
               <P>
-                &alpha;-MSH is thirteen amino acids long, and pharmacologists have known since the
-                1980s that it carries at least two separable messages. The first sits in the middle:
-                residues six to nine, His-Phe-Arg-Trp, are the <Em>melanocortin pharmacophore</Em>,
-                the four-residue motif that every one of the five melanocortin receptors recognises.
-                Swap or delete those four and the peptide stops binding MC1R, stops binding MC4R,
-                stops doing anything a receptor would notice. Everything the family is famous for
-                &ndash; the pigment, the appetite suppression, the adrenal signal, the sexual
-                effects &ndash; runs through that tetrapeptide docking into one receptor or another.
+                α-MSH has thirteen residues. His-Phe-Arg-Trp occupies positions six through nine.
               </P>
               <P>
                 The second message sits at the far end. Residues eleven to thirteen,
-                Lys-Pro-Val, were identified in 1989 as the smallest fragment that still reproduced
-                the parent hormone&rsquo;s anti-inflammatory effect &ndash; a fever-lowering,
-                cytokine-quieting action that, awkwardly for the textbook, did not seem to need a
-                melanocortin receptor at all. That fragment is KPV. It contains none of the
-                pharmacophore. It cannot dock a melanocortin receptor because it does not carry the
-                part of the molecule that does the docking. In binding and signalling assays it
-                does not activate MC4R at any concentration a pharmacologist would take seriously;
-                the residual argument in the literature is over whether it has a faint interaction
-                with MC1R, the pigment receptor, not whether it touches the receptor that governs
-                desire.
+                Lys-Pro-Val, form KPV. You can check the sequence directly. None of the four central residues appears in that fragment. Sequence alone supplies neither a binding measurement nor an outcome in people.
               </P>
               <SequenceMap />
               <P>
-                This is not a subtle distinction the vendors missed. It is the whole point of the
-                molecule. KPV exists as a research compound precisely because someone wanted the
-                anti-inflammatory clause of &alpha;-MSH{" "}
-                <Link href="/insights/the-last-three-words" className={LINK}>
-                  without the receptor message
-                </Link>{" "}
-                &ndash; without the tanning, without the appetite effect, and without the sexual
-                side-effects that the receptor message produces. Selling KPV for desire is selling
-                it for the property it was engineered to lack.
+                The <Link href="/insights/the-last-three-words" className={LINK}>KPV experiments</Link> ask about inflammation. The clinical trials below tested a different molecule.
               </P>
             </Section>
 
@@ -131,30 +97,16 @@ export default function Article() {
                 instead of thirteen, and the tail with KPV in it is gone entirely.
               </P>
               <P>
-                In the first human tanning studies in the mid-1990s the men given melanotan II
-                tanned, and several of them also reported spontaneous erections, hours of them,
-                along with yawning and nausea. A follow-up crossover study in men with psychogenic
-                erectile dysfunction confirmed that the effect was real and placebo-resistant. The
-                peptide was reaching MC4 receptors in the hypothalamus, and MC4R, it turned out,
-                sits on a circuit that gates sexual arousal in both sexes &ndash; in rats, agonists
-                at that receptor produce erections in males and solicitation behaviour in females,
-                and the effect vanishes in animals with the receptor knocked out.
+                Bremelanotide retains a modified central motif. The <a href={LABEL} className={LINK}>FDA label</a> describes activity at several melanocortin receptors. How that activity improves desire remains unknown.
               </P>
               <Callout label="The lineage in one sentence">
-                Bremelanotide is melanotan II with its C-terminal amide replaced by a free acid
-                &ndash; a metabolite of the tanning peptide, developed by Palatin Technologies first
-                as a nasal spray for erectile dysfunction, dropped in 2008 when the FDA raised
-                concerns about blood pressure, and revived as a subcutaneous autoinjector for women.
-                Every step of that story runs through the four residues KPV does not have.
+                Bremelanotide and melanotan II differ at the C-terminus. KPV is a separate three-residue fragment of α-MSH.
               </Callout>
             </Section>
 
             <Section title="The approved drug, bremelanotide">
               <P>
-                Having established that KPV is the wrong molecule, honesty requires saying how well
-                the right one works, because the size of bremelanotide&rsquo;s reputation on the
-                catalog page is part of why the rumour spread to its neighbours. The approval rests
-                on two identical phase-3 trials,{" "}
+                The approval rests on two phase 3 trials,{" "}
                 <a href={RECONNECT} className={LINK} target="_blank" rel="noopener noreferrer">
                   RECONNECT
                 </a>
@@ -192,47 +144,20 @@ export default function Article() {
 
             <Section title="The record on KPV">
               <P>
-                Against that there is, for KPV, nothing to weigh. Not a negative result &ndash;
-                nothing. No published study in any species has tested KPV on sexual behaviour,
-                erection, arousal, or desire. There is no clinical trial of KPV in humans for any
-                indication, sexual or otherwise; its evidence base is cells and rodents, almost
-                entirely in inflammation models, with colitis the best developed. The receptor
-                pharmacology predicts that such a study, if run, would find nothing, because the
-                molecule lacks the motif that engages the receptor the effect depends on. But the
-                claim on the vendor page is not resting on a prediction. It is resting on a name.
+                The <a href="https://pubmed.ncbi.nlm.nih.gov/18061177/" className={LINK}>KPV experiments</a> measured inflammatory signaling in cells and colitis in mice. Neither experiment measured sexual function. A missing endpoint leaves the question unanswered.
               </P>
               <Ledger />
               <P>
-                One more mechanism of confusion deserves naming, because this site is guilty of the
-                raw material. Family-level descriptions of the melanocortins &ndash; ours included
-                &ndash; list &ldquo;pigmentation, appetite, inflammation, and sexual function&rdquo;
-                in a single breath. That is an accurate description of what the <Em>receptor
-                family</Em> does. It is not a description of any one ligand, and the entire
-                interest of the family is that its members split those jobs apart:
-                setmelanotide takes appetite, afamelanotide takes pigment, bremelanotide takes
-                desire and drags pigment along, KPV takes inflammation and nothing else. Reading a
-                family property as a molecule property is the same mistake as assuming every
-                steroid builds muscle.
+                Family descriptions group pigmentation, appetite and sexual function together. To check any one of those claims, find the molecule in the methods section and the outcome in the results.
               </P>
             </Section>
 
             <Section title="What&rsquo;s settled, and what isn&rsquo;t">
               <P>
-                <Em>Settled:</Em> the sexual effects of the melanocortin system run through MC4R
-                and require the His-Phe-Arg-Trp pharmacophore; KPV does not contain it and does not
-                activate MC4R; no study has examined KPV and sexual function; bremelanotide is the
-                melanocortin with an HSDD indication, and its measured benefit is a small shift on
-                desire and distress scores with no demonstrated change in satisfying sexual events
-                and a heavy nausea burden.
+                RECONNECT measured desire and distress in women given bremelanotide or placebo. The investigators reported a small benefit on those scales and no significant between-group difference in satisfying sexual events.
               </P>
               <P>
-                <Em>Open:</Em> whether KPV&rsquo;s faint reported interaction with MC1R is real or
-                an artefact, which matters for its anti-inflammatory mechanism and for nothing
-                else; whether bremelanotide&rsquo;s desire effect would hold in postmenopausal
-                women or men, where it has not been approved; whether an MC4R agonist can ever be
-                built that leaves the pigment receptor alone. None of those open questions puts
-                KPV anywhere near a bedroom. If the catalog page says otherwise, it has the
-                hormone by the wrong end.
+                KPV was absent from both arms. To make a claim about KPV and desire, you would need a study that administered KPV and measured desire.
               </P>
             </Section>
 
@@ -311,7 +236,7 @@ function SequenceMap() {
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-xl"
         role="img"
-        aria-label="The thirteen residues of alpha-MSH laid out in a row. Residues six to nine, His-Phe-Arg-Trp, are highlighted as the melanocortin receptor pharmacophore that bremelanotide keeps; residues eleven to thirteen, Lys-Pro-Val, are highlighted as KPV, the anti-inflammatory tail that binds no melanocortin receptor"
+        aria-label="Alpha-MSH contains His-Phe-Arg-Trp at positions 6 to 9 and Lys-Pro-Val at positions 11 to 13."
       >
         <text x={x0} y={30} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           α-MSH · 13 residues
@@ -319,12 +244,12 @@ function SequenceMap() {
         {/* bracket: receptor message */}
         <path d={`M ${xAt(5)} 62 v -8 h ${4 * boxW + 3 * gap} v 8`} fill="none" stroke="var(--accent-amber)" strokeWidth="1.5" />
         <text x={xAt(5) + (4 * boxW + 3 * gap) / 2} y={46} textAnchor="middle" fill="var(--accent-amber)" fontSize="11" fontWeight="600">
-          receptor message · kept by bremelanotide
+          central motif · modified in bremelanotide
         </text>
         {/* bracket: tail */}
         <path d={`M ${xAt(10)} ${y0 + boxH + 10} v 8 h ${3 * boxW + 2 * gap} v -8`} fill="none" stroke="var(--accent)" strokeWidth="1.5" />
         <text x={xAt(10) + (3 * boxW + 2 * gap) / 2} y={y0 + boxH + 34} textAnchor="middle" fill="var(--accent)" fontSize="11" fontWeight="600">
-          KPV · no receptor
+          KPV · tail fragment
         </text>
         {RESIDUES.map((r, i) => {
           const core = isCore(i), tail = isTail(i);
@@ -344,10 +269,10 @@ function SequenceMap() {
           );
         })}
         <text x={x0} y={H - 42} fill="var(--color-ink)" fillOpacity="0.6" fontSize="11">
-          MC1R · MC3R · MC4R · MC5R all recognise His-Phe-Arg-Trp. Desire runs through MC4R.
+          The central His-Phe-Arg-Trp sequence lies outside KPV.
         </text>
         <text x={x0} y={H - 24} fill="var(--color-ink)" fillOpacity="0.6" fontSize="11">
-          Lys-Pro-Val enters the cell via PepT1 and quiets NF-κB. It has no receptor to knock on.
+          The KPV study measured PepT1 uptake in cells.
         </text>
       </EssayDiagram>
       <figcaption className="figure-caption">
@@ -405,11 +330,10 @@ function Numbers() {
 function Ledger() {
   const rows: { need: string; brem: string; kpv: string }[] = [
     { need: "Contains the melanocortin pharmacophore", brem: "Yes — cyclised His-D-Phe-Arg-Trp core", kpv: "No — residues 11–13 only" },
-    { need: "Activates MC4R", brem: "Nanomolar agonist (also MC1R, MC3R, MC5R)", kpv: "Not at any tested concentration" },
-    { need: "Sexual behaviour in animals", brem: "Erections in male rats; solicitation in females; lost in MC4R knockouts", kpv: "Never studied" },
-    { need: "Human sexual-function data", brem: "Two phase-3 trials, ≈ 1,250 women", kpv: "None, in any indication" },
+    { need: "Receptor data", brem: "Multiple melanocortin receptors in the label", kpv: "Outside the label" },
+    { need: "Human sexual-function data", brem: "Two phase 3 trials", kpv: "Absent from RECONNECT" },
     { need: "Regulatory indication", brem: "Vyleesi, HSDD, premenopausal women, 2019", kpv: "None" },
-    { need: "What it does have", brem: "A small desire effect and the pigment receptor along for the ride", kpv: "Preclinical anti-inflammatory activity, receptor-independent" },
+    { need: "Measured outcomes", brem: "Desire and distress scores", kpv: "Inflammatory signals in cell and mouse studies" },
   ];
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">

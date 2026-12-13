@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt =
-  "Bigger, but not stronger — why muscle-brake drugs grew muscle without function, and how apitegromab finally moved it";
+export const alt = "Bigger, but not stronger — After myostatin blockade, a scan showed more muscle. The extra tissue failed to deliver a matching gain in strength.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -13,8 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · mechanism",
       title: insight.title,
-      subtitle:
-        "ACE-083 grew muscle you couldn't use. Why size was never the endpoint — and how the pathway finally moved function.",
+      subtitle: insight.summary,
       accent: "#605A79",
     }),
     { ...size, fonts: await ogFonts() },

@@ -170,7 +170,7 @@ export default function Article() {
                 receptor on a different arm of the same system.
               </P>
               <P>
-                That difference is the whole point. When Batterham and colleagues
+                That difference is the distinction. When Batterham and colleagues
                 infused PYY3-36 into people at levels the body reaches after a meal,
                 it reduced food intake at the next meal by roughly a third, a genuine
                 physiological satiety signal working independently of GLP-1 (
@@ -210,7 +210,7 @@ export default function Article() {
                 ).
               </P>
               <P>
-                The elegant confirmation is the subtraction experiment: block those
+                A second test is the subtraction experiment: block those
                 gut hormones after surgery and the appetite suppression eases. The
                 weight loss that once looked purely mechanical is, in substantial
                 part, the body running its own enteroendocrine report at a volume it
@@ -221,7 +221,7 @@ export default function Article() {
                 Read the incretin drugs against that standard and the ambition comes
                 into focus. A once-weekly GLP-1 agonist is a chemical attempt to
                 reproduce, with a single peptide, what surgery does with the whole
-                report. It works, which is genuinely remarkable, but it is playing
+                report. It works, which is remarkable, but it is playing
                 one line of a score the gut performs in full.
               </Callout>
             </Section>
@@ -267,10 +267,7 @@ export default function Article() {
                 PYY analogs have struggled with nausea and with the same short
                 half-life that limited the native peptide. &ldquo;Mimics bariatric
                 surgery&rdquo; is a mechanism claim, not an outcome guarantee, and the
-                infusion studies are small and short. The honest statement is that the
-                direction is well-founded, because the chorus is real, surgery proves
-                it, and the biology says the voices should add, while the finished
-                multi-peptide drugs are still being written.
+                infusion studies are small and short. Surgery changes anatomy and several circulating hormones together. To attribute a change in food intake to one hormone, look for a comparison that blocks its signal while holding the others constant.
               </P>
             </Section>
 

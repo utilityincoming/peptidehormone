@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt = "The fat hormone that falls as fat rises — adiponectin, why it is lower in obesity, the adiponectin paradox, and why a hormone that predicts diabetes has never become a drug";
+export const alt = "The fat hormone that falls as fat rises — Fat cells release adiponectin. As fat accumulates, the concentration of that hormone in blood often falls.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -12,7 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · Adipokines & energy balance",
       title: insight.title,
-      subtitle: "Adiponectin: made by fat, lowest when there is most of it.",
+      subtitle: insight.summary,
       accent: "#865C27",
     }),
     { ...size, fonts: await ogFonts() },

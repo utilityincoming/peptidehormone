@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Em, Bullets, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -115,7 +115,7 @@ export default function Article() {
               <P>
                 For decades, doctors knew that <Em>erythromycin</Em> — a common macrolide
                 antibiotic — gave a lot of patients stomach cramps, nausea and diarrhea. The
-                explanation, when it came, was elegant: erythromycin is a{" "}
+                explanation came from the receptor study. Erythromycin is a{" "}
                 <Em>motilin-receptor agonist</Em>. It activates the very receptor the hormone
                 motilin uses, and a dose of it induces the migrating motor complex in the human
                 gut almost the way the hormone does (
@@ -161,21 +161,12 @@ export default function Article() {
                 ).
               </P>
               <P>
-                Even the original accidental drug is contested: a meta-analysis of intravenous
-                erythromycin for feeding intolerance in critically ill adults questioned how
-                much durable benefit it actually delivers (
+                In a <a href="https://pubmed.ncbi.nlm.nih.gov/2320062/" className={LINK}>crossover study of ten people with diabetic gastroparesis</a>, the stomach retained 4% of a solid meal at two hours after intravenous erythromycin versus 63% after placebo. The same investigators found a smaller improvement after four weeks of oral treatment. Chen and colleagues examined a different population, critically ill adults with feeding intolerance (
                 <a href={REF.meta} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Chen et&nbsp;al., JPEN, 2022
                 </a>
-                ). The receptor is real and the acute push is real; a lasting therapy out of it
-                is the part that keeps slipping.
+                ). Their meta-analysis rated the evidence very uncertain. The estimated risk ratio was 0.50, with a 95% confidence interval of 0.19 to 1.33.
               </P>
-              <Callout label="The honest read">
-                Motilin&rsquo;s pharmacology is a genuine effect with a shrewd origin story —
-                and a reminder that an acute physiological jolt is not the same as a drug. The
-                stomach contracts; whether a patient is reliably better, for weeks, is a
-                separate and harder question the motilin agonists keep running into.
-              </Callout>
             </Section>
 
             <Section title="Motilin's sibling: ghrelin">

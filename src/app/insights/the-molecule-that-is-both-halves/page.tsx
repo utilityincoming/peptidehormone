@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Can you take amycretin as a pill?",
-    a: "An oral form is in development and is part of what makes amycretin notable. A peptide is normally digested if swallowed, which is why this class lives on the needle; the oral version rides the same absorption-enhancer approach that made oral semaglutide (Rybelsus) possible. The first-in-human oral study showed roughly 13% weight loss at 12 weeks. But oral peptide delivery is inefficient — bioavailability is low, the dose is large, and dosing comes with food and water timing rules — so the pill is an achievement of formulation, not a free lunch.",
+    a: "The oral cohort receiving the highest dose in the first-in-human study lost a mean 13.1% of starting weight at 12 weeks versus 1.2% on placebo. The weekly injection was tested separately.",
   },
 ];
 
@@ -96,11 +96,7 @@ export default function Article() {
                 is Novo Nordisk&rsquo;s answer. It is a single peptide engineered to
                 agonize the GLP-1 receptor <Em>and</Em> the amylin receptors — the
                 same two satiety pathways CagriSema plays separately, folded into one
-                molecule. One chain, both halves. And it is being built in two forms
-                at once: a weekly injection, and — the part that makes it stand out —
-                a daily pill. This is the honest read of where it is, what its 2025
-                numbers do and don&rsquo;t show, and what you give up by writing a
-                combination as a single word.
+                molecule. Investigators tested two formulations in separate trials, a weekly injection and a daily tablet.
               </P>
             </Section>
 
@@ -147,21 +143,10 @@ export default function Article() {
                 <a href={REF.oral} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Gasiorek et&nbsp;al., Lancet, 2025
                 </a>
-                ). For a drug this early, both figures are genuinely large.
+                ).
               </P>
               <P>
-                Now the asterisks, because they are the whole point. These are small,
-                short, early-phase trials whose job was safety and dose-finding, not a
-                verdict on efficacy. Nobody was compared head-to-head with tirzepatide
-                or retatrutide, so the tempting cross-trial ranking — &ldquo;24% beats
-                X&rdquo; — is exactly the comparison the data cannot support; different
-                populations, durations and titrations make those percentages
-                non-interchangeable. The absent plateau cuts both ways: it may mean more
-                weight was still to come, or simply that 36 weeks was too short to find
-                the ceiling. And the tolerability signal is the familiar one — adverse
-                events were mostly gastrointestinal and rose with dose, which is what a
-                drug pulling two satiety levers at once should do, and what longer, larger
-                trials will have to price in through discontinuation rates that remain unpublished.
+                At week 36 the injection curve was still falling. That tells you the direction at the last measurement. It leaves the eventual plateau open. Gastrointestinal events were common, so the number of participants who remain on treatment also matters.
               </P>
               <Callout label="The cross-trial trap">
                 The single most common error in reading this field is lining up weight-loss
@@ -175,30 +160,10 @@ export default function Article() {
 
             <Section title="The pill is the real story">
               <P>
-                The injectable numbers will get the headlines, but the oral arm is the
-                more interesting object. A peptide is, chemically,{" "}
-                <Link href="/insights/getting-the-molecule-in" className={LINK}>food</Link>{" "}
-                — swallow it and the gut digests it before it can work, which is why this
-                entire class has lived on the needle. Oral amycretin rides the same trick
-                that made oral semaglutide possible: an absorption enhancer that smuggles a
-                sliver of the dose across the stomach lining before the peptide is
-                destroyed. That roughly 13% at 12 weeks is remarkable precisely because it
-                came from a pill.
+                The oral trial enrolled 144 participants across cohorts. That denominator includes the earlier dose groups. It would be misleading to describe all 144 as recipients of the highest oral dose.
               </P>
               <P>
-                It is also where the sceptical read stays sharp. The absorption-enhancer
-                route is inefficient by design: oral <Term slug="bioavailability">bioavailability</Term> is on the order of a
-                percent, so the dose is large and much of it never arrives, and the pill
-                comes with real-world strings — fasting, a fixed sip of water, a wait before
-                eating. The deeper point is the one the{" "}
-                <Link href="/insights/glp-1-in-a-pill" className={LINK}>oral-GLP-1 story</Link>{" "}
-                already made: the receptor reads the message, not the messenger. A dual
-                agonist you can take as a daily tablet sits at the far convenience end of a
-                class that began as a twice-daily injection milked from{" "}
-                <Link href="/insights/the-lizard-that-ate-twice-a-year" className={LINK}>
-                  lizard venom
-                </Link>
-                . If it holds up, the format matters as much as the molecule.
+                For oral <Term slug="bioavailability">bioavailability</Term>, the relevant comparison is exposure after swallowing the study formulation against an appropriate reference dose. A change in weight supplies neither concentration curve. The <Link href="/insights/glp-1-in-a-pill" className={LINK}>semaglutide tablet</Link> has its own formulation data.
               </P>
               <UnimolecularDiagram />
             </Section>
@@ -236,7 +201,7 @@ export default function Article() {
                   ["One molecule, two receptors", "Amycretin agonizes the GLP-1 receptor and the amylin receptors in a single peptide — the unimolecular version of the CagriSema combination."],
                   ["The 2025 numbers are large but early", "Subcutaneous: ~24% at 36 weeks (phase 1b/2a, n=125), no plateau. Oral: ~13% at 12 weeks (first-in-human, n=144). Small, short, not head-to-head."],
                   ["Don't build a league table", "These percentages come from separate early-phase trials and cannot be ranked against tirzepatide or retatrutide. Cross-trial comparison is the field's most common error."],
-                  ["The oral form is the standout", "A daily-pill dual agonist rides the oral-semaglutide absorption-enhancer playbook — real formulation achievement, but low bioavailability and dosing strings remain."],
+                  ["Two formulations", "The oral result comes from a 12-week cohort. The weekly injection has a separate trial and follow-up period."],
                   ["Unimolecular buys simplicity, costs tuning", "One PK, one titration, one line — but the GLP-1-to-amylin ratio is welded fixed, where a combination can still tune the two arms independently."],
                 ]}
               />

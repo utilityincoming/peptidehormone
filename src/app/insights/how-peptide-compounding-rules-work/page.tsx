@@ -246,11 +246,8 @@ export default function Article() {
                 </a>
                 ). Many reports called this removal from the &ldquo;do-not-compound
                 list.&rdquo; But a substance that leaves Category 2 does not land in
-                Category 1, and it does not land on the bulks list. It lands nowhere. It
-                still fails gate two. The FDA has also said it will not sort new
-                nominations into categories at all, so the interim bins are winding
-                down, and the only question left for any substance is the real one: is
-                it on the list?
+                Category 1 or on the bulks list automatically.
+                Check the <a href={REF.bulks} className={LINK}>FDA bulk substance record</a> for the substance and the applicable pathway. A change in how FDA handles new nominations tells you nothing by itself about the status of a previous nomination.
               </P>
             </Section>
 

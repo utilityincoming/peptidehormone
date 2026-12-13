@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "How can you tell if a COA is fake or reused?",
-    a: "Check that the lot number on the certificate matches the lot number on the vial, that the test date makes sense for that lot, that a named laboratory and method are given, and that the chromatogram and spectrum are shown rather than just summarized. Some laboratories offer a way to verify a report number directly with them. None of this proves the vial came from the tested lot; it only removes the easy failures.",
+    a: "Check that the lot number on the certificate matches the lot number on the vial, that the test date makes sense for that lot, that a named laboratory and method are given, and that the chromatogram and spectrum are shown rather than just summarized. Some laboratories offer a way to verify a report number directly with them. A different lot number breaks the link immediately. Even matching numbers leave a gap if nobody documented who collected and delivered the sample.",
   },
 ];
 
@@ -218,7 +218,7 @@ export default function Article() {
                 the molecule, and the certificate compares the observed mass with the
                 one calculated from the intended sequence. A match is strong evidence
                 you have the right compound and not a different peptide altogether,
-                which is a failure that genuinely happens in unregulated supply.
+                which is a failure that happens in unregulated supply.
               </P>
               <P>
                 What a single mass cannot do is tell apart molecules built from the
@@ -362,7 +362,7 @@ export default function Article() {
                 </Link>{" "}
                 makes hard to see.
               </P>
-              <Callout label="The honest summary">
+              <Callout label="Check the sample">
                 A certificate of analysis is best at ruling things out. It can show
                 that a lot was not the wrong molecule and not grossly impure. It gets
                 weaker with every step between that tested sample and the liquid in a

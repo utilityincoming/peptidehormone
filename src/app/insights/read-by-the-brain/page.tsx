@@ -96,7 +96,7 @@ export default function Article() {
                 Eli Lilly is leading brenipatide&rsquo;s development not with obesity but with
                 <Em> alcohol use disorder</Em> and <Em>major depression</Em>, on the bet that
                 incretin signaling touches the brain&rsquo;s reward and mood circuitry. This is
-                a genuinely interesting wager and an almost entirely unproven one.
+                a hypothesis the registered trials put to a test.
               </P>
             </Section>
 
@@ -171,12 +171,9 @@ export default function Article() {
                 efficacy for addiction or depression; those clinical outcomes remain unreported.
               </P>
               <P>
-                Two honest unknowns sit inside the molecule. The first: what the GIP arm
-                contributes in the brain is essentially uncharted — the reward evidence is
-                mostly GLP-1 work, and why a dual GIP/GLP-1 agonist should be better than a pure
-                GLP-1 one for addiction is an assumption, not a finding (the{" "}
-                <Link href="/insights/the-gip-paradox" className={LINK}>GIP paradox</Link> is a
-                reminder that this receptor resists simple stories). The second: weight loss
+                RENEW-ALC specifies change in drinking patterns measured by Timeline Followback. RENEW-MDD specifies days to relapse after randomization. Semaglutide data leave both questions open. The{" "}
+                <Link href="/insights/the-gip-paradox" className={LINK}>GIP paradox</Link>{" "}
+                illustrates the difficulty of isolating one receptor’s contribution. Weight loss
                 itself is a confound in a mood trial, where improvement could flow through
                 metabolic health or inflammation rather than any direct action on the circuits
                 of depression.
@@ -202,7 +199,7 @@ export default function Article() {
                 mechanism, ahead of reported clinical efficacy for either psychiatric indication. Lilly has presented Phase 1 safety and dose-selection data, not a disease-outcome result.
               </P>
               <P>
-                That is a defensible bet and a real gamble at once. The upside is a genuinely new
+                That is a defensible bet and a real gamble at once. The upside is a new
                 kind of treatment for conditions where the existing drugs are few and partial.
                 The risk is that the human reward effect turns out to be the mundane explanation
                 — consumption suppression that fades, or works only alongside weight loss — in

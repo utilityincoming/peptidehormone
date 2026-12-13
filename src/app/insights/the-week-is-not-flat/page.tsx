@@ -112,14 +112,11 @@ export default function Article() {
               <P>
                 The phase 2 weight trial did not start people at the dose it judged them on.
                 Its 26-week treatment period included an escalation of up to six weeks, and
-                after treatment stopped there was a six-week follow-up with nothing on board (
+                after treatment stopped there was a six-week follow-up without further dosing (
                 <a href={REF.phase2} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lau et al., Lancet 2021
                 </a>
-                ). Nearly a quarter of the time anyone spent on the drug, in that protocol,
-                was the climb. The result everyone quotes from it — a mean 10.8% at 4.5 mg,
-                against 9.0% on liraglutide and 3.0% on placebo — is the end of that climb,
-                not a portrait of the first Saturday.
+                ). At week 26 the trial-product estimates across all randomized participants for mean weight loss were 10.8% for cagrilintide 4.5 mg, 9.0% for liraglutide and 3.0% for placebo. Those averages include the escalation period.
               </P>
               <P>
                 Gastrointestinal events were common and rose with dose. The combination trial
