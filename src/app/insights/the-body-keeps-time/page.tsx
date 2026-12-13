@@ -76,21 +76,10 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="A system that reads clocks">
               <P>
-                Most of physiology speaks in amounts. A gland releases more or less of a
-                hormone, a receptor reads the concentration, the response scales. It is
-                the obvious way to build a signaling system, and much of the body works
-                exactly like that. But a surprising share of the endocrine system — and
-                nearly all of its master controls — speaks in a second language the amount
-                model misses entirely: <Em>time</Em>. The same molecule, at the same total
-                dose, means different and sometimes opposite things depending on its rhythm.
+                Draw two concentration curves with equal areas. Give one a series of peaks separated by gaps and the other a flat line. In this schematic the total exposure matches. The time each receptor spends away from the signal differs.
               </P>
               <P>
-                This reference has run into that fact four separate times, each in its own
-                corner, each framed as a local curiosity. Here it is as one principle. Read
-                the clock and a whole cluster of endocrine paradoxes resolves at once: why a
-                stimulant can suppress, why the same hormone builds a tissue or dissolves it,
-                why injecting a hormone can be worse than coaxing the gland to make its own.
-                The body keeps time, and timing is a signal.
+                You can see the distinction in pituitary responses to GnRH and in bone responses to parathyroid hormone. The relevant interval changes with the tissue.
               </P>
             </Section>
 

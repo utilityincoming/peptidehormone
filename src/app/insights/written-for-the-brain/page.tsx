@@ -24,7 +24,7 @@ const REF = {
 const FAQS = [
   {
     q: "What are semax and selank?",
-    a: "They are two short synthetic peptides developed and registered as drugs in Russia, each engineered from an endogenous human peptide. Semax is built from ACTH(4-10), a fragment of the stress hormone ACTH, and is used for cognitive and neuroprotective indications. Selank is built from tuftsin, an immune-active peptide fragment, and is used as an anxiolytic. Both are given intranasally, both are registered and prescribed in Russia, and both have very little independent, Western-standard trial evidence behind them.",
+    a: "Semax derives from an ACTH fragment. Selank derives from tuftsin. The experiments discussed here measured different outcomes in different species.",
   },
   {
     q: "How does semax work?",
@@ -32,15 +32,15 @@ const FAQS = [
   },
   {
     q: "Is selank as effective as a benzodiazepine?",
-    a: "A Russian randomized trial in generalized anxiety disorder and neurasthenia reported that selank's anxiolytic effect was comparable to the benzodiazepine medazepam, without the sedation and dependence that limit benzodiazepines. That is a genuinely interesting result and the strongest single piece of selank evidence — but it is one modest trial from the drug's country of origin, not the replicated, independently run evidence base a Western regulator would require.",
+    a: "In 62 patients with generalized anxiety disorder or neurasthenia, the investigators reported similar anxiety responses to selank and medazepam. This comparison leaves longer-term safety and dependence unresolved.",
   },
   {
-    q: "Why aren't semax and selank approved in the US or Europe?",
-    a: "Because approval turns on a particular kind of evidence — large, randomized, independently conducted and replicated trials — and that evidence does not exist for either peptide outside Russia. These drugs grew up in a different regulatory world with a different evidentiary tradition, and their clinical records largely stayed inside it. The mechanisms are plausible and the domestic use is real; what is missing is the external audit, which is exactly what Western approval is built to demand.",
+    q: "What do these studies establish about regulatory status?",
+    a: "The studies report experimental results. Current authorization, formulation and indication require a dated entry in the relevant medicines register.",
   },
   {
     q: "What is DSIP, and why is it a cautionary tale here?",
-    a: "Delta sleep-inducing peptide (DSIP) was isolated in the 1970s from the blood of sleeping rabbits and named for the deep-sleep brain waves it seemed to induce. Decades later it is still, in its own review literature, an 'unresolved riddle': genuinely endogenous, but with no established receptor, no defined pathway, and a namesake sleep effect that has been very hard to reproduce. It is the reminder that a brain peptide can be real, named, and studied for fifty years and still not have a confirmed job — which is the risk every under-audited neuropeptide carries.",
+    a: "Delta sleep-inducing peptide (DSIP) was isolated in the 1970s from the blood of sleeping rabbits and named for the deep-sleep brain waves it seemed to induce. Decades later it is still, in its own review literature, an 'unresolved riddle': endogenous, but with no established receptor, no defined pathway, and a namesake sleep effect that has been very hard to reproduce. It is the reminder that a brain peptide can be real, named, and studied for fifty years and still not have a confirmed job — which is the risk every under-audited neuropeptide carries.",
   },
 ];
 
@@ -73,25 +73,10 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="Two drugs you've probably never seen prescribed">
+            <Section title="A rat hippocampus and a human anxiety score">
               <P>
                 <Link href="/hormones/semax" className={LINK}>Semax</Link> and{" "}
-                <Link href="/hormones/selank" className={LINK}>selank</Link> are real
-                registered medicines — just not where most readers live. Both were
-                developed in Russia, both are prescribed there, and both are near-unknown
-                to Western medicine. Semax is used for cognitive and neuroprotective
-                indications; selank as an anti-anxiety agent. They arrive in the
-                English-language peptide world as &ldquo;nootropics,&rdquo; which flattens
-                something more interesting: these are drugs with a national clinical
-                history, sitting in an evidentiary tradition that never fully connected to
-                the one that produces FDA labels.
-              </P>
-              <P>
-                That gap is the subject here. The biology is plausible and in places
-                genuinely elegant; the domestic use is decades deep; and the independent,
-                Western-standard evidence is thin to absent. Holding all three at once — real
-                mechanism, real use, missing audit — is the honest way to read a peptide
-                from a different regulatory world.
+                <Link href="/hormones/selank" className={LINK}>selank</Link> appear together in nootropic catalogs. In the papers behind the two names, one group measured proteins in rat brain tissue. The other scored anxiety symptoms in patients.
               </P>
             </Section>
 
@@ -131,43 +116,23 @@ export default function Article() {
                 <a href={REF.dolotov} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Dolotov et&nbsp;al., Brain&nbsp;Res, 2006
                 </a>
-                ). A peptide that nudges the BDNF/TrkB system is a coherent story for a
-                nootropic or a neuroprotectant, and it is consistent with the stroke and
-                cognition indications semax carries in Russia.
+                ).
               </P>
               <P>
-                The honest caveat is the altitude of that evidence. &ldquo;Increases BDNF in
-                rat hippocampus&rdquo; is a mechanism in an animal, not a demonstrated
-                clinical benefit in people. The leap from a neurotrophin bump in a rodent to
-                a measurable cognitive or neuroprotective effect in a human is the same leap
-                the whole nootropic field keeps gesturing past — and for semax, the
-                controlled human trials that would close it are mostly unavailable outside
-                their country of origin.
+                The tissue measurement leaves a practical question open. Did people taking semax perform better on a cognitive test?
               </P>
             </Section>
 
-            <Section title="Selank's one good trial">
+            <Section title="Selank and medazepam">
               <P>
-                Selank&rsquo;s strongest evidence is a single, genuinely interesting result.
-                In a Russian randomized trial in generalized anxiety disorder and
-                neurasthenia, selank&rsquo;s anxiolytic effect was reported as comparable to
-                the benzodiazepine medazepam — but without the sedation, and without the
-                dependence that is the benzodiazepines&rsquo; defining liability (
+                In a Russian comparison, 30 patients received selank and 32 received medazepam. The authors reported similar anxiety responses on clinical scales including Hamilton and Zung (
                 <a href={REF.zozulya} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Zozulya et&nbsp;al., 2008
                 </a>
-                ). An anxiolytic that matches a benzodiazepine without the downsides would
-                be a real advance if it held up.
+                ).
               </P>
               <P>
-                &ldquo;If it held up&rdquo; is carrying the sentence. This is one modest
-                trial, conducted in the drug&rsquo;s home system, not an independently run,
-                replicated program. In anxiety research especially — where placebo response
-                is large and expectancy effects are strong — a single positive study from
-                the originating tradition is a promising signal, not a settled conclusion.
-                The result is good enough to make selank worth taking seriously and thin
-                enough that taking it seriously means asking for the replication that
-                does not yet exist.
+                The abstract gives you an active comparator and symptom scores. It supplies no long-term estimate of dependence risk.
               </P>
               <Callout label="Where the evidence lives">
                 The recurring issue with both peptides is not a damning trial — it is the
@@ -192,22 +157,15 @@ export default function Article() {
                 reproduce.
               </P>
               <P>
-                DSIP is the reminder that being real, named, and studied for fifty years
-                does not add up to having a confirmed job. It is the failure mode every
-                under-audited neuropeptide risks — a plausible story and a memorable name
-                that outran the evidence and never got caught up with. Semax and selank are
-                better supported than DSIP; the point is that &ldquo;better than the peptide
-                nobody could pin down&rdquo; is not the same as established, and the
-                direction they travel from here depends entirely on evidence that would have
-                to come from outside the room that produced them.
+                The name DSIP embeds a prediction about sleep. A replication would need to specify the sleep stage, the observation period and the comparison group. The same questions apply when you read a claim about cognition or anxiety.
               </P>
               <Bullets
                 items={[
-                  ["Registered drugs from a different system", "Semax (cognition/neuroprotection) and selank (anxiety) are prescribed in Russia and nearly unknown to Western medicine — real clinical use, little external evidence."],
+                  ["Two experiments", "The semax group studied rats. The selank investigators enrolled 62 patients."],
                   ["Engineered from endogenous fragments", "Semax is ACTH(4-10) with the hormone activity removed and a peptidase-resistant tail added; selank is a modified tuftsin fragment — the same 'keep one clause' move as KPV."],
                   ["Semax's BDNF mechanism is animal-grade", "A single dose raised BDNF and trkB in rat hippocampus — a coherent nootropic mechanism, but a rodent result, not a demonstrated human benefit."],
-                  ["Selank has one promising trial", "A Russian RCT found it comparable to a benzodiazepine without sedation — strong if replicated, but single and home-grown."],
-                  ["DSIP is the warning label", "An endogenous peptide named for a sleep effect that never reliably replicated. Real and memorable is not the same as established — the risk every under-audited neuropeptide carries."],
+                  ["Anxiety scores", "The selank investigators reported similar responses with medazepam. The comparison leaves dependence risk open."],
+                  ["DSIP", "A peptide name preserves the original hypothesis even when the reported effect proves difficult to reproduce."],
                 ]}
               />
             </Section>

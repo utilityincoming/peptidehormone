@@ -59,12 +59,7 @@ export default function Article() {
                 before the team had finished the round.
               </P>
               <P>
-                The substance was <Link href="/hormones/insulin" className={LINK}>insulin</Link> —
-                the first peptide hormone ever isolated and used to treat disease. The
-                discoverers sold the patent to the University of Toronto for one dollar.
-                Insulin was not just a drug; it was the proof of a then-radical idea —
-                that the body runs on chemical messengers, and that if you can supply a
-                missing one, you can rewrite a death sentence.
+                In January 1922 the Toronto group used a purified pancreatic extract to treat Leonard Thompson. The clinical change was measurable. His blood glucose fell after the team gave him <Link href="/hormones/insulin" className={LINK}>insulin</Link>.
               </P>
               <Callout label="The template">
                 Almost everything that followed — fertility medicine, the diabetes

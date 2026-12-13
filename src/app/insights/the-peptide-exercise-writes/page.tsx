@@ -142,56 +142,28 @@ export default function Article() {
               </P>
               <SignalFlow />
               <P>
-                So the &ldquo;exercise-mimetic&rdquo; label is earned honestly: MOTS-c sits
-                on the AMPK adaptation pathway that exercise recruits. But note the
-                dependency in that diagram — the peptide is a <Em>relay</Em> in a signal
-                the energy stress starts. That is what makes it induced by training rather
-                than a substitute for it.
+                Exercise supplied the stimulus in the human experiment. An increase in MOTS-c after training leaves open whether giving the peptide reproduces any of the adaptations.
               </P>
             </Section>
 
-            <Section title="Lifestyle is the real dose">
+            <Section title="What changed after exercise?">
               <P>
-                If MOTS-c is downstream of AMPK and energy stress, then the interventions
-                that reliably raise it are the ones that create energy stress — and those
-                are lifestyle, not pharmacology. This is the part the vendor framing skips,
-                and it is the part with the strongest evidence behind it.
+                The human experiment measured the peptide after exercise. It did not compare different training schedules or test a dose of synthetic MOTS-c.
               </P>
               <Bullets
                 items={[
-                  ["Train in a way that actually stresses fuel", "The MOTS-c spike in the human data followed a genuine exercise bout, not a stroll. Endurance work and high-intensity intervals both drain cellular energy charge and drive AMPK — the upstream trigger. Intensity and duration that meaningfully deplete the cell are the stimulus; token movement is not."],
-                  ["Let the recovery window do its job", "MOTS-c stayed elevated in muscle hours after the session and only then returned to baseline. The adaptation is written during and just after training, which is a reminder that the recovery period is part of the dose, not dead time — sleep and rest are when the gene program the peptide helped switch on gets executed."],
-                  ["Respect the energy-availability context", "MOTS-c improved insulin sensitivity and blunted diet-induced obesity in mice precisely in the setting of metabolic stress. A body chronically over-fed and under-moved gives AMPK little reason to fire. Periods of genuine energy demand — training, and not eating around the clock — are the physiological context this peptide evolved to answer."],
-                  ["Don't out-supplement the signal", "Because MOTS-c works through AMPK, it lives in the same lane as metformin and AICAR. The lesson from that lane is that the signal is context-dependent: it does the most where there is real metabolic stress to correct, and comparatively little on top of an already well-trained, energy-flexible physiology."],
+                  ["Muscle", "The tissue measurement records the response in the sampled muscle."],
+                  ["Blood", "The circulating measurement has its own time course. Check when the investigators drew the sample."],
                 ]}
               />
-              <Callout label="The honest version of 'timing'">
-                The best-supported way to raise MOTS-c on a schedule is to schedule the
-                training and the recovery. The peptide tracks the stimulus; build the
-                stimulus and the endogenous signal follows on its own clock.
-              </Callout>
             </Section>
 
-            <Section title="Where an injected protocol would even fit">
+            <Section title="Which exposure did the study test?">
               <P>
-                Suppose you set the endogenous story aside and ask the vendor&rsquo;s
-                question directly: if someone injects MOTS-c, when around training would it
-                make mechanistic sense? The honest answer starts with a caveat that
-                swallows most of it — there is <Em>no published human dose-response for
-                native MOTS-c</Em>, the performance evidence is preclinical, and the
-                circulating peptide is cleared quickly. Any timing scheme is therefore
-                reasoning from mechanism, not from human trials — read what follows as
-                literacy about the open question, not an individualized protocol.
+                Check whether the researchers administered MOTS-c or simply measured it. The timing of a blood draw after exercise describes the experiment.
               </P>
               <P>
-                On mechanism alone, two logics pull in opposite directions, which is itself
-                the point. One says pair exogenous MOTS-c <Em>with</Em> the training window,
-                to stack an AMPK activator on top of the AMPK stress the workout already
-                creates. The other says that stacking a mimetic on the real thing may blunt
-                the adaptation you train for — the same worry raised about taking
-                antioxidants around exercise, where damping the stress signal damps the
-                response to it. The field has not resolved which logic wins in humans,
-                and that unresolved tension is the current honest state of the art.
+                To infer a treatment effect you would need a comparison between people assigned to the same training program with and without the added peptide.
               </P>
               <Callout label="And then sport settled part of it">
                 Whatever the physiology, the governance is already decided. MOTS-c is on
@@ -219,8 +191,7 @@ export default function Article() {
               </P>
               <MitoTable />
               <P>
-                SS-31 is the clearest contrast. It is not a signal and it does not touch
-                AMPK. It is a small synthetic molecule that <Em>physically concentrates</Em>
+                SS-31 has a different direct target. The peptide concentrates
                 {" "}in the inner mitochondrial membrane and binds{" "}
                 <Em>cardiolipin</Em> — the signature lipid that shapes the cristae where the
                 electron-transport chain lives — helping preserve that architecture and
@@ -244,7 +215,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The frontier from here">
+            <Section title="What else did participants gain?">
               <P>
                 The interesting future for MOTS-c is not a better injection schedule; it is
                 finishing the human science the mouse work opened. A phase-2 trial of

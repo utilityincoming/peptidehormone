@@ -34,7 +34,7 @@ const REF = {
 const FAQS = [
   {
     q: "What is the GLP-3 bull case?",
-    a: "That retatrutide — the molecule the internet nicknamed \u201cGLP-3\u201d — is the most efficacious weight-loss drug candidate yet tested, backed by five positive phase 3 trials, with a head-to-head win over Ozempic\u2019s highest approved diabetes dose and breadth beyond weight (knee pain, sleep apnea, kidney markers). The honest version also names what it must survive: the two-numbers problem, no head-to-head against tirzepatide, an unresolved cardiovascular question, and an unapproved molecule wearing a nickname.",
+    a: "In TRIUMPH-1 the 12 mg arm lost 25.0% of starting weight on average at 80 weeks under the treatment-regimen estimand. The comparator was placebo. A comparison with tirzepatide would require a different trial.",
   },
   {
     q: "Is GLP-3 a real hormone or drug class?",
@@ -118,11 +118,7 @@ export default function Article() {
                 case. A thesis that only lists its own wins is marketing.
               </P>
               <Callout label="What a bull case is">
-                Not a prediction that the drug will win, but the strongest honest version
-                of the argument that it will — with its risks priced in, not hidden.
-                Every number below is the published primary analysis unless labeled
-                otherwise. Where the bull case rests on sponsor topline or cross-trial
-                inference, it says so.
+                The comparison starts with published treatment-regimen results. Sponsor reports and analyses assuming continued treatment answer different questions.
               </Callout>
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide"]} /></p>
             </Section>
@@ -158,8 +154,7 @@ export default function Article() {
                 level long associated with bariatric surgery.
               </P>
               <P>
-                Two honest caveats ride along. The clock: retatrutide&rsquo;s 80 weeks
-                is longer than SURMOUNT-1&rsquo;s 72, so part of the gap is time on
+                TRIUMPH-1 followed participants for 80 weeks and SURMOUNT-1 for 72. Follow-up differs across trials. So does the handling of people who stopped taking the
                 drug. And the estimand: 25.0% counts everyone randomized; Lilly&rsquo;s
                 on-treatment figure for the same arm is 28.3% at 80 weeks and 30.3% at
                 104 weeks in the BMI-≥35 extension — the number the headlines printed (
@@ -167,16 +162,10 @@ export default function Article() {
                   Lilly, 21 May 2026
                 </a>
                 ). If you compare retatrutide&rsquo;s 25.0% to tirzepatide&rsquo;s
-                20.9%, you are comparing treatment-regimen to treatment-policy estimands
-                across different populations and durations — directionally fine for a
-                bull case, exact as a measurement it is not.
+                20.9%, both the populations and the follow-up periods differ. You cannot estimate a head-to-head treatment effect from that subtraction.
               </P>
               <Callout label="Asterisk one: the two-numbers problem">
-                The bull thesis lives on 25.0% (published, counts everyone) while the
-                marketing lives on 28.3% (on-treatment). Both are real analyses of the
-                same trial. The honest bull quote is 25.0% and lets the reader know
-                the other number exists — which is exactly what the nickname-owning
-                gray-market pages will not do.
+                The 25.0% and 28.3% estimates come from TRIUMPH-1. The former accounts for treatment discontinuation.
               </Callout>
             </Section>
 
@@ -289,8 +278,7 @@ export default function Article() {
                 notes that glucagon — the third receptor — raises heart rate. Neither
                 reading is available yet as a fact. A dedicated cardiovascular-outcomes
                 trial exists in the program; until it reports, the heart question is
-                open, and the honest bull case says so rather than borrowing
-                semaglutide&rsquo;s SELECT halo.
+                open. SELECT tested semaglutide.
               </P>
               <Callout label="How to hold this">
                 SELECT proved cardiometabolic drugs can reduce events, not that
@@ -327,13 +315,7 @@ export default function Article() {
 
             <Section title="The verdict, with prices attached">
               <P>
-                Stated as strongly as the evidence allows: retatrutide is the most
-                efficacious weight-loss drug candidate yet tested in pivotal trials, with
-                a published 25.0% mean weight loss at the top dose over 80 weeks, a
-                head-to-head win over the highest approved dose of semaglutide in type 2
-                diabetes, breadth beyond weight, and a regulator-ready data package with
-                a planned Q1 2027 filing. Every pillar is cited; every asterisk is
-                priced.
+                At week 80 of TRIUMPH-1 the published treatment-regimen estimate was a mean 25.0% reduction at 12 mg. The missing comparator for the claim about tirzepatide is a randomized tirzepatide arm.
               </P>
               <P>
                 What would falsify it: a head-to-head against tirzepatide that fails to
@@ -344,9 +326,7 @@ export default function Article() {
                   Lilly, 1 April 2026
                 </a>
                 ) — and CagriSema close the efficacy gap from cheaper or more convenient
-                positions. The bull case does not claim the molecule will win. It claims
-                the evidence now exists to take the claim seriously — and the four
-                asterisks are the price of holding it honestly.
+                positions. A randomized comparison would put both drugs on the same clock.
               </P>
               <P>
                 The deeper story is the one{" "}

@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Does cutting a hormone to one fragment actually give you just one effect?",
-    a: "The subtraction is the reliable part — a well-chosen fragment really does drop the parent's other activities, and that's easy to verify (no IGF-1 rise, no cortisol, no red cells). What's not guaranteed is that the activity you kept still works, still matters, or holds up in humans. That second half is the hard, trial-dependent part, and it is where fragment drugs succeed or fail. A clean cut proves what you removed, not that what remains does anything.",
+    a: "A sequence comparison shows which residues were removed. To establish loss of a biological effect you need an assay for that effect, a comparator and an observation period.",
   },
   {
     q: "Which real drugs are hormone fragments?",
@@ -36,11 +36,11 @@ const FAQS = [
   },
   {
     q: "Why do some fragment peptides fail?",
-    a: "Because the kept clause turns out to be empty in people. AOD-9604, the 'lipolytic fragment' of growth hormone, cleanly separated fat metabolism from GH's growth and glucose actions — but produced no significant weight loss in human obesity trials. The split succeeded and the prize evaporated. It is the clearest reminder that isolating a fragment is only worth it if the effect you wanted survives the isolation in a human being.",
+    a: "The mouse findings for AOD-9604 did not translate into sufficient weight loss in the human obesity program.",
   },
   {
     q: "How should I read a claim that a peptide has 'none of the side effects'?",
-    a: "Carefully, because that phrase describes the subtraction, not the benefit. 'None of growth hormone's side effects' is a statement about what a fragment removed, which is the easy, verifiable half. It says nothing about whether the fragment delivers the effect it is sold for, which is the half that needs a controlled trial. Many fragment-peptide marketing claims rest entirely on the subtraction while implying the retention.",
+    a: "Ask which adverse events investigators tracked, in whom and for how long. A change in sequence alone establishes neither safety nor benefit.",
   },
 ];
 
@@ -84,12 +84,7 @@ export default function Article() {
                 other clauses, firing when you didn&rsquo;t ask.
               </P>
               <P>
-                So a recurring move in peptide design is to cut the hormone down to the
-                fragment that carries the clause you want, and throw the rest away. This site
-                has met that move again and again, always locally. Here it is as one playbook
-                — the engineering recipe, the real drugs it has produced, and the honest
-                reason the same smart design sometimes delivers a medicine and sometimes a
-                molecule that does nothing.
+                One way to separate the effects is to test a shorter fragment. Removing residues is straightforward. Finding out what the shorter sequence still does takes another experiment.
               </P>
             </Section>
 
@@ -151,50 +146,28 @@ export default function Article() {
                 clause and drops its pigment and appetite ones — a genuine, if still
                 lightly-evidenced, retained activity.{" "}
                 <Link href="/insights/epo-without-the-blood" className={LINK}>ARA-290</Link>,
-                an 11-residue slice of erythropoietin&rsquo;s helix-B face, separates
-                EPO&rsquo;s tissue protection from its red-cell effect as cleanly as the
-                design ever manages (
+                an 11-residue peptide derived from erythropoietin, was studied for tissue protection (
                 <a href={REF.brines} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Brines et&nbsp;al., PNAS, 2008
                 </a>
-                ) — elegant mechanism, but a thin, unproven clinic.{" "}
+                ).{" "}
                 <Link href="/insights/written-for-the-brain" className={LINK}>Semax</Link>
-                {" "}keeps ACTH(4-10)&rsquo;s neuroactivity while shedding its
-                cortisol-releasing role — registered and used in Russia, barely evidenced
-                anywhere else.
+                {" "}derives from ACTH(4–10). The rat experiment measured proteins in the hippocampus.
               </P>
               <P>
                 And then the cautionary one.{" "}
                 <Link href="/insights/the-half-that-did-nothing" className={LINK}>AOD-9604</Link>,
-                the lipolytic tail of growth hormone, executed the split perfectly: it drove
-                fat metabolism in rodents with no IGF-1 rise and no glucose penalty. The
-                separation succeeded completely — and the kept clause turned out to be empty
-                in people, producing no significant weight loss in human obesity trials. Four
-                molecules, one design, four different places on the spectrum from &ldquo;real
-                drug&rdquo; to &ldquo;hollow fragment.&rdquo;
+                a fragment derived from growth hormone, altered fat metabolism in <a href="https://pubmed.ncbi.nlm.nih.gov/11713213/" className={LINK}>mice</a>. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" className={LINK}>review of the obesity program</a> reports insufficient efficacy after 24 weeks in people.
               </P>
               <OutcomeSpectrum />
             </Section>
 
             <Section title="The split’s guarantees, and its limits">
               <P>
-                Line those cases up and a clean rule emerges. The fragment design has two
-                halves, and they are not equally trustworthy. The <Em>subtraction</Em> — you
-                dropped the parent&rsquo;s other activities — is the easy, verifiable half.
-                You can measure it directly: no IGF-1, no cortisol, no rise in hematocrit. The{" "}
-                <Em>retention</Em> — the clause you kept still works, still matters, still
-                holds up in a human — is the hard half, and the only one that decides whether
-                you have a drug. A clean cut proves what you removed. It proves nothing about
-                what remains.
+                Ask which measurement would detect a retained effect. For an EPO derivative, a hematocrit measurement concerns red cells. It tells you little about nerve function. For a growth hormone fragment, body weight and circulating IGF-1 answer separate questions.
               </P>
               <P>
-                That asymmetry is exactly what a marketplace exploits. &ldquo;None of growth
-                hormone&rsquo;s side effects&rdquo; is a true and verifiable statement about
-                the subtraction, deployed to imply a benefit the retention side never
-                established. The honest reader&rsquo;s move is to ask which half a claim
-                actually rests on: a fragment peptide that leads with everything it
-                <Em> doesn&rsquo;t</Em> do is usually quiet about whether the one thing it is
-                supposed to do has survived a trial.
+                A claim of zero side effects needs an observation window and a list of events investigators looked for. A missing measurement gives you no event rate.
               </P>
               <Callout label="The rule of the fragment">
                 A fragment drug is only as good as its kept clause tested in people. The design
@@ -205,23 +178,17 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="One sentence, cut to a word">
+            <Section title="The endpoint follows the fragment">
               <P>
-                Fragment engineering is one of the most elegant ideas in peptide medicine: a
-                hormone is a sentence, and you can often keep just the word you need. When the
-                word still carries meaning and that meaning is useful, you get teriparatide.
-                When it doesn&rsquo;t, you get AOD-9604 — a grammatically perfect cut that says
-                nothing. The method is sound across the whole spread; the verdicts are not, and
-                they turn entirely on evidence for the piece you kept, not admiration for the
-                piece you dropped.
+                For teriparatide the clinical question included fractures. For AOD-9604 it was weight loss over months. Each outcome required its own comparison.
               </P>
               <Bullets
                 items={[
                   ["Hormones are pleiotropic; side effects are the other clauses", "GH, α-MSH, EPO and ACTH each do several things. Fragment engineering cuts the molecule to the one activity you want and discards the rest."],
                   ["Receptors read short motifs, so fragments work", "The active face is often a small patch; a fragment can engage one receptor while losing the others. Add a peptidase-resistant cap and you have a candidate."],
                   ["The playbook produces real drugs", "Teriparatide is PTH(1-34); tesamorelin and sermorelin are GRF fragments; cosyntropin is ACTH(1-24). Approved medicine, not just research peptides."],
-                  ["The same design also fails", "KPV (real but light), ARA-290 (elegant, unproven), semax (registered abroad, thin), AOD-9604 (clean split, empty clause, failed trials) — one method, a spectrum of verdicts."],
-                  ["Judge the retention, not the subtraction", "Dropping the other activities is easy and verifiable; keeping a useful effect is the trial-dependent hard part. 'None of the side effects' describes the easy half, not the benefit."],
+                  ["AOD-9604", "The mouse experiment and the human weight trial measured different effects."],
+                  ["What was measured?", "Check the marker, the species and how long the investigators followed it."],
                 ]}
               />
             </Section>
@@ -261,8 +228,8 @@ function OutcomeSpectrum() {
 
   // position 0 (empty) → 1 (approved drug)
   const items: { t: number; name: string; sub: string; tone: "good" | "mid" | "bad" }[] = [
-    { t: 0.06, name: "AOD-9604", sub: "clean split, empty clause", tone: "bad" },
-    { t: 0.42, name: "ARA-290", sub: "elegant, unproven", tone: "mid" },
+    { t: 0.06, name: "AOD-9604", sub: "insufficient weight loss", tone: "bad" },
+    { t: 0.42, name: "ARA-290", sub: "pilot data", tone: "mid" },
     { t: 0.58, name: "semax", sub: "registered abroad, thin", tone: "mid" },
     { t: 0.74, name: "KPV", sub: "real but lightly evidenced", tone: "mid" },
     { t: 0.97, name: "teriparatide", sub: "approved drug", tone: "good" },
@@ -277,7 +244,7 @@ function OutcomeSpectrum() {
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
-        aria-label="A spectrum line for fragment peptides, from 'kept clause is empty in humans' on the left to 'approved drug' on the right. AOD-9604 sits at the far left (clean split but no human benefit); ARA-290, semax and KPV sit in the middle (mechanism real, clinical evidence thin or unproven); teriparatide sits at the far right as an approved drug. All used the same fragment-engineering design."
+        aria-label="A spectrum line for fragment peptides, from 'kept clause is empty in humans' on the left to 'approved drug' on the right. AOD-9604 sits at the far left (insufficient weight loss); ARA-290, semax and KPV sit in the middle (mechanism real, clinical evidence thin or unproven); teriparatide sits at the far right as an approved drug. All used the same fragment-engineering design."
       >
         <text x={W / 2} y={24} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           One design, a spectrum of verdicts
@@ -307,8 +274,7 @@ function OutcomeSpectrum() {
       </EssayDiagram>
       <figcaption className="figure-caption">
         The same &ldquo;keep one clause&rdquo; cut spans from teriparatide, an approved drug, to
-        AOD-9604, a flawless split of an empty clause. The design doesn&rsquo;t set the verdict —
-        the evidence for the kept effect does.
+        AOD-9604, whose obesity program stopped after insufficient efficacy.
       </figcaption>
     </figure>
   );

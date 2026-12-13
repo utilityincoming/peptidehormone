@@ -68,11 +68,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The list is a menu. The clock is the pharmacology.">
               <P>
-                Performance catalogs are organized the way a person shops. Energy. Recovery.
-                A top five. Under each heading the names arrive with a time of day attached,
-                as if the hour were part of the molecule. It is not. A time of day is a claim
-                about <Term slug="pharmacokinetics"><Em>pharmacokinetics</Em></Term>: how fast the concentration rises, how fast it
-                falls, and whether the next dose arrives before the last one is gone.
+                Take a catalog entry that says &ldquo;morning.&rdquo; To interpret that word you need the formulation, route and human concentration curve. <Term slug="pharmacokinetics">Pharmacokinetics</Term> describes how quickly the concentration rises and falls.
               </P>
               <P>
                 That claim is checkable, and checking it is how a stack comes apart. Three
@@ -200,7 +196,7 @@ export default function Article() {
                 measurement. Where the measurement exists — tesamorelin&rsquo;s daily GHRH
                 pulse, semaglutide&rsquo;s week, CJC-1295&rsquo;s albumin-bound days — use
                 it, and notice when two lines on the menu are the same line. Where it does
-                not exist, the honest sentence is shorter than a protocol: the clock has
+                not exist, the answer is shorter than a protocol: the clock has
                 not been measured, so the hour on the page is decoration.
               </P>
               <Bullets

@@ -16,7 +16,7 @@ export const metadata: Metadata = insightMetadata(insight, "Compounded GLP-1 and
 
 // External sources — regulatory primaries and explainers, named inline.
 const REF = {
-  compounding: "https://www.fda.gov/drugs/human-drug-compounding", // FDA — human drug compounding, 503A/503B framework
+  compounding: "https://dps.fda.gov/drugshortages",
   docket: "https://www.regulations.gov/docket/FDA-2025-N-6895", // FDA-2025-N-6895 — 503A bulk drug substances nominated (PCAC July 2026)
   china: "https://www.morganlewis.com/pubs/2026/02/navigating-chinas-new-2026-implementing-regulations-of-the-drug-administration-law", // China 2026 Drug Administration Law implementing regs
 } as const;
@@ -107,11 +107,7 @@ export default function Article() {
                 were both in shortage as demand outran supply, and a large grey-market
                 compounding industry grew in the gap. That window is now shut. Tirzepatide
                 came off the shortage list in December 2024 and semaglutide in February 2025,
-                and the enforcement grace periods for both the{" "}
-                <a href={REF.compounding} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  503A pharmacies and 503B outsourcing facilities
-                </a>{" "}
-                expired through spring 2025.
+                according to the <a href={REF.compounding} className={LINK}>FDA shortage database</a>. The end of shortage status and the end of enforcement discretion were separate events.
               </P>
               <P>
                 Then the FDA pressed further. In April 2026 it proposed excluding
@@ -182,7 +178,7 @@ export default function Article() {
               </P>
               <Callout label="How to read it">
                 A shortage delisting is a fact that has already bitten. A proposed rule is a
-                strong signal that has not. A committee vote is a forecast. Three different
+                strong signal that has not. A committee vote records advice to the FDA. Three different
                 tenses, three different weights — and the common mistake is to read all of
                 them in the present tense, as though the door had finished moving.
               </Callout>
@@ -237,7 +233,7 @@ export default function Article() {
                 <CrossLink href="/insights/what-you-can-actually-get" label="Cataloged vs. reachable — the availability thesis" />
                 <CrossLink href="/insights/where-the-powder-comes-from" label="Where the powder comes from — the supply chain" />
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn't reported — how to read the headline" />
-                <CrossLink href="/insights/early-adopters-catalog" label="The community found it first — who feels these shifts first" />
+                <CrossLink href="/insights/early-adopters-catalog" label="From a forum post to a trial" />
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
               </ul>
             </div>

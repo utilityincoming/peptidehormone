@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt =
-  "Written for the brain — semax and selank, two Russian-registered neuropeptides engineered from endogenous fragments, with plausible mechanisms and little independent evidence";
+export const alt = "Written for the brain — A Semax study measured proteins in rat hippocampus. A Selank study measured anxiety in 62 patients.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -13,7 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · Neuropeptides",
       title: insight.title,
-      subtitle: "Semax and selank: real use, plausible mechanism, missing audit.",
+      subtitle: insight.summary,
       accent: "#605A79", // neuropeptides family accent (purple)
     }),
     { ...size, fonts: await ogFonts() },

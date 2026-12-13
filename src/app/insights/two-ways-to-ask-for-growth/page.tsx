@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Is any growth-hormone secretagogue actually FDA-approved?",
-    a: "Macimorelin is approved as a diagnostic test for adult growth hormone deficiency. For a body-composition indication, FDA approved tesamorelin (Egrifta) in 2010 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy, on the strength of a randomized trial in which 2 mg subcutaneously once daily cut visceral fat about 15% versus a rise on placebo. Egrifta WR is a formulation approved in 2025 and labeled at 1.28 mg daily — same active, different product, not an interchangeable milligram. No GHRP and no ghrelin mimetic has an approval for body composition, recovery, or anti-aging; ipamorelin's one completed human efficacy trial (for post-operative ileus) failed, and MK-677 remains investigational. All of these compounds are prohibited in sport by WADA.",
+    a: "Macimorelin is approved as a diagnostic test for adult growth hormone deficiency. For a body-composition indication, FDA approved tesamorelin (Egrifta) in 2010 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy, on the strength of a randomized trial in which 2 mg subcutaneously once daily cut visceral fat about 15% versus a rise on placebo. Egrifta WR is a formulation approved in 2025 and labeled at 1.28 mg daily — same active, different product, not an interchangeable milligram. No GHRP and no ghrelin mimetic has an approval for body composition, recovery, or anti-aging; ipamorelin's one completed human efficacy trial (for post-operative ileus) failed, and MK-677 remains investigational.",
   },
   {
     q: "What dose of tesamorelin was studied?",
@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "What does MK-677 (ibutamoren) actually do in people?",
-    a: "MK-677 is an oral, non-peptide ghrelin-receptor agonist, and it is the secretagogue with the longest controlled human data. Over a year in healthy older adults it raised GH and IGF-1 back toward young-adult levels and increased fat-free mass by roughly a kilogram — but strength and physical function did not improve, and fasting glucose rose. That split is the honest summary of the whole class: the surrogate markers (GH, IGF-1, lean mass on a scan) move reliably; the outcomes people actually want are either unproven or, where tested, did not follow.",
+    a: "MK-677 is an oral ghrelin-receptor agonist. After a year in healthy older adults, fat-free mass rose by roughly a kilogram. Strength and physical function did not improve and fasting glucose rose.",
   },
 ];
 
@@ -106,10 +106,7 @@ export default function Article() {
                 discovered later:{" "}
                 <Link href="/hormones/ghrelin" className={LINK}>ghrelin</Link>, the
                 stomach&rsquo;s hunger hormone, which turns out to drive GH through a
-                receptor all its own. So there are exactly two buttons you can press
-                to ask for more growth hormone without injecting the hormone itself —
-                push GHRH, or press ghrelin&rsquo;s receptor — and the entire
-                <Term slug="secretagogue">secretagogue</Term> shelf is one or the other, or both at once.
+                receptor of its own. These two routes explain why the <Term slug="secretagogue">secretagogues</Term> below fall into different groups.
               </P>
               <Callout label="The thesis">
                 The community&rsquo;s case for secretagogues over straight HGH is that
@@ -122,7 +119,7 @@ export default function Article() {
 
             <Section title="Why not just inject growth hormone?">
               <P>
-                The obvious alternative is to supply GH directly, and for genuine
+                An alternative is to supply GH directly, and for genuine
                 deficiency that is the treatment. But exogenous GH flattens the
                 rhythm. A daily injection holds a broad, unphysiological plateau
                 where the body expects sharp peaks over empty troughs, and it
@@ -189,7 +186,7 @@ export default function Article() {
                 <a href={REF.ionescu} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Ionescu &amp; Frohman, JCEM, 2006
                 </a>
-                ) — pulsatility genuinely preserved. The long-acting
+                ) — pulsatility preserved. The long-acting
                 &ldquo;CJC-1295 with DAC&rdquo; form adds a group that binds albumin
                 and keeps the molecule circulating for days. That is marketed as an
                 advantage, and in half-life terms it is. But a GHRH signal that never
@@ -259,23 +256,13 @@ export default function Article() {
                 Read as signals, it makes sense: GHRH tells the somatotroph to
                 release, a GHRP amplifies that release and lifts the somatostatin
                 brake a little, and the pulse that results is larger than either lever
-                could produce by itself. This is the genuinely elegant part of the
-                story — two evolutionarily separate accelerators that happen to
-                multiply. It is also the point where the biology is most settled and
-                the human outcome data is thinnest.
+                could produce by itself. The measurement concerns hormone release. It leaves the effect on muscle function open.
               </P>
             </Section>
 
             <Section title="The evidence, weighed">
               <P>
-                Here the page turns sceptical. Everything above is real mechanism; the
-                question is what it buys in a person. The honest pattern across the
-                whole class is a split between <Em>surrogate markers</Em>, which move
-                reliably, and <Em>outcomes</Em>, which mostly do not — or have not been
-                tested. A secretagogue will raise your GH and IGF-1; that is easy to
-                show and essentially guaranteed. Whether it makes you leaner, stronger,
-                or better-recovered is a separate claim, and it is where the evidence
-                runs out.
+                A blood draw measures GH or IGF-1. A grip test measures force. In the studies below, the distinction changes what you conclude about treatment.
               </P>
               <P>
                 MK-677 is the clearest window, because it was studied for a year. In
@@ -296,9 +283,8 @@ export default function Article() {
                 a cap: IGF-1 feedback means you are coaxing a gland, not commanding it,
                 so an older or already-maximal axis has little room to give. And none
                 of these compounds is without pharmacological risks — the ghrelin
-                mimetics can raise appetite, blood sugar, and fluid retention, exactly
-                as a hunger hormone acting through its own receptor would predict.
-                Every one of them is banned in sport by WADA. If you see a rise in IGF-1, look for a separate measurement of strength.
+                blood sugar and fluid retention. For sport, check the substance under section S2 of the{" "}
+                <a href="https://www.wada-ama.org/en/prohibited-list" className={LINK}>WADA Prohibited List</a> for the competition year. If you see a rise in IGF-1, look for a separate measurement of strength.
               </P>
               <Bullets
                 items={[
@@ -306,7 +292,7 @@ export default function Article() {
                   ["Working with the rhythm is the point — and the catch", "Secretagogues ask the gland to fire its own pulse and leave IGF-1 feedback intact. But long-acting CJC-1295-with-DAC flattens the very pulsatility that was the argument."],
                   ["Synergy is more than additive", "Because the two inputs hit different receptors, GHRH + GHRP together release more GH than either alone — the basis of the CJC-1295 + ipamorelin stack, and the field's best-settled result."],
                   ["Selectivity was the real advance in GHRPs", "Older GHRP-6 and GHRP-2 also raised cortisol and prolactin; ipamorelin releases GH without them, which is why it won out."],
-                  ["Markers move; outcomes mostly don't", "Tesamorelin has an approval and an outcome (visceral fat in HIV). MK-677 raised IGF-1 and lean mass for a year without improving strength, and nudged glucose up. Ipamorelin's one efficacy trial failed. All are WADA-banned."],
+                  ["Markers move; outcomes mostly don't", "Tesamorelin has an approval and an outcome (visceral fat in HIV). MK-677 raised IGF-1 and lean mass for a year without improving strength, and nudged glucose up. Ipamorelin's one efficacy trial failed."],
                 ]}
               />
             </Section>

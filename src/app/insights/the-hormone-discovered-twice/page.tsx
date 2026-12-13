@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "If leptin controls appetite, why isn't it a weight-loss drug?",
-    a: "Because almost everyone with common obesity is already leptin-resistant. They have high leptin — more fat makes more of it — but the hypothalamus no longer responds to it, so adding still more leptin does little. The 1999 human trial showed exactly this: large, variable doses produced only modest, inconsistent weight loss. Leptin turned out to be a hormone that defends against weight loss far more strongly than it defends against weight gain, which is the opposite of what a slimming drug needs.",
+    a: "Common obesity often accompanies high circulating leptin. In the 1999 trial, weight loss increased with dose. Baseline leptin did not predict who would lose weight.",
   },
   {
     q: "What is leptin resistance?",
@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "When does giving leptin actually work?",
-    a: "In the rare cases where leptin is genuinely missing or ineffective. Children with congenital leptin deficiency — who are relentlessly hungry and severely obese from infancy — respond to recombinant leptin almost miraculously, normalizing appetite and losing weight. The engineered analog metreleptin is also approved for generalized lipodystrophy, a condition in which people lack the fat tissue that makes leptin. In both, you are replacing a missing signal, not shouting a louder one at a deaf receptor.",
+    a: "In the rare cases where leptin is missing or ineffective. Children with congenital leptin deficiency — who are relentlessly hungry and severely obese from infancy — respond to recombinant leptin almost miraculously, normalizing appetite and losing weight. The engineered analog metreleptin is also approved for generalized lipodystrophy, a condition in which people lack the fat tissue that makes leptin. In both, you are replacing a missing signal, not shouting a louder one at a deaf receptor.",
   },
   {
     q: "Is leptin connected to the GLP-1 and amylin weight-loss drugs?",
@@ -118,10 +118,7 @@ export default function Article() {
                 obesity.
               </P>
               <P>
-                It was not. When recombinant leptin was given to ordinary obese adults
-                in a careful dose-escalation trial, the weight loss was modest, highly
-                variable, and bought only at large doses that raised injection-site
-                reactions (
+                Heymsfield and colleagues enrolled 54 lean adults and 73 adults with obesity. They compared placebo with four daily leptin doses (0.01, 0.03, 0.10 and 0.30 mg/kg). At four weeks weight loss increased with dose. That association persisted at 24 weeks in the obesity cohort. Baseline leptin did not predict weight loss at either assessment (
                 <a href={REF.heymsfield} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Heymsfield et&nbsp;al., JAMA, 1999
                 </a>
@@ -160,7 +157,7 @@ export default function Article() {
             <Section title="Where replacing it works">
               <P>
                 Leptin&rsquo;s real triumph came in the mirror-image condition — the one
-                place the hormone is genuinely missing. A handful of children carry
+                place the hormone is missing. A handful of children carry
                 loss-of-function mutations in the leptin gene itself: no working leptin
                 at all, relentless hunger, severe obesity from infancy. Give them
                 recombinant leptin and the effect is close to miraculous — appetite
@@ -194,7 +191,7 @@ export default function Article() {
                 <a href={REF.roth} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Roth et&nbsp;al., PNAS, 2008
                 </a>
-                ). One hormone re-opening the ear for another is a genuinely different
+                ). One hormone re-opening the ear for another is a different
                 idea from simply pushing harder on one receptor.
               </P>
               <P>
@@ -225,8 +222,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["Leptin proved fat is an endocrine organ", "Positional cloning of the ob gene in 1994 identified the circulating factor the obese ob/ob mouse was missing — fat tissue reporting its own size to the brain."],
-                  ["It was expected to cure obesity, and didn't", "Recombinant leptin emptied the fat mouse but barely moved ordinary obese humans in trials — the gap that forced a second understanding of the hormone."],
-                  ["Resistance, not deficiency, defines common obesity", "Obesity runs on high leptin the brain ignores. Adding more of an unheard signal does little; the problem is downstream of the hormone."],
+                  ["Common obesity", "In the dose-ranging trial, baseline leptin did not predict the change in weight at four or 24 weeks."],
                   ["It's a starvation alarm more than a satiety brake", "Leptin's strongest effects appear when it falls — driving hunger and conservation. That asymmetry is the opposite of what a weight-loss drug needs."],
                   ["Replacement works only where leptin is truly absent", "Congenital leptin deficiency and lipodystrophy respond dramatically to leptin/metreleptin. And amylin can partially re-sensitize the brain to it — the thread into the modern amylin era."],
                 ]}

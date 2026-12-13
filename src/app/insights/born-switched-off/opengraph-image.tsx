@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt =
-  "Born switched off - how latent myostatin is armed by two proteolytic cuts, and why the pro-form is the most selective drug target";
+export const alt = "Born switched off — Myostatin starts life bound to its own propeptide. Releasing that brake exposes a target for muscle research.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -13,8 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · mechanism",
       title: insight.title,
-      subtitle:
-        "Myostatin ships disabled. Two enzyme cuts arm the muscle brake, and the pro-form is the cleanest way to block it.",
+      subtitle: insight.summary,
       accent: "#605A79",
     }),
     { ...size, fonts: await ogFonts() },

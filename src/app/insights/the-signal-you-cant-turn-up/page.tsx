@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "Does leptin ever work as a treatment?",
-    a: "Yes — where leptin is genuinely missing. In lipodystrophy, in which the body lacks fat and therefore lacks leptin, leptin replacement dramatically improves metabolism. And in the weight-reduced state after dieting, when leptin has fallen, a low dose can reverse the metabolic slowdown that drives weight regain. Leptin's power is at the low end of its range, not the high end.",
+    a: "Yes — where leptin is missing. In lipodystrophy, in which the body lacks fat and therefore lacks leptin, leptin replacement dramatically improves metabolism. And in the weight-reduced state after dieting, when leptin has fallen, a low dose can reverse the metabolic slowdown that drives weight regain. Leptin's power is at the low end of its range, not the high end.",
   },
   {
     q: "Can leptin resistance be reversed?",
@@ -78,34 +78,24 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The drug that should have been obvious">
+            <Section title="Two very different starting concentrations">
               <P>
-                The logic was airtight on paper.{" "}
-                <Link href="/hormones/leptin" className={LINK}>Leptin</Link> is made by fat in
-                proportion to how much fat there is; it acts on the brain to suppress appetite
-                and permit energy expenditure; it is, in short, the body&rsquo;s report that the
-                tank is full (
+                In congenital leptin deficiency, very little <Link href="/hormones/leptin" className={LINK}>leptin</Link> reaches the circulation. In common obesity the concentration is often high because adipose tissue produces the hormone (
                 <a href={REF.physiology} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Friedman &amp; Halaas, Nature, 1998
                 </a>
-                ). Give an obese person more of the full-tank signal and appetite should fall.
-                When leptin was discovered, it looked like the obesity drug the field had been
-                waiting a century for.
+                ).
               </P>
               <P>
-                It wasn&rsquo;t. In a randomized, dose-escalation trial, recombinant leptin
-                produced only modest and highly variable weight loss in ordinary obese adults —
-                nothing like the cure the mechanism promised (
+                Heymsfield and colleagues observed a dose response to recombinant leptin. Baseline leptin concentration did not predict weight loss at four or 24 weeks (
                 <a href={REF.trial} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Heymsfield et&nbsp;al., JAMA, 1999
                 </a>
-                ). This piece is about <Em>why</Em> — and the answer is not that the hormone is
-                weak. It is that it is a signal you can&rsquo;t turn up. (The full arc of
-                leptin&rsquo;s discovery and its two readings is told in{" "}
+                ). For the discovery of the underlying gene, see{" "}
                 <Link href="/insights/the-hormone-discovered-twice" className={LINK}>
                   the hormone discovered twice
                 </Link>
-                ; this is the mechanism underneath it.)
+                .
               </P>
             </Section>
 
@@ -147,7 +137,7 @@ export default function Article() {
             <Section title="Which is why its power is at the low end">
               <P>
                 If leptin is deaf at the top of its range, it is acutely sensitive at the
-                bottom — and that is where it genuinely works as a medicine. In{" "}
+                bottom — and that is where it works as a medicine. In{" "}
                 <Em>lipodystrophy</Em>, where the body lacks fat and therefore lacks leptin,
                 replacing it is transformative: it corrects the severe insulin resistance,
                 fatty liver and lipid abnormalities these patients suffer (

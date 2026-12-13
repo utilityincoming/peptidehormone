@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -55,136 +55,50 @@ export default function Article() {
             <DocumentedRange id="kpv" />
             <Section title="A hormone that says too much">
               <P>
-                <Link href="/hormones/alpha-msh" className={LINK}>&alpha;-MSH</Link> is thirteen
-                residues cleaved from POMC, and it is unusually busy for its size. Reach a
-                melanocyte&rsquo;s MC1R and it darkens skin; reach the hypothalamus&rsquo;s MC4R
-                and it curbs appetite; and beyond the receptors it quietens inflammation almost
-                everywhere it travels. One short peptide, several meanings, sorted by whichever{" "}
-                <Link href="/families/melanocortins" className={LINK}>melanocortin receptor</Link>{" "}
-                happens to be listening.
+                The thirteen residues of <Link href="/hormones/alpha-msh" className={LINK}>α-MSH</Link> include a central sequence involved in <Link href="/families/melanocortins" className={LINK}>melanocortin receptor</Link> recognition. The last three residues lie outside it.
               </P>
               <P>
-                That versatility is also the problem. The anti-inflammatory action is the prize
-                &mdash; a native brake on the very pathways that drive colitis, dermatitis,
-                uveitis &mdash; but you cannot ask &alpha;-MSH for it in isolation. Hand the whole
-                peptide to an inflamed gut and you hand it the machinery for pigment and appetite
-                as well. The molecule means too much to be a clean drug.
-              </P>
-              <P>
-                The elegant escape isn&rsquo;t to redesign &alpha;-MSH. It is to <Em>cut</Em> it
-                &mdash; and to find that most of the anti-inflammatory meaning survives in a
-                fragment small enough to count on one hand.
+                To test whether that short tail has activity of its own, researchers studied Lys-Pro-Val separately.
               </P>
             </Section>
 
             <Section title="Cut to the clause">
               <P>
-                The <Term slug="melanocortin">melanocortin</Term> <Em>message</Em> &mdash; the part the receptors actually read
-                &mdash; sits in the middle of the peptide, four residues written
-                His&ndash;Phe&ndash;Arg&ndash;Trp. That is the pharmacophore: keep it and you
-                have a melanocortin agonist, pigment and appetite included.{" "}
-                <Link href="/hormones/kpv" className={LINK}>KPV</Link> is not that. It is the
-                other end &mdash; Lys&ndash;Pro&ndash;Val, residues 11 to 13, the C-terminal tail
-                that sits <Em>outside</Em> the pharmacophore entirely.
+                In α-MSH, the <Term slug="melanocortin">melanocortin</Term> recognition motif is <Em>His-Phe-Arg-Trp</Em>. Count from the other end and you find <Link href="/hormones/kpv" className={LINK}>KPV</Link>, Lys-Pro-Val.
               </P>
               <SequenceDiagram />
               <P>
-                Because it lacks the receptor-reading core, KPV cannot work a melanocortin
-                receptor, and so it does none of the things the receptors do: no darkening, no
-                appetite signal. What it keeps is the calm &mdash; an anti-inflammatory action
-                that, it turns out, never depended on the receptor core in the first place. The
-                fragment is the parent&rsquo;s soothing clause, excerpted and stripped of
-                everything else it was bound to.
+                A sequence gives you the position of the fragment. To measure activity, investigators exposed cells to KPV and recorded the response.
               </P>
             </Section>
 
             <Section title="The rule it breaks">
               <P>
-                Here is the genuinely strange part. The textbook peptide-hormone story is a knock
-                at the door: the peptide stays outside the cell, binds a surface receptor, and
-                lets a second messenger carry the news inward. KPV largely skips that. It is taken
-                up <Em>into</Em> the cell and acts from the inside, stepping into the NF-&kappa;B
-                activation pathway and stopping it before it starts.
+                In the intestinal cell experiments, PepT1 transported KPV into the cell. The investigators then measured changes in inflammatory signaling.
               </P>
               <P>
-                Mechanistically, nanomolar KPV blunts the I&kappa;B-kinase step, so the inhibitor
-                I&kappa;B keeps its grip and NF-&kappa;B &mdash; the master transcription factor
-                for inflammatory genes &mdash; never reaches the nucleus; the MAP-kinase arm is
-                damped in{" "}
-                <a href={REF.pept1} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  parallel
-                </a>
-                . The readout downstream is fewer pro-inflammatory cytokines &mdash; TNF-&alpha;,
-                IL-1&beta;, IL-6 all fall. It is the result a surface anti-inflammatory receptor
-                would give you, reached by walking in the back door instead of ringing the front.
+                In <a href={REF.pept1} className={LINK}>Dalmasso and colleagues’ cell experiments</a>, nanomolar KPV reduced NF-κB and MAP kinase activation. The group studied intestinal epithelial cell lines and Jurkat T cells. The concentration describes the culture medium.
               </P>
-              <Callout label="The question KPV refuses">
-                Receptor selectivity &mdash; which of MC1R through MC5R a ligand prefers &mdash;
-                is the central design problem for every other melanocortin. KPV opts out of it.
-                With no pharmacophore to be selective <Em>with</Em>, it can&rsquo;t be a selective
-                agonist at all; it simply enters the cell and quiets the pathway. The
-                family&rsquo;s hardest question doesn&rsquo;t apply to its smallest member.
+              <Callout label="Which measurement matters?">Uptake measures entry into the cell. A change in cytokine secretion records a response. Neither measurement gives a binding affinity for each melanocortin receptor.
               </Callout>
             </Section>
 
-            <Section title="The door that opens where it&rsquo;s needed">
+            <Section title="How KPV entered the cells">
               <P>
-                If KPV works from inside the cell, it needs a way in &mdash; and in the gut it has
-                a dedicated one. <Em>PepT1</Em> (SLC15A1) is the small intestine&rsquo;s di- and
-                tripeptide transporter, the carrier that hauls the two- and three-residue scraps
-                of digested protein across the epithelial wall. A tripeptide is exactly its
-                cargo, so KPV rides across intact rather than being broken down to loose amino
-                acids first.
+                PepT1 transports dipeptides and tripeptides. In the cell experiments the investigators followed labeled KPV and measured competition for the transporter.
               </P>
               <P>
-                Two things make this more than a delivery detail. First, PepT1 is barely present
-                in the healthy colon &mdash; but it is <Em>induced</Em> there during inflammation,
-                in IBD. The transporter KPV needs appears precisely in the tissue that needs KPV:
-                the door opens where the fire is. Second, because a tripeptide survives the gut
-                and has its own carrier, KPV is that rare peptide you can put in drinking water
-                and still have work locally &mdash; in mouse colitis, both the DSS and TNBS
-                models, oral KPV lowered inflammation and cytokine expression at{" "}
-                <a href={REF.pept1} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  nanomolar reach
-                </a>
-                .
+                The <a href={REF.pept1} className={LINK}>same investigators</a> also studied two mouse models of colitis, induced with DSS or TNBS. They reported lower expression of inflammatory cytokines after oral KPV.
               </P>
               <TransportDiagram />
               <P>
-                This is the exception that proves the site&rsquo;s own rule. Peptides are,
-                chemically, food &mdash; swallow one and the gut usually digests it before it can
-                work, which is why the class lives on the needle (the{" "}
-                <Link href="/insights/getting-the-molecule-in" className={LINK}>
-                  delivery problem
-                </Link>
-                ). KPV escapes on a technicality of size: too short to be worth digesting, short
-                enough to be a transporter&rsquo;s substrate. Brevity isn&rsquo;t only what makes
-                it selective &mdash; it is what makes it deliverable.
+                The <Link href="/insights/getting-the-molecule-in" className={LINK}>delivery question</Link> changes with the intended target. Exposure of intestinal cells tells you little about blood concentrations.
               </P>
             </Section>
 
             <Section title="What the evidence will and won&rsquo;t support">
               <P>
-                The anti-inflammatory effect is real, and tellingly it turns up in models
-                that share nothing but the mechanism.
-              </P>
-              <Bullets
-                items={[
-                  ["The gut", "In DSS- and TNBS-induced colitis, oral KPV taken up by PepT1 reduces inflammation and pro-inflammatory cytokine expression — the most developed line of evidence."],
-                  ["The eye", "The same C-terminal tripeptide accelerates corneal epithelial wound healing, an effect tied in part to nitric-oxide signalling rather than any melanocortin receptor."],
-                  ["The brain", "A single dose of α-MSH(11–13) blunted microglial activation and neuronal apoptosis in a mouse model of traumatic brain injury — inflammation quieted far from the gut."],
-                ]}
-              />
-              <P>
-                An effect that generalizes across tissues this different is more likely a genuine,
-                receptor-independent property than a quirk of one assay. What does <Em>not</Em>{" "}
-                yet exist is the part that would matter to a person: controlled human trials.
-                Every result above is preclinical &mdash; cells and rodents. The &ldquo;KPV
-                cream&rdquo; and &ldquo;gut-healing peptide&rdquo; marketing has sprinted well
-                past the data, which describes a promising, mechanistically coherent molecule and
-                stops there. KPV is at once one of the more elegant ideas in the melanocortin
-                catalog and one of the least proven in humans; both halves of that sentence are
-                true.
+                A cell assay measures signaling under specified conditions. The mouse experiments measured inflammation after chemically induced colitis. Neither tells you how often patients with inflammatory bowel disease reach remission.
               </P>
               <P>
                 Compare KPV with bremelanotide (<Link href="/hormones/pt-141" className={LINK}>PT-141</Link>). The receptor signal behind the approved drug comes from the middle of α-MSH. KPV starts at residue 11, two places beyond that region.
@@ -228,7 +142,7 @@ function SequenceDiagram() {
         viewBox="0 0 600 156"
         className="mx-auto w-full max-w-lg"
         role="img"
-        aria-label="The thirteen residues of alpha-MSH in a row. Residues 6 to 9, His-Phe-Arg-Trp, are the receptor pharmacophore that produces pigmentation and appetite effects. Residues 11 to 13, Lys-Pro-Val, are KPV — the C-terminal tail outside the pharmacophore, which keeps the anti-inflammatory action and is receptor-independent."
+        aria-label="The central sequence at residues 6 to 9 of alpha-MSH is distinct from KPV at residues 11 to 13."
       >
         {residues.map((r, i) => {
           const k = kind(i);
@@ -261,9 +175,7 @@ function SequenceDiagram() {
         <text x="518" y="141" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">the tail, kept</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        α-MSH keeps its receptor message in residues 6&ndash;9. KPV is residues 11&ndash;13 — the
-        tail, outside the pharmacophore — which is why it neither pigments nor curbs appetite, yet
-        keeps the calm.
+        The central sequence occupies residues 6–9. The fragment tested separately starts at residue 11.
       </figcaption>
     </figure>
   );
@@ -277,7 +189,7 @@ function TransportDiagram() {
         viewBox="0 0 520 372"
         className="mx-auto w-full max-w-md"
         role="img"
-        aria-label="In the inflamed gut, the tripeptide KPV crosses the epithelial membrane through the PepT1 transporter, which is induced in inflammation. Inside the cell KPV inhibits IκB kinase, so NF-κB is held in the cytoplasm and inflammatory genes stay off, lowering TNF-alpha, IL-1-beta and IL-6."
+        aria-label="PepT1 transported KPV into cultured cells. Investigators reported reduced activation of NF-κB and MAP kinase pathways."
       >
         {/* lumen */}
         <rect x="20" y="12" width="480" height="44" rx="10" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.1" />
@@ -311,8 +223,8 @@ function TransportDiagram() {
 
         {/* IKK node */}
         <rect x="168" y="176" width="184" height="46" rx="12" fill="var(--surface)" stroke="var(--color-ink)" strokeOpacity="0.2" />
-        <text x="260" y="198" textAnchor="middle" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">IκB kinase (IKK)</text>
-        <text x="260" y="214" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">phosphorylation blocked</text>
+        <text x="260" y="198" textAnchor="middle" fill="var(--color-ink)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">MAP kinase signaling</text>
+        <text x="260" y="214" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">reduced activation</text>
 
         {/* arrow → NF-κB */}
         <line x1="260" y1="222" x2="260" y2="238" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
@@ -320,7 +232,7 @@ function TransportDiagram() {
 
         {/* NF-κB node */}
         <rect x="150" y="240" width="220" height="44" rx="12" fill="var(--surface)" stroke="var(--color-ink)" strokeOpacity="0.2" />
-        <text x="260" y="267" textAnchor="middle" fill="var(--color-ink)" fontSize="13.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">NF-κB held in the cytoplasm</text>
+        <text x="260" y="267" textAnchor="middle" fill="var(--color-ink)" fontSize="13.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">NF-κB activation reduced</text>
 
         {/* arrow → nucleus */}
         <line x1="260" y1="284" x2="260" y2="300" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
@@ -328,13 +240,11 @@ function TransportDiagram() {
 
         {/* nucleus */}
         <rect x="118" y="302" width="284" height="52" rx="24" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.22" strokeWidth="1.5" />
-        <text x="260" y="324" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Nucleus — inflammatory genes stay off</text>
-        <text x="260" y="343" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">TNF-α · IL-1β · IL-6 ↓</text>
+        <text x="260" y="324" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Cytokine secretion decreased</text>
+        <text x="260" y="343" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">cell culture readout</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        KPV rides PepT1 — a transporter the inflamed colon makes more of — into the cell, then
-        works from the inside: block IκB kinase, and NF-κB never reaches the nucleus to switch
-        inflammation on.
+        Dalmasso and colleagues measured peptide uptake, inflammatory signaling and cytokine secretion in cell cultures.
       </figcaption>
     </figure>
   );

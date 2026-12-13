@@ -114,12 +114,11 @@ export default function Article() {
               </P>
               <PathwayDiagram />
               <P>
-                Nothing in that cascade is exotic; it is textbook <Term slug="gpcr">GPCR</Term> signaling. What
-                makes GLP-1 remarkable is not the machinery but its <Em>condition</Em>.
+                To test this <Term slug="gpcr">GPCR</Term> pathway in beta cells, compare the insulin released at two glucose concentrations. The amount of glucose present changes the response to GLP-1.
               </P>
             </Section>
 
-            <Section title="Why “glucose-dependent” is the whole game">
+            <Section title="Why “glucose-dependent” is the question">
               <P>
                 The cAMP arm does not, by itself, fling insulin granules out of the
                 cell. Exocytosis is triggered by the beta cell&rsquo;s own glucose
@@ -156,7 +155,7 @@ export default function Article() {
                 Native GLP-1 is almost useless as a drug in its raw form: its
                 circulating half-life is roughly{" "}
                 <Link href="/tools/half-life?t12=1.5&unit=min" className={LINK}>one to two minutes</Link>.
-                The enzyme DPP-4 clips its N-terminus (at the His7&ndash;Ala8 bond) into
+                The enzyme DPP-4 cuts after Ala8, removing His7 and Ala8 to form
                 an inactive fragment within minutes, and the kidney clears the rest.
                 Pharmacology solves this two ways:
               </P>

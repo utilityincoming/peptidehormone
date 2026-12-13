@@ -227,8 +227,7 @@ export default function Article() {
                 <a href={REF.pws} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Cummings et&nbsp;al., 2002
                 </a>
-                ). That is a real lead for one rare disease and no help for the common
-                one.
+                ). The comparison concerns people with Prader-Willi syndrome. It leaves open whether blocking ghrelin changes weight in people with common obesity.
               </P>
               <P>
                 The second problem is that animals do not need ghrelin to eat. When

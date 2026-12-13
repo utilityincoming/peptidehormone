@@ -24,7 +24,7 @@ const REF = {
   japp: "https://pubmed.ncbi.nlm.nih.gov/20385929/", // Japp et al. 2010, Circulation — acute apelin infusion in healthy humans
   barnes: "https://pubmed.ncbi.nlm.nih.gov/23519586/", // Barnes et al. 2013, Circ Heart Fail — sustained APJ agonism in heart failure
   vinel: "https://pubmed.ncbi.nlm.nih.gov/30061698/", // Vinel et al. 2018, Nat Med — apelin and age-associated muscle loss
-  amg: "https://pubmed.ncbi.nlm.nih.gov/35460392/", // Winkle et al. 2022, Clin Transl Sci — AMG 986 first-in-human
+  amg: "https://pubmed.ncbi.nlm.nih.gov/35460392/", // Winkle et al. 2023, Cardiovasc Drugs Ther — AMG 986 first-in-human
   boucher: "https://pubmed.ncbi.nlm.nih.gov/15677759/", // Boucher et al. 2005, Endocrinology — apelin as an adipokine
   ace2: "https://pubmed.ncbi.nlm.nih.gov/11815627/", // Vickers et al. 2002, JBC — ACE2 hydrolyzes apelin-13
   brash: "https://pubmed.ncbi.nlm.nih.gov/29876530/", // Brash et al. 2018, JACC Basic Transl Sci — apelin in PAH
@@ -394,20 +394,11 @@ export default function Article() {
                 occupy APJ without being peptides at all.
               </P>
               <P>
-                The small molecule that reached people first is AMG 986, a long-acting
-                APJ agonist that activates both G<sub>i</sub> and β-arrestin. In a
-                phase 1b study, 182 participants in total, short courses were tolerated
-                up to high daily doses in healthy volunteers and in a smaller heart-failure
-                group. Ejection fraction and stroke volume ticked in a favorable
-                direction on one imaging method and not cleanly on another. The
-                investigators&rsquo; own summary was that clinically meaningful
-                pharmacodynamic effects were not observed (
+                Winkle and colleagues randomized 154 healthy volunteers and 28 people with heart failure in the phase 1b study of AMG 986. The healthy groups received oral or intravenous drug or placebo. The heart failure group received escalating oral doses or placebo. Safety was primary. The investigators reported no clinically meaningful pharmacodynamic effects over the study period (
                 <a href={REF.amg} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Winkle et&nbsp;al., 2022
+                  Winkle et&nbsp;al., online 2022, issue 2023
                 </a>
-                ). A first-in-human study is built to ask whether a dose is survivable
-                and whether a signal appears. The signal did not appear at a size
-                anyone would treat on.
+                ). The short course of a small molecule differs from an infusion of the peptide in both exposure and duration.
               </P>
               <P>
                 The infusion was still running when the investigators measured cardiac output. Look for hospital admissions in the same paper and you’ll see the limit of that experiment.

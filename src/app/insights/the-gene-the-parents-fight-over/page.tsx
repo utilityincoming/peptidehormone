@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "Why would evolution silence one parent's copy of a growth gene?",
-    a: "The leading explanation is a genetic conflict of interest between the parents, the 'parental tug-of-war.' A father's genes benefit from a larger, more demanding offspring that draws maximally on the mother; a mother's genes benefit from restraining any one pregnancy to preserve her for future offspring. IGF2 is a paternally expressed growth accelerator, and — strikingly — its clearance receptor is maternally expressed, a brake. The opposing interests are written into two oppositely imprinted genes.",
+    a: "The parental conflict hypothesis proposes that maternal and paternal genetic interests differ over resource transfer during development. The observed imprinting pattern is evidence to explain. Its evolutionary origin remains a hypothesis.",
   },
   {
     q: "How can a receptor regulate a hormone by degrading it?",
@@ -124,9 +124,7 @@ export default function Article() {
 
             <Section title="The tug-of-war">
               <P>
-                Why would evolution ever silence one parent&rsquo;s copy of a growth gene? The
-                most compelling answer is that the two parents&rsquo; genetic interests do not
-                align over how much a fetus should draw from its mother (
+                In developing mice the paternal Igf2 allele supplies much of the growth signal. Moore and Haig proposed that competing interests over maternal resources help explain the pattern (
                 <a href={REF.haig} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Moore &amp; Haig, Trends&nbsp;Genet, 1991
                 </a>
@@ -137,14 +135,7 @@ export default function Article() {
                 negotiation between those two interests.
               </P>
               <P>
-                And IGF-2 is where the negotiation is written down. The paternally expressed{" "}
-                <Em>IGF2</Em> gene is the accelerator — push for growth. Its main clearance
-                receptor, the IGF-2/mannose-6-phosphate receptor, is <Em>maternally</Em>{" "}
-                expressed — the brake that removes IGF-2 from circulation. The father&rsquo;s
-                allele makes the growth signal; the mother&rsquo;s allele makes the thing that
-                destroys it. The parental conflict is not a metaphor laid over the biology; it
-                is literally encoded as two oppositely imprinted genes pulling in opposite
-                directions on the same axis.
+                In mice the maternal copy of Igf2r encodes a receptor that clears IGF-2. The two expression patterns fit the parental conflict hypothesis. Measuring which allele a tissue expresses tells you little on its own about why the pattern evolved.
               </P>
               <TugOfWar />
             </Section>
@@ -210,7 +201,7 @@ export default function Article() {
                 items={[
                   ["IGF-2 is the prenatal growth factor", "The dominant IGF before birth and the more abundant one in adult blood — but governed by imprinting, not the GH axis that runs IGF-1."],
                   ["It is expressed from only the father's copy", "Genomic imprinting silences the maternal allele. Mouse knockouts prove it: lose the paternal copy and growth fails; lose the (silent) maternal copy and nothing happens."],
-                  ["The imprinting encodes a parental tug-of-war", "Paternal genes favor a bigger offspring; maternal genes favor restraint. IGF2 (paternal) is the accelerator; its clearance receptor IGF2R (maternal) is the brake — conflict written as two genes."],
+                  ["The imprinting encodes a parental tug-of-war", "Paternal genes favor a bigger offspring; maternal genes favor restraint. IGF2 (paternal) is the accelerator; its clearance receptor IGF2R (maternal) is the brake — the pattern the conflict hypothesis seeks to explain."],
                   ["Three receptors — one only destroys", "IGF-2 signals growth through IGF-1R and insulin receptor isoform A (bypassing IGF-1R), while the IGF-2/M6P receptor is a non-signaling sink that clears it."],
                   ["The balance breaks both ways", "Too much (loss of imprinting) → overgrowth (Beckwith-Wiedemann) and cancer; too little → Silver-Russell; tumor-secreted 'big IGF-2' → hypoglycemia. Every disorder is the dial tipping."],
                 ]}
@@ -295,8 +286,7 @@ function TugOfWar() {
         </defs>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        The conflict is encoded as two oppositely imprinted genes: the father&rsquo;s IGF2 makes
-        the growth signal, the mother&rsquo;s IGF2R clears it. Growth is where they balance.
+        Mouse model of imprinting. Paternal Igf2 supplies a growth signal and maternal Igf2r contributes to its clearance.
       </figcaption>
     </figure>
   );

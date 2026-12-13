@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What was FDA’s safety concern about Epitalon?",
-    a: "The principal theoretical concern was telomerase. The same activity that might preserve telomeres is a property of most cancers. Animal studies in the briefing did not show tumor promotion and some reported fewer spontaneous tumors, at limited doses and durations. Neither those studies nor the intermittent courses described in public comment are a carcinogenicity evaluation of higher or continuous exposure.",
+    a: "The SHR mouse study reported fewer cases of leukemia and unchanged total spontaneous tumor incidence. Those observations leave long-term risk in people unresolved.",
   },
   {
     q: "Do large numbers of compounded doses prove Epitalon is safe?",
@@ -80,7 +80,7 @@ export default function Article() {
                 of a two-day meeting on{" "}
                 <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>, the
                 pineal tetrapeptide Ala-Glu-Asp-Gly. The committee recommended adding the
-                non-salt form to the 503A bulk-substances list, 7–4 with one abstention, according to the webcast tally recorded by{" "}
+                non-salt form to the 503A bulk-substances list, 7–4 with one abstention, according to the external webcast tally recorded by{" "}
                 <a href={REF.meeting} className={LINK}>McDermott Will &amp; Emery</a>. FDA
                 review staff had recommended against it. Accounts of the day, including{" "}
                 <a href="https://americanpeptide.co/blogs/blog/epitalon-nomination-did-not-capture-full-record" target="_blank" rel="nofollow noopener noreferrer" className={LINK}>
@@ -154,11 +154,7 @@ export default function Article() {
                 The record commenters wanted read into the meeting is the St. Petersburg
                 pineal program: epithalamin distilled to a tetrapeptide, a cell-culture
                 experiment in which Epitalon induced telomerase and was associated with
-                longer telomeres in fetal fibroblasts, mouse work in which mean lifespan
-                did not change and maximum lifespan rose by about twelve percent with
-                fewer of some tumors, and a non-randomized human series on pineal and
-                thymic extracts. Almost all of it comes from one research network. None of
-                the lifespan findings has an independent replication.
+                longer telomeres in fetal fibroblasts and unchanged mean lifespan in female SHR mice. Maximum lifespan rose 12.3%. Leukemia incidence fell while overall spontaneous tumor incidence was unchanged. The human report concerns pineal and thymic extracts. The <a href="https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf" className={LINK}>full report</a> describes stratified randomization and placebo controls. The researchers tested gland extracts, so the mortality figures leave the effect of synthetic Epitalon unresolved.
               </P>
               <P>
                 Put that record next to the nomination and the mismatch is the insight.
@@ -275,7 +271,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["The packet", "Nominated uses included insomnia and longevity. FDA could review insomnia. The human study in the briefing was sublingual, measured a melatonin metabolite, and did not establish a sleep outcome."],
-                  ["The literature", "Telomerase in fibroblasts, a mouse maximum-lifespan nudge, a non-randomized mortality series — mostly one research network, answering different questions from a bulks dossier."],
+                  ["The literature", "Telomerase in fibroblasts, a mouse maximum-lifespan nudge, a stratified randomized comparison of extracts — mostly one research network, answering different questions from a bulks dossier."],
                   ["The hazard", "Telomerase activation is the proposed benefit and the theoretical cancer concern. Limited animal studies did not show promotion. They also did not test continuous exposure."],
                   ["The exposure counts", "Thousands of vials and hundreds of thousands of doses are real-world data. Without a population, a dose, and active follow-up they are not a safety rate."],
                   ["The vote", "7–4 with one abstention recommended the non-salt form for the 503A list, against staff, under a standard below drug approval. The recommendation is not a listing, and it is not an audit of the science."],

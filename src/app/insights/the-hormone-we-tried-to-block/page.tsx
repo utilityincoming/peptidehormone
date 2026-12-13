@@ -303,8 +303,7 @@ export default function Article() {
               <P>
                 Two of those designs are now far along.{" "}
                 <Link href="/hormones/survodutide" className={LINK}>Survodutide</Link>,
-                a glucagon and GLP-1 dual agonist, improved liver disease in a phase 2
-                trial in people with MASH and fibrosis (
+                a dual glucagon and GLP-1 agonist, increased the proportion of patients with biopsy-confirmed improvement in MASH without worsening fibrosis versus placebo at 48 weeks. The trial measured tissue changes (
                 <a href={REF.survodutide} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Sanyal et&nbsp;al., NEJM, 2024
                 </a>

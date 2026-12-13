@@ -76,7 +76,7 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="An almost too-elegant mechanism">
+            <Section title="Cardiolipin and the inner membrane">
               <P>
                 <Link href="/hormones/ss-31" className={LINK}>Elamipretide</Link> — also known
                 as SS-31 — is a synthetic peptide only four residues long, from the
@@ -161,7 +161,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="And the evidence is the honest part">
+            <Section title="What changed during follow-up">
               <P>
                 One source of supportive evidence in Barth syndrome is a
                 168-week <Em>open-label extension</Em> of the TAZPOWER study in just ten
@@ -176,21 +176,18 @@ export default function Article() {
                 of people.
               </P>
               <P>
-                Look for the condition attached to the approval and you’ll find a second trial. On September 19, 2025, the FDA granted Forzinity accelerated approval to improve
+                On September 19, 2025, FDA granted Forzinity accelerated approval to improve
                 muscle strength in adults and children with Barth syndrome weighing at least 30 kg.
                 The <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>FDA approval letter</a> identifies the
                 improvement in knee extensor strength measured by handheld dynamometry as the
                 intermediate endpoint. A randomized, placebo-controlled trial must confirm clinical benefit.
               </P>
-              <Callout label="The shape of the lesson">
-                The molecular target helped explain why researchers studied Barth syndrome.
-                The next test is whether the measured strength gain improves how patients function.
-              </Callout>
+              <Callout label="Which test was decisive?">When you read the approval letter, look for the dynamometer measurement. The open-label walking result leaves the confirmatory question about clinical benefit unresolved.</Callout>
               <Bullets
                 items={[
                   [
                     "The mechanism",
-                    "A four-residue peptide that binds and stabilizes cardiolipin in the inner mitochondrial membrane — elegant, and preclinically broad.",
+                    "A four-residue peptide that binds and stabilizes cardiolipin in the inner mitochondrial membrane.",
                   ],
                   [
                     "The failures",

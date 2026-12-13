@@ -25,7 +25,7 @@ const REF = {
 const FAQS = [
   {
     q: "Why does intermittent PTH build bone while continuous PTH destroys it?",
-    a: "Because bone reads the duration of the signal, not just its presence. A brief daily spike of parathyroid hormone switches on the bone-building osteoblast program — and does it faster than it switches on resorption, opening a short 'anabolic window' in which formation outruns breakdown. A level that stays high, by contrast, keeps driving the osteoclast side: it raises RANKL and lowers osteoprotegerin, tipping the balance toward resorption. Same hormone, same PTH1 receptor — opposite outcome, decided by the shape of the exposure in time.",
+    a: "Because bone reads the duration of the signal, not just its presence. A brief daily spike of parathyroid hormone switches on the bone-building osteoblast program — and does it faster than it switches on resorption, opening a short 'anabolic window' in which formation outruns breakdown. A level that stays high, by contrast, keeps driving the osteoclast side: it raises RANKL and lowers osteoprotegerin, tipping the balance toward resorption. The balance at the PTH1 receptor changes with the shape of the exposure in time.",
   },
   {
     q: "What is teriparatide?",
@@ -97,16 +97,10 @@ export default function Article() {
 
             <Section title="The same molecule, built into a drug">
               <P>
-                <Em>Teriparatide</Em> is parathyroid hormone — specifically its active
-                business end, the first 34 residues, PTH(1-34) — given as a once-daily
-                injection. And it does the opposite of what its parent hormone&rsquo;s
-                reputation predicts: it <Em>builds</Em> bone. That makes it categorically
-                different from the older osteoporosis drugs. Bisphosphonates and the rest
-                are antiresorptive — they slow the loss of bone. Teriparatide is anabolic;
-                it lays down new bone that was not there before, the first drug to do so.
+                Teriparatide comprises the first 34 residues of parathyroid hormone. Daily injections deliver brief exposures. In bone, the balance between formation and resorption changes over the course of treatment.
               </P>
               <P>
-                This was not a theoretical nicety. In the pivotal trial, daily teriparatide
+                In the pivotal trial, daily teriparatide
                 cut the risk of vertebral and non-vertebral fractures in postmenopausal
                 women with osteoporosis (
                 <a href={REF.neer} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -143,8 +137,7 @@ export default function Article() {
                 <a href={REF.mechanism} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Silva &amp; Bilezikian, Curr&nbsp;Opin&nbsp;Pharmacol, 2015
                 </a>
-                ). Same receptor, same hormone, opposite verdict — written by the shape of
-                the exposure in time.
+                ). The balance between formation and resorption depends in part on how long the receptor stays exposed.
               </P>
               <PTHClock />
             </Section>
@@ -186,7 +179,7 @@ export default function Article() {
                 the antiresorptive is suppressing.
               </P>
               <P>
-                Two footnotes complete the honest picture. A rat study found bone tumors at
+                Two footnotes qualify that finding. A rat study found bone tumors at
                 high lifetime exposure, which shaped the drug&rsquo;s labeling and the limit
                 on treatment duration. And{" "}
                 <Link href="/hormones/calcitonin" className={LINK}>calcitonin</Link>, the

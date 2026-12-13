@@ -65,14 +65,12 @@ export default function Article() {
                 <Link href="/hormones/igf-1" className={LINK}>IGF-1</Link>.
               </P>
               <P>
-                The two arms are genuinely opposed. The brake &mdash; myostatin and{" "}
+                The two arms are opposed. The brake &mdash; myostatin and{" "}
                 <Link href="/hormones/activin-a" className={LINK}>activin&nbsp;A</Link> through
                 the Smad2/3 pathway &mdash; tells a fibre to hold back. The accelerator &mdash;
                 growth hormone working through IGF-1, and IGF-1 working through Akt and mTOR
-                &mdash; tells it to build. Where they balance is how much muscle you carry. This
-                piece is the accelerator: the systemic signal, the local pulse a worked muscle
-                writes for itself, the research peptides built to push it from outside, and the
-                honest reason that pushing is harder and riskier than letting the brake off.
+                &mdash; promotes protein synthesis.
+                The measurements here span circulating IGF-1, transcripts in loaded muscle and experiments with synthetic fragments.
               </P>
               <PedalDiagram />
             </Section>
@@ -107,14 +105,7 @@ export default function Article() {
 
             <Section title="The pulse a muscle writes for itself">
               <P>
-                Systemic IGF-1 is a steady, whole-body tide. But muscle also makes IGF-1{" "}
-                <Em>locally</Em>, and it does something clever with it: when a fibre is
-                mechanically loaded or damaged, it changes how it{" "}
-                <a href={REF.splice} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  splices the IGF-1 gene
-                </a>
-                , swapping in a different final exon. The product is the same IGF-1 core
-                carried on a different C-terminal tail &mdash; the isoform called{" "}
+                In <a href={REF.splice} className={LINK}>rabbit lower-leg muscle</a>, the investigators measured two IGF-1 transcripts after stretching the muscle with a plaster cast. Both increased within four days. Electrical stimulation alongside stretch produced a larger increase. One splice form has a distinct terminal sequence and is called{" "}
                 <Link href="/hormones/mgf" className={LINK}>MGF</Link>, mechano growth factor.
               </P>
               <SpliceDiagram />
@@ -128,14 +119,14 @@ export default function Article() {
                 . So it is not simply &ldquo;local IGF-1&rdquo; &mdash; it looks like a second
                 message hidden in the same gene, one the muscle writes for itself in the moment
                 it is worked. The catch, and it is a real one: the receptor for that E-domain
-                has never been pinned down, and whether MGF is a genuinely distinct hormone is
+                has never been pinned down, and whether MGF is a distinct hormone is
                 still argued. This is open biology, not settled fact.
               </P>
             </Section>
 
             <Section title="Supplying it from outside">
               <P>
-                If the accelerator is IGF-1, the obvious move is to add more of it. The problem
+                If the accelerator is IGF-1, one approach is to add more of it. The problem
                 is that native IGF-1 is almost never unbound: it circulates{" "}
                 <a href={REF.igfbp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   bound to IGF-binding proteins
@@ -152,7 +143,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                It is elegant engineering, and it rhymes with the trick the metabolic field
+                It is one approach, and it rhymes with the trick the metabolic field
                 used on GLP-1: the reach of a signal is set as much by what carries it as by
                 what it says (more on that in{" "}
                 <Link href="/insights/peptide-half-life-engineering" className={LINK}>
@@ -168,7 +159,7 @@ export default function Article() {
             <Section title="Why the accelerator is the harder pedal">
               <P>
                 The IGF-1 route is real, potent, and
-                genuinely riskier than releasing the brake, for one structural reason: a growth
+                riskier than releasing the brake, for one structural reason: a growth
                 signal is not muscle-specific.
               </P>
               <Bullets
@@ -179,14 +170,7 @@ export default function Article() {
                 ]}
               />
               <P>
-                None of that makes the accelerator uninteresting &mdash; it makes it the harder,
-                more beautiful engineering problem. The frontier worth watching is{" "}
-                <Em>local</Em>: a signal like MGF that the muscle only issues where it is
-                actually worked hints at a version of this pedal that could be pressed in one
-                fibre without flooding the whole body. Get the aim right and the accelerator
-                stops being the dangerous pedal. Until then, the honest read is that the brake
-                is the lever the evidence supports, and the accelerator is the one the science is
-                still learning to steer.
+                A rise in messenger RNA tells you which sequence the muscle transcribed. To establish a local therapeutic effect, the next measurements would be the peptide present in the tissue and a change in muscle function.
               </P>
             </Section>
 

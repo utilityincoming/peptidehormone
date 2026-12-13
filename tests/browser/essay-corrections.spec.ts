@@ -24,3 +24,33 @@ for (const [slug, sources, finding] of records) {
     }
   });
 }
+
+test("the extract studies describe allocation consistently across essays", async ({ page }) => {
+  for (const slug of [
+    "the-four-letter-peptide",
+    "the-clock-you-cant-audit",
+    "the-packet-and-the-peptide",
+    "two-ways-to-bottle-a-gland",
+  ]) {
+    await page.goto(`/insights/${slug}`);
+    const article = page.locator("article");
+    await expect(article).toContainText("stratified randomization", { ignoreCase: true });
+    await expect(article.locator('a[href*="2003-khavinson_morozov1.pdf"]').first()).toBeAttached();
+    await expect(article).not.toContainText(/non-randomized mortality|observational human cohort/i);
+  }
+});
+
+test("trial comparisons keep their source and endpoint", async ({ page }) => {
+  for (const [slug, result, source] of [
+    ["the-famine-without-the-slowdown", "0.81", "39217559"],
+    ["the-trial-that-hasnt-reported", "30 enrollments", "34324435"],
+    ["epo-without-the-blood", "Brief Pain Inventory", "23168581"],
+    ["the-antibiotic-that-kept-time", "63% after placebo", "2320062"],
+    ["glp-1-muscle-preservation", "−7.4%", "s41591-026-04204-0"],
+  ]) {
+    await page.goto(`/insights/${slug}`);
+    const article = page.locator("article");
+    await expect(article).toContainText(result);
+    await expect(article.locator(`a[href*="${source}"]`).first()).toBeAttached();
+  }
+});

@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "What is ARA-290 studied for?",
-    a: "Mainly small-fiber neuropathy — damage to the thin nerve fibers that carry pain and autonomic signals — especially the painful neuropathy of sarcoidosis, and related work in diabetic neuropathy. In a small randomized pilot, ARA-290 improved neuropathic symptom scores versus placebo, and later work reported increases in corneal nerve-fiber measures. The data are early and come largely from a single research group, so the honest grade is promising but preliminary.",
+    a: "The 22-person sarcoidosis trial measured neuropathic symptoms. The screening list favored ARA-290 after four weeks, while the pain inventory improved similarly in both arms.",
   },
   {
     q: "Is ARA-290 related to EPO doping?",
@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Is ARA-290 an approved drug?",
-    a: "No. It is investigational. The clinical evidence is limited to small, mostly single-center trials, and no large phase 3 program has confirmed the early signals; development stalled after its sponsor wound down. The receptor biology is genuinely elegant and the pilot results are encouraging, but 'encouraging and unreplicated at scale' is the accurate description, not 'proven.'",
+    a: "The pilot evidence does not establish effectiveness in a wider clinical population.",
   },
 ];
 
@@ -85,14 +85,7 @@ export default function Article() {
                 timescales for the blood effect to explain it.
               </P>
               <P>
-                The resolution turned out to be that EPO does two jobs through two different
-                receptors, and{" "}
-                <Link href="/hormones/ara-290" className={LINK}>ARA-290</Link> is what you get
-                when you keep the second job and discard the first. It is an eleven-amino-acid
-                peptide carrying EPO&rsquo;s tissue-protective signal with none of its
-                blood-building effect — EPO without the blood. The receptor story is a genuine
-                pleasure; the clinical evidence is early and thin. Both halves are true.
-                Elegant mechanism, promising pilot, unproven at scale.
+                The eleven residues of <Link href="/hormones/ara-290" className={LINK}>ARA-290</Link> were selected to study tissue protection separately from red-cell production.
               </P>
             </Section>
 
@@ -148,28 +141,16 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="The evidence, read honestly">
+            <Section title="Four weeks in a randomized pilot">
               <P>
-                Here the page turns sceptical, because the clinical record is much thinner than
-                the mechanism. The most-cited human result is a small randomized, placebo-
-                controlled pilot in sarcoidosis-associated small-fiber neuropathy — damage to the
-                thin nerves that carry pain and autonomic signals — in which four weeks of
-                ARA-290 improved neuropathic symptom scores versus placebo in 22 patients (
+                Heij and colleagues randomized 22 people with sarcoidosis and small-fiber neuropathy to ARA-290 or placebo in a double-blind pilot. At week four, screening-list scores fell 11.5 points with ARA-290 versus 2.9 with placebo. Brief Pain Inventory scores improved similarly in both groups (
                 <a href={REF.sarcoid} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Heij et&nbsp;al., Mol&nbsp;Med, 2012
                 </a>
-                ). Later work from the same line reported gains in corneal nerve-fiber measures,
-                a marker of small-fiber regeneration, and related study extended to diabetic
-                neuropathy.
+                ).
               </P>
               <P>
-                Those are real, encouraging signals — and they are also small, early, and drawn
-                largely from a single research group, with no large phase 3 program to confirm
-                them before development stalled when the sponsor wound down. &ldquo;Elegant
-                mechanism, promising pilot data, not yet proven at scale&rdquo; is the accurate
-                grade. The innate repair receptor is a genuine discovery; ARA-290 is a genuine
-                tool for probing it; and the leap from a 22-patient symptom score to an
-                established therapy is exactly the leap the evidence has not yet made.
+                Read the two scales side by side. A fall in the screening-list score describes a broader set of symptoms than a fall in pain intensity.
               </P>
               <Callout label="How to hold it">
                 Separate the three claims. That EPO protects tissue through a distinct receptor:
@@ -194,8 +175,8 @@ export default function Article() {
                 items={[
                   ["EPO does two jobs through two receptors", "A homodimeric EPO receptor builds red cells; a separate innate repair receptor (EPOR/β-common) carries a tissue-protective, anti-inflammatory signal that appears on injured tissue."],
                   ["ARA-290 keeps the second, drops the first", "An 11-residue peptide modeled on EPO's helix-B face engages the repair receptor but not the red-cell one — EPO's protection with no rise in hematocrit."],
-                  ["Splitting removes the liability", "EPO's red-cell effect thickens blood and carries cardiovascular risk (the doping danger). A protective signal without it is the whole point — a 'keep one clause' design like KPV."],
-                  ["The human evidence is early and thin", "A 22-patient sarcoidosis small-fiber-neuropathy pilot improved symptoms; corneal nerve-fiber gains followed. Small, mostly single-group, no phase 3 — promising, not proven."],
+                  ["Splitting removes the liability", "EPO's red-cell effect thickens blood and carries cardiovascular risk (the doping danger). A protective signal without it is the distinction — a 'keep one clause' design like KPV."],
+                  ["The pilot measured symptoms", "In 22 participants the screening score favored ARA-290 at four weeks. The pain inventory did not distinguish the groups."],
                   ["Not EPO doping", "ARA-290 was engineered to remove the red-cell, oxygen-carrying effect entirely; it isolates EPO's tissue-repair job, not its performance one."],
                 ]}
               />
@@ -210,7 +191,7 @@ export default function Article() {
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/hormones/ara-290" label="ARA-290 / cibinetide reference (the helix-B peptide)" />
                 <CrossLink href="/insights/the-last-three-words" label="The last three words — KPV, another 'keep one clause' peptide" />
-                <CrossLink href="/insights/a-switch-not-a-supply" label="A switch, not a supply — repair signaling, honestly graded" />
+                <CrossLink href="/insights/a-switch-not-a-supply" label="A switch, not a supply — repair signaling, the clinical record" />
                 <CrossLink href="/families/repair" label="The repair & regenerative family" />
                 <CrossLink href="/methodology" label="How this site grades evidence" />
               </ul>

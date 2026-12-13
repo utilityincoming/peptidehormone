@@ -84,14 +84,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The axis that reads rhythm">
               <P>
-                Most of the endocrine system speaks in amounts. A gland releases more
-                or less of a hormone, a receptor reads the concentration, the response
-                scales. The reproductive axis is the great exception. Its master
-                signal,{" "}
-                <Link href="/hormones/gnrh" className={LINK}>GnRH</Link>, carries its
-                meaning not in how much arrives but in how often. The hypothalamus
-                releases GnRH in discrete pulses, roughly one an hour in the
-                reproductive state, and the pituitary below it decodes the beat.
+                Pulses of <Link href="/hormones/gnrh" className={LINK}>GnRH</Link> sustain pituitary release of LH and FSH. With continuous exposure, an initial surge gives way to suppression. The pituitary responds to the intervals between signals.
               </P>
               <P>
                 The axis is a three-storey cascade. GnRH from the hypothalamus drives
@@ -148,7 +141,7 @@ export default function Article() {
                 <Link href="/hormones/goserelin" className={LINK}>goserelin</Link>{" "}
                 are engineered GnRH analogs, more potent and longer-lasting than the
                 native decapeptide, delivered as depots that hold a continuous high
-                level for months. For the first days they genuinely stimulate: the{" "}
+                level for months. For the first days they stimulate: the{" "}
                 <Em>flare</Em>, a surge of LH and sex steroids. Then the receptor
                 desensitizes and the axis goes dark.
               </P>

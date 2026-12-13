@@ -18,7 +18,7 @@ export const metadata: Metadata = insightMetadata(insight, "Epitalon and Telomer
 const REF = {
   telomerase: "https://pubmed.ncbi.nlm.nih.gov/12937682/", // Khavinson et al. 2003, Bull Exp Biol Med — epitalon induces telomerase and telomere elongation in human fetal fibroblasts
   mice: "https://doi.org/10.1023/A:1025114230714", // Anisimov et al. 2003, Biogerontology — epitalon in SHR mice: no mean lifespan change, +max lifespan, lower leukemia incidence
-  human: "https://pubmed.ncbi.nlm.nih.gov/14523363/", // Khavinson & Morozov 2003, Neuroendocrinol Lett — 266 elderly, thymalin/epithalamin, lower mortality (non-randomized)
+  human: "https://pubmed.ncbi.nlm.nih.gov/14523363/", // Khavinson & Morozov 2003, Neuroendocrinol Lett — 266 elderly, thymalin/epithalamin, lower mortality (stratified randomization)
 } as const;
 
 // FAQ — surfaced as FAQPage JSON-LD via insightLd().
@@ -33,11 +33,11 @@ const FAQS = [
   },
   {
     q: "Is there evidence epitalon extends lifespan?",
-    a: "The lifespan data is almost entirely from one research network and is more modest than the marketing implies. In female mice, epitalon did not change mean lifespan; maximum lifespan rose 12.3%. Leukemia incidence fell and overall spontaneous tumor incidence was unchanged. A human report followed 266 elderly people given pineal and thymic peptide extracts over several years and claimed lower mortality — but it was not a randomized, blinded, independently run trial, and no laboratory outside the originating school has replicated the lifespan findings.",
+    a: "In female SHR mice, epitalon did not change mean lifespan. Maximum lifespan rose 12.3%. Leukemia fell and overall spontaneous tumor incidence was unchanged. The human study used gland extracts.",
   },
   {
     q: "Why is the evidence for epitalon considered weak?",
-    a: "Not because the mechanism is implausible, but because almost all of it comes from a single institute, the studies are mostly open-label or non-randomized, and the striking results have not been reproduced by independent groups. That is the structural problem: a claim is only as strong as the number of unrelated people who can check it. Epitalon's claims are large and the external audit is nearly absent — the opposite of a settled finding.",
+    a: "The experiments come largely from one research network. The investigators used different preparations in mice and people, which limits the comparison.",
   },
   {
     q: "How is epitalon related to cartalax and thymalin?",
@@ -141,10 +141,7 @@ export default function Article() {
                 <a href={REF.human} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Khavinson &amp; Morozov, Neuroendocrinol&nbsp;Lett, 2003
                 </a>
-                ). A halving of mortality would be extraordinary if it held. But the study
-                was not a randomized, blinded, independently run trial, and — the decisive
-                point — no laboratory outside the originating network has reproduced the
-                lifespan results at all.
+                ). The <a href="https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf" className={LINK}>full report</a> describes stratified randomization and placebo controls. The researchers tested gland extracts, so the mortality figures leave the effect of synthetic Epitalon unresolved.
               </P>
               <Callout label="Maximum is not mean">
                 Check which animals contribute to each figure. The maximum comes from the
@@ -158,9 +155,7 @@ export default function Article() {
                 real, and a small peptide influencing gene expression is not fantasy. The
                 weakness is structural. Almost every result, from the telomerase dish to
                 the mouse leukemia finding to the human mortality curve, traces back to a single
-                research school and its collaborators. The studies tend to be open-label or
-                non-randomized. And the striking findings have not been independently
-                replicated by groups with no stake in the outcome.
+                research network. The change from a synthetic peptide to gland extracts also changes the question.
               </P>
               <P>
                 A scientific claim is only as trustworthy as the number of unrelated people
@@ -190,7 +185,7 @@ export default function Article() {
                   ["A defined peptide from a tissue extract", "Epitalon (Ala-Glu-Asp-Gly) is the distilled version of epithalamin, a crude pineal extract — the same 'white box from a black box' move as cartalax and thymalin."],
                   ["The telomerase result is real but in vitro", "It induced telomerase and lengthened telomeres in cultured human fibroblasts. That does not establish systemic telomerase activation in people — and telomerase is also a hallmark of cancer."],
                   ["The longest-lived mouse", "Maximum lifespan rose 12.3% in female SHR mice. Mean lifespan and overall spontaneous tumor incidence were unchanged. Leukemia incidence fell."],
-                  ["The human mortality claim is non-randomized and single-source", "The 266-person report is not a blinded, independently run trial, and no outside lab has replicated the lifespan findings."],
+                  ["Human mortality", "The authors report stratified randomization. The treatments included Thymalin and Epithalamin."],
                   ["Unaudited, not proven or debunked", "The honest verdict: an elegant mechanism and bold claims that have never left the network that produced them. Read the evidence grade, not the brochure."],
                 ]}
               />
@@ -201,7 +196,7 @@ export default function Article() {
 
             <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
               <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
-              The earlier wording blurred the distinction between leukemia and total spontaneous tumor incidence in the SHR mice.
+              We distinguished leukemia from overall tumor incidence and corrected the allocation description for the human extract study.
             </p>
 
             <AlsoOn essay="the-clock-you-cant-audit" />

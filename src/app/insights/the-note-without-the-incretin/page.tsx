@@ -149,12 +149,8 @@ export default function Article() {
                 not erase that preference. <Grade g="preclinical" />
               </P>
               <P>
-                Why spend a discovery programme on selectivity? Two reasons, and the honest
-                one is less tidy. The tidy reason is pharmacology: CTR is expressed in bone,
-                kidney and parts of the brain where an amylin drug has no business, and a
-                molecule that leaves it alone has fewer places to cause trouble. The
-                evidence reason is an aversion assay. Rats learn to avoid a flavour paired
-                with a drug that makes them feel unwell, and eloralintide produced
+                One reason to study receptor selectivity is tolerability. In a conditioned taste aversion assay, rats learn to avoid a flavour paired with a drug
+                that makes them feel unwell, and eloralintide produced
                 significantly less of that conditioned taste avoidance than cagrilintide at
                 matched exposure. That is the entire experimental basis, so far, for the
                 hope that a selective amylin agonist will be a gentler one. It is a rat
@@ -230,16 +226,7 @@ export default function Article() {
               </P>
               <HalfLifeLadder />
               <P>
-                Two consequences follow from a half-life longer than the dosing interval.
-                First, the drug accumulates: a weekly dose of something that lasts two weeks
-                reaches steady state only after about five half-lives, roughly ten weeks,
-                which is why every trial escalates slowly and why a &ldquo;fast
-                start&rdquo; arm is a real pharmacological experiment rather than a
-                convenience. Second, the signal never switches off between doses. Native
-                amylin is a pulse released with each meal; eloralintide is a plateau. The
-                hormone the body uses to say <Em>enough</Em> after eating is being delivered
-                as a constant, and the trials below are, in part, a test of what a constant
-                amylin signal does to a system built for pulses. <Grade g="reference" />
+                Assume a two-week half-life, fixed weekly dosing and first-order elimination. Five half-lives give ten weeks, or about 97% of the eventual steady-state level at the same point in the dosing cycle. That calculation describes a model. During dose escalation the input changes at each step. <Grade g="reference" />
               </P>
             </Section>
 

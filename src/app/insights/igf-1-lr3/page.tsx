@@ -36,7 +36,7 @@ const REF = {
 const FAQS = [
   {
     q: "Does IGF-1 LR3 last longer because it avoids the binding proteins?",
-    a: "No — this is the most common error in write-ups. For native IGF-1, being bound to IGFBP-3 and the acid-labile subunit is exactly what extends its circulating half-life to roughly 12–16 hours; the small unbound fraction clears in about 10–15 minutes. LR3 was engineered to evade those binding proteins, so on that axis it should behave more like unbound IGF-1 — cleared quickly, not slowly. Whatever longer activity it shows is attributed to protease resistance from its N-terminal extension, not to being unbound. There is no published human pharmacokinetic study, so the specific '20–30 hour' or '56–72 hour' figures quoted online are not human measurements.",
+    a: "No — this is the most common error in write-ups. For native IGF-1, being bound to IGFBP-3 and the acid-labile subunit is exactly what extends its circulating half-life to roughly 12–16 hours; the small unbound fraction clears in about 10–15 minutes. LR3 was engineered to evade those binding proteins, so on that axis it should behave more like unbound IGF-1 — cleared quickly, not slowly. Whatever longer activity it shows is attributed to protease resistance from its N-terminal extension, not to being unbound. The records here provide no human pharmacokinetic measurement, so the specific '20–30 hour' or '56–72 hour' figures quoted online are not human measurements.",
   },
   {
     q: "What is the molecular weight of IGF-1 LR3, and why does it matter?",
@@ -44,11 +44,11 @@ const FAQS = [
   },
   {
     q: "Is there human clinical evidence for IGF-1 LR3?",
-    a: "There are no controlled human trials of IGF-1 LR3. The closest anchor is mecasermin (Increlex), FDA-approved recombinant human IGF-1 for severe primary IGF-1 deficiency — the same core molecule acting on the same receptor. Its label documents hypoglycemia, tonsillar/lymphoid hypertrophy, intracranial hypertension, systemic hypersensitivity, and a contraindication in active or suspected malignancy. That label is the clearest published account of what sustained IGF-1R agonism does in humans.",
+    a: "On 13 December 2026 a ClinicalTrials.gov intervention search for IGF-1 LR3, Long R3 IGF-1 and IGF1-LR3 returned no matches. Trials indexed under other names remain possible. The Increlex label describes mecasermin, a different molecule.",
   },
   {
     q: "What dose of IGF-1 LR3 do people use?",
-    a: "There is no approved human dose and no trial regimen. The range this reference documents is 100–500 mcg per administration, labeled anecdotal — community convention, not a clinical figure. Mecasermin (Increlex) starts at 0.04–0.08 mg/kg twice daily, maximum 0.12 mg/kg twice daily, for severe primary IGF-1 deficiency. That is a different analog, a weight-based pediatric endocrine regimen, and not a conversion factor for LR3.",
+    a: "The cited records establish no approved dose for LR3. The Increlex dosing schedule belongs to mecasermin. There is no conversion between the two in that label.",
   },
   {
     q: "Is IGF-1 LR3 legal, or allowed in sport?",
@@ -118,7 +118,7 @@ export default function Article() {
               </P>
               <Bullets
                 items={[
-                  ["The “R3” (Arg³)", "Glutamic acid at position 3 is replaced by arginine. Position 3 sits inside the region that contacts the IGF-binding proteins, so swapping an acidic residue for a basic one disrupts that interaction — cutting IGFBP affinity by roughly 100-fold while preserving high-affinity binding to the IGF-1 receptor (IGF-1R)."],
+                  ["The “R3” (Arg³)", "Glutamic acid at position 3 is replaced by arginine. Position 3 sits inside the region that contacts the IGF-binding proteins, so swapping an acidic residue for a basic one disrupts that interaction — reducing IGFBP affinity in the manufacturer characterization while preserving high-affinity binding to the IGF-1 receptor (IGF-1R)."],
                   ["The “Long”", "A 13-residue extension is added to the N-terminus (a sequence derived from methionyl porcine growth hormone). It is the half of the name that most write-ups forget."],
                 ]}
               />
@@ -193,13 +193,10 @@ export default function Article() {
                 And the headline numbers deserve a hard flag. The widely repeated figures
                 &ndash; a &ldquo;20&ndash;30 hour half-life,&rdquo; or the
                 &ldquo;56&ndash;72 hours&rdquo; that appears on some reference pages
-                &ndash; have no published human pharmacokinetic study behind them. They
-                trace back to animal models and to how long the molecule stays bioactive
-                in cell culture, then get repeated across vendor pages as if they were
-                human PK. There is no human PK dataset for IGF-1 LR3.{" "}
+                &ndash; lack a corresponding human pharmacokinetic measurement in the cited records.{" "}
                 <Grade g="community" /> <Grade g="preclinical" />
               </P>
-              <Callout label="The honest version">
+              <Callout label="What the measurements show">
                 LR3 is more protease-stable than unbound native IGF-1, and it evades the
                 binding proteins that normally sequester IGF-1. Its true human half-life
                 is unknown, and the specific durations quoted online are not human
@@ -211,9 +208,7 @@ export default function Article() {
 
             <Section title="The closest thing to clinical evidence: mecasermin">
               <P>
-                There are no controlled human trials of IGF-1 LR3. But that is a fact
-                about LR3 specifically, not about IGF-1 as a class &ndash; and the
-                distinction is the single most useful anchor available. Recombinant human
+                On 13 December 2026 a ClinicalTrials.gov intervention search for IGF-1 LR3, Long R3 IGF-1 and IGF1-LR3 returned no matches. Trials indexed under other names remain possible. Recombinant human
                 IGF-1 (mecasermin) is FDA-approved and marketed as Increlex, for severe
                 primary IGF-1 deficiency. It has a real label, real trials, and a
                 documented adverse-event profile. LR3 is a modified analog of the same
@@ -263,10 +258,7 @@ export default function Article() {
                 Elevated circulating IGF-1 is associated with increased risk of several
                 cancers in observational human data, and the approved IGF-1 product
                 carries a neoplasia contraindication; whether exogenous IGF-1
-                administration <Em>causes</Em> cancer is not established. That is stronger
-                than &ldquo;theoretical&rdquo; and more honest than a causal claim &ndash;
-                and it is why a long-acting, systemically active IGF-1R agonist raises
-                flags that a short local pulse would not.
+                <Em>causes</Em> cancer is unresolved. A contraindication in a product label and a causal estimate answer different questions.
               </Callout>
             </Section>
 
@@ -278,7 +270,7 @@ export default function Article() {
                 signal, not a local one. <Grade g="reference" /> <Grade g="preclinical" />
               </P>
               <P>
-                The compound usually invoked for genuinely local action is{" "}
+                The compound usually invoked for local action is{" "}
                 <Link href="/hormones/mgf" className={LINK}>MGF</Link> (mechano growth
                 factor) &ndash; but it is worth being precise about what MGF is and
                 isn&rsquo;t. MGF is not a &ldquo;cousin&rdquo;; it is a splice variant of
@@ -340,7 +332,7 @@ export default function Article() {
                 figure stand in for the assays that matter. Second, a vendor-supplied
                 chromatogram is trivially fabricated; an unaccredited PDF with no
                 reconcilable lot number is a marketing asset, not evidence. Provenance is
-                the whole point &ndash; the same standard we apply across{" "}
+                the distinction &ndash; the same standard we apply across{" "}
                 <Link href="/methodology" className={LINK}>the methodology</Link>.{" "}
                 <Grade g="reference" />
               </P>
@@ -516,8 +508,7 @@ function StructureFigure() {
       </EssayDiagram>
       <figcaption className="figure-caption">
         Same 70-residue core, aligned. LR3 adds the 13-aa &ldquo;Long&rdquo; extension
-        and the position-3 swap &mdash; and between them they cut binding-protein
-        capture by roughly 100-fold.
+        and the position-3 swap. The manufacturer reports reduced binding-protein affinity.
       </figcaption>
     </figure>
   );

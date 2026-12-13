@@ -222,14 +222,7 @@ export default function Article() {
 
             <Section title="So what actually comes next">
               <P>
-                The honest near-term answer: amylin combinations and oral delivery reaching
-                the clinic, the GIP agonism-versus-antagonism question getting settled by
-                data rather than theory, and metabolic drugs increasingly judged by the
-                muscle they keep, not just the fat they shed. Every one of these is{" "}
-                <Em>investigational</Em> — promising, not proven — which is why the ones
-                already in the{" "}
-                <Link href="/hormones/retatrutide" className={LINK}>catalog</Link> wear
-                honest evidence badges rather than settled ones.
+                Check each indication separately. The <Link href="/hormones/retatrutide" className={LINK}>retatrutide record</Link> gives its regulatory status and review date. A trial of a combination also needs its own record, even when one component already has an approved use.
               </P>
               <P>
                 The next change to those receptor <Link href="/insights/the-triple-agonist" className={LINK}>chords</Link> is already in trials. Tirzepatide activates the GIP receptor. Maridebart cafraglutide blocks it.

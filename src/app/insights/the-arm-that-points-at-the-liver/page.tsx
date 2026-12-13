@@ -100,13 +100,7 @@ export default function Article() {
 
             <Section title="Why glucagon earns a seat">
               <P>
-                Glucagon does two things at once. It tells the liver to release
-                glucose — the effect a diabetes drug fears — but it also raises the
-                body&rsquo;s resting energy expenditure and, crucially, pushes the
-                liver to oxidize its own stored fat. Those last two are exactly what
-                a weight and liver drug wants. The design problem is to recruit the
-                energy-burning and fat-mobilizing arms while neutralizing the
-                glucose-raising one.
+                Glucagon stimulates hepatic glucose release. The design hypothesis is that glucagon signaling also increases energy expenditure and hepatic fat oxidation while GLP-1 activity limits the glucose rise. A liver biopsy alone cannot establish that pathway.
               </P>
               <P>
                 The GLP-1 arm is the counterweight. GLP-1 drives{" "}
@@ -161,10 +155,7 @@ export default function Article() {
                 <a href={REF.sanyal} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Sanyal et&nbsp;al., NEJM, 2024
                 </a>
-                ). That is a class-leading liver
-                signal, and it is the reason the molecule carries an FDA{" "}
-                <Em>Breakthrough Therapy</Em> designation in MASH — a status the
-                pure incretin agonists have not matched on the liver endpoint.
+                ). The trial tested the combination of receptor activities against placebo.
               </P>
               <Bullets
                 items={[
@@ -174,31 +165,22 @@ export default function Article() {
                   ],
                   [
                     "Liver",
-                    "the standout: MASH improvement without fibrosis worsening in the majority of treated participants at the best dose, the glucagon arm's signature contribution.",
+                    "At 48 weeks, 62% of participants in the highest-response arm met the biopsy endpoint versus 14% on placebo.",
                   ],
                   [
-                    "Mechanism tell",
-                    "the liver result tracks the glucagon receptor, not GLP-1 — direct evidence that which receptor you add changes what the drug is for.",
+                    "Attribution",
+                    "The trial did not isolate how much each receptor contributed to the biopsy findings.",
                   ],
                 ]}
               />
               <P>
-                Read against its siblings, survodutide is the cleanest natural
-                experiment for the claim that co-agonism is about <Em>which</Em>{" "}
-                signals you combine, not just how many. The{" "}
-                <Link href="/insights/the-triple-agonist" className={LINK}>triple agonist</Link>{" "}
-                folds glucagon into a three-receptor chord; survodutide isolates the
-                GLP-1-plus-glucagon pairing and points it at a disease the incretin
-                duo does not reach as well.
+                The <Link href="/insights/the-triple-agonist" className={LINK}>triple agonist</Link> adds GIP activity. Comparing results across those programs also changes the population, exposure and follow-up.
               </P>
             </Section>
 
             <Section title="What the near-future buyer is actually reaching for">
               <P>
-                All of that is the science, and the science is genuinely
-                promising. The marketplace read is more sober, and it is the same
-                one this site keeps returning to: <Em>cataloged is not proven</Em>,
-                and <Link href="/insights/what-you-can-actually-get" className={LINK}>reachable is not the same as ready</Link>.
+                The phase 2 results describe study product supplied under a protocol. A <Link href="/insights/what-you-can-actually-get" className={LINK}>public listing</Link> gives you a different kind of information.
                 Survodutide reached research-chemical shelves ahead of its phase 3
                 verdict. That verdict has since started to arrive: the SYNCHRONIZE
                 obesity trials reported during 2026, ending with the cardiovascular
@@ -208,16 +190,7 @@ export default function Article() {
                 was checked in November 2026, and no regulator has approved the drug.
               </P>
               <P>
-                So a buyer reaching for grey-market survodutide today is reaching
-                for a molecule that no regulator has reviewed, whose long-horizon
-                safety has simply not been measured, and whose glucagon arm makes
-                the <Em>dose</Em> matter more than usual — start-at-target is exactly
-                the mistake the titration schedule exists to prevent. Stack on top of
-                that the unknowns that attach to any unapproved, self-sourced peptide
-                — identity, purity, and actual content of the vial, the concerns
-                behind reading a <Link href="/methodology" className={LINK}>COA</Link> and
-                understanding <Link href="/insights/where-the-powder-comes-from" className={LINK}>where the powder comes from</Link> —
-                and the honest summary writes itself.
+                For a particular vial, identity and purity depend on what the laboratory sampled. Read the <Link href="/insights/how-to-read-a-peptide-coa" className={LINK}>certificate of analysis</Link> beside the <Link href="/insights/where-the-powder-comes-from" className={LINK}>batch history</Link>.
               </P>
               <Callout label="The frontier's real bottleneck">
                 Availability moves faster than evidence. That a molecule is{" "}
@@ -226,24 +199,12 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="Settled so far, and still owed by phase 3">
+            <Section title="What the biopsy measured">
               <P>
-                <Em>Settled:</Em> GLP-1/glucagon co-agonism is a real and distinct
-                design, the glucagon arm demonstrably recruits hepatic fat oxidation
-                and energy expenditure, and survodutide&rsquo;s phase 2 liver data are
-                the strongest in the metabolic class so far. The mechanism — pair the
-                energy-spending hormone with an insulin-sparing one and let them
-                cancel each other&rsquo;s downside — is elegant and well supported.
+                The phase 2 comparison tested the complete molecule against placebo. The pathologist scored changes in liver tissue. The study had no otherwise identical arm with glucagon signaling removed.
               </P>
               <P>
-                <Em>Open:</Em> whether the MASH resolution survives phase 3; how the
-                phase 3 obesity results, once published in full, compare with the
-                14.9% planned-treatment phase 2 figure (and its ~19% actual-treatment
-                twin); how the glucagon
-                arm&rsquo;s glucose and heart-rate effects behave across a broad
-                population; and, for anyone reaching a grey-market vial, everything
-                that sits between a promising trial molecule and a known quantity in
-                a syringe. Survodutide is a wager, not yet a settled result.
+                A further question for follow-up is whether the tissue changes translate into fewer cases of decompensation or liver-related death.
               </P>
             </Section>
 

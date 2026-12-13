@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Does humanin have proven benefits in people?",
-    a: "No. The human data is associative, not interventional: circulating humanin declines with age and tends to run higher in the long-lived and their offspring, and it tracks with markers of insulin sensitivity. Those are correlations. There are no controlled human trials establishing that giving humanin treats or prevents any disease. The mechanism is genuinely elegant; the clinical case does not yet exist.",
+    a: "No. The human data is associative, not interventional: circulating humanin declines with age and tends to run higher in the long-lived and their offspring, and it tracks with markers of insulin sensitivity. Those are correlations. There are no controlled human trials establishing that giving humanin treats or prevents any disease. The clinical case does not yet exist.",
   },
 ];
 
@@ -202,12 +202,7 @@ export default function Article() {
                 someone might one day want to turn.
               </P>
               <P>
-                The tool most preclinical work reaches for is not native humanin but{" "}
-                <Em>HNG</Em> (S14G-humanin) &mdash; a one-residue swap reported to be roughly a
-                thousand times more potent in neuroprotection assays, because the native peptide is
-                short-lived and comparatively weak. It is the version behind most of the striking
-                animal results, and it is worth keeping straight: much of what gets attributed to
-                &ldquo;humanin&rdquo; is really the behaviour of an engineered analog.
+                In experiments labeled <Em>HNG</Em>, investigators used S14G-humanin. Glycine replaces serine at position 14. That change matters when you compare a protection assay with the original neuronal screen. A potency estimate for the analog belongs to the analog.
               </P>
             </Section>
 

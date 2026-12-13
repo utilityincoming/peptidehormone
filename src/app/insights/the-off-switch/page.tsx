@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "Why can't somatostatin itself be used as a drug?",
-    a: "Two reasons. First, native somatostatin survives only about two minutes in the blood, so any effect ends almost as soon as the infusion stops — and stopping can trigger rebound hypersecretion. Second, it inhibits almost everything at once, which is exactly what you don't want in a targeted therapy. The drugs used in the clinic are engineered analogs — octreotide, lanreotide, pasireotide — redesigned to last for weeks and to grip only some of the five receptor subtypes.",
+    a: "Two reasons. First, native somatostatin survives only about two minutes in the blood, so any effect ends almost as soon as the infusion stops — and stopping can trigger rebound hypersecretion. Second, it inhibits several secretions, which is exactly what you don't want in a targeted therapy. The drugs used in the clinic are engineered analogs — octreotide, lanreotide, pasireotide — redesigned to last for weeks and to grip only some of the five receptor subtypes.",
   },
   {
     q: "What is the difference between octreotide, lanreotide and pasireotide?",
@@ -78,10 +78,8 @@ export default function Article() {
               <P>
                 Most hormones say a specific thing to a specific tissue.{" "}
                 <Link href="/hormones/somatostatin" className={LINK}>Somatostatin</Link>{" "}
-                says one thing to almost everything: <Em>stop</Em>. It shuts down growth
-                hormone and TSH from the pituitary, insulin and glucagon from the
-                pancreatic islet, and a long roster of gut hormones and digestive
-                secretions besides. It was discovered in 1973 as the factor in
+                inhibits pituitary growth hormone and TSH release and pancreatic insulin and glucagon secretion.
+                Investigators identified somatostatin in 1973 as the factor in
                 hypothalamic extract that blocked growth-hormone release — first named
                 somatotropin-release-inhibiting factor — and the surprise was how far its
                 reach extended beyond that one job (
@@ -132,16 +130,9 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Selectivity is the whole game">
+            <Section title="Selectivity is the question">
               <P>
-                Here is the key move. Native somatostatin binds all five receptor subtypes,
-                SSTR1 through SSTR5, which is exactly why it shuts down everything — and
-                exactly why its breadth is a liability. The analogs narrow it. Octreotide
-                and lanreotide preferentially grip <Em>SSTR2</Em> (with some SSTR5), and
-                that narrower focus is what turns a universal off-switch into a targeted
-                one: enough to silence growth hormone in acromegaly and the hormone
-                oversecretion of neuroendocrine tumors, without flattening every other
-                secretion in the body.
+                Somatostatin binds SSTR1 through SSTR5. Octreotide and lanreotide favor SSTR2 and also bind SSTR5. In acromegaly, investigators follow growth hormone and IGF-1. In a functional neuroendocrine tumor the relevant measurement depends on what the tumor secretes.
               </P>
               <P>
                 So the question that decides what a somatostatin analog does is not
@@ -236,7 +227,7 @@ export default function Article() {
                 items={[
                   ["Somatostatin is the universal inhibitor", "It suppresses GH, TSH, insulin, glucagon and gut secretion through five receptor subtypes — the brake that opposes GHRH and ghrelin in the GH axis."],
                   ["The native hormone can't be a drug", "A ~2-minute half-life and rebound hypersecretion make it useless outside a short infusion. The analogs are engineered to last weeks — the brake made durable."],
-                  ["Receptor selectivity is the whole story", "Native somatostatin hits all five SSTRs. Octreotide and lanreotide narrow to SSTR2 (+some 5), turning a universal off-switch into a targeted one."],
+                  ["Receptor selectivity is part of the story", "Native somatostatin hits all five SSTRs. Octreotide and lanreotide narrow to SSTR2 (+some 5), turning a universal off-switch into a targeted one."],
                   ["Anti-secretory and antiproliferative", "They quiet the hormone (acromegaly GH, carcinoid flushing) and slow the tumor — CLARINET showed lanreotide roughly doubling PFS in neuroendocrine tumors. SSTR2 is both valve and growth brake."],
                   ["Pasireotide shows breadth has a price", "Its broad profile (SSTR1/2/3/5) can treat Cushing's disease via SSTR5 — but the same SSTR5 on the beta cell drives hyperglycemia in most patients. Broader is a different drug, not a better one."],
                 ]}

@@ -147,7 +147,7 @@ export default function Article() {
 
             <Section title="Still a working clinical tool — as a test">
               <P>
-                Secretin never became much of a treatment, but it is a genuinely useful
+                Secretin never became much of a treatment, but it is a useful
                 diagnostic reagent. Its headline use is the <Em>secretin stimulation test</Em>
                 {" "}for gastrinoma — a gastrin-secreting tumor that causes Zollinger-Ellison
                 syndrome. Give secretin and, counter-intuitively, the tumor&rsquo;s gastrin
@@ -196,12 +196,7 @@ export default function Article() {
                 </a>
                 ). Rarely has a hopeful treatment been dismantled so thoroughly.
               </P>
-              <Callout label="Why the story is worth keeping">
-                The autism episode is not a knock on secretin; it is a knock on the reasoning.
-                A real hormone with real effects on the gut had no effect on the thing it was
-                hyped for — and only a stack of controlled trials could show that. The hormone
-                survived the fad; the lesson is what the trials were for.
-              </Callout>
+              <Callout label="Which outcome changed?">The controlled trials in the Cochrane review found no evidence that intravenous secretin improved core autism symptoms. The diagnostic use measures pancreatic secretion.</Callout>
             </Section>
 
             <Section title="A second act as a meal's own thermostat">
@@ -239,7 +234,7 @@ export default function Article() {
                   ],
                   [
                     "The fad, retired",
-                    "Autism: hyped on an anecdote, then shown ineffective by 15+ randomized trials and a Cochrane review.",
+                    "The Cochrane review found no benefit for core autism symptoms.",
                   ],
                   [
                     "The second act",

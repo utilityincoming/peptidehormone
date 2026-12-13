@@ -115,11 +115,7 @@ export default function Article() {
                 commanders.
               </P>
               <P>
-                That feedback loop is the governor. It is why these systems hold a setpoint
-                rather than running away, and it is why the single most useful thyroid lab is
-                not thyroid hormone but TSH: the pituitary&rsquo;s tropic signal already
-                integrates the feedback, so reading it reads the whole axis at once. A chain
-                that reports back is a chain you can both govern and diagnose from either end.
+                The pituitary responds to circulating thyroid hormone. That feedback is why the same TSH result means different things when free T4 is low or high.
               </P>
               <CascadeDiagram />
             </Section>
@@ -169,9 +165,7 @@ export default function Article() {
               <P>
                 Below TRH, TSH drives the thyroid to make the hormones that set the
                 body&rsquo;s metabolic rate, and those hormones feed back to restrain TRH and
-                TSH — the same governor as the stress axis, a different gland. It is the
-                cleanest thermostat in endocrinology, which is exactly why a single TSH value
-                tells a clinician whether the thermostat is set too high or too low.
+                TSH. The two measurements describe different levels of the chain.
               </P>
             </Section>
 
@@ -213,7 +207,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["The hypothalamus commands through a chain", "A releasing hormone drives a pituitary tropic hormone, which drives a peripheral gland. CRH→ACTH→cortisol (stress); TRH→TSH→thyroid. Same architecture as the GnRH and GHRH axes."],
-                  ["The chain amplifies and reports back", "Each tier multiplies the one above it, and the output hormone feeds back to silence its own commanders — the governor that holds a setpoint. It's why TSH alone reads the thyroid axis."],
+                  ["The chain amplifies and reports back", "Each tier multiplies the one above it, and the output hormone feeds back to silence its own commanders — the governor that holds a setpoint. Read TSH alongside circulating thyroid hormone."],
                   ["ACTH is a POMC fragment", "Cut from the same precursor as α-MSH, with its own adrenal receptor MC2R that answers only ACTH — the stress chain is a branch of the melanocortin tree."],
                   ["TRH proves potency isn't size", "A three-residue tripeptide runs the entire thyroid axis. Its isolation won a Nobel; the lesson is that fitting a receptor, not length, is what matters."],
                   ["You test the axis by perturbing the top", "Dexamethasone suppression (false feedback) flags Cushing's; cosyntropin stimulation flags adrenal insufficiency. The releasing/tropic hormones became diagnostic reagents."],

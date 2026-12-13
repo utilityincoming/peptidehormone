@@ -94,7 +94,7 @@ export default function Article() {
               <P>
                 Many hormones carry a <Em>short-term</Em> message — &ldquo;this meal can end,&rdquo;
                 &ldquo;calcium is a little high right now&rdquo; — and the body answers short-term
-                signals by adjusting around them. CCK is the clean example: it genuinely produces
+                signals by adjusting around them. CCK is the clean example: it produces
                 satiety, but satiety ends <Em>a</Em> meal, and the next meal starts from the
                 set-point the body actually defends. Push the meal-ending signal harder with a
                 drug and intake at the next meal quietly compensates. A brake that taps and
@@ -135,7 +135,7 @@ export default function Article() {
               <P>
                 A third pattern is subtler and catches whole programmes off guard: some hormones
                 do a great deal when they are <Em>missing</Em> and almost nothing when they are
-                merely being augmented. Leptin is transformative where the body genuinely lacks
+                merely being augmented. Leptin is transformative where the body lacks
                 it — in the lipodystrophies (
                 <a href={REF.deficiency} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Oral et&nbsp;al., 2002
@@ -156,7 +156,7 @@ export default function Article() {
             <Section title="4. A real mechanism, aimed at the wrong disease">
               <P>
                 The last pattern is the cruelest, because the mechanism is not merely real —
-                it&rsquo;s beautiful. A molecule with an elegant, broad mechanism gets carried from
+                it&rsquo;s beautiful. A molecule with a broad mechanism gets carried from
                 indication to indication, failing each big controlled trial, until it reaches the
                 one disease its mechanism was practically cut for.{" "}
                 <Link href="/insights/a-mechanism-in-search-of-a-disease" className={LINK}>Elamipretide</Link>{" "}
@@ -169,12 +169,7 @@ export default function Article() {
                 cardiolipin disease.
               </P>
               <P>
-                The inverse failure is worth naming too, because it looks identical from a
-                distance: a mechanism that is real but produces no benefit <Em>anywhere</Em>, sold
-                on the strength of the story alone — the{" "}
-                <Link href="/insights/the-first-word" className={LINK}>secretin-for-autism</Link>{" "}
-                episode, dismantled by trial after trial. The first case is a mechanism waiting for
-                the right disease; the second is a mechanism mistaken for a result.
+                For a second example, the <a href="https://pubmed.ncbi.nlm.nih.gov/22513913/" className={LINK}>Cochrane review of intravenous secretin</a> found no benefit for core autism symptoms in controlled trials. Secretin’s digestive effects led to a different clinical use.
               </P>
               <Callout label="A meal and a trial">
                 In Jordan’s 2008 trial, a CCK agonist failed to produce lasting weight loss. The signal that ends lunch had to hold up over months.

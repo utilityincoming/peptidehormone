@@ -290,8 +290,7 @@ export default function Article() {
                 <Link href="/insights/glp-3-bull-case" className={LINK}>
                   the GLP-3 bull case
                 </Link>
-                . When a page anywhere gives a single weight-loss percentage with no
-                label on it, the safe assumption is that it is the larger one.
+                . If the percentage comes without a label, leave it unclassified. Look in the methods for how investigators handled treatment discontinuation and missing weights.
               </P>
             </Section>
 
@@ -300,7 +299,7 @@ export default function Article() {
                 items={[
                   ["Two numbers, two questions", "What happened to everyone assigned the drug, and what the drug does if everyone stays on it."],
                   ["The smaller one is on the label", "The treatment-policy (or treatment-regimen) analysis is the published primary result and the regulator's reference."],
-                  ["The larger one is in the headline", "The efficacy (or trial-product) analysis is real, but it is a modelled hypothetical."],
+                  ["What the efficacy estimate assumes", "The efficacy (or trial-product) analysis is real, but it is a modelled hypothetical."],
                   ["The gap is two to three points", "Enough to reorder drugs if the two kinds are mixed."],
                   ["Check dose, week and placebo too", "Each can move a figure as much as the estimand does."],
                 ]}

@@ -99,7 +99,7 @@ export default function Article() {
                 keeps the peptide and forces it across the gut wall. The other gives up on
                 the peptide entirely and rebuilds its message out of a completely different
                 kind of molecule. Understanding why the second approach is the real
-                revolution is the whole story.
+                revolution is part of the story.
               </P>
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["semaglutide", "orforglipron"]} /></p>
             </Section>
@@ -133,18 +133,11 @@ export default function Article() {
 
             <Section title="Route two: stop being a peptide">
               <P>
-                The second route asks a stranger question. What if you didn&rsquo;t need the
-                peptide at all — only the <Em>effect</Em> of the peptide? A receptor is a
-                lock. The peptide is one key that opens it. But a lock doesn&rsquo;t know or
-                care what a key is made of; it only responds to the right shape turning in
-                it. So: build a different key.
+                The <Link href="/insights/permeation-enhancers" className={LINK}>absorption enhancer</Link> helps a peptide cross the stomach lining. The orforglipron trial asks a separate question. Does an oral small molecule activate the same receptor strongly enough to change body weight?
               </P>
               <SameLockTwoKeys />
               <P>
-                That is what orforglipron is — a <Em>non-peptide small molecule</Em> that
-                switches on the very same GLP-1 receptor, engineered from the ground up in a
-                chemical class the gut has no machinery to digest (a phase 2 obesity trial
-                reported substantial weight loss;{" "}
+                Orforglipron activates the GLP-1 receptor without a peptide chain. Investigators compared it with placebo in a phase 2 obesity trial ({" "}
                 <a href={REF.orforglipron} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Wharton et&nbsp;al., NEJM, 2023
                 </a>
@@ -219,7 +212,7 @@ export default function Article() {
                 That view has changed slowly — more than one
                 small-molecule GLP-1 candidate has stumbled on tolerability or been dropped,
                 a reminder that finding a pebble that turns the lock <Em>cleanly</Em> is
-                genuinely hard. But the existence proof is in. A small molecule can activate
+                hard. But the existence proof is in. A small molecule can activate
                 a receptor built for a peptide, which quietly reopens a huge shelf of
                 peptide-hormone targets — the{" "}
                 <Link href="/insights/the-triple-agonist" className={LINK}>incretins and beyond</Link>{" "}

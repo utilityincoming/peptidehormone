@@ -215,10 +215,7 @@ export default function Article() {
 
             <Section title="What phase 3 measured">
               <P>
-                Retatrutide is still <Em>investigational</Em>. The mid-stage result that
-                made the reputation has not been withdrawn: in phase 2, body-weight
-                reductions were among the largest then reported for the class, reaching
-                roughly a quarter of body weight by 48 weeks in the most-exposed group (
+                In the placebo-controlled phase 2 study, the mean change in weight at week 48 was −24.2% in the 12 mg group and −2.1% with placebo (
                 <a href={REF.reta} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Jastreboff et&nbsp;al., NEJM, 2023
                 </a>

@@ -74,7 +74,7 @@ const FAQS = [
   },
   {
     q: "How much weight loss does a drug need to show for FDA approval?",
-    a: "FDA's January 2025 draft guidance sets the bar at a difference of at least 5 percentage points in mean weight reduction against the comparison group, statistically significant, after at least one year. Modern drugs clear it several times over, which is why the argument has moved to other questions: what is lost, whether it stays off, and whether health outcomes improve.",
+    a: "In its January 2025 draft guidance on weight reduction, FDA describes a statistically significant difference of at least five percentage points in mean weight loss versus control after at least a year. That proposed efficacy benchmark is only one part of an approval decision.",
   },
   {
     q: "Does an obesity drug have to prove it prevents heart attacks to be approved?",
@@ -347,7 +347,7 @@ export default function Article() {
                 items={[
                   ["Approval attaches to a claim", "Each line on a label rests on its own trial with its own endpoint."],
                   ["Three grades of endpoint", "Clinical outcomes, validated surrogates, and surrogates only reasonably likely to predict benefit."],
-                  ["The weight bar is five points over a year", "Clearing it says nothing about the heart, the kidneys or what is lost."],
+                  ["A proposed weight benchmark", "The January 2025 FDA draft describes five percentage points versus control after at least a year. Cardiovascular outcomes require separate evidence."],
                   ["Safe and protective are different results", "Ruling out harm is not showing benefit."],
                   ["Accelerated approval is provisional", "It rests on a surrogate and a confirmatory trial still owed."],
                 ]}

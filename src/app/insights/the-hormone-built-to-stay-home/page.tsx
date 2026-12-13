@@ -87,17 +87,10 @@ export default function Article() {
                 at its business end, almost exactly like{" "}
                 <Link href="/hormones/pth" className={LINK}>parathyroid hormone</Link>. It shares
                 PTH&rsquo;s active N-terminus and signals through the very same receptor, the
-                PTH1 receptor. By the logic of most of endocrinology that should make it a second
-                calcium hormone. It isn&rsquo;t. In normal life PTHrP barely circulates and plays
-                almost no part in minute-to-minute blood calcium. It is a different kind of
-                molecule wearing a familiar key.
+                PTH1 receptor. In the growth plate, nearby cells receive the signal. In some cancers, enough PTHrP reaches the bloodstream to raise calcium levels.
               </P>
               <P>
-                What it is, instead, is a <Em>paracrine</Em> hormone — one built to act locally,
-                whispering to the cell next door rather than broadcasting through the blood. Its
-                real work is in <Em>development</Em>: in cartilage, in the breast, in the placenta,
-                in smooth muscle. The most beautiful of those jobs, and the one that shows what
-                PTHrP is really for, is the growth plate that lengthens a child&rsquo;s bones.
+                The local action is called <Em>paracrine</Em> signaling. In the growth plate, the distance between the cells producing PTHrP and the cells responding to it helps determine when cartilage matures.
               </P>
             </Section>
 

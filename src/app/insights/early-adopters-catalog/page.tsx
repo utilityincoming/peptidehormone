@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -12,9 +12,9 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("early-adopters-catalog")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Peptide Community Protocols and How They Shaped the Catalog");
+export const metadata: Metadata = insightMetadata(insight, "Reading Peptide Community Protocols Alongside Trials");
 
-// External primary source — the randomized-trial anchor behind the "vindication" claim.
+// Randomized comparison for tirzepatide.
 const REF = {
   surmount1: "https://doi.org/10.1056/NEJMoa2206038", // Jastreboff et al. 2022, NEJM — SURMOUNT-1 tirzepatide obesity RCT
 } as const;
@@ -48,110 +48,58 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The users were the R&D">
+            <Section title="What a catalog records">
               <P>
-                Every technology has a fringe that arrives early, tinkers hard, and turns
-                out — often enough — to have been pointed in the right direction. For
-                peptide hormones, that fringe was the performance and longevity
-                community: bodybuilders first, then the anti-aging and hormone-optimization
-                clinics that grew up alongside them. Decades before{" "}
-                <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> drugs became a
-                household word, these were the people already running{" "}
-                <Link href="/hormones/growth-hormone" className={LINK}>growth hormone</Link>,{" "}
-                <Link href="/hormones/igf-1" className={LINK}>IGF-1</Link>, the GH
-                secretagogues, and hormonal support protocols — reading the primary
-                literature, comparing notes, and iterating faster than any formal program
-                could.
-              </P>
-              <P>
-                It is easy to be dismissive about that history. The better read is the
-                generous one: an intensely motivated user base was functioning as the
-                field&rsquo;s informal, distributed R&amp;D. They surfaced compounds,
-                stacked them, and mapped rough dose-response by trial and error — and a
-                striking amount of what they gravitated toward is exactly what
-                well-funded biotech is now studying, formalizing, and improving.
+                A growth hormone secretagogue and an incretin often appear under the same heading in a peptide catalog. The heading tells you how the seller groups them. It leaves out who first proposed the use and what happened when someone tested it.
               </P>
             </Section>
 
-            <Section title="How demand wrote the catalog">
+            <Section title="What travels with a name">
               <P>
-                That early demand did something lasting: it shaped <Em>supply</Em>. The
-                menu of peptides you can browse today — across research-chemical synthesis
-                companies and compounding pharmacies alike — carries the fingerprints of
-                what that community asked for first.
+                Follow a name from a discussion thread into a catalog and then a trial registry. The molecule might stay the same while the formulation, population and question change.
               </P>
               <Bullets
                 items={[
-                  ["The growth axis, productized", "Sustained interest in the somatotropic axis pulled GH-releasing peptides and secretagogues — the ghrelin-mimetic GHRPs and the GHRH analogs — into catalogs long before mainstream medicine paid attention to them."],
-                  ["Compounding met the demand", "Compounding pharmacies and hormone-optimization clinics built entire menus around hormone replacement and peptide adjuncts, normalizing the idea that these molecules could be personalized rather than one-size-fits-all."],
-                  ["A vocabulary of stacks", "The community's habit of thinking in combinations — a base plus goal-specific additions — prefigured exactly the combination-therapy logic biotech now runs in trials."],
+                  ["In a discussion", "One person describes what changed after adding a compound."],
+                  ["In a catalog", "A listing gives the product a name and a stated quantity."],
+                  ["In a trial", "The protocol specifies who enters, what they receive and which outcome counts."],
                 ]}
               />
               <P>
-                In other words, the modern peptide catalog didn&rsquo;t appear top-down
-                from pharma. A big part of it grew bottom-up, from a user base that knew
-                what it wanted and created the market that made those molecules
-                available. The{" "}
-                <Link href="/families/growth-repair" className={LINK}>growth &amp; repair family</Link>{" "}
-                is, in many ways, that history written into the reference.
+                The <Link href="/families/growth-repair" className={LINK}>growth and repair catalog</Link> groups molecules by biology. It supplies no chronology of adoption.
               </P>
             </Section>
 
-            <Section title="Foundation first">
+            <Section title="What else changed?">
               <P>
-                Underneath all the compound-chasing, the community converged on a
-                principle that has aged remarkably well: <Em>get the foundation right
-                first</Em>. Before layering on goal-specific peptides, optimize the
-                hormonal base — thyroid, the sex-hormone axis (testosterone and broader
-                HRT), the GH/IGF-1 axis, and above all metabolic control:{" "}
-                <Link href="/hormones/insulin" className={LINK}>insulin</Link> sensitivity
-                and glucose regulation.
+                A stack is a combination. If the person describing it also changed their sleep, training or other medication, each change complicates the comparison.
               </P>
               <StackDiagram />
               <P>
-                The logic is genuinely good biology. Peptide signals{" "}
-                <Em>amplify a system</Em>; they work best when the system underneath them
-                is well-regulated. A GH secretagogue does more for someone whose sleep,
-                thyroid, and insulin sensitivity are dialed in than for someone whose
-                foundation is a mess. The community&rsquo;s instinct — that the safest,
-                highest-return move is to fix the base before reaching for the exotic —
-                is the same instinct good clinical medicine applies when it treats the
-                metabolic groundwork before the fine-tuning.
+                Suppose someone reports a change in glucose after adding a peptide while adjusting <Link href="/hormones/insulin" className={LINK}>insulin</Link>. Which change accounts for the reading? A list of ingredients leaves that question open.
               </P>
             </Section>
 
-            <Section title="The metabolic era proved the instinct">
+            <Section title="What a comparator adds">
               <P>
-                Here is the satisfying part. The single biggest medical story of the
-                decade — the{" "}
-                <Link href="/families/incretins-metabolic" className={LINK}>incretin drugs</Link>,{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link> and{" "}
-                <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link> —
-                is, at its core, a rigorous, randomized-trial vindication of{" "}
-                <Em>metabolic control as the foundation</Em> (
+                One of the <Link href="/families/incretins-metabolic" className={LINK}>incretin trials</Link> compared <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link> with placebo over 72 weeks (
                 <a href={REF.surmount1} target="_blank" rel="noopener noreferrer" className={LINK}>
                   SURMOUNT-1; Jastreboff et&nbsp;al., NEJM, 2022
                 </a>
-                ). Get glucose and insulin
-                signaling working right, and a cascade of health benefits follows. That
-                was the community&rsquo;s bet all along; the difference now is that it has
-                outcome data behind it.
+                ). Both groups received lifestyle counseling. The design lets you compare changes in weight under the same background intervention.
               </P>
               <P>
-                And the frontier keeps rhyming with the old wisdom. The push to pair GLP-1
+                A different question arises when investigators combine GLP-1
                 drugs with{" "}
                 <Link href="/hormones/myostatin" className={LINK}>myostatin</Link>{" "}
                 inhibition to{" "}
                 <Link href="/insights/glp-1-muscle-preservation" className={LINK}>preserve
                 muscle through weight loss</Link>{" "}
-                is the foundation-first, think-in-stacks mindset — a base therapy plus a
-                complementary signal — arriving in phase-2 trials. The community was
-                stacking for body composition years ago; biotech is now doing it with a
-                control arm.
+                in a trial. What does the antibody add to the background drug alone?
               </P>
             </Section>
 
-            <Section title="From anecdote to evidence — and that's the win">
+            <Section title="What would count as a result?">
               <P>
                 A forum post records what one person noticed. To test the same observation in a trial, researchers first have to decide what to measure and when.
               </P>
@@ -166,7 +114,7 @@ export default function Article() {
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/insights/insulin-to-the-peptide-boom" label="From insulin to the peptide boom (the century-long arc)" />
-                <CrossLink href="/insights/glp-1-muscle-preservation" label="Muscle loss on GLP-1: foundation + stack, in trials" />
+                <CrossLink href="/insights/glp-1-muscle-preservation" label="Muscle loss on GLP-1 in combination trials" />
                 <CrossLink href="/families/growth-repair" label="The growth & repair family" />
                 <CrossLink href="/insights/what-you-can-actually-get" label="Cataloged vs. reachable — what you can source" />
                 <CrossLink href="/catalog" label="See the evidence-graded catalog" />
@@ -181,13 +129,13 @@ export default function Article() {
   );
 }
 
-/* ── Foundation-first stack: base regulated → signals layered on top ── */
+/* ── Exposure, measurement and comparison ── */
 function StackDiagram() {
   // Ordered top → bottom; the base (last) is the highlighted foundation.
   const layers: { label: string; sub: string; color: string; highlight?: boolean }[] = [
-    { label: "Goal-specific peptides", sub: "GH secretagogues · repair signals · incretins", color: "var(--accent-blue)" },
-    { label: "Metabolic control", sub: "insulin sensitivity · glucose regulation", color: "var(--accent-teal)" },
-    { label: "Hormonal foundation", sub: "thyroid · testosterone / HRT · GH–IGF-1 axis", color: "var(--accent-amber)", highlight: true },
+    { label: "Comparison", sub: "What changed in the control arm?", color: "var(--accent-blue)" },
+    { label: "Measurement", sub: "Which outcome and when?", color: "var(--accent-teal)" },
+    { label: "Exposure", sub: "What else changed at the same time?", color: "var(--accent-amber)", highlight: true },
   ];
   const W = 520, layerH = 66, gap = 12, x = 92, w = 360, padTop = 14;
   const H = layers.length * layerH + (layers.length - 1) * gap + padTop * 2;
@@ -195,13 +143,13 @@ function StackDiagram() {
 
   return (
     <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="The foundation-first stack: a regulated hormonal and metabolic base, with goal-specific peptides layered on top">
+      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Three questions about exposure, measurement and comparison">
         {/* build-order arrow: base upward */}
         <g>
           <line x1={46} y1={yAt(layers.length - 1) + layerH - 6} x2={46} y2={yAt(0) + 10} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
           <path d={`M ${46 - 5} ${yAt(0) + 12} L ${46} ${yAt(0) + 3} L ${46 + 5} ${yAt(0) + 12}`} fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
           <text x={46} y={yAt(layers.length - 1) + layerH + 8} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-            build up
+            read up
           </text>
         </g>
         {layers.map((n, i) => (
@@ -227,8 +175,7 @@ function StackDiagram() {
         ))}
       </EssayDiagram>
       <figcaption className="figure-caption">
-        The community&rsquo;s rule of thumb, now the mainstream instinct: get the base
-        regulated, and everything layered above it works better — and safer.
+        Record the exposure, outcome and comparison separately. A report of one person’s experience often stops after the first two.
       </figcaption>
     </figure>
   );

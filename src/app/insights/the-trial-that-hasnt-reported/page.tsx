@@ -16,7 +16,7 @@ export const metadata: Metadata = insightMetadata(insight, "BPC-157 Human Eviden
 
 // External primary sources — named inline so each evidence grade stays checkable.
 const REF = {
-  // The three published human reports, all from one Florida private clinic.
+  // Three reports with separate enrollment counts.
   knee: "https://pubmed.ncbi.nlm.nih.gov/34324435/",
   cystitis: "https://pubmed.ncbi.nlm.nih.gov/39325560/",
   infusion: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
@@ -43,7 +43,7 @@ const FAQS = [
   },
   {
     q: "What human evidence for BPC-157 actually exists?",
-    a: "Three small reports, all from the same private clinic in Florida and all without a control group: a 2021 retrospective chart review of 16 patients given intra-articular injections for knee pain (phone survey; 14 of 16 reported relief); a 2024 open-label pilot of 12 women given 10 mg intravesically for interstitial cystitis (all 12 scored the maximum on a global response questionnaire); and a 2025 safety pilot in which 2 adults received 10 mg then 20 mg intravenously on consecutive days with no change in routine labs. Together that is 30 people, none randomized, none blinded, none compared with placebo.",
+    a: "The knee series counted 16 patients, the bladder pilot 12 women and the infusion report two adults. The three reports lack placebo controls. Adding their samples gives 30 enrollments. The reports do not establish whether any participants overlapped.",
   },
   {
     q: "What did the FDA advisory committee decide in July 2026?",
@@ -108,9 +108,8 @@ export default function Article() {
               </P>
               <Callout label="The short version">
                 As of October 2026 there is still no published, controlled human trial of
-                BPC-157. What exists in people is three uncontrolled reports from one
-                clinic, totalling thirty participants. The first trial that could actually
-                answer the question began enrolling in February 2026 and is not expected
+                BPC-157 in the records reviewed here. The three reports below count 30 enrollments. The registered hamstring study
+                began enrolling in February 2026 and is not expected
                 to finish its primary endpoint before February 2027. &ldquo;Last
                 month&rdquo; brought a registry update, a vote, and a review. It did not
                 bring data.
@@ -126,10 +125,7 @@ export default function Article() {
 
             <Section title="The whole human record, in one table">
               <P>
-                Thirty-three years after the peptide was first described, this is every
-                published report of BPC-157 given to people. All three come from the same
-                private clinic in Florida, all three appeared in the same journal, and
-                none has a control arm. <Grade g="clinical" />
+                Count the samples separately. The reports cover different conditions, routes and follow-up periods. None has a control arm. <Grade g="clinical" />
               </P>
               <HumanRecordFigure />
               <Bullets
@@ -165,7 +161,7 @@ export default function Article() {
 
             <Section title="The trial that could answer the question">
               <P>
-                The genuinely new thing in 2026 is not a result but a design. In February
+                In February
                 2026 Hudson Biotech opened enrolment for a Phase 2 trial in acute, MRI-confirmed
                 grade II hamstring strain (
                 <a href={REF.hamstring} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -298,10 +294,7 @@ export default function Article() {
                 ]}
               />
               <Callout label="A plausible mechanism, no reported trial">
-                The preclinical story is real and the first adequate trial is finally
-                running. That is a better position than BPC-157 has ever been in. It is
-                also the position of a molecule whose human evidence currently consists of
-                thirty people and no placebo, and whose sport status is a blanket S0 ban (
+                The three reports leave the placebo comparison open. For athletes, BPC-157 falls under S0 (
                 <a href={REF.wada} target="_blank" rel="noopener noreferrer" className={LINK}>
                   WADA
                 </a>
@@ -435,10 +428,10 @@ function HumanRecordFigure() {
         viewBox={`0 0 560 ${y0 + Math.max(rows(16, 8) * step + 24 + rows(12, 8) * step + 24 + step, trialH * 2 + 40) + 30}`}
         className="mx-auto w-full max-w-lg"
         role="img"
-        aria-label="Thirty squares on the left represent every person in the three published BPC-157 reports: sixteen knee-pain patients, twelve interstitial-cystitis patients, and two infusion volunteers, none with a placebo comparator. On the right, 120 squares represent the recruiting hamstring-strain trial, sixty on BPC-157 and sixty on placebo, blinded, with results not expected before 2027."
+        aria-label="Thirty squares on the left count enrollments in the three published BPC-157 reports: sixteen knee-pain patients, twelve interstitial-cystitis patients, and two infusion volunteers, none with a placebo comparator. On the right, 120 squares represent the recruiting hamstring-strain trial, sixty on BPC-157 and sixty on placebo, blinded, with results not expected before 2027."
       >
         <text x={col1} y={22} fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Published, 2021–2025</text>
-        <text x={col1} y={36} fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">30 people · one clinic · no control arm</text>
+        <text x={col1} y={36} fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">30 enrollments · no control arm</text>
 
         {/* knee 16 */}
         {grid(16, 8, col1, y0, "color-mix(in srgb, var(--accent-blue) 18%, transparent)", "var(--accent-blue)")}
@@ -451,7 +444,7 @@ function HumanRecordFigure() {
         <text x={col1 + 8 * step + 6} y={y0 + rows(16, 8) * step + 12 + rows(12, 8) * step + 22} fill="var(--color-ink)" fillOpacity="0.6" fontSize="10" fontFamily="var(--font-mono, monospace)">infusion · 2</text>
 
         <text x={col2} y={22} fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Recruiting, NCT07437547</text>
-        <text x={col2} y={36} fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">120 people · randomized · blinded · 2027</text>
+        <text x={col2} y={36} fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">120 planned · randomized · blinded · 2027</text>
         {/* active 60 */}
         {grid(60, 10, col2, y0, "color-mix(in srgb, var(--accent-rose) 18%, transparent)", "var(--accent-rose)")}
         <text x={col2 + 10 * step + 6} y={y0 + 10} fill="var(--color-ink)" fillOpacity="0.6" fontSize="10" fontFamily="var(--font-mono, monospace)">BPC-157 · 60</text>
@@ -460,9 +453,7 @@ function HumanRecordFigure() {
         <text x={col2 + 10 * step + 6} y={y0 + trialH + 22} fill="var(--color-ink)" fillOpacity="0.6" fontSize="10" fontFamily="var(--font-mono, monospace)">placebo · 60</text>
       </EssayDiagram>
       <figcaption className="mt-3 text-center text-xs leading-5 text-ink/50">
-        One square per participant. Left: every person in the published human record.
-        Right: the first controlled trial, which has enrolled no one whose outcome has
-        been reported.
+        Each square on the left represents one enrollment across three reports. The right shows planned enrollment in the hamstring trial.
       </figcaption>
     </figure>
   );

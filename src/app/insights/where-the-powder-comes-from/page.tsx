@@ -136,7 +136,7 @@ export default function Article() {
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-                <CrossLink href="/insights/early-adopters-catalog" label="The community found it first" />
+                <CrossLink href="/insights/early-adopters-catalog" label="From a forum post to a trial" />
                 <CrossLink href="/families/incretins-metabolic" label="The incretins & metabolic family" />
                 <CrossLink href="/hormones/semaglutide" label="Semaglutide — the volume driver" />
                 <CrossLink href="/insights/insulin-to-the-peptide-boom" label="From insulin to the peptide boom" />

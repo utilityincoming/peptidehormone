@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Why didn't giving BNP as a drug (nesiritide) work well?",
-    a: "Recombinant BNP (nesiritide) seemed obvious for acute heart failure, but the native peptide is cleared within minutes, and in decompensated heart failure the natriuretic system is already elevated and partly resistant. In a large trial the drug did not meaningfully improve outcomes. Supplying a short-lived hormone against a system that is already saturated turned out to be a losing strategy, which is why the field pivoted to protecting the body's own peptides instead.",
+    a: "ASCEND-HF compared nesiritide with placebo in acute heart failure. The 30-day rate of death or readmission for heart failure was 9.4% versus 10.1%. The difference was not statistically significant. Hypotension occurred more often with nesiritide.",
   },
   {
     q: "Why is a natriuretic peptide used to treat dwarfism?",
@@ -116,7 +116,7 @@ export default function Article() {
                 relieves the stretch that started it. The loop closes on itself. (The
                 cGMP detail is worth a beat: most hormones in this catalog work through
                 cAMP and a G-protein-coupled receptor, but the natriuretic receptors are
-                themselves enzymes, guanylyl cyclases, a genuinely different signaling
+                themselves enzymes, guanylyl cyclases, a different signaling
                 family.)
               </P>
               <P>
@@ -146,7 +146,7 @@ export default function Article() {
                 on a lab report that reads out, quite literally, how stretched the heart
                 is.
               </P>
-              <Callout label="The elegant part">
+              <Callout label="How the receptor signals">
                 The same property that makes BNP a hormone makes it a test. Its whole
                 job is to encode ventricular wall stress, so its concentration is that
                 stress, measured off a vein. The heart files a report on its own
@@ -156,25 +156,15 @@ export default function Article() {
 
             <Section title="Why you cannot just add more">
               <P>
-                Here is the twist that shapes the whole drug story. In heart failure,
-                the natriuretic system is not absent, it is <Em>overwhelmed.</Em> BNP
-                levels are high precisely because the heart is straining, yet fluid
-                still accumulates: the system is elevated and partly resistant, shouting
-                into a room that has stopped listening. So the obvious move, give more
-                of the peptide, runs into two walls at once. The native peptide is
-                cleared from the blood within minutes, and the target system is already
+                In heart failure, a high BNP concentration often accompanies fluid retention. What happens if the patient receives additional BNP?
                 saturated.
               </P>
               <P>
-                The obvious move was tried. Nesiritide, a recombinant form of human BNP,
-                was given for acute decompensated heart failure on exactly this logic.
-                In a large, careful trial it did not meaningfully improve the outcomes
-                that matter (
+                In ASCEND-HF, 9.4% of patients given recombinant BNP (nesiritide) died or returned to hospital for heart failure within 30 days, compared with 10.1% on placebo. The difference did not reach statistical significance (
                 <a href={REF.ascend} target="_blank" rel="noopener noreferrer" className={LINK}>
                   O&rsquo;Connor et&nbsp;al., NEJM, 2011
                 </a>
-                ). Supplying a short-lived hormone against a resistant system is a
-                losing hand. The peptide was right; delivering more of it was not the way.
+                ). Hypotension occurred more often with nesiritide.
               </P>
             </Section>
 

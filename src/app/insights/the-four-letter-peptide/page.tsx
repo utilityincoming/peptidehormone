@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Is epitalon proven to extend lifespan?",
-    a: "No. In female SHR mice, maximum lifespan rose 12.3% while mean lifespan and overall spontaneous tumor incidence were unchanged. The group reported fewer cases of leukemia. An observational human cohort reported lower mortality in older people given pineal and thymus peptide preparations. None of this amounts to a randomized, independently replicated human trial. Epitalon has no regulatory approval for any indication.",
+    a: "No. In female SHR mice, maximum lifespan rose 12.3% while mean lifespan and overall spontaneous tumor incidence were unchanged. The group reported fewer cases of leukemia. A study with stratified randomization reported lower mortality in older people given pineal and thymus peptide preparations. Those preparations differ from synthetic Epitalon. Epitalon has no regulatory approval for any indication.",
   },
 ];
 
@@ -263,17 +263,11 @@ export default function Article() {
                 lifespan effect seriously. Epitalon has not passed through anything like it.
               </P>
               <P>
-                The human claim most often quoted comes from an observational follow-up of
-                older people in St Petersburg given courses of thymus and pineal peptide
-                preparations, reported to show lower mortality over several years than
-                comparison patients (
+                The investigators compared mortality in older adults who received pineal or thymic preparations with mortality in controls (
                 <a href={REF.human} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Khavinson &amp; Morozov, Neuro Endocrinol Lett, 2003
                 </a>
-                ). It is the kind of evidence that generates hypotheses and cannot confirm
-                them: non-randomized, small, assessed by the developers, using extracts rather
-                than epitalon, and open to every confounder that separates patients who receive
-                an extra treatment from those who don&rsquo;t.
+                ). The <a href="https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf" className={LINK}>full report</a> describes stratified randomization and placebo controls. The researchers tested gland extracts, so the mortality figures leave the effect of synthetic Epitalon unresolved.
               </P>
             </Section>
 
@@ -320,7 +314,7 @@ export default function Article() {
                   ["Too short for a classical receptor", "No established target. The developers propose direct DNA/chromatin binding; it remains a modeling-and-in-vitro hypothesis from one network."],
                   ["Telomerase: one lab, cultured cells", "2003–2004 fibroblast reports of telomerase induction and extended division, never robustly replicated — and telomerase reactivation is also how most cancers become immortal."],
                   ["Melatonin: the most coherent claim", "Small studies reported a restored nocturnal melatonin rhythm in old people and monkeys, mostly with the extract, without independent placebo-controlled trials."],
-                  ["Lifespan and status", "Strain-specific mouse effects and an observational human cohort from the developers. No approval anywhere; sold as a research chemical."],
+                  ["Lifespan and status", "The mouse study tested Epitalon. The clinical report concerns gland extracts."],
                 ]}
               />
             </Section>
@@ -330,7 +324,7 @@ export default function Article() {
 
             <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
               <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
-              The mice started at three months. Leukemia incidence fell, while overall spontaneous tumor incidence was unchanged.
+              The mice started at three months. Leukemia fell while overall spontaneous tumor incidence was unchanged. The human extract study describes stratified randomization.
             </p>
 
             <AlsoOn essay="the-four-letter-peptide" />

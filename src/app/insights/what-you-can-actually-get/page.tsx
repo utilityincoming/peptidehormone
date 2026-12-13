@@ -92,11 +92,7 @@ export default function Article() {
               </P>
               <ReachableFunnel />
               <P>
-                Nothing about that narrowing is a knock on the molecules that don&rsquo;t
-                make it through. A compound can be brilliant on paper and simply not be
-                synthesized at scale yet — that&rsquo;s the frontier working exactly as it
-                should. The point is that the last tier is <Em>information</Em>, and it&rsquo;s
-                information no spec sheet carries.
+                A missing listing has several possible explanations. The public record here describes status on the review date. It gives you no measurement of factory capacity or production volume.
               </P>
             </Section>
 
@@ -202,7 +198,7 @@ export default function Article() {
               <P>
                 The obvious objection: the moment a reference tells you where to buy, hasn&rsquo;t
                 it stopped being a reference? It has, which is why this one does not. Status can be
-                published as an honest data field without naming a seller. Three rules hold the
+                published as a dated observation without naming a seller. Three rules hold the
                 line:
               </P>
               <Bullets
@@ -268,7 +264,7 @@ export default function Article() {
                 <CrossLink href="/insights/the-trial-that-hasnt-reported" label="The trial that hasn&rsquo;t reported — BPC-157&rsquo;s human record" />
                 <CrossLink href="/insights/the-complexity-ladder" label="Where trust starts to mean something" />
                 <CrossLink href="/insights/where-the-powder-comes-from" label="Where the powder comes from" />
-                <CrossLink href="/insights/early-adopters-catalog" label="The community found it first" />
+                <CrossLink href="/insights/early-adopters-catalog" label="From a forum post to a trial" />
                 <CrossLink href="/insights/the-door-swings-both-ways" label="The door swings both ways — the 2026 availability shift" />
                 <CrossLink href="/methodology" label="Methodology & standards" />
                 <CrossLink href="/insights/the-clock-under-the-list" label="The clock under the list — reading seller-list timing claims" />

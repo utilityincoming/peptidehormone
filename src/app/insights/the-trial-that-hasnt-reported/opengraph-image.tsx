@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getInsight } from "@/lib/insights";
 
-export const alt = "The trial that hasn't reported — BPC-157's entire human record is thirty people and no placebo; the first controlled trial reads out in 2027";
+export const alt = "The trial that hasn't reported — BPC-HAMSTR aims to enroll 120 people with hamstring injuries. The registry gives the target before the first result arrives.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -12,7 +12,7 @@ export default async function Image() {
     ogImage({
       eyebrow: "Insight · evidence",
       title: insight.title,
-      subtitle: "BPC-157 in people: three uncontrolled pilots, one recruiting trial, one advisory vote — and no result yet.",
+      subtitle: insight.summary,
       accent: "#885768",
     }),
     { ...size, fonts: await ogFonts() },
