@@ -6,6 +6,7 @@ import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
   const targets = comparedReceptors([hormone.receptorActions]);
   return (
+    <>
     <section className="profile-actions" aria-labelledby="receptor-actions">
       <h2 id="receptor-actions" className="matrix-heading">Direct receptor actions</h2>
       {targets.length ? (
@@ -32,8 +33,9 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
             : "The catalog has no documented direct receptor action for this peptide."}</p>
         </div>
       )}
+    </section>
       <AskResearch source="profile" topic={hormone.name}
         question={`Which effects of ${hormone.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
-    </section>
+    </>
   );
 }
