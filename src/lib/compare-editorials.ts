@@ -69,40 +69,40 @@ export const SEMA_TIRZ_COMPARISON = {
 
 export function comparisonEditorial(a: string, b: string) {
   if ((a === "bpc-157" && b === "tb-500") || (a === "tb-500" && b === "bpc-157")) {
-    return BPC_TB_COMPARISON;
+    return { ...BPC_TB_COMPARISON, sources: BPC_TB_SOURCES };
   }
   if (
     (a === "semaglutide" && b === "tirzepatide") ||
     (a === "tirzepatide" && b === "semaglutide")
   ) {
-    return SEMA_TIRZ_COMPARISON;
+    return { ...SEMA_TIRZ_COMPARISON, sources: SEMA_TIRZ_SOURCES };
   }
   return undefined;
 }
 
 // External primary sources for the semaglutide/tirzepatide GI comparison.
 export const SEMA_TIRZ_SOURCES = {
-  surmount5: { title: "Aronne et al. Tirzepatide as Compared with Semaglutide for the Treatment of Obesity (SURMOUNT-5). N Engl J Med, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/40353578/" },
-  semaGe: { title: "Hjerpsted et al. Semaglutide improves postprandial glucose and lipid metabolism, and delays first-hour gastric emptying. Diabetes Obes Metab, 2018.", url: "https://pubmed.ncbi.nlm.nih.gov/28941314/" },
-  oralSemaGe: { title: "Dahl et al. Oral semaglutide improves postprandial glucose and lipid metabolism, and delays gastric emptying, in subjects with type 2 diabetes. Diabetes Obes Metab, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33710717/" },
-  tirzGe: { title: "Urva et al. The dual GIP and GLP-1 receptor agonist tirzepatide transiently delays gastric emptying similarly to selective GLP-1 receptor agonists. Diabetes Obes Metab, 2020.", url: "https://pubmed.ncbi.nlm.nih.gov/32519795/" },
-  liraTachy: { title: "Halawi et al. Effects of liraglutide on weight, satiation, and gastric functions in obesity. Lancet Gastroenterol Hepatol, 2017.", url: "https://pubmed.ncbi.nlm.nih.gov/28958851/" },
-  clinical: { title: "Jalleh et al. Clinical Consequences of Delayed Gastric Emptying With GLP-1 Receptor Agonists and Tirzepatide. J Clin Endocrinol Metab, 2024.", url: "https://pubmed.ncbi.nlm.nih.gov/39418085/" },
-  giNausea: { title: "Borner et al. GIP Receptor Agonism Attenuates GLP-1 Receptor Agonist-Induced Nausea and Emesis in Preclinical Models. Diabetes, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/34380697/" },
-  reta2: { title: "Jastreboff et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med, 2023.", url: "https://pubmed.ncbi.nlm.nih.gov/37366315/" },
-  reta3: { title: "Jastreboff et al. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity (TRIUMPH-1). N Engl J Med, 2026.", url: "https://pubmed.ncbi.nlm.nih.gov/42814954/" },
+  surmount5: { type: "ScholarlyArticle", title: "Aronne et al. Tirzepatide as Compared with Semaglutide for the Treatment of Obesity (SURMOUNT-5). N Engl J Med, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/40353578/" },
+  semaGe: { type: "ScholarlyArticle", title: "Hjerpsted et al. Semaglutide improves postprandial glucose and lipid metabolism, and delays first-hour gastric emptying. Diabetes Obes Metab, 2018.", url: "https://pubmed.ncbi.nlm.nih.gov/28941314/" },
+  oralSemaGe: { type: "ScholarlyArticle", title: "Dahl et al. Oral semaglutide improves postprandial glucose and lipid metabolism, and delays gastric emptying, in subjects with type 2 diabetes. Diabetes Obes Metab, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33710717/" },
+  tirzGe: { type: "ScholarlyArticle", title: "Urva et al. The dual GIP and GLP-1 receptor agonist tirzepatide transiently delays gastric emptying similarly to selective GLP-1 receptor agonists. Diabetes Obes Metab, 2020.", url: "https://pubmed.ncbi.nlm.nih.gov/32519795/" },
+  liraTachy: { type: "ScholarlyArticle", title: "Halawi et al. Effects of liraglutide on weight, satiation, and gastric functions in obesity. Lancet Gastroenterol Hepatol, 2017.", url: "https://pubmed.ncbi.nlm.nih.gov/28958851/" },
+  clinical: { type: "ScholarlyArticle", title: "Jalleh et al. Clinical Consequences of Delayed Gastric Emptying With GLP-1 Receptor Agonists and Tirzepatide. J Clin Endocrinol Metab, 2024.", url: "https://pubmed.ncbi.nlm.nih.gov/39418085/" },
+  giNausea: { type: "ScholarlyArticle", title: "Borner et al. GIP Receptor Agonism Attenuates GLP-1 Receptor Agonist-Induced Nausea and Emesis in Preclinical Models. Diabetes, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/34380697/" },
+  reta2: { type: "ScholarlyArticle", title: "Jastreboff et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med, 2023.", url: "https://pubmed.ncbi.nlm.nih.gov/37366315/" },
+  reta3: { type: "ScholarlyArticle", title: "Jastreboff et al. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity (TRIUMPH-1). N Engl J Med, 2026.", url: "https://pubmed.ncbi.nlm.nih.gov/42814954/" },
 } as const;
 
 export const BPC_TB_SOURCES = {
-  review: { title: "Vasireddi et al. Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review (2025; search through June 3, 2024).", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313605/" },
-  rat: { title: "Biçer et al. Effects of BPC-157 and TB-500 on Achilles tendon healing in rats: A histopathological and biomechanical study (2026).", url: "https://www.jointdrs.org/full-text/1851" },
-  hamstring: { title: "ClinicalTrials.gov. NCT07437547: BPC 157 for Acute Hamstring Muscle Strain Repair (registry record; no results posted when checked).", url: "https://clinicaltrials.gov/study/NCT07437547" },
-  shoulder: { title: "ClinicalTrials.gov. NCT07803250: Impact of BPC-157 on Recovery Following Rotator Cuff Repair Surgery (registry record; no results posted when checked).", url: "https://clinicaltrials.gov/study/NCT07803250" },
-  tbRegistry: { title: "ClinicalTrials.gov API. NCT07487363: TB-500 cardiovascular study registration, updated November 12, 2026. No results posted as of December 13, 2026.", url: "https://clinicaltrials.gov/api/v2/studies/NCT07487363" },
-  knee: { title: "Lee & Padgett. Intra-Articular Injection of BPC 157 for Multiple Types of Knee Pain (2021).", url: "https://pubmed.ncbi.nlm.nih.gov/34324435/" },
-  pilot: { title: "Lee & Burgess. Safety of Intravenous Infusion of BPC157 in Humans: A Pilot Study (2025).", url: "https://pubmed.ncbi.nlm.nih.gov/40131143/" },
-  fdaBpc: { title: "FDA. BPC-157-related bulk drug substances: briefing document for the July 2026 Pharmacy Compounding Advisory Committee.", url: "https://www.fda.gov/media/193343/download" },
-  fdaTb: { title: "FDA. TB-500-related bulk drug substances: briefing document for the July 2026 Pharmacy Compounding Advisory Committee.", url: "https://www.fda.gov/media/193349/download" },
-  fdaSafety: { title: "FDA. Certain bulk drug substances for use in compounding that may present significant safety risks.", url: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks" },
-  wada: { title: "WADA. 2026 Prohibited List, sections S0 and S2.3.", url: "https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf" },
+  review: { type: "ScholarlyArticle", title: "Vasireddi et al. Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review (2025; search through June 3, 2024).", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313605/" },
+  rat: { type: "ScholarlyArticle", title: "Biçer et al. Effects of BPC-157 and TB-500 on Achilles tendon healing in rats: A histopathological and biomechanical study (2026).", url: "https://www.jointdrs.org/full-text/1851" },
+  hamstring: { type: "WebPage", trialId: "NCT07437547", title: "ClinicalTrials.gov. NCT07437547: BPC 157 for Acute Hamstring Muscle Strain Repair (registry record; no results posted when checked).", url: "https://clinicaltrials.gov/study/NCT07437547" },
+  shoulder: { type: "WebPage", trialId: "NCT07803250", title: "ClinicalTrials.gov. NCT07803250: Impact of BPC-157 on Recovery Following Rotator Cuff Repair Surgery (registry record; no results posted when checked).", url: "https://clinicaltrials.gov/study/NCT07803250" },
+  tbRegistry: { type: "DigitalDocument", trialId: "NCT07487363", title: "ClinicalTrials.gov API. NCT07487363: TB-500 cardiovascular study registration, updated November 12, 2026. No results posted as of December 13, 2026.", url: "https://clinicaltrials.gov/api/v2/studies/NCT07487363" },
+  knee: { type: "ScholarlyArticle", title: "Lee & Padgett. Intra-Articular Injection of BPC 157 for Multiple Types of Knee Pain (2021).", url: "https://pubmed.ncbi.nlm.nih.gov/34324435/" },
+  pilot: { type: "ScholarlyArticle", title: "Lee & Burgess. Safety of Intravenous Infusion of BPC157 in Humans: A Pilot Study (2025).", url: "https://pubmed.ncbi.nlm.nih.gov/40131143/" },
+  fdaBpc: { type: "Report", title: "FDA. BPC-157-related bulk drug substances: briefing document for the July 2026 Pharmacy Compounding Advisory Committee.", url: "https://www.fda.gov/media/193343/download" },
+  fdaTb: { type: "Report", title: "FDA. TB-500-related bulk drug substances: briefing document for the July 2026 Pharmacy Compounding Advisory Committee.", url: "https://www.fda.gov/media/193349/download" },
+  fdaSafety: { type: "WebPage", title: "FDA. Certain bulk drug substances for use in compounding that may present significant safety risks.", url: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks" },
+  wada: { type: "DigitalDocument", title: "WADA. 2026 Prohibited List, sections S0 and S2.3.", url: "https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf" },
 } as const;

@@ -11,6 +11,7 @@ import { hormoneFaq } from "@/lib/hormones";
 import type { Family } from "@/lib/families";
 import type { Insight } from "@/lib/insights";
 import { regulatoryFor } from "./regulatory";
+import { comparisonEditorial } from "./compare-editorials";
 import { comparisonTrials } from "./comparison-trials";
 import { comparisonFacts } from "./compare";
 import { referencesFor } from "@/lib/references";
@@ -432,13 +433,30 @@ export function compareLd(
 ): Node {
   const url = `${SITE_URL}/compare/${pair}`;
   const citations = new Map<string, Node>();
+  const editorial = comparisonEditorial(a.slug, b.slug);
+  if (editorial) {
+    for (const source of Object.values(editorial.sources)) {
+      const citation: Node = { "@type": source.type, name: source.title, url: source.url };
+      if ("trialId" in source) citation.about = { "@type": "MedicalTrial", identifier: source.trialId };
+      citations.set(source.url, citation);
+    }
+  }
   for (const trial of comparisonTrials(pair)?.trials ?? []) {
-    citations.set(trial.url, { "@type": "ScholarlyArticle", name: `${trial.name} · ${trial.publication}`, url: trial.url });
+    citations.set(trial.url, { "@type": trial.sourceType, name: `${trial.name} · ${trial.publication}`, url: trial.url });
+    if (trial.registration) {
+      const { id, url } = trial.registration;
+      citations.set(url, {
+        "@type": "WebPage", name: `${trial.name} · ClinicalTrials.gov`, url,
+        about: { "@type": "MedicalTrial", identifier: id },
+      });
+    }
   }
   for (const h of [a, b]) {
     for (const r of referencesFor(h.slug)) {
       const link = `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`;
-      citations.set(link, { "@type": "ScholarlyArticle", headline: r.title, datePublished: r.year, url: link });
+      citations.set(link, {
+        ...citations.get(link), "@type": "ScholarlyArticle", headline: r.title, datePublished: r.year, url: link,
+      });
     }
     const records = comparisonFacts(h).flatMap(fact => fact.sources);
     for (const record of [...records, ...(h.pkSources ?? [])]) {

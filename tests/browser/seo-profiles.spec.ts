@@ -25,7 +25,7 @@ test("the existing comparison cites the clinical trial", async ({ page }) => {
   await expect(page.locator('main a[href*="18057338"]').first()).toBeVisible();
 });
 
-for (const [slug, reports, context] of [
+for (const [slug, reports, context, registration] of [
   ["liraglutide-vs-semaglutide", [
     ["STEP 8", "35015037", /68.*15\.8% with semaglutide and 6\.4% with liraglutide/],
   ], "without diabetes"],
@@ -36,6 +36,13 @@ for (const [slug, reports, context] of [
     ["LEAD-6", "19515413", /twice-daily immediate-release.*1\.12 percentage points with liraglutide and 0\.79 with exenatide/],
     ["DURATION-6", "23141817", /weekly extended-release.*1\.48 percentage points with liraglutide and 1\.28 with exenatide/],
   ], "did not establish noninferiority"],
+  ["cagrilintide-vs-semaglutide", [
+    ["REDEFINE 1", "40544433", /cagrilintide alone.*semaglutide alone.*week 68.*20\.4% with CagriSema and 3\.0% with placebo/],
+  ], "primary endpoints compared the combination with placebo", "NCT05567796"],
+  ["eloralintide-vs-tirzepatide", [
+    ["EloraTZP phase 2b", "https://investor.lilly.com/news-releases/news-release-details/lillys-eloratzp-combination-eloralintide-and-tirzepatide",
+      /EloraTZP versus placebo at 48 weeks.*23\.3% with eloralintide 9 mg plus tirzepatide 15 mg.*11\.1% with eloralintide 9 mg alone.*14\.8% with tirzepatide 15 mg alone/],
+  ], "Eli Lilly sponsor disclosure", "NCT06603571"],
 ] as const) {
   test(`${slug} links each result to the matching trial and structured citation`, async ({ page }) => {
     const path = "/compare/" + slug;
@@ -47,13 +54,45 @@ for (const [slug, reports, context] of [
     const graph = (await page.locator('script[type="application/ld+json"]').allTextContents())
       .flatMap(text => JSON.parse(text)["@graph"] ?? []);
     const citations = graph.find(node => node["@type"] === "MedicalWebPage").citation;
-    for (const [name, pmid, result] of reports) {
-      const url = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+    if (registration) {
+      const url = `https://clinicaltrials.gov/study/${registration}`;
+      await expect(section.locator(`a[href="${url}"]`)).toHaveText(`Trial registration · ${registration}`);
+      expect(citations).toContainEqual(expect.objectContaining({
+        url, about: { "@type": "MedicalTrial", identifier: registration },
+      }));
+    }
+    for (const [name, source, result] of reports) {
+      const disclosure = source.startsWith("https://");
+      const url = disclosure ? source : `https://pubmed.ncbi.nlm.nih.gov/${source}/`;
       const link = section.getByRole("link", { name, exact: true });
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("href", url);
       await expect(section.locator("article").filter({ has: page.getByRole("link", { name, exact: true }) })).toContainText(result);
-      expect(citations).toContainEqual(expect.objectContaining({ "@type": "ScholarlyArticle", url }));
+      expect(citations.filter((item: { url: string }) => item.url === url)).toEqual([
+        expect.objectContaining({ "@type": disclosure ? "WebPage" : "ScholarlyArticle", url }),
+      ]);
     }
+  });
+}
+
+for (const [slug, count] of [
+  ["semaglutide-vs-tirzepatide", 9],
+  ["bpc-157-vs-tb-500", 11],
+] as const) {
+  test(`${slug} includes its visible bibliography and FAQ in structured data`, async ({ page }) => {
+    await page.goto("/compare/" + slug);
+    const graph = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .flatMap(text => JSON.parse(text)["@graph"] ?? []);
+    const citations = graph.find(node => node["@type"] === "MedicalWebPage").citation;
+    const sources = page.locator("#sources a[href^=https]");
+    await expect(sources).toHaveCount(count);
+    for (const link of await sources.all()) {
+      const url = await link.getAttribute("href");
+      expect(citations.filter((item: { url: string }) => item.url === url)).toHaveLength(1);
+    }
+    const faq = graph.find(node => node["@type"] === "FAQPage").mainEntity;
+    await expect(page.locator("main dd")).toHaveText(
+      faq.map((item: { acceptedAnswer: { text: string } }) => item.acceptedAnswer.text),
+    );
   });
 }
