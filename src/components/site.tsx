@@ -33,7 +33,7 @@ const PRIMARY_LINKS = [
   { href: "/catalog", label: "Catalog" },
   { href: "/families", label: "Families" },
   { href: "/insights", label: "Insights" },
-  { href: "/compare", label: "Comparisons" },
+  { href: "/pipeline", label: "Pipeline" },
   { href: "/tools", label: "Tools" },
 ];
 
