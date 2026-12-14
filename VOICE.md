@@ -13,11 +13,19 @@ Use each at most once per page as a rhetorical device. Repeated data fields, cit
 5. A short qualification about uncertainty or study design.
 6. A plain next step with a text arrow.
 
-Credit Peptide Hormone. Attribute a writer only where one is recorded. Show the evidence and publish corrections.
+Credit Peptide Hormone. One person maintains the reference. Never attribute a page to an “editorial team”. Attribute a writer only where one is recorded. Show the evidence and publish corrections.
 
 Name the experiment and its limits. Identify the developing lab, sponsor, population or model when it matters. Use “we” for editorial choices. Give the reader a concrete check in each essay. Open with a particular and close on an observation. Keep summaries within 22 words and avoid “can” in summaries and ledes. Preserve uncertainty where the record leaves a question open.
 
 Keep the shared reference note in the footer. Keep status, endpoints and source limitations beside the claims they qualify.
+
+## Publication rules
+
+- Write one checkable claim per sentence. Name the experiment, population or model and distinguish a sponsor disclosure from a published result.
+- Use the essay registry summary for every preview, including search and sharing. Keep the opening paragraph in the article. Use the family hub name verbatim.
+- Count primary essays in the index. Link companion essays from their primary. Preserve the first publication date. Record an update only for a documented change to evidence, interpretation or sourcing. A batch edit does not qualify.
+- Keep spaces around prose dashes and before parentheses. Keep the text inside parentheses flush with the brackets, including links. Preserve scientific notation.
+- Use the closing formula beginning “Bullish on” in at most one essay in four. Prefer the concrete observation.
 
 ## Prohibited language
 

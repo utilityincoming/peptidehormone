@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "The hormone discovered twice — leptin proved fat is an endocrine organ, was expected to cure obesity, and turned out to be a starvation alarm the obese brain learns to ignore";
+const post = getInsight("the-hormone-discovered-twice")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-hormone-discovered-twice")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Adipokines & energy balance",
-      title: insight.title,
-      subtitle: "Leptin: the fat signal that was never a weight-loss drug.",
-      accent: "#865C27", // adipokines family accent (amber)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#865C27");
 }

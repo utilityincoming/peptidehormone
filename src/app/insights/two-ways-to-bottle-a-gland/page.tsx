@@ -47,7 +47,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -131,7 +131,7 @@ export default function Article() {
             <Section title="Thymosin α1: the same tissue, run down to one sequence">
               <P>
                 Now the other route. In the West the thymus was worked on reductively. In
-                1977 Allan Goldstein&rsquo;s group took a crude thymic preparation &mdash;
+                1977 Allan Goldstein&rsquo;s group took a crude thymic preparation &mdash;{" "}
                 <Em>thymosin fraction 5</Em>, a soup not unlike thymalin in spirit &mdash;
                 and kept purifying until a single peptide fell out: <Em>thymosin α1</Em>, a
                 28-amino-acid, N-terminally acetylated sequence that turns out to be the

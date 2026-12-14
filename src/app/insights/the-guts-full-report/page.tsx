@@ -79,7 +79,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>

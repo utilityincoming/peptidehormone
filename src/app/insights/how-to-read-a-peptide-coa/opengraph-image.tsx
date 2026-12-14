@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "How to read a peptide COA — what HPLC purity, mass spec identity, net peptide content and endotoxin lines measure, and what no certificate of analysis can prove";
+const post = getInsight("how-to-read-a-peptide-coa")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("how-to-read-a-peptide-coa")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · sourcing & quality",
-      title: insight.title,
-      subtitle: "Every line answers one narrow question. Read the blind spots too.",
-      accent: "#2C5F86",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#2C5F86");
 }

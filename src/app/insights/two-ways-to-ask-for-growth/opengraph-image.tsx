@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "Two ways to ask for growth — GHRH analogs push one receptor, ghrelin mimetics and GHRPs push another, and together they release more growth hormone than either alone";
+const post = getInsight("two-ways-to-ask-for-growth")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("two-ways-to-ask-for-growth")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Growth & repair",
-      title: insight.title,
-      subtitle: "GHRH or ghrelin — two receptors, one pulsatile gland.",
-      accent: "#2C5F86", // growth-repair family accent (blue)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#2C5F86");
 }

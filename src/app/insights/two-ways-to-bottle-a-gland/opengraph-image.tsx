@@ -1,22 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "Two ways to bottle a gland, comparing thymalin extract with the defined peptide thymosin α1";
+const post = getInsight("two-ways-to-bottle-a-gland")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("two-ways-to-bottle-a-gland")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · clinical evidence",
-      title: insight.title,
-      subtitle:
-        "Two approaches to the thymus: the thymalin extract and a defined peptide tested in a phase 3 sepsis trial.",
-      accent: "#885768",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#885768");
 }

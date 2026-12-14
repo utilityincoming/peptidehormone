@@ -83,7 +83,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -108,7 +108,7 @@ export default function Article() {
 
             <Section title="Named after a chocolate">
               <P>
-                In 1996 a team in Hershey, Pennsylvania, found a gene that stopped
+                In 1996 Lee and colleagues in Hershey, Pennsylvania, found a gene that stopped
                 melanoma cells from spreading. They named it <Em>KiSS-1</Em>: SS for
                 suppressor sequence, and the rest for the town&rsquo;s most famous
                 product (

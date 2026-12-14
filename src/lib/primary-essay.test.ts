@@ -38,3 +38,21 @@ test("every secondary essay has one indexed destination and a link back", () => 
     }
   }
 });
+
+test("search, structured data and share previews use the registry summary and revision", async () => {
+  const { SEARCH_INDEX } = await import("./search");
+  const { insightMetadata } = await import("./meta");
+  const { insightLd } = await import("./jsonld");
+  for (const post of INSIGHTS) {
+    const meta = insightMetadata(post, post.title);
+    const graph = insightLd(post)["@graph"] as Record<string, unknown>[];
+    const article = graph.find(node => node["@type"] === "Article")!;
+    assert.equal(meta.description, post.summary, post.slug);
+    assert.equal(meta.openGraph?.description, post.summary, post.slug);
+    assert.equal(article.description, post.summary, post.slug);
+    assert.equal(SEARCH_INDEX.find(r => r.id === "insight:" + post.slug)?.subtitle, post.summary, post.slug);
+    assert.equal(article.datePublished, post.published, post.slug);
+    assert.equal(article.dateModified, post.updated, post.slug);
+    if (post.updated) assert.ok(post.updated > post.published, post.slug);
+  }
+});

@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "Keeping the muscle on GLP-1 — myostatin inhibition and the combination therapies that spare lean mass";
+const post = getInsight("glp-1-muscle-preservation")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("glp-1-muscle-preservation")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · mechanism",
-      title: insight.title,
-      subtitle: "Pair GLP-1 with myostatin inhibition and you lose fat while sparing muscle. The TGF-β biology behind it.",
-      accent: "#605A79",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#605A79");
 }

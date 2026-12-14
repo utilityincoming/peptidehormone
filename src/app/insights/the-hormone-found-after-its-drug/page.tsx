@@ -87,7 +87,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -120,7 +120,7 @@ export default function Article() {
               <P>
                 Drug companies followed the pharmacology anyway and built a family of
                 growth hormone <Term slug="secretagogue">secretagogues</Term>, including the oral compound MK-677. In
-                1996 a team at Merck used one of them as bait and cloned the receptor
+                1996 Howard and colleagues at Merck used one of them as bait and cloned the receptor
                 it bound: a G-protein-coupled receptor in the pituitary and
                 hypothalamus with no known natural activator (
                 <a href={REF.howard} target="_blank" rel="noopener noreferrer" className={LINK}>

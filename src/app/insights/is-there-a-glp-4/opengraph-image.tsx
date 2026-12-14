@@ -1,19 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "There is no GLP-4 — Count the receptors on retatrutide’s target list. You’ll find three, and none goes by GLP-4.";
+const post = getInsight("is-there-a-glp-4")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("is-there-a-glp-4")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · frontier",
-      title: insight.title,
-      subtitle: insight.summary,
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

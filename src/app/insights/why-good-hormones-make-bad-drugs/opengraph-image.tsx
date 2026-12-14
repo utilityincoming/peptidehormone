@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "Why good hormones make bad drugs — Cholecystokinin helps end a meal. In a 2008 trial, a drug targeting its receptor failed to sustain weight loss.";
+const post = getInsight("why-good-hormones-make-bad-drugs")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("why-good-hormones-make-bad-drugs")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Across the families",
-      title: insight.title,
-      subtitle: insight.summary,
-      accent: "#34566A",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

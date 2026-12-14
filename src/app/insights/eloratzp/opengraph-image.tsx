@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "Two families, one syringe — EloraTZP, eloralintide plus tirzepatide, and the 23.3% phase 2b readout";
+const post = getInsight("eloratzp")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("eloratzp")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · combination",
-      title: insight.title,
-      subtitle: "EloraTZP: 23.3% vs 14.8% on tirzepatide alone. Press release, not a paper.",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

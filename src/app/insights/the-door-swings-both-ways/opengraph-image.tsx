@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "The door swings both ways — in 2026 GLP-1 compounding was walled off while a slate of research peptides got an advisory-committee nod toward the 503A list; a vote is not a rule";
+const post = getInsight("the-door-swings-both-ways")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-door-swings-both-ways")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Incretins & metabolic",
-      title: insight.title,
-      subtitle: "2026's two opposite moves in what peptides you can actually get.",
-      accent: "#34566A", // incretins-metabolic family accent (indigo)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

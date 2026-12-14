@@ -68,7 +68,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -162,7 +162,7 @@ export default function Article() {
               <P>
                 Against that backdrop, brenipatide&rsquo;s design choices make sense. It shares
                 tirzepatide&rsquo;s two-receptor machinery, but Lilly&rsquo;s Phase 1 pharmacokinetic
-                data support <Em>weekly</Em>, not monthly, maintenance dosing ({" "}
+                data support <Em>weekly</Em>, not monthly, maintenance dosing (
                 <a href={REF.phase1} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lilly, Psych Congress 2026
                 </a>). That sponsor poster also reported body-weight change as a

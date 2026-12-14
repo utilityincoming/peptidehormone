@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "Mechanism is not proof — In the MK-677 trial, lean mass rose. Strength stayed flat.";
+const post = getInsight("mechanism-is-not-proof")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("mechanism-is-not-proof")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Reading the evidence",
-      title: insight.title,
-      subtitle: insight.summary,
-      accent: "#34566A", // house indigo — a site-level methodological essay
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

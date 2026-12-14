@@ -1,22 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "One receptor, a whole family - myostatin, activin A, and GDF-11 converge on the activin type II receptors, and why that redundancy sets drug strategy";
+const post = getInsight("one-receptor-a-whole-family")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("one-receptor-a-whole-family")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · mechanism",
-      title: insight.title,
-      subtitle:
-        "Myostatin, activin A, and GDF-11 share one receptor. The redundancy, not any single molecule, decides how you drug it.",
-      accent: "#605A79",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#605A79");
 }

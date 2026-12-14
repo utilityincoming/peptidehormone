@@ -1,19 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "From insulin to the peptide boom — In 1922 insulin reached its first patient. A century of peptide medicines followed.";
+const post = getInsight("insulin-to-the-peptide-boom")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("insulin-to-the-peptide-boom")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · history",
-      title: insight.title,
-      subtitle: insight.summary,
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

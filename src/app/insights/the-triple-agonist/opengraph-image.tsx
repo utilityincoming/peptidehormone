@@ -1,19 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The triple agonist — why the newest metabolic peptides target three receptors";
+const post = getInsight("the-triple-agonist")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-triple-agonist")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · mechanism",
-      title: insight.title,
-      subtitle: "Phase 3 has reported. The 28% headline is not the published primary analysis.",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

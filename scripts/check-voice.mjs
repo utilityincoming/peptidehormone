@@ -7,7 +7,7 @@ let errors = 0;
 function check(file, line, text) {
   const value = text.replace(/<!doctype html>|!important|\(\?!/gi,"").replace(/https?:\/\/[^\s"<>]+/g, "").replace(/&rsquo;|&apos;|&#39;|’/g,"'")
     .replace(/&#33;|&excl;/gi,"!").replace(/[‑‐]/g,"-").replace(/\s+/g," ");
-  const hit = banned.exec(value);
+  const hit = banned.exec(value) ?? /\beditorial team\b/i.exec(value);
   if (!hit) return;
   console.error(`${file}:${line} — ${hit[0]} in ${value.slice(Math.max(0,hit.index-24),hit.index+40)}`);
   errors++;

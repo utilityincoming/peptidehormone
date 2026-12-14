@@ -52,7 +52,7 @@ export default function Article() {
           <h1 className="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">{insight.title}</h1>
             <EssayAnchor post={insight} />
           <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
-          <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">{insight.readingMinutes} min read · last reviewed {insight.reviewed}</p>
+          <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">{insight.readingMinutes} min read</p>
         </Container>
       </section>
       <Container className="max-w-3xl py-14 md:py-18">
@@ -86,7 +86,7 @@ export default function Article() {
           </Section>
           <Section title="The anti-doping labs got there before the clinic">
             <P>One of the six papers mentioning SLU-PP-915 is not pharmacology at all. In <Cite source="doping">a 2026 Rapid Communications in Mass Spectrometry study</Cite>, researchers at the German Sport University Cologne and the European Monitoring Center for Emerging Doping Agents characterized both 332 and 915 by liquid chromatography and high-resolution tandem mass spectrometry, then mapped what human liver preparations do to them.</P>
-            <P>The two compounds behaved differently. SLU-PP-332 produced nine metabolites, six Phase-I and three Phase-II conjugates. SLU-PP-915 produced only Phase-I products, seven in total, three of which the team confirmed by chemical synthesis and NMR. The stated purpose is blunt: to help uncover illicit use of these compounds as performance-enhancing substances.</P>
+            <P>The two compounds behaved differently. SLU-PP-332 produced nine metabolites, six Phase-I and three Phase-II conjugates. SLU-PP-915 produced only Phase-I products, seven in total, three of which the researchers confirmed by chemical synthesis and NMR. The stated purpose is blunt: to help uncover illicit use of these compounds as performance-enhancing substances.</P>
             <P>That paper is worth more than its citation count suggests. A detection assay is usually built because a laboratory expects to find something in a sample. Its existence says these molecules are already circulating outside the research setting, years ahead of any human trial. It is also the clearest available answer to anyone treating an ERR agonist as a supplement: sports testing programs classify it as a doping candidate, and now they can see it.</P>
           </Section>
           <Section title="BAM15: change the energy accounting">

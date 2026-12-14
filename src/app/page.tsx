@@ -29,19 +29,6 @@ export const metadata: Metadata = pageMetadata({
   description: "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
 });
 
-// Short card copy; article introductions remain unchanged.
-const HOME_SUMMARIES: Record<string, string> = {
-  "two-residues-apart": "Oxytocin and vasopressin differ by just two amino acids. How small sequence changes separate reproductive signaling from water balance — and why their clinical evidence differs.",
-  "the-fat-hormone-that-falls-as-fat-rises": "Adiponectin links fat tissue to metabolism. Why a strong disease association has not translated into a replacement medicine.",
-  "the-neuron-behind-the-hot-flash": "Kisspeptin, neurokinin B, and dynorphin connect reproductive pulses to temperature regulation. Clinical studies have tested what happens when one of those signals is blocked.",
-  "the-gene-the-parents-fight-over": "In most tissues, only the copy of IGF2 inherited from the father is active. What does that mean for fetal growth?",
-  "glp-1-signaling": "How GLP-1 links a meal to insulin release: the receptor, the intracellular signal, and why glucose matters.",
-  "the-note-without-the-incretin": "Eloralintide targets amylin receptors rather than GLP-1. What its molecular design and human trials show — and what tolerability claims still need to prove.",
-  "glp-1-in-a-pill": "Two routes to an oral GLP-1 drug: help a peptide cross the gut barrier, or activate the receptor with a small molecule.",
-  "the-triple-agonist": "Retatrutide activates three receptors. Read the trial results, the difference between headline estimates, and its investigational status.",
-  "glp-1-muscle-preservation": "Why weight loss can include muscle, and what the evidence says about preserving it — from established measures to investigational combinations.",
-};
-
 const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   {
     icon: "sourced",
@@ -341,7 +328,7 @@ export default function Home() {
                   <h3 className="mt-3 font-display text-2xl font-semibold leading-snug sm:text-3xl">
                     {lead.title}
                   </h3>
-                  <p className="mt-3 leading-7 text-secondary">{HOME_SUMMARIES[lead.slug] ?? lead.dek}</p>
+                  <p className="mt-3 leading-7 text-secondary">{lead.summary}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform group-hover:translate-x-0.5">
                     Read the essay <span aria-hidden>→</span>
                   </span>
@@ -374,7 +361,7 @@ export default function Home() {
                         {post.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-secondary">
-                        {HOME_SUMMARIES[post.slug] ?? post.dek}
+                        {post.summary}
                       </p>
                     </div>
                   </Link>

@@ -54,7 +54,7 @@ export default function InsightsBrowser() {
     return INSIGHTS.filter((i) => {
       if (family !== "all" && i.family !== family) return false;
       if (!q) return true;
-      return `${i.title} ${i.dek}`.toLowerCase().includes(q);
+      return `${i.title} ${i.summary} ${i.dek}`.toLowerCase().includes(q);
     });
   }, [family, q]);
 

@@ -13,9 +13,6 @@ export const dynamic = "force-static";
 
 const SITE = "https://peptidehormone.com";
 
-// First sentence only — keeps each index line to one concise entry.
-const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
-
 export function GET() {
   const out: string[] = [
     "# Peptide Hormone",
@@ -42,7 +39,7 @@ export function GET() {
 
   out.push("", "## Insights");
   for (const i of INSIGHTS) {
-    out.push(`- [${i.title}](${SITE}/insights/${i.slug}): ${firstSentence(i.dek)}`);
+    out.push(`- [${i.title}](${SITE}/insights/${i.slug}): ${i.summary}`);
   }
 
   // Research-use status — generated from the same list /available renders. The
