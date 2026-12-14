@@ -1,7 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { hormoneLd } from "./jsonld";
+import { hormoneLd, insightLd, primerLd, standalonePageLd, toolLd } from "./jsonld";
 import { HORMONES, getHormone } from "./hormones";
+import { INSIGHTS } from "./insights";
 import { getFamily } from "./families";
 
 type Node = Record<string, unknown>;
@@ -12,46 +13,57 @@ function graphOf(data: unknown): Node[] {
   return g;
 }
 
-function substanceOf(data: unknown): Node {
-  const node = graphOf(data).find((n) => n["@type"] === "ChemicalSubstance");
-  assert.ok(node, "expected a ChemicalSubstance node");
-  return node!;
-}
-
-function props(node: Node): Node[] {
-  const p = node.additionalProperty;
-  return Array.isArray(p) ? (p as Node[]) : [];
-}
-
-describe("hormoneLd: evidence tier", () => {
-  it("carries the explicit tier as a text PropertyValue", () => {
-    const h = HORMONES.find((x) => x.evidence)!;
-    const sub = substanceOf(hormoneLd(h, getFamily(h.family)));
-    const tier = props(sub).find((p) => p.name === "evidence tier");
-    assert.ok(tier, "expected an 'evidence tier' property");
-    assert.equal(tier!.value, h.evidence);
-    assert.equal(typeof tier!.description, "string");
-  });
-
-  it("gives every catalog molecule a tier property matching its displayed grade", () => {
-    for (const h of HORMONES) {
-      const sub = substanceOf(hormoneLd(h, getFamily(h.family)));
-      const tier = props(sub).find((p) => p.name === "evidence tier");
-      assert.ok(tier, `${h.slug} is missing an 'evidence tier' property`);
-      // The page shows `h.evidence ?? "Established"`; JSON-LD must mirror it.
-      assert.equal(tier!.value, h.evidence ?? "Established");
-    }
-  });
+it("keeps the comparison target, molecular mass and reported article values distinct", () => {
+  for (const h of HORMONES) {
+    const nodes = graphOf(hormoneLd(h, getFamily(h.family)));
+    const sub = nodes.find(n => n["@type"] === "ChemicalSubstance")!;
+    const article = nodes.find(n => n["@type"] === "TechArticle")!;
+    assert.equal(sub["@id"], `${sub.url}#substance`);
+    assert.deepEqual(article.about, { "@id": sub["@id"] });
+    assert.equal(sub.additionalProperty, undefined);
+    assert.equal(sub.molecularWeight, undefined);
+    assert.deepEqual(sub.hasBioChemEntityPart, h.mw ? {
+      "@type": "MolecularEntity",
+      name: h.name,
+      molecularWeight: { "@type": "QuantitativeValue", value: h.mw, unitText: "Da" },
+    } : undefined, h.slug);
+    const values = article.mentions as Node[];
+    const tier = values.find(v => v.name === "evidence tier")!;
+    assert.equal(tier["@type"], "PropertyValue");
+    assert.equal(tier.value, h.evidence ?? "Established", h.slug);
+    assert.equal(typeof tier.description, "string");
+    assert.equal(values.find(v => v.name === "half-life")?.value, h.halfLife, h.slug);
+  }
 });
 
-describe("hormoneLd: quantitative properties", () => {
-  it("emits molecular weight and half-life when present", () => {
-    const h = getHormone("semaglutide")!;
-    const sub = substanceOf(hormoneLd(h, getFamily(h.family)));
-    const names = props(sub).map((p) => p.name);
-    if (h.mw) assert.ok(names.includes("molecular weight"));
-    if (h.halfLife) assert.ok(names.includes("half-life"));
-  });
+it("links each essay, primer and tool to the page carrying its breadcrumb", () => {
+  const example = { path: "/example", name: "Example", description: "Example page" };
+  for (const data of [
+    ...INSIGHTS.map(post => insightLd(post, getFamily(post.family))),
+    primerLd({ ...example, topic: { name: "Example", sameAs: [] }, faqs: [] }),
+    toolLd(example),
+  ]) {
+    const nodes = graphOf(data);
+    const page = nodes.find(n => n["@type"] === "WebPage")!;
+    const entity = nodes.find(n => n["@type"] === "Article" || n["@type"] === "WebApplication")!;
+    const crumbs = nodes.find(n => n["@type"] === "BreadcrumbList")!;
+    assert.equal(page["@id"], entity.url);
+    assert.notEqual(entity["@id"], page["@id"]);
+    assert.deepEqual(page.mainEntity, { "@id": entity["@id"] });
+    assert.deepEqual(entity.mainEntityOfPage, { "@id": page["@id"] });
+    assert.deepEqual(page.breadcrumb, { "@id": crumbs["@id"] });
+    assert.equal(entity.breadcrumb, undefined);
+  }
+});
+
+it("omits a single-item home trail and resolves standalone page breadcrumbs", () => {
+  const home = graphOf(standalonePageLd("/", "Peptide Hormone"));
+  assert.equal(home.length, 1);
+  assert.equal(home[0]["@type"], "WebPage");
+  assert.equal(home[0].breadcrumb, undefined);
+  const [page, trail] = graphOf(standalonePageLd("/corrections", "Corrections"));
+  assert.deepEqual(page.breadcrumb, { "@id": trail["@id"] });
+  assert.equal((trail.itemListElement as Node[]).length, 2);
 });
 
 describe("hormoneLd: scope", () => {

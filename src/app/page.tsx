@@ -1,6 +1,6 @@
 import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { standalonePageLd } from "@/lib/jsonld";
 import { Kicker } from "@/components/Kicker";
 import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
@@ -118,7 +118,7 @@ export default function Home() {
   const leadFamily = lead ? getFamily(lead.family) : undefined;
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd([{ name: "Home", path: "/" }]) }} />
+      <JsonLd data={standalonePageLd("/", "Peptide Hormone")} />
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>

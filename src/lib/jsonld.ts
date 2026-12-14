@@ -61,6 +61,30 @@ export function breadcrumbLd(items: { name: string; path: string }[], id?: strin
   return node;
 }
 
+// Breadcrumbs describe the containing WebPage, even when its main entity
+// is an article or application. A root page has no ancestor trail.
+function webPage(url: string, name: string, entityId?: string): Node {
+  return {
+    "@type": "WebPage",
+    "@id": url,
+    url, name,
+    inLanguage: "en",
+    isPartOf: SITE_REF,
+    publisher: ORG_REF,
+    ...(url !== abs("/") ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+    ...(entityId ? { mainEntity: { "@id": entityId } } : {}),
+  };
+}
+
+export function standalonePageLd(path: string, name: string): Node {
+  const url = abs(path);
+  const nodes = [webPage(url, name)];
+  if (path !== "/") {
+    nodes.push(breadcrumbLd([{ name: "Home", path: "/" }, { name, path }], `${url}#breadcrumb`));
+  }
+  return graph(nodes);
+}
+
 // ── Site-wide: Organization + WebSite (rendered once, in the layout) ──
 export function siteLd(): Node {
   return graph([
@@ -109,10 +133,12 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
   else if (altNames.length > 1) substance.alternateName = altNames;
   if (h.class) substance.disambiguatingDescription = h.class;
   if (h.mw) {
-    substance.molecularWeight = {
-      "@type": "QuantitativeValue",
-      value: h.mw,
-      unitText: "Da",
+    // Keep the substance ID used by comparison pages. The mass belongs
+    // to the constituent molecule, not the bulk substance.
+    substance.hasBioChemEntityPart = {
+      "@type": "MolecularEntity",
+      name: h.name,
+      molecularWeight: { "@type": "QuantitativeValue", value: h.mw, unitText: "Da" },
     };
   }
   // Knowledge-graph anchors: sameAs entity URLs + typed identifiers, so answer
@@ -122,34 +148,17 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
   if (sameAs.length) substance.sameAs = sameAs;
   const identifiers = identifierProps(h.slug);
   if (identifiers.length) substance.identifier = identifiers;
-  const props: Node[] = [];
-  // Evidence tier as text — the same rigor grade the page displays as a badge,
-  // surfaced in structured data so answer engines can attribute the molecule's
-  // standing, not just its chemistry. Mirrors the page's default of "Established"
-  // for ungraded native hormones, keeping JSON-LD consistent with visible content.
-  props.push({
+  // Editorial assessments and reported half-lives are values discussed
+  // in the article. ChemicalSubstance does not support additionalProperty.
+  const mentions: Node[] = [{
     "@type": "PropertyValue",
     name: "evidence tier",
     value: h.evidence ?? "Established",
-    description:
-      "This reference's rigor grade (Established → Limited) for the weight of evidence behind the molecule — separate from how promising it is.",
-  });
-  if (h.mw) {
-    props.push({
-      "@type": "PropertyValue",
-      name: "molecular weight",
-      value: h.mw,
-      unitText: "Da",
-    });
-  }
+    description: "The evidence grade assigned to this molecule by Peptide Hormone.",
+  }];
   if (h.halfLife) {
-    props.push({
-      "@type": "PropertyValue",
-      name: "half-life",
-      value: h.halfLife,
-    });
+    mentions.push({ "@type": "PropertyValue", name: "half-life", value: h.halfLife });
   }
-  if (props.length) substance.additionalProperty = props;
 
   const refs = referencesFor(h.slug);
   const papers = refs.map((r) => ({
@@ -212,6 +221,7 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
   const article: Node = {
     "@type": "TechArticle",
     "@id": `${url}#article`,
+    mentions,
     url, headline: h.name, description: h.lead ?? h.summary,
     mainEntityOfPage: { "@id": url },
     about: { "@id": `${url}#substance` },
@@ -301,7 +311,7 @@ export function insightLd(
   const modified = insight.updated && insight.updated > insight.published ? insight.updated : undefined;
   const article: Node = {
     "@type": "Article",
-    "@id": url,
+    "@id": `${url}#article`,
     headline: insight.title,
     datePublished: insight.published,
     description: insight.summary,
@@ -312,10 +322,9 @@ export function insightLd(
     author: PUBLISHER,
     publisher: PUBLISHER,
     isPartOf: SITE_REF,
-    mainEntityOfPage: url,
-    breadcrumb: { "@id": `${url}#breadcrumb` },
+    mainEntityOfPage: { "@id": url },
     ...(modified ? { dateModified: modified } : {}),
-    ...(family ? { about: family.name } : {}),
+    ...(family ? { about: { "@type": "Thing", name: family.name, url: abs(`/families/${family.slug}`) } } : {}),
   };
   const crumbs = breadcrumbLd(
     [
@@ -325,7 +334,7 @@ export function insightLd(
     ],
     `${url}#breadcrumb`,
   );
-  const nodes: Node[] = [article, crumbs];
+  const nodes: Node[] = [webPage(url, insight.title, `${url}#article`), article, crumbs];
   if (faqs && faqs.length) {
     nodes.push({
       "@type": "FAQPage",
@@ -389,7 +398,7 @@ export function primerLd(opts: {
   const url = `${SITE_URL}${opts.path}`;
   const article: Node = {
     "@type": "Article",
-    "@id": url,
+    "@id": `${url}#article`,
     headline: opts.name,
     description: opts.description,
     url,
@@ -398,9 +407,8 @@ export function primerLd(opts: {
     author: PUBLISHER,
     publisher: PUBLISHER,
     isPartOf: SITE_REF,
-    mainEntityOfPage: url,
+    mainEntityOfPage: { "@id": url },
     about: { "@type": "Thing", name: opts.topic.name, sameAs: opts.topic.sameAs },
-    breadcrumb: { "@id": `${url}#breadcrumb` },
   };
   const crumbs = breadcrumbLd(
     [
@@ -409,7 +417,7 @@ export function primerLd(opts: {
     ],
     `${url}#breadcrumb`,
   );
-  const nodes: Node[] = [article, crumbs];
+  const nodes: Node[] = [webPage(url, opts.name, `${url}#article`), article, crumbs];
   if (opts.faqs.length) {
     nodes.push({
       "@type": "FAQPage",
@@ -524,10 +532,11 @@ export function toolLd(opts: { path: string; name: string; description: string }
   const url = `${SITE_URL}${opts.path}`;
   const app: Node = {
     "@type": "WebApplication",
-    "@id": url,
+    "@id": `${url}#app`,
     name: opts.name,
     description: opts.description,
     url,
+    mainEntityOfPage: { "@id": url },
     applicationCategory: "HealthApplication",
     operatingSystem: "Any (web browser)",
     browserRequirements: "Requires JavaScript",
@@ -536,7 +545,6 @@ export function toolLd(opts: { path: string; name: string; description: string }
     inLanguage: "en",
     isPartOf: SITE_REF,
     publisher: ORG_REF,
-    breadcrumb: { "@id": `${url}#breadcrumb` },
   };
   const crumbs = breadcrumbLd(
     [
@@ -546,7 +554,7 @@ export function toolLd(opts: { path: string; name: string; description: string }
     ],
     `${url}#breadcrumb`,
   );
-  return graph([app, crumbs]);
+  return graph([webPage(url, opts.name, `${url}#app`), app, crumbs]);
 }
 
 // ── Glossary: DefinedTermSet + a DefinedTerm per entry + CollectionPage ──
