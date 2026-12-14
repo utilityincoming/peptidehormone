@@ -21,6 +21,27 @@ export function relatedMolecules(h: Hormone, limit = 5): Hormone[] {
 
 // Only the paired monographs with reviewed comparisons override the card summary.
 export const neighborReasons: Record<string, Record<string, string>> = {
+  "cjc-1295": {
+    ghrh: "Compare the first 29 residues with the four positions Jetté’s group changed.",
+    tesamorelin: "Tesamorelin keeps all 44 residues and carries its modification at the opposite end.",
+    sermorelin: "Sermorelin ends at Arg29. The albumin-binding analog adds a modified lysine.",
+    "growth-hormone": "The overnight samples tracked the hormone released by the pituitary.",
+    "igf-1": "Mean IGF-1 stayed elevated for nine to eleven days after the long-acting analog.",
+  },
+  ipamorelin: {
+    ghrelin: "The stomach peptide and the synthetic pentapeptide share a receptor.",
+    "growth-hormone": "This is the hormone that peaked about 40 minutes into the human study.",
+    "igf-1": "Trace the next signal downstream of the growth hormone pulse.",
+    "igf-2": "Compare the regulation of IGF-2 with the GH-dependent production of IGF-1.",
+    mgf: "A pituitary hormone pulse leaves the local muscle response to mechanical load unmeasured.",
+  },
+  "tb-500": {
+    "thymosin-beta-4": "Find residues 17–23 within the full 43-residue chain.",
+    "thymosin-alpha-1": "The thymosin name also belongs to a different 28-residue peptide.",
+    "ghk-cu": "Here the identity check turns on copper binding. For TB-500 it turns on acetylation.",
+    glutathione: "Compare the unusual first bond of a tripeptide with the modified first residue of TB-500.",
+    "bpc-157": "The human knee series names thymosin β4 alongside BPC-157. It leaves the fragment’s identity unresolved.",
+  },
   tirzepatide: {
     gip: "The developers started with the GIP sequence and changed how it interacts with the GLP-1 receptor.",
     "glp-1": "At the same receptor, native GLP-1 and tirzepatide recruit beta-arrestin to different degrees.",

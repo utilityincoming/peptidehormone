@@ -2179,13 +2179,13 @@ const BASE: Entry[] = [
     type: "research",
     evidence: "Preclinical",
     parent: "thymosin-beta-4",
-    summary: "A synthetic thymosin β4 fragment marketed for recovery; preclinical evidence.",
+    summary: "The acetylated fragment Ac-LKKTETQ has no demonstrated repair benefit in the human evidence reviewed here.",
     class: "N-acetylated thymosin β4 fragment (7 aa; Ac-LKKTETQ)",
     source: "Synthetic; based on thymosin β4",
     receptor: "No established receptor; fragment effects cannot be assumed equivalent to thymosin β4",
     receptorActions: "unidentified",
     mechanism:
-      "Researchers identified an acetylated seven-residue fragment of thymosin β4 in a product labeled TB-500. A finding about full-length thymosin β4 needs separate confirmation for that fragment.",
+      "Ac-LKKTETQ spans residues 17–23 of thymosin β4 and carries an acetyl group on its first leucine. The mouse wound experiment used the fragment without that group.",
     facts: [
       {
         text: "High-resolution mass spectrometry identified Ac-LKKTETQ, the N-terminally acetylated fragment corresponding to residues 17–23 of human thymosin β4.",
@@ -2193,7 +2193,17 @@ const BASE: Entry[] = [
           { label: "Analytical identification", url: "https://pubmed.ncbi.nlm.nih.gov/22962027/" },
         ],
       },
-      "The analytical study established the identity of the material examined. It did not test tissue repair in people.",
+      {
+        text: "Philp and colleagues reported improved wound repair in 26-month-old mice with unacetylated LKKTETQ. FDA reviewers distinguished it from the acetylated fragment in their July 2026 briefing.",
+        sources: [
+          { label: "Aged mice", url: "https://pubmed.ncbi.nlm.nih.gov/12581423/" },
+          { label: "FDA review of the two forms", url: "https://www.fda.gov/media/193349/download" },
+        ],
+      },
+      {
+        text: "In Rahaman’s fibroblast experiment, only the shorter breakdown product Ac-LKKTE significantly improved scratch closure versus control. The researchers saw no significant difference with Ac-LKKTETQ itself.",
+        sources: [{ label: "Cell experiment", url: "https://pubmed.ncbi.nlm.nih.gov/38382158/" }],
+      },
       "AminoClub’s lot TB0002 names thymosin β4 without specifying the seven-residue sequence. Peptira’s lot TB5-10-006 identifies thymosin β4 by LC-MS. Neither report establishes Ac-LKKTETQ.",
     ],
     questions: [
@@ -2201,7 +2211,8 @@ const BASE: Entry[] = [
       "What is genuinely known about TB-500 in humans?",
     ],
     mw: 889,
-    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
+    pkNote: "Ho and colleagues measured the acetylated fragment in horses. Their samples give no circulating half-life for a person.",
+    pkSources: [{ label: "Equine plasma and urine", url: "https://pubmed.ncbi.nlm.nih.gov/23084823/" }],
   },
 
   // ── GnRH analogs ────────────────────────────────────────────────────────
@@ -2482,21 +2493,30 @@ const BASE: Entry[] = [
     evidence: "Limited",
     parent: "ghrh",
     summary: "A long-acting GHRH analog studied in healthy adults in its albumin-binding form.",
-    class: "GHRH(1–29) analog with a drug affinity complex (DAC)",
+    class: "Modified GHRH(1–29) with a drug affinity complex (DAC) on Lys30",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
     receptorActions: { GHRHR: "agonist" },
     mechanism:
-      "The drug affinity complex (DAC) allows CJC-1295 to bind circulating albumin. The modified GHRH sequence stimulates pituitary growth hormone release. Human pharmacokinetic estimates here apply to the long-acting preparation.",
+      "Four substitutions change the first 29 residues of GHRH. A modified lysine at position 30 attaches the analog to circulating albumin. The pituitary responds by releasing growth hormone (GH).",
     facts: [
-      "The name CJC-1295 also appears on products described as no-DAC. Assigning a half-life to those products requires a defined sequence and a separate measurement.",
+      {
+        text: "Jetté’s group detected the albumin conjugate in rat plasma. The 29-residue molecule sold as no-DAC lacks the added lysine. Its half-life needs a separate measurement.",
+        sources: [
+          { label: "Developer experiments", url: "https://pubmed.ncbi.nlm.nih.gov/15817669/" },
+          { label: "FDA structural comparison", url: "https://www.fda.gov/media/183819/download" },
+        ],
+      },
       {
         text: "In healthy adults, a single injection raised mean GH concentrations for at least six days and mean IGF-1 concentrations for nine to eleven days.",
         sources: [
           { label: "Human CJC-1295 study", url: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
         ],
       },
-      "The study measured circulating hormones in healthy volunteers. It leaves long-term clinical benefit unresolved.",
+      {
+        text: "A week after long-acting CJC-1295, Ionescu and Frohman measured a 7.5-fold rise in GH between pulses in healthy men. Pulse frequency and magnitude were unchanged. Neither experiment tested strength or recovery.",
+        sources: [{ label: "Overnight sampling", url: "https://pubmed.ncbi.nlm.nih.gov/17018654/" }],
+      },
     ],
     questions: [
       "How does the DAC modification extend CJC-1295's half-life?",
@@ -2505,7 +2525,7 @@ const BASE: Entry[] = [
     mw: 3647,
     mwApprox: true,
     halfLife: "5.8–8.1 days (DAC form)",
-    pkNote: "The investigators estimated 5.8–8.1 days for long-acting CJC-1295 after subcutaneous administration in healthy adults. This estimate covers the albumin-binding form only.",
+    pkNote: "Teichman and colleagues estimated the half-life of the albumin-binding drug in healthy adults after subcutaneous injection. They measured GH and IGF-1 on separate curves.",
     pkSources: [
       { label: "Human pharmacokinetics", url: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
     ],
@@ -2566,22 +2586,22 @@ const BASE: Entry[] = [
     receptor: "Growth hormone secretagogue receptor (GHS-R1a)",
     receptorActions: { GHSR: "agonist" },
     mechanism:
-      "Ipamorelin activates the ghrelin receptor. A human infusion study tracked growth hormone release, while a separate postoperative trial measured how soon patients tolerated a meal after bowel resection.",
+      "Ipamorelin is a five-residue agonist at the ghrelin receptor. Pituitary cells release growth hormone (GH) in response. The human trials measured a hormone pulse and tolerance of solid food in separate populations.",
     facts: [
       {
-        text: "The original selectivity experiment compared ACTH and cortisol responses to ipamorelin and GHRH in swine.",
+        text: "Raun and colleagues found no significant difference in ACTH or cortisol responses between ipamorelin and GHRH in swine. That comparison leaves the human cortisol response unresolved.",
         sources: [
           { label: "Animal pharmacology", url: "https://pubmed.ncbi.nlm.nih.gov/9849822/" },
         ],
       },
       {
-        text: "In the phase 2 bowel resection trial, median time to the first tolerated meal was 25.3 hours with ipamorelin and 32.6 hours with placebo (P = 0.15). Key and secondary efficacy analyses found no significant difference.",
+        text: "Beck’s phase 2 trial enrolled 117 adults after bowel resection and included 114 in the analysis. Median time from the first dose to a tolerated solid meal was 25.3 hours with ipamorelin and 32.6 with placebo (P = 0.15). No efficacy comparison reached statistical significance.",
         sources: [
           { label: "Postoperative trial", url: "https://pubmed.ncbi.nlm.nih.gov/25331030/" },
         ],
       },
       {
-        text: "In healthy men, growth hormone peaked about 40 minutes after the start of an ipamorelin infusion.",
+        text: "In Gobburu’s study of healthy men, GH peaked about 40 minutes after infusion began. The hormone peak gives no measure of strength or muscle growth.",
         sources: [
           { label: "Human infusion study", url: "https://pubmed.ncbi.nlm.nih.gov/10496658/" },
         ],
@@ -2593,7 +2613,7 @@ const BASE: Entry[] = [
     ],
     mw: 711.9,
     halfLife: "~2 h (infusion in healthy men)",
-    pkNote: "A dose-escalation study in healthy men reported a terminal half-life of two hours after infusion.",
+    pkNote: "The two-hour terminal half-life describes circulating ipamorelin after infusion in healthy men. The earlier peak belongs to the GH response.",
     pkSources: [
       { label: "Human pharmacokinetics", url: "https://pubmed.ncbi.nlm.nih.gov/10496658/" },
     ],
@@ -3106,7 +3126,7 @@ const THREADS: Record<string, string> = {
   tesamorelin:
     "Proof the axis can be addressed at its top: ask the pituitary properly and the body still does the arithmetic itself.",
   "cjc-1295":
-    "After a single injection, the rise in mean IGF-1 lasted nine to eleven days.",
+    "A week later, the biggest change in growth hormone came between pulses.",
   sermorelin:
     "The diagnostic product tested the pituitary response. The pediatric product used that response to treat growth hormone deficiency.",
   ipamorelin:
@@ -3214,7 +3234,7 @@ const THREADS: Record<string, string> = {
   "bpc-157":
     "The placebo group is missing from every published human report.",
   "tb-500":
-    "The mass spectrometer identified a seven-residue fragment in the sample. No healing outcome was measured.",
+    "Only the shorter breakdown product significantly improved closure in the cell experiment.",
   epitalon:
     "The human material in the telomerase experiment was a fibroblast culture.",
   "ss-31":
@@ -3476,8 +3496,8 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Eleven of twelve patients reported less knee pain after BPC-157 alone, but the clinic had no placebo group to measure how much relief came from the peptide.",
   },
   "tb-500": {
-    card: "A recovery-market fragment often confused with full-length thymosin β4.",
-    lead: "Mass spectrometry identified an acetylated seven-residue fragment of thymosin β4 in the TB-500 sample researchers examined.",
+    card: "The aged mice received LKKTETQ. The TB-500 sample contained Ac-LKKTETQ.",
+    lead: "Mass spectrometry identified Ac-LKKTETQ in a TB-500 sample, but the cited experiments leave tissue repair in people unproven.",
   },
   "leuprolide": {
     card: "For hormone suppression, the first response is a surge.",
@@ -3509,9 +3529,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Tesamorelin reduced visceral fat by 15.2% over 26 weeks in adults with HIV-associated lipodystrophy, while long-term cardiovascular safety remains unsettled.",
   },
   "cjc-1295": {
-    card: "A growth hormone research peptide sold under one name in two distinct forms.",
+    card: "The albumin-binding form carries a modified lysine at position 30.",
     availability: "Growth hormone stimulation has limited human evidence. Check whether the tested material includes DAC.",
-    lead: "After one injection of long-acting CJC-1295, mean growth hormone levels rose for at least six days in healthy volunteers.",
+    lead: "Albumin-binding CJC-1295 raised mean growth hormone for at least six days in healthy adults, with no measure of muscle gain.",
   },
   "sermorelin": {
     card: "Growth hormone deficiency once had a diagnostic and therapeutic agent in sermorelin.",
@@ -3519,9 +3539,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Sermorelin triggered pituitary growth hormone release in diagnostic testing, but a single response tells little about a child’s eventual height.",
   },
   "ipamorelin": {
-    card: "A growth hormone secretagogue once studied for bowel recovery after surgery.",
-    availability: "Growth hormone research peptide with mainly preclinical evidence. Human bowel-recovery development was discontinued.",
-    lead: "After bowel surgery, a phase 2 trial found no statistically significant difference in time to a tolerated meal with ipamorelin versus placebo.",
+    card: "Growth hormone peaked about 40 minutes into the infusion study.",
+    availability: "The postoperative trial found no significant benefit on meal tolerance after bowel resection.",
+    lead: "Ipamorelin raised growth hormone in healthy men, but a separate trial found no significant improvement in time to a solid meal after bowel surgery.",
   },
   "pt-141": {
     card: "A treatment for acquired, generalized low sexual desire in premenopausal women.",

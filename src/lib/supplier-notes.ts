@@ -68,7 +68,7 @@ const notes: Partial<Record<string, Note>> = {
   },
   ipamorelin: {
     bridge: "The ghrelin receptor explains the growth hormone pulse more fully than it explains a clinical outcome.",
-    gap: "The human ileus program ended, leaving the rodent findings without a further readout here.",
+    gap: "The postoperative trial found no significant difference in time to a tolerated meal.",
   },
   "igf-1-lr3": {
     bridge: "The extension changes how much of the signal reaches the receptor.",
@@ -117,7 +117,7 @@ const notes: Partial<Record<string, Note>> = {
   "cjc-1295": {
     bridge: "The week-long signal belongs to just one of the two forms sold under the name.",
     gap: "The small human record for the DAC form leaves the identity of a no-DAC lot to its own report.",
-    check: "The mass should match the form the label names, the 29-residue analog with or without DAC.",
+    check: "Check whether the mass matches the 29-residue core or the DAC form with an extra lysine.",
   },
   tesamorelin: {
     bridge: "The labeled use is a daily GHRH analog aimed at visceral fat.",

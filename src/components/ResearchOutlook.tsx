@@ -105,7 +105,7 @@ export const outlooks: Record<string, Outlook> = {
     phase: 2,
     record: <>The <Trial id="NCT00672074">phase 2 postoperative ileus study</Trial> tested bowel recovery before development was discontinued.</>,
     neighbor: "ghrelin",
-    distinction: "Ipamorelin is a synthetic secretagogue modeled on the activity of endogenous ghrelin.",
+    distinction: "Raun’s group described ipamorelin in 1998. Kojima’s group isolated ghrelin, the natural signal at the same receptor, in 1999.",
   },
   mgf: {
     noTrial: true, record: "The catalog documents no registered human intervention trial of the isolated MGF peptide.",
@@ -122,7 +122,7 @@ export const outlooks: Record<string, Outlook> = {
   "tb-500": {
     noTrial: true, record: "The catalog identifies no verified human repair trial of the defined TB-500 fragment.",
     neighbor: "thymosin-beta-4",
-    distinction: "TB-500 comprises only a fragment of the full-length thymosin β4 chain.",
+    distinction: "The analyzed TB-500 contained Ac-LKKTETQ. The parent peptide has 43 residues.",
     question: "A controlled study that verifies the fragment’s identity could test whether repair outcomes differ from placebo.",
   },
   "mots-c": {

@@ -15,7 +15,7 @@ import { notFound } from "next/navigation";
 import { HORMONES, getHormone, hormonesByFamily, halfLifeForLink, hormoneFaq } from "@/lib/hormones";
 import { hormoneMetaTitle, hormoneMetaDescription, aliasesFor } from "@/lib/aliases";
 import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare";
-import { referencesFor } from "@/lib/references";
+import { readingNotes, referencesFor } from "@/lib/references";
 import { getFamily } from "@/lib/families";
 import { insightsForHormone } from "@/lib/insights";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -79,6 +79,7 @@ export default async function HormonePage({
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
   const evidence = h.evidence ?? "Established";
   const regulatory = regulatoryFor(h.slug);
+  const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
 
   // Lineage = the native hormone plus every analog engineered from it. Show a
@@ -358,9 +359,11 @@ export default async function HormonePage({
                 </div>
                 {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">{claimByField.experimental_model && !h.halfLife
                   ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
-                  : h.slug === "tesamorelin"
-                    ? "A single curve would combine two formulations with different elimination times."
-                    : "No single half-life was selected for an elimination curve."}</p>}
+                  : h.slug === "cjc-1295"
+                    ? "The study gives a range for the DAC form. A single curve would hide that spread."
+                    : h.slug === "tesamorelin"
+                      ? "A single curve would combine two formulations with different elimination times."
+                      : "No single half-life was selected for an elimination curve."}</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
@@ -461,12 +464,13 @@ export default async function HormonePage({
                         </dd>
                       </>
                     )}
-                    {regulatory.approvalRecords && (
+                    {regulatoryRecords && (
                       <>
-                        <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">FDA approval history</dt>
+                        <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">{regulatory.advisory ? "Compounding advisory records" : "FDA approval history"}</dt>
                         <dd className="mt-1">
+                          {regulatory.advisory && <p className="mb-2 text-sm leading-6">{regulatory.advisory.decision}</p>}
                           <ul className="tap-list space-y-1 text-sm">
-                            {regulatory.approvalRecords.map(record => (
+                            {regulatoryRecords.map(record => (
                               <li key={record.url}>
                                 <a href={record.url} className="text-accent underline underline-offset-2">{record.label}</a>
                               </li>
@@ -528,9 +532,7 @@ export default async function HormonePage({
               <section className="profile-section">
                 <h2 className="font-display text-2xl font-semibold">Selected literature</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
-                  Curated peer-reviewed reviews, sourced from PubMed. Selected for
-                  relevance, not exhaustive — open any entry on PubMed for the full
-                  record and its primary citations.
+                  {readingNotes[h.slug] ?? "Selected publications indexed in PubMed. Open a record to check the source and its citations."}
                 </p>
                 <ol className="mt-5 space-y-3">
                   {references.map((r, i) => (

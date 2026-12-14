@@ -95,7 +95,7 @@ export const IDENTIFIERS: Record<string, ExternalIds> = {
   "lanreotide": { wikipedia: "Lanreotide", wikidata: "Q1707877", pubchem: "6918011", drugbank: "DB06791", chebi: "135901", chembl: "CHEMBL1201185", cas: "108736-35-2" },
   "pasireotide": { wikipedia: "Pasireotide", wikidata: "Q3896970", pubchem: "9941444", drugbank: "DB06663", chebi: "72312", chembl: "CHEMBL3349607", cas: "396091-73-9" },
   "tesamorelin": { wikipedia: "Tesamorelin", wikidata: "Q7705415", pubchem: "16137828", drugbank: "DB08869", chebi: "63626", chembl: "CHEMBL1237026", cas: "218949-48-5" },
-  "cjc-1295": { wikipedia: "CJC-1295", wikidata: "Q5012018", pubchem: "56841945", cas: "863288-34-0" },
+  "cjc-1295": { wikipedia: "CJC-1295", pubchem: "91971820", cas: "446262-90-4" },
   "sermorelin": { wikipedia: "Sermorelin", wikidata: "Q7455005", pubchem: "16132413", chebi: "9118", chembl: "CHEMBL428135", cas: "86168-78-7" },
   "ipamorelin": { wikipedia: "Ipamorelin", wikidata: "Q20707829", pubchem: "20754357", drugbank: "DB12370", chebi: "748259", cas: "170851-70-4" },
   "pt-141": { wikipedia: "Bremelanotide", wikidata: "Q415353", pubchem: "9941379", drugbank: "DB11653", chebi: "177849", chembl: "CHEMBL2070241", cas: "189691-06-3" },

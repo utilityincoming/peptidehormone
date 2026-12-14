@@ -36,6 +36,10 @@ const FAQS = [
     a: "A secretagogue relies on pituitary cells to release growth hormone. Injected growth hormone bypasses that step. Whether a gland responds and whether a patient benefits are separate clinical questions.",
   },
   {
+    q: "Does ipamorelin leave cortisol unchanged in people?",
+    a: "Raun’s group compared ipamorelin with GHRH in swine. The human infusion study followed growth hormone and ipamorelin concentrations. Neither result establishes an unchanged cortisol response in people.",
+  },
+  {
     q: "Does CJC-1295 preserve the natural GH pulse?",
     a: "In the 2006 overnight study, long-acting CJC-1295 raised the level between pulses. Pulse frequency and magnitude were unchanged one week after a single injection. The investigators tested the albumin-binding molecule.",
   },
@@ -150,11 +154,17 @@ export default function Article() {
                 ghrelin receptor.
               </P>
               <P>In the <a href="https://pubmed.ncbi.nlm.nih.gov/10604470/" className={LINK}>1999 isolation paper in Nature</a>, Masayasu Kojima and colleagues recovered the active peptide from rat stomach. A fatty acid attached to the third residue was essential to the activity they measured.</P>
-              <P>One year earlier, <a className={LINK} href={REF.raun}>Raun and colleagues</a> had already reported a selective GH response to <Link className={LINK} href="/hormones/ipamorelin">ipamorelin</Link>. The comparison with ACTH and cortisol came from swine. An animal hormone panel leaves safety in people unresolved.</P>
-              <P>In a <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25331030/">postoperative trial by D. E. Beck, W. B. Sweeney, M. D. McCarter and the Ipamorelin 201 Study Group (Int J Colorectal Dis, 2014)</a>, the question was when patients first tolerated a meal. Median times were 25.3 hours with ipamorelin and 32.6 with placebo. The difference fell short of statistical significance (P = 0.15).</P>
+              <P>One year earlier, <a className={LINK} href={REF.raun}>K. Raun and colleagues</a> had already described <Link className={LINK} href="/hormones/ipamorelin">ipamorelin</Link>. They found it among molecules missing the central alanine and tryptophan of GHRP-1. The pentapeptide they chose released GH in rats and swine.</P>
+            </Section>
+
+            <Section title="The word “selective” came from swine">
+              <P>Raun’s group measured more than GH. With two older compounds, GHRP-2 and GHRP-6, ACTH and cortisol rose. With ipamorelin those responses did not differ significantly from the response to GHRH. Keep the comparator as well as the species. A similar response to two drugs in swine leaves open what happens to cortisol in a person.</P>
+              <P>In 1999, <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/10496658/">J. V. Gobburu and colleagues</a> followed two concentrations in healthy men, with eight men at each infusion rate. GH peaked about 40 minutes after the infusion began. Ipamorelin itself had a terminal half-life of two hours. Neither measurement tells you whether a patient feels better.</P>
+              <P>Fifteen years later, the test was a solid meal. In <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25331030/">D. E. Beck’s multicenter trial</a>, the clock started with the first dose after bowel resection and stopped when the patient tolerated a standardized solid meal. Of 117 enrolled, 114 entered the analysis. The median was 25.3 hours with ipamorelin and 32.6 with placebo. The difference fell short of statistical significance (P = 0.15).</P>
+              <P>In its <a className={LINK} href="https://www.fda.gov/media/182088/download">October 2024 review for the compounding committee</a>, FDA recorded two deaths in the ipamorelin arm after surgical complications. The reviewers could not determine whether the drug contributed to either death.</P>
             </Section>
             <Section title="The strength test left room for doubt">
-              <P>The <a className={LINK} href={REF.bowers}>1991 GHRP experiment by Bowers, Sartor, Reynolds and Badger</a> examined how a releasing hexapeptide interacted with GHRH. A combined GH response larger than the sum of the individual responses is evidence of synergy for those signals. It tells us little about recovery after injury.</P>
+              <P>In <a className={LINK} href={REF.bowers}>their 1991 rat experiments</a>, Bowers, Sartor, Reynolds and Badger studied a six-residue releasing peptide alongside GHRH. The two signals together released more GH than the sum of their separate effects. Neither the pentapeptide ipamorelin nor albumin-binding CJC-1295 was in that pair.</P>
               <P>In <a className={LINK} href={REF.nass}>Nass and colleagues’ randomized study of MK-677</a>, healthy older adults gained roughly a kilogram of fat-free mass over a year. The researchers detected no improvement in strength or physical function. They cautioned that the small sample and short follow-up limited their ability to detect functional changes. Fasting glucose rose. A blood draw, a body scan and a grip test each answered a different question.</P>
               <P>For athletes, check the <a href="https://www.wada-ama.org/en/prohibited-list" className={LINK}>WADA Prohibited List</a> for the competition year.</P>
             </Section>
@@ -178,6 +188,8 @@ export default function Article() {
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18057338/">Falutz J, Allas S, Blot K, Potvin D, Kotler D, Somero M, Berger D, Brown S, Richmond G, Fessel J, Turner R, Grinspoon S · N Engl J Med 2007</a></li>
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/10604470/">Kojima M, Hosoda H, Date Y, Nakazato M, Matsuo H, Kangawa K · Nature 1999</a></li>
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/9849822/">Raun K, Hansen BS, Johansen NL, Thøgersen H, Madsen K, Ankersen M, Andersen PH · Eur J Endocrinol 1998</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/10496658/">Gobburu JV, Agersø H, Jusko WJ, Ynddal L · Pharm Res 1999</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25331030/">Beck DE, Sweeney WB, McCarter MD, Ipamorelin 201 Study Group · Int J Colorectal Dis 2014</a></li>
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18981485/">Nass R, Pezzoli SS, Oliveri MC, Patrie JT, Harrell FE, Clasey JL, Heymsfield SB, Bach MA, Vance ML, Thorner MO · Ann Intern Med 2008</a></li>
                 <li><a href={REF.bowers} className={LINK}>Bowers, Sartor, Reynolds, Badger · Endocrinology 1991</a></li>
               </ul>
@@ -195,7 +207,7 @@ export default function Article() {
                 <CrossLink href="/hormones/ghrelin" label="Ghrelin reference (the second button)" />
                 <CrossLink href="/hormones/tesamorelin" label="Tesamorelin reference (the HIV lipodystrophy indication)" />
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose — four kinds of milligram" />
-                <CrossLink href="/hormones/ipamorelin" label="Ipamorelin reference (the selective GHRP)" />
+                <CrossLink href="/hormones/ipamorelin" label="Ipamorelin — the infusion study and the postoperative trial" />
                 <CrossLink href="/hormones/cjc-1295" label="CJC-1295 reference (and the DAC trade-off)" />
                 <CrossLink href="/families/growth-repair" label="The growth & repair family" />
                 <CrossLink href="/insights/the-pulse-is-the-message" label="The pulse is the message — the same rhythm logic, one axis over" />
@@ -301,9 +313,8 @@ function TwoButtons() {
         <text x={360} y={360} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">liver IGF-1 feedback (−) — the loop self-limits</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
-        Two separate receptors feed one gland, a brake holds it back, and IGF-1 feedback
-        caps how hard it can be driven. A secretagogue presses a button; it does not
-        replace the pulse.
+        Two receptors signal the same pituitary cells. Somatostatin inhibits GH release,
+        and IGF-1 feeds back on the system. The curve sketches normal pulses before stimulation.
       </figcaption>
     </figure>
   );

@@ -3,7 +3,7 @@ import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, Term, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -16,25 +16,27 @@ export const metadata: Metadata = insightMetadata(insight, "How to Read a Peptid
 const REF = {
   teichman: "https://pubmed.ncbi.nlm.nih.gov/16352683/", // Teichman et al. 2006, JCEM — CJC-1295 terminal half-life ~6–8 days
   ionescu: "https://pubmed.ncbi.nlm.nih.gov/17018654/", // Ionescu & Frohman 2006, JCEM — GH pulses persist under continuous CJC-1295; trough rises
-  bowers: "https://doi.org/10.1210/endo-128-4-2027", // Bowers et al. 1991, Endocrinology — GHRH + GHRP synergy
+  jette: "https://pubmed.ncbi.nlm.nih.gov/15817669/",
+  bowers: "https://pubmed.ncbi.nlm.nih.gov/2004615/",
+  gobburu: "https://pubmed.ncbi.nlm.nih.gov/10496658/",
 } as const;
 
 const FAQS = [
   {
     q: "What does half-life tell you about a peptide stack?",
-    a: "Half-life is how fast the concentration falls, and the dosing interval is how often the next dose arrives. Together they decide the shape the receptor sees: a brief pulse, or a level that never returns to baseline. A list that says morning, bedtime, or post-workout is asserting that shape. If no human half-life has been published, the assertion has nothing under it.",
+    a: "A half-life estimate describes one measured substance in a particular study. It tells you little about a combination unless the investigators also tested the combination and measured the outcome that interests you.",
   },
   {
-    q: "Why is CJC-1295 with DAC a different clock from CJC-1295 without it?",
-    a: "The drug-affinity complex lets the peptide bind albumin, and in people that stretches the terminal half-life to roughly six to eight days, with IGF-1 still elevated days later. The short GHRH fragment clears in minutes. A single name, CJC-1295, is printed on both. Ionescu and Frohman showed that growth-hormone pulses still occur during the long exposure, while the trough rises — so the long form does not delete the pulse, but it does stop the axis from returning to silence between doses.",
+    q: "Does the 5.8–8.1 day half-life apply to CJC-1295 without DAC?",
+    a: "Teichman and colleagues tested the albumin-binding form. The 29-residue analog lacks the modified lysine that attaches the longer molecule to albumin. The cited trials give no human half-life for that shorter chain.",
   },
   {
-    q: "Does adding tesamorelin to CJC-1295 and ipamorelin add a third effect?",
-    a: "No. Tesamorelin and CJC-1295 are both agonists at the GHRH receptor. Ipamorelin is an agonist at the ghrelin receptor, GHS-R1a, which is a second input, and the two receptors together release more growth hormone than either alone. A third name on the first receptor is the same signal again. Menus that list all three as a muscle stack are counting vials, not clocks.",
+    q: "Has the combination of CJC-1295 and ipamorelin been shown here to build muscle?",
+    a: "The cited combination experiment used a different peptide in rats. The human studies measured circulating hormones after individual drugs. Neither design tests whether people gained muscle or strength on the pair.",
   },
   {
-    q: "Can BPC-157 be timed to the morning because that is when recovery peptides work?",
-    a: "A morning instruction is a pharmacokinetic claim, and BPC-157 does not have a published human half-life to support one. The human record is a handful of uncontrolled reports; the first randomized trial that could speak to benefit has not reported. Scheduling a molecule whose concentration-over-time has not been measured is how a catalog turns a wish into a protocol.",
+    q: "Where does a morning instruction for BPC-157 come from?",
+    a: "A catalog gives a time of day. The human reports reviewed here leave the timing question open. A test of that claim would compare recovery at different times of administration.",
   },
 ];
 
@@ -66,151 +68,56 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The list is a menu. The clock is the pharmacology.">
-              <P>
-                Take a catalog entry that says &ldquo;morning.&rdquo; To interpret that word you need the formulation, route and human concentration curve. <Term slug="pharmacokinetics">Pharmacokinetics</Term> describes how quickly the concentration rises and falls.
-              </P>
-              <P>
-                That claim is checkable, and checking it is how a stack comes apart. Three
-                questions cover almost every list. Has a human <Term slug="half-life">half-life</Term> been measured? Does
-                that half-life, set against the interval, make a pulse or a plateau? Do the
-                names hit one receptor or two? The{" "}
-                <Link href="/insights/mechanism-is-not-proof" className={LINK}>
-                  evidence rung
-                </Link>{" "}
-                is the fourth question, and it does not move because the calendar looks tidy.
-              </P>
+            <Section title="Three clocks ran after one injection">
+              <P>Six days after a single injection, mean growth hormone was still above baseline. By day nine another signal, IGF-1, was still elevated. Which of those numbers gives you the drug’s <Term slug="half-life">half-life</Term>?</P>
+              <P>Neither. In <a className={LINK} href={REF.teichman}>two randomized trials reported in 2006</a>, S. L. Teichman and colleagues followed healthy adults aged 21 to 61 at two sites. They measured the concentration of <Link className={LINK} href="/hormones/cjc-1295">CJC-1295</Link> itself alongside two hormones the body produced in response.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Teichman’s trials of albumin-binding CJC-1295</caption>
+                  <thead><tr><th scope="col" className="p-2">Measured in blood</th><th scope="col" className="p-2">What the interval means</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">CJC-1295</th><td className="p-2">5.8–8.1 days, the estimated half-life of the drug.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Growth hormone (GH)</th><td className="p-2">At least six days above baseline on average after one injection.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">IGF-1</th><td className="p-2">Nine to eleven days above baseline on average after one injection.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>The numbers overlap. A reader following the IGF-1 curve would give the drug a longer life than the researchers measured.</P>
             </Section>
 
-            <Section title="One name, two clocks">
-              <P>
-                <Link href="/hormones/cjc-1295" className={LINK}>CJC-1295</Link> is printed
-                as if it were one compound. The short GHRH fragment — the form sold as
-                &ldquo;no DAC,&rdquo; sometimes as mod GRF 1-29 — is built to be gone. Native
-                GHRH itself lasts minutes in plasma; the fragment was made so a person could
-                ask the pituitary for a pulse and then get out of the way. The other form
-                wears a drug-affinity complex that sticks the peptide to albumin. In the human
-                study that measured it, the terminal half-life was on the order of{" "}
-                <Em>six to eight days</Em>, and IGF-1 was still up long after the injection (
-                <a href={REF.teichman} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Teichman et&nbsp;al., JCEM, 2006
-                </a>
-                ).
-              </P>
-              <P>
-                The long form does not delete the pulse. A second paper, in the same journal
-                the same year, sampled growth hormone often enough to show that bursts
-                continued while the trough and the mean sat higher (
-                <a href={REF.ionescu} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Ionescu &amp; Frohman, JCEM, 2006
-                </a>
-                ). What the albumin hitch changes is the silence between bursts. A secretagogue
-                was supposed to leave that silence intact — that is the whole argument against
-                injecting growth hormone itself, which replaces the rhythm with a plateau.
-                Stretch the half-life across a week and the axis never quite returns to the
-                quiet the sales page is promising.{" "}
-                <Link href="/insights/two-ways-to-ask-for-growth" className={LINK}>
-                  Two ways to ask for growth
-                </Link>{" "}
-                is the receptor story. The clock is why the receptor story can be undone by
-                a suffix on the vial.
-              </P>
-              <ClockCompare />
-              <Callout label="The suffix is the dose shape">
-                &ldquo;CJC-1295&rdquo; without the words &ldquo;with DAC&rdquo; or
-                &ldquo;without DAC&rdquo; is not a specification. One clears in minutes. The
-                other is still present days later. A stack that uses the bare name has not
-                chosen a clock.
-              </Callout>
+            <Section title="The extra lysine">
+              <P>A year earlier, L. Jetté and colleagues at ConjuChem had set three candidates against each other. All three stimulated GH release in cultured rat pituitary cells. In rats, one candidate gave four times the GH exposure of the starting fragment over two hours. <a className={LINK} href={REF.jette}>The developers chose CJC-1295</a> for a closer look.</P>
+              <P>Start with the first 29 residues of growth hormone-releasing hormone (GHRH). Four positions differ in the analog. Then comes residue 30, a lysine carrying the reactive group that fastens the peptide to albumin. Fifteen minutes after the injection, the researchers saw a signal on the albumin band in rat plasma. It was still there a day later.</P>
+              <Callout label="Where the sequence ends">When you see “no DAC,” check the last residue. In <a className={LINK} href="https://www.fda.gov/media/183819/download">FDA’s comparison of the five proposed forms</a>, the shorter chain ends at arginine 29. The drug affinity complex (DAC) depends on the modified lysine that comes next.</Callout>
+              <P>The difference matters in both directions. A six-day GH response belongs to the longer form. Calling the shorter one a pulse lasting minutes also takes a human measurement. Neither trial supplies it.</P>
             </Section>
 
-            <Section title="Two names on one button">
-              <P>
-                The muscle list that shows up everywhere is{" "}
-                <Link href="/hormones/cjc-1295" className={LINK}>CJC-1295</Link>,{" "}
-                <Link href="/hormones/ipamorelin" className={LINK}>ipamorelin</Link>, and{" "}
-                <Link href="/hormones/tesamorelin" className={LINK}>tesamorelin</Link>.
-                Counted as products, that is three. Counted as signals, it is two.
-              </P>
-              <P>
-                Tesamorelin and CJC-1295 are both agonists at the GHRH receptor — the
-                accelerator the hypothalamus already uses. Ipamorelin is an agonist at a
-                different receptor, GHS-R1a, the one ghrelin uses. Giving a GHRH-receptor
-                agonist together with a ghrelin-receptor agonist releases more growth hormone
-                than either alone; that synergy was shown decades ago and it is the one part
-                of the folklore that is actually a result (
-                <a href={REF.bowers} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Bowers et&nbsp;al., Endocrinology, 1991
-                </a>
-                ). Putting tesamorelin on top of CJC-1295 does not open a third path. It
-                presses the first button again. The only GHRH analog in that trio with an
-                approved outcome — visceral fat, in HIV lipodystrophy — is tesamorelin, and
-                that label does not transfer to the other two names because they share a
-                receptor.
-              </P>
-              <P>
-                The same arithmetic catches the opposite error, the one that treats a weekly
-                incretin as if it lived on the secretagogue&rsquo;s clock.{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link> is
-                engineered to a half-life of about a week; late in that week the level is
-                still about half of what it was the day after the injection, which is the
-                point of{" "}
-                <Link href="/insights/the-week-is-not-flat" className={LINK}>
-                  the week is not flat
-                </Link>
-                . A short GHRH fragment dosed at night is gone by morning. Drawing both on
-                one twelve-week bar, as a &ldquo;recomp stack,&rdquo; hides two exposures
-                that barely share an hour. How albumin binding and protease resistance buy
-                that week is{" "}
-                <Link href="/insights/peptide-half-life-engineering" className={LINK}>
-                  half-life engineering
-                </Link>
-                . The{" "}
-                <Link href="/tools/half-life" className={LINK}>calculator</Link> will draw
-                the curve once you have a real half-life to give it.
-              </P>
+            <Section title="The peaks kept their rhythm">
+              <P>A long-lived drug still left room for short bursts of GH. In 2006, <a className={LINK} href={REF.ionescu}>M. Ionescu and L. A. Frohman</a> sampled healthy men every twenty minutes overnight. One week after long-acting CJC-1295, pulse frequency and magnitude were unchanged. Between pulses, GH had risen 7.5-fold.</P>
+              <P>Now look at <Link className={LINK} href="/hormones/ipamorelin">ipamorelin</Link>. In <a className={LINK} href={REF.gobburu}>J. V. Gobburu’s 1999 infusion study</a>, GH peaked about 40 minutes after the start. The drug’s terminal half-life was two hours. At the GH peak the drug still had hours to go.</P>
             </Section>
 
-            <Section title="A clock you are not allowed to invent">
-              <P>
-                Recovery lists fail the first question, which makes the other two moot.
-                BPC-157, TB-500, and the copper peptide GHK-Cu are grouped because they are
-                sold for the same wish — tissue that heals faster — and then assigned
-                mornings, as if the hour were known. A morning is a statement that the
-                concentration peaks then and matters then. For{" "}
-                <Link href="/hormones/bpc-157" className={LINK}>BPC-157</Link> there is no
-                published human half-life to be early or late relative to. The human record
-                is uncontrolled clinic series; the randomized trial that could speak to
-                benefit has not reported. That audit is{" "}
-                <Link href="/insights/the-trial-that-hasnt-reported" className={LINK}>
-                  the trial that hasn&rsquo;t reported
-                </Link>
-                .
-              </P>
-              <P>
-                This is the move the long ebooks make, and it is worth naming because it
-                sounds like caution. They tell you to journal energy, to take the repair
-                peptide in the morning and the growth peptide at bedtime, to cycle so you
-                do not build tolerance. The journal is fine. The schedule is a story about
-                concentration over time, and a story about concentration requires a
-                measurement. Where the measurement exists — tesamorelin&rsquo;s daily GHRH
-                pulse, semaglutide&rsquo;s week, CJC-1295&rsquo;s albumin-bound days — use
-                it, and notice when two lines on the menu are the same line. Where it does
-                not exist, the answer is shorter than a protocol: the clock has
-                not been measured, so the hour on the page is decoration.
-              </P>
-              <Bullets
-                items={[
-                  ["Ask for the half-life first", "A time of day, a cycle, or a “loading week” is a claim that concentration has a shape. No published human half-life, no shape."],
-                  ["Compare the half-life to the interval", "Much shorter than the interval is a pulse. On the order of the interval is a level that is still there at the next dose. The long CJC-1295 raises the trough; it does not have to abolish pulses to stop being the silence it was sold as."],
-                  ["Count receptors, not vials", "CJC-1295 and tesamorelin are one GHRH-receptor signal. Ipamorelin is the second receptor, and that pair is the synergy. A third vial on the first receptor is not a third effect."],
-                  ["Then read the rung", "Synergy of GHRH plus a GHRP on growth-hormone release is a human result. A twelve-week muscle outcome for the gray-market list is not. Mechanism and a tidy calendar do not promote the rung."],
-                ]}
-              />
+            <Section title="A different pair in the 1991 experiment">
+              <P><Link className={LINK} href="/hormones/tesamorelin">Tesamorelin</Link> and CJC-1295 act at the GHRH receptor. Ipamorelin acts at the ghrelin receptor. Those <Link className={LINK} href="/insights/two-ways-to-ask-for-growth">two routes to GH release</Link> explain why the names appear together. A claim of synergy needs the names of the molecules in the experiment.</P>
+              <P>In <a className={LINK} href={REF.bowers}>Endocrinology in 1991</a>, C. Y. Bowers and colleagues studied GH release in rats. Their combination included GHRH and a synthetic peptide six residues long. Ipamorelin has five. Whether CJC-1295 and ipamorelin together improve strength in people remains unanswered.</P>
+              <P>A calendar is a poor substitute for <Term slug="pharmacokinetics">pharmacokinetics</Term>. For <Link className={LINK} href="/hormones/semaglutide">semaglutide</Link>, trace a week on a <Link className={LINK} href="/insights/the-week-is-not-flat">human concentration curve</Link>. For <Link className={LINK} href="/hormones/bpc-157">BPC-157</Link>, the <Link className={LINK} href="/insights/the-trial-that-hasnt-reported">reports of knee pain</Link> give no such curve. Even a perfect curve would leave the best time of day for recovery unsettled.</P>
             </Section>
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/16352683/">Teichman SL, Neale A, Lawrence B, Gagnon C, Castaigne JP, Frohman LA · J Clin Endocrinol Metab 2006</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/15817669/">Jetté L, Léger R, Thibaudeau K, Benquet C, Robitaille M, Pellerin I, Paradis V, van Wyk P, Pham K, Bridon DP · Endocrinology 2005</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/17018654/">Ionescu M, Frohman LA · J Clin Endocrinol Metab 2006</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/10496658/">Gobburu JV, Agersø H, Jusko WJ, Ynddal L · Pharm Res 1999</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/2004615/">Bowers CY, Sartor AO, Reynolds GA, Badger TM · Endocrinology 1991</a></li>
+              </ul>
+            </details>
 
             <FaqSection faqs={FAQS} />
-
+            <Section title="The comparison missing from the calendar">
+              <P><strong>Settled.</strong> The long-acting analog raised the level of GH between pulses a week later.</P>
+              <P><strong>Open.</strong> Does adding ipamorelin improve strength? A randomized trial would need the verified DAC molecule alone, ipamorelin alone, both together and placebo, with the same strength test before and after. The last measurement would be the weight each participant lifted.</P>
+            </Section>
             <AlsoOn essay="the-clock-under-the-list" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
@@ -231,43 +138,5 @@ export default function Article() {
       </main>
       <SiteFooter agent={false} />
     </>
-  );
-}
-
-function ClockCompare() {
-  const rows = [
-    { name: "GHRH fragment (no DAC)", clock: "Minutes", shape: "A pulse, then silence", tone: 0.35 },
-    { name: "CJC-1295 with DAC", clock: "About 6–8 days", shape: "Pulses continue; the trough stays up", tone: 0.7 },
-    { name: "Injected growth hormone", clock: "The dose sets a level", shape: "A plateau in place of the rhythm", tone: 0.95 },
-  ];
-  return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <figcaption className="border-b border-ink/10 px-5 py-4">
-        <div className="font-display text-sm font-semibold text-ink/80">Same wish, three clocks</div>
-        <p className="mt-1 text-xs leading-5 text-ink/45">
-          Asking for growth hormone is not one exposure. The half-life is the exposure.
-        </p>
-      </figcaption>
-      <ul className="divide-y divide-ink/[0.06]">
-        {rows.map((r) => (
-          <li key={r.name} className="grid gap-1 px-5 py-4 sm:grid-cols-[1.2fr_0.8fr_1.2fr] sm:items-center sm:gap-4">
-            <span className="text-sm font-medium text-ink/85">{r.name}</span>
-            <span className="font-mono text-xs text-accent">{r.clock}</span>
-            <span className="flex items-center gap-3 text-sm text-ink/60">
-              <span
-                className="h-1.5 flex-1 rounded-full bg-accent/20"
-                aria-hidden
-              >
-                <span
-                  className="block h-1.5 rounded-full bg-accent"
-                  style={{ width: `${r.tone * 100}%` }}
-                />
-              </span>
-              <span className="w-44 shrink-0 text-xs leading-5">{r.shape}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </figure>
   );
 }

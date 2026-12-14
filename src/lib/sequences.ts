@@ -210,11 +210,12 @@ export const SEQUENCES: PeptideSequence[] = [
   },
   {
     slug: "cjc-1295",
-    form: "Modified GHRH(1–29), the 29-residue core",
-    residues: "YADAIFTQSYRKVLAQLSARKLLQDILSR",
-    source: "FDA PCAC briefing (2024), citing Jetté 2005: D-Ala2, Gln8, Ala15, Leu27 versus GHRH(1–29)",
+    form: "CJC-1295 with DAC (30 residues)",
+    residues: "YADAIFTQSYRKVLAQLSARKLLQDILSRK",
+    source: "Jetté et al. (2005) and PubChem CID 91971820. The four substitutions are relative to GHRH(1–29).",
     marks: [
-      ...termini(29, "C-terminal arginine amide. The DAC form adds a maleimidopropionyl-lysine that is not in this 29-letter string."),
+      ...termini(30, "C-terminal lysine amide."),
+      { at: 30, kind: "modification", label: "DAC on Lys30", detail: "The added lysine carries the maleimidopropionyl group that binds albumin. The 29-residue analog ends at Arg29." },
       { at: 2, kind: "modification", label: "D-Ala2", detail: "D-alanine replaces L-alanine. The letter is still A." },
       { at: 8, kind: "modification", label: "Gln8", detail: "Glutamine replaces asparagine." },
       { at: 15, kind: "modification", label: "Ala15", detail: "Alanine replaces glycine." },
@@ -387,7 +388,7 @@ export const SEQUENCES: PeptideSequence[] = [
     marks: [
       ...termini(43, "Unmodified C-terminus (Ser43)."),
       { at: 1, kind: "modification", label: "N-acetyl-Ser1", detail: "N-terminal serine is acetylated after the initiator methionine is removed." },
-      { at: 17, kind: "modification", label: "LKKTETQ (17–23)", detail: "The fragment marketed as TB-500 is the N-acetylated form of this stretch." },
+      { at: 17, kind: "modification", label: "LKKTETQ (17–23)", detail: "Analysts identified the N-acetylated form of this stretch in a TB-500 sample." },
     ],
   },
   {
