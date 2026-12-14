@@ -68,6 +68,13 @@ const HALF_LIFE_NOTE: Record<Tier, string> = {
     "Half-life is poorly characterized in humans. The figure is indicative of order-of-magnitude, not an established value.",
 };
 
+// The weakest documented experiment is distinct from an unmeasured half-life.
+const EXPERIMENTS: Record<string, string> = {
+  "bpc-157": "The repair evidence includes rodent studies of injury after blood flow returns.",
+  "epitalon": "The developers counted passages in cultured human lung fibroblasts.",
+  "ghk-cu": "The MMP-2 finding comes from fibroblasts in culture.",
+};
+
 /** The per-claim records surfaced on a monograph, strongest data first. */
 export function monographClaims(h: Hormone): MonographClaim[] {
   const claims: MonographClaim[] = [];
@@ -78,6 +85,8 @@ export function monographClaims(h: Hormone): MonographClaim[] {
   if (tier) {
     claims.push({ field: "half_life", tier, scopeNote: HALF_LIFE_NOTE[tier] });
   }
+  const experiment = EXPERIMENTS[h.slug];
+  if (experiment) claims.push({ field: "experimental_model", tier: "preclinical", scopeNote: experiment });
   return claims;
 }
 

@@ -1,7 +1,8 @@
+import { relatedMolecules, neighborReasons } from "./related";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getHormone, HORMONES, hormoneFaq } from "./hormones";
-import { halfLifeTier, monographClaims } from "./hormone-evidence";
+import { halfLifeTier, monographClaims, monographFloor } from "./hormone-evidence";
 import { hormoneLd } from "./jsonld";
 import { regulatoryFor, regulatoryFaq } from "./regulatory";
 import { staticComparePairs } from "./compare";
@@ -151,5 +152,14 @@ test("published cardiovascular, gut and pituitary comparisons survive copy edits
     ["pyy", "cck"], ["crh", "oxytocin"],
   ]) {
     assert.ok(pairs.some(([x, y]) => x === a && y === b), a);
+  }
+});
+
+test("the repair pilot grades experiments without inventing clearance estimates", () => {
+  for (const slug of ["epitalon", "bpc-157", "ghk-cu"]) {
+    const h = getHormone(slug)!;
+    assert.equal(monographFloor(h)?.floor, "preclinical");
+    assert.equal(halfLifeTier(h), undefined);
+    assert.ok(relatedMolecules(h).every(item => neighborReasons[slug][item.slug]));
   }
 });
