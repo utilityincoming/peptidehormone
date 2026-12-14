@@ -24,7 +24,7 @@ Use Node 26, npm and a recent Chromium. Run `npm ci`, copy `.env.example` to `.e
 | `npm run evidence:refresh` | Refresh trial and publication counts. Review the generated diff. |
 | `npm run check:identifiers` and `npm run check:structure` | Check external identifiers and deposited coordinates |
 | `npm run gsc` | Generate private Search Console reports with a read-only service account |
-| `npm run indexnow:ping` | Submit the deployed public sitemap after production succeeds |
+| `npm run indexnow:ping -- before.json after.json --dry-run` | Preview changed production URLs without submitting |
 
 See [the UX audit](docs/ux-audit/README.md) for viewport and performance checks.
 
@@ -73,3 +73,9 @@ The [four-week experiment](docs/authority/README.md) reserves at most 69 questio
 Connect the repository to Vercel using its Next.js preset and Node 26. Configure preview and production separately. Keep a stable random PASS_SECRET per environment and configure Stripe keys, the matching one-time Price, signed webhook, durable KV, and a verified Resend sender. See [.env.example](.env.example) and [the checkout checklist](STRIPE_INTEGRATION_TODO.md). Keep server keys private. NEXT_PUBLIC values are public and included in client builds.
 
 Run all four checks above, verify a preview using Stripe test credentials, and check a receipt and redemption before promoting. On production verify the canonical domain, CSP response and sitemap. Set GOOGLE_SITE_VERIFICATION only for HTML-based Search Console verification. Submit [the sitemap](https://peptidehormone.com/sitemap.xml) once. The IndexNow workflow reads it after successful production deployments.
+
+### IndexNow
+
+Successful production deployments compare the current production build on the runner to the last successful Ping IndexNow revision on main. The cache stores only SHA-256 hashes keyed by sitemap URL. A cache miss rebuilds the previous revision, including on the first deployment. Failed submissions do not advance the baseline. Bump the cache key version on both steps when changing the fingerprint algorithm.
+
+The script checks the live key and sitemap, skips unchanged pages and sends only added or changed URLs still in the sitemap. It ignores framework scripts, style changes, nonces and shared site chrome outside main. A sitemap mismatch stops the run. For recovery or a deliberate full submission use Actions → Ping IndexNow → Run workflow on main → full. Locally, use `node scripts/indexnow-snapshot.mjs http://127.0.0.1:3100 before.json` against each production build (change the output name on the second run). Pass `--full --dry-run` to preview the entire sitemap.

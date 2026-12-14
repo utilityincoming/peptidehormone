@@ -1,25 +1,77 @@
 name: Ping IndexNow
 
-# After every successful production deploy (Vercel reports these via the
-# GitHub Deployments API), submit the live sitemap's URLs to IndexNow so
-# Bing/Yandex/Naver/Seznam pick up changes within minutes instead of weeks.
 on:
   deployment_status:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Submit the entire live sitemap
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   ping:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.deployment_status.state == 'success' &&
        github.event.deployment.environment == 'Production')
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - run: npm run indexnow:ping
+          cache: npm
+      - name: Manual full submission
+        if: inputs.full
+        run: npm run indexnow:ping -- --full
+      - name: Find last successful submission (including no-op runs)
+        id: previous
+        if: "!inputs.full"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list -w indexnow.yml -b main --status success -L 1 --json headSha --jq '.[0].headSha // empty')
+          [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo "No baseline. Run manually with full selected."; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Restore previous fingerprints
+        if: "!inputs.full"
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow.json
+          key: indexnow-v1-${{ steps.previous.outputs.sha }}
+      - name: Render current sitemap locally
+        if: "!inputs.full"
+        run: bash scripts/indexnow-build.sh . "$RUNNER_TEMP/current.json"
+      - name: Check out baseline on cache miss
+        if: "!inputs.full && steps.cache.outputs.cache-hit != 'true'"
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.previous.outputs.sha }}
+          path: .previous
+          persist-credentials: false
+      - name: Rebuild missing baseline
+        if: "!inputs.full && steps.cache.outputs.cache-hit != 'true'"
+        run: bash scripts/indexnow-build.sh .previous "$PWD/.indexnow.json"
+      - name: Submit new and changed live URLs
+        if: "!inputs.full"
+        run: |
+          npm run indexnow:ping -- .indexnow.json "$RUNNER_TEMP/current.json"
+          cp "$RUNNER_TEMP/current.json" .indexnow.json
+      - uses: actions/cache/save@v4
+        if: "!inputs.full && success() && steps.previous.outputs.sha != github.sha"
+        with:
+          path: .indexnow.json
+          key: indexnow-v1-${{ github.sha }}

@@ -30,6 +30,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm run check:voice
+      - run: node --test scripts/indexnow.test.mjs
       - name: Test the agent against disposable Redis and Postgres
         env:
           AGENT_TEST_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
