@@ -126,7 +126,7 @@ export function uniqueComparePairs(): [string, string][] {
 
 // Catalog parents group related records. They do not establish sequence origin.
 export function comparisonSummary(h: Hormone) {
-  if (h.slug === "tesamorelin") return h.lead;
+  if (h.slug === "tesamorelin") return "The FDA approved tesamorelin to reduce excess abdominal fat in adults with HIV-associated lipodystrophy.";
   if (h.slug === "pt-141") {
     return "The FDA approved bremelanotide for acquired, generalized hypoactive sexual desire disorder in premenopausal women.";
   }
