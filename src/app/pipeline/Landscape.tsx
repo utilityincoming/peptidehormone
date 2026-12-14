@@ -4,6 +4,7 @@ import data from "./q4-2026.json";
 import styles from "./pipeline.module.css";
 
 const base = "/landscape/2026-q4";
+const permalink = "https://peptidehormone.com/pipeline#q4-2026";
 const study = "https://clinicaltrials.gov/study/";
 const application = "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=";
 
@@ -105,6 +106,15 @@ export function Landscape() {
             <a href="#phase-ladder">Back to trials by phase ↑</a>
           </div>
         </div>
+        <section aria-labelledby="cite-q4-2026" className="mt-5 border-t border-ink/15 pt-6">
+          <h3 id="cite-q4-2026">Cite this report</h3>
+          <p className="mt-2 text-sm leading-6 text-secondary">
+            Peptide Hormone. <cite>Q4 2026 Peptide Development Landscape</cite>. Published{" "}
+            <time dateTime="2026-12-14">December 14, 2026</time>.{" "}
+            <a className="[overflow-wrap:anywhere]" href={permalink}>{permalink}</a>
+          </p>
+          <a href={base + "/peptide-landscape-2026-q4.bib"} download>Download citation (BibTeX)</a>
+        </section>
       </section>
     </Container>
   );
