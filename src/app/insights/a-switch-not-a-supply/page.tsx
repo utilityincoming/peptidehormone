@@ -62,18 +62,18 @@ export default function Article() {
                   </tbody>
                 </table>
               </div>
-              <P>The <a className={LINK} href={REF.mmp2}>culture report by Siméon A, Emonard H, Hornebeck W, Maquart FX · Life Sci 2000</a> contains a second surprise. GHK-Cu also increased secretion of TIMP-1 and TIMP-2, two proteins that inhibit enzymes in the same family. Counting the cutters leaves out the brakes.</P>
+              <P>The <a className={LINK} href={REF.mmp2}>culture report by Siméon A, Emonard H, Hornebeck W, Maquart FX · Life Sci 2000</a> contains a second surprise. GHK-Cu also increased secretion of TIMP-1 and TIMP-2, two proteins that inhibit enzymes in the same family. The enzyme count alone leaves you guessing how much of the scaffold broke down.</P>
             </Section>
             <Section title="Inside a rat wound, timing mattered">
               <P>A year earlier, the same laboratory had put wound chambers under the skin of Sprague-Dawley rats. In the <a className={LINK} href={REF.mmpWound}>animal experiment by Siméon A, Monier F, Emonard H, Gillery P, Birembaut P, Hornebeck W, Maquart FX · J Invest Dermatol 1999</a>, the investigators distinguished the inactive precursor from active MMP-2. The increases after GHK-Cu injections came late in healing, on day 18 or 22 depending on the form measured.</P>
               <P>Follow the copper across those experiments. In one it went straight into the culture medium. In the other it went into a chamber under the skin. A cream starts on the other side of the barrier.</P>
             </Section>
             <Section title="The cream has a further obstacle">
-              <P>Check which ingredient the formulation study used. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">topical delivery review by Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR · Bioimpacts 2025</a> distinguishes GHK-Cu from GHK with a fatty acid attached. Water solubility and stability affect how much of each reaches the skin.</P>
+              <P>Before you compare two creams, check which ingredient the formulation study used. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">topical delivery review by Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR · Bioimpacts 2025</a> distinguishes GHK-Cu from GHK with a fatty acid attached. Water solubility and stability affect how much of each reaches the skin.</P>
               <Callout label="Does GHK-Cu need to be cycled?">Neither experiment compared continuous and intermittent use in people. Neither supplies a reason to take a break of any particular length.</Callout>
               <P>The <Link href="/hormones/ghk-cu" className={LINK}>GHK-Cu monograph</Link> separates topical delivery from systemic exposure.</P>
             </Section>
-            <Section title="Settled and open">
+            <Section title="The other cheek supplies the control">
               <P><strong>Settled.</strong> Copper ions alone reproduced the rise in MMP-2 in the fibroblast experiment.</P>
               <P><strong>Open.</strong> Does GHK-Cu reduce wrinkle depth beyond the effect of the moisturizer? Randomize which side of the face gets the finished cream and give the other side the identical base without GHK-Cu. Have a blinded reader measure the same creases before and after treatment.</P>
             </Section>
