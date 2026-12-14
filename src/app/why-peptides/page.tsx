@@ -130,7 +130,7 @@ export default function WhyPeptides() {
               </P>
             </Section>
 
-            <Section kicker="Evidence limits" title="The two truths">
+            <Section kicker="Evidence limits" title="Receptor binding and patient outcomes">
               <P>
                 A receptor experiment tells you where a molecule binds. To find out whether
                 anyone felt better, open the trial and look for the outcome it measured.
@@ -138,7 +138,6 @@ export default function WhyPeptides() {
               <ul className="space-y-2.5 text-[15px] leading-7">
                 <CrossLink href="/catalog" label="Browse the catalog — every molecule, graded and cross-linked" />
                 <CrossLink href="/insights/peptide-half-life-engineering" label="How semaglutide lasts a week: two minutes to seven days" />
-                <CrossLink href="/methodology" label="Methodology & standards — how we source, grade, and bound this reference" />
               </ul>
             </Section>
 

@@ -1,13 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
-export const alt = "SLU-PP-332 vs BAM15: burning fuel is not the same as getting fit";
+import { essayImage } from "@/lib/essay-image";
+import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
+
+const post = getInsight("slu-pp-332-vs-bam15")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export default async function Image() {
-  return new ImageResponse(ogImage({
-    eyebrow: "Insight · metabolic mechanisms",
-    title: "SLU-PP-332 vs BAM15",
-    subtitle: "Burning fuel is not the same as getting fit. Two mechanisms, real mouse data, unanswered human questions.",
-    accent: "#2C5F86",
-  }), { ...size, fonts: await ogFonts() });
+
+export default function Image() {
+  return essayImage(post, "#2C5F86");
 }

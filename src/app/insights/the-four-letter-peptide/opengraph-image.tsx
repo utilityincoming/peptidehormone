@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "The four-letter peptide — epitalon, Ala-Glu-Asp-Gly, the synthetic stand-in for a pineal extract, and why its telomerase and melatonin claims rest on one group's unreplicated work";
+const post = getInsight("the-four-letter-peptide")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-four-letter-peptide")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Repair & regenerative",
-      title: insight.title,
-      subtitle: "Epitalon: four residues, a very large claim.",
-      accent: "#885768", // repair family accent (rose)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#885768");
 }

@@ -21,6 +21,7 @@ test("a keyboard reader can widen profile prose with JavaScript disabled", async
     const width = () => prose.evaluate(el => el.getBoundingClientRect().width);
     await page.evaluate(() => document.fonts.ready);
     const standard = await width();
+    await expect(page.getByRole("group", {name:"Reading width"}).locator("legend")).toBeVisible();
     await page.getByRole("radio", {name:"Standard"}).focus();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", {name:"Wide"})).toBeChecked();

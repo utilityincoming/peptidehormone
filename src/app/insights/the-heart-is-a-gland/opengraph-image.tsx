@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The heart is a gland — the natriuretic peptides ANP, BNP and CNP, why BNP is the heart-failure blood test, why sacubitril protects the signal instead of supplying it, and how CNP became a bone-growth drug";
+const post = getInsight("the-heart-is-a-gland")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-heart-is-a-gland")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Cardiovascular & natriuretic",
-      title: insight.title,
-      subtitle: "The peptides the heart secretes to shed the load that stretches it.",
-      accent: "#2F6B52", // cardiovascular family accent (teal)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#2F6B52");
 }

@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The pulse is the message — why the reproductive axis reads the rhythm of GnRH, not its amount: pulsatile stimulates, continuous suppresses, and kisspeptin is the gate";
+const post = getInsight("the-pulse-is-the-message")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-pulse-is-the-message")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Reproductive & gonadal",
-      title: insight.title,
-      subtitle: "The same molecule, pulsed or constant, switches the axis on or off.",
-      accent: "#885768", // reproductive-gonadal family accent (rose)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#885768");
 }

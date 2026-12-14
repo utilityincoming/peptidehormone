@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "When the mix goes solid: opposite charge bricks a peptide blend, and the molecules that stay dissolved are chemically rewritten before a receptor ever sees them";
+const post = getInsight("when-the-mix-goes-solid")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("when-the-mix-goes-solid")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Incretins & metabolic",
-      title: insight.title,
-      subtitle: "Charge crashes the vial. Chemistry rewrites what remains.",
-      accent: "#34566A",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The hormone we tried to block — glucagon's path from insulin contaminant and diabetes villain to a designed-in component of survodutide and retatrutide";
+const post = getInsight("the-hormone-we-tried-to-block")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-hormone-we-tried-to-block")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Incretins & metabolic",
-      title: insight.title,
-      subtitle: "Glucagon: blamed for diabetes, now built into weight-loss drugs.",
-      accent: "#34566A",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

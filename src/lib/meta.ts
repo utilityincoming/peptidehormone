@@ -102,6 +102,6 @@ export function insightMetadata(insight: Insight, title: string): Metadata {
   title = title.replace(/\s+[—·|-]\s+Reference Guide$/, "");
   return pageMetadata({
     path, title, cardTitle: insight.title, article: true, image: `/insights/${insight.slug}/opengraph-image`,
-    description: clampWords(insight.dek, MAX),
+    description: insight.summary,
   });
 }

@@ -64,7 +64,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -137,7 +137,7 @@ export default function Article() {
               </P>
               <SameLockTwoKeys />
               <P>
-                Orforglipron activates the GLP-1 receptor without a peptide chain. Investigators compared it with placebo in a phase 2 obesity trial ({" "}
+                Orforglipron activates the GLP-1 receptor without a peptide chain. Investigators compared it with placebo in a phase 2 obesity trial (
                 <a href={REF.orforglipron} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Wharton et&nbsp;al., NEJM, 2023
                 </a>
@@ -234,7 +234,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <P>For the mechanism and safety questions behind the helper—not just the absorbed percentage—read <Link href="/insights/permeation-enhancers" className={LINK}>SNAC versus sodium caprate (C10): barrier effects, recovery and what else might cross</Link>. These are different enhancers, and evidence for one formulation does not validate another.</P>
+            <P>For the mechanism and safety questions behind the helper — not just the absorbed percentage — read <Link href="/insights/permeation-enhancers" className={LINK}>SNAC versus sodium caprate (C10): barrier effects, recovery and what else might cross</Link>. These are different enhancers, and evidence for one formulation does not validate another.</P>
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />

@@ -99,12 +99,12 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
   for (const i of INSIGHTS) {
     const family = getFamily(i.family);
     const extra = i.slug === "eloratzp" ? "EloraTZP elora tzp" : "";
-    const keywords = [family?.name, ...(i.hormones ?? []), extra].filter(Boolean).join(" ");
+    const keywords = [family?.name, i.dek, ...(i.hormones ?? []), extra].filter(Boolean).join(" ");
     records.push({
       id: `insight:${i.slug}`,
       kind: "Insight",
       title: i.title,
-      subtitle: truncate(i.dek),
+      subtitle: i.summary,
       href: `/insights/${i.slug}`,
       keywords: keywords.toLowerCase(),
       weight: 4,

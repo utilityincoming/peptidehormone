@@ -1,22 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "The receptor outlived the drug — calcitonin's osteoporosis spray faded, but its receptor, paired with a RAMP, is the amylin receptor behind today's obesity drugs.";
+const post = getInsight("the-receptor-outlived-the-drug")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-receptor-outlived-the-drug")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Calcium & bone",
-      title: insight.title,
-      subtitle:
-        "Calcitonin's drug faded; its receptor, paired with a RAMP, became the amylin receptor behind the obesity agonists.",
-      accent: "#386982",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#386982");
 }

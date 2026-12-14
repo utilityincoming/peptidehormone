@@ -68,7 +68,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-ink/70">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {insight.readingMinutes} min read · reviewed {insight.reviewed}
+              {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -101,8 +101,8 @@ export default function Article() {
                 Peptides are not one stability class. Sequence, concentration, pH, salts,
                 excipients, temperature, interfaces, and agitation can all change the risk
                 of aggregation. A review of therapeutic-peptide stability documents all of
-                those variables and includes familiar molecules—GLP-1, glucagon, amylin,
-                insulin, calcitonin—as examples of peptides that can aggregate under
+                those variables and includes familiar molecules — GLP-1, glucagon, amylin,
+                insulin, calcitonin — as examples of peptides that can aggregate under
                 particular conditions (
                 <a href={REF.aggregation} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Zapadka et al., 2017 · PMID 29147559
@@ -148,7 +148,7 @@ export default function Article() {
 
             <Section title="A label-first reconstitution sequence">
               <P>
-                This is the general safety sequence—read it alongside, not instead of, the
+                This is the general safety sequence — read it alongside, not instead of, the
                 product&rsquo;s own Instructions for Use, which govern the exact volume and dose.
               </P>
               <Bullets
@@ -157,7 +157,7 @@ export default function Article() {
                   ["Set up a clean field", "Wash and dry hands. Use a clean, dry preparation surface away from sinks, food, used sharps, and other contamination sources. Gather the exact diluent, new sterile syringe and needle, alcohol swabs, and a sharps container before starting."],
                   ["Use aseptic technique", "Disinfect the vial stoppers and let them dry. Do not touch the stopper after cleaning, the needle, or any sterile connection. Use a new sterile needle and syringe for every vial access unless the product's own single-procedure instructions explicitly direct otherwise."],
                   ["Transfer the labeled volume", "Draw and add only the volume specified for that exact vial. Direct the liquid as the product instructions show; do not improvise pressure, venting, or needle changes."],
-                  ["Mix exactly as directed", "Roll, swirl, or gently agitate only as the label instructs. Do not assume that shaking is acceptable—or that it is forbidden—without checking the product-specific directions."],
+                  ["Mix exactly as directed", "Roll, swirl, or gently agitate only as the label instructs. Do not assume that shaking is acceptable — or that it is forbidden — without checking the product-specific directions."],
                   ["Inspect the result", "Use only if its appearance matches the label. For a solution expected to be clear and colorless, do not use it if it remains cloudy, discolored, foamy beyond the stated settling time, or contains particles."],
                   ["Label the clock", "Write the date and time of reconstitution and the product-specific discard date. Store it exactly as directed; refrigeration is not a universal answer."],
                   ["Dispose safely", "Put used needles and syringes directly into an appropriate sharps container. Never leave a needle parked through the stopper between uses."],

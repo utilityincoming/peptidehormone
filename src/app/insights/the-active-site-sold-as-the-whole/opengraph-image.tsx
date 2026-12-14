@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The active site, sold as the whole — Thymosin β4 has 43 residues. Researchers found seven of them in a sample labeled TB-500.";
+const post = getInsight("the-active-site-sold-as-the-whole")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-active-site-sold-as-the-whole")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · evidence",
-      title: insight.title,
-      subtitle: insight.summary,
-      accent: "#885768",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#885768");
 }

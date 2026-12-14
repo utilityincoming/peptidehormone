@@ -1,19 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "A chromatogram, an intact mass and a potency assay answer different questions.";
+const post = getInsight("the-complexity-ladder")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-complexity-ladder")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · sourcing & complexity",
-      title: insight.title,
-      subtitle: "A chromatogram, an intact mass and a potency assay answer different questions.",
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

@@ -1,19 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "The GLP-3 bull case — Five phase 3 trials put retatrutide to different tests. The choice of comparator changes what each result means.";
+const post = getInsight("glp-3-bull-case")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("glp-3-bull-case")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · evidence",
-      title: insight.title,
-      subtitle: insight.summary,
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post);
 }

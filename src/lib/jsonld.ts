@@ -304,7 +304,7 @@ export function insightLd(
     "@id": url,
     headline: insight.title,
     datePublished: insight.published,
-    description: insight.dek,
+    description: insight.summary,
     url,
     inLanguage: "en",
     image: `${url}/opengraph-image`,

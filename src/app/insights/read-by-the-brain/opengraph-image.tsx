@@ -1,21 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt =
-  "Read by the brain — brenipatide points tirzepatide's GIP/GLP-1 machinery at addiction and depression, a bold Phase 3 bet that incretin signaling reaches the brain's reward circuitry";
+const post = getInsight("read-by-the-brain")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("read-by-the-brain")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Incretins & metabolic",
-      title: insight.title,
-      subtitle: "Brenipatide's bet: the incretin signal, read by the reward system.",
-      accent: "#34566A", // incretins-metabolic family accent (indigo)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#34566A");
 }

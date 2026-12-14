@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -14,6 +15,10 @@ import { TierBadge, EvidenceFloor } from "@/components/evidence";
 import { TIERS as TIER_META, TIER_ORDER, type Claim, type Tier } from "@/lib/evidence/types";
 import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
 
+// Publish the same six devices and prohibited-language inventory used by editors.
+const voice = readFileSync("VOICE.md", "utf8");
+const devices = Array.from(voice.matchAll(/^\d+\. (.+)$/gm), match => match[1]);
+const prohibited = voice.split("## Prohibited language")[1].trim().split(" Use “free”")[0];
 const MOLECULES = HORMONES.length;
 const FAMILY_COUNT = FAMILIES.length;
 const REFERENCE_COUNT = Object.values(REFERENCES).reduce((n, list) => n + list.length, 0);
@@ -212,6 +217,21 @@ export default function Methodology() {
               </P>
             </Section>
 
+            <Section kicker="Style note" title="How we write a claim">
+              <P>Write one checkable claim per sentence. Identify who measured what, in which
+                population or model. Distinguish an investigator’s paper from a sponsor’s announcement
+                and a trial registration from posted results.</P>
+              <h3 className="font-display text-xl font-semibold">Six devices</h3>
+              <P>Use each at most once per page. Repeated measurements and citations are exempt.</P>
+              <ol className="list-decimal space-y-1 pl-6 leading-7">
+                {devices.map(device => <li key={device}>{device}</li>)}
+              </ol>
+              <h3 className="font-display text-xl font-semibold">Language we exclude</h3>
+              <P>{prohibited}</P>
+              <P>Keep summaries within 22 words. Give the reader a concrete detail before a question.
+                State what the record supports and name the uncertainty that remains.</P>
+            </Section>
+
             <Section kicker="Feedback" title="Corrections &amp; contact">
               <P>
                 If you find a stale citation, a misread mechanism or a grade the evidence no longer supports, send the record. We correct the entry or explain why the grade stands.
@@ -234,6 +254,7 @@ export default function Methodology() {
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">See the standard at work</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+                <CrossLink href="/corrections" label="Dated corrections and supporting records" />
                 <CrossLink href="/catalog" label="Browse the full catalog" />
                 <CrossLink href="/hormones/glp-1" label="A monograph, with its references" />
                 <CrossLink href="/insights" label="Insights — the longer arguments" />

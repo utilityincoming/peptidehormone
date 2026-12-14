@@ -1,20 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImage, ogFonts, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { essayImage } from "@/lib/essay-image";
 import { getInsight } from "@/lib/insights";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "AOD-9604 from a mouse experiment to a 24-week obesity trial.";
+const post = getInsight("the-half-that-did-nothing")!;
+export const alt = post.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default async function Image() {
-  const insight = getInsight("the-half-that-did-nothing")!;
-  return new ImageResponse(
-    ogImage({
-      eyebrow: "Insight · Growth & repair",
-      title: insight.title,
-      subtitle: "AOD-9604 from a mouse experiment to a 24-week obesity trial.",
-      accent: "#2C5F86", // growth-repair family accent (blue)
-    }),
-    { ...size, fonts: await ogFonts() },
-  );
+export default function Image() {
+  return essayImage(post, "#2C5F86");
 }

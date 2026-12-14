@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/what-is-a-peptide-hormone",
     "/why-peptides",
     "/methodology",
+    "/corrections",
     "/research",
     "/compare",
   ];
