@@ -693,3 +693,12 @@ main article .article-prose { font-family: Georgia, "Times New Roman", serif; fo
 }
 section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .availability-index .reference-card > [id] { background-color: var(--surface-raised); }
+
+@keyframes passage-turn {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-masthead .brand-lockup:focus-visible > svg {
+    animation: passage-turn 600ms ease-in-out;
+  }
+}

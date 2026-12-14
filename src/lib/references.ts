@@ -63,7 +63,7 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
   pramlintide: [
     { pmid: "21564002", title: "Pramlintide and the treatment of diabetes: a review of the data since its introduction", source: "Expert opinion on pharmacotherapy", year: "2011" },
-    { pmid: "30000033", title: "Pramlintide", source: "", year: "2006" },
+    { pmid: "33727283", title: "AM833 Is a Novel Agonist of Calcitonin Family G Protein-Coupled Receptors: Pharmacological Comparison with Six Selective and Nonselective Agonists", source: "The Journal of pharmacology and experimental therapeutics", year: "2021" },
   ],
   cagrilintide: [
     { pmid: "34798060", title: "Once-weekly cagrilintide for weight management in people with overweight and obesity: a multicentre, randomised, double-blind, placebo-controlled and active-controlled, dose-finding phase 2 trial", source: "Lancet (London, England)", year: "2021" },
@@ -131,7 +131,7 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
   vasopressin: [
     { pmid: "11091117", title: "Vasopressin receptors", source: "Trends in endocrinology and metabolism: TEM", year: "2000" },
-    { pmid: "29999710", title: "Vasopressin", source: "", year: "2006" },
+    { pmid: "7532304", title: "Vasopressin increases water permeability of kidney collecting duct by inducing translocation of aquaporin-CD water channels to plasma membrane", source: "Proceedings of the National Academy of Sciences of the United States of America", year: "1995" },
   ],
   crh: [
     { pmid: "3292914", title: "Corticotropin-releasing hormone", source: "The New England journal of medicine", year: "1988" },
@@ -190,7 +190,7 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "16423810", title: "Parathyroid hormone: past and present", source: "The Journal of endocrinology", year: "2005" },
   ],
   calcitonin: [
-    { pmid: "29999768", title: "Calcitonin", source: "", year: "2006" },
+    { pmid: "12632184", title: "Calcitonin inhibits proton extrusion in resorbing rat osteoclasts via protein kinase A", source: "Pflugers Archiv : European journal of physiology", year: "2003" },
     { pmid: "10519914", title: "Calcitonin", source: "Current medicinal chemistry", year: "1999" },
   ],
   pthrp: [
@@ -266,7 +266,7 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "12083977", title: "Clinical pharmacokinetics of depot leuprorelin", source: "Clinical pharmacokinetics", year: "2002" },
   ],
   goserelin: [
-    { pmid: "31644049", title: "Goserelin", source: "", year: "2012" },
+    { pmid: "39975513", title: "Efficacy of goserelin in ovarian function suppression and preservation for pre- and perimenopausal breast cancer patients: a systematic review", source: "Therapeutic advances in medical oncology", year: "2025" },
     { pmid: "35123662", title: "Aromatase inhibitors versus tamoxifen in premenopausal women with oestrogen receptor-positive early-stage breast cancer treated with ovarian suppression: a patient-level meta-analysis of 7030 women from four randomised trials", source: "The Lancet. Oncology", year: "2022" },
   ],
   cetrorelix: [

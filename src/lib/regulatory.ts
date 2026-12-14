@@ -618,7 +618,7 @@ const SOURCE_OVERRIDE: Record<string, RegulatorySource> = {
   "thymosin-alpha-1": { label: "FDA review", url: "https://www.fda.gov/media/183820/download" },
   myostatin: dailymed("apitegromab"),
   "ghk-cu": FDA_SAFETY_RISKS,
-  lh: { label: "FDA withdrawal of Luveris approval", url: "https://www.federalregister.gov/documents/2016/04/12/2016-08336/emd-serono-withdrawal-of-approval-of-a-new-drug-application-for-luveris" },
+  lh: { label: "FDA withdrawal of Luveris approval", url: "https://www.govinfo.gov/content/pkg/FR-2016-04-12/pdf/2016-08336.pdf" },
   kisspeptin: FDA_SAFETY_RISKS,
   survodutide: { label: "SYNCHRONIZE-CVOT", url: "https://clinicaltrials.gov/study/NCT06077864" },
 };

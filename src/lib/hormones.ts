@@ -1455,7 +1455,7 @@ const BASE: Entry[] = [
       {
         text: "In 2016 the FDA withdrew approval of Luveris, a recombinant LH product, at EMD Serono’s request. The notice gives no role to hCG in that decision.",
         sources: [
-          { label: "FDA withdrawal notice", url: "https://www.federalregister.gov/documents/2016/04/12/2016-08336/emd-serono-withdrawal-of-approval-of-a-new-drug-application-for-luveris" },
+          { label: "FDA withdrawal notice", url: "https://www.govinfo.gov/content/pkg/FR-2016-04-12/pdf/2016-08336.pdf" },
         ],
       },
     ],

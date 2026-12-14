@@ -254,3 +254,18 @@ test("physiology links reach distinct monographs without displacing parent or ch
     }
   }
 });
+
+test("journal citations have venues and the receptor comparison cites its assay", async () => {
+  const { referencesFor } = await import("./references");
+  const { sourceForAction } = await import("./receptor-sources");
+  for (const h of HORMONES) {
+    for (const record of referencesFor(h.slug)) {
+      assert.ok(record.source.trim(), `${h.slug}: missing journal for PMID ${record.pmid}`);
+    }
+  }
+  const assay = sourceForAction(getHormone("pramlintide")!, "AMY");
+  assert.equal(assay?.url, "https://pubmed.ncbi.nlm.nih.gov/33727283/");
+  assert.ok(referencesFor("pramlintide").some(r => r.pmid === "33727283"));
+  assert.equal(regulatoryFor("lh")?.source?.url,
+    "https://www.govinfo.gov/content/pkg/FR-2016-04-12/pdf/2016-08336.pdf");
+});
