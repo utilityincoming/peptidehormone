@@ -29,7 +29,7 @@ const REF = {
 const FAQS = [
   {
     q: "What is epitalon?",
-    a: "Epitalon (also spelled epithalon or epithalone) is a synthetic tetrapeptide with the sequence Ala-Glu-Asp-Gly. It was designed in Russia as a defined, synthetic counterpart to epithalamin, a crude peptide extract of bovine pineal gland. It has no established receptor and is not an approved medicine in the US, EU or UK; it is sold as a research chemical.",
+    a: "Epitalon (also spelled epithalon or epithalone) is a synthetic tetrapeptide with the sequence Ala-Glu-Asp-Gly. It was designed in Russia as a defined, synthetic counterpart to epithalamin, a crude peptide extract of bovine pineal gland. It has no established receptor.",
   },
   {
     q: "Is epitalon the same as epithalamin?",
@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Is epitalon proven to extend lifespan?",
-    a: "No. In female SHR mice, maximum lifespan rose 12.3% while mean lifespan and overall spontaneous tumor incidence were unchanged. The group reported fewer cases of leukemia. A study with stratified randomization reported lower mortality in older people given pineal and thymus peptide preparations. Those preparations differ from synthetic Epitalon. Epitalon has no regulatory approval for any indication.",
+    a: "No. In female SHR mice, maximum lifespan rose 12.3% while mean lifespan and overall spontaneous tumor incidence were unchanged. The group reported fewer cases of leukemia. A study with stratified randomization reported lower mortality in older people given pineal and thymus peptide preparations. Those preparations differ from synthetic Epitalon.",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function Article() {
                   <tbody>
                     <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Mean lifespan</th><td className="p-2">No detectable change.</td></tr>
                     <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Maximum lifespan</th><td className="p-2">12.3% longer.</td></tr>
-                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Spontaneous tumors</th><td className="p-2">Overall incidence unchanged. Leukemia was less frequent.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Spontaneous tumors</th><td className="p-2">No change in total spontaneous tumor incidence. Leukemia was less frequent.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -110,7 +110,7 @@ export default function Article() {
               <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
               The mice started at three months. Leukemia fell while overall spontaneous tumor incidence was unchanged. The human extract study describes stratified randomization.
             </p>
-            <Section title="Settled and open">
+            <Section title="The cells left a question measured in years">
               <P><strong>Settled.</strong> The developers measured ten extra passages in a human cell culture. Their mouse study found no increase in mean lifespan.</P>
               <P><strong>Open.</strong> Would synthetic AEDG alone change survival in older adults? An independent randomized trial would have to compare the verified tetrapeptide with placebo and follow both groups for deaths and incident cancers. The unit on that survival curve would be years.</P>
             </Section>

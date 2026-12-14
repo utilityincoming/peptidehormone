@@ -39,7 +39,7 @@ const REF = {
 const FAQS = [
   {
     q: "Was the first human study of BPC-157 published in September 2026?",
-    a: "No. As of early October 2026 PubMed indexes no new human study of BPC-157 from August or September 2026 — only reviews, and one critical review of the rodent ischemia-reperfusion literature (19 September 2026). The three published human reports date from 2021, 2024 and 2025; the first randomized, placebo-controlled trial (NCT07437547, acute hamstring strain, n=120) is still recruiting, with primary completion estimated for February 2027. If you have seen a 'first human trial' headline, check what it links to: the registry lists planned measurements and the July vote concerns compounding.",
+    a: "No. Lee and Padgett published the knee series in 2021. The September 2026 paper by Demirtaş reviewed rodent experiments. Check NCT07437547 for the placebo comparison in athletes. Its target enrollment of 120 describes the study plan.",
   },
   {
     q: "What human evidence for BPC-157 actually exists?",
@@ -138,7 +138,7 @@ export default function Article() {
                 ))}
               </dl>
             </section>
-            <Section title="Settled and open">
+            <Section title="The missing number is a difference in days">
               <P><strong>Settled.</strong> Eleven of twelve patients reported less knee pain after BPC-157 alone. The clinic had no placebo group to call.</P>
               <P><strong>Open.</strong> Does BPC-157 shorten recovery when both groups get the same rehabilitation? BPC-HAMSTR has yet to post the comparison. Look for the difference between the two groups in days to unrestricted sport.</P>
             </Section>
