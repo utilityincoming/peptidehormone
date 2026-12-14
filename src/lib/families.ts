@@ -19,6 +19,8 @@ export interface Family {
   examples: string;
   /** Hub hero subtitle. */
   tagline: string;
+  /** Search snippet when tagline + overview can't reach a useful length. */
+  metaDescription?: string;
   /** 2–3 short paragraphs of orientation. */
   overview: string[];
   /** Key hormones / receptors with a one-line role each. */
@@ -36,6 +38,7 @@ export const FAMILIES: Family[] = [
     accent: "text-accent",
     blurb: "Glucose-dependent signaling that reshaped obesity and diabetes care.",
     examples: "GLP-1 · GIP · glucagon · amylin · insulin",
+    metaDescription: "GLP-1 and GIP amplify glucose-dependent insulin release after meals. See how incretins, insulin, glucagon and amylin set glucose tone and shape drugs.",
     tagline: "The glucose-sensing peptides behind the modern metabolic toolkit.",
     overview: [
       "Incretin hormones are released from the gut in response to a meal and amplify insulin secretion in a glucose-dependent way — the so-called incretin effect, where oral glucose triggers far more insulin than the same load given intravenously.",
@@ -98,6 +101,7 @@ export const FAMILIES: Family[] = [
     accent: "text-accent-amber",
     blurb: "Pigmentation, appetite, inflammation, and sexual function from one receptor family.",
     examples: "α-MSH · MC1R–MC5R · setmelanotide",
+    metaDescription: "Melanocortins are POMC-derived peptides acting on five receptors, MC1R to MC5R, governing pigmentation, cortisol, appetite and energy balance.",
     tagline: "One peptide family, five receptors, strikingly different physiology.",
     overview: [
       "The melanocortin system is built from peptides cleaved from pro-opiomelanocortin (POMC) — α-, β-, and γ-MSH and ACTH — acting on five G-protein-coupled receptors, MC1R through MC5R, each with its own tissue distribution and physiology.",

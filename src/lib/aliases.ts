@@ -37,6 +37,42 @@ export function aliasesFor(slug: string): string[] {
 }
 
 const profileSnippets: Partial<Record<string, { title?: string; description: string }>> = {
+  gip: {
+    description: "GIP is the second incretin: K-cells release it after a meal to boost glucose-dependent insulin release. Its fat-tissue and brain actions differ from GLP-1.",
+  },
+  glucagon: {
+    description: "Glucagon raises blood glucose during fasting by driving liver glycogenolysis and gluconeogenesis. It opposes insulin and also increases energy expenditure.",
+  },
+  amylin: {
+    description: "Amylin is co-secreted with insulin. It slows gastric emptying, suppresses glucagon after meals and promotes satiety, shaping the post-meal glucose curve.",
+  },
+  "growth-hormone": {
+    description: "Growth hormone (GH) is released from the pituitary in pulses set by GHRH and somatostatin. Much of its anabolic effect runs through liver-made IGF-1.",
+  },
+  "igf-1": {
+    description: "IGF-1 is made mainly in the liver in response to growth hormone and carries out much of GH's growth effect. Binding proteins control how much is available.",
+  },
+  ghrh: {
+    description: "GHRH is the hypothalamic signal that tells the pituitary to make and release growth hormone. Somatostatin opposes it; analogs amplify natural GH pulses.",
+  },
+  acth: {
+    description: "ACTH is a POMC-derived melanocortin that acts at MC2R on the adrenal cortex to drive cortisol synthesis. It is the pituitary output of the HPA stress axis.",
+  },
+  vasopressin: {
+    description: "Vasopressin (ADH) is released as plasma osmolality rises. It promotes water reabsorption via kidney V2 receptors and constricts blood vessels via V1.",
+  },
+  cck: {
+    description: "Cholecystokinin (CCK) is released after fat and protein meals. It contracts the gallbladder, stimulates pancreatic enzyme secretion and signals satiety.",
+  },
+  secretin: {
+    description: "Secretin is released by duodenal S-cells when acidic chyme arrives. It drives pancreatic bicarbonate secretion that neutralizes gastric acid for digestion.",
+  },
+  fsh: {
+    description: "Follicle-stimulating hormone (FSH) matures ovarian follicles and supports spermatogenesis. With LH, it is the pituitary's response to GnRH pulses.",
+  },
+  kisspeptin: {
+    description: "Kisspeptin neurons sit upstream of GnRH and drive its pulse generator, switching on the reproductive axis at puberty and tuning it across the cycle.",
+  },
   eloralintide: {
     description: "Eloralintide is a long-acting peptide modeled on amylin. A 48-week phase 2 trial compared weight change with eloralintide alone and placebo.",
   },

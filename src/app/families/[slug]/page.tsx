@@ -45,7 +45,7 @@ export async function generateMetadata({
   if (!family) return { title: "Not found" };
   // Hero shows `family.tagline`; the meta description leads with it and, when
   // short, borrows the first sentence of the family overview to fill out length.
-  const description = composeMetaDescription(family.tagline, family.overview?.[0]);
+  const description = family.metaDescription ?? composeMetaDescription(family.tagline, family.overview?.[0]);
   const path = `/families/${family.slug}`;
   return pageMetadata({ path, title: family.name, description, image: `${path}/opengraph-image` });
 }
