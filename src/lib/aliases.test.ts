@@ -117,3 +117,29 @@ describe("hormoneFaq brenipatide code-name queries", () => {
     assert.match(trials.a, /not approved/i);
   });
 });
+
+describe("monograph search intent", () => {
+  it("answers classification questions with the molecule's identity", () => {
+    for (const slug of ["insulin", "oxytocin", "calcitonin"]) {
+      const h = getHormone(slug);
+      assert.ok(h);
+      const first = hormoneMetaDescription(h).split(".")[0];
+      assert.ok(first.startsWith(h.name));
+      assert.match(first, /peptide hormone/i);
+    }
+    assert.match(hormoneMetaTitle(getHormone("insulin")!), /is insulin a peptide hormone/i);
+  });
+
+  it("retains the name and abbreviation alongside the relevant function or trial status", () => {
+    for (const [slug, detail] of [
+      ["pyy", /appetite/i],
+      ["somatostatin", /growth hormone/i],
+      ["brenipatide", /investigational peptide/i],
+    ] as const) {
+      const h = getHormone(slug);
+      assert.ok(h);
+      assert.ok(hormoneMetaTitle(h).startsWith(`${h.name} (${h.abbr})`));
+      assert.match(hormoneMetaDescription(h), detail);
+    }
+  });
+});
