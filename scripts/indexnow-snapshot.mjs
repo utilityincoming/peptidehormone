@@ -2,6 +2,7 @@
 // CSP nonces, generated classes and asset fingerprints that change on rebuild.
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import parser from "next/dist/compiled/node-html-parser/index.js";
 
@@ -25,9 +26,19 @@ export function fingerprint(html) {
 }
 
 async function read(url) {
-  const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`${url}: ${response.status}`);
-  return response.text();
+  // A local Next server can close a pooled connection during a long render.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      return await response.text();
+    } catch (error) {
+      const transient = error.name === "TimeoutError" ||
+        ["ECONNRESET", "UND_ERR_SOCKET"].includes(error.cause?.code);
+      if (!transient || attempt >= 2) throw new Error(`Cannot snapshot ${url}`, { cause: error });
+      await delay(500 * (attempt + 1));
+    }
+  }
 }
 
 export async function snapshot(origin) {
