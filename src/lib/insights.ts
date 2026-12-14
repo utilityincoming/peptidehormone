@@ -1084,6 +1084,7 @@ function collectionLead(i: Insight) {
 const standaloneEssays = new Set([
   "is-there-a-glp-4",
   "glp-1-muscle-preservation",
+  "the-famine-without-the-slowdown",
 ]);
 
 export function canonicalEssay(i: Insight) {
