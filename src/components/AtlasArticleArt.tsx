@@ -12,7 +12,7 @@ export default function AtlasArticleArt({ className = "", priority = false }: { 
         fetchPriority={priority ? "high" : undefined}
         unoptimized
         src="/artwork/atlas-article-header.webp"
-        alt=""
+        alt="Engraving-style illustration of folded rock strata in sage and sand, with hills and a river valley behind"
         width={1440}
         height={480}
         className="block size-full object-cover"

@@ -20,23 +20,34 @@ export function shortHalfLife(min: number): string {
 export type ToolPreviewKind = "half-life" | "compare" | "cycle";
 
 const SIGNAL_ARTWORK = {
-  "half-life": "rays",
-  compare: "arcs",
-  cycle: "matrix",
-} satisfies Record<ToolPreviewKind, string>;
+  "half-life": {
+    file: "rays",
+    alt: "Abstract half-life artwork: coral dots growing along a fan of blue lines, like a dose building toward steady state",
+  },
+  compare: {
+    file: "arcs",
+    alt: "Abstract comparison artwork: a blue curve and a coral curve crossing and weaving past each other",
+  },
+  cycle: {
+    file: "matrix",
+    alt: "Abstract cycle artwork: a grid of dots with coral at the centre fading to smaller blue dots toward the edges",
+  },
+} satisfies Record<ToolPreviewKind, { file: string; alt: string }>;
 
 export function SignalToolArtwork({ kind }: { kind: ToolPreviewKind }) {
+  const { file, alt } = SIGNAL_ARTWORK[kind];
   return (
-    <div className="flex aspect-[2/1] justify-center overflow-hidden rounded-sm bg-[#060b25]">
+    <picture className="flex aspect-[2/1] justify-center overflow-hidden rounded-sm bg-[#060b25]">
+      <source type="image/avif" srcSet={`/artwork/signal-tool-${file}.avif`} />
       <Image
         unoptimized
-        src={`/artwork/signal-tool-${SIGNAL_ARTWORK[kind]}.webp`}
-        alt=""
+        src={`/artwork/signal-tool-${file}.webp`}
+        alt={alt}
         width={384}
         height={384}
         className="h-full w-auto object-contain"
       />
-    </div>
+    </picture>
   );
 }
 
