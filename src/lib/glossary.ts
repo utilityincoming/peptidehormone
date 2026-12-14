@@ -72,10 +72,16 @@ export const GLOSSARY: GlossaryGroup[] = [
         see: [{ label: "Compare molecules", href: "/tools/compare" }],
       },
       {
+        slug: "preprohormone",
+        term: "Preprohormone",
+        def: "A hormone precursor that still carries its signal peptide. Removing that segment from preproinsulin leaves proinsulin.",
+        see: [{ label: "How peptide hormones are made", href: "/what-is-a-peptide-hormone" }],
+      },
+      {
         slug: "prohormone",
         term: "Prohormone",
-        aka: ["preprohormone", "precursor"],
-        def: "The larger, inactive precursor a peptide hormone is minted as, then cleaved from. Proglucagon is cut into GLP-1 and glucagon; POMC into α-MSH and ACTH.",
+        aka: ["precursor"],
+        def: "The precursor left after signal peptide removal. Further processing releases the active hormone or hormones. Proglucagon is cut into GLP-1 and glucagon; POMC into α-MSH and ACTH.",
         wikipedia: "Prohormone",
         wikidata: "Q419119",
         see: [{ label: "GLP-1", href: "/hormones/glp-1" }],

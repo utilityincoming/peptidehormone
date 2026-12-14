@@ -41,11 +41,12 @@ export const outlooks: Record<string, Outlook> = {
     distinction: "Brenipatide’s psychiatric trials target relapse and alcohol use beyond tirzepatide’s metabolic indications.",
     question: "A reduction in relapse would establish a psychiatric outcome beyond the metabolic effects known for this drug class.",
     year: 2028,
-    readout: <>From 2028 across the program, according to the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review of RENEW</Link>. Individual trials have no results dates listed.</>,
+    readout: <>Estimated primary completion in 2028 across the four RENEW trials. See the <Link className="text-accent underline" href="/insights/read-by-the-brain">catalog review</Link>.</>,
   },
   cagrilintide: {
     phase: 3,
     record: <>Phase 3 <Trial id="NCT05567796">REDEFINE 1</Trial> studied the combination with semaglutide in adults with overweight or obesity.</>,
+    readout: <>The <a className="text-accent underline" href="https://pubmed.ncbi.nlm.nih.gov/40544433/">REDEFINE 1 report</a> covers the combination with semaglutide.</>,
     neighbor: "pramlintide",
     distinction: "Cagrilintide is designed for weekly exposure rather than pramlintide’s mealtime dosing.",
     question: "The contribution of each component to long-term maintenance matters once initial weight loss has occurred.",
@@ -53,6 +54,8 @@ export const outlooks: Record<string, Outlook> = {
   eloralintide: {
     phase: 3,
     record: <>Phase 3 obesity trials test eloralintide alone (<Trial id="NCT07321886">ENLIGHTEN-1</Trial>) and co-formulated with tirzepatide (<Trial id="NCT07881432">AMPLIFY-1</Trial>).</>,
+    year: 2028,
+    readout: <>Estimated primary completion in March 2028 for ENLIGHTEN-1 and October 2029 for AMPLIFY-1.</>,
     neighbor: "cagrilintide",
     distinction: "Eloralintide was designed to spare the calcitonin receptor activated by cagrilintide.",
     question: "Whether greater receptor selectivity improves tolerability at comparable weight loss remains open.",
@@ -60,13 +63,17 @@ export const outlooks: Record<string, Outlook> = {
   amycretin: {
     phase: 3,
     record: <>The phase 3 zenagamtide program includes an injectable comparison with semaglutide (<Trial id="NCT07668414">AMAZE 7</Trial>) and an oral obesity trial (<Trial id="NCT07720271">AMAZE 9</Trial>).</>,
+    year: 2028,
+    readout: <>Estimated primary completion in June 2028 for AMAZE 9 and October 2028 for AMAZE 7.</>,
     neighbor: "amylin",
     distinction: "Amycretin adds GLP-1 activity to the satiety pathway engaged by native amylin.",
     question: "Sustained effects with the tablet would show whether the dual agonist can work long term without injections.",
   },
   "maridebart-cafraglutide": {
     phase: 3,
-    record: <>Phase 3 <Trial id="NCT06858839">MARITIME-1</Trial> studies weight management in adults without type 2 diabetes. The registry estimates primary completion in January 2027.</>,
+    record: <>Phase 3 <Trial id="NCT06858839">MARITIME-1</Trial> studies weight management in adults without type 2 diabetes.</>,
+    year: 2027,
+    readout: <>MARITIME-1 estimates primary completion in January 2027.</>,
     neighbor: "tirzepatide",
     distinction: "Maridebart blocks the GIP receptor that tirzepatide activates.",
     question: "A weight difference on the whole conjugate would still leave the contribution of GIP blockade unresolved.",
@@ -80,6 +87,7 @@ export const outlooks: Record<string, Outlook> = {
   "ara-290": {
     phase: 2,
     record: <>The <Trial id="NCT02039687">phase 2 sarcoidosis study</Trial> tested cibinetide in people with neuropathic symptoms.</>,
+    readout: <><a className="text-accent underline" href="https://clinicaltrials.gov/study/NCT02039687?tab=results">Results posted</a> for the phase 2 sarcoidosis trial.</>,
     neighbor: "thymosin-alpha-1",
     distinction: "Cibinetide targets tissue protection in neuropathy, a distinct research aim from thymosin α1’s immune modulation.",
     question: "Whether a change in nerve fibers predicts lasting relief for patients remains open.",
@@ -88,7 +96,7 @@ export const outlooks: Record<string, Outlook> = {
     phase: 2,
     record: <>The <Trial id="NCT07437547">BPC-HAMSTR trial</Trial> targets 120 participants with acute hamstring strain.</>,
     year: 2027,
-    readout: <>2027 at the earliest, per the <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link>. February 2027 is estimated primary completion. No public results date is listed.</>,
+    readout: <>February 2027 is estimated primary completion. The <Link className="text-accent underline" href="/insights/the-trial-that-hasnt-reported">catalog review</Link> lists no public results date.</>,
     neighbor: "tb-500",
     distinction: "TB-500 is a thymosin fragment, whereas BPC-157 has no established parent mechanism.",
     question: "A placebo comparison can separate a treatment effect from recovery that occurs as an injury heals.",
@@ -145,7 +153,7 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
         <p className="mt-3 text-secondary">
           {snapshot ? <><a className="text-accent underline" href={snapshot.urls.trials}>Registry search</a> · {snapshot.trials.total} interventional search matches in the {LIVE_EVIDENCE_RETRIEVED} snapshot. Matches may include related molecules.</> : "Registry snapshot unavailable."}
         </p>
-        <p className="mt-2 text-secondary">Next expected readout: {readoutReason(slug)}</p>
+        <p className="mt-2 text-secondary">Results and timing · {readoutReason(slug)}</p>
       </section>
     );
   }
@@ -161,7 +169,7 @@ export default function ResearchOutlook({ slug }: { slug: string }) {
           <dd className="text-secondary">{outlook.record} <a className="text-accent underline" href={source}>Registry search</a> <span className="text-xs">(catalog snapshot {LIVE_EVIDENCE_RETRIEVED})</span></dd>
         </div>
         <div className="py-4">
-          <dt className="font-semibold">Next expected readout</dt>
+          <dt className="font-semibold">Results and timing</dt>
           <dd className="text-secondary">{outlook.readout ?? readoutReason(slug)}</dd>
         </div>
         <div className="py-4">

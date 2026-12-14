@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   path: "/pipeline",
   title: "Peptide trial pipeline",
   description:
-    "Compare registered studies, evidence tiers, regulatory milestones and expected readouts across the peptide catalog.",
+    "Compare registered studies, evidence tiers, regulatory milestones and trial results across the peptide catalog.",
 });
 
 function row(h: Hormone) {
@@ -67,7 +67,9 @@ export default function Pipeline() {
             Registry snapshot · {LIVE_EVIDENCE_RETRIEVED}. The filled cell marks the furthest documented
             stage. P1–P4 count registry matches by phase under each name. Searches can include analogs, so
             counts alone cannot establish a stage. Filed refers to the combination product. Unconfirmed means
-            no stage could be verified.
+            no stage could be verified. Trial records checked December 13, 2026. Primary completion marks
+            the last data collection for the primary outcome. Results may appear later. Readout sorts by
+            estimated primary completion year, with undated rows last within each group.
           </p>
           <Ladder rows={HORMONES.map(row)} />
         </Container>

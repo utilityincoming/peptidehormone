@@ -37,7 +37,7 @@ export function Ladder({ rows }: { rows: Row[] }) {
   const positions = [...stages, "Unconfirmed"].filter((_, n) =>
     rows.some((r) => (r.stage ?? stages.length) === n),
   );
-  const columns = ["Molecule", ...positions, "Next expected readout", "Links"];
+  const columns = ["Molecule", ...positions, "Results and timing", "Links"];
   return (
     <>
       <div className={styles.filters}>
