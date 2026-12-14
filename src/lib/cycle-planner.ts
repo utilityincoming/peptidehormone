@@ -61,7 +61,7 @@ export const PEPTIDES: Record<string, Peptide> = {
   "tb-500": {
     id: "tb-500", name: "TB-500", doseLow: 2000, doseHigh: 2500, perWeek: 2,
     route: "SubQ", evidence: "preclinical", hue: HUE.amber,
-    note: "Thymosin β4 fragment investigated for tissue repair and angiogenesis.",
+    note: "The analyzed TB-500 contained Ac-LKKTETQ. Human repair benefit remains unproven.",
     vialMg: 5, vialUsd: 50, catalogSlug: "tb-500",
   },
   "ghk-cu": {
@@ -73,13 +73,13 @@ export const PEPTIDES: Record<string, Peptide> = {
   ipamorelin: {
     id: "ipamorelin", name: "Ipamorelin", doseLow: 200, doseHigh: 300, perWeek: 7,
     route: "SubQ", evidence: "emerging", hue: HUE.rose,
-    note: "Selective GH secretagogue (ghrelin-receptor agonist), minimal cortisol/prolactin.",
+    note: "GH release was measured in men. The cortisol comparison came from swine.",
     vialMg: 5, vialUsd: 40,
   },
   "cjc-1295": {
     id: "cjc-1295", name: "CJC-1295 (no DAC)", doseLow: 100, doseHigh: 200, perWeek: 7,
     route: "SubQ", evidence: "emerging", hue: HUE.blue,
-    note: "GHRH analog; paired with a secretagogue to amplify pulsatile GH release.",
+    note: "This 29-residue analog lacks the modified lysine in the long-acting human studies.",
     vialMg: 5, vialUsd: 40,
   },
   tesamorelin: {
@@ -314,10 +314,10 @@ export interface Goal {
 }
 
 export const GOALS: Goal[] = [
-  { id: "injury", label: "Injury recovery", blurb: "Three repair names. None has a published human half-life a morning dose can be hung on.", stack: ["bpc-157", "tb-500", "ghk-cu"] },
+  { id: "injury", label: "Injury recovery", blurb: "The mouse wound study used LKKTETQ without the acetyl group found in the TB-500 sample.", stack: ["bpc-157", "tb-500", "ghk-cu"] },
   { id: "fat-loss", label: "Fat loss", blurb: "A daily GHRH analog, a GH fragment, and a weekly GLP-1. One wish, three clocks.", stack: ["tesamorelin", "aod-9604", "semaglutide"] },
-  { id: "muscle", label: "Muscle growth", blurb: "CJC-1295 (no DAC) and tesamorelin hit the same receptor. Ipamorelin hits the other. Not three benefits.", stack: ["cjc-1295", "ipamorelin", "tesamorelin"] },
-  { id: "recomp", label: "Body recomposition", blurb: "A short GH pulse beside a week-long incretin. The exposures barely share a day.", stack: ["cjc-1295", "ipamorelin", "tirzepatide"] },
+  { id: "muscle", label: "Muscle growth", blurb: "CJC-1295 and tesamorelin share a receptor. Ipamorelin acts through ghrelin’s receptor. A GH rise leaves muscle gain unmeasured.", stack: ["cjc-1295", "ipamorelin", "tesamorelin"] },
+  { id: "recomp", label: "Body recomposition", blurb: "The human half-life estimate for CJC-1295 with DAC leaves the timing of this no-DAC combination unresolved.", stack: ["cjc-1295", "ipamorelin", "tirzepatide"] },
   { id: "longevity", label: "Longevity", blurb: "Three preclinical names. A shared hope is not a measured half-life.", stack: ["epitalon", "mots-c", "humanin"] },
   { id: "cognitive", label: "Cognitive", blurb: "Semax and selank are registered medicines in Russia. Pinealon is not that evidence.", stack: ["semax", "selank", "pinealon"] },
   { id: "sleep", label: "Sleep", blurb: "A bedtime label is not a half-life. DSIP’s sleep effect never reliably replicated.", stack: ["dsip", "selank"] },

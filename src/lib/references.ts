@@ -358,6 +358,12 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
 };
 
+export const readingNotes: Partial<Record<string, string>> = {
+  "cjc-1295": "Teichman measured how long the drug circulated. Jetté traced its albumin binding in rats. Ionescu and Frohman tracked the human GH rhythm overnight.",
+  ipamorelin: "Read the three experiments in order. The cortisol comparison used swine, the infusion study recruited healthy men and the meal trial enrolled surgical patients.",
+  "tb-500": "Check the prefix in each paper. Philp studied LKKTETQ in aged mice. Esposito identified Ac-LKKTETQ in a product sample.",
+};
+
 export function referencesFor(slug: string): Reference[] {
   return REFERENCES[slug] ?? [];
 }

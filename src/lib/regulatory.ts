@@ -39,7 +39,7 @@ export type RegulatoryStatus = (typeof REGULATORY_STATUSES)[number];
 /** Month of the most recent review pass. Each row carries its own `verified` month. */
 export const REGULATORY_AS_OF = "2026-12";
 export const LAST_BROAD_REVIEW = "2026-11";
-// FDA product file dated December 10. Other rows retain their earlier dates.
+// December product and compounding record checks. Other rows retain their earlier dates.
 const DECEMBER_PRODUCTS = new Set(["cjc-1295", "ipamorelin", "tb-500", "tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
 
 export const FORZINITY_FDA_APPROVAL_DATE = "September 19, 2025";

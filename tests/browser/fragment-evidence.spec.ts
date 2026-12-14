@@ -6,7 +6,7 @@ const fragment = "the-active-site-sold-as-the-whole";
 for (const [slug, essay, canonical, finding, study, identity, advisory] of [
   ["cjc-1295", "the-clock-under-the-list", growth, "arginine 29", "15817669", "CJC-1295 with DAC (30 residues)", "three DAC forms"],
   ["ipamorelin", growth, growth, "two deaths", "10496658", "D-2-Nal", "one abstention"],
-  ["tb-500", fragment, fragment, "Ac-LKKTE", "38382158", "Ac-LKKTETQ", "wound healing"],
+  ["tb-500", fragment, fragment, "only this shorter product", "38382158", "Ac-LKKTETQ", "wound healing"],
 ]) {
   test(`${slug} keeps the study molecule and endpoint together`, async ({ page }) => {
     await page.goto("/insights/" + essay);

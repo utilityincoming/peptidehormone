@@ -15,7 +15,7 @@ import { notFound } from "next/navigation";
 import { HORMONES, getHormone, hormonesByFamily, halfLifeForLink, hormoneFaq } from "@/lib/hormones";
 import { hormoneMetaTitle, hormoneMetaDescription, aliasesFor } from "@/lib/aliases";
 import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare";
-import { referencesFor } from "@/lib/references";
+import { readingNotes, referencesFor } from "@/lib/references";
 import { getFamily } from "@/lib/families";
 import { insightsForHormone } from "@/lib/insights";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -361,9 +361,9 @@ export default async function HormonePage({
                   ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
                   : h.slug === "cjc-1295"
                     ? "The study gives a range for the DAC form. A single curve would hide that spread."
-                  : h.slug === "tesamorelin"
-                    ? "A single curve would combine two formulations with different elimination times."
-                    : "No single half-life was selected for an elimination curve."}</p>}
+                    : h.slug === "tesamorelin"
+                      ? "A single curve would combine two formulations with different elimination times."
+                      : "No single half-life was selected for an elimination curve."}</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
@@ -532,9 +532,7 @@ export default async function HormonePage({
               <section className="profile-section">
                 <h2 className="font-display text-2xl font-semibold">Selected literature</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
-                  Curated peer-reviewed reviews, sourced from PubMed. Selected for
-                  relevance, not exhaustive — open any entry on PubMed for the full
-                  record and its primary citations.
+                  {readingNotes[h.slug] ?? "Selected publications indexed in PubMed. Open a record to check the source and its citations."}
                 </p>
                 <ol className="mt-5 space-y-3">
                   {references.map((r, i) => (

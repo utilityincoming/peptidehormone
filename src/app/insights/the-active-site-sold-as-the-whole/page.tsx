@@ -107,9 +107,10 @@ export default function Article() {
               <P>Look at the right end this time. The shorter product has lost a threonine and a glutamine. The investigators tested one concentration in the scratch experiment. It leaves open whether enough of that five-residue product ever reaches an injured tendon.</P>
             </Section>
 
-            <Section title="The horses, the knee clinic and a registry entry">
+            <Section title="A product label leaves the sequence unresolved">
               <P>In 2012, <a className={LINK} href={REF.ho}>E. N. Ho and colleagues</a> measured the acetylated fragment and its breakdown products in horses. The question for the racing laboratory was whether prior exposure left a detectable trace in plasma or urine. No one measured how soon a horse returned to racing.</P>
-              <P>At one clinic, <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34324435/">E. Lee and B. Padgett</a> reached 16 patients by phone for their 2021 knee pain report. Four had received BPC-157 with a product called TB4. There was no TB4-only group. The telephone interviews left the sequence in the syringe unresolved.</P>
+              <P>In 2026, <a className={LINK} href="https://www.jointdrs.org/full-text/1851">Ozancan Biçer and colleagues</a> studied Achilles tendon repair in 32 rats. Four tendons per group went into the mechanical test. Only the group given a product labeled TB-500 differed significantly from controls in the load required to break a tendon. The methods give no sequence confirmation for that product. The authors reported no financial support.</P>
+              <P>At one clinic, <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34324435/">E. Lee and B. Padgett</a> reached 16 patients by phone for their 2021 knee pain report. Four had received BPC-157 with a product called TB4. There was no TB4-only group. A phone interview tells you how a knee feels. It leaves the contents of the syringe unidentified.</P>
               <P>A search for TB-500 also finds <a className={LINK} href="https://clinicaltrials.gov/study/NCT07487363">Hudson Biotech’s cardiovascular registration</a>. It names residues 17–23 without specifying acetylation. Its description calls the entry a “public example.” It posts no results and gives no evidence of tendon healing.</P>
             </Section>
             <details className="text-sm leading-6 text-secondary">
@@ -121,6 +122,7 @@ export default function Article() {
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/38382158/">Rahaman KA, Muresan AR, Min H, Son J, Han HS, Kang MJ, Kwon OS · J Chromatogr B Analyt Technol Biomed Life Sci 2024</a></li>
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/23084823/">Ho EN, Kwok WH, Lau MY, Wong AS, Wan TS, Lam KK, Schiff PJ, Stewart BD · J Chromatogr A 2012</a></li>
                 <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34324435/">Lee E, Padgett B · Altern Ther Health Med 2021</a></li>
+                <li><a className={LINK} href="https://www.jointdrs.org/full-text/1851">Biçer O, Adanir O, Güleryüz Y, Balci EC, Dinçel YM, Yenigün MY, Aydin C, Bayrak BY · Joint Diseases and Related Surgery 2026</a></li>
               </ul>
             </details>
             {/* Visible Q&A — mirrors the FAQPage JSON-LD */}
@@ -193,7 +195,7 @@ function FragmentFigure() {
 
         {/* outcomes */}
         <text x="300" y="188" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Aged mice · LKKTETQ improved repair</text>
-        <text x="300" y="210" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Cultured cells · only Ac-LKKTE improved closure</text>
+        <text x="300" y="210" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Cells · only Ac-LKKTE differed significantly from control</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
         The highlighted stretch starts at leucine 17. The TB-500 sample carries an acetyl group on that leucine.

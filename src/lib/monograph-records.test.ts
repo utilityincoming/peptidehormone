@@ -185,3 +185,11 @@ test("the TB-500 assay and mouse wound study identify different test articles", 
   assert.equal(h.halfLife, undefined);
   assert.equal(h.halfLifeMin, undefined);
 });
+
+test("ipamorelin selectivity, GH response and meal tolerance retain their own sources", () => {
+  const h = getHormone("ipamorelin")!;
+  for (const [endpoint, pmid] of [["in swine", "9849822"], ["40 minutes", "10496658"], ["P = 0.15", "25331030"]]) {
+    const i = h.facts.findIndex(fact => fact.includes(endpoint));
+    assert.ok(h.factSources[i]?.some(source => source.url.includes(pmid)), endpoint);
+  }
+});

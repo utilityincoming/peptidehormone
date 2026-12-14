@@ -3234,7 +3234,7 @@ const THREADS: Record<string, string> = {
   "bpc-157":
     "The placebo group is missing from every published human report.",
   "tb-500":
-    "Only the shorter breakdown product improved closure in the cell experiment.",
+    "Only the shorter breakdown product significantly improved closure in the cell experiment.",
   epitalon:
     "The human material in the telomerase experiment was a fibroblast culture.",
   "ss-31":
