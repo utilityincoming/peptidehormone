@@ -1,3 +1,4 @@
+import { expectedSnapshot } from "./snapshot.mjs";
 import { inspectRing } from "./focus.mjs";
 import { chromium } from "playwright";
 import axe from "axe-core";
@@ -56,10 +57,9 @@ async function audit(path) {
       animations: "disabled",
     });
     if (reference) {
-      // Intentional layout changes may supply a reviewed replacement image
-      // from this workflow's candidate artifact.
-      const approved = "tests/ux-snapshots/" + file;
-      const expected = existsSync(approved) ? approved : reference + "/" + file;
+      const expected = expectedSnapshot(
+        file, reference, "tests/ux-snapshots", process.env.UX_BASE_SNAPSHOTS,
+      );
       if (!existsSync(expected)) row.image = "missing";
       else {
         const a = PNG.sync.read(await readFile(expected)),
