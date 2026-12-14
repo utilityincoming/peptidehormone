@@ -49,6 +49,11 @@ for (const { slug, title, collection } of [
     title: "Muscle Loss on GLP-1: Myostatin Inhibition and the Trials",
     collection: "peptide-half-life-engineering",
   },
+  {
+    slug: "the-famine-without-the-slowdown",
+    title: "Calorie Restriction, Semaglutide and Longevity in Old Mice",
+    collection: "peptide-half-life-engineering",
+  },
 ]) {
   test(`${slug} has its own canonical and stays linked from ${collection}`, async ({ page, request }) => {
     const path = `/insights/${slug}`;
