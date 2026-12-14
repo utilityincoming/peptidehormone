@@ -36,7 +36,19 @@ export function aliasesFor(slug: string): string[] {
   return ALIASES[slug] ?? [];
 }
 
-const profileSnippets: Partial<Record<string, { title: string; description: string }>> = {
+const profileSnippets: Partial<Record<string, { title?: string; description: string }>> = {
+  eloralintide: {
+    description: "Eloralintide is a long-acting peptide modeled on amylin. A 48-week phase 2 trial compared weight change with eloralintide alone and placebo.",
+  },
+  insulin: {
+    description: "Insulin is a peptide hormone released by pancreatic beta cells as blood glucose rises. It promotes glucose uptake in muscle and fat.",
+  },
+  pyy: {
+    description: "Peptide YY (PYY) is a hormone released by intestinal L-cells after a meal. The enzyme DPP-4 converts PYY1–36 to PYY3–36.",
+  },
+  somatostatin: {
+    description: "Somatostatin (SST) inhibits growth hormone release from the pituitary. Researchers measured the rebound after a somatostatin infusion ended.",
+  },
   tesamorelin: {
     title: "Tesamorelin (Egrifta) for HIV lipodystrophy",
     description: "Tesamorelin reduces excess abdominal fat in adults with HIV-associated lipodystrophy. See what the 26-week Egrifta trial measured and how GHRH works.",
@@ -54,7 +66,7 @@ const profileSnippets: Partial<Record<string, { title: string; description: stri
 /** Search-facing document title. H1 on the page stays the catalog name. */
 export function hormoneMetaTitle(h: Hormone): string {
   const snippet = profileSnippets[h.slug];
-  if (snippet) return snippet.title;
+  if (snippet?.title) return snippet.title;
   const aliases = aliasesFor(h.slug);
   if (aliases.length) return `${h.name} (${aliases.join(", ")})`;
   return h.abbr ? `${h.name} (${h.abbr})` : h.name;
