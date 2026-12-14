@@ -236,7 +236,7 @@ export const INSIGHTS: Insight[] = [
     slug: "mechanism-is-not-proof",
     published: "2026-10-18",
     draftTopic: "A plausible receptor mechanism supports a different claim from clinical benefit. Follow the steps between molecular experiments and measured outcomes in people.",
-    summary: "In the MK-677 trial, lean mass rose. Strength stayed flat.",
+    summary: "Older adults on MK-677 gained lean mass but not strength. Why a plausible receptor mechanism falls short of proof of clinical benefit.",
     title: "Mechanism is not proof",
     dek: "In a randomized trial of MK-677, older adults gained lean mass. Their strength did not improve. Both findings belong to the same experiment.",
     family: "incretins-metabolic",
