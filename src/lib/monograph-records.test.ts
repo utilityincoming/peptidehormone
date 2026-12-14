@@ -193,3 +193,21 @@ test("ipamorelin selectivity, GH response and meal tolerance retain their own so
     assert.ok(h.factSources[i]?.some(source => source.url.includes(pmid)), endpoint);
   }
 });
+
+test("metabolic outcomes retain the relevant species, molecule and linked record", () => {
+  for (const [slug, finding, source] of [
+    ["aod-9604", "randomized 502 adults", "183584"],
+    ["mots-c", "high-fat diet", "25738459"],
+    ["mots-c", "ten healthy young men", "33473109"],
+    ["mots-c", "posts no results", "NCT07505745"],
+    ["humanin", "Zucker diabetic fatty rats", "0006334"],
+  ]) {
+    const h = getHormone(slug)!;
+    const i = h.facts.findIndex(fact => fact.includes(finding));
+    assert.ok(h.factSources[i]?.some(record => record.url.includes(source)), finding);
+    assert.equal(monographFloor(h)?.floor, "preclinical");
+    assert.equal(h.halfLife, undefined);
+    assert.equal(h.halfLifeMin, undefined);
+    assert.ok(relatedMolecules(h).every(item => neighborReasons[slug][item.slug]));
+  }
+});

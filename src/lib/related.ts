@@ -21,6 +21,15 @@ export function relatedMolecules(h: Hormone, limit = 5): Hormone[] {
 
 // Only the paired monographs with reviewed comparisons override the card summary.
 export const neighborReasons: Record<string, Record<string, string>> = {
+  humanin: { "mots-c": "Both appear in human blood samples. One study compared ages, the other measured changes after cycling." },
+  "mots-c": { humanin: "Compare the mouse insulin experiments with the rat studies of humanin and its analogs." },
+  "aod-9604": {
+    "growth-hormone": "Find residues 177–191 at the end of the parent hormone.",
+    "igf-1": "The developers wanted to separate fat metabolism from growth hormone’s IGF-1 signal.",
+    "igf-2": "Compare two growth factors with different dependence on growth hormone.",
+    mgf: "A second fragment whose identity depends on which part of the precursor was retained.",
+    "igf-1-lr3": "Compare the extension on this analog with the short tail retained in AOD-9604.",
+  },
   "cjc-1295": {
     ghrh: "Compare the first 29 residues with the four positions Jetté’s group changed.",
     tesamorelin: "Tesamorelin keeps all 44 residues and carries its modification at the opposite end.",
