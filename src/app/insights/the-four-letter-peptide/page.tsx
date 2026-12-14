@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Does epitalon affect melatonin?",
-    a: "Studies from the same research network reported that epithalamin, and later epitalon, restored a more youthful night-time melatonin peak in elderly people and in old rhesus monkeys. The studies are small, mostly unblinded or poorly described, and largely used the extract rather than the tetrapeptide. The melatonin effect is the most physiologically coherent claim, but it remains unconfirmed by independent controlled trials.",
+    a: "Korkushko and colleagues measured nighttime melatonin in older adults in 2004. The participants received the pineal extract epithalamin. The group’s 2007 report covers both the extract and Epitalon in research involving humans and monkeys. The extract result alone leaves the effect of synthetic AEDG in humans unresolved.",
   },
   {
     q: "Is epitalon proven to extend lifespan?",
@@ -78,254 +78,42 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="Four letters">
-              <P>
-                Start with the sequence.{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link> is 31
-                residues on a fatty-acid tether;{" "}
-                <Link href="/hormones/vasopressin" className={LINK}>vasopressin</Link> is a
-                nine-residue ring. <Link href="/hormones/epitalon" className={LINK}>Epitalon</Link>{" "}
-                is four: alanine, glutamate, aspartate, glycine. Ala-Glu-Asp-Gly, AEDG in
-                one-letter code, a molecular weight of about 390. Written out it is shorter than
-                its own name.
-              </P>
-              <P>
-                That brevity is the first interesting fact about it, and also the first reason
-                for care. Epitalon is sold on one of the largest claims in the research-peptide
-                catalog — that it switches on telomerase, restores the ageing pineal gland and
-                slows ageing itself. A claim that size, attached to a molecule that small, is
-                worth taking apart slowly. The short version: the chemistry is genuinely
-                curious, the proposed mechanisms are each plausible enough to test, and the
-                evidence base is almost entirely one research network&rsquo;s older work, small
-                and not independently replicated.
-              </P>
+            <Section title="The control cells stopped at passage 34">
+              <P>At passage 44 the treated cells were still dividing. Both cultures had started with lung fibroblasts from a single 24-week fetus. Each time the researchers transferred cells into fresh culture vessels, they added one to the passage count.</P>
+              <P>The <a className={LINK} href={REF.hayflick}>division experiment by Khavinson VKh, Bondarev IE, Butyugov AA, Smirnova TD · Bull Exp Biol Med 2004</a> followed a finding from the same developers a year earlier. In their <a className={LINK} href={REF.telomerase}>first report, Khavinson VKh, Bondarev IE, Butyugov AA · Bull Exp Biol Med 2003</a>, they detected activity of telomerase, the enzyme that extends the ends of chromosomes. Those ends, the telomeres, grew longer.</P>
+              <P>In the second paper the researchers had a yardstick for “longer.” They compared telomeres in aging cells exposed to Epitalon with telomeres from early in the culture’s life, at passage 10. The lengths were similar.</P>
+              <Callout label="A longer-lived cell leaves a safety question">An independent <a href={REF.cancer} className={LINK}>assay paper by @7605428</a> found telomerase activity in 90 of 101 tumor biopsies. That study never tested Epitalon. It explains why a rise in enzyme activity alone tells you so little about long-term health.</Callout>
+            </Section>
+            <Section title="Four letters separate two preparations">
+              <P>Look for the name beside the treatment group. Epithalamin is a mixture extracted from the pineal gland. Epitalon, also spelled Epithalon, is a synthetic chain of four amino acids, Ala-Glu-Asp-Gly.</P>
               <SequenceDiagram />
+              <P>In the <a className={LINK} href={REF.melatonin}>human before-and-after study by Korkushko OV, Khavinson VKh, Shatilo VB, Magdich LV · Bull Exp Biol Med 2004</a>, nighttime melatonin rose in older people whose initial pineal activity was low. They received epithalamin. The developing group’s <a className={LINK} href={REF.monkeys}>later account by Korkushko OV, Lapin BA, Goncharova ND, Khavinson VKh, Shatilo VB, Vengerin AA, Antoniuk-Shcheglova IA, Magdich LV · Adv Gerontol 2007</a> discusses both preparations and both monkeys and people. Read the earlier paper first and you know which bottle stood behind that human result.</P>
             </Section>
-
-            <Section title="From a gland extract to a tetrapeptide">
-              <P>
-                Epitalon&rsquo;s parent is not a hormone but a preparation. In the 1970s and
-                1980s, Vladimir Khavinson and colleagues at what became the St Petersburg
-                Institute of Bioregulation and Gerontology began extracting short peptide
-                fractions from animal tissues — thymus, prostate, retina, and pineal gland —
-                and studying them as what they called <Em>bioregulators</Em>. The pineal
-                fraction, from calf brains, was named <Em>epithalamin</Em>. It was a mixture:
-                a polypeptide extract with no single defined structure.
-              </P>
-              <P>
-                Mixtures are hard to standardize and harder to explain, so the group did what
-                peptide chemists usually do with an active extract — they tried to find its
-                minimal active unit. Working from the extract&rsquo;s amino-acid composition,
-                they designed and synthesized a tetrapeptide they proposed as its active
-                principle and named it epitalon. That step matters for reading the literature.
-                The tetrapeptide was <Em>inferred</Em> from the extract&rsquo;s composition, not
-                isolated from it as a purified natural hormone, and a large share of the human
-                data that gets quoted for epitalon was in fact collected with epithalamin. The
-                two names are often used interchangeably online. They are not the same object.
-              </P>
-              <Callout label="The naming trap">
-                Epithalamin is a pineal extract; epitalon is a four-residue synthetic designed
-                from it. A study of one is not a study of the other. When a seller page cites
-                &ldquo;decades of research,&rdquo; check which molecule the cited paper actually
-                gave.
-              </Callout>
+            <Section title="In one mouse strain, the longest life changed">
+              <P>The developers and collaborators followed female Swiss-derived SHR mice from three months of age until death, 54 per group. Their <a href={REF.shrMice} className={LINK}>single-strain study by Anisimov VN, Khavinson VKh, Popovich IG, Zabezhinski MA, Alimova IN, Rosenfeld SV, Zavarzina NY, Semenchenko AV, Yashin AI · Biogerontology 2003</a> gives two answers to the lifespan question.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Epitalon against saline in female SHR mice</caption>
+                  <thead><tr><th scope="col" className="p-2">Measure</th><th scope="col" className="p-2">Reported difference</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Mean lifespan</th><td className="p-2">No detectable change.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Maximum lifespan</th><td className="p-2">12.3% longer.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Spontaneous tumors</th><td className="p-2">Overall incidence unchanged. Leukemia was less frequent.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>In people, the <a href={REF.human} className={LINK}>mortality paper by Khavinson VKh, Morozov VG · Neuro Endocrinol Lett 2003</a> came from the developing group. The <a href="https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf" className={LINK}>full report</a> describes stratified randomization and placebo controls. The active arms received pineal or thymic extracts. Even perfect randomization would leave the four-residue molecule untested in that comparison.</P>
             </Section>
-
-            <Section title="Why so short a peptide is interesting">
-              <P>
-                A four-residue peptide is close to the floor of what can carry information. It
-                is too short to fold, too short to present the extended binding surface a
-                classical G-protein-coupled receptor usually reads, and very short-lived in
-                blood, where peptidases trim small peptides within minutes. By the standards of
-                the endocrine system — where even the{" "}
-                <Link href="/insights/distilled-to-three-letters" className={LINK}>
-                  three-residue
-                </Link>{" "}
-                cases tend to be fragments of something larger — a free-standing tetrapeptide
-                hormone would be unusual.
-              </P>
-              <P>
-                But short peptides are not inert. Tripeptides and tetrapeptides can bind
-                transporters, chelate metals, inhibit enzymes and, in principle, interact with
-                nucleic acids. The Khavinson group&rsquo;s own explanation leans on that last
-                possibility: they have proposed that short peptides like AEDG enter the cell and
-                nucleus and bind specific DNA sequences in promoter regions, nudging chromatin
-                toward expression of particular genes. It is an unconventional model — a peptide
-                acting less like a key in a receptor lock than like a small transcriptional
-                cofactor — and it would explain how a molecule with no known receptor could have
-                specific effects.
-              </P>
-              <P>
-                It is also, so far, a model rather than a mechanism. The supporting work is
-                mostly molecular-modeling and in-vitro binding studies from the same network,
-                and there is no independently confirmed target, no structural picture of AEDG
-                bound to anything, and no pharmacology showing which cells take it up at what
-                concentration. That is the right frame for everything that follows: an
-                interesting hypothesis about how a very small peptide <Em>could</Em> act, with
-                the downstream claims hanging from it.
-              </P>
-            </Section>
-
-            <Section title="The telomerase claim">
-              <P>
-                The claim that made epitalon famous is about telomeres — the repetitive caps at
-                chromosome ends that shorten with each division in most human cells. When they
-                get short enough, cells stop dividing: the Hayflick limit. Telomerase, the
-                enzyme that rebuilds them, is largely silent in adult somatic cells. Switching it
-                back on is one of longevity biology&rsquo;s oldest daydreams.
-              </P>
-              <P>
-                In 2003 the Khavinson group reported that adding epitalon to cultured human
-                fetal lung fibroblasts induced expression of the telomerase catalytic subunit,
-                detectable telomerase activity, and telomere elongation (
-                <a href={REF.telomerase} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Khavinson et&nbsp;al., Bull Exp Biol Med, 2003
-                </a>
-                ). A follow-up reported that treated cells went on dividing past the passage at
-                which untreated cultures stopped (
-                <a href={REF.hayflick} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Khavinson et&nbsp;al., Bull Exp Biol Med, 2004
-                </a>
-                ).
-              </P>
-              <P>
-                Read carefully, these are short cell-culture reports, in one cell type, from the
-                laboratory that developed the molecule, published in a journal with light
-                methodological reporting. They are a reason to run the experiment again, not a
-                result. And two decades on, the field has not produced the independent,
-                well-powered replications — different labs, standard telomere assays, multiple
-                cell types — that would turn a striking claim into an accepted one. There is no
-                good evidence that epitalon lengthens telomeres in a living human.
-              </P>
-              <Callout label="Why telomerase cuts both ways">
-                Telomerase is not a pure good. Reactivating it is how roughly nine in ten human
-                cancers escape the division limit (
-                <a href={REF.cancer} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Kim et&nbsp;al., Science, 1994
-                </a>
-                ). The Hayflick limit is partly a tumor-suppressor mechanism. A compound that
-                genuinely switched on telomerase in somatic tissue would need to show it does
-                not also lower that barrier — which is exactly the kind of long-term safety
-                question no epitalon study has been designed to answer.
-              </Callout>
-            </Section>
-
-            <Section title="The pineal and the night">
-              <P>
-                The second claim is older, and physiologically more coherent. The pineal gland
-                makes melatonin at night, and the size of that nocturnal peak falls with age.
-                For a signal like melatonin, check the{" "}
-                <Link href="/insights/the-body-keeps-time" className={LINK}>
-                  hormonal timing
-                </Link>{" "}
-                as well as the concentration. A flatter curve loses the distinction between day and night.
-              </P>
-              <P>
-                The Khavinson network&rsquo;s clinical collaborators in Kyiv reported that
-                courses of epithalamin restored a more pronounced night-time melatonin
-                excretion pattern in elderly people (
-                <a href={REF.melatonin} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Korkushko et&nbsp;al., Bull Exp Biol Med, 2004
-                </a>
-                ), and later that pineal peptides, including the synthetic, normalized the daily
-                melatonin rhythm in old rhesus monkeys as well as older people (
-                <a href={REF.monkeys} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Korkushko et&nbsp;al., Adv Gerontol, 2007
-                </a>
-                ). If true, this is the most plausible route by which a pineal-derived peptide
-                could matter: not by rebuilding chromosomes but by restoring an ageing
-                gland&rsquo;s signal.
-              </P>
-              <P>
-                The limits are the same ones. The groups were small, the blinding and
-                randomization are thinly described or absent, the outcomes are surrogate
-                (urinary melatonin metabolites, not sleep, cognition or survival), most of the
-                human work used the extract, and the studies come from inside the developing
-                network. No independent group has run a placebo-controlled trial of the
-                tetrapeptide on melatonin rhythm. The idea is testable and has not been tested
-                properly.
-              </P>
-            </Section>
-
-            <Section title="Mice, and one human cohort">
-              <P>
-                Anisimov and colleagues followed female Swiss-derived SHR mice from three months of age,
-                54 per group. Mean lifespan was unchanged. Maximum lifespan rose 12.3%.
-                The investigators reported fewer cases of leukemia, with no change in total
-                spontaneous tumor incidence (
-                <a href={REF.shrMice} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Anisimov et&nbsp;al., Biogerontology, 2003
-                </a>
-                ). Related studies in other strains, including tumor-prone transgenic mice,
-                reported mixed effects. Mouse lifespan work is notoriously sensitive to strain,
-                husbandry and control-group survival, which is why the field now leans on
-                multi-site programs like the NIA Interventions Testing Program before taking a
-                lifespan effect seriously. Epitalon has not passed through anything like it.
-              </P>
-              <P>
-                The investigators compared mortality in older adults who received pineal or thymic preparations with mortality in controls (
-                <a href={REF.human} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Khavinson &amp; Morozov, Neuro Endocrinol Lett, 2003
-                </a>
-                ). The <a href="https://khavinson.info/assets/files/skan/2003-khavinson_morozov1.pdf" className={LINK}>full report</a> describes stratified randomization and placebo controls. The researchers tested gland extracts, so the mortality figures leave the effect of synthetic Epitalon unresolved.
-              </P>
-            </Section>
-
-            <Section title="What the evidence actually is">
-              <P>
-                Put the record together and its shape is consistent. Nearly every study
-                comes from one research network — the St Petersburg institute and its close
-                collaborators in Kyiv and elsewhere — much of it published between the 1980s and
-                the late 2000s, a substantial part in Russian-language or low-visibility
-                journals. The studies are small. Many used epithalamin, not epitalon. The
-                outcomes are surrogates. And the decisive step in science — another lab, with no
-                stake in the result, getting the same answer — is largely missing.
-              </P>
-              <P>
-                That leaves the claims unresolved. A{" "}
-                <Link href="/insights/mechanism-is-not-proof" className={LINK}>
-                  mechanism is not proof
-                </Link>
-                , and a mechanism reported only by its developers is not yet even a confirmed
-                mechanism. Epitalon carries a{" "}
-                <Link href="/methodology" className={LINK}>Limited</Link> evidence grade here
-                for exactly these reasons.
-              </P>
-              <P>
-                Its regulatory status is equally plain. Epitalon is not an approved medicine
-                with the FDA, the EMA or the MHRA, and it is not a compounding-eligible bulk
-                substance in the US. What is sold online is a research chemical — labeled not
-                for human use, of whatever purity the vendor&rsquo;s{" "}
-                <Link href="/insights/how-to-read-a-peptide-coa" className={LINK}>
-                  certificate of analysis
-                </Link>{" "}
-                happens to show, with no clinical dosing established by any regulator. Doses on
-                forums are inherited from the Russian protocols, not from dose-finding trials.
-              </P>
-            </Section>
-
-            <Section title="A short sentence, a long claim">
-              <P>
-                When you open the human papers, check which molecule the participants received. In much of the human work it was epithalamin, the calf pineal extract. The four letters AEDG belong to the synthetic peptide.
-              </P>
-              <Bullets
-                items={[
-                  ["Four residues, Ala-Glu-Asp-Gly", "A synthetic tetrapeptide, MW ~390, designed from the amino-acid composition of epithalamin — a crude calf-pineal extract. The two are different objects, and much of the human data used the extract."],
-                  ["Too short for a classical receptor", "No established target. The developers propose direct DNA/chromatin binding; it remains a modeling-and-in-vitro hypothesis from one network."],
-                  ["Telomerase: one lab, cultured cells", "2003–2004 fibroblast reports of telomerase induction and extended division, never robustly replicated — and telomerase reactivation is also how most cancers become immortal."],
-                  ["Melatonin: the most coherent claim", "Small studies reported a restored nocturnal melatonin rhythm in old people and monkeys, mostly with the extract, without independent placebo-controlled trials."],
-                  ["Lifespan and status", "The mouse study tested Epitalon. The clinical report concerns gland extracts."],
-                ]}
-              />
-            </Section>
-
-            {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
             <p className="border-t border-ink/10 pt-4 text-sm leading-6 text-secondary">
               <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
               The mice started at three months. Leukemia fell while overall spontaneous tumor incidence was unchanged. The human extract study describes stratified randomization.
             </p>
+            <Section title="Settled and open">
+              <P><strong>Settled.</strong> The developers measured ten extra passages in a human cell culture. Their mouse study found no increase in mean lifespan.</P>
+              <P><strong>Open.</strong> Would synthetic AEDG alone change survival in older adults? An independent randomized trial would have to compare the verified tetrapeptide with placebo and follow both groups for deaths and incident cancers. The unit on that survival curve would be years.</P>
+            </Section>
 
             <AlsoOn essay="the-four-letter-peptide" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -39,7 +39,7 @@ const REF = {
 const FAQS = [
   {
     q: "Was the first human study of BPC-157 published in September 2026?",
-    a: "No. As of early October 2026 PubMed indexes no new human study of BPC-157 from August or September 2026 — only reviews, and one critical review of the rodent ischemia-reperfusion literature (19 September 2026). The three published human reports date from 2021, 2024 and 2025; the first randomized, placebo-controlled trial (NCT07437547, acute hamstring strain, n=120) is still recruiting, with primary completion estimated for February 2027. If you have seen a 'first human trial' headline, check what it links to: it is almost certainly one of the three uncontrolled pilots, the registry record of the hamstring trial, or the July 2026 FDA advisory-committee vote.",
+    a: "No. As of early October 2026 PubMed indexes no new human study of BPC-157 from August or September 2026 — only reviews, and one critical review of the rodent ischemia-reperfusion literature (19 September 2026). The three published human reports date from 2021, 2024 and 2025; the first randomized, placebo-controlled trial (NCT07437547, acute hamstring strain, n=120) is still recruiting, with primary completion estimated for February 2027. If you have seen a 'first human trial' headline, check what it links to: the registry lists planned measurements and the July vote concerns compounding.",
   },
   {
     q: "What human evidence for BPC-157 actually exists?",
@@ -47,7 +47,7 @@ const FAQS = [
   },
   {
     q: "What did the FDA advisory committee decide in July 2026?",
-    a: "On 23 July 2026 the Pharmacy Compounding Advisory Committee voted 8–6, with one abstention, to recommend adding BPC-157 to the 503A bulk-substances list — against the recommendation of FDA review staff, who cited the absence of controlled human data, unresolved questions about what the compounded substance actually is, and inadequate safety information. The vote is advisory. BPC-157 left Category 2 of the FDA's interim policy in April 2026, when its nomination was withdrawn, but it is not on the 503A list and may not be compounded unless the agency completes rulemaking, which is expected to take a year or more.",
+    a: "On 23 July 2026 the Pharmacy Compounding Advisory Committee voted 8–6, with one abstention, to recommend adding BPC-157 to the 503A bulk-substances list — against the recommendation of FDA review staff, who cited the absence of controlled human data, unresolved questions about what the compounded substance actually is, and inadequate safety information. The vote is advisory. BPC-157 left Category 2 of the FDA's interim policy in April 2026, when its nomination was withdrawn, but withdrawal did not add it to the 503A list.",
   },
   {
     q: "Is BPC-157 allowed in sport?",
@@ -89,219 +89,41 @@ export default function Article() {
                 BPC-157 catalog entry and human evidence summary
               </Link>
             </p>
-            <Section title="First, the claim that prompted this piece">
-              <P>
-                In September 2026 the phrase “first human study of BPC-157” started circulating again. It has turned up roughly once a year since 2021. Check which experiment each headline names.
-              </P>
-              <P>
-                We checked the primary record rather than the headlines. PubMed, searched
-                for BPC-157 in the window 1 August to 3 October 2026, returns reviews and
-                a hydrogel-fabrication paper. The one substantive new paper is a critical
-                review of the rodent ischemia-reperfusion literature, published 19
-                September 2026, which is a paper <Em>about</Em> the animal data and
-                explicitly treats human and regulatory sources as context, not evidence (
-                <a href={REF.critical} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Demirtaş, Int J Mol Sci 2026
-                </a>
-                ). ClinicalTrials.gov lists one randomized trial recruiting and one not yet
-                open, and neither has posted results. <Grade g="reference" />
-              </P>
-              <Callout label="The short version">
-                As of October 2026 there is still no published, controlled human trial of
-                BPC-157 in the records reviewed here. The three reports below count 30 enrollments. The registered hamstring study
-                began enrolling in February 2026 and is not expected
-                to finish its primary endpoint before February 2027. &ldquo;Last
-                month&rdquo; brought a registry update, a vote, and a review. It did not
-                bring data.
-              </Callout>
-              <P>
-                Every claim below is tagged by evidence tier, so you can see exactly where
-                a statement comes from &ndash; settled regulatory fact, human data, animal
-                work, or community report. The tiers grade <Em>provenance</Em>, not
-                confidence: a well-replicated rodent study is still preclinical.
-              </P>
+            <Section title="Sixteen people answered the phone">
+              <P>The clinic reached 16 of 17 patients by phone. Four of the 16 who answered had received a second peptide. That leaves twelve people in Orlando who spoke to the researchers about knee pain after BPC-157 alone.</P>
+              <P>Eleven of those twelve reported significant improvement. In their <a href={REF.knee} className={LINK}>single-clinic chart review, Lee E, Padgett B · Altern Ther Health Med 2021</a>, the authors say they used no specific instrument to measure function. The paper gives no walking time or stair count. <Grade g="clinical" /></P>
               <GradeLegend />
             </Section>
-
-            <Section title="The whole human record, in one table">
-              <P>
-                Count the samples separately. The reports cover different conditions, routes and follow-up periods. None has a control arm. <Grade g="clinical" />
-              </P>
+            <Section title="Three reports share a first author">
+              <P>E. Lee appears first on all three papers. Follow the question from one paper to the next and the outcome changes twice.</P>
               <HumanRecordFigure />
-              <Bullets
-                items={[
-                  ["2021 — knee pain, n=16", "A retrospective chart review: patients who had received an intra-articular injection six to twelve months earlier were telephoned and asked whether it helped. Twelve had BPC-157 alone (11 reported significant improvement); four had BPC-157 plus a product described as thymosin β4 (3 improved). No validated outcome instrument, no imaging, no comparison group, and the authors note the follow-up interval varied by patient."],
-                  ["2024 — interstitial cystitis, n=12", "An open-label pilot: twelve women who had failed pentosan polysulfate were given 10 mg of compounded BPC-157 by injection around the inflamed bladder wall during a single cystoscopy. All twelve scored 5/5 on a Global Response Assessment afterwards; ten reported complete resolution. A 100% response in an open-label study of a pain syndrome with a large expected placebo component is a result that demands a control group, and none was run."],
-                  ["2025 — intravenous safety, n=2", "Two adults, both of whom had already received intravenous BPC-157 before the study, were infused with 10 mg on day one and 20 mg on day two. Routine cardiac, hepatic, renal, thyroid and glucose labs did not move over three days, and neither reported side effects. The paper reports no pharmacokinetics despite the title of the registry entry some sites attach to it."],
-                ]}
-              />
-              <P>
-                The sources are the papers themselves (
-                <a href={REF.knee} target="_blank" rel="noopener noreferrer" className={LINK}>knee</a>,{" "}
-                <a href={REF.cystitis} target="_blank" rel="noopener noreferrer" className={LINK}>cystitis</a>,{" "}
-                <a href={REF.infusion} target="_blank" rel="noopener noreferrer" className={LINK}>infusion</a>
-                ), and an independent 2025 scoping review from the University of Utah reaches
-                the same count: three pilots, no adverse effects reported, no rigorous
-                trial (
-                <a href={REF.utah} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  McGuire et al., Curr Rev Musculoskelet Med 2025
-                </a>
-                ). <Grade g="clinical" />
-              </P>
-              <Callout label="What a two-person safety study can and cannot say">
-                It can say that two people who had tolerated the drug before tolerated it
-                again, at these doses, for three days, on these labs. It cannot say
-                anything about uncommon harms, delayed harms, immunogenicity, or what
-                happens over the weeks of daily injection that community protocols
-                describe. &ldquo;Showed the safety of BPC-157 in humans&rdquo; is the
-                paper&rsquo;s own phrasing, and it is a sentence the design cannot
-                support.
-              </Callout>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">What the three uncontrolled reports measured</caption>
+                  <thead><tr><th scope="col" className="p-2">Report</th><th scope="col" className="p-2">Observation</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Knee pain, 2021</th><td className="p-2">11 of 12 reported improvement with BPC-157 alone and 3 of 4 with added thymosin β4.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Bladder symptoms, 2024</th><td className="p-2">All 12 women gave the highest global response score. Ten reported complete relief.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Infusion, 2025</th><td className="p-2">Two previously exposed adults reported no side effects during three days of observation.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>The <a href={REF.cystitis} className={LINK}>bladder pilot by Lee E, Walker C, Ayadi B · Altern Ther Health Med 2024</a> enrolled women whose symptoms had persisted despite pentosan polysulfate. In the <a href={REF.infusion} className={LINK}>infusion pilot by Lee E, Burgess K · Altern Ther Health Med 2025</a>, the investigators also checked routine blood markers. Neither paper included a placebo arm.</P>
+              <Callout label="Who was missing from the infusion study?">Both volunteers had received intravenous BPC-157 before. The study had no first-time recipient to observe.</Callout>
+              <P>The independent <a href={REF.utah} className={LINK}>scoping review by McGuire FP, Martinez R, Lenz A, Skinner L, Cushman DM · Curr Rev Musculoskelet Med 2025</a> counted the same three reports. The <a href={REF.sportsmed} className={LINK}>sports medicine review by Mendias CL, Awan TM · Sports Med 2026</a> adds an assessment of the literature. Neither adds a patient.</P>
             </Section>
-
-            <Section title="The trial that could answer the question">
-              <P>
-                In February
-                2026 Hudson Biotech opened enrolment for a Phase 2 trial in acute, MRI-confirmed
-                grade II hamstring strain (
-                <a href={REF.hamstring} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  NCT07437547
-                </a>
-                ). It is the first registered BPC-157 study with the features that make a
-                human trial informative, and it is worth listing them, because they are
-                exactly the features the three pilots lacked. <Grade g="reference" />
-              </P>
-              <Bullets
-                items={[
-                  ["Randomized and placebo-controlled", "120 participants, allocated 1:1 to daily subcutaneous BPC-157 or matched placebo for 14 days, both arms on the same standardized rehabilitation programme."],
-                  ["Quadruple-blinded", "Participants, treating clinicians, investigators and outcome assessors are all blinded; the investigational pharmacy prepares identical prefilled syringes under a randomization code."],
-                  ["Objective endpoints", "Time to clearance for unrestricted sport by a blinded clinician plus a functional battery, and change in MRI injury volume at day 14 read by blinded central radiology. Not a phone survey."],
-                  ["A timeline", "Primary completion is estimated for February 2027 and study completion for February 2028. Nothing from this trial can have been published in September 2026."],
-                ]}
-              />
-              <P>
-                A second study, a 30-person Phase 1 at the University of Arkansas on
-                recovery after rotator-cuff repair, was first posted on 3 September 2026
-                and is not yet recruiting; its estimated start is January 2027 (
-                <a href={REF.rotator} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  NCT07803250
-                </a>
-                ). That posting is the most likely source of a &ldquo;new human
-                study&rdquo; headline last month, and a registry record is not a study
-                result. <Grade g="reference" />
-              </P>
-              <P>
-                There is also a ghost. A Phase 1 safety and pharmacokinetics study of
-                &ldquo;PCO-02&rdquo;, with BPC-157 as the active ingredient, was registered
-                by a Croatian sponsor in 2015 with a Tijuana hospital as collaborator,
-                planned 42 healthy volunteers, and was last updated the same year with an
-                estimated completion of early 2016 (
-                <a href={REF.phase1} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  NCT02637284
-                </a>
-                ). Its status is &ldquo;unknown&rdquo; and no result was ever posted or
-                published. A decade later, that is the only human pharmacokinetic study of
-                BPC-157 that has ever been planned, and its results are still pending.{" "}
-                <Grade g="reference" />
-              </P>
+            <Section title="The hamstring trial counts days lost">
+              <P>Hudson Biotech’s <a href={REF.hamstring} className={LINK}>BPC-HAMSTR registration, NCT07437547</a>, sets a target of 120 participants with acute hamstring strains. Both groups follow the same rehabilitation program. Random allocation determines who receives BPC-157 and who receives placebo. <Grade g="reference" /></P>
+              <P>Look at the two measurements side by side. A radiologist reads the change in injury volume on MRI at day 14. A blinded clinician clears the athlete for unrestricted sport, and the athlete has to finish a functional test without pain stopping the effort. A smaller injury on a scan and an earlier return to the field need separate answers.</P>
+              <P>The University of Arkansas <a href={REF.rotator} className={LINK}>rotator cuff trial</a> measures shoulder strength after surgery. The older <a href={REF.phase1} className={LINK}>PCO-02 safety registration</a> names Rufino Menchaca as principal investigator. Neither record posts results. The hamstring and shoulder registrations list sponsors without naming a principal investigator in the study officials field.</P>
             </Section>
-
-            <Section title="What did happen last month: a review of the rats">
-              <P>
-                The September 2026 paper is interesting precisely because it is not a
-                human study. A cardiovascular surgeon at Gazi University searched the
-                literature to 24 June 2026 and reviewed every rodent ischemia-reperfusion
-                study of BPC-157: limb, gut, liver, brain, and the related major-vessel
-                occlusion models. The findings are the ones the preclinical literature
-                has always reported &ndash; less oxidative injury, modulated nitric-oxide
-                responses, lower inflammatory and apoptotic markers, changes in the
-                VEGFR2&ndash;Akt&ndash;eNOS axis (
-                <a href={REF.critical} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Demirtaş 2026
-                </a>
-                ). <Grade g="preclinical" />
-              </P>
-              <P>
-                What is new is the author&rsquo;s refusal to pool them. No meta-analysis
-                was attempted because the organ systems, injury models, doses, routes,
-                timings and outcomes were too heterogeneous to combine. The review
-                describes an evidence base that &ldquo;frequently relies on short
-                observation periods, single-dose paradigms, and incompletely characterized
-                risk-of-bias domains&rdquo;, and its conclusion is that BPC-157 is a
-                hypothesis-generating candidate for <Em>further preclinical</Em> work,
-                with independent blinded replication, dose-response and
-                therapeutic-window studies, PK/PD characterization and rigorous toxicology
-                all required before controlled human trials would be justified.{" "}
-                <Grade g="preclinical" />
-              </P>
-              <Callout label="Why this matters more than another rat study">
-                For thirty years the preclinical record has been read as a mountain of
-                positive results. This review reads it as a mountain of
-                <Em> uncombined</Em> results: hundreds of papers, overwhelmingly from one
-                Zagreb group, in designs that cannot be stacked into a single effect size.
-                That is the sentence to carry into any conversation about
-                &ldquo;217 studies&rdquo;. The number counts papers, not independent
-                tests of one hypothesis.
-              </Callout>
+            <Section title="September brought a review of animal work">
+              <P>The <a href={REF.critical} className={LINK}>critical review by Demirtaş H · Int J Mol Sci 2026</a> examines experiments in which blood flow to tissue was interrupted and restored. It asks what the rodent studies establish about injury after blood returns. The date belongs to the review. No athlete returned to sport in that paper. <Grade g="preclinical" /></P>
             </Section>
-
-            <Section title="The vote that was not a verdict">
-              <P>
-                The other 2026 event that gets described as a change in BPC-157&rsquo;s
-                status is the FDA advisory-committee meeting of 23 July. The Pharmacy
-                Compounding Advisory Committee voted 8&ndash;6, with one abstention, to
-                recommend adding BPC-157 to the 503A bulk-substances list, which would let
-                compounding pharmacies prepare it under a prescription. The agency&rsquo;s
-                own review staff had recommended against, on the grounds that there was no
-                controlled human evidence of benefit, inadequate safety information, and
-                an unresolved question of what the compounded substance even is: the FDA
-                briefing document notes that nominations did not agree on a single
-                chemical identity for the material being sold as BPC-157 (
-                <a href={REF.fdaBrief} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  FDA briefing document, July 2026
-                </a>
-                ). <Grade g="reference" />
-              </P>
-              <Bullets
-                items={[
-                  ["It is advisory", "The committee recommends; the agency decides, through rulemaking that is expected to take twelve to twenty-four months. BPC-157 sat in Category 2 of the interim policy from September 2023 until April 2026, when the nomination was withdrawn. That removal did not add it to the 503A list, so it still may not lawfully be compounded."],
-                  ["It was not an evidence review", "Several yes votes were cast explicitly on patient-demand and access grounds, with members acknowledging the data were incomplete. A vote on access policy is not a finding of efficacy, and it adds nothing to the human evidence table above."],
-                  ["Identity is a safety question", "A peptide that is sold under one name but reaches patients as more than one sequence, with impurity profiles no one has characterised, cannot have a safety record in any meaningful sense. That was the staff objection, and it stands regardless of the vote."],
-                ]}
-              />
-              <P>
-                Two 2026 reviews written for clinicians land in the same place: a{" "}
-                <a href={REF.sportsmed} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Sports Medicine
-                </a>{" "}
-                review of approved and unapproved peptides describes rigorous human safety
-                data for BPC-157 as scarce, and devotes a section to the placebo effect,
-                amplified by social media, as a mediator of the benefit people report.{" "}
-                <Grade g="clinical" />
-              </P>
+            <Section title="An advisory vote left the decision with FDA">
+              <P>FDA staff recommended against listing BPC-157 in their <a className={LINK} href={REF.fdaBrief}>July 2026 briefing</a>. They questioned the identity of the nominated substances and the adequacy of the human safety data. On <a className={LINK} href="https://youtube.com/live/DhDC0DAYdBI">July 23 the advisory committee</a> voted 8–6 in favor of listing, with one abstention. That recommendation did not amend the 503A bulk-substances list. <Grade g="reference" /></P>
+              <P>For athletes a separate rule applies. <a className={LINK} href={REF.wada}>WADA’s prohibited list</a> names BPC-157 under S0, in and out of competition.</P>
             </Section>
-
-            <Section title="How to read the next headline">
-              <P>
-                BPC-157 will have another &ldquo;first human study&rdquo; headline before
-                the hamstring trial reports. Three questions sort them.
-              </P>
-              <Bullets
-                items={[
-                  ["Is there a control arm?", "If no one received a placebo, the study cannot distinguish the drug from the injection, the attention, or regression to the mean. All three existing human reports fail this test. The hamstring trial passes it."],
-                  ["Who measured the outcome, and how?", "A phone call asking whether the knee feels better is not the same instrument as blinded MRI volumetry. The gap between those two is most of the gap between the 2021 paper and NCT07437547."],
-                  ["Is it a result or a record?", "A ClinicalTrials.gov posting, an advisory vote, a review of reviews, and an IRB approval are all reported as news. None is a result. A result has a date, a journal, participants, and numbers you can check against the registry's pre-specified endpoints."],
-                ]}
-              />
-              <Callout label="A plausible mechanism, no reported trial">
-                The three reports leave the placebo comparison open. For athletes, BPC-157 falls under S0 (
-                <a href={REF.wada} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  WADA
-                </a>
-                ). Check the registry again in 2027 for a result. A projected completion date is still a projection.
-              </Callout>
-            </Section>
-
             {/* FAQ */}
             <section>
               <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">
@@ -316,6 +138,10 @@ export default function Article() {
                 ))}
               </dl>
             </section>
+            <Section title="Settled and open">
+              <P><strong>Settled.</strong> Eleven of twelve patients reported less knee pain after BPC-157 alone. The clinic had no placebo group to call.</P>
+              <P><strong>Open.</strong> Does BPC-157 shorten recovery when both groups get the same rehabilitation? BPC-HAMSTR has yet to post the comparison. Look for the difference between the two groups in days to unrestricted sport.</P>
+            </Section>
 
             {/* Cross-links */}
             <AlsoOn essay="the-trial-that-hasnt-reported" />

@@ -48,51 +48,34 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="What changes when a fibroblast encounters GHK-Cu?">
-              <P>
-                When skin repairs a wound, fibroblasts produce collagen and help reshape the scaffold around them.
-                One way to study that second job is to measure enzymes that break down parts of the scaffold.
-                An increase in turnover alone tells you little about how much collagen remains.
-              </P>
-              <P>
-                In a <a className={LINK} href={REF.mmp2}>fibroblast culture experiment</a>, Siméon and colleagues
-                found increased expression of matrix metalloproteinase 2 (MMP-2) in cultured fibroblasts exposed to GHK-Cu. The assay leaves a further question. How much of that enzyme was active in the surrounding tissue?
-              </P>
+            <Section title="Copper alone reproduced the signal">
+              <P>Leave out the three amino acids and the enzyme signal survives. Leave out the copper and it disappears.</P>
+              <P>In 2000, A. Siméon and colleagues measured matrix metalloproteinase 2 (MMP-2) in the liquid surrounding cultured skin fibroblasts. The enzyme helps dismantle the scaffold around cells. The investigators tried three ways of changing how much of it the cells released.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">MMP-2 in the culture medium</caption>
+                  <thead><tr><th scope="col" className="p-2">Added to the culture</th><th scope="col" className="p-2">What changed</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">GHK bound to copper</th><td className="p-2">MMP-2 rose.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Copper ions alone</th><td className="p-2">The rise persisted without GHK.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">GHK alone</th><td className="p-2">The peptide did not reproduce the rise.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>The <a className={LINK} href={REF.mmp2}>culture report by Siméon A, Emonard H, Hornebeck W, Maquart FX · Life Sci 2000</a> contains a second surprise. GHK-Cu also increased secretion of TIMP-1 and TIMP-2, two proteins that inhibit enzymes in the same family. Counting the cutters leaves out the brakes.</P>
             </Section>
-
-            <Section title="What the wound study adds">
-              <P>
-                The same research group studied <a className={LINK} href={REF.mmpWound}>experimental wounds in rats</a>.
-                They looked at enzyme production and activation in a setting where cells interact with one another.
-                Measuring both matters because a cell can release an inactive enzyme that only starts cutting proteins
-                after another chemical step.
-              </P>
-              <P>
-                A healing wound and intact human skin also present different barriers. A result in a rat wound
-                leaves open whether a cosmetic applied to the skin surface will reach fibroblasts in the dermis.
-              </P>
+            <Section title="Inside a rat wound, timing mattered">
+              <P>A year earlier, the same laboratory had put wound chambers under the skin of Sprague-Dawley rats. In the <a className={LINK} href={REF.mmpWound}>animal experiment by Siméon A, Monier F, Emonard H, Gillery P, Birembaut P, Hornebeck W, Maquart FX · J Invest Dermatol 1999</a>, the investigators distinguished the inactive precursor from active MMP-2. The increases after GHK-Cu injections came late in healing, on day 18 or 22 depending on the form measured.</P>
+              <P>Follow the copper across those experiments. In one it went straight into the culture medium. In the other it went into a chamber under the skin. A cream starts on the other side of the barrier.</P>
             </Section>
-
-            <Section title="From a copper peptide to a skin cream">
-              <P>
-                Two creams can list the same peptide and deliver different amounts to the skin. A{" "}
-                <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">2025 review of topical GHK</a>{" "}
-                describes how stability, water solubility and the formulation affect penetration. The authors
-                discuss several derivatives, including copper-bound GHK and a version with a fatty acid attached.
-                Those ingredients have different physical properties.
-              </P>
-              <P>
-                For a claim about wrinkles, look for a human study comparing the finished cream with the same
-                base cream without the peptide. That comparison helps separate the effect of the peptide from
-                the moisturizing effect of the base. A standardized measure of wrinkle depth answers a different
-                question from an assay of MMP-2.
-              </P>
-              <Callout label="Does GHK-Cu need to be cycled?">
-                The studies above did not compare continuous and intermittent use in people. They cannot
-                establish a benefit from taking breaks or specify how long a break should last.
-                The <Link href="/hormones/ghk-cu" className={LINK}>GHK-Cu monograph</Link> covers the
-                molecule’s structure and the limits of evidence for systemic use.
-              </Callout>
+            <Section title="The cream has a further obstacle">
+              <P>Check which ingredient the formulation study used. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">topical delivery review by Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR · Bioimpacts 2025</a> distinguishes GHK-Cu from GHK with a fatty acid attached. Water solubility and stability affect how much of each reaches the skin.</P>
+              <Callout label="Does GHK-Cu need to be cycled?">Neither experiment compared continuous and intermittent use in people. Neither supplies a reason to take a break of any particular length.</Callout>
+              <P>The <Link href="/hormones/ghk-cu" className={LINK}>GHK-Cu monograph</Link> separates topical delivery from systemic exposure.</P>
+            </Section>
+            <Section title="Settled and open">
+              <P><strong>Settled.</strong> Copper ions alone reproduced the rise in MMP-2 in the fibroblast experiment.</P>
+              <P><strong>Open.</strong> Does GHK-Cu reduce wrinkle depth beyond the effect of the moisturizer? Randomize which side of the face gets the finished cream and give the other side the identical base without GHK-Cu. Have a blinded reader measure the same creases before and after treatment.</P>
             </Section>
 
             {/* Cross-links */}

@@ -36,7 +36,7 @@ import { SupplierBlock } from "@/components/SupplierBlock";
 import { supplierNote } from "@/lib/supplier-notes";
 import { ResearchSources } from "@/components/ResearchSources";
 import { GlossaryTip } from "@/components/GlossaryTip";
-import { relatedMolecules } from "@/lib/related";
+import { relatedMolecules, neighborReasons } from "@/lib/related";
 
 const essayLinkLabels: Readonly<Record<string, string>> = {
   "a-switch-not-a-supply": "How GHK-Cu affects skin remodeling in experimental studies",
@@ -353,7 +353,9 @@ export default async function HormonePage({
                     </div>
                   )}
                 </div>
-                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">No single half-life was selected for an elimination curve.</p>}
+                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">{claimByField.experimental_model && !h.halfLife
+                  ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
+                  : "No single half-life was selected for an elimination curve."}</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
@@ -375,7 +377,7 @@ export default async function HormonePage({
               </>
             )}
 
-            <RelatedMolecules items={neighbors} />
+            <RelatedMolecules items={neighbors} reasons={neighborReasons[h.slug]} />
 
             {h.slug === "bpc-157" && <BpcHumanEvidence>{!h.narrative?.length && bridge}</BpcHumanEvidence>}
 
@@ -436,7 +438,9 @@ export default async function HormonePage({
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">
                     <dt className="text-xs font-medium uppercase tracking-wide text-ink/40">Basis</dt>
-                    <dd className="mt-1 text-[15px] leading-7 text-ink/70">{regulatory.basis}</dd>
+                    <dd className="mt-1 text-[15px] leading-7 text-ink/70">{regulatory.basis}
+                      {h.slug === "bpc-157" && <> On July 23, 2026, the Pharmacy Compounding Advisory Committee voted 8–6, with one abstention, to recommend adding BPC-157 to the 503A list. The committee advises FDA. Its vote left the list unchanged. <a className="underline" href="https://youtube.com/live/DhDC0DAYdBI">July 23 meeting recording</a></>}
+                    </dd>
                     {regulatory.source && (
                       <>
                         <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-ink/40">Source record</dt>

@@ -3,7 +3,7 @@ import type { Hormone } from "@/lib/hormones";
 import { getFamily } from "@/lib/families";
 import { compoundTierClasses } from "@/components/evidence";
 
-export function RelatedMolecules({ items }: { items: Hormone[] }) {
+export function RelatedMolecules({ items, reasons }: { items: Hormone[]; reasons?: Record<string, string> }) {
   if (items.length === 0) return null;
   return (
     <section className="mt-12">
@@ -27,7 +27,7 @@ export function RelatedMolecules({ items }: { items: Hormone[] }) {
                   {item.name}
                   {item.abbr && <span className="ml-2 font-mono text-xs font-normal text-ink/40">{item.abbr}</span>}
                 </span>
-                <span className="mt-2 block text-sm leading-6 text-ink/60">{item.summary}</span>
+                <span className="mt-2 block text-sm leading-6 text-ink/60">{reasons?.[item.slug] ?? item.summary}</span>
                 {(item.evidence || item.halfLife || item.mw) && (
                   <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-ink/45">
                     {item.evidence && (

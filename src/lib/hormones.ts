@@ -2042,6 +2042,12 @@ const BASE: Entry[] = [
       "Glycine, histidine and lysine form GHK. Binding copper produces GHK-Cu. Skin studies differ in which form they tested, how it was formulated and whether they measured penetration or a clinical outcome.",
     facts: [
       {
+        text: "Siméon and colleagues measured MMP-2 in the liquid around cultured fibroblasts. Copper alone reproduced the increase seen with GHK-Cu. GHK alone did not.",
+        sources: [
+          { label: "Siméon et al., Life Sciences, 2000", url: "https://pubmed.ncbi.nlm.nih.gov/11045606/" },
+        ],
+      },
+      {
         text: "A review of topical formulations distinguishes copper-bound GHK from palmitoylated GHK and discusses how each crosses the skin.",
         sources: [
           { label: "Topical formulation review", url: "https://pubmed.ncbi.nlm.nih.gov/39963574/" },
@@ -2693,6 +2699,7 @@ const BASE: Entry[] = [
         text: "The developing group reported telomerase activity and telomere elongation after adding Epithalon to telomerase-negative human fetal fibroblast cultures.",
         sources: [
           { label: "Fibroblast experiment", url: "https://pubmed.ncbi.nlm.nih.gov/12937682/" },
+          { label: "Khavinson et al., cell division follow-up, 2004", url: "https://pubmed.ncbi.nlm.nih.gov/15455129/" },
         ],
       },
       {
@@ -3430,7 +3437,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "ghk-cu": {
     card: "A copper-binding peptide used in skin care.",
     availability: "Skin care is the main use. Evidence for systemic repair remains limited.",
-    lead: "Skin research on GHK includes copper complexes and other derivatives whose formulations affect how much reaches the skin.",
+    lead: "GHK-Cu raised MMP-2 levels in cultured skin cells, but copper ions alone reproduced the effect, leaving the peptide’s contribution uncertain.",
   },
   "glutathione": {
     card: "Inside cells, this small antioxidant helps keep oxidation in check.",
@@ -3440,7 +3447,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "bpc-157": {
     card: "A much-discussed repair peptide with little controlled human evidence.",
     availability: "Repair research spans animal models and three uncontrolled human pilots. A placebo-controlled hamstring study is underway.",
-    lead: "Three human reports describe knee symptoms, bladder symptoms and short-term infusion safety, all without a placebo group.",
+    lead: "Eleven of twelve patients reported less knee pain after BPC-157 alone, but the clinic had no placebo group to measure how much relief came from the peptide.",
   },
   "tb-500": {
     card: "A recovery-market fragment often confused with full-length thymosin β4.",
@@ -3507,7 +3514,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "epitalon": {
     card: "The telomerase result comes from cultured human fibroblasts.",
     availability: "Longevity research peptide with limited independent human evidence.",
-    lead: "Khavinson and colleagues reported telomere elongation in cultured human fibroblasts exposed to Epitalon.",
+    lead: "Epitalon extended the dividing life of cultured lung fibroblasts by at least ten passages in the developers’ experiment, while its effect on human lifespan remains unknown.",
   },
   "selank": {
     card: "A tuftsin derivative studied in anxiety research.",
