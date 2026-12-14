@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { standalonePageLd } from "@/lib/jsonld";
 import { Ladder } from "./Ladder";
 import { getFamily } from "@/lib/families";
 import { pipelinePosition, readoutReason } from "@/lib/pipeline";
@@ -41,15 +41,7 @@ function row(h: Hormone) {
 export default function Pipeline() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          ...breadcrumbLd([
-            { name: "Home", path: "/" },
-            { name: "Clinical pipeline", path: "/pipeline" },
-          ]),
-        }}
-      />
+      <JsonLd data={standalonePageLd("/pipeline", "Clinical pipeline")} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <Container className="page-intro">

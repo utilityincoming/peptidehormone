@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { standalonePageLd } from "@/lib/jsonld";
 import Link from "next/link";
 import { Container, SiteFooter, SiteHeader } from "@/components/site";
 import { LINK } from "@/components/insight";
@@ -70,6 +72,7 @@ const changes = [
 
 export default function Corrections() {
   return <>
+    <JsonLd data={standalonePageLd("/corrections", "Corrections")} />
     <SiteHeader />
     <main id="main" tabIndex={-1} className="flex-1 outline-none">
       <Container className="max-w-3xl py-16">
