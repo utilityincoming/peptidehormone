@@ -77,13 +77,24 @@ const profileSnippets: Partial<Record<string, { title?: string; description: str
     description: "Eloralintide is a long-acting peptide modeled on amylin. A 48-week phase 2 trial compared weight change with eloralintide alone and placebo.",
   },
   insulin: {
+    title: "Is Insulin a Peptide Hormone? How It Controls Blood Glucose",
     description: "Insulin is a peptide hormone released by pancreatic beta cells as blood glucose rises. It promotes glucose uptake in muscle and fat.",
   },
   pyy: {
-    description: "Peptide YY (PYY) is a hormone released by intestinal L-cells after a meal. The enzyme DPP-4 converts PYY1–36 to PYY3–36.",
+    title: "Peptide YY (PYY) and appetite after meals",
+    description: "Peptide YY (PYY) is a hormone that intestinal L-cells release after a meal. Its PYY3–36 form acts on Y2 receptors involved in appetite control.",
   },
   somatostatin: {
-    description: "Somatostatin (SST) inhibits growth hormone release from the pituitary. Researchers measured the rebound after a somatostatin infusion ended.",
+    description: "Somatostatin (SST) inhibits growth hormone release from the pituitary. It also regulates secretion in the pancreas and digestive tract.",
+  },
+  brenipatide: {
+    description: "Brenipatide is an investigational peptide that activates GIP and GLP-1 receptors. Phase 3 trials study alcohol use disorder and major depressive disorder.",
+  },
+  oxytocin: {
+    description: "Oxytocin is a peptide hormone made of nine amino acids. It stimulates uterine contractions during labor and milk ejection during breastfeeding.",
+  },
+  calcitonin: {
+    description: "Calcitonin is a 32-amino-acid peptide hormone made by thyroid C cells. It slows bone resorption by inhibiting cells called osteoclasts.",
   },
   tesamorelin: {
     title: "Tesamorelin (Egrifta) for HIV lipodystrophy",
