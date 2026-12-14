@@ -30,3 +30,24 @@ test("the fixed landscape remains independent of ladder filters and exposes its 
   await expect(page.locator("#pipeline-family")).toHaveValue("Neuropeptides");
   await expect(page.getByLabel("Sort by")).toHaveValue("Readout");
 });
+
+test("the landscape and five monographs link to each other and the registry", async ({ page }) => {
+  test.setTimeout(120_000);
+  const studies = [
+    ["eloralintide", "NCT07900633"],
+    ["semaglutide", "NCT07879612"],
+    ["tirzepatide", "NCT07979920"],
+    ["maridebart-cafraglutide", "NCT07866066"],
+    ["oxytocin", "NCT07853924"],
+  ];
+  await page.goto("/pipeline#q4-2026");
+  const profiles = page.getByRole("region", { name: "Five molecules in the registry" });
+  const paths = await profiles.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")));
+  expect(paths).toEqual(studies.map(([slug]) => `/hormones/${slug}`));
+  for (const [slug, id] of studies) {
+    await page.goto(`/hormones/${slug}`);
+    const note = page.getByLabel("Q4 2026 trial registration");
+    await expect(note.getByText(id)).toHaveAttribute("href", `https://clinicaltrials.gov/study/${id}`);
+    await expect(note.getByRole("link", { name: /trial landscape/ })).toHaveAttribute("href", "/pipeline#q4-2026");
+  }
+});

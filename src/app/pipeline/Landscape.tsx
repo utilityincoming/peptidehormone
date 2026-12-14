@@ -1,3 +1,4 @@
+import { QuarterlyProfiles } from "@/components/QuarterlyTrials";
 import { Container } from "@/components/site";
 import data from "./q4-2026.json";
 import styles from "./pipeline.module.css";
@@ -88,6 +89,7 @@ export function Landscape() {
             </p>
           </div>
         </div>
+        <QuarterlyProfiles />
         <div className="border-t border-ink/15 pt-6 text-sm leading-6 text-secondary">
           <h3>How to check the figures</h3>
           <p className="mt-3 max-w-4xl">
