@@ -1080,9 +1080,14 @@ function collectionLead(i: Insight) {
   return lead && !primaries.has(i.slug) ? primaryEssayFor(lead) ?? i.slug : i.slug;
 }
 
-// The numbering essay answers a separate question while remaining in GLP-1’s “Also on” links.
+// These essays answer distinct questions and keep their collection’s “Also on” links.
+const standaloneEssays = new Set([
+  "is-there-a-glp-4",
+  "glp-1-muscle-preservation",
+]);
+
 export function canonicalEssay(i: Insight) {
-  return i.slug === "is-there-a-glp-4" ? i.slug : collectionLead(i);
+  return standaloneEssays.has(i.slug) ? i.slug : collectionLead(i);
 }
 
 export const INDEX_ESSAYS = INSIGHTS.filter(i => canonicalEssay(i) === i.slug)

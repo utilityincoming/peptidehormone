@@ -38,18 +38,31 @@ test("inline links and emphasis preserve spaces and scientific notation", async 
   await expect(article).toContainText("ACTH(4-10)");
 });
 
-test("GLP-4 has its own search destination and stays linked from GLP-1 signaling", async ({ page, request }) => {
-  const path = "/insights/is-there-a-glp-4";
-  const url = "https://peptidehormone.com" + path;
-  await page.goto(path);
-  await expect(page).toHaveTitle("Is There a GLP-4? Why the Next Incretin Isn't a Bigger Number");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
+for (const { slug, title, collection } of [
+  {
+    slug: "is-there-a-glp-4",
+    title: "Is There a GLP-4? Why the Next Incretin Isn't a Bigger Number",
+    collection: "glp-1-signaling",
+  },
+  {
+    slug: "glp-1-muscle-preservation",
+    title: "Muscle Loss on GLP-1: Myostatin Inhibition and the Trials",
+    collection: "peptide-half-life-engineering",
+  },
+]) {
+  test(`${slug} has its own canonical and stays linked from ${collection}`, async ({ page, request }) => {
+    const path = `/insights/${slug}`;
+    const url = "https://peptidehormone.com" + path;
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
 
-  const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.split(`<loc>${url}</loc>`)).toHaveLength(2);
-  for (const source of ["/insights", "/insights/glp-1-signaling"]) {
-    await page.goto(source);
-    await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
-  }
-});
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap.split(`<loc>${url}</loc>`)).toHaveLength(2);
+    for (const source of ["/insights", `/insights/${collection}`]) {
+      await page.goto(source);
+      await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+    }
+  });
+}
