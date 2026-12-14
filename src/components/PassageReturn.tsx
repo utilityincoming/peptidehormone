@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { controlStates } from "@/lib/interaction-states";
 import { usePathname } from "next/navigation";
 
 const key = "ph:last-citation";
 const selector = "main a[href]";
 
-export function PassageReturn() {
+export function PassageReturn({ disabled = false }: { disabled?: boolean }) {
   const path = usePathname();
   const [target, setTarget] = useState<HTMLAnchorElement | null>(null);
 
@@ -43,7 +44,7 @@ export function PassageReturn() {
     };
   }, [path]);
 
-  if (!target || !target.isConnected || !target.closest("main")) return null;
+  if (!target || !target.isConnected || !target.closest("main")) return <span hidden data-passage-empty />;
 
   function returnToLink() {
     if (target?.isConnected) {
@@ -59,10 +60,12 @@ export function PassageReturn() {
 
   return (
     <div className="flex justify-center px-4 py-6 print:hidden">
-      <button type="button" onClick={returnToLink}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-medium text-ink hover:bg-panel">
+      <button data-passage-return disabled={disabled} type="button" onClick={returnToLink}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-medium text-ink enabled:hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50">
         <span aria-hidden="true" className="text-lg">↶</span> Back to passage
       </button>
     </div>
   );
 }
+
+PassageReturn.states = controlStates("[data-passage-return]", "[data-passage-empty]");

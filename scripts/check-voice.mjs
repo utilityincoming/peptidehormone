@@ -5,7 +5,7 @@ import ts from "typescript";
 const banned = /\b(?:unlock|supercharge|powerful|seamless|effortless|dive in|journey|cutting-edge|at the forefront|game-changing|revolutionary|everything you need|take it further|don't miss|try the agent|get started)\b|!/i;
 let errors = 0;
 function check(file, line, text) {
-  const value = text.replace(/<!doctype html>|!important|\(\?!/gi,"").replace(/https?:\/\/[^\s"<>]+/g, "").replace(/&rsquo;|&apos;|&#39;|’/g,"'")
+  const value = text.replace(/^<!--(?=[\s\S]*-->$)/, "").replace(/<!doctype html>|!important|\(\?!/gi,"").replace(/https?:\/\/[^\s"<>]+/g, "").replace(/&rsquo;|&apos;|&#39;|’/g,"'")
     .replace(/&#33;|&excl;/gi,"!").replace(/[‑‐]/g,"-").replace(/\s+/g," ");
   const hit = banned.exec(value) ?? /\beditorial team\b/i.exec(value);
   if (!hit) return;
