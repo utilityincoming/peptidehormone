@@ -1,3 +1,4 @@
+import { Landscape } from "./Landscape";
 import { JsonLd } from "@/components/JsonLd";
 import { standalonePageLd } from "@/lib/jsonld";
 import { Ladder } from "./Ladder";
@@ -52,7 +53,7 @@ export default function Pipeline() {
         </Container>
         <Container className="pb-12">
           <Kicker>Clinical development</Kicker>
-          <h2 id="phase-ladder" className="font-display text-2xl font-semibold">
+          <h2 id="phase-ladder" className="scroll-mt-24 font-display text-2xl font-semibold">
             Trials by phase
           </h2>
           <p id="phase-key" className="my-4 max-w-prose text-sm leading-6 text-secondary">
@@ -63,8 +64,10 @@ export default function Pipeline() {
             the last data collection for the primary outcome. Results may appear later. Readout sorts by
             estimated primary completion year, with undated rows last within each group.
           </p>
+          <a className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4" href="#q4-2026">Q4 2026 landscape and downloads ↓</a>
           <Ladder rows={HORMONES.map(row)} />
         </Container>
+        <Landscape />
       </main>
       <SiteFooter />
     </>

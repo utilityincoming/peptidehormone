@@ -1,18 +1,15 @@
 #!/usr/bin/env node
-/**
- * IndexNow ping.
- *
- *   npm run indexnow:ping
- *   npm run indexnow:ping -- --dry-run
- *
- * Fetches the live sitemap, extracts every <loc>, and submits the list to
- * api.indexnow.org so Bing, Yandex, Naver, Seznam and Yep recrawl promptly.
- * Runs after each production deploy (see .github/workflows/indexnow.yml).
- *
- * The key is public by design: IndexNow verifies ownership by fetching
- * https://<host>/<key>.txt, which lives in public/. Override with INDEXNOW_KEY
- * or SITE_URL if either ever changes.
- */
+import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+
+export function changedUrls(urls, before, after) {
+  if (!before || !Object.keys(before).length) throw new Error("Missing baseline");
+  if (Object.keys(after).length !== urls.length ||
+      urls.some(url => !Object.hasOwn(after, url) || !/^[a-f0-9]{64}$/.test(after[url]))) {
+    throw new Error("Deployed sitemap differs from the candidate snapshot");
+  }
+  return urls.filter(url => before[url] !== after[url]);
+}
 
 const SITE_URL = (process.env.SITE_URL ?? "https://peptidehormone.com").replace(/\/+$/, "");
 const KEY = process.env.INDEXNOW_KEY ?? "19dc04ce072747bd87d8ae51743928f5";
@@ -47,11 +44,16 @@ async function main() {
   if (served !== KEY) throw new Error(`Key file at ${keyUrl} does not match INDEXNOW_KEY`);
 
   const all = await sitemapUrls(`${SITE_URL}/sitemap.xml`);
-  const urls = [...new Set(all)].filter((u) => {
+  const live = [...new Set(all)].filter((u) => {
     try { return new URL(u).host === host; } catch { return false; }
   });
-  if (urls.length === 0) throw new Error("Sitemap yielded no URLs for this host");
-  console.log(`Sitemap: ${urls.length} URLs on ${host}`);
+  if (live.length === 0) throw new Error("Sitemap yielded no URLs for this host");
+  const full = process.argv.includes("--full");
+  const files = process.argv.slice(2).filter(arg => !arg.startsWith("--"));
+  if (!full && files.length !== 2) throw new Error("Expected previous.json current.json or explicit --full");
+  const load = async path => JSON.parse(await readFile(path, "utf8"));
+  const urls = full ? live : changedUrls(live, await load(files[0]), await load(files[1]));
+  console.log(`IndexNow: ${urls.length} of ${live.length} URLs on ${host} (${full ? "full" : "changed"})`);
 
   if (DRY_RUN) {
     console.log("Dry run — not submitting. First few:");
@@ -77,7 +79,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((err) => {
   console.error(`✖ IndexNow ping failed: ${err.message}`);
   process.exit(1);
 });

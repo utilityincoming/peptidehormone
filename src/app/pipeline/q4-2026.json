@@ -1,0 +1,68 @@
+{
+  "total": 60,
+  "new": 44,
+  "results": 11,
+  "stopped": 5,
+  "located": 55,
+  "places": 42,
+  "families": {
+    "Incretins & metabolic": 51,
+    "Neuropeptides": 5,
+    "Adipokines & energy balance": 1,
+    "Reproductive & gonadal": 1,
+    "Repair & regenerative": 1,
+    "Growth & repair": 1
+  },
+  "phases": [
+    [
+      "Phase 1",
+      11
+    ],
+    [
+      "Phase 2",
+      13
+    ],
+    [
+      "Phase 2/3",
+      2
+    ],
+    [
+      "Phase 3",
+      19
+    ],
+    [
+      "Phase 4",
+      14
+    ],
+    [
+      "Not applicable",
+      1
+    ]
+  ],
+  "locations": [
+    [
+      "United States",
+      40
+    ],
+    [
+      "Canada",
+      14
+    ],
+    [
+      "Spain",
+      11
+    ],
+    [
+      "United Kingdom",
+      10
+    ],
+    [
+      "Puerto Rico",
+      9
+    ],
+    [
+      "Argentina",
+      8
+    ]
+  ]
+}

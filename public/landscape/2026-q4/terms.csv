@@ -1,0 +1,81 @@
+catalog_slug,family,intervention_names
+glp-1,Incretins & metabolic,Glucagon-like peptide-1|GLP-1|glucagon-like peptide 1
+gip,Incretins & metabolic,Glucose-dependent insulinotropic polypeptide
+glucagon,Incretins & metabolic,Glucagon
+amylin,Incretins & metabolic,Amylin
+insulin,Incretins & metabolic,Insulin
+semaglutide,Incretins & metabolic,Semaglutide|Ozempic|Wegovy|Rybelsus
+tirzepatide,Incretins & metabolic,Tirzepatide|Mounjaro|Zepbound
+liraglutide,Incretins & metabolic,Liraglutide|Victoza|Saxenda
+exenatide,Incretins & metabolic,Exenatide|Byetta|Bydureon
+retatrutide,Incretins & metabolic,Retatrutide|GLP-3
+survodutide,Incretins & metabolic,Survodutide|BI 456906
+brenipatide,Incretins & metabolic,Brenipatide|LY3537031
+pramlintide,Incretins & metabolic,Pramlintide|Symlin
+cagrilintide,Incretins & metabolic,Cagrilintide
+eloralintide,Incretins & metabolic,Eloralintide|LY3841136
+amycretin,Incretins & metabolic,Amycretin
+maridebart-cafraglutide,Incretins & metabolic,Maridebart cafraglutide|MariTide
+growth-hormone,Growth & repair,Growth hormone|somatropin
+igf-1,Growth & repair,Insulin-like growth factor 1|IGF-1|mecasermin
+igf-2,Growth & repair,Insulin-like growth factor 2|IGF-2
+mgf,Growth & repair,Mechano growth factor
+igf-1-lr3,Growth & repair,Long R3 IGF-1|IGF-1 LR3|LR3-IGF-1
+ghrh,Growth & repair,Growth-hormone-releasing hormone|GHRH
+ghrelin,Growth & repair,Ghrelin
+somatostatin,Growth & repair,Somatostatin|somatostatin-14
+alpha-msh,Melanocortins,Alpha-melanocyte-stimulating hormone|alpha-MSH
+acth,Melanocortins,Adrenocorticotropic hormone|ACTH
+oxytocin,Neuropeptides,Oxytocin
+vasopressin,Neuropeptides,Vasopressin (antidiuretic hormone)|desmopressin
+crh,Neuropeptides,Corticotropin-releasing hormone|CRH
+trh,Neuropeptides,Thyrotropin-releasing hormone|TRH
+pyy,Gut & appetite,Peptide YY|PYY
+cck,Gut & appetite,Cholecystokinin|CCK
+secretin,Gut & appetite,Secretin
+motilin,Gut & appetite,Motilin
+gnrh,Reproductive & gonadal,Gonadotropin-releasing hormone|GnRH|gonadorelin
+lh,Reproductive & gonadal,Luteinizing hormone|LH
+fsh,Reproductive & gonadal,Follicle-stimulating hormone|FSH
+kisspeptin,Reproductive & gonadal,Kisspeptin
+hcg,Reproductive & gonadal,Human chorionic gonadotropin|hCG|chorionic gonadotropin
+leptin,Adipokines & energy balance,Leptin|metreleptin
+adiponectin,Adipokines & energy balance,Adiponectin
+pth,Calcium & bone,Parathyroid hormone|PTH|teriparatide
+calcitonin,Calcium & bone,Calcitonin
+pthrp,Calcium & bone,Parathyroid-hormone-related protein|PTHrP
+anp,Cardiovascular & natriuretic,Atrial natriuretic peptide|ANP
+bnp,Cardiovascular & natriuretic,B-type natriuretic peptide|BNP|brain natriuretic peptide|nesiritide
+cnp,Cardiovascular & natriuretic,C-type natriuretic peptide|vosoritide
+apelin,Cardiovascular & natriuretic,Apelin
+elabela,Cardiovascular & natriuretic,Elabela
+myostatin,Muscle & TGF-β signaling,Myostatin
+activin-a,Muscle & TGF-β signaling,Activin A
+follistatin,Muscle & TGF-β signaling,Follistatin
+thymosin-alpha-1,Repair & regenerative,Thymosin α1
+thymosin-beta-4,Repair & regenerative,Thymosin β4|thymosin beta4|thymosin beta-4
+ghk-cu,Repair & regenerative,GHK-Cu|copper tripeptide
+glutathione,Repair & regenerative,Glutathione
+bpc-157,Repair & regenerative,BPC-157
+tb-500,Repair & regenerative,TB-500
+leuprolide,Reproductive & gonadal,Leuprolide|Lupron|Eligard
+goserelin,Reproductive & gonadal,Goserelin|Zoladex
+cetrorelix,Reproductive & gonadal,Cetrorelix|Cetrotide
+octreotide,Growth & repair,Octreotide|Sandostatin
+lanreotide,Growth & repair,Lanreotide|Somatuline
+pasireotide,Growth & repair,Pasireotide|Signifor
+tesamorelin,Growth & repair,Tesamorelin|Egrifta
+cjc-1295,Growth & repair,CJC-1295|CJC1295
+sermorelin,Growth & repair,Sermorelin
+ipamorelin,Growth & repair,Ipamorelin
+pt-141,Melanocortins,Bremelanotide|PT-141|Vyleesi
+mots-c,Mitochondrial-derived peptides,MOTS-c
+humanin,Mitochondrial-derived peptides,Humanin
+epitalon,Repair & regenerative,Epitalon
+selank,Neuropeptides,Selank
+ss-31,Repair & regenerative,Elamipretide|SS-31
+aod-9604,Growth & repair,AOD-9604
+kpv,Melanocortins,KPV
+dsip,Neuropeptides,Delta sleep-inducing peptide|DSIP
+semax,Melanocortins,Semax
+ara-290,Repair & regenerative,Cibinetide|ARA-290
