@@ -7,7 +7,7 @@ import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { INDEX_ESSAYS } from "@/lib/insights";
+import { INDEX_ESSAYS, INSIGHTS } from "@/lib/insights";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
 export const metadata: Metadata = pageMetadata({
@@ -48,7 +48,7 @@ export default async function InsightsIndex() {
               </p>
             </div>
             <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
-              <span>{referenceCounts.essays} essays</span>
+              <span>{referenceCounts.essays} essays listed · {INSIGHTS.length - INDEX_ESSAYS.length} more under “Also on”</span>
               <span>{referenceCounts.families} signaling families</span>
               <Link href="/catalog" className="underline underline-offset-2">{referenceCounts.molecules} catalog molecules</Link>
               <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparison pages</Link>

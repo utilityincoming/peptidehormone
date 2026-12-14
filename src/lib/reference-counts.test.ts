@@ -4,7 +4,7 @@ import test from "node:test";
 import { staticComparePairs } from "./compare";
 import { FAMILIES } from "./families";
 import { HORMONES } from "./hormones";
-import { INSIGHTS } from "./insights";
+import { INSIGHTS, canonicalEssay } from "./insights";
 import { referenceCounts } from "./reference-counts";
 import { TOOLS } from "./tools";
 
@@ -24,7 +24,7 @@ test("coverage counts each distinct reference destination once", () => {
   assert.deepEqual(referenceCounts, {
     molecules: new Set(HORMONES.map((h) => h.slug)).size,
     families: new Set(FAMILIES.map((f) => f.slug)).size,
-    essays: INSIGHTS.length,
+    essays: new Set(INSIGHTS.map(canonicalEssay)).size,
     comparisons: new Set(pairs).size,
     tools: new Set(TOOLS.map((tool) => tool.href)).size,
   });
