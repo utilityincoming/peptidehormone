@@ -312,12 +312,16 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "31893927", title: "Bremelanotide: New Drug Approved for Treating Hypoactive Sexual Desire Disorder", source: "The Annals of pharmacotherapy", year: "2020" },
   ],
   "mots-c": [
-    { pmid: "36761202", title: "MOTS-c: A promising mitochondrial-derived peptide for therapeutic exploitation", source: "Frontiers in endocrinology", year: "2023" },
-    { pmid: "36233287", title: "MOTS-c, the Most Recent Mitochondrial Derived Peptide in Human Aging and Age-Related Diseases", source: "International journal of molecular sciences", year: "2022" },
+    { pmid: "25738459", title: "The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis and reduces obesity and insulin resistance", source: "Cell metabolism", year: "2015" },
+    { pmid: "29983246", title: "The Mitochondrial-Encoded Peptide MOTS-c Translocates to the Nucleus to Regulate Nuclear Gene Expression in Response to Metabolic Stress", source: "Cell metabolism", year: "2018" },
+    { pmid: "33473109", title: "MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline and muscle homeostasis", source: "Nature communications", year: "2021" },
   ],
   humanin: [
-    { pmid: "37106758", title: "Humanin and Its Pathophysiological Roles in Aging: A Systematic Review", source: "Biology", year: "2023" },
-    { pmid: "35432758", title: "Humanin and diabetes mellitus: A review of in vitro and in vivo studies", source: "World journal of diabetes", year: "2022" },
+    { pmid: "11371646", title: "A rescue factor abolishing neuronal cell death by a wide spectrum of familial Alzheimer's disease genes and Abeta", source: "Proceedings of the National Academy of Sciences of the United States of America", year: "2001" },
+    { pmid: "12732850", title: "Humanin peptide suppresses apoptosis by interfering with Bax activation", source: "Nature", year: "2003" },
+    { pmid: "19386761", title: "Humanin inhibits neuronal cell death by interacting with a cytokine receptor complex or complexes involving CNTF receptor alpha/WSX-1/gp130", source: "Molecular biology of the cell", year: "2009" },
+    { pmid: "19623253", title: "Humanin: a novel central regulator of peripheral insulin action", source: "PloS one", year: "2009" },
+    { pmid: "23836030", title: "Pharmacokinetics and tissue distribution of humanin and its analogues in male rodents", source: "Endocrinology", year: "2013" },
   ],
   epitalon: [
     { pmid: "40141333", title: "Overview of Epitalon-Highly Bioactive Pineal Tetrapeptide with Promising Properties", source: "International journal of molecular sciences", year: "2025" },
@@ -332,9 +336,8 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "37268435", title: "Efficacy and Safety of Elamipretide in Individuals With Primary Mitochondrial Myopathy: The MMPOWER-3 Randomized Clinical Trial", source: "Neurology", year: "2023" },
   ],
   "aod-9604": [
-    { pmid: "15134286", title: "AOD-9604 Metabolic", source: "Current opinion in investigational drugs (London, England : 2000)", year: "2004" },
-    { pmid: "41966639", title: "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance", source: "Sports medicine (Auckland, N.Z.)", year: "2026" },
-    { pmid: "16625817", title: "Obesity drugs in clinical development", source: "Current opinion in investigational drugs (London, England : 2000)", year: "2006" },
+    { pmid: "11673763", title: "Increase of fat oxidation and weight loss in obese mice caused by chronic treatment with human growth hormone or a modified C-terminal fragment", source: "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity", year: "2001" },
+    { pmid: "11713213", title: "The effects of human GH and its lipolytic fragment (AOD9604) on lipid metabolism following chronic treatment in obese mice and beta(3)-AR knock-out mice", source: "Endocrinology", year: "2001" },
   ],
   kpv: [
     { pmid: "18092346", title: "Melanocortin-derived tripeptide KPV has anti-inflammatory potential in murine models of inflammatory bowel disease", source: "Inflammatory bowel diseases", year: "2008" },
@@ -359,6 +362,9 @@ export const REFERENCES: Record<string, Reference[]> = {
 };
 
 export const readingNotes: Partial<Record<string, string>> = {
+  "aod-9604": "These papers report mouse experiments. The weight-loss results in adults come from the sponsor filing linked in the evidence notes.",
+  "mots-c": "Lee studied insulin resistance in mice. Reynolds tested running in mice and sampled blood and muscle in men.",
+  humanin: "Check the molecule and species in each paper. HNG and HNGF6A are modified forms of humanin.",
   "cjc-1295": "Teichman measured how long the drug circulated. Jetté traced its albumin binding in rats. Ionescu and Frohman tracked the human GH rhythm overnight.",
   ipamorelin: "Read the three experiments in order. The cortisol comparison used swine, the infusion study recruited healthy men and the meal trial enrolled surgical patients.",
   "tb-500": "Check the prefix in each paper. Philp studied LKKTETQ in aged mice. Esposito identified Ac-LKKTETQ in a product sample.",

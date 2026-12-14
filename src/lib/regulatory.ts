@@ -40,7 +40,7 @@ export type RegulatoryStatus = (typeof REGULATORY_STATUSES)[number];
 export const REGULATORY_AS_OF = "2026-12";
 export const LAST_BROAD_REVIEW = "2026-11";
 // December product and compounding record checks. Other rows retain their earlier dates.
-const DECEMBER_PRODUCTS = new Set(["cjc-1295", "ipamorelin", "tb-500", "tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
+const DECEMBER_PRODUCTS = new Set(["aod-9604", "mots-c", "cjc-1295", "ipamorelin", "tb-500", "tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
 
 export const FORZINITY_FDA_APPROVAL_DATE = "September 19, 2025";
 
@@ -505,13 +505,17 @@ const ROWS: Record<string, RegulatoryRow> = {
   // ── Mitochondrial ──
   "mots-c": {
     status: "restricted",
-    basis: WITHDRAWN,
+    basis: "FDA continued evaluating MOTS-c and its acetate after the 503A nomination was withdrawn. Its July 2026 briefing identified no clinical studies establishing effectiveness for the proposed uses.",
+    advisory: {
+      decision: "FDA staff recommended against listing both forms. The briefing records the staff assessment before the advisory meeting.",
+      records: [{ label: "July 2026 briefing", url: "https://www.fda.gov/media/193347/download" }],
+    },
   },
   humanin: {
     milestone: "preclinical",
     noRegisteredDrugTrial: true,
     status: "unapproved",
-    basis: "No drug product and no registered human trials; preclinical only.",
+    basis: "No approved humanin product or registered trial administering native humanin was identified in the catalog review. Human studies include measurements of circulating peptide.",
   },
 
   // ── Neuro & longevity peptides ──
@@ -530,6 +534,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   "aod-9604": {
     status: "restricted",
     basis: WITHDRAWN,
+    advisory: {
+      decision: "On December 4, 2024, FDA’s compounding advisory committee voted 12–0 against adding AOD-9604 and its acetate to the 503A list.",
+      records: [{ label: "Committee minutes, question 2", url: "https://www.fda.gov/media/185642/download" }],
+    },
   },
   kpv: {
     status: "restricted",

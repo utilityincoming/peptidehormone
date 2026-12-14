@@ -4,8 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, AlsoOn } from "@/components/insight";
-import { DocumentedRange } from "@/components/DocumentedRange";
+import { LINK, Section, P, Callout, FaqSection, CrossLink, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -13,34 +12,34 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("the-peptide-exercise-writes")!;
 
-export const metadata: Metadata = insightMetadata(insight, "What is MOTS-c? The Exercise-Mimetic Mitochondrial Peptide — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "MOTS-c and Exercise: Human Measurements and Mouse Experiments");
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
   lee2015: "https://pubmed.ncbi.nlm.nih.gov/25738459/",
   kim2018: "https://pubmed.ncbi.nlm.nih.gov/29983246/",
   reynolds2021: "https://www.nature.com/articles/s41467-020-20790-0",
-  mmpower3: "https://pubmed.ncbi.nlm.nih.gov/37268435/",
+  registry: "https://clinicaltrials.gov/study/NCT07505745",
   wada: "https://www.wada-ama.org/en/prohibited-list",
 } as const;
 
 // FAQ — surfaced as FAQPage JSON-LD and mirrored in the visible Q&A block.
 const FAQS = [
   {
-    q: "Is MOTS-c a pre-workout you take before training?",
-    a: "No. MOTS-c is an exercise-induced peptide — hard training raises the body's own MOTS-c, rather than MOTS-c being something the muscle needs supplied before it can work. In the Reynolds 2021 study, endogenous MOTS-c in human skeletal muscle rose roughly 12-fold after a bout of exercise. The stimulus comes first and the peptide follows, which is why framing it as a pre-workout misreads the biology.",
+    q: "Does exercise raise MOTS-c in people?",
+    a: "In the cycling study, researchers measured higher levels in muscle and blood after exercise. The two measurements returned toward baseline at different rates.",
   },
   {
-    q: "When is the optimal time to take MOTS-c around training?",
-    a: "There is no established human timing protocol. MOTS-c is preclinical for performance use, has no published human dose-response, and — because it works downstream of the same AMPK/energy-stress signal that exercise itself triggers — the training and lifestyle that generate that signal are the real variable, not the clock time of an injection. This article explains the mechanism and the open question so you can read the evidence yourself; it is not an individualized protocol.",
+    q: "Did MOTS-c improve endurance?",
+    a: "Mice given the peptide ran farther on a treadmill. The men in the cycling study received no MOTS-c. Their samples tell us how the body responded to exercise.",
   },
   {
-    q: "How is SS-31 different from MOTS-c?",
-    a: "They only share a neighbourhood — the mitochondrion. MOTS-c is a signal encoded in mitochondrial DNA that changes gene expression via AMPK. SS-31 (elamipretide) is a synthetic molecule that physically concentrates in the inner mitochondrial membrane and binds cardiolipin to preserve cristae structure and reduce reactive-oxygen damage. One is a message; the other is structural maintenance. SS-31's evidence base is clinical and disease-focused, not exercise-timing.",
+    q: "Does MOTS-c improve insulin sensitivity in people?",
+    a: "A sponsor registered a 12-week placebo comparison in adults with prediabetes. The entry lists no results. The prevention of diet-induced insulin resistance was a finding in mice.",
   },
   {
-    q: "Is MOTS-c allowed in competitive sport?",
-    a: "No. MOTS-c is on the WADA Prohibited List, prohibited at all times, in the metabolic-modulator class — an explicit acknowledgment that an AMPK-activating 'exercise mimetic' is a performance shortcut. Athletes subject to anti-doping testing cannot use it.",
+    q: "Does a result for elamipretide apply to MOTS-c?",
+    a: "Elamipretide is a separate synthetic peptide. Its trials tell us about the product the participants received.",
   },
 ];
 
@@ -73,187 +72,60 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <DocumentedRange id="mots-c" />
-            <Section title="The peptide is the receipt, not the order">
-              <P>
-                Search for MOTS-c and you will find it sold as a pre-workout — a vial
-                promoted as a substitute for exercise. That framing has
-                the arrow pointing the wrong way. In the human data,{" "}
-                <Link href="/hormones/mots-c" className={LINK}>MOTS-c</Link> is something
-                the working muscle <Em>writes</Em>, not something it waits to receive.
-                When researchers biopsied skeletal muscle before and after a hard bout of
-                exercise, endogenous MOTS-c rose nearly{" "}
-                <Em>twelve-fold</Em> and stayed elevated hours into recovery (
-                <a href={REF.reynolds2021} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Reynolds et&nbsp;al., 2021, Nat&nbsp;Commun
-                </a>
-                ). Circulating levels climbed during the session and drifted back to
-                baseline within about four hours.
-              </P>
-              <P>
-                That single fact reorganizes the entire &ldquo;optimal timing&rdquo;
-                question. MOTS-c is not the pre-workout; it is closer to the{" "}
-                <Em>receipt</Em> the cell prints once the work is done. The stimulus is
-                the order. If you want more of the peptide, the lever the biology actually
-                responds to is the training and the metabolic state around it — not the
-                clock time of a syringe.
-              </P>
-              <Callout label="The reframe">
-                Most timing advice treats a peptide as an input you schedule before the
-                event. MOTS-c is an <Em>output</Em> of the event. Get the reframe right
-                and the practical questions change from &ldquo;when do I dose&rdquo; to
-                &ldquo;what kind of training and recovery writes the most of it.&rdquo;
-              </Callout>
+            <Section title="Four hours after the ride">
+              <P>By the time the cyclists had rested for four hours, the blood samples looked much as they had before the ride. The muscle samples still held more <Link className={LINK} href="/hormones/mots-c">MOTS-c</Link> than they had before the ride.</P>
+              <P>J. C. Reynolds and colleagues recruited ten healthy young men who did fewer than four hours of aerobic exercise a week. In <a className={LINK} href={REF.reynolds2021}>Figure 1 of their 2021 Nature Communications paper</a>, the stationary bicycle is the intervention. The men supplied blood during the ride. The muscle samples bracketed the exercise and recovery periods.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Blood and muscle in the same cycling study</caption>
+                  <thead><tr><th scope="col" className="p-2">Sample</th><th scope="col" className="p-2">Change from the pre-ride level</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Plasma</th><td className="p-2">1.6-fold during exercise and 1.5-fold afterward. Back to baseline after four hours.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Skeletal muscle</th><td className="p-2">11.9-fold immediately after exercise. Still elevated four hours later.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <Callout label="Two measurements">The researchers used an immunoblot for muscle and an immunoassay for plasma. Each multiple compares a sample with its own starting value. Dividing 11.9 by 1.5 would tell you little about how much peptide moved between the two.</Callout>
             </Section>
 
-            <Section title="What MOTS-c actually is">
-              <P>
-                MOTS-c is a 16-amino-acid peptide with an unusual return address: it is
-                encoded not in the nuclear genome but inside a short open reading frame of
-                the mitochondrial <Em>12S rRNA</Em> gene — a message written by the
-                cell&rsquo;s own power plants (
-                <a href={REF.lee2015} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Lee et&nbsp;al., 2015, Cell&nbsp;Metab
-                </a>
-                ). It belongs to a young class, the{" "}
-                <Link href="/families/mitochondrial" className={LINK}>
-                  mitochondrial-derived peptides
-                </Link>
-                , whose founding member was{" "}
-                <Link href="/hormones/humanin" className={LINK}>humanin</Link>.
-              </P>
-              <P>
-                Its mechanism is the reason exercise and MOTS-c rhyme. MOTS-c acts on the
-                folate&ndash;methionine one-carbon cycle, which backs up the intermediate{" "}
-                <Em>AICAR</Em> — a direct activator of{" "}
-                <Em>AMPK</Em>, the cell&rsquo;s low-energy sensor. AMPK is the same master
-                switch a hard workout throws: when fuel runs short, AMPK flips the cell
-                from storing to burning, and pushes mitochondrial biogenesis. Under
-                metabolic stress, MOTS-c does something stranger still — it{" "}
-                <Em>translocates into the nucleus</Em>, in an AMPK-dependent way, and binds
-                stress-response transcription factors like NRF2 to switch on
-                antioxidant and metabolic genes (
-                <a href={REF.kim2018} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Kim et&nbsp;al., 2018, Cell&nbsp;Metab
-                </a>
-                ). A peptide from the mitochondrial genome, reaching into the nuclear one,
-                to help the cell adapt to exactly the kind of energy crunch that training
-                imposes.
-              </P>
+            <Section title="The mice got the peptide">
+              <P>Turn one figure further in the same paper. The bicycle gives way to a treadmill. In young male CD-1 mice, every animal in the higher-dose group reached the sprint stage, compared with one in six controls. In a separate experiment the investigators started treatment at 23½ months of age. Even that late start improved physical capacity in mice.</P>
+              <P>The direction of the experiment has reversed. In the men, exercise came first and the peptide rose. In the mice, the peptide came first and the researchers timed the run. The missing human comparison is how far the same kind of volunteers would ride after MOTS-c or placebo.</P>
+              <P>Two authors, Pinchas Cohen and Changhan Lee, disclosed consulting roles and shareholdings in CohBar. Both had also signed the paper that first described the peptide.</P>
+            </Section>
+
+            <Section title="Sixteen residues inside a ribosomal gene">
+              <P>In <a className={LINK} href={REF.lee2015}>Cell Metabolism in 2015</a>, Lee’s group described a short reading frame inside the mitochondrial 12S ribosomal RNA gene. The sequence encodes 16 amino acids. In cells the investigators linked disruption of folate metabolism to activation of AMPK, an enzyme that responds to energy stress.</P>
+              <P>The metabolic finding that matters for diabetes came from the animals in that paper. MOTS-c prevented insulin resistance in mice fed a high-fat diet. Preventing that change in a mouse leaves open whether an adult with established insulin resistance would improve.</P>
+              <P>In 2018, <a className={LINK} href={REF.kim2018}>K. H. Kim and colleagues</a> followed the peptide into the nucleus during metabolic stress in cultured cells. AMPK activity mattered for that movement.</P>
               <SignalFlow />
-              <P>
-                Exercise supplied the stimulus in the human experiment. An increase in MOTS-c after training leaves open whether giving the peptide reproduces any of the adaptations.
-              </P>
             </Section>
-
-            <Section title="What changed after exercise?">
-              <P>
-                The human experiment measured the peptide after exercise. It did not compare different training schedules or test a dose of synthetic MOTS-c.
-              </P>
-              <Bullets
-                items={[
-                  ["Muscle", "The tissue measurement records the response in the sampled muscle."],
-                  ["Blood", "The circulating measurement has its own time course. Check when the investigators drew the sample."],
-                ]}
-              />
+            <Section title="A glucose drink supplies the next test">
+              <P>In <a className={LINK} href={REF.registry}>NCT07505745</a>, Hudson Biotech registered a placebo comparison in adults with prediabetes and overweight or obesity. The planned endpoint is the change at 12 weeks in the Matsuda index, an estimate of insulin sensitivity derived from glucose and insulin measurements after an oral glucose drink.</P>
+              <P>The sponsor calls the intervention MOTS-c (MDP). The listing gives no amino acid sequence and posts no results. A trial of <Link className={LINK} href="/hormones/ss-31">elamipretide</Link> or a blood measurement of <Link className={LINK} href="/hormones/humanin">humanin</Link> leaves both gaps intact.</P>
+              <P>For competition rules, check the <a className={LINK} href={REF.wada}>WADA list</a> for the relevant year.</P>
             </Section>
-
-            <Section title="Which exposure did the study test?">
-              <P>
-                Check whether the researchers administered MOTS-c or simply measured it. The timing of a blood draw after exercise describes the experiment.
-              </P>
-              <P>
-                To infer a treatment effect you would need a comparison between people assigned to the same training program with and without the added peptide.
-              </P>
-              <Callout label="And then sport settled part of it">
-                Whatever the physiology, the governance is already decided. MOTS-c is on
-                the{" "}
-                <a href={REF.wada} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  WADA Prohibited List
-                </a>
-                , prohibited at all times, in the metabolic-modulator class. Anti-doping
-                authorities classified an AMPK-activating &ldquo;exercise mimetic&rdquo; as
-                exactly that — a shortcut around training — and banned it for tested
-                athletes. That regulatory judgment is itself information about how the
-                peptide is understood.
-              </Callout>
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33473109/">Reynolds JC, Lai RW, Woodhead JST, Joly JH, Mitchell CJ, Cameron-Smith D, Lu R, Cohen P, Graham NA, Benayoun BA, Merry TL, Lee C · Nat Commun 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25738459/">Lee C, Zeng J, Drew BG, Sallam T, Martin-Montalvo A, Wan J, Kim SJ, Mehta H, Hevener AL, de Cabo R, Cohen P · Cell Metab 2015</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/29983246/">Kim KH, Son JM, Benayoun BA, Lee C · Cell Metab 2018</a></li>
+              </ul>
+            </details>
+            <FaqSection faqs={FAQS} />
+            <Section title="The missing column in the cycling study">
+              <P><strong>Settled.</strong> A ride raised endogenous MOTS-c in the blood and muscle of young men.</P>
+              <P><strong>Open.</strong> Would verified MOTS-c improve human endurance? Randomize comparable riders to peptide or placebo, keep training equal and repeat a fixed-work cycling test. The number to compare is the time each rider takes to finish.</P>
             </Section>
-
-            <Section title="The other mitochondrial peptides play a different game">
-              <P>
-                MOTS-c is often lumped with two other peptides that share the mitochondrial
-                address — the mitochondria-targeting drug{" "}
-                <Link href="/hormones/ss-31" className={LINK}>SS-31 (elamipretide)</Link>{" "}
-                and the mitochondrial-encoded{" "}
-                <Link href="/hormones/humanin" className={LINK}>humanin</Link>. The lumping
-                obscures more than it reveals: they answer completely different questions,
-                and only one of them is about the training-timing story at all.
-              </P>
-              <MitoTable />
-              <P>
-                SS-31 has a different direct target. The peptide concentrates
-                {" "}in the inner mitochondrial membrane and binds{" "}
-                <Em>cardiolipin</Em> — the signature lipid that shapes the cristae where the
-                electron-transport chain lives — helping preserve that architecture and
-                cutting reactive-oxygen leakage. It is structural maintenance, not a message.
-                And its evidence lives in a different world: real clinical trials in
-                mitochondrial disease, including the{" "}
-                <a href={REF.mmpower3} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  MMPOWER-3 primary-mitochondrial-myopathy trial
-                </a>
-                , and <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf" className={LINK}>FDA accelerated approval in 2025</a>
-                to improve muscle strength in patients with Barth syndrome weighing at least 30 kg. If
-                MOTS-c is the receipt the working muscle prints, SS-31 is closer to a
-                repair crew for power plants that are failing for reasons that have nothing
-                to do with your last workout.
-              </P>
-              <P>
-                Humanin is different again — the family&rsquo;s cytoprotectant, studied for
-                keeping stressed cells alive rather than for tuning metabolism or
-                performance. Three peptides, one organelle, three unrelated jobs. Only
-                MOTS-c is meaningfully part of a conversation about training.
-              </P>
-            </Section>
-
-            <Section title="What else did participants gain?">
-              <P>
-                The interesting future for MOTS-c is not a better injection schedule; it is
-                finishing the human science the mouse work opened. A phase-2 trial of
-                subcutaneous MOTS-c in prediabetes and obesity is the kind of readout that
-                would turn a compelling exercise-induction story into an actual clinical
-                one. Until it reports, the strongest evidence-backed claim remains the
-                humble one: the training does the work, and the peptide is the body&rsquo;s
-                own record that it happened.
-              </P>
-              <P>
-                Check the direction of the experiment. The participants exercised, then the investigators measured MOTS-c. Nobody in that comparison received the peptide before a workout.
-              </P>
-            </Section>
-
-            {/* FAQ */}
-            <section>
-              <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">
-                Common questions
-              </h2>
-              <dl className="mt-6 space-y-5">
-                {FAQS.map((f) => (
-                  <div key={f.q} className="rounded-2xl border border-ink/10 bg-panel/40 p-5">
-                    <dt className="font-display text-base font-semibold text-ink">{f.q}</dt>
-                    <dd className="mt-2 text-[15px] leading-7 text-ink/70">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {/* Cross-links */}
             <AlsoOn essay="the-peptide-exercise-writes" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/insights/slu-pp-332-vs-bam15" label="SLU-PP-332 vs BAM15: fuel burning is not fitness" />
                 <CrossLink href="/hormones/mots-c" label="MOTS-c reference (the peptide itself)" />
-                <CrossLink href="/hormones/ss-31" label="SS-31 / elamipretide — the cardiolipin protector" />
-                <CrossLink href="/hormones/humanin" label="Humanin — the family's cytoprotectant" />
+                <CrossLink href="/hormones/ss-31" label="SS-31 / elamipretide — a separate synthetic peptide" />
+                <CrossLink href="/hormones/humanin" label="Humanin — the original neuronal screen" />
                 <CrossLink href="/families/mitochondrial" label="The mitochondrial-derived peptide family" />
                 <CrossLink href="/insights/the-other-pedal" label="The IGF-1 accelerator on muscle" />
                 <CrossLink href="/insights/asking-the-cells-that-didnt-die" label="Asking the cells that didn’t die — humanin" />
@@ -272,10 +144,10 @@ export default function Article() {
 /* ── Signal flow: energy stress → AMPK → MOTS-c relay → adaptive gene program ── */
 function SignalFlow() {
   const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
-    { label: "Training · energy stress", sub: "fuel drops, AMP/ADP rise", color: "var(--accent-teal)" },
-    { label: "AMPK activated", sub: "the low-energy master switch", color: "var(--accent-blue)" },
-    { label: "MOTS-c written · nuclear entry", sub: "the mitochondrial peptide relays the signal", color: "var(--accent-blue)", highlight: true },
-    { label: "NRF2 / ARE gene program", sub: "antioxidant + metabolic adaptation", color: "var(--accent-purple)" },
+    { label: "Glucose restriction", sub: "metabolic stress in cultured cells", color: "var(--accent-teal)" },
+    { label: "AMPK activity", sub: "required for the movement measured here", color: "var(--accent-blue)" },
+    { label: "MOTS-c enters the nucleus", sub: "a shift in the peptide’s location", color: "var(--accent-blue)", highlight: true },
+    { label: "Changes in gene expression", sub: "including genes involved in stress responses", color: "var(--accent-purple)" },
   ];
   const W = 520, nodeH = 62, gap = 30, x = 60, w = 400;
   const H = nodes.length * nodeH + (nodes.length - 1) * gap + 20;
@@ -283,7 +155,7 @@ function SignalFlow() {
 
   return (
     <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Signal flow: training and energy stress activate AMPK, which drives MOTS-c expression and its AMPK-dependent entry into the nucleus, switching on an NRF2 and antioxidant-response-element adaptive gene program. The peptide is a relay downstream of the exercise stimulus.">
+      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Under glucose restriction in cells, MOTS-c movement into the nucleus depended on AMPK activity. Researchers also measured changes in gene expression.">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
           const y2 = yAt(i + 1);
@@ -317,70 +189,7 @@ function SignalFlow() {
         ))}
       </EssayDiagram>
       <figcaption className="figure-caption">
-        The stimulus is at the top. MOTS-c is a relay in the middle — which is why it is
-        induced by training, not a substitute for the input that starts the chain.
-      </figcaption>
-    </figure>
-  );
-}
-
-/* ── Three peptides, one organelle, three unrelated jobs ── */
-function MitoTable() {
-  const rows: { name: string; origin: string; target: string; job: string; timing: string }[] = [
-    {
-      name: "MOTS-c",
-      origin: "Encoded in mitochondrial DNA (12S rRNA)",
-      target: "AMPK / nuclear gene expression",
-      job: "Metabolic signal; exercise-induced adaptation",
-      timing: "The one that's about training",
-    },
-    {
-      name: "SS-31 (elamipretide)",
-      origin: "Synthetic Szeto-Schiller tetrapeptide",
-      target: "Cardiolipin, inner mitochondrial membrane",
-      job: "Preserves cristae structure, cuts ROS leak",
-      timing: "Disease repair — not exercise timing",
-    },
-    {
-      name: "Humanin",
-      origin: "Encoded in mitochondrial DNA (16S rRNA)",
-      target: "Proposed cytoprotective receptors",
-      job: "Keeps stressed cells alive (anti-apoptotic)",
-      timing: "Cell survival — not performance",
-    },
-  ];
-
-  return (
-    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
-      <table className="w-full border-collapse text-left text-sm">
-        <caption id="scroll-table-caption" className="sr-only">
-          Comparison of three mitochondria-associated peptides — MOTS-c, SS-31/elamipretide, and humanin — by origin, molecular target, function, and relevance to exercise timing
-        </caption>
-        <thead className="font-mono text-[10px] uppercase tracking-wide text-ink/40">
-          <tr className="border-b border-ink/10">
-            <th scope="col" className="p-3 font-medium">Peptide</th>
-            <th scope="col" className="p-3 font-medium">Origin</th>
-            <th scope="col" className="p-3 font-medium">Molecular target</th>
-            <th scope="col" className="p-3 font-medium">What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name} className="border-b border-ink/[0.06] align-top last:border-0">
-              <th scope="row" className="p-3 font-normal">
-                <span className="block font-semibold text-ink">{r.name}</span>
-                <span className="mt-0.5 block text-xs text-accent-blue">{r.timing}</span>
-              </th>
-              <td className="p-3 text-ink/70">{r.origin}</td>
-              <td className="p-3 text-ink/70">{r.target}</td>
-              <td className="p-3 text-ink/70">{r.job}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        Same organelle, three different games. Only MOTS-c is a metabolic signal tied to
-        exercise; SS-31 is structural maintenance and humanin is cell survival.
+        Kim’s group tracked the location of MOTS-c during metabolic stress in cells. The cycling study measured its abundance in blood and muscle.
       </figcaption>
     </figure>
   );

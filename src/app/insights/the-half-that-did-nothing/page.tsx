@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -14,7 +14,7 @@ const insight = getInsight("the-half-that-did-nothing")!;
 
 export const metadata: Metadata = insightMetadata(insight, "What Is AOD-9604? The GH Fragment Whose Obesity Trials Failed");
 
-// External primary source — named inline so the evidence grade stays checkable.
+// The clinical sources report different stages of enrollment.
 const REF = {
   heffernan: "https://pubmed.ncbi.nlm.nih.gov/11713213/",
   witkamp: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/",
@@ -24,20 +24,20 @@ const REF = {
 // FAQ — surfaced as FAQPage JSON-LD via insightLd().
 const FAQS = [
   {
-    q: "What is AOD-9604?",
-    a: "AOD-9604 is a synthetic fragment of human growth hormone — its C-terminal tail, residues 176–191, with an added tyrosine. It was designed on the theory that GH's fat-burning (lipolytic) activity lives in that fragment and can be separated from GH's growth, IGF-1 and glucose effects. The goal was a clean fat-loss drug with none of growth hormone's baggage. The clinical program stopped for insufficient efficacy.",
+    q: "What part of growth hormone is AOD-9604?",
+    a: "A tyrosine precedes residues 177–191 of human growth hormone. That makes a modified chain of 16 amino acids.",
   },
   {
-    q: "Does AOD-9604 actually cause fat loss?",
-    a: "In mice, Heffernan and colleagues found increased β3 receptor expression and concluded that the effect on lipolysis was indirect with respect to that receptor. In people, Witkamp’s review reports insufficient efficacy in a 24-week obesity trial with 536 participants.",
+    q: "Did AOD-9604 increase fat oxidation?",
+    a: "Yes, in obese mice. They also gained less weight than controls during the 14-day experiment.",
   },
   {
-    q: "Why did AOD-9604's obesity trials fail?",
-    a: "The trial result alone does not explain why. A change in fat metabolism in a mouse and a sustained change in body weight in people are different endpoints.",
+    q: "Did the oral fragment produce weight loss in adults?",
+    a: "In OPTIONS the sponsor found no significant weight-loss advantage over placebo at 12 or 24 weeks. Both groups also received diet and exercise support.",
   },
   {
-    q: "Is AOD-9604 approved or proven for weight loss?",
-    a: "No. Development for obesity stopped in 2007 after a 24-week trial showed insufficient efficacy, according to Witkamp’s 2011 review.",
+    q: "Why did obesity development stop?",
+    a: "Witkamp’s 2011 review dates the decision to 2007. The sponsor reported that the additional weight loss fell short of what it needed to continue development.",
   },
 ];
 
@@ -70,58 +70,41 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="A fragment with a clean idea">
-              <P>
-                <Link href="/hormones/growth-hormone" className={LINK}>Growth hormone</Link>{" "}
-                does several different things at once: it grows tissue, it raises{" "}
-                <Link href="/hormones/igf-1" className={LINK}>IGF-1</Link>, it pushes glucose
-                up, and — the part this molecule cares about — it mobilizes fat.{" "}
-                <Link href="/hormones/aod-9604" className={LINK}>AOD-9604</Link> is the tail
-                end of that hormone, the C-terminal fragment hGH(176-191), isolated on a clean
-                and appealing theory: that the fat-burning lives in this fragment, separate from the other actions of GH. A fat-loss drug with none of growth
-                hormone&rsquo;s growth, no IGF-1 rise, no glucose problem.
-              </P>
-              <P>
-                That is a move this reference admires elsewhere. It is exactly what{" "}
-                <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link> does
-                with α-MSH&rsquo;s anti-inflammatory clause, and what{" "}
-                <Link href="/insights/epo-without-the-blood" className={LINK}>ARA-290</Link>{" "}
-                does with erythropoietin&rsquo;s tissue-protective one: keep the clause you
-                want, drop the rest. AOD-9604 is the same design — and the instructive case
-                where it did not pay off.
-              </P>
+            <Section title="The trial began four weeks before randomization">
+              <P>R. F. Witkamp counted 536 people in a <a className={LINK} href={REF.witkamp}>2011 review of obesity drugs</a>. H. Stier, E. Vos and D. Kenley described 502 adults in their <a className={LINK} href={REF.stier}>2013 safety paper</a>. Both accounts describe a 24-week test of <Link className={LINK} href="/hormones/aod-9604">AOD-9604</Link>.</P>
+              <P>Open the <a className={LINK} href="https://www.sec.gov/Archives/edgar/vprr/0702/07021963.pdf">company filing</a> and you find the difference in two verbs. Metabolic Pharmaceuticals enrolled 536 adults and randomized 502. FDA reviewers traced the figures to the OPTIONS study in <a className={LINK} href="https://www.fda.gov/media/183584/download">their December 2024 briefing, pages 21–22</a>. They describe the trial as an apparent match for the one in the safety paper.</P>
+              <Callout label="Before the first comparison">For four weeks everyone received placebo and started the diet and exercise program. On page 9 of the filing, the four groups at randomization number 125, 127, 125 and 125. They sum to 502, the count FDA uses. The graph on page 10 says “All data (N=503).” The filing leaves the extra person unexplained.</Callout>
             </Section>
-
-            <ClauseFigure />
-
-            <Section title="What changed in the mice">
-              <P>
-                Heffernan and colleagues reported increased expression of the β3-adrenergic
-                receptor in mice. They concluded that the fragment’s effect on lipolysis
-                was <Em>not directly mediated</Em> through that receptor (
-                <a href={REF.heffernan} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Heffernan et&nbsp;al., Endocrinology, 2001
-                </a>
-                ). An increase in the amount of a receptor leaves open how the signal reaches it.
-              </P>
+            <Section title="The last fifteen residues">
+              <P>The developers wanted to keep the effect of <Link className={LINK} href="/hormones/growth-hormone">growth hormone</Link> on fat metabolism apart from its effects on growth and <Link className={LINK} href="/hormones/igf-1">IGF-1</Link>. They took residues 177 through 191 and put a tyrosine at the front.</P>
+              <ClauseFigure />
+              <P>In <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11673763/">a 14-day experiment published in 2001</a>, M. A. Heffernan and colleagues measured fat oxidation in obese ob/ob mice. The treated mice burned more fat and gained less weight than controls. Slower weight gain in a growing mouse is a different outcome from weight loss in an adult.</P>
+              <P>That same year, <a className={LINK} href={REF.heffernan}>Heffernan’s group reported in Endocrinology</a> that the fragment increased expression of the β3-adrenergic receptor in mice. They concluded that the fragment did not stimulate fat breakdown directly through that receptor.</P>
             </Section>
-
-            <Section title="What happened in the obesity trial">
-              <P>
-                In a <a className={LINK} href={REF.witkamp}>2011 review of weight management drugs</a>,
-                R. F. Witkamp reported that development stopped in 2007 after a 24-week
-                trial in 536 people showed insufficient efficacy. That account gives the
-                reason for stopping. It supplies no estimate of the difference in weight
-                between groups.
-              </P>
-              <P>
-                If you open the <a href={REF.stier} className={LINK}>human studies reported by Stier and colleagues</a>,
-                check the outcome in the title. Their safety and tolerability paper describes 502 adults in a 24-week study.
-                The two accounts give different counts. Neither provides enough detail here
-                to reconcile them or calculate a treatment effect on weight.
-              </P>
+            <Section title="The scales came out halfway through">
+              <P>The adults in OPTIONS received diet and exercise support whichever group they joined. To learn what the fragment added, the investigators compared weight change against placebo. The main comparison came at week twelve.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">The OPTIONS study, as reported by the sponsor</caption>
+                  <thead><tr><th scope="col" className="p-2">Number</th><th scope="col" className="p-2">What it counts</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">536</th><td className="p-2">Adults enrolled.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">502</th><td className="p-2">Adults randomized to oral AOD-9604 or placebo.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">12 weeks</th><td className="p-2">Primary weight assessment. No dose showed a statistically significant advantage over placebo.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">24 weeks</th><td className="p-2">Secondary weight assessment. The difference remained statistically nonsignificant.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>The sponsor put the extra weight loss at less than 1 kg in every dose group after accounting for diet and exercise. A larger number also appears in the filing. The sponsor designed the trial around a difference of 1.8 kg. That figure appears in the statistical planning. Quoting it as the amount people lost would turn a design assumption into a result.</P>
+              <P>Witkamp dates the end of obesity development to 2007. The safety paper followed six years later. It is the sponsor’s disclosure that gives the weight verdict at both visits.</P>
             </Section>
-
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11673763/">Heffernan MA, Thorburn AW, Fam B, Summers R, Conway-Campbell B, Waters MJ, Ng FM · Int J Obes Relat Metab Disord 2001</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11713213/">Heffernan M, Summers RJ, Thorburn A, Ogru E, Gianello R, Jiang WJ, Ng FM · Endocrinology 2001</a></li>
+              </ul>
+            </details>
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
@@ -129,12 +112,15 @@ export default function Article() {
               <strong>Correction · <time dateTime="2026-12-13">13 December 2026</time>.</strong>{" "}
               We corrected the account of β3 receptor activity in mice and identified the human trial evidence separately.
             </p>
-
+            <Section title="The distance between the two groups">
+              <P><strong>Settled.</strong> The oral fragment missed the weight endpoint at both visits.</P>
+              <P><strong>Open.</strong> How large a benefit did the trial rule out? A reanalysis of the randomized groups would need to report the difference in kilograms with its confidence interval. The graph gives four lines and no interval around the gap between them.</P>
+            </Section>
             <AlsoOn essay="the-half-that-did-nothing" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-                <CrossLink href="/hormones/aod-9604" label="AOD-9604 reference (the lipolytic fragment)" />
+                <CrossLink href="/hormones/aod-9604" label="AOD-9604 reference (the modified fragment)" />
                 <CrossLink href="/hormones/growth-hormone" label="Growth hormone reference (the parent molecule)" />
                 <CrossLink href="/insights/epo-without-the-blood" label="EPO without the blood — a 'keep one clause' split that's elegant but unproven" />
                 <CrossLink href="/insights/the-last-three-words" label="The last three words — KPV, a split that kept a real effect" />
@@ -186,7 +172,7 @@ function ClauseFigure() {
 
         {/* outcomes */}
         <text x="300" y="192" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Mice · increased lipolysis</text>
-        <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">People · insufficient efficacy at 24 weeks</text>
+        <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Adults · no significant advantage at 12 or 24 weeks</text>
       </EssayDiagram>
       <figcaption className="figure-caption">
         The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.

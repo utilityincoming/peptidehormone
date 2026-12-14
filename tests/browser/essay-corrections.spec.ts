@@ -7,7 +7,7 @@ const records = [
   ["when-the-mix-goes-solid", ["11437952", "8019699", "23075118"], "deamidation"],
   ["four-ways-to-hear-a-hormone", ["8343952"], "JAK2"],
   ["when-the-drug-works-too-well", ["35441470", "38078870"], "STEP 1 extension"],
-  ["the-half-that-did-nothing", ["11713213", "PMC3130908", "jem157w"], "502 adults"],
+  ["the-half-that-did-nothing", ["11713213", "PMC3130908", "jem157w", "07021963.pdf", "183584"], "502 adults"],
   ["the-rest-of-the-cascade", ["15713727"], "intratesticular testosterone"],
   ["where-the-powder-comes-from", ["morganlewis.com"], "two numbers"],
   ["the-complexity-ladder", ["/media/71510/download"], "biological activity from protein quantity"],

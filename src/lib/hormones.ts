@@ -2661,13 +2661,13 @@ const BASE: Entry[] = [
     family: "mitochondrial",
     type: "endogenous",
     evidence: "Preclinical",
-    summary: "A mitochondrial-derived peptide studied in exercise and metabolic research.",
+    summary: "MOTS-c improved insulin sensitivity in mice. Researchers measured the body’s own peptide in men who exercised.",
     class: "Mitochondrial-derived peptide (16 aa, encoded in 12S rRNA)",
     source: "Encoded in mitochondrial DNA",
     receptor: "Metabolic signaling under study. No established surface receptor.",
     receptorActions: "unidentified",
     mechanism:
-      "The sequence of MOTS-c lies within the mitochondrial 12S rRNA gene. Researchers have investigated how the peptide affects cellular responses to metabolic stress. The exercise paper combined intervention experiments in mice with measurements of endogenous MOTS-c in humans.",
+      "The mitochondrial 12S rRNA gene contains the sequence for MOTS-c. Lee’s group linked changes in folate metabolism to AMPK activation in cells. The insulin sensitivity experiments used mice.",
     facts: [
       {
         text: "Reynolds and colleagues measured running time and distance in young male CD-1 mice. Every mouse in the higher-dose group reached the sprint stage, compared with one in six controls.",
@@ -2676,19 +2676,27 @@ const BASE: Entry[] = [
         ],
       },
       {
-        text: "In the human arm of the same paper, exercise increased endogenous MOTS-c in skeletal muscle and circulation.",
+        text: "Reynolds recruited ten healthy young men for a cycling study. Four hours after exercise, circulating MOTS-c had returned to baseline while the muscle signal remained elevated. The men received no peptide.",
         sources: [
           { label: "Exercise study", url: "https://pubmed.ncbi.nlm.nih.gov/33473109/" },
         ],
       },
-      "The human measurements do not establish that administering the peptide improves athletic performance.",
+      {
+        text: "In mice, Lee and colleagues reported that MOTS-c prevented insulin resistance on a high-fat diet. The human cycling study did not test that effect.",
+        sources: [{ label: "Cell metabolism and mouse experiments", url: "https://pubmed.ncbi.nlm.nih.gov/25738459/" }],
+      },
+      {
+        text: "Hudson Biotech registered a placebo comparison in adults with prediabetes. The planned 12-week endpoint is the Matsuda index of insulin sensitivity. The entry names MOTS-c without specifying its sequence and posts no results.",
+        sources: [{ label: "Sponsor registration NCT07505745", url: "https://clinicaltrials.gov/study/NCT07505745" }],
+      },
     ],
     questions: [
       "What makes mitochondrial-derived peptides like MOTS-c unusual?",
       "How does MOTS-c relate to metabolism and exercise?",
     ],
     mw: 2174.6,
-    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
+    pkNote: "The fall in circulating MOTS-c after cycling reflects the body’s own production and clearance. It gives no half-life for administered MOTS-c in people.",
+    pkSources: [{ label: "Exercise time course, Fig. 1", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/" }],
   },
   {
     slug: "humanin",
@@ -2696,7 +2704,7 @@ const BASE: Entry[] = [
     family: "mitochondrial",
     type: "endogenous",
     evidence: "Preclinical",
-    summary: "A peptide identified in a screen for factors that protected cultured neuronal cells.",
+    summary: "Humanin protected cultured neurons. The blood glucose experiment in diabetic rats used a modified peptide.",
     class: "Mitochondrial-derived peptide (24 residues in the original report)",
     source: "Identified through a neuronal cell survival screen",
     receptor: "Proposed receptors incl. a trimeric receptor and intracellular targets",
@@ -2716,14 +2724,18 @@ const BASE: Entry[] = [
           { label: "Receptor study", url: "https://pubmed.ncbi.nlm.nih.gov/19386761/" },
         ],
       },
-      "The screen measured survival of cultured cells. Whether that effect translates to patients remains unresolved.",
+      {
+        text: "Muzumdar and colleagues measured insulin sensitivity in rats given humanin. In a separate experiment, glucose fell by nearly half in Zucker diabetic fatty rats given the analog HNGF6A. In people, the investigators compared circulating humanin across ages.",
+        sources: [{ label: "Rat interventions and human measurements, Figs. 7–8", url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0006334" }],
+      },
     ],
     questions: [
       "What is humanin's cytoprotective role?",
       "How do humanin and MOTS-c compare as mitochondrial-derived peptides?",
     ],
     mw: 2687.1,
-    halfLife: "~minutes (native; analogs longer)",
+    pkNote: "Chin and colleagues tracked HNG and HNGF6A in mice and HNG in rats. Their estimates leave the half-life of native humanin in people unknown.",
+    pkSources: [{ label: "Rodent analog study", url: "https://pubmed.ncbi.nlm.nih.gov/23836030/" }],
   },
 
   // ── Additional research peptides ────────────────────────────────────────
@@ -2842,8 +2854,8 @@ const BASE: Entry[] = [
     family: "growth-repair",
     type: "research",
     evidence: "Limited",
-    summary: "A modified growth hormone fragment investigated for its effects on fat metabolism.",
-    class: "Modified hGH(176-191) C-terminal fragment",
+    summary: "A modified growth hormone fragment that increased fat oxidation in mice and missed its weight-loss endpoint in adults.",
+    class: "Tyr-hGH(177–191), a modified 16-residue fragment",
     source: "Synthetic fragment of human growth hormone",
     receptor: "No established receptor; a proposed lipolytic action separate from GH's growth effects",
     receptorActions: { GHR: "inactive" },
@@ -2851,18 +2863,24 @@ const BASE: Entry[] = [
       "AOD-9604 derives from the C-terminal region of growth hormone. Investigators measured fat oxidation in mice and tested receptor binding separately in cells expressing human growth hormone receptors.",
     facts: [
       {
-        text: "The preclinical work compared obese ob/ob mice with lean C57BL/6J mice. It also tested whether the fragment competed for binding at the human GH receptor.",
+        text: "After 14 days, obese ob/ob mice given AOD-9604 gained less weight and oxidized more fat than controls. Heffernan’s group also studied lean C57BL/6J mice and found no competition at the human GH receptor in a cell assay.",
         sources: [
           { label: "Mouse and cell study", url: "https://pubmed.ncbi.nlm.nih.gov/11673763/" },
         ],
       },
       {
-        text: "Witkamp’s 2011 review reports that development stopped in 2007 after a 24-week obesity trial in 536 people showed insufficient efficacy.",
+        text: "Witkamp’s 2011 review reports that obesity development stopped in 2007 after a trial involving 536 people. The sponsor’s filing distinguishes enrollment from randomization.",
         sources: [
           { label: "Secondary account", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" },
         ],
       },
-      "The review gives a development outcome. It supplies no arm-level estimate of the difference from placebo.",
+      {
+        text: "The OPTIONS trial randomized 502 adults to oral AOD-9604 or placebo. The sponsor reported less than 1 kg of additional weight loss in every dose group. The differences from placebo were nonsignificant at the primary 12-week assessment and the secondary 24-week assessment.",
+        sources: [
+          { label: "FDA review of the filing, pp. 21–22", url: "https://www.fda.gov/media/183584/download" },
+          { label: "Metabolic Pharmaceuticals filing", url: "https://www.sec.gov/Archives/edgar/vprr/0702/07021963.pdf" },
+        ],
+      },
     ],
     questions: [
       "What is the proposed lipolytic mechanism of AOD-9604?",
@@ -2870,7 +2888,8 @@ const BASE: Entry[] = [
     ],
     mw: 1815,
     mwApprox: true,
-    pkNote: "The cited animal work and clinical review provide no human elimination estimate for this fragment.",
+    pkNote: "The roughly three-minute estimate in FDA’s review comes from intravenous administration in pigs. It gives no human half-life for the oral fragment.",
+    pkSources: [{ label: "FDA pharmacokinetic review", url: "https://www.fda.gov/media/183584/download" }],
   },
   {
     slug: "kpv",
@@ -3246,7 +3265,7 @@ const THREADS: Record<string, string> = {
   "mots-c":
     "The mice received MOTS-c before testing. In the human study, the investigators measured what exercise did to MOTS-c levels.",
   humanin:
-    "The screen asked which cells survived expression of a mutant protein.",
+    "The rats received a modified peptide. The people gave blood samples.",
 };
 
 // Catalog hooks, sourcing verdicts and monograph openings have separate editorial roles.
@@ -3549,13 +3568,13 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "Bremelanotide activates melanocortin receptors, but how it improves hypoactive sexual desire disorder in premenopausal women remains unknown.",
   },
   "mots-c": {
-    card: "An exercise-metabolism candidate encoded inside mitochondria.",
-    availability: "Exercise and metabolic research remains largely preclinical for the native peptide.",
-    lead: "In a treadmill test of young CD-1 mice, every mouse in the higher-dose MOTS-c group reached the sprint stage.",
+    card: "Ten men rode stationary bicycles. Researchers tracked MOTS-c in blood and muscle.",
+    availability: "A registered insulin sensitivity study lists no results. The exercise study measured endogenous MOTS-c.",
+    lead: "MOTS-c prevented diet-induced insulin resistance in mice, while the human cycling study measured the body’s own response to exercise.",
   },
   "humanin": {
-    card: "A neuronal cell survival screen led researchers to humanin.",
-    lead: "Humanin protected cultured neuronal cells in a screen involving mutations linked to familial Alzheimer’s disease.",
+    card: "The blood glucose result in diabetic rats belongs to the analog HNGF6A.",
+    lead: "Humanin improved insulin sensitivity in rats, but the human data in that paper describe blood levels across ages.",
   },
   "epitalon": {
     card: "The telomerase result comes from cultured human fibroblasts.",
@@ -3573,9 +3592,9 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
     lead: "The FDA granted accelerated approval to Forzinity to improve muscle strength in people with Barth syndrome weighing at least 30 kg.",
   },
   "aod-9604": {
-    card: "Weight-loss trials put this growth hormone fragment to the test.",
-    availability: "Weight-loss research fragment with weak human efficacy data.",
-    lead: "A 2011 review reports that obesity development stopped after a 24-week trial in 536 people showed insufficient efficacy.",
+    card: "The obesity trial enrolled 536 adults and randomized 502.",
+    availability: "The oral fragment missed its 12-week weight-loss endpoint against placebo.",
+    lead: "AOD-9604 increased fat oxidation in obese mice, but the oral fragment showed no significant weight-loss advantage over placebo in adults.",
   },
   "kpv": {
     card: "Intestinal inflammation research follows three residues from a much larger hormone.",

@@ -11,6 +11,21 @@ export const metadata = pageMetadata({
 
 const changes = [
   {
+    path: "/insights/the-half-that-did-nothing", title: "Two counts in the AOD-9604 trial",
+    change: "The essay left the counts unresolved. OPTIONS enrolled 536 adults and randomized 502. The primary weight comparison was at 12 weeks, with a secondary one at 24 weeks.",
+    source: "FDA review of the sponsor filing, pages 21–22", url: "https://www.fda.gov/media/183584/download",
+  },
+  {
+    path: "/hormones/humanin", title: "Humanin half-life",
+    change: "The monograph assigned a half-life of minutes to native humanin. The pharmacokinetic paper followed modified peptides in rodents. We removed the estimate.",
+    source: "Chin and colleagues, Endocrinology, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/23836030/",
+  },
+  {
+    path: "/insights/the-peptide-exercise-writes", title: "The exercise experiment",
+    change: "The earlier diagram presented a pathway in cells as a sequence established in exercising people. The revised figure describes the cell experiment. The cycling study measured changes in endogenous MOTS-c.",
+    source: "Reynolds and colleagues, Figure 1, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/",
+  },
+  {
     path: "/hormones/cjc-1295", title: "CJC-1295 and the extra lysine",
     change: "The sequence and chemical identifiers described a 29-residue analog beside a half-life for the 30-residue DAC form. The sequence, PubChem record and CAS number now identify the albumin-binding molecule.",
     source: "FDA comparison of CJC-1295 forms, December 2024", url: "https://www.fda.gov/media/183819/download",

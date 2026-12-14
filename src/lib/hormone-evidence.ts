@@ -31,7 +31,6 @@ const HALF_LIFE_TIER: Record<string, Tier> = {
   // Poorly characterized in humans - no rigorous PK behind the figure.
   glutathione: "community",
   // Animal / mechanistic literature, or only thin human data.
-  humanin: "preclinical",
   adiponectin: "preclinical",
   pthrp: "preclinical",
   myostatin: "preclinical",
@@ -70,6 +69,9 @@ const HALF_LIFE_NOTE: Record<Tier, string> = {
 
 // The weakest documented experiment is distinct from an unmeasured half-life.
 const EXPERIMENTS: Record<string, string> = {
+  "aod-9604": "The fat oxidation finding comes from obese mice.",
+  "mots-c": "The intervention that prevented insulin resistance used mice on a high-fat diet.",
+  humanin: "The glucose reduction was measured in diabetic rats given HNGF6A.",
   "cjc-1295": "Jetté’s group detected albumin binding in rat plasma.",
   ipamorelin: "The comparison of cortisol and ACTH responses comes from swine.",
   "tb-500": "Researchers measured scratch closure in cultured fibroblasts.",

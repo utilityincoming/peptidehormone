@@ -128,13 +128,13 @@ export const outlooks: Record<string, Outlook> = {
   "mots-c": {
     noTrial: true, record: "The catalog identifies no verified therapeutic trial administering native MOTS-c. Registry matches can also concern measurements or analogs.",
     neighbor: "humanin",
-    distinction: "MOTS-c research centers on metabolic stress rather than humanin’s cell-survival effects.",
+    distinction: "The human MOTS-c study sampled men after cycling. The humanin study compared blood levels across ages.",
     question: "Controlled administration of native MOTS-c could distinguish an effect of the peptide from an association with exercise.",
   },
   humanin: {
     noTrial: true, record: "The catalog documents no human therapeutic trial administering humanin itself.",
     neighbor: "mots-c",
-    distinction: "Humanin studies examine cell survival rather than MOTS-c’s metabolic response to exercise.",
+    distinction: "Both peptides have metabolic findings in rodents. The human exercise experiment measured MOTS-c.",
   },
   kpv: {
     noTrial: true, record: "The catalog documents no registered human intervention trial of KPV.",

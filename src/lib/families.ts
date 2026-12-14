@@ -352,15 +352,15 @@ export const FAMILIES: Family[] = [
     tagline: "Signals from the cell's powerhouses — a recently discovered layer of peptide biology.",
     overview: [
       "Beyond the nuclear genome, the mitochondria's own small circular DNA encodes a handful of short peptides — the mitochondrial-derived peptides (MDPs). Discovered only recently, they act as signals from the cell's powerhouses to the rest of the body, influencing metabolism and stress resistance.",
-      "MOTS-c and humanin are the best-characterized. MOTS-c links to metabolic homeostasis and exercise biology; humanin is broadly cytoprotective. The field is young and much of the evidence is preclinical — but it represents a genuinely new layer of peptide signaling.",
+      "Researchers measured MOTS-c before and after exercise and humanin across ages. The insulin sensitivity experiments cited here used rodents.",
     ],
     signals: [
-      { name: "MOTS-c", role: "Metabolic regulator (AMPK); described as an exercise-mimetic in animal studies." },
-      { name: "Humanin", role: "Broadly cytoprotective and anti-apoptotic; neuroprotective roles studied." },
+      { name: "MOTS-c", role: "Prevented diet-induced insulin resistance in mice. Exercise raised endogenous levels in men." },
+      { name: "Humanin", role: "Protected cultured neuronal cells and improved insulin sensitivity in rats." },
     ],
     notes: [
       "MDPs are encoded in mitochondrial DNA, not the nuclear genome — an unusual origin for a signaling peptide.",
-      "MOTS-c acts partly through AMPK and is described as an exercise-mimetic in animal studies.",
+      "The cyclists supplied muscle and blood samples. The mice received MOTS-c before treadmill testing.",
       "An emerging area: most evidence is preclinical, and the human roles are still being mapped.",
     ],
     questions: [

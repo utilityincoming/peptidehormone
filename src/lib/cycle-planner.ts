@@ -91,7 +91,7 @@ export const PEPTIDES: Record<string, Peptide> = {
   "aod-9604": {
     id: "aod-9604", name: "AOD-9604", doseLow: 300, doseHigh: 300, perWeek: 7,
     route: "SubQ", evidence: "emerging", hue: HUE.amber,
-    note: "GH fragment (176–191) studied for lipolysis without IGF-1 elevation.",
+    note: "AOD-9604 increased fat oxidation in mice. The oral obesity trial missed its weight-loss endpoint.",
     vialMg: 5, vialUsd: 45,
   },
   semaglutide: {
@@ -109,7 +109,7 @@ export const PEPTIDES: Record<string, Peptide> = {
   "mots-c": {
     id: "mots-c", name: "MOTS-c", doseLow: 5000, doseHigh: 10000, perWeek: 3,
     route: "SubQ", evidence: "preclinical", hue: HUE.violet,
-    note: "Mitochondrial-derived peptide studied for metabolic and exercise signaling.",
+    note: "MOTS-c prevented insulin resistance in mice. The cyclists received no peptide.",
     vialMg: 10, vialUsd: 55, catalogSlug: "mots-c",
   },
   epitalon: {
@@ -220,7 +220,7 @@ export const PEPTIDES: Record<string, Peptide> = {
   humanin: {
     id: "humanin", name: "Humanin", doseLow: 1000, doseHigh: 4000, perWeek: 3,
     route: "SubQ", evidence: "preclinical", hue: HUE.violet,
-    note: "Mitochondrial-derived peptide studied for cytoprotection and metabolic aging.",
+    note: "The glucose reduction in diabetic rats involved HNGF6A, a humanin analog.",
     vialMg: 10, vialUsd: 60, catalogSlug: "humanin",
   },
   pinealon: {
