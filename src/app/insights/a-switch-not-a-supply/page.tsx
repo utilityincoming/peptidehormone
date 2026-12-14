@@ -69,7 +69,7 @@ export default function Article() {
               <P>Follow the copper across those experiments. In one it went straight into the culture medium. In the other it went into a chamber under the skin. A cream starts on the other side of the barrier.</P>
             </Section>
             <Section title="The cream has a further obstacle">
-              <P>Check which ingredient the formulation study used. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">topical delivery review by Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR · Bioimpacts 2025</a> distinguishes GHK-Cu from GHK with a fatty acid attached. Water solubility and stability affect how much of each reaches the skin.</P>
+              <P>Before you compare two creams, check which ingredient the formulation study used. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/39963574/">topical delivery review by Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR · Bioimpacts 2025</a> distinguishes GHK-Cu from GHK with a fatty acid attached. Water solubility and stability affect how much of each reaches the skin.</P>
               <Callout label="Does GHK-Cu need to be cycled?">Neither experiment compared continuous and intermittent use in people. Neither supplies a reason to take a break of any particular length.</Callout>
               <P>The <Link href="/hormones/ghk-cu" className={LINK}>GHK-Cu monograph</Link> separates topical delivery from systemic exposure.</P>
             </Section>

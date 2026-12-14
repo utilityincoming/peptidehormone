@@ -114,7 +114,7 @@ export default function Article() {
             </Section>
             <Section title="The hamstring trial counts days lost">
               <P>Hudson Biotech’s <a href={REF.hamstring} className={LINK}>BPC-HAMSTR registration, NCT07437547</a>, sets a target of 120 participants with acute hamstring strains. Both groups follow the same rehabilitation program. Random allocation determines who receives BPC-157 and who receives placebo. <Grade g="reference" /></P>
-              <P>Look at the two measurements side by side. A radiologist reads the change in injury volume on MRI at day 14. A blinded clinician clears the athlete for unrestricted sport, and the athlete has to finish a functional test without pain stopping the effort. A smaller injury on a scan and an earlier return to the field need separate answers.</P>
+              <P>When you open the registry, compare the two measurements. A radiologist reads the change in injury volume on MRI at day 14. A blinded clinician clears the athlete for unrestricted sport, and the athlete has to finish a functional test without pain stopping the effort. A smaller injury on a scan and an earlier return to the field need separate answers.</P>
               <P>The University of Arkansas <a href={REF.rotator} className={LINK}>rotator cuff trial</a> measures shoulder strength after surgery. The older <a href={REF.phase1} className={LINK}>PCO-02 safety registration</a> names Rufino Menchaca as principal investigator. Neither record posts results. The hamstring and shoulder registrations list sponsors without naming a principal investigator in the study officials field.</P>
             </Section>
             <Section title="September brought a review of animal work">
