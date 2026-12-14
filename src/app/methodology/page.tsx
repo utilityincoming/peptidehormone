@@ -6,6 +6,7 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { methodologyLd } from "@/lib/jsonld";
+import { LIVE_EVIDENCE, LIVE_EVIDENCE_RETRIEVED } from "@/lib/evidence-live";
 import { HORMONES } from "@/lib/hormones";
 import { FAMILIES } from "@/lib/families";
 import { REFERENCES } from "@/lib/references";
@@ -102,25 +103,13 @@ export default function Methodology() {
                 claim you can&rsquo;t click through to isn&rsquo;t a claim we make.
               </P>
               <P>
-                Alongside the curated list, every monograph carries an{" "}
-                <Em>In the literature</Em> block: how many registered studies list the
-                molecule as an intervention on{" "}
-                <a
-                  href="https://clinicaltrials.gov/"
-                  className={LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ClinicalTrials.gov
-                </a>
-                , by phase, and how many PubMed records name it in a title or abstract.
-                Those are live counts pulled from the registries&rsquo; own APIs, stamped
-                with the retrieval date and linked to the exact query so you can re-run
-                it. They are search hits, not a curated set, and we never fold them into a
-                score: a count measures how much work exists, not how it turned out. A
-                molecule with four trials and two hundred papers is not &ldquo;worse&rdquo;
-                than one with a thousand — it is earlier, and the block says exactly that
-                and nothing more.
+                The {LIVE_EVIDENCE_RETRIEVED} snapshot covers {HORMONES.filter(h => LIVE_EVIDENCE[h.slug]).length} of {MOLECULES} molecules.
+                Where available, <Em>In the literature</Em> links to the exact searches for interventional
+                studies on <a href="https://clinicaltrials.gov/" className={LINK}>ClinicalTrials.gov</a> and
+                titles or abstracts in PubMed. Running those searches today may return different counts.
+                A missing snapshot leaves coverage unresolved. A zero means the search returned no matches.
+                Matches may include related compounds. We check individual records before assigning a trial
+                phase and keep search counts out of evidence grades. The counts contain no results dates.
               </P>
               <P>
                 One honest limit: monograph mechanisms <Em>summarize</Em> public

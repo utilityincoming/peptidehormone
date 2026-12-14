@@ -29,19 +29,19 @@ for (const [slug, targets] of [
 
 test("research outlooks link named trials and distinguish readout estimates from reported results and missing dates", async ({ page }) => {
   const outlook = page.getByRole("region", { name: "Where this is going" });
-  const readout = outlook.locator("dt", { hasText: "Next expected readout" }).locator("+ dd");
+  const readout = outlook.locator("dt", { hasText: "Results and timing" }).locator("+ dd");
   await page.goto("/hormones/retatrutide");
   for (const [name, id] of [["TRIUMPH-1", "NCT05929066"], ["TRIUMPH-2", "NCT05929079"], ["TRANSCEND-T2D-2", "NCT06260722"]]) {
     await expect(outlook.getByRole("link", { name, exact: true })).toHaveAttribute("href", `https://clinicaltrials.gov/study/${id}`);
   }
-  await expect(readout).toHaveText("Results reported. No further date listed.");
+  await expect(readout).toHaveText("Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026.");
   await page.goto("/hormones/brenipatide");
-  await expect(readout).toContainText("From 2028 across the program");
+  await expect(readout).toContainText("primary completion in 2028");
   await expect(outlook.locator('a[href^="https://clinicaltrials.gov/study/"]')).toHaveCount(4);
   await page.goto("/hormones/bpc-157");
   await expect(readout).toContainText("February 2027 is estimated primary completion");
   await page.goto("/hormones/tb-500");
   await expect(outlook).toContainText("No verified intervention trial");
-  await expect(readout).toHaveText("No registered readout in snapshot");
+  await expect(readout).toHaveText("Results date not tracked.");
   await expect(outlook.locator('a[href^="https://clinicaltrials.gov/study/"]')).toHaveCount(0);
 });

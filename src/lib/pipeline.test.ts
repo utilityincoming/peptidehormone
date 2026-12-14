@@ -6,10 +6,10 @@ import { pipelinePosition, readoutReason } from "./pipeline";
 
 test("search counts alone cannot establish a trial phase", () => {
   for (const { slug } of HORMONES) {
-    const { stage, group, note } = pipelinePosition(slug);
+    const { stage, group, note, matches } = pipelinePosition(slug);
     assert.ok(stage === null || [0, 4, 5].includes(stage), slug);
     if (stage === null || stage === 0) {
-      assert.equal(group, 1, slug);
+      assert.equal(group, matches === "unavailable" ? 2 : 1, slug);
       assert.ok(note.length, slug);
     }
     assert.doesNotMatch(readoutReason(slug), /unknown/i);

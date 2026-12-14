@@ -24,7 +24,7 @@ const DESCRIPTION =
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is a peptide hormone?",
-    a: "Peptide hormones are amino-acid chains released by cells to signal other cells. Examples include insulin, glucagon, GLP-1, oxytocin, and growth hormone. They generally act through receptors at the cell surface rather than crossing the membrane; their functions span blood-sugar control, growth, reproduction, and fluid balance.",
+    a: "Peptide hormones are amino-acid chains released by cells to signal other cells. Oxytocin has nine residues. The main form of human growth hormone has 191 and is usually called a protein hormone. They generally act through receptors at the cell surface rather than crossing the membrane; their functions span blood-sugar control, growth, reproduction, and fluid balance.",
   },
   {
     q: "How are peptide hormones synthesized?",
@@ -84,12 +84,11 @@ export default function WhatIsAPeptideHormone() {
           <article className="space-y-12">
             <Section title="The short version">
               <P>
-                <Em>A peptide hormone is a short chain of amino acids — from three
-                residues to around fifty — that one set of cells releases to change
-                what another set of cells does.</Em> That is the whole definition.
-                Insulin, glucagon, <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>,
-                oxytocin, growth hormone: all of them are a handful of amino acids,
-                strung in a specific order, carrying a specific instruction.
+                <Em>A peptide hormone is a chain of amino acids that one cell releases to signal another.</Em>{" "}
+                Oxytocin has nine residues. The main form of human{" "}
+                <a className={LINK} href="https://www.uniprot.org/uniprotkb/P01241/entry#sequence">growth hormone</a>{" "}
+                has 191. Longer chains are often called protein hormones. There is no single length cutoff
+                for the group that includes insulin, glucagon and <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>.
               </P>
               <P>
                 The order is the message. Change one residue and you can change the
@@ -102,11 +101,12 @@ export default function WhatIsAPeptideHormone() {
 
             <Section title="How peptide hormones are synthesized">
               <P>
-                A peptide hormone is not translated in its final form. The gene is
-                read into a longer, inactive precursor called a{" "}
+                Many peptide hormones begin as a longer precursor called a{" "}
                 <Link href="/glossary#preprohormone" className={LINK}>preprohormone</Link>.
                 A leading <Em>signal peptide</Em> routes it into the endoplasmic
-                reticulum and is then clipped off, leaving a <Em>prohormone</Em>.
+                reticulum and is then clipped off, leaving a <Link href="/glossary#prohormone" className={LINK}>prohormone</Link>.
+                In <a className={LINK} href="https://www.uniprot.org/uniprotkb/P01308/entry#sequence">human preproinsulin</a>,
+                removing the first 24 residues leaves proinsulin.
                 Enzymes called convertases cut the prohormone at specific sites to
                 release the mature, active peptide, which is packaged into vesicles
                 and released on demand by exocytosis.

@@ -21,8 +21,8 @@ export function pipelinePosition(slug: string, phase?: 1 | 2 | 3, excluded = fal
   const reg = regulatoryFor(slug);
   const trials = LIVE_EVIDENCE[slug]?.trials;
   const stage = documentedStage(reg, phase, excluded);
-  const group = stage !== null && stage > 0 ? 0 : 1;
-  const note = group === 1 ? noTrialNote(reg, trials?.total) : "";
+  const group = stage !== null && stage > 0 ? 0 : trials ? 1 : 2;
+  const note = group !== 0 ? noTrialNote(reg, trials?.total) : "";
   const counts = trials ? [trials.phase1, trials.phase2, trials.phase3, trials.phase4] : [];
   const matches = trials
     ? String(trials.total) + counts.map((n, i) => (n ? " · P" + (i + 1) + " " + n : "")).join("")
@@ -31,8 +31,9 @@ export function pipelinePosition(slug: string, phase?: 1 | 2 | 3, excluded = fal
 }
 
 export function readoutReason(slug: string) {
-  if (slug === "ipamorelin") return "Development discontinued";
-  if (slug === "retatrutide" || slug === "survodutide") return "Results reported. No further date listed.";
-  if (!LIVE_EVIDENCE[slug]) return "Date unavailable without a registry snapshot";
-  return "No registered readout in snapshot";
+  if (slug === "ipamorelin") return "Development discontinued. The registry has no posted results for this trial.";
+  if (slug === "retatrutide") return "Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026.";
+  if (slug === "survodutide") return "SYNCHRONIZE-CVOT completed. No results posted in the registry at review.";
+  if (!LIVE_EVIDENCE[slug]) return "Results date unavailable without a snapshot.";
+  return "Results date not tracked.";
 }

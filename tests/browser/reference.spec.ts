@@ -214,3 +214,25 @@ test("the pipeline distinguishes curated registrations from ambiguous registry m
   await fragment.getByRole("link", { name: "Where this is going" }).click();
   await expect(page.getByRole("region", { name: "Where this is going" })).toContainText("No verified intervention trial");
 });
+
+test("pipeline separates posted results, estimated completion and missing coverage", async ({ page }) => {
+  await page.goto("/pipeline");
+  await expect(page.locator('[data-molecule="ara-290"]').getByText("Results posted"))
+    .toHaveAttribute("href", "https://clinicaltrials.gov/study/NCT02039687?tab=results");
+  await expect(page.locator('[data-molecule="amycretin"]')).toContainText("Estimated primary completion in June 2028");
+  const missing = page.locator("tbody").filter({ has: page.locator('th[scope="rowgroup"]', { hasText: "Registry snapshot unavailable" }) });
+  await expect(missing.locator('[data-molecule="apelin"]')).toContainText("unavailable");
+  await expect(page.getByText("No registered readout in snapshot")).toHaveCount(0);
+});
+
+test("primer and glossary distinguish precursor stages", async ({ page }) => {
+  await page.goto("/what-is-a-peptide-hormone");
+  await expect(page.locator("main")).toContainText("191");
+  for (const term of ["preprohormone", "prohormone"]) {
+    await expect(page.locator(`main a[href="/glossary#${term}"]`).first()).toBeVisible();
+  }
+  await page.goto("/glossary");
+  for (const term of ["preprohormone", "prohormone"]) {
+    await expect(page.locator("#" + term)).toBeVisible();
+  }
+});
