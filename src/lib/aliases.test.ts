@@ -58,8 +58,14 @@ describe("hormoneMetaDescription", () => {
     assert.ok(desc.startsWith(h.summary));
   });
 
-  it("leads with the summary and enriches from mechanism when there are no aliases", () => {
+  it("keeps the GLP-1 summary when the first mechanism sentence would overflow", () => {
     const h = getHormone("glp-1");
+    assert.ok(h);
+    assert.equal(hormoneMetaDescription(h), h.summary);
+  });
+
+  it("enriches a summary when the first mechanism sentence fits", () => {
+    const h = getHormone("ghrelin");
     assert.ok(h);
     const desc = hormoneMetaDescription(h);
     assert.ok(desc.startsWith(h.summary), "must lead with the card summary");

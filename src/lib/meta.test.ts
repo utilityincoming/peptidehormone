@@ -1,5 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { hormoneMetaDescription } from "./aliases";
+import { HORMONES } from "./hormones";
+import { FAMILIES } from "./families";
 import { composeMetaDescription } from "./meta";
 
 const MECH =
@@ -12,12 +15,25 @@ test("short base is enriched toward the target length", () => {
   assert.ok(d.startsWith("The apex of the HPA stress axis."));
 });
 
-test("never truncates mid-word", () => {
-  const d = composeMetaDescription("The apex of the HPA stress axis.", MECH);
-  const bare = d.replace(/…$/, "");
-  assert.ok(!/\S…/.test(d) || bare.split(" ").pop()!.length > 0);
-  // no dangling connector before an ellipsis
-  assert.ok(!/[,;:—–-]…$/.test(d));
+test("stops at the first sentence that does not fit, including before an alias", () => {
+  const suffix = " Also known as X.";
+  const base = "A peptide.";
+  const extra = "This sentence exceeds the remaining space. It fits.";
+  assert.equal(composeMetaDescription(base, extra, { max: 42, suffix }), base + suffix);
+  assert.equal(composeMetaDescription(base, "Measured at 2.5 hours. Unfinished"), "A peptide. Measured at 2.5 hours.");
+});
+
+test("catalog and family descriptions are complete, unique and within budget", () => {
+  const descriptions = [
+    ...HORMONES.map(hormoneMetaDescription),
+    ...FAMILIES.map(f => composeMetaDescription(f.tagline, f.overview?.[0])),
+  ];
+  for (const description of descriptions) {
+    assert.doesNotMatch(description, /…|\.\.\./);
+    assert.match(description, /[.!?]$/);
+    assert.ok(description.length <= 158, description);
+  }
+  assert.equal(new Set(descriptions).size, descriptions.length);
 });
 
 test("suffix (aliases) is reserved and never dropped or cut", () => {
