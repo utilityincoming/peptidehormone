@@ -125,7 +125,7 @@ export default async function ComparePairPage({
             </Link>)}
           </div>}
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink/65">
-            {editorial?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
+            {editorial?.intro ?? evidence?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
           </p>
 
           <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />

@@ -36,6 +36,10 @@ for (const [slug, reports, context, registration] of [
     ["LEAD-6", "19515413", /twice-daily immediate-release.*1\.12 percentage points with liraglutide and 0\.79 with exenatide/],
     ["DURATION-6", "23141817", /weekly extended-release.*1\.48 percentage points with liraglutide and 1\.28 with exenatide/],
   ], "did not establish noninferiority"],
+  ["cagrilintide-vs-eloralintide", [
+    ["Cagrilintide at 26 weeks", "34798060", /706 adults.*6\.0% to 10\.8%.*3\.0% with placebo/],
+    ["Eloralintide at 48 weeks", "41207310", /263 adults.*20% in the 9 mg group.*0\.4% with placebo/],
+  ], "22 extra weeks", "NCT03856047"],
   ["cagrilintide-vs-semaglutide", [
     ["REDEFINE 1", "40544433", /cagrilintide alone.*semaglutide alone.*week 68.*20\.4% with CagriSema and 3\.0% with placebo/],
   ], "primary endpoints compared the combination with placebo", "NCT05567796"],

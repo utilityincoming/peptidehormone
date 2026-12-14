@@ -11,12 +11,38 @@ type Trial = {
 };
 
 type TrialEvidence = {
+  intro?: string;
   heading: string;
   trials: Trial[];
   context: string;
 };
 
 const evidence: Partial<Record<string, TrialEvidence>> = {
+  "cagrilintide-vs-eloralintide": {
+    intro: "Both peptides activate amylin receptors. The cagrilintide trial measured weight change at 26 weeks. The eloralintide trial ran for 48 weeks. Neither tested the drugs head to head.",
+    heading: "Weight change in separate phase 2 trials",
+    trials: [
+      {
+        name: "Cagrilintide at 26 weeks",
+        sourceType: "ScholarlyArticle",
+        publication: "Lau et al., The Lancet, 2021",
+        url: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
+        registration: { id: "NCT03856047", url: "https://clinicaltrials.gov/study/NCT03856047" },
+        design: "In a trial funded by Novo Nordisk, 706 adults with overweight or obesity and without diabetes were randomly assigned to one of five cagrilintide doses, liraglutide or placebo.",
+        outcome: "Assuming participants stayed on treatment, estimated mean weight loss ranged from 6.0% to 10.8% across the cagrilintide groups versus 3.0% with placebo. The trial also compared cagrilintide 4.5 mg directly with liraglutide 3 mg. Mean weight loss was 10.8% and 9.0%, respectively.",
+      },
+      {
+        name: "Eloralintide at 48 weeks",
+        sourceType: "ScholarlyArticle",
+        publication: "Billings et al., The Lancet, 2025",
+        url: "https://pubmed.ncbi.nlm.nih.gov/41207310/",
+        registration: { id: "NCT06230523", url: "https://clinicaltrials.gov/study/NCT06230523" },
+        design: "In a trial funded by Eli Lilly, 263 adults with overweight or obesity and without type 2 diabetes were randomly assigned to one of six eloralintide regimens or placebo.",
+        outcome: "The trial’s efficacy analysis estimated mean weight loss of 20% in the 9 mg group (54 participants) and 0.4% with placebo (53 participants). No group received tirzepatide.",
+      },
+    ],
+    context: "Check the placebo groups first. Even those estimates differ, at 3.0% and 0.4%. Subtracting the two active treatment results would mix the drug effect with differences in participants, study design and 22 extra weeks of follow-up.",
+  },
   "liraglutide-vs-semaglutide": {
     heading: "Weight change at 68 weeks",
     trials: [{

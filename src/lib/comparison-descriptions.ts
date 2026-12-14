@@ -1,5 +1,6 @@
 // Canonical pairs with a specific study or distinction worth leading with.
 export const pairDescriptions: Partial<Record<string, string>> = {
+  "cagrilintide-vs-eloralintide": "Cagrilintide vs eloralintide for weight loss. See what each phase 2 trial found against placebo and why 26 and 48 weeks matter.",
   "liraglutide-vs-semaglutide": "How did weight change over 68 weeks in STEP 8? Compare daily liraglutide with weekly semaglutide in adults without diabetes.",
   "exenatide-vs-semaglutide": "SUSTAIN 3 compared weekly semaglutide with extended-release exenatide. How much did HbA1c fall over 56 weeks in people with type 2 diabetes?",
   "exenatide-vs-liraglutide": "Why do LEAD-6 and DURATION-6 give different HbA1c estimates? One compared liraglutide with twice-daily exenatide, the other with weekly exenatide.",

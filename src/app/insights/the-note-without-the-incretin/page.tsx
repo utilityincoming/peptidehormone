@@ -216,8 +216,8 @@ export default function Article() {
                 After a single injection, median time to peak plasma concentration ranged
                 from three to five and a half days. In the 0.4 to 12 mg groups, geometric
                 mean terminal half-lives ranged from 310 to 366 hours, about 13 to 15 days.
-                At the two lowest doses, 0.04 and 0.12 mg, sampling covered less than two
-                half-lives. The investigators judged those estimates unreliable (
+                When you read Table S11, check the two lowest doses. At 0.04 and 0.12 mg,
+                sampling covered less than two half-lives, too little time for a reliable estimate (
                 <a href={REF.discovery} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Briere et al., Molecular Metabolism 2025, Table S11
                 </a>
