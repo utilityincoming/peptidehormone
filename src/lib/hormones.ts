@@ -298,8 +298,14 @@ const BASE: Entry[] = [
     mechanism:
       "Tirzepatide activates both the GIP and GLP-1 receptors from a single GIP-based, acylated peptide, with a half-life of about five days. Engaging two incretin pathways at once is studied for metabolic effects beyond either alone — the rationale behind incretin co-agonism.",
     facts: [
-      "The first approved 'twincretin' — one molecule with dual GIP/GLP-1 agonism (Mounjaro for type 2 diabetes, 2022; Zepbound for obesity, 2023).",
-      "Built on a GIP backbone with fatty-acid acylation for once-weekly dosing.",
+      {
+        text: "In 2018 Lilly researchers reported on LY3298176, the GIP-based peptide later named tirzepatide.",
+        sources: [{ label: "Coskun et al., development paper, 2018", url: "https://pubmed.ncbi.nlm.nih.gov/30473097/" }],
+      },
+      {
+        text: "Blocking GIP receptors in isolated human pancreatic islets reduced the insulin response to tirzepatide. The experiment measured secretion from cells.",
+        sources: [{ label: "El et al., Nature Metabolism, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37277609/" }],
+      },
       {
         text: "SURMOUNT-1 reported mean weight change of −20.9% with tirzepatide 15 mg and −3.1% with placebo at 72 weeks.",
         sources: [
@@ -325,6 +331,7 @@ const BASE: Entry[] = [
     mw: 4813.5,
     halfLife: "~5 days (~120 h)",
     halfLifeMin: 7200,
+    pkSources: [{ label: "Mounjaro prescribing information §12.3, 2022", url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf" }],
   },
   {
     slug: "liraglutide",
@@ -479,6 +486,8 @@ const BASE: Entry[] = [
     ],
     halfLife: "~6 days",
     halfLifeMin: 8640,
+    pkNote: "The early study followed body weight through day 43 after one injection. Duration of weight change and elimination half-life measure different things.",
+    pkSources: [{ label: "Coskun et al., single-dose study, 2022", url: "https://pubmed.ncbi.nlm.nih.gov/35985340/" }],
     mw: 4900,
     mwApprox: true,
   },
@@ -683,7 +692,7 @@ const BASE: Entry[] = [
     narrative: [
       "The phase 2 trial measured weight change with cagrilintide alone over 26 weeks. Its groups received different doses, so a range of mean changes appears in the report.",
       "REDEFINE 1 followed participants for 68 weeks. Its largest group received cagrilintide together with semaglutide. That group accounts for the widely quoted 20.4% mean reduction.",
-      "Check which arm supplied the number before attributing it to cagrilintide. In REDEFINE 1, 302 participants received cagrilintide alone and 2,108 received the combination.",
+      "Check which arm supplied the number before attributing it to cagrilintide. In REDEFINE 1, 302 participants were assigned to cagrilintide alone and 2,108 to the combination.",
     ],
     questions: [
       "Why is amylin agonism combined with GLP-1 agonism in CagriSema?",
@@ -692,6 +701,8 @@ const BASE: Entry[] = [
     mw: 4408.9,
     halfLife: "~7 days (159-195 h)",
     halfLifeMin: 10080,
+    pkNote: "Enebo and colleagues measured the 159–195 hour range during coadministration with semaglutide. The curve uses seven days as an approximation.",
+    pkSources: [{ label: "Phase 1b pharmacokinetic study, Lancet 2021", url: "https://pubmed.ncbi.nlm.nih.gov/33894838/" }],
   },
   {
     slug: "eloralintide",
@@ -3248,7 +3259,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "tirzepatide": {
     card: "One drug, three approved uses including obstructive sleep apnea.",
     availability: "Approved formulations treat type 2 diabetes, obesity and obstructive sleep apnea in defined populations.",
-    lead: "The first approved co-agonist, and in the head-to-head SURMOUNT-5 trial it produced more weight loss than semaglutide.",
+    lead: "Tirzepatide outperformed semaglutide by 6.5 percentage points of mean weight loss in SURMOUNT-5, but the trial left the GIP receptor’s share unresolved.",
   },
   "liraglutide": {
     card: "Diabetes and obesity treatment came in a daily injection before weekly options arrived.",
@@ -3261,7 +3272,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "retatrutide": {
     card: "Three receptor targets in one investigational obesity drug.",
     availability: "Investigational obesity and diabetes drug with reported phase 3 outcomes.",
-    lead: "In TRIUMPH-1, participants assigned to retatrutide 12 mg lost a mean 25% of body weight over 80 weeks.",
+    lead: "Participants assigned to retatrutide 12 mg lost a mean 25.0% over 80 weeks in TRIUMPH-1, but the trial never isolated glucagon’s contribution.",
   },
   "survodutide": {
     card: "Obesity and liver disease share a candidate in this dual agonist.",
@@ -3279,7 +3290,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "cagrilintide": {
     card: "For weight management, a weekly partner for semaglutide.",
     availability: "Investigational weight-management peptide studied with semaglutide in phase 3.",
-    lead: "Cagrilintide on its own and cagrilintide paired with semaglutide have separate weight-loss estimates.",
+    lead: "Cagrilintide alone produced up to 10.8% mean weight loss at 26 weeks in phase 2, while the 20.4% estimate at 68 weeks belongs to the combination with semaglutide.",
   },
   "eloralintide": {
     card: "An amylin analog studied alone and alongside tirzepatide.",

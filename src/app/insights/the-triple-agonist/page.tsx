@@ -32,27 +32,27 @@ const REF = {
 const FAQS = [
   {
     q: "What is retatrutide?",
-    a: "Retatrutide (LY3437943) is an investigational once-weekly peptide that activates three receptors at once — GLP-1, GIP, and glucagon. It is the next step beyond single agonists like semaglutide (GLP-1) and dual agonists like tirzepatide (GLP-1 + GIP), adding the glucagon receptor to the combination. Phase 3 results are published. It is not approved.",
+    a: "Retatrutide, originally LY3437943, is an investigational peptide that activates GIP, GLP-1 and glucagon receptors. All three activities travel together in the human weight trials.",
   },
   {
     q: "Why would a weight-loss drug activate the glucagon receptor, which raises blood sugar?",
-    a: "Glucagon does more than raise blood sugar — glucagon-receptor activation also increases energy expenditure, so the body burns more fuel. On its own that comes with an unwanted glucose-raising effect, but paired with two incretins (GLP-1 and GIP) that drive glucose-dependent insulin release and curb appetite, the glucose-raising arm is held in check while the energy-expenditure arm is recruited. A hormone's effect depends on the company it keeps.",
+    a: "In the developers’ mouse experiments, glucagon receptor activation increased energy expenditure. The other two receptors helped reduce food intake. Human trials of the whole molecule leave the contribution of each receptor uncertain.",
   },
   {
     q: "How much weight did retatrutide produce in phase 3?",
-    a: "In the published TRIUMPH-1 trial, adults with obesity and no diabetes lost a mean 17.6% (4 mg), 23.7% (9 mg), and 25.0% (12 mg) of body weight at 80 weeks, versus 3.9% on placebo. That is the treatment-regimen analysis, which counts everyone randomized. Lilly's on-treatment (efficacy) figure for the same 12 mg arm was 28.3% at 80 weeks, and 30.3% at 104 weeks in a higher-BMI extension. The two numbers are the same trial analyzed two ways, not two results.",
+    a: "In TRIUMPH-1 the mean weight changes at 80 weeks were −17.6%, −23.7% and −25.0% for the 4, 9 and 12 mg groups, respectively, versus −3.9% for placebo. These estimates follow randomized assignment.",
   },
   {
     q: "Is retatrutide FDA approved?",
-    a: "No. On September 29, 2026 Lilly said it plans to submit a U.S. biologics license application in the first quarter of 2027. A filing plan is not an approval. This page was checked against the public record in November 2026 and did not find a submitted application or an approval.",
+    a: "No. On September 29, 2026 Lilly said it plans to submit a U.S. biologics license application in the first quarter of 2027. A filing plan is not an approval. The December 10, 2026 Drugs@FDA file lists no retatrutide product.",
   },
   {
     q: "What dose of retatrutide was studied in phase 3?",
     a: "In TRIUMPH-1 and TRIUMPH-2 the assigned once-weekly subcutaneous targets were 4 mg, 9 mg, and 12 mg. Participants started at 2 mg and the dose was increased every four weeks until the assigned target. Those figures are the trial regimens, reported so the evidence can be read, not a dose for an individual. Retatrutide is not an approved medicine.",
   },
   {
-    q: "Is more receptors automatically better?",
-    a: "No. Each receptor carries its own effects and liabilities, and the three have to be engaged in a deliberate ratio — enough glucagon signal to raise energy expenditure, enough incretin signal to keep glucose in line. Get the balance wrong and the glucose-raising arm wins. The engineering challenge is not hitting three targets; it is balancing them. Phase 3 compared the whole molecule with placebo, not with a version that lacked glucagon, so glucagon's share of the weight loss is still an inference.",
+    q: "Does a third receptor guarantee greater weight loss?",
+    a: "Receptor count alone predicts neither weight change nor tolerability. A placebo comparison tests the whole drug and leaves the effect of adding a third receptor unresolved.",
   },
 ];
 
@@ -112,115 +112,26 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <DocumentedRange id="retatrutide" />
-            <P>
-              The box is the TRIUMPH-1 target span — 4, 9, or 12&nbsp;mg once weekly —
-              not the 2&nbsp;mg start and not a dose to pick. How a trial milligram
-              differs from a labeled one is{" "}
-              <Link href="/insights/how-to-read-peptide-dosing" className={LINK}>
-                how to read a peptide dose
-              </Link>
-              .
-            </P>
-            <Section title="From one signal to a chord">
-              <P>
-                The first metabolic peptides played a single note. A{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>GLP-1</Link> agonist
-                activates one receptor — the{" "}
-                <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> receptor — and
-                works through the cascade behind{" "}
-                <Link href="/insights/glp-1-signaling" className={LINK}>a single hormone&rsquo;s biology</Link>.
-                Then came the two-note version:{" "}
-                <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link>{" "}
-                engages both the GLP-1 and{" "}
-                <Link href="/hormones/gip" className={LINK}>GIP</Link> receptors from one
-                molecule. The newest step adds a third:{" "}
-                <Link href="/hormones/retatrutide" className={LINK}>retatrutide</Link>, an
-                investigational peptide that activates GLP-1, GIP, and — the surprising
-                one — the{" "}
-                <Link href="/hormones/glucagon" className={LINK}>glucagon</Link> receptor,
-                all at once.
-              </P>
+            <Section title="The same trial produced two weight estimates">
+              <P>On May 21, 2026, Lilly announced that the highest-dose group in TRIUMPH-1 lost an average of 28.3% of starting weight. Open the <a className={LINK} href={REF.triumph1}>paper by Ania Jastreboff and colleagues</a> and the number beside 12 mg is 25.0%. The scale, the trial and the 80-week visit are the same.</P>
+              <P>What changes is the question the statisticians asked about a participant who stopped treatment. Keep that person in mind as you read the three-receptor explanation for the result. The trial randomized people to one molecule at different doses or to placebo.</P>
+              <P>Start with <Link className={LINK} href="/hormones/semaglutide">semaglutide</Link>, which activates the GLP-1 receptor. <Link className={LINK} href="/hormones/tirzepatide">Tirzepatide</Link> adds activity at the <Link className={LINK} href="/hormones/gip">GIP</Link> receptor. <Link className={LINK} href="/hormones/retatrutide">Retatrutide</Link> also activates the <Link className={LINK} href="/hormones/glucagon">glucagon</Link> receptor.</P>
               <AgonismMatrix />
-              <P>
-                The organizing idea is <Em>combination as physiology</Em>. Rather than
-                push one pathway harder, these molecules recruit several arms of the
-                metabolic system so their effects add up — a chord instead of a louder
-                single note.
-              </P>
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide"]} /></p>
             </Section>
 
-            <Section title="The glucagon paradox">
-              <P>
-                Glucagon is the hormone that <Em>raises</Em> blood sugar. It is
-                insulin&rsquo;s counterweight — released in fasting to pull glucose out
-                of the liver. So putting a glucagon-receptor agonist into a drug meant to
-                improve metabolic health looks, at first glance, exactly backwards.
-              </P>
-              <P>
-                The resolution is that glucagon does more than one thing. Alongside its
-                effect on blood sugar, glucagon-receptor activation increases{" "}
-                <Em>energy expenditure</Em> — the body burns more fuel. On its own, that
-                comes packaged with the unwanted glucose-raising effect. But paired with
-                two <Term slug="incretin">incretins</Term> that drive glucose-dependent insulin release and appetite
-                reduction, the glucose-raising arm is held in check while the
-                energy-expenditure arm is recruited. The incretins cover glucagon&rsquo;s
-                downside; glucagon adds a lever the incretins don&rsquo;t have.
-              </P>
-              <Callout label="The real insight">
-                A hormone&rsquo;s effect isn&rsquo;t fixed — it depends on the company it
-                keeps. Glucagon in isolation raises blood sugar; glucagon alongside GLP-1
-                and GIP becomes a fat-burning ally whose liability is neutralized by its
-                partners. The meaning of a signal is set by the whole chord, not the note.
-              </Callout>
+            <Section title="Glucagon made an unlikely third partner">
+              <P>Glucagon tells the liver to release glucose. Why add that signal to a drug intended for people with diabetes? In 2022, while the molecule still went by LY3437943, Tamer Coskun and colleagues at Lilly <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/35985340/">separated two sides of the energy balance in mice</a>.</P>
+              <P>The two <Term slug="incretin">incretins</Term>, GIP and GLP-1, helped reduce calorie intake. Glucagon receptor activity increased energy expenditure. In cells the researchers measured more activity at GIP receptors than at either of the other two. Three receptor names on a diagram tell you little about their relative contributions.</P>
+              <P>The same paper reported a single-dose study in people. The investigators followed body weight out to day 43. The separation of intake from expenditure belonged to the animal experiments.</P>
             </Section>
-
-            <Section title="Why more receptors isn't automatically better">
-              <P>
-                Adding receptors is not simply stacking benefits. Each pathway carries its
-                own effects and its own liabilities, and the three receptors have to be
-                engaged in the right <Em>proportion</Em>. A tri-agonist is tuned so that
-                its potency at GLP-1, GIP, and glucagon sits in a deliberate ratio — enough
-                glucagon signal to raise energy expenditure, enough incretin signal to keep
-                glucose in line. Get the balance wrong and the glucose-raising arm wins.
-                The engineering challenge isn&rsquo;t hitting three targets; it&rsquo;s
-                <Em> balancing</Em> them.
-              </P>
-            </Section>
-
-            <Section title="The body has to catch up">
-              <P>
-                Amplifying incretin signaling all at once is a large physiological change,
-                and the body does not absorb it instantly. The same slowed-stomach-emptying
-                mechanism that helps these molecules work is, early on, felt as nausea; the
-                gut and its receptors need time to acclimate before the effect settles.
-              </P>
-              <P>
-                That is why these peptides are introduced gradually rather than at full
-                strength — not an arbitrary rule but a reflection of real{" "}
-                <Em>receptor adaptation</Em>. Signaling systems down-regulate and
-                recalibrate when flooded; easing the system in lets that adaptation happen
-                without overwhelming it. The ramp-up is biology, not bureaucracy. In the
-                phase 3 protocols the assigned targets were 4&nbsp;mg, 9&nbsp;mg, or
-                12&nbsp;mg once weekly, but nobody started there: treatment began at
-                2&nbsp;mg and stepped up every four weeks (
-                <a href={REF.triumph2} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Bellido et&nbsp;al., Lancet, 2026
-                </a>
-                ). The range at the top of this page is that span of maintenance targets,
-                reported from the trials — not a dose to choose.
-              </P>
-            </Section>
-
-            <Section title="What phase 3 measured">
+            <Section title="At 80 weeks, the analysis follows the assignment">
               <P>
                 In the placebo-controlled phase 2 study, the mean change in weight at week 48 was −24.2% in the 12 mg group and −2.1% with placebo (
                 <a href={REF.reta} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Jastreboff et&nbsp;al., NEJM, 2023
                 </a>
-                ). Phase 3 was the test of whether that lead survived contact with
-                thousands of people and a longer clock. It has now reported.
+                ). The phase 3 study ran for 80 weeks in a new cohort.
               </P>
               <P>
                 The trial to read first is{" "}
@@ -230,28 +141,15 @@ export default function Article() {
                 , published in the <Em>New England Journal of Medicine</Em>. Adults with
                 obesity and no diabetes — 2,339 of them — were assigned once-weekly
                 retatrutide at 4&nbsp;mg, 9&nbsp;mg, or 12&nbsp;mg, or placebo, for 80
-                weeks. On the treatment-regimen analysis, which counts everyone randomized,
-                mean body weight fell 17.6%, 23.7%, and 25.0%, against 3.9% on placebo.
-                The same paper&rsquo;s knee-osteoarthritis and sleep-apnea subgroups also
-                moved: pain scores and apnea–hypopnea events fell more than on placebo.
-                Gastrointestinal events were the most common adverse events.
-              </P>
+                weeks. In the treatment-regimen analysis, mean weight fell 17.6%, 23.7% and 25.0% respectively, against 3.9% with placebo. Lilly funded the trial.</P>
+              <P>Different outcomes had different denominators. The knee pain analysis involved 574 participants with osteoarthritis. The sleep apnea analysis involved 243. For these outcomes the paper reports a hybrid approach to events such as treatment failure alongside intention-to-treat analyses.</P>
+              <DocumentedRange id="retatrutide" />
+              <P>Those numbers are trial targets. The <Link href="/insights/how-to-read-peptide-dosing" className={LINK}>guide to trial doses</Link> separates the starting amount from the assigned target.</P>
               <TrialTable />
-              <Callout label="Two numbers, one trial">
-                The figure you will see quoted — 28.3% at 12&nbsp;mg, and 30.3% at 104
-                weeks in people who started with a BMI of 35 or higher — is Lilly&rsquo;s
-                efficacy estimand, the on-treatment analysis (
-                <a href={REF.lilly1} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Lilly, 21 May 2026
-                </a>
-                ). The published primary analysis is the 25.0%. Neither number is fake.
-                One asks what happened to people who stayed on the drug. The other asks
-                what happened to everyone who was assigned it. A headline that prints only
-                the larger one has chosen the friendlier question.
-              </Callout>
-              <P>
-                Diabetes is a different trial, and a smaller loss, which is the usual
-                pattern in this class. In{" "}
+              <Callout label="The participant who stopped">The 25.0% estimate follows assignment, including people who stopped treatment. The 28.3% in <a href={REF.lilly1} className={LINK}>Lilly’s May release</a> estimates what would happen if participants continued their assigned treatment. The sponsor’s 30.3% comes from a further extension to 104 weeks in a subset with a starting BMI of at least 35.</Callout>
+            </Section>
+            <Section title="Diabetes changed the study population">
+              <P>In Virginia Bellido and colleagues’{" "}
                 <a href={REF.triumph2} target="_blank" rel="noopener noreferrer" className={LINK}>
                   TRIUMPH-2
                 </a>
@@ -281,38 +179,28 @@ export default function Article() {
                 <a href={REF.triumph4} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Schnitzer et&nbsp;al., NEJM, 2026
                 </a>
-                ). The December 2025 sponsor release quoted 28.7% at 12&nbsp;mg. That is
-                again the on-treatment analysis, not the published one.
+                ). The investigators analyzed pain and weight separately. A lower pain score alone leaves open how much relief followed from carrying less weight.
               </P>
-              <P>
-                The cardiovascular trial is the one that has not yet been published.
+            </Section>
+            <Section title="Fewer kilograms leave the heart question open">
+              <P>For cardiovascular events, the record here is Lilly’s preliminary disclosure.
                 TRIUMPH-3, in adults with severe obesity and established cardiovascular
                 disease, reported an efficacy-estimand weight loss of 22.6% at 12&nbsp;mg
                 versus 3.2% on placebo at 80 weeks (
                 <a href={REF.lilly23} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lilly, 23 July 2026
                 </a>
-                ). The prespecified event comparison did <Em>not</Em> show a heart-attack
-                benefit: the hazard ratio for a five-point cardiovascular outcome was
+                ). The sponsor reported a hazard ratio for a five-point cardiovascular outcome of
                 0.82 (95% CI 0.55 to 1.22), and for cardiovascular death, heart attack,
                 or stroke it was 1.12 (0.64 to 1.96). Both intervals cross 1. A weight
                 result is not a cardiovascular-outcome result, and this one is still a
                 sponsor topline.
               </P>
+              <P>The <Link href="/insights/the-hormone-we-tried-to-block" className={LINK}>history of glucagon</Link> explains why researchers wanted to isolate that pathway. Neither cardiovascular comparison did so.</P>
+            </Section>
+            <Section title="The papers also counted altered skin sensation">
               <P>
-                Two things the program does not settle. No arm removed the glucagon
-                component and left the rest, so how much of the loss is the third
-                receptor — rather than a strong GLP-1/GIP drug run for 80 weeks — is
-                still an inference, the point made in{" "}
-                <Link href="/insights/the-hormone-we-tried-to-block" className={LINK}>
-                  the hormone we tried to block
-                </Link>
-                . And none of these trials was a head-to-head against tirzepatide, so a
-                league table built by lining the percentages up is the comparison the
-                designs cannot support.
-              </P>
-              <P>
-                The safety signal that is not the usual nausea story is dysesthesia, a
+                Investigators recorded dysesthesia, a
                 sensory disturbance. In the published TRIUMPH-2 paper it was more common
                 than placebo (4%, 6%, and 7% at 4, 9, and 12&nbsp;mg, versus 1%), and
                 stopping permanently for an adverse event or death was more common at 9&nbsp;mg (12%) and
@@ -322,26 +210,25 @@ export default function Article() {
                 judged them unrelated to the drug. Gastrointestinal events remain the
                 ones the papers call most common.
               </P>
-              <P>
-                Approval has not followed the papers. On 29 September 2026 Lilly said it
-                plans to submit a U.S. biologics license application in the first quarter
-                of 2027. Checked against the public record in November 2026, that was
-                still a plan, not a filed application and not an approval. The{" "}
-                <Link href="/hormones/retatrutide" className={LINK}>catalog</Link> entry
-                keeps the <Em>Investigational</Em> badge for that reason. Phase 3
-                answered the weight question. It did not turn the molecule into a medicine.
-              </P>
+              <P>On <a className={LINK} href={REF.lilly2}>September 29, 2026</a>, Lilly announced plans to submit a US biologics license application in the first quarter of 2027. The <a className={LINK} href="https://www.fda.gov/media/89850/download">December 10 Drugs@FDA product file (ZIP)</a> lists no retatrutide product.</P>
             </Section>
-
-            <Section title="The bigger shift">
-              <P>
-                Look at the trial arms and you’ll find no group that received retatrutide with just one receptor switched off. Without that comparison, the weight change belongs to the whole molecule.
-              </P>
-            </Section>
-
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Coskun T, Urva S, Roell WC, Qu H, Loghin C, Moyers JS, O&apos;Farrell LS, Briere DA, Sloop KW, Thomas MK, Pirro V, Wainscott DB, Willard FS, Abernathy M, Morford L, Du Y, Benson C, Gimeno RE, Haupt A, Milicevic Z · Cell Metab 2022</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/37366315/">Jastreboff AM, Kaplan LM, Frías JP, Wu Q, Du Y, Gurbuz S, Coskun T, Haupt A, Milicevic Z, Hartman ML, Retatrutide Phase 2 Obesity Trial Investigators · N Engl J Med 2023</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/42814954/">Jastreboff AM, Kaplan LM, Davies MJ, Wilding JPH, Ahmad NN, Murray M, Du Y, Makarova N, Giblin K, Schloot NC, Wang Y, TRIUMPH-1 Investigators · N Engl J Med 2026</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/42810372/">Bellido V, le Roux CW, Ekinci EI, Bjornstad P, Frias JP, Giblin K, Eyde S, Park SY, Ferro J, Johnson C, Taylor A · Lancet 2026</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/43001755/">Schnitzer TJ, Hunter DJ, Conaghan PG, Sharma AM, Pedersen SD, Chen K, Park SY, Makarova N, Giblin K, Forrester T, TRIUMPH-4 and TRIUMPH-1-OA Investigators · N Engl J Med 2026</a></li>
+              </ul>
+            </details>
+            <Section title="The third receptor still needs a control">
+              <P><strong>Settled.</strong> In TRIUMPH-1, mean weight fell 25.0% in the 12 mg group and 3.9% with placebo over 80 weeks.</P>
+              <P><strong>Open.</strong> How much energy expenditure in people depends on glucagon receptor activity? Compare retatrutide with an analog matched for GIP and GLP-1 activity and exposure. Hold calorie intake constant and measure oxygen consumption and carbon dioxide production over 24 hours.</P>
+            </Section>
             <AlsoOn essay="the-triple-agonist" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>

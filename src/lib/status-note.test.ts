@@ -8,7 +8,7 @@ describe("statusNote", () => {
   it("writes the sentence from the table", () => {
     assert.equal(
       statusNote(["retatrutide"]),
-      "Investigational, not approved: retatrutide. Status checked November 2026.",
+      "Investigational, not approved: retatrutide. Status checked December 2026.",
     );
   });
 

@@ -37,7 +37,10 @@ export const REGULATORY_STATUSES = [
 export type RegulatoryStatus = (typeof REGULATORY_STATUSES)[number];
 
 /** Month of the most recent review pass. Each row carries its own `verified` month. */
-export const REGULATORY_AS_OF = "2026-11";
+export const REGULATORY_AS_OF = "2026-12";
+export const LAST_BROAD_REVIEW = "2026-11";
+// FDA product file dated December 10. Other rows retain their earlier dates.
+const DECEMBER_PRODUCTS = new Set(["tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
 
 export const FORZINITY_FDA_APPROVAL_DATE = "September 19, 2025";
 
@@ -158,6 +161,10 @@ const ROWS: Record<string, RegulatoryRow> = {
   tirzepatide: {
     status: "approved",
     basis: "The FDA approved Mounjaro for type 2 diabetes in 2022 and Zepbound for chronic weight management in 2023. On December 20, 2024, the FDA approved Zepbound for moderate to severe obstructive sleep apnea in adults with obesity.",
+    approvalRecords: [
+      { label: "Mounjaro, NDA 215866", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866" },
+      { label: "Zepbound, NDA 217806", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806" },
+    ],
   },
   liraglutide: {
     status: "approved",
@@ -175,7 +182,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   retatrutide: {
     status: "investigational",
-    basis: "Phase 3 obesity and diabetes results published (TRIUMPH-1, TRIUMPH-2). Not approved.",
+    basis: "TRIUMPH-1 and TRIUMPH-2 reported phase 3 results. Lilly announced plans on September 29, 2026 to submit a US application in the first quarter of 2027. No retatrutide product appears in the December 10, 2026 Drugs@FDA file.",
   },
   survodutide: {
     status: "investigational",
@@ -192,7 +199,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   cagrilintide: {
     milestone: "combination-filed",
     status: "investigational",
-    basis: "Novo Nordisk submitted the fixed combination with semaglutide (CagriSema) to the FDA in December 2025 on the phase 3 REDEFINE program; no decision had been announced when checked. Not approved alone or in combination.",
+    basis: "Novo Nordisk submitted the combination with semaglutide (CagriSema) to FDA in December 2025 following the REDEFINE trials. The December 10, 2026 Drugs@FDA file lists neither cagrilintide alone nor the combination.",
   },
   eloralintide: {
     status: "investigational",
@@ -608,7 +615,8 @@ export const REGULATORY: Record<string, RegulatoryEntry> = Object.fromEntries(
     {
       ...row,
       verified:
-        RECHECKED_STATUSES.includes(row.status) || RECHECKED_ROWS.has(slug) ? REGULATORY_AS_OF : BASELINE,
+        DECEMBER_PRODUCTS.has(slug) ? REGULATORY_AS_OF :
+        RECHECKED_STATUSES.includes(row.status) || RECHECKED_ROWS.has(slug) ? LAST_BROAD_REVIEW : BASELINE,
       source: sourceFor(slug, row.status),
     },
   ]),
@@ -679,7 +687,7 @@ export const WATCHED: Record<string, WatchedEntry> = {
     name: "CagriSema",
     status: "investigational",
     basis: "Submitted to the FDA in December 2025; no cagrilintide label existed when checked.",
-    verified: "2026-11",
+    verified: "2026-12",
     source: trials("cagrilintide"),
   },
   bimagrumab: {

@@ -20,7 +20,7 @@ import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { StructureHero } from "@/components/StructureHero";
 import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
-import { regulatoryFor, regulatoryMeta, REGULATORY_AS_OF, formatAsOf } from "@/lib/regulatory";
+import { regulatoryFor, regulatoryMeta, LAST_BROAD_REVIEW, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
@@ -431,7 +431,7 @@ export default function Home() {
                 Curves show first-order elimination of one dose — a simplification
                 with no absorption phase or accumulation, and not dosing guidance.
                 Regulatory status: United States, reviewed{" "}
-                {formatAsOf(REGULATORY_AS_OF)}.{" "}
+                {formatAsOf(LAST_BROAD_REVIEW)}.{" "}
                 <Link
                   href="/methodology"
                   className="text-ink/85 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-accent"
