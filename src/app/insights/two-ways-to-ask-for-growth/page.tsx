@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "What does MK-677 (ibutamoren) actually do in people?",
-    a: "MK-677 is an oral ghrelin-receptor agonist. After a year in healthy older adults, fat-free mass rose by roughly a kilogram. Strength and physical function did not improve and fasting glucose rose.",
+    a: "MK-677 is an oral ghrelin-receptor agonist. In the 2008 trial, MK-677 increased pulsatile GH secretion in healthy older adults. Nass and colleagues reported higher fasting glucose and cautioned that the study lacked the statistical power to settle effects on physical function.",
   },
 ];
 
@@ -153,9 +153,9 @@ export default function Article() {
               <P>One year earlier, <a className={LINK} href={REF.raun}>Raun and colleagues</a> had already reported a selective GH response to <Link className={LINK} href="/hormones/ipamorelin">ipamorelin</Link>. The comparison with ACTH and cortisol came from swine. An animal hormone panel leaves safety in people unresolved.</P>
               <P>In a <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25331030/">postoperative trial by D. E. Beck, W. B. Sweeney, M. D. McCarter and the Ipamorelin 201 Study Group (Int J Colorectal Dis, 2014)</a>, the question was when patients first tolerated a meal. Median times were 25.3 hours with ipamorelin and 32.6 with placebo. The difference fell short of statistical significance (P = 0.15).</P>
             </Section>
-            <Section title="More lean mass brought no gain in strength">
+            <Section title="The strength test left room for doubt">
               <P>The <a className={LINK} href={REF.bowers}>1991 GHRP experiment by Bowers, Sartor, Reynolds and Badger</a> examined how a releasing hexapeptide interacted with GHRH. A combined GH response larger than the sum of the individual responses is evidence of synergy for those signals. It tells us little about recovery after injury.</P>
-              <P>In <a className={LINK} href={REF.nass}>Nass and colleagues’ randomized study of MK-677</a>, healthy older adults gained roughly a kilogram of fat-free mass over a year. Strength and physical function did not improve. Fasting glucose rose. A blood draw, a body scan and a grip test each answered a different question.</P>
+              <P>In <a className={LINK} href={REF.nass}>Nass and colleagues’ randomized study of MK-677</a>, healthy older adults gained roughly a kilogram of fat-free mass over a year. The researchers detected no improvement in strength or physical function. They cautioned that the small sample and short follow-up limited their ability to detect functional changes. Fasting glucose rose. A blood draw, a body scan and a grip test each answered a different question.</P>
               <P>For athletes, check the <a href="https://www.wada-ama.org/en/prohibited-list" className={LINK}>WADA Prohibited List</a> for the competition year.</P>
             </Section>
 
