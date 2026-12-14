@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -50,27 +50,22 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <DocumentedRange id="semaglutide" />
-            <P>
-              The box is Wegovy&rsquo;s published maintenance span — 1.7 or 2.4&nbsp;mg
-              once weekly — not the 0.25&nbsp;mg titration start, and not Ozempic&rsquo;s
-              0.5–2&nbsp;mg diabetes label. How those milligrams come apart is{" "}
-              <Link href="/insights/how-to-read-peptide-dosing" className={LINK}>
-                how to read a peptide dose
-              </Link>
-              .
-            </P>
-            <Section title="A hormone built to disappear">
-              <P>
-                When an intestinal L-cell releases{" "}
-                <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> after a meal, the
-                molecule has roughly <Em>two minutes</Em> to do its job. Then it is gone —
-                not diluted, not slowly excreted, but actively taken apart. Compare that to{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>semaglutide</Link>, which
-                carries the same message to the same receptor and lingers for about a{" "}
-                <Em>week</Em>. Same signal, same basic shape, five thousand times the
-                staying power.
-              </P>
+            <Section title="The 46.1 hours came from mini-pigs">
+              <P>Turn to the 2015 discovery paper for <Link className={LINK} href="/hormones/semaglutide">semaglutide</Link> and the half-life you find is 46.1 hours. What happened to the rest of the week?</P>
+              <P>Jesper Lau and colleagues at Novo Nordisk were choosing a molecule. The <a href={REF.lau} className={LINK}>developers’ medicinal chemistry paper</a> reports an intravenous experiment in mini-pigs. The same abstract gives a second number for an injection under the skin. Even the name of the measurement changes.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Three time estimates and the experiments behind them</caption>
+                  <thead><tr><th scope="col" className="p-2">Record</th><th scope="col" className="p-2">Time measured</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Mini-pigs, intravenous</th><td className="p-2">46.1 hours · plasma half-life</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Mini-pigs, subcutaneous</th><td className="p-2">63.6 hours · mean residence time</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Humans, subcutaneous Ozempic</th><td className="p-2">About one week · elimination half-life</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>Mean residence time describes the average time molecules spend in the body. Elimination half-life describes the time for concentration to fall by half during the elimination phase. For the human figure, open <a className={LINK} href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98">section 12.3 of the Ozempic label</a>.</P>
+              <P>After a meal, the active form of <Link href="/hormones/glp-1" className={LINK}>native GLP-1</Link> has a half-life of roughly two minutes. At that point about half remains.</P>
               <P>
                 Semaglutide has two ways to stay in circulation. Aib at position 8 makes cleavage by DPP-4 harder. A fatty diacid attached through a linker promotes albumin binding. Each modification addresses a different route of loss.
               </P>
@@ -78,67 +73,12 @@ export default function Article() {
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} /></p>
             </Section>
 
-            <Section title="Two ways the body throws a peptide away">
-              <P>
-                A short half-life is not a design flaw. A hormone is a sentence, and a
-                sentence that never ends stops carrying information — the body needs
-                signals it can switch off as fast as it switches them on. So it runs two
-                disposal systems in parallel, and any peptide drug has to survive both.
-              </P>
-              <Bullets
-                items={[
-                  [
-                    "Proteases cut it",
-                    "the enzyme DPP-4 patrols the bloodstream and the capillary walls of the gut, and it snips two amino acids off the front end of anything presenting the right pattern. GLP-1 presents exactly that pattern. The clipped product still exists — it just no longer fits its receptor, which is a different off switch than destruction",
-                  ],
-                  [
-                    "The kidney filters it out",
-                    "the glomerulus works like a sieve with a size cutoff in the tens of kilodaltons. GLP-1 weighs about 3.3 kDa. It passes straight through into urine, essentially unopposed. Even a completely protease-proof version of the hormone would still vanish within hours on this route alone",
-                  ],
-                ]}
-              />
-              <P>
-                That pairing is why early attempts at long-acting peptides kept
-                disappointing. Defeat the enzyme and the kidney takes what&rsquo;s left;
-                defeat the kidney and the enzyme gets there first. Each trick below buys
-                roughly an order of magnitude, and the weekly drugs are what you get when
-                you stack them.
-              </P>
+            <Section title="Venom supplied an early clue">
+              <P>In 1992 John Eng and colleagues isolated <a className={LINK} href={REF.eng}>exendin-4 from Gila monster venom</a>. The second residue of that chain is glycine. In active human GLP-1 the second residue is alanine, a detail that matters to the enzyme <Term slug="dpp-4">DPP-4</Term>, which clips off the first two amino acids.</P>
+              <P>The venom sequence became the basis for <Link href="/hormones/exenatide" className={LINK}>exenatide</Link>. The semaglutide developers started from human GLP-1 and put aminoisobutyric acid at the vulnerable site. It is called position 8 because the numbering starts at 7 for the active peptide.</P>
             </Section>
-
-            <Section title="Trick one: change the letter the enzyme reads">
-              <P>
-                <Term slug="dpp-4">DPP-4</Term> is precise about what it cuts, which means it can be fooled by a
-                single substitution near the N-terminus. Nature demonstrated this before
-                any pharmacologist did.{" "}
-                <Link href="/hormones/exenatide" className={LINK}>Exenatide</Link> is
-                synthetic exendin-4, a peptide from Gila monster venom that happens to
-                activate the human GLP-1 receptor while carrying a different amino acid at
-                the position DPP-4 checks (
-                <a href={REF.eng} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Eng et&nbsp;al., JBC, 1992
-                </a>
-                ). The lizard peptide is not a cleverer drug than GLP-1 — it just
-                isn&rsquo;t legible to the enzyme, and that alone stretches two minutes into
-                a couple of hours.
-              </P>
-              <P>
-                Semaglutide does the same thing deliberately, swapping in an unnatural
-                amino acid at that position so the protease finds nothing to grip. Useful,
-                and necessary — but on its own it is worth hours, not days. The kidney is
-                still waiting.
-              </P>
-            </Section>
-
-            <Section title="Trick two: hitch a ride on albumin">
-              <P>
-                The second trick is the one that changed the field. Attach a{" "}
-                <Em>fatty acid chain</Em> to the peptide, and the fatty acid does what
-                fatty acids do in blood: it binds <Term slug="albumin">albumin</Term>, the most abundant protein in
-                plasma. The peptide is now, most of the time, a passenger on a 66 kDa
-                carrier — far too large for the kidney&rsquo;s sieve, and largely shielded
-                from circulating enzymes while docked.
-              </P>
+            <Section title="Arginine left one lysine for the side chain">
+              <P>The human sequence has lysines at 26 and 34. Replacing the latter with arginine left Lys26 for a spacer and a fatty diacid. That chain binds <Term slug="albumin">albumin</Term>, a large plasma protein. Bound drug is less readily filtered by the kidneys.</P>
               <P>
                 Crucially the binding is <Em>reversible</Em>. At any moment a small
                 fraction rides free, active and available to the receptor, while the bulk
@@ -147,7 +87,6 @@ export default function Article() {
                 exposure rather than a spike followed by nothing.
               </P>
               <P>
-                The evolution of that chain is the story of the class in miniature.{" "}
                 <Link href="/hormones/liraglutide" className={LINK}>Liraglutide</Link>{" "}
                 carries a 16-carbon chain on a short spacer and reaches about thirteen
                 hours: once daily. Semaglutide lengthens the chain to an 18-carbon diacid
@@ -163,10 +102,9 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Why albumin, of all things">
+            <Section title="Inside a cell, albumin takes a return trip">
               <P>
-                Here is the part that turns a collection of tricks into a single principle.
-                Albumin is not merely large — it is <Em>rescued</Em>. Cells constantly
+                Albumin survives repeated trips into cells. Cells constantly
                 sample plasma proteins into internal compartments bound for degradation,
                 and a receptor called FcRn reaches into those compartments, grabs albumin
                 and antibodies specifically, and carries them back out to the bloodstream
@@ -175,39 +113,13 @@ export default function Article() {
                 in circulation may last only minutes.
               </P>
               <SalvageLoop />
-              <P>
-                So a fatty-acid chain is not really armor. It is a boarding pass. The
-                peptide doesn&rsquo;t out-engineer clearance; it attaches itself to a
-                molecule the body has already decided is worth recycling, and inherits that
-                decision.
-              </P>
-              <P>
-                Seen that way, the newer scaffolds are the same move with a bigger vehicle.
-                Fuse a GLP-1 analog directly to an antibody fragment and you skip the
-                middleman, boarding the recycling system yourself — that is how dulaglutide
-                reaches several days without any fatty acid at all. Push further and you
-                get{" "}
-                <Link href="/hormones/maridebart-cafraglutide" className={LINK}>maridebart cafraglutide</Link>,
-                a full antibody carrying GLP-1 peptides as cargo, with a half-life measured
-                in weeks and a dosing cadence measured in months. The same logic scaled up:
-                the drug lasts as long as the thing it is riding.
-              </P>
-              <Callout label="The real insight">
-                None of these tricks made the peptide tougher. Every one of them is a way
-                of attaching a disposable molecule to something the body has already
-                committed to keeping — albumin, an antibody, the FcRn salvage system that
-                rescues both. Long-acting peptide design is less materials science than
-                stowaway logistics.
-              </Callout>
+              <P>Another way to use this recycling pathway is to fuse a peptide to the Fc region of an antibody, as in dulaglutide. The experimental <Link href="/hormones/maridebart-cafraglutide" className={LINK}>maridebart cafraglutide</Link> carries GLP-1 peptides on an antibody. The designs share a route through the cell, but their clearance rates still need measuring separately.</P>
+              <Callout label="What the developers gave up">Lau’s group reported stronger albumin binding alongside roughly threefold lower GLP-1 receptor affinity than liraglutide. The weekly candidate gave up some affinity for the very receptor it was meant to activate.</Callout>
             </Section>
 
-            <Section title="Trick three: slow the release instead">
+            <Section title="Slow release changes the curve before the drug reaches blood">
               <P>
-                There is a third lever that has nothing to do with the molecule at all.
-                Instead of slowing how fast a drug is cleared, slow how fast it{" "}
-                <Em>arrives</Em>. Deposit it under the skin in a form that dissolves
-                grudgingly — microspheres, a gel, an implant — and the reservoir, not the
-                kidney, sets the duration.
+                A polymer depot releases small amounts of drug over time. If release takes longer than elimination, the slowest step happens before the drug reaches the bloodstream.
               </P>
               <P>
                 <Link href="/hormones/leuprolide" className={LINK}>Leuprolide</Link> is the
@@ -233,37 +145,22 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="What a week actually buys">
-              <P>
-                Extending a half-life changes the
-                shape of the exposure curve, and with it the character of the drug. Short
-                half-lives mean tall peaks and deep troughs; a long one flattens the ride,
-                which for this class matters directly, since the peaks are where much of
-                the nausea lives and the troughs are where the effect fades. Smoother is
-                not just gentler — it is what allows the effective range to be reached at
-                all.
-              </P>
-              <P>
-                It also explains a cost structure that surprises people. A fatty acid on a
-                precise side chain, joined by a purpose-built spacer, is not a step you
-                append to a synthesis — it is extra chemistry followed by extra
-                purification, on a molecule whose value depends entirely on what{" "}
-                <Link href="/insights/where-the-powder-comes-from" className={LINK}>survives the process</Link>.
-                The sequence of semaglutide is public. The reason it is hard to make well
-                has never been the sequence.
-              </P>
-              <P>
-                And it sets up the next frontier cleanly. Once you accept that duration
-                comes from the vehicle rather than the peptide, the roadmap writes itself:
-                bigger vehicles for monthly cadence, and vehicles rugged enough to survive
-                a different route entirely — which is the thread running through{" "}
-                <Link href="/insights/glp-1-in-a-pill" className={LINK}>the oral pill</Link>{" "}
-                and through{" "}
-                <Link href="/insights/is-there-a-glp-4" className={LINK}>every sideways move</Link>{" "}
-                this field has made instead of counting upward. A weekly injection and a daily tablet deliver semaglutide to the same receptor.
-              </P>
+            <Section title="Four approvals put one sequence on different clocks">
+              <P>FDA approved Ozempic injection in 2017 and Rybelsus tablets in 2019 for type 2 diabetes. Wegovy injection followed in 2021 for weight management. On December 22, 2025, the <a className={LINK} href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/218316Orig1s000ltr.pdf">Wegovy tablet</a> joined it. A weekly injection and a daily tablet deliver the same active molecule across very different barriers.</P>
+              <DocumentedRange id="semaglutide" />
+              <P>The range above refers to injected Wegovy. Check the product and route before you compare <Link href="/insights/how-to-read-peptide-dosing" className={LINK}>the milligrams on two labels</Link>.</P>
             </Section>
-
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/1313797/">Eng J, Kleinman WA, Singh L, Singh G, Raufman JP · J Biol Chem 1992</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/26308095/">Lau J, Bloch P, Schäffer L, Pettersson I, Spetzler J, Kofoed J, Madsen K, Knudsen LB, McGuire J, Steensgaard DB, Strauss HM, Gram DX, Knudsen SM, Nielsen FS, Thygesen P, Reedtz-Runge S, Kruse T · J Med Chem 2015</a></li>
+              </ul>
+            </details>
+            <Section title="Seven days is only the halfway mark">
+              <P><strong>Settled.</strong> The Ozempic label gives an elimination half-life of about one week. It describes detectable drug in circulation for about five weeks after the final injection.</P>
+              <P><strong>Open.</strong> When does the appetite effect fade relative to the fall in blood concentration? A withdrawal study would need serial plasma measurements and standardized meals in the same participants. Weigh the food left on each plate.</P>
+            </Section>
             {/* Cross-links */}
             <AlsoOn essay="peptide-half-life-engineering" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

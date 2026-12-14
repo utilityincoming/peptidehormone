@@ -26,6 +26,16 @@ const changes = [
     change: "The glossary listed the two terms as synonyms. They now have separate entries. Removing the 24-residue signal peptide from human preproinsulin leaves proinsulin.",
     source: "UniProt precursor record P01308", url: "https://www.uniprot.org/uniprotkb/P01308/entry#sequence",
   },
+  {
+    path: "/insights/keep-one-clause", title: "Where the GHRH chain ends",
+    change: "The essay grouped tesamorelin with sermorelin as a 29-residue fragment. Sermorelin ends at residue 29. Tesamorelin retains all 44 residues and carries a hexenoyl group at the first.",
+    source: "Egrifta WR prescribing information, section 11", url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+  },
+  {
+    path: "/insights/two-ways-to-ask-for-growth", title: "Growth hormone pulses after CJC-1295",
+    change: "The essay attributed preserved pulses to a short-acting fragment. Ionescu and Frohman tested long-acting, albumin-binding CJC-1295. One week later, trough levels rose while pulse frequency and magnitude remained unchanged.",
+    source: "Ionescu and Frohman, overnight blood sampling, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/17018654/",
+  },
 ];
 
 export default function Corrections() {

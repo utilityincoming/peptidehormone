@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
@@ -29,27 +29,27 @@ const REF = {
 const FAQS = [
   {
     q: "What is the difference between a GHRH analog and a GHRP?",
-    a: "They push the same gland through two different receptors. GHRH analogs — sermorelin, tesamorelin, CJC-1295 — copy the hypothalamus's own releasing hormone and act on the pituitary GHRH receptor, the natural accelerator. GHRPs and related ghrelin mimetics — GHRP-6, GHRP-2, hexarelin, ipamorelin, and the oral small molecule MK-677 — act on a completely separate receptor, GHS-R1a, the one ghrelin uses. Because the two inputs are different receptors, giving them together releases more growth hormone than either alone — the basis of the popular CJC-1295-plus-ipamorelin pairing.",
+    a: "Sermorelin, tesamorelin and CJC-1295 act on the GHRH receptor. Growth hormone-releasing peptides such as ipamorelin act on GHS-R1a, the receptor for ghrelin. Both routes lead to pituitary growth hormone release.",
   },
   {
     q: "Why use a GH secretagogue instead of just injecting growth hormone?",
-    a: "The argument is pulsatility and feedback. The pituitary normally releases GH in bursts with near-zero troughs between them, and that pattern — not a steady level — is what the body reads. Injected GH flattens the rhythm into a plateau. A secretagogue asks the pituitary to fire its own pulse, so the pattern is preserved, and IGF-1 feedback stays intact, which caps how high the axis can be driven. That self-limiting loop is a genuine safety feature. Whether 'more physiological' translates into better outcomes than GH is largely unproven outside tesamorelin's one approved use.",
+    a: "A secretagogue relies on pituitary cells to release growth hormone. Injected growth hormone bypasses that step. Whether a gland responds and whether a patient benefits are separate clinical questions.",
   },
   {
     q: "Does CJC-1295 preserve the natural GH pulse?",
-    a: "It depends which version. The short-acting GHRH fragment (sometimes sold as 'mod GRF 1-29') clears quickly, and a single injection was shown to raise trough GH and 24-hour GH while leaving pulse frequency and amplitude intact. The long-acting 'CJC-1295 with DAC' form binds to albumin and persists for days — which keeps the GHRH signal switched on continuously and blunts the very pulsatility that was the selling point. The longer you stretch the half-life, the more a GHRH analog starts to look like the steady plateau it was supposed to avoid.",
+    a: "In the 2006 overnight study, long-acting CJC-1295 raised the level between pulses. Pulse frequency and magnitude were unchanged one week after a single injection. The investigators tested the albumin-binding molecule.",
   },
   {
     q: "Is any growth-hormone secretagogue actually FDA-approved?",
-    a: "Macimorelin is approved as a diagnostic test for adult growth hormone deficiency. For a body-composition indication, FDA approved tesamorelin (Egrifta) in 2010 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy, on the strength of a randomized trial in which 2 mg subcutaneously once daily cut visceral fat about 15% versus a rise on placebo. Egrifta WR is a formulation approved in 2025 and labeled at 1.28 mg daily — same active, different product, not an interchangeable milligram. No GHRP and no ghrelin mimetic has an approval for body composition, recovery, or anti-aging; ipamorelin's one completed human efficacy trial (for post-operative ileus) failed, and MK-677 remains investigational.",
+    a: "FDA approved Egrifta in 2010 for excess abdominal fat in adults with HIV-associated lipodystrophy. Macimorelin has a diagnostic indication in adults. The earlier Geref approvals for testing and pediatric treatment were withdrawn in 2009.",
   },
   {
     q: "What dose of tesamorelin was studied?",
-    a: "Falutz et al. gave 2 mg subcutaneously once daily for 26 weeks. That is the trial milligram. Current US labels differ by formulation: Egrifta WR is 1.28 mg once daily. Neither figure is a secretagogue-class dose, and neither transfers to sermorelin, CJC-1295, or a GHRP.",
+    a: "The 2007 trial tested 2 mg daily for 26 weeks. The 2025 Egrifta WR label specifies 1.28 mg daily. Check the formulation before comparing the numbers.",
   },
   {
     q: "What does MK-677 (ibutamoren) actually do in people?",
-    a: "MK-677 is an oral ghrelin-receptor agonist. After a year in healthy older adults, fat-free mass rose by roughly a kilogram. Strength and physical function did not improve and fasting glucose rose.",
+    a: "MK-677 is an oral ghrelin-receptor agonist. In the 2008 trial, MK-677 increased pulsatile GH secretion in healthy older adults. Nass and colleagues reported higher fasting glucose and cautioned that the study lacked the statistical power to settle effects on physical function.",
   },
 ];
 
@@ -82,20 +82,9 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="Two buttons on one gland">
-              <P>
-                The pituitary releases{" "}
-                <Link href="/hormones/growth-hormone" className={LINK}>growth hormone</Link>{" "}
-                in bursts. Several times a day, most of them at night, the gland
-                fires a pulse; between pulses the level drops close to nothing.
-                That pattern is not an accident of plumbing. It is the signal, and
-                the whole axis is built to read a rhythm rather than a
-                concentration — the same principle that governs the{" "}
-                <Link href="/insights/the-pulse-is-the-message" className={LINK}>
-                  reproductive axis
-                </Link>
-                , running one gland over.
-              </P>
+            <Section title="The difference showed up between pulses">
+              <P>Every twenty minutes for twelve hours, researchers took blood from healthy men aged 20 to 40. They repeated the overnight series a week after a single injection of long-acting CJC-1295. The peaks came just as often and were just as large. Down in the troughs, growth hormone levels had risen 7.5-fold.</P>
+              <P>That was the surprise in <a className={LINK} href={REF.ionescu}>M. Ionescu and L. A. Frohman’s 2006 human physiology experiment</a>. If you had counted only peaks, you would have missed a 46% rise in mean <Link href="/hormones/growth-hormone" className={LINK}>growth hormone</Link> over the sampling period.</P>
               <P>
                 Two hypothalamic signals set that rhythm, and they pull in opposite
                 directions.{" "}
@@ -108,95 +97,47 @@ export default function Article() {
                 stomach&rsquo;s hunger hormone, which turns out to drive GH through a
                 receptor of its own. These two routes explain why the <Term slug="secretagogue">secretagogues</Term> below fall into different groups.
               </P>
-              <Callout label="The thesis">
-                The community&rsquo;s case for secretagogues over straight HGH is that
-                they <Em>ask</Em> the gland to fire its own pulse instead of
-                overriding it, and leave IGF-1 feedback intact so the loop
-                self-limits. Both halves of that argument are real. Both also get
-                complicated the moment you look at what the actual molecules do.
-              </Callout>
+              <Callout label="The clock matters">The researchers tested the <Link className={LINK} href="/hormones/cjc-1295">albumin-binding analog</Link>. Their twelve-hour record tells us what happened one week after exposure. It leaves the next several months unobserved.</Callout>
             </Section>
-
-            <Section title="Why not just inject growth hormone?">
-              <P>
-                An alternative is to supply GH directly, and for genuine
-                deficiency that is the treatment. But exogenous GH flattens the
-                rhythm. A daily injection holds a broad, unphysiological plateau
-                where the body expects sharp peaks over empty troughs, and it
-                switches off the gland&rsquo;s own output through the feedback loop
-                that normally governs it. The pattern the tissues are tuned to read
-                is simply gone.
-              </P>
-              <P>
-                A secretagogue works the other way. It raises the gland&rsquo;s own
-                secretion, so whatever pulse structure the pituitary can still
-                produce is preserved, and the downstream brake stays connected:{" "}
-                <Link href="/hormones/igf-1" className={LINK}>IGF-1</Link>, made in
-                the liver in response to GH, feeds back to restrain both GHRH and the
-                pituitary. That feedback is why a secretagogue cannot drive GH without
-                limit — the higher IGF-1 climbs, the harder the axis pushes back. It
-                is the real mechanistic advantage of the approach, and it is also a
-                ceiling: you are asking a gland that may already be near its output,
-                not bypassing it.
-              </P>
+            <Section title="The pituitary supplies the hormone">
+              <P>Injected GH bypasses the gland. A releasing peptide depends on the pituitary’s own GH-producing cells, the somatotrophs. That dependence gave physicians a way to test the gland itself. The <Link className={LINK} href="/insights/the-pulse-is-the-message">reproductive axis</Link> also responds to the timing of a signal.</P>
               <TwoButtons />
             </Section>
 
-            <Section title="The first button: GHRH analogs">
+            <Section title="Two GHRH designs led to different indications">
               <P>
                 Native GHRH is a 44-residue peptide, and its business end is the
-                first 29 residues — GRF(1&ndash;29), the fragment that retains full
-                activity. Two analogs illustrate how differently that sequence can be used.{" "}
+                first 29 residues — GRF(1&ndash;29), the fragment that retains GH-releasing activity. Compare the two ends of the chain.{" "}
                 <Link href="/hormones/sermorelin" className={LINK}>Sermorelin</Link>{" "}
-                is GRF(1&ndash;29) essentially unmodified. FDA approved diagnostic Geref in 1990
+                is the amidated 29-residue fragment. FDA approved diagnostic Geref in 1990
                 and a separate product for pediatric growth hormone deficiency in 1997. Marketing
                 ended in 2008. The <a href="https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm" className={LINK}>FDA withdrawal determination</a> dates
-                formal withdrawal of both approvals to June 18, 2009. It works, but it clears in minutes.
+                formal withdrawal of both approvals to June 18, 2009. In 2013 FDA concluded that safety or effectiveness had not prompted the withdrawal from sale.
               </P>
               <P>
                 <Link href="/hormones/tesamorelin" className={LINK}>Tesamorelin</Link>{" "}
-                retains all 44 residues of GHRH and carries a stabilizing group at the N-terminus. See the{" "}
+                retains all 44 residues of GHRH and carries a trans-3-hexenoyl group at the N-terminus. See the{" "}
                 <Link href="/compare/sermorelin-vs-tesamorelin" className={LINK}>sermorelin and tesamorelin comparison</Link> for the two sequences. In the US,
                 the FDA approved <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505" className={LINK}>Egrifta in 2010</a>
                 to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. The
-                ghrelin receptor agonist <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/205598s000lbl.pdf" className={LINK}>Macrilen</a> has a separate diagnostic indication. In a randomized study of 412 people with HIV-associated
-                abdominal fat accumulation, 2&nbsp;mg of tesamorelin subcutaneously
-                once daily cut visceral adipose tissue by about 15% while placebo
-                rose (
-                <a href={REF.falutz} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Falutz et&nbsp;al., NEJM, 2007
-                </a>
-                ). That is the high-water mark for evidence in this entire family —
-                one molecule, one population, one body-composition endpoint, one
-                reported milligram. Egrifta WR, a formulation approved in 2025, is labeled at
-                1.28&nbsp;mg once daily (
-                <a href={REF.egriftaWr} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Egrifta WR prescribing information
-                </a>
-                ); the milligram is part of the product, not a class constant.
+                ghrelin receptor agonist <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/205598s000lbl.pdf" className={LINK}>Macrilen</a> has a separate diagnostic indication. In{" "}
+                <a className={LINK} href={REF.falutz}>Falutz and colleagues’ 2007 randomized trial</a>, 412 adults with HIV and excess abdominal fat underwent CT assessment. The primary endpoint was the percentage change in visceral adipose tissue. Men made up 86% of the sample.
+              </P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Visceral fat on CT after 26 weeks, compared with baseline</caption>
+                  <thead><tr><th scope="col" className="p-2">Randomized group</th><th scope="col" className="p-2">Mean change</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Tesamorelin, 2 mg daily</th><td className="p-2">−15.2%</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">Placebo</th><td className="p-2">+5.0%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>That scan measured fat inside the abdomen. It did not count heart attacks. The <a href={REF.egriftaWr} className={LINK}>2025 Egrifta WR prescribing information</a> specifies 1.28 mg daily for that formulation, excludes weight management and leaves long-term cardiovascular safety unsettled. Section 2.1 says WR and SV are not substitutable.
               </P>
               <DocumentedRange id="tesamorelin" />
-              <P>
-                <Link href="/hormones/cjc-1295" className={LINK}>CJC-1295</Link>{" "}
-                is where the engineering gets interesting, and where the pulsatility
-                argument starts to wobble. It comes in two forms. The short-acting
-                fragment (often sold as &ldquo;mod GRF 1-29&rdquo;) clears fast; a
-                single dose was shown to raise trough and 24-hour GH while leaving
-                pulse frequency and amplitude intact (
-                <a href={REF.ionescu} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Ionescu &amp; Frohman, JCEM, 2006
-                </a>
-                ) — pulsatility preserved. The long-acting
-                &ldquo;CJC-1295 with DAC&rdquo; form adds a group that binds albumin
-                and keeps the molecule circulating for days. That is marketed as an
-                advantage, and in half-life terms it is. But a GHRH signal that never
-                switches off is, by definition, the continuous plateau the whole
-                approach was supposed to avoid. Stretch the half-life far enough and
-                the accelerator gets stuck down.
-              </P>
             </Section>
-
-            <Section title="The second button: ghrelin and the GHRPs">
+            <Section title="In 1999 the search led to the stomach">
               <P>
                 The other accelerator came from an unexpected place. In the 1980s,
                 synthetic peptides were found to release GH through a receptor that
@@ -208,93 +149,14 @@ export default function Article() {
                 mimicking a gut hormone all along, and the receptor is GHS-R1a, the
                 ghrelin receptor.
               </P>
-              <P>
-                The early GHRPs — GHRP-6, GHRP-2, hexarelin — were effective but
-                blunt: they also bumped cortisol and prolactin, because the ghrelin
-                receptor sits near circuits that control them.{" "}
-                <Link href="/hormones/ipamorelin" className={LINK}>Ipamorelin</Link>{" "}
-                was the fix. Described in 1998 as &ldquo;the first selective growth
-                hormone secretagogue,&rdquo; it releases GH with a potency close to
-                GHRP-6 but does not raise ACTH or cortisol even at doses far above the
-                GH-release threshold (
-                <a href={REF.raun} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Raun et&nbsp;al., Eur&nbsp;J&nbsp;Endocrinol, 1998
-                </a>
-                ). Clean selectivity is why ipamorelin became the GHRP the community
-                reaches for.
-              </P>
-              <P>
-                And this receptor, like the GLP-1 receptor, does not insist on being
-                addressed by a peptide.{" "}
-                <Em>MK-677 (ibutamoren)</Em> is an orally active, non-peptide ghrelin
-                mimetic — a daily pill that hits GHS-R1a. It is the same
-                small-molecule move the incretin field is making with{" "}
-                <Link href="/insights/glp-1-in-a-pill" className={LINK}>oral GLP-1</Link>:
-                the receptor reads the message, so the messenger can stop being an
-                injection. It is also, as it happens, the secretagogue with the
-                longest controlled human record — which is where the sceptical reading
-                begins.
-              </P>
+              <P>In the <a href="https://pubmed.ncbi.nlm.nih.gov/10604470/" className={LINK}>1999 isolation paper in Nature</a>, Masayasu Kojima and colleagues recovered the active peptide from rat stomach. A fatty acid attached to the third residue was essential to the activity they measured.</P>
+              <P>One year earlier, <a className={LINK} href={REF.raun}>Raun and colleagues</a> had already reported a selective GH response to <Link className={LINK} href="/hormones/ipamorelin">ipamorelin</Link>. The comparison with ACTH and cortisol came from swine. An animal hormone panel leaves safety in people unresolved.</P>
+              <P>In a <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/25331030/">postoperative trial by D. E. Beck, W. B. Sweeney, M. D. McCarter and the Ipamorelin 201 Study Group (Int J Colorectal Dis, 2014)</a>, the question was when patients first tolerated a meal. Median times were 25.3 hours with ipamorelin and 32.6 with placebo. The difference fell short of statistical significance (P = 0.15).</P>
             </Section>
-
-            <Section title="Why you would press both">
-              <P>
-                The reason the standard community stack pairs a GHRH analog with a
-                GHRP — CJC-1295 with ipamorelin is the canonical example — is not
-                marketing. It is one of the cleaner pharmacology results in the field.
-                Because the two inputs land on different receptors, giving them
-                together releases <Em>more</Em> GH than the sum of each alone. The
-                synergy is not explained simply by the GHRP suppressing somatostatin;
-                the peptides act at both hypothalamic and pituitary levels through a
-                mechanism distinct from GHRH&rsquo;s (
-                <a href={REF.bowers} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Bowers et&nbsp;al., Endocrinology, 1991
-                </a>
-                ).
-              </P>
-              <P>
-                Read as signals, it makes sense: GHRH tells the somatotroph to
-                release, a GHRP amplifies that release and lifts the somatostatin
-                brake a little, and the pulse that results is larger than either lever
-                could produce by itself. The measurement concerns hormone release. It leaves the effect on muscle function open.
-              </P>
-            </Section>
-
-            <Section title="The evidence, weighed">
-              <P>
-                A blood draw measures GH or IGF-1. A grip test measures force. In the studies below, the distinction changes what you conclude about treatment.
-              </P>
-              <P>
-                MK-677 is the clearest window, because it was studied for a year. In
-                healthy older adults it restored GH and IGF-1 toward young-adult levels
-                and added about a kilogram of mass excluding fat — and strength and physical
-                function did not improve, while fasting glucose rose (
-                <a href={REF.nass} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Nass et&nbsp;al., Ann&nbsp;Intern&nbsp;Med, 2008
-                </a>
-                ). The markers moved; the thing you actually wanted did not. Ipamorelin
-                tells a similar story from the other direction: its one completed human
-                efficacy trial, for post-operative ileus, failed. Tesamorelin keeps its
-                label precisely because it cleared an outcome endpoint in a defined
-                population — and even there the effect reverses when the drug stops.
-              </P>
-              <P>
-                The self-limiting feedback that makes secretagogues attractive is also
-                a cap: IGF-1 feedback means you are coaxing a gland, not commanding it,
-                so an older or already-maximal axis has little room to give. And none
-                of these compounds is without pharmacological risks — the ghrelin
-                blood sugar and fluid retention. For sport, check the substance under section S2 of the{" "}
-                <a href="https://www.wada-ama.org/en/prohibited-list" className={LINK}>WADA Prohibited List</a> for the competition year. If you see a rise in IGF-1, look for a separate measurement of strength.
-              </P>
-              <Bullets
-                items={[
-                  ["Two receptors, one gland", "GHRH analogs (sermorelin, tesamorelin, CJC-1295) press the GHRH receptor; GHRPs and ghrelin mimetics (ipamorelin, MK-677) press GHS-R1a. Separate buttons, same pulse."],
-                  ["Working with the rhythm is the point — and the catch", "Secretagogues ask the gland to fire its own pulse and leave IGF-1 feedback intact. But long-acting CJC-1295-with-DAC flattens the very pulsatility that was the argument."],
-                  ["Synergy is more than additive", "Because the two inputs hit different receptors, GHRH + GHRP together release more GH than either alone — the basis of the CJC-1295 + ipamorelin stack, and the field's best-settled result."],
-                  ["Selectivity was the real advance in GHRPs", "Older GHRP-6 and GHRP-2 also raised cortisol and prolactin; ipamorelin releases GH without them, which is why it won out."],
-                  ["Markers move; outcomes mostly don't", "Tesamorelin has an approval and an outcome (visceral fat in HIV). MK-677 raised IGF-1 and lean mass for a year without improving strength, and nudged glucose up. Ipamorelin's one efficacy trial failed."],
-                ]}
-              />
+            <Section title="The strength test left room for doubt">
+              <P>The <a className={LINK} href={REF.bowers}>1991 GHRP experiment by Bowers, Sartor, Reynolds and Badger</a> examined how a releasing hexapeptide interacted with GHRH. A combined GH response larger than the sum of the individual responses is evidence of synergy for those signals. It tells us little about recovery after injury.</P>
+              <P>In <a className={LINK} href={REF.nass}>Nass and colleagues’ randomized study of MK-677</a>, healthy older adults gained roughly a kilogram of fat-free mass over a year. The researchers detected no improvement in strength or physical function. They cautioned that the small sample and short follow-up limited their ability to detect functional changes. Fasting glucose rose. A blood draw, a body scan and a grip test each answered a different question.</P>
+              <P>For athletes, check the <a href="https://www.wada-ama.org/en/prohibited-list" className={LINK}>WADA Prohibited List</a> for the competition year.</P>
             </Section>
 
             <section>
@@ -309,6 +171,21 @@ export default function Article() {
               </dl>
             </section>
 
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/17018654/">Ionescu M, Frohman LA · J Clin Endocrinol Metab 2006</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18057338/">Falutz J, Allas S, Blot K, Potvin D, Kotler D, Somero M, Berger D, Brown S, Richmond G, Fessel J, Turner R, Grinspoon S · N Engl J Med 2007</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/10604470/">Kojima M, Hosoda H, Date Y, Nakazato M, Matsuo H, Kangawa K · Nature 1999</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/9849822/">Raun K, Hansen BS, Johansen NL, Thøgersen H, Madsen K, Ankersen M, Andersen PH · Eur J Endocrinol 1998</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18981485/">Nass R, Pezzoli SS, Oliveri MC, Patrie JT, Harrell FE, Clasey JL, Heymsfield SB, Bach MA, Vance ML, Thorner MO · Ann Intern Med 2008</a></li>
+                <li><a href={REF.bowers} className={LINK}>Bowers, Sartor, Reynolds, Badger · Endocrinology 1991</a></li>
+              </ul>
+            </details>
+            <Section title="A CT scan leaves one question open">
+              <P><strong>Settled.</strong> Tesamorelin reduced visceral fat over 26 weeks in the population Falutz studied.</P>
+              <P><strong>Open.</strong> Would the difference persist as fewer cardiovascular events? Follow comparable randomized groups of adults with HIV-associated lipodystrophy for years and count heart attacks, strokes and cardiovascular deaths in each arm.</P>
+            </Section>
             {/* Cross-links */}
             <AlsoOn essay="two-ways-to-ask-for-growth" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
@@ -316,7 +193,7 @@ export default function Article() {
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/hormones/ghrh" label="GHRH reference (the accelerator)" />
                 <CrossLink href="/hormones/ghrelin" label="Ghrelin reference (the second button)" />
-                <CrossLink href="/hormones/tesamorelin" label="Tesamorelin reference (the one with a label)" />
+                <CrossLink href="/hormones/tesamorelin" label="Tesamorelin reference (the HIV lipodystrophy indication)" />
                 <CrossLink href="/insights/how-to-read-peptide-dosing" label="How to read a peptide dose — four kinds of milligram" />
                 <CrossLink href="/hormones/ipamorelin" label="Ipamorelin reference (the selective GHRP)" />
                 <CrossLink href="/hormones/cjc-1295" label="CJC-1295 reference (and the DAC trade-off)" />

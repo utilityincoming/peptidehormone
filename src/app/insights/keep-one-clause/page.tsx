@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -24,7 +24,7 @@ const REF = {
 const FAQS = [
   {
     q: "What is peptide fragment engineering?",
-    a: "It is a drug-design strategy: take a hormone that does several things at once, and cut it down to the short fragment that carries just the one activity you want — then armor that fragment against the enzymes that would destroy it. The goal is a molecule that does one of the parent hormone's jobs without the others. It works because a receptor often reads only a small patch of a hormone's surface, so a fragment can engage one receptor while losing affinity for the rest.",
+    a: "Researchers take a shorter stretch of a hormone and test which activities remain. For sermorelin the first 29 residues of GHRH still elicit growth hormone release. Other effects need their own tests.",
   },
   {
     q: "Does cutting a hormone to one fragment actually give you just one effect?",
@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Which real drugs are hormone fragments?",
-    a: "Several. Teriparatide is PTH(1-34), the active N-terminal fragment of parathyroid hormone, and it became the first bone-building osteoporosis drug. Tesamorelin and sermorelin are fragments of growth-hormone-releasing hormone. Cosyntropin, used in the ACTH stimulation test, is ACTH(1-24). Fragment engineering is behind approved medicine, not just research peptides.",
+    a: "Sermorelin corresponds to GHRH(1–29), teriparatide to PTH(1–34) and cosyntropin to ACTH(1–24). Tesamorelin keeps all 44 GHRH residues and modifies the first one.",
   },
   {
     q: "Why do some fragment peptides fail?",
@@ -73,80 +73,32 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="Hormones say several things at once">
-              <P>
-                A hormone is rarely a single instruction. Growth hormone grows tissue,
-                raises IGF-1, pushes glucose up, and mobilizes fat. α-MSH colors the skin,
-                curbs the appetite, and calms inflammation. Erythropoietin builds red cells
-                and protects injured tissue. ACTH drives cortisol and is, separately,
-                neuroactive. One molecule, several clauses — and most of the time you only
-                want one of them. The side effects of a hormone drug are usually just its
-                other clauses, firing when you didn&rsquo;t ask.
-              </P>
-              <P>
-                One way to separate the effects is to test a shorter fragment. Removing residues is straightforward. Finding out what the shorter sequence still does takes another experiment.
-              </P>
+            <Section title="The cut comes after arginine 29">
+              <P>Count to the twenty-ninth amino acid in human growth hormone-releasing hormone. You reach arginine. Fifteen residues still lie ahead, but the chain ending here, with an amide at its tip, already carries enough of the message to make pituitary cells release growth hormone.</P>
+              <P>That shorter chain is <Link href="/hormones/sermorelin" className={LINK}>sermorelin</Link>. In their <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18031173/">1999 clinical review in BioDrugs</a>, A. Prakash and K. L. Goa described a rapid hormone response after intravenous administration. The evidence for sustained growth in children was more limited. The two observations belonged to different Geref products.</P>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm leading-6">
+                  <caption className="pb-3 text-left font-semibold">Two FDA approvals under the Geref name</caption>
+                  <thead><tr><th scope="col" className="p-2">Approval</th><th scope="col" className="p-2">What clinicians assessed</th></tr></thead>
+                  <tbody>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">December 28, 1990 · NDA 19-863</th><td className="p-2">Pituitary GH reserve after a diagnostic challenge.</td></tr>
+                    <tr className="border-t border-ink/10"><th scope="row" className="p-2 align-top">September 26, 1997 · NDA 20-443</th><td className="p-2">Growth in children with growth failure due to idiopathic GH deficiency.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>In July 2008, EMD Serono wrote to FDA about discontinuing the diagnostic ampule. In December it wrote about the treatment vials. Withdrawal of both approvals took effect June 18, 2009. The <a className={LINK} href="https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm">March 2013 Federal Register determination</a> answers a narrower question. Neither product left the market for reasons of safety or effectiveness.</P>
+              <Callout label="Follow the chain past residue 29">With <Link href="/hormones/tesamorelin" className={LINK}>tesamorelin</Link> you reach leucine 44. The change is at the other end. The <a className={LINK} href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf">Egrifta WR label, section 11</a> describes a six-carbon group attached to the first residue. The <Link href="/insights/two-ways-to-ask-for-growth" className={LINK}>two GHRH designs</Link> act on the same receptor.</Callout>
             </Section>
 
-            <Section title="Why a fragment can work">
-              <P>
-                The design rests on a fact about receptors: they often read only a small
-                patch of a hormone&rsquo;s surface, not the whole molecule. The active face
-                that triggers one receptor can be a handful of residues, and the parts that
-                engage the hormone&rsquo;s <Em>other</Em> receptors can sit elsewhere on the
-                chain. Cut out the active patch and you have a fragment that still speaks to
-                one receptor while having lost its grip on the others — one clause, kept.
-              </P>
-              <P>
-                There is a second, mechanical step. A naked fragment is usually destroyed in
-                minutes, so the practical version of the trick adds a protecting group — a
-                cap, a resistant residue, a tail the body&rsquo;s peptidases cannot cleave.
-                The engineered result is a short, durable peptide that does one of the
-                parent&rsquo;s jobs. That is the whole recipe: find the clause, cut it out,
-                armor it. The interesting question is always what happens next.
-              </P>
+            <Section title="An X-ray tested another fragment">
+              <P>In 2001, Robert Neer and colleagues enrolled 1,637 postmenopausal women with prior vertebral fractures in a <a className={LINK} href={REF.neer}>randomized trial of PTH(1–34)</a>. They took spinal radiographs. Those pictures let the investigators count new vertebral fractures after treatment with <Link href="/insights/teriparatide-backwards" className={LINK}>teriparatide</Link>. Over a median of 21 months, new vertebral fractures appeared in 14% of women on placebo and 5% of those in the 20-microgram group.</P>
+              <P>For cosyntropin, ACTH(1–24), provoking a response is precisely the point. The <Link href="/insights/the-chain-of-command" className={LINK}>adrenal stimulation test</Link> measures cortisol after the challenge.</P>
             </Section>
-
-            <Section title="Fragments that became drugs">
-              <P>
-                Done well, the playbook produces real medicine. The clearest case is{" "}
-                <Link href="/insights/teriparatide-backwards" className={LINK}>teriparatide</Link>,
-                which is simply PTH(1-34) — the active N-terminal fragment of parathyroid
-                hormone, the part that fires the receptor — and which became the first drug
-                that <Em>builds</Em> bone rather than merely slowing its loss (
-                <a href={REF.neer} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Neer et&nbsp;al., NEJM, 2001
-                </a>
-                ). The{" "}
-                <Link href="/insights/two-ways-to-ask-for-growth" className={LINK}>
-                  growth-hormone-releasing hormone
-                </Link>{" "}
-                drugs tesamorelin and sermorelin are fragments of GRF, kept to its first 29
-                residues. And cosyntropin, the synthetic ACTH(1-24) used in the{" "}
-                <Link href="/insights/the-chain-of-command" className={LINK}>
-                  adrenal stimulation test
-                </Link>
-                , is a fragment repurposed as a diagnostic.
-              </P>
-              <P>
-                These are not research-peptide curiosities; they are approved, routine tools
-                of endocrinology. The lesson they carry is that fragment engineering is a
-                legitimate and productive strategy — when the kept clause is both real and
-                clinically useful, cutting the hormone down to it is exactly the right thing
-                to do.
-              </P>
-            </Section>
-
-            <Section title="When the clause is real but unproven — or empty">
-              <P>
-                The same design, applied to the research-peptide frontier, fans out into very
-                different verdicts, and reading which is which is the whole skill.{" "}
-                <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link>, the
-                last three residues of α-MSH, keeps the hormone&rsquo;s anti-inflammatory
-                clause and drops its pigment and appetite ones — a genuine, if still
-                lightly-evidenced, retained activity.{" "}
+            <Section title="Shorter chains leave other effects untested">
+              <P>Now make the cut from the other end. Keep the final three residues of the thirteen in <Link href="/hormones/alpha-msh" className={LINK}>α-MSH</Link> and you have <Link href="/insights/the-last-three-words" className={LINK}>KPV</Link>. An inflammatory assay tests one activity. You need separate measurements to learn what happened to pigmentation and appetite.</P>
+              <P>In a separate preclinical program, researchers tested{" "}
                 <Link href="/insights/epo-without-the-blood" className={LINK}>ARA-290</Link>,
-                an 11-residue peptide derived from erythropoietin, was studied for tissue protection (
+                an 11-residue peptide derived from erythropoietin, for tissue protection (
                 <a href={REF.brines} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Brines et&nbsp;al., PNAS, 2008
                 </a>
@@ -155,47 +107,37 @@ export default function Article() {
                 {" "}derives from ACTH(4–10). The rat experiment measured proteins in the hippocampus.
               </P>
               <P>
-                And then the cautionary one.{" "}
+                Consider a second tail fragment.{" "}
                 <Link href="/insights/the-half-that-did-nothing" className={LINK}>AOD-9604</Link>,
-                a fragment derived from growth hormone, altered fat metabolism in <a href="https://pubmed.ncbi.nlm.nih.gov/11713213/" className={LINK}>mice</a>. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" className={LINK}>review of the obesity program</a> reports insufficient efficacy after 24 weeks in people.
+                a fragment derived from growth hormone, altered fat metabolism in <a href="https://pubmed.ncbi.nlm.nih.gov/11713213/" className={LINK}>mice in Heffernan’s 2001 experiment</a>. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" className={LINK}>2011 review by R. F. Witkamp</a> reports insufficient efficacy after 24 weeks in people.
               </P>
               <OutcomeSpectrum />
             </Section>
 
-            <Section title="The split’s guarantees, and its limits">
+            <Section title="Each lost effect needs its own test">
               <P>
                 Ask which measurement would detect a retained effect. For an EPO derivative, a hematocrit measurement concerns red cells. It tells you little about nerve function. For a growth hormone fragment, body weight and circulating IGF-1 answer separate questions.
               </P>
               <P>
                 A claim of zero side effects needs an observation window and a list of events investigators looked for. A missing measurement gives you no event rate.
               </P>
-              <Callout label="The rule of the fragment">
-                A fragment drug is only as good as its kept clause tested in people. The design
-                reliably removes what you don&rsquo;t want; it does not promise that what you
-                kept works. Judge these molecules on the retained effect&rsquo;s evidence, never
-                on the elegance of the subtraction — teriparatide and AOD-9604 are the same
-                move with opposite endings.
-              </Callout>
             </Section>
 
-            <Section title="The endpoint follows the fragment">
-              <P>
-                For teriparatide the clinical question included fractures. For AOD-9604 it was weight loss over months. Each outcome required its own comparison.
-              </P>
-              <Bullets
-                items={[
-                  ["Hormones are pleiotropic; side effects are the other clauses", "GH, α-MSH, EPO and ACTH each do several things. Fragment engineering cuts the molecule to the one activity you want and discards the rest."],
-                  ["Receptors read short motifs, so fragments work", "The active face is often a small patch; a fragment can engage one receptor while losing the others. Add a peptidase-resistant cap and you have a candidate."],
-                  ["The playbook produces real drugs", "Teriparatide is PTH(1-34); tesamorelin and sermorelin are GRF fragments; cosyntropin is ACTH(1-24). Approved medicine, not just research peptides."],
-                  ["AOD-9604", "The mouse experiment and the human weight trial measured different effects."],
-                  ["What was measured?", "Check the marker, the species and how long the investigators followed it."],
-                ]}
-              />
-            </Section>
-
-            {/* Cross-links */}
             <FaqSection faqs={FAQS} />
-
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18031173/">Prakash A, Goa KL · BioDrugs 1999</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11346808/">Neer RM, Arnaud CD, Zanchetta JR, Prince R, Gaich GA, Reginster JY, Hodsman AB, Eriksen EF, Ish-Shalom S, Genant HK, Wang O, Mitlak BH · N Engl J Med 2001</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/18676614/">Brines M, Patel NS, Villa P, Brines C, Mennini T, De Paola M, Erbayraktar Z, Erbayraktar S, Sepodes B, Thiemermann C, Ghezzi P, Yamin M, Hand CC, Xie QW, Coleman T, Cerami A · Proc Natl Acad Sci U S A 2008</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11713213/">Heffernan M, Summers RJ, Thorburn A, Ogru E, Gianello R, Jiang WJ, Ng FM · Endocrinology 2001</a></li>
+                <li><a className={LINK} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/">Witkamp RF · Pharm Res 2011 · review</a></li>
+              </ul>
+            </details>
+            <Section title="A short test leaves years of growth unmeasured">
+              <P><strong>Settled.</strong> The first 29 residues retain enough activity to evoke a pituitary GH response.</P>
+              <P><strong>Open.</strong> Does the size of that first response predict long-term growth? In a prospective pediatric study, record the initial GH peak and follow children with comparable baseline growth and treatment through final height. The last measurement belongs on a stadiometer.</P>
+            </Section>
             <AlsoOn essay="keep-one-clause" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>

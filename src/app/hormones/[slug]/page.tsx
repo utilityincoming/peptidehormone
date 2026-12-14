@@ -355,7 +355,9 @@ export default async function HormonePage({
                 </div>
                 {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">{claimByField.experimental_model && !h.halfLife
                   ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
-                  : "No single half-life was selected for an elimination curve."}</p>}
+                  : h.slug === "tesamorelin"
+                    ? "A single curve would combine two formulations with different elimination times."
+                    : "No single half-life was selected for an elimination curve."}</p>}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
