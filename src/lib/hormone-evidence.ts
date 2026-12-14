@@ -70,6 +70,9 @@ const HALF_LIFE_NOTE: Record<Tier, string> = {
 
 // The weakest documented experiment is distinct from an unmeasured half-life.
 const EXPERIMENTS: Record<string, string> = {
+  tirzepatide: "The receptor blockade experiment measured insulin secretion from isolated human islets.",
+  retatrutide: "The developers separated glucagon’s effect on energy expenditure in mice.",
+  cagrilintide: "The receptor binding evidence comes from structural experiments.",
   "bpc-157": "The repair evidence includes rodent studies of injury after blood flow returns.",
   "epitalon": "The developers counted passages in cultured human lung fibroblasts.",
   "ghk-cu": "The MMP-2 finding comes from fibroblasts in culture.",

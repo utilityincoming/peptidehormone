@@ -21,6 +21,27 @@ export function relatedMolecules(h: Hormone, limit = 5): Hormone[] {
 
 // Only the paired monographs with reviewed comparisons override the card summary.
 export const neighborReasons: Record<string, Record<string, string>> = {
+  tirzepatide: {
+    gip: "The developers started with the GIP sequence and changed how it interacts with the GLP-1 receptor.",
+    "glp-1": "At the same receptor, native GLP-1 and tirzepatide recruit beta-arrestin to different degrees.",
+    glucagon: "El and colleagues measured glucagon as well as insulin after exposing human islets to tirzepatide.",
+    amylin: "Cagrilintide pairs an amylin signal with semaglutide. Tirzepatide pairs GIP and GLP-1 activity in one chain.",
+    insulin: "Insulin secretion was the readout when researchers blocked GIP receptors in human islets.",
+  },
+  retatrutide: {
+    "glp-1": "Follow the insulin response shared by GLP-1 and two of retatrutide’s receptor pathways.",
+    semaglutide: "TRANSCEND-T2D-2 compared these drugs in adults with type 2 diabetes. Its primary endpoint was A1C.",
+    liraglutide: "Compare the daily GLP-1 analog’s fatty chain with the longer chain attached to retatrutide.",
+    exenatide: "Exenatide and retatrutide both have 39 residues, yet their receptor profiles differ.",
+    survodutide: "Both activate GLP-1 and glucagon receptors. Retatrutide also activates GIP receptors.",
+  },
+  cagrilintide: {
+    amylin: "Compare the pancreatic signal released with insulin at meals with a drug that circulates for days.",
+    pramlintide: "Pramlintide’s mealtime indication predates the weekly cagrilintide trials.",
+    eloralintide: "Compare selectivity for amylin receptors with cagrilintide’s activity at the calcitonin receptor alone.",
+    amycretin: "Amycretin puts two signals on one molecule. REDEFINE 1 paired two molecules.",
+    "glp-1": "Semaglutide supplies the GLP-1 receptor activity in the combination arm of REDEFINE 1.",
+  },
   tesamorelin: {
     ghrh: "Line up the 44 residues. Tesamorelin adds a six-carbon group to the first tyrosine.",
     sermorelin: "Sermorelin ends at residue 29. Tesamorelin keeps the remaining 15.",

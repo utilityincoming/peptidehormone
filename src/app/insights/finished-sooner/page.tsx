@@ -3,7 +3,7 @@ import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Callout, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -23,19 +23,19 @@ const REF = {
 const FAQS = [
   {
     q: "Does cagrilintide feel like a GLP-1?",
-    a: "The overlap is that both reduce how much people eat and both commonly cause nausea. The difference is the kind of less. GLP-1 receptor agonists such as semaglutide are widely experienced as less interest in food — the “food noise” story. Amylin, which cagrilintide mimics, is a meal-termination signal: eating starts and then stops early, with the stomach emptying more slowly. Those are neighboring hindbrain circuits, and the amylin one sits in the area postrema, which is also where nausea and vomiting are triggered. A person who liked semaglutide because meals stayed pleasant and just got smaller can find cagrilintide’s stop abrupt. That contrast is mechanism plus the adverse-event pattern in trials. Nobody has published a head-to-head study of the subjective experience.",
+    a: "In both trials people reported nausea. The weight measurements do not distinguish less hunger before a meal from feeling full after fewer bites.",
   },
   {
     q: "How much weight did cagrilintide lose on its own?",
-    a: "In the 26-week phase 2 trial (Lau et al., Lancet 2021; 706 adults with overweight or obesity, no diabetes), once-weekly cagrilintide reduced body weight by a mean 6.0% to 10.8% across 0.3–4.5 mg, against 3.0% on placebo and 9.0% on liraglutide 3.0 mg. The 4.5 mg result, 10.8%, was the trial-product estimand — the estimate that assumes people stayed on treatment. Gastrointestinal events ran 41–63% versus 32% on placebo, mostly nausea (20–47% versus 18%). About 4% stopped for adverse events, similar across groups. The −20.4% figure at 68 weeks is not this trial. It is CagriSema, cagrilintide 2.4 mg given with semaglutide 2.4 mg, in REDEFINE-1.",
+    a: "Lau and colleagues reported a mean loss of 6.0% to 10.8% across the cagrilintide groups at week 26, compared with 3.0% on placebo. The upper figure came from the 4.5 mg group under the trial-product analysis.",
   },
   {
-    q: "Why do people say cagrilintide is harder to live with than a GLP-1?",
-    a: "Because the number everyone repeats is the combination, and the combination’s side-effect line is steeper. In REDEFINE-1, gastrointestinal adverse events affected 79.6% of people on cagrilintide plus semaglutide and 39.9% on placebo — nausea, vomiting, diarrhea, constipation, or abdominal pain, mostly mild to moderate and transient, in the investigators’ summary. Two drugs that both slow the stomach are not a slightly stronger version of one of them. Cagrilintide alone, in phase 2, was described as well tolerated. The reputation for being “too active” usually arrives when someone stacks it on a GLP-1 they already find effective, and then meets a second brake.",
+    q: "How often did participants report nausea?",
+    a: "In the 26-week trial, 20% to 47% of participants in the cagrilintide groups reported nausea, compared with 18% on placebo. The larger 79.6% figure counts several gastrointestinal symptoms in a different trial of the combination.",
   },
   {
     q: "Is cagrilintide approved?",
-    a: "No. Cagrilintide is investigational, alone and as the cagrilintide half of CagriSema. Novo Nordisk submitted the combination to the FDA in December 2025; no decision had been announced when this page was reviewed. The only amylin drug with a U.S. label is pramlintide (Symlin, 2005), a mealtime injection used with insulin. There is no patient leaflet that tells a prospective user what a week of cagrilintide is supposed to feel like.",
+    a: "The December 10, 2026 Drugs@FDA product file lists neither cagrilintide alone nor CagriSema. Novo Nordisk submitted the combination with semaglutide in December 2025.",
   },
 ];
 
@@ -67,214 +67,36 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The model people bring with them">
-              <P>
-                <Link href="/hormones/cagrilintide" className={LINK}>Cagrilintide</Link> shows
-                up, in conversation, as the thing you add when a{" "}
-                <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> was not enough.
-                The nickname is short, the reputation is that it is “strong,” and the number
-                attached to it is usually the one from the combination trial. That packaging
-                is why it has not traveled the way semaglutide did. A drug becomes ordinary
-                when enough people stay on it and still recognize their week. Cagrilintide
-                is ordinary in neither sense: it is investigational, and the experience it
-                produces is a poor match for the GLP-1 story people use to explain it.
-              </P>
-              <P>
-                One person describes thinking about food less often. Another describes leaving food on the plate halfway through dinner. A weight measurement would miss the distinction.
-              </P>
-              <Callout label="The mismatch">
-                If the hope is “semaglutide, but more of it,” cagrilintide is the wrong
-                sentence. It is a second satiety system. More brake is not the same feeling
-                as a stronger version of the first brake.
-              </Callout>
+            <Section title="The smaller arm held 302 people">
+              <P>In REDEFINE 1, 2,108 people were assigned to receive cagrilintide with semaglutide. Only 302 were assigned to <Link href="/hormones/cagrilintide" className={LINK}>cagrilintide</Link> alone. The other assignments were semaglutide alone for 302 and placebo for 705.</P>
+              <P>Find the 20.4% weight loss in <a className={LINK} href={REF.redefine}>W. Timothy Garvey and colleagues’ 2025 paper</a>. It belongs to the largest group. Now look for the moment someone put down a fork. Even with 3,417 people in the trial, the primary outcome leaves that moment unobserved.</P>
+              <Callout label="Two meals, the same weight on the scale">You sit down to dinner already less hungry. Or you arrive as hungry as usual and feel full halfway through. Weighing the leftovers gives you the same answer in both cases. To tell the stories apart, ask about hunger before the first bite.</Callout>
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["cagrilintide", "cagrisema", "pramlintide", "semaglutide"]} /></p>
             </Section>
 
-            <Section title="Two kinds of less hungry">
-              <P>
-                <Link href="/hormones/amylin" className={LINK}>Amylin</Link> is released with
-                insulin, in the same granule, as the meal is being absorbed. Its job is to
-                say that this meal has gone on long enough: slow the stomach, shrink the next
-                bites, and let the hindbrain close the meal. In animals the signature is
-                specific. They begin eating at a normal rate and stop sooner. The meal is
-                truncated. It is not that the food became uninteresting before they sat down.
-              </P>
-              <P>
-                GLP-1’s satiety is a wider net — gut, pancreas, and reward circuits — and the
-                part people notice is often earlier than the last bite. Less looking forward
-                to the meal, less finishing it out of habit, sometimes an active disinterest.
-                Both hormones reduce intake. They reduce different moments of it. Someone
-                whose GLP-1 experience was “I forgot to eat lunch” can experience an amylin
-                analog as “I sat down hungry and was done after a few bites, with the rest of
-                the plate still looking like food.” That second feeling is closer to physical
-                completion than to a changed appetite, and it collides harder with dinners
-                that are social, slow, or the main pleasure of the day.
-              </P>
-              <P>
-                Pramlintide is the one place this physiology has a label. It is given at
-                meals, on purpose: the signal arrives when the meal does, and it wears off.
-                Cagrilintide is built to be present all week. The off switch is no longer
-                timed to sitting down. Fullness, slowed emptying, and whatever nausea comes
-                with them are a background, not a post-injection hour. That is the design.
-                It is also the part no patient leaflet currently explains, because there is
-                no label. <Grade g="reference" />
-              </P>
+            <Section title="An older diabetes treatment supplied the clue">
+              <P>Pancreatic beta cells release <Link href="/hormones/amylin" className={LINK}>amylin</Link> with insulin. In 2005 FDA approved the amylin analog <Link href="/hormones/pramlintide" className={LINK}>pramlintide</Link> as an adjunct to mealtime insulin. Its timing follows the meal. <Grade g="reference" /></P>
+              <P>In 2021, Lone Enebo and colleagues measured how long cagrilintide persisted in blood when given alongside semaglutide. The <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33894838/">phase 1b pharmacokinetic study</a> reported half-lives of 159 to 195 hours. A signal that normally accompanies a meal now had a weekly formulation. How would you tell which part of eating it changed?</P>
             </Section>
 
-            <Section title="Satiety and nausea are neighbors">
-              <P>
-                Amylin is read in the <Term slug="area-postrema">area postrema</Term>, a hindbrain site with a thin
-                blood–brain barrier so that a circulating hormone can be heard. The same
-                neighborhood is the chemoreceptor trigger zone: the place the body uses to
-                decide that something in the blood should be vomited. Satiety and nausea are
-                not a clean effect plus an unfortunate side effect. They are adjacent uses
-                of one sensory organ. Turning the meal-ending signal up moves you toward the
-                border where “I have had enough” becomes “I feel sick.”
-              </P>
-              <P>
-                Cagrilintide is a dual agonist. It activates amylin receptors and the
-                calcitonin receptor they are built from.{" "}
-                <Link href="/hormones/eloralintide" className={LINK}>Eloralintide</Link> was
-                later engineered to prefer the amylin receptor, and in rats it produced less
-                conditioned taste aversion than cagrilintide. That comparison is preclinical,
-                in a different species, and it has never been repeated head-to-head in people (
-                <Link href="/insights/the-note-without-the-incretin" className={LINK}>
-                  the selectivity piece
-                </Link>
-                ). It is still the right warning for expectations. The weekly amylin analog
-                already in late-stage trials was not designed to be the gentle one. A harsher
-                stop, when it happens, is consistent with how the molecule was built. It is
-                not proof that a given week of nausea means the dose was wrong. <Grade g="preclinical" />
-              </P>
-              <P>
-                The phase 2 record matches the anatomy without dramatizing it. Gastrointestinal
-                events — nausea, constipation, diarrhea — were the common adverse events, and
-                they rose with dose: 41% to 63% on cagrilintide 0.3–4.5 mg, against 32% on
-                placebo. Nausea specifically was 20% to 47%, against 18% (
-                <a href={REF.phase2} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Lau et al., Lancet 2021
-                </a>
-                ). The paper’s own word for the program was that treatment “was well tolerated.”
-                Permanent discontinuation for adverse events was about 4%, and it did not
-                cluster in the cagrilintide arms. Both sentences are true. Nausea in nearly
-                half of people at the top dose can still leave most of them in the trial.
-                “Well tolerated” in a protocol is a completion statistic. It is not a promise
-                that meals will feel the way they felt before. <Grade g="clinical" />
-              </P>
+            <Section title="Researchers followed the signal into the hindbrain">
+              <P>One stop is the <Term slug="area-postrema">area postrema</Term>, where neurons respond to signals in blood. In <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/40204768/">Jianjun Cao’s 2025 structural study</a>, cagrilintide bound both the calcitonin receptor and amylin receptors formed when accessory proteins pair with that receptor.</P>
+              <P>In 2026, <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/42260119/">Mette Ludwig and colleagues</a> mapped more than 530,000 cells from rat, mouse and macaque brainstems. Cagrilintide changed gene expression in one group of area postrema neurons. Yet activating those neurons in rats failed to change long-term food intake or body weight. <Grade g="preclinical" /></P>
+              <P>A neighboring region, the nucleus of the solitary tract, showed a different response during prolonged treatment. The findings narrow the search for a circuit in rats. They leave the experience of a person sitting down to dinner unresolved.</P>
             </Section>
 
-            <Section title="Which number is the drug">
-              <P>
-                At 26 weeks, mean weight loss on cagrilintide alone ran from 6.0% at the
-                lowest dose to 10.8% at 4.5 mg once weekly, against 3.0% on placebo and 9.0%
-                on liraglutide 3.0 mg daily. The 4.5 mg comparison with liraglutide was an
-                estimated 1.8 percentage points (p = 0.03), on the trial-product estimand,
-                which models what happened if people stayed adherent. The treatment-policy
-                estimand, which keeps everyone who was randomized, landed in the same place.
-                About a hundred people sat in each dose group. This is a real phase 2 result.
-                It is also roughly the liraglutide neighborhood, not the poster on the group chat.
-              </P>
+            <Section title="Both placebo groups lost 3.0%">
+              <P>David Lau and colleagues <a className={LINK} href={REF.phase2}>randomized 706 adults in 2019</a>. For 26 weeks they compared five cagrilintide doses with placebo and an active comparator, liraglutide. The 2021 Lancet report estimated what would happen if participants stayed on the assigned treatment through week 26. Mean loss reached 10.8% in the highest cagrilintide group. <Grade g="clinical" /></P>
+              <P>Four years after that publication, the REDEFINE 1 report put 20.4% beside a familiar placebo figure. Its 68-week comparison followed assignment even if treatment stopped. Novo Nordisk funded both trials.</P>
               <Figure />
-              <P>
-                The poster is{" "}
-                <a href={REF.redefine} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  REDEFINE-1
-                </a>
-                . Adults with overweight or obesity, no diabetes, 68 weeks, lifestyle
-                intervention in every arm: cagrilintide 2.4 mg coadministered with semaglutide
-                2.4 mg produced a mean −20.4% change in body weight, against −3.0% on placebo
-                (treatment-policy estimand, the intention-to-treat number). Gastrointestinal
-                adverse events affected 79.6% of the combination group and 39.9% of placebo,
-                described as mainly transient and mild to moderate. The abstract’s conclusion
-                is about the combination. It does not report the monotherapy arms’ percentages
-                in the summary most people will read, which is how a two-drug result became
-                the folk dose-response of one of the drugs.
-              </P>
-              <Callout label="Read the vial you have">
-                −20.4% is two mechanisms at 68 weeks. 10.8% is cagrilintide alone at 26 weeks,
-                at a higher monotherapy dose than REDEFINE used. Quoting the first as the
-                expectation for the second is how people decide the drug “isn’t working” or,
-                from the other direction, decide they should push it until the combination
-                number appears from one pen.
-              </Callout>
+              <P>Subtracting 10.8 from 20.4 would credit semaglutide with every difference between the studies, including 42 extra weeks of follow-up. For the effect of adding a drug, start with the randomized arms inside <a className={LINK} href={REF.redefineRegistry}>REDEFINE 1</a>.</P>
             </Section>
 
-            <Section title="The stacked version">
-              <P>
-                The life-changing part, beyond GLP-1, is real, and it is narrower than the
-                marketing sentence. On top of semaglutide, cagrilintide is a second independent
-                brake on the same behavior. REDEFINE exists because the brakes add: the
-                combination beat placebo by 17.3 percentage points, and the program was built
-                with a semaglutide arm and a cagrilintide arm precisely so that addition could
-                be seen. Addition on the scale is also addition in the stomach. Both drugs
-                slow gastric emptying. A person who has already rearranged breakfast around
-                semaglutide is not adding a subtle extra. They are asking a gut that empties
-                late to empty later.
-              </P>
-              <P>
-                That is the practical reason it lacks mass appeal. Semaglutide’s tolerable
-                plateau is wide enough that primary care can titrate toward it and a majority
-                of trial participants can stay. The combination’s gastrointestinal line — four
-                in five — says the plateau is narrower. Workdays, training, childcare, and
-                restaurants all assume you can eat and drink on a schedule. A drug that ends
-                meals early and holds food in the stomach rewrites that schedule. Some people
-                experience the rewrite as the first time in years they are not thinking about
-                food, and they will trade a lot for it. Others experience it as the removal
-                of a daily pleasure plus a low-grade illness. The trials did not score those
-                as separate outcomes. They scored nausea, vomiting, constipation, diarrhea,
-                and abdominal pain, and they scored who left.
-              </P>
-              <Bullets
-                items={[
-                  [
-                    "Early fullness",
-                    "The effect to expect is a meal that finishes itself: normal hunger at the start, a hard stop partway through, leftovers that do not become a snack an hour later. That is the amylin phenotype, not a quoted percentage from a diary study.",
-                  ],
-                  [
-                    "Food sitting",
-                    "Slowed gastric emptying is the mechanism, not a rare reaction. Large meals, high fat, and alcohol meet a stomach that is still working on the last one. On top of a GLP-1, this is the interaction, not a coincidence.",
-                  ],
-                  [
-                    "Nausea as a neighbor",
-                    "In phase 2, nausea tracked the dose and still left discontinuation rates similar to placebo. Feeling sick during titration is common in the class. Being unable to keep fluids down is a different event — dehydration is the risk the symptom is pointing at, and it is a reason to stop and get care, not a sign the drug is “working.”",
-                  ],
-                  [
-                    "A smaller social life at the table",
-                    "The unmeasured change is participation. Long dinners, cooking as a hobby, and eating because everyone else is eating get harder when satiety is a physical stop. GLP-1 often softens interest and leaves the occasion intact. Amylin is more likely to end the occasion.",
-                  ],
-                  [
-                    "The weight number you were promised",
-                    "Alone, think of the phase 2 range — about 6% to 11% at 26 weeks — not the combination’s 20% at 68 weeks. Either figure is a mean. It describes a group, after a protocolized escalation, with lifestyle support. It does not describe a month on an uncounted product.",
-                  ],
-                ]}
-              />
+            <Section title="A symptom count has no clock">
+              <P>In the earlier trial, 73 participants permanently stopped treatment and 29 withdrew from the trial. Someone who stops taking a drug still has the option of returning for a weigh-in.</P>
+              <P>In REDEFINE 1, 79.6% of the combination group reported a gastrointestinal event. That category includes nausea, vomiting, diarrhea, constipation and abdominal pain. A single episode and repeated symptoms both put a person in the count. Look for onset and duration before drawing conclusions about an ordinary week.</P>
+              <P>Novo Nordisk’s December 2025 US submission concerned <Link href="/insights/the-molecule-that-is-both-halves" className={LINK}>CagriSema</Link>, the combination. Neither it nor cagrilintide alone appears in the <a className={LINK} href="https://www.fda.gov/media/89850/download">December 10, 2026 Drugs@FDA product file (ZIP)</a>.</P>
             </Section>
-
-            <Section title="What is still unknown">
-              <P>
-                No trial has asked people to describe the quality of their appetite on
-                cagrilintide versus semaglutide in the same week. The food-noise account and
-                the meal-termination account are the best readings of the biology and of how
-                patients talk about the two classes. They are not endpoints. Fatigue, which
-                became impossible to ignore in eloralintide’s phase 2, is not the lead
-                finding of cagrilintide’s phase 2 abstract; absence from an abstract is not
-                a demonstration that energy is spared. Taste aversion differs in rats and has
-                not been compared in people.
-              </P>
-              <P>
-                There is also no decade of ordinary use to borrow expectations from. Pramlintide
-                is meal-timed and tied to insulin. Cagrilintide is weekly, albumin-bound, and
-                still in front of regulators as half of a combination. Anyone using it outside
-                a trial is outside the population those percentages were measured in: no
-                protocol visit, no guaranteed identity or purity of the vial, no one adjusting
-                a co-prescribed GLP-1 because the stomach slowed further. The trial can tell
-                you the shape of the experience. It cannot underwrite the product in front of you.
-              </P>
-              <P>
-                A trial report gives you the proportion of participants who reported nausea. To learn when it started or how long it lasted, look for onset and duration by dose. A cumulative percentage leaves both questions open.
-              </P>
-            </Section>
-
             <section>
               <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">Common questions</h2>
               <dl className="mt-6 space-y-5">
@@ -287,6 +109,20 @@ export default function Article() {
               </dl>
             </section>
 
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33894838/">Enebo LB, Berthelsen KK, Kankam M, Lund MT, Rubino DM, Satylganova A, Lau DCW · Lancet 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34798060/">Lau DCW, Erichsen L, Francisco AM, Satylganova A, le Roux CW, McGowan B, Pedersen SD, Pietiläinen KH, Rubino D, Batterham RL · Lancet 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/40204768/">Cao J, Belousoff MJ, Johnson RM, Keov P, Mariam Z, Deganutti G, Christopoulos G, Hick CA, Reedtz-Runge S, Glendorf T, Ballarín-González B, Raun K, Bayly-Jones C, Wootten D, Sexton PM · Nat Commun 2025</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/40544433/">Garvey WT, Blüher M, Osorto Contreras CK, Davies MJ, Winning Lehmann E, Pietiläinen KH, Rubino D, Sbraccia P, Wadden T, Zeuthen N, Wilding JPH, REDEFINE 1 Study Group · N Engl J Med 2025</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/42260119/">Ludwig MQ, Coester B, Gordian D, Hassan S, Tomlinson AJ, Toure MH, Christensen OP, Lommi G, Moltke-Prehn A, Brown JM, Belmont-Rausch DM, Bau S, Bodur C, Gowda A, Wu I, Kernodle S, Dong V, Ayensu-Mensah M, Sabatini PV, Shin JH, Kirigiti M, Egerod KL, Le Foll C, Lundh S, Gerstenberg MK, Lutz TA, Kievit P, Secher A, Raun K, Myers MG, Pers TH · Nat Metab 2026</a></li>
+              </ul>
+            </details>
+            <Section title="The next measurement belongs at the table">
+              <P><strong>Settled.</strong> The 26-week trial measured weight loss with cagrilintide alone. The 20.4% estimate belongs to the combination at 68 weeks.</P>
+              <P><strong>Open.</strong> Does cagrilintide bring a meal to an earlier end than semaglutide at comparable starting hunger? Randomize participants to each drug, serve the same meal and record hunger, fullness and nausea separately. Time the interval between the first bite and the last.</P>
+            </Section>
             <AlsoOn essay="finished-sooner" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
@@ -312,20 +148,21 @@ export default function Article() {
 function Figure() {
   const rows = [
     ["Cagrilintide alone, 0.3–4.5 mg", "Phase 2, 26 weeks", "−6.0% to −10.8%", "GI events 41–63%; nausea 20–47%"],
-    ["Liraglutide 3.0 mg", "Same trial", "−9.0%", "Active control, not a GLP-1 of the current generation"],
+    ["Liraglutide 3.0 mg", "Same trial", "−9.0%", "Active comparator"],
     ["Placebo", "Same trial", "−3.0%", "GI events 32%; nausea 18%"],
     ["Cagrilintide 2.4 + semaglutide 2.4", "REDEFINE-1, 68 weeks", "−20.4%", "GI events 79.6%"],
     ["Placebo", "REDEFINE-1", "−3.0%", "GI events 39.9%"],
   ];
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-      <table className="w-full text-left text-[14px]">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Weight outcomes by trial arm">
+      <table className="w-full min-w-[540px] text-left text-[14px]">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
             <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">What was given</th>
             <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">Trial</th>
-            <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">Mean weight</th>
-            <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">The part you feel</th>
+            <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">Mean weight change</th>
+            <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wide">Reported events or comparator</th>
           </tr>
         </thead>
         <tbody>
@@ -338,6 +175,7 @@ function Figure() {
           ))}
         </tbody>
       </table>
+      </div>
       <figcaption className="px-4 py-3 text-xs leading-5 text-ink/40">
         Phase 2 weight figures are the trial-product estimand (Lau et al., Lancet 2021);
         the treatment-policy estimand was similar. REDEFINE-1 weight figures are the

@@ -300,6 +300,9 @@ export default async function HormonePage({
                   <h2 className="font-display text-2xl font-semibold">Key properties</h2>
                   {evidenceFloor && <EvidenceFloor floor={evidenceFloor} />}
                 </div>
+                {h.halfLife && claimByField.experimental_model && (
+                  <p className="figure-note mt-3">{claimByField.experimental_model.scopeNote} The half-life below comes from human data.</p>
+                )}
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {h.mw && (
                     <div className="rounded-2xl border border-ink/10 bg-panel/30 p-5">

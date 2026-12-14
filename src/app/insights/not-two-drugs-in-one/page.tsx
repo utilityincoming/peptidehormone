@@ -4,7 +4,7 @@ import { EssayDiagram } from "@/components/EssayDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { LINK, Section, P, Em, Callout, Bullets, CrossLink, Term, FaqSection, AlsoOn } from "@/components/insight";
+import { LINK, Section, P, Em, Callout, CrossLink, Term, FaqSection, AlsoOn } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
@@ -35,15 +35,15 @@ const REF = {
 const FAQS = [
   {
     q: "How does tirzepatide work?",
-    a: "Tirzepatide is a single peptide that activates two hormone receptors: the GIP receptor and the GLP-1 receptor. Both are incretin receptors, which increase insulin release after eating and act on the brain to reduce appetite. It is built on the sequence of GIP, with a fatty-acid chain that lets it bind albumin and last about five days, so it is given once a week.",
+    a: "Tirzepatide is a single peptide that activates GIP and GLP-1 receptors. Both help pancreatic cells release insulin in response to glucose.",
   },
   {
     q: "Is tirzepatide just a GLP-1 drug plus a GIP drug?",
-    a: "No. Willard and colleagues found an imbalance in their 2020 receptor assays. At the doses used clinically it engages the GIP receptor more fully than the GLP-1 receptor, and at the GLP-1 receptor it signals differently from natural GLP-1, favoring the cAMP pathway over beta-arrestin recruitment. It is better described as a GIP-like molecule with an unusual, partial style of GLP-1 activity.",
+    a: "No. The same chain binds both receptors. In the developing group’s assays it behaved differently from native GLP-1 at the GLP-1 receptor.",
   },
   {
     q: "What does biased agonism mean?",
-    a: "A receptor can send more than one signal when a hormone binds. The GLP-1 receptor activates a G-protein, which raises cAMP and drives insulin release, and it also recruits beta-arrestin, which switches the receptor off and pulls it inside the cell. A biased agonist favors one of those over the other. Tirzepatide favors cAMP, so it causes less receptor internalization than GLP-1 itself.",
+    a: "Two molecules acting on the same receptor sometimes favor different responses. With tirzepatide, Willard and colleagues found stronger signaling through cAMP relative to beta-arrestin recruitment than with native GLP-1.",
   },
   {
     q: "Is tirzepatide more effective than semaglutide?",
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "Does the GIP part of tirzepatide actually do anything?",
-    a: "The evidence says yes, though not all of it is from people. In human pancreatic islets, blocking the GIP receptor reduced the insulin response to tirzepatide. In mice, GIP receptor activity improved insulin sensitivity independently of weight loss and reduced food intake through the brain. And in an early human study, a long-acting drug that activates only the GIP receptor produced modest weight loss on its own.",
+    a: "Blocking the GIP receptor reduced the insulin response to tirzepatide in isolated human pancreatic islets. The experiment measured secretion from cells, leaving the size of any effect on body weight unresolved.",
   },
   {
     q: "Why can both activating and blocking the GIP receptor cause weight loss?",
@@ -62,7 +62,7 @@ const FAQS = [
 // The simple picture vs. what the pharmacology shows.
 const PICTURE: { row: string; simple: string; shown: string }[] = [
   { row: "Backbone", simple: "A GLP-1 drug with GIP added", shown: "Built on the GIP sequence" },
-  { row: "Balance", simple: "Equal activity at both receptors", shown: "Engages the GIP receptor more than the GLP-1 receptor" },
+  { row: "Balance", simple: "Equal activity at both receptors", shown: "Higher modeled occupancy at the GIP receptor" },
   { row: "At the GIP receptor", simple: "Acts like GIP", shown: "Acts like GIP" },
   { row: "At the GLP-1 receptor", simple: "Acts like GLP-1", shown: "Favors cAMP over beta-arrestin; less receptor internalization" },
   { row: "Why it beat semaglutide", simple: "Two receptors are better than one", shown: "Not isolated by any trial" },
@@ -97,39 +97,14 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <Section title="The explanation everyone uses">
-              <P>
-                The standard account of{" "}
-                <Link href="/hormones/tirzepatide" className={LINK}>tirzepatide</Link>{" "}
-                fits in a sentence.{" "}
-                <Link href="/hormones/semaglutide" className={LINK}>Semaglutide</Link>{" "}
-                activates one receptor, tirzepatide activates two, and two is more than
-                one. The head-to-head result seems to settle it. In adults with obesity
-                and without diabetes, tirzepatide produced a mean weight reduction of
-                20.2% over 72 weeks against 13.7% for semaglutide (
-                <a href={REF.surmount5} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Aronne et&nbsp;al., NEJM, 2025
-                </a>
-                ). The trial detail is on the{" "}
-                <Link href="/compare/semaglutide-vs-tirzepatide" className={LINK}>
-                  comparison page
-                </Link>
-                .
-              </P>
-              <P>
-                The arithmetic is tidy and the picture behind it is of a GLP-1 drug
-                with a GIP drug bolted on, each doing its own job at full strength.
-                That picture is wrong in two specific ways, both documented by the
-                people who made the molecule. Neither changes the trial result. Both
-                change what the result means.
-              </P>
+            <Section title="Six and a half percentage points separated the groups">
+              <P>After 72 weeks, the average participant assigned to <Link className={LINK} href="/hormones/tirzepatide">tirzepatide</Link> had lost 20.2% of starting weight. The average in the <Link className={LINK} href="/hormones/semaglutide">semaglutide</Link> group was 13.7%. Subtract one from the other and you get a tempting estimate of what a second receptor is worth.</P>
+              <P>Look at the randomization in <a className={LINK} href={REF.surmount5}>SURMOUNT-5</a>. Louis Aronne and colleagues assigned 751 adults with obesity and without type 2 diabetes to two drugs at their maximum tolerated trial doses. Both participants and investigators knew the assignment. Lilly funded the comparison, published in 2025. No one received tirzepatide with its GIP activity removed.</P>
+              <P>To see what else changed between the two injections, go back seven years to the molecule’s first name.</P>
             </Section>
-
-            <Section title="First correction: it is mostly a GIP molecule">
+            <Section title="LY3298176 started with GIP">
               <P>
-                Start with what tirzepatide is made from. It was not built by adding
-                GIP activity to a GLP-1 peptide. It is a 39-amino-acid chain based on
-                the sequence of{" "}
+                In 2018 Tamer Coskun and colleagues at Lilly described LY3298176, a 39-residue chain based on{" "}
                 <Link href="/hormones/gip" className={LINK}>GIP</Link>, modified so that
                 it also fits the{" "}
                 <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link> receptor,
@@ -139,31 +114,10 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <P>
-                The heritage shows in how it behaves. When the developers worked out
-                how much of each receptor the drug occupies at the doses that work in
-                people, the answer was lopsided: tirzepatide engages the GIP receptor
-                to a greater degree than the GLP-1 receptor. They called it an{" "}
-                <Em>imbalanced</Em> agonist, and put the word in the title of their
-                paper (
-                <a href={REF.willard} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Willard et&nbsp;al., 2020
-                </a>
-                ). So the mental model of two equal halves is off before the biology
-                even starts. The molecule leans on GIP.
-              </P>
+              <P>In 2020 the developers called the drug <Em>imbalanced</Em>. In <a href={REF.willard} className={LINK}>Willard and colleagues’ receptor assays</a>, its activity at the GIP receptor resembled native GIP. At the GLP-1 receptor it was less potent than native GLP-1. Their estimates of receptor occupancy at clinical doses came from a model.</P>
             </Section>
-
-            <Section title="Second correction: the GLP-1 half is a different shape of signal">
-              <P>
-                The second correction is subtler and more interesting. A receptor is
-                not a light switch. When GLP-1 binds its receptor, two things happen:
-                the receptor turns on a G-protein that raises the messenger{" "}
-                <Em>cAMP</Em>, which drives insulin release, and it also recruits a
-                protein called <Em>beta-arrestin</Em>, which switches the receptor off
-                and drags it inside the cell to be recycled. The first is the signal;
-                the second is the shut-off.
-              </P>
+            <Section title="One receptor sends several signals">
+              <P>When GLP-1 binds its receptor, the cell produces a messenger called <Em>cAMP</Em> that helps drive insulin secretion. The receptor also recruits beta-arrestin, a protein involved in regulating the signal and moving receptors away from the cell surface.</P>
               <P>
                 Tirzepatide does not pull both levers equally. At the GLP-1 receptor it
                 favors the cAMP arm over beta-arrestin, and as a result it triggers
@@ -186,62 +140,17 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <P>
-                Why would keeping a receptor at the surface matter? Because a receptor
-                that is pulled inside stops responding. Work on engineered GLP-1
-                agonists found that compounds which avoid beta-arrestin and stay on the
-                membrane can produce more sustained insulin release, and in mice did so
-                with less nausea (
-                <a href={REF.jones} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Jones et&nbsp;al., 2018
-                </a>
-                ). Bias is not a quirk of tirzepatide; it is a design lever the whole
-                field is now pulling. The point for reading the drug is that its GLP-1
-                activity is not a copy of GLP-1 turned down a notch. It is a different
-                shape of signal.
-              </P>
+              <P>Two years before Willard’s paper, <a href={REF.jones} className={LINK}>Ben Jones and colleagues</a> followed engineered GLP-1 agonists through cells. Compounds that kept more receptors at the surface sustained insulin secretion for longer. The experiment supplied a reason to track where receptors go after binding.</P>
               <SignalPicture />
             </Section>
 
-            <Section title="Does the GIP half earn its place?">
-              <P>
-                If the molecule leans on GIP, the next question is whether GIP
-                contributes anything, since the role of the GIP receptor in metabolism
-                was contested for years. Three lines of evidence say it does, with the
-                usual caveat about where each one comes from.
-              </P>
-              <P>
-                In human pancreatic islets, blocking the GIP receptor lowered the
-                insulin response to tirzepatide, direct evidence that the GIP arm is
-                doing work in human tissue (
-                <a href={REF.elk} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  El et&nbsp;al., Nat Metab, 2023
-                </a>
-                ). A clamp study in people traced the drug&rsquo;s glucose-lowering to
-                concurrent gains in beta-cell function and insulin sensitivity (
-                <a href={REF.heise} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Heise et&nbsp;al., 2022
-                </a>
-                ). And in mice, GIP receptor activity improved insulin sensitivity
-                even when weight was held constant (
-                <a href={REF.samms} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Samms et&nbsp;al., 2021
-                </a>
-                ), while GIP signaling in the brain was needed for the extra weight
-                loss of GIP/GLP-1 co-agonism over GLP-1 alone (
-                <a href={REF.zhang} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Zhang et&nbsp;al., 2021
-                </a>
-                ). There is even a tolerability angle: in animals, GIP receptor
-                agonism blunted the nausea that GLP-1 agonism causes (
-                <a href={REF.borner} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  Borner et&nbsp;al., 2021
-                </a>
-                ), which would let a person tolerate more of the drug.
-              </P>
+            <Section title="Switch species and the answer changes">
+              <P>In 2023, <a href={REF.elk} className={LINK}>Kimberley El and colleagues</a> tested pancreatic islets from mice and human donors. In mouse tissue, most of the insulin response to tirzepatide ran through the GLP-1 receptor. The drug was relatively weak at the mouse GIP receptor. In human tissue, blocking the GIP receptor consistently cut the insulin response.</P>
+              <P>There is a human experiment one step closer to the clinic. <a className={LINK} href={REF.heise}>Heise and colleagues’ randomized trial</a> measured insulin secretion and sensitivity in people with type 2 diabetes. Even there, the investigators compared whole drugs.</P>
+              <P>In mice, <a href={REF.samms} className={LINK}>Samms and colleagues</a> studied insulin sensitivity while controlling for weight. <a href={REF.zhang} className={LINK}>Zhang’s group</a> examined the GIP signal in the brain. <a href={REF.borner} className={LINK}>Borner and colleagues</a> studied signs of nausea in animals. The last experiment leaves a clinical question. Would fewer people discontinue treatment because of nausea?</P>
               <Callout label="Two receptors, different responses">
-                The GIP receptor is the one target where both <Em>activating</Em> and{" "}
-                <Em>blocking</Em> it have produced weight loss alongside GLP-1 activity.
+                Researchers have reported weight loss with both <Em>activating</Em> and{" "}
+                <Em>blocking</Em> the GIP receptor alongside GLP-1 activity.
                 A selective GIP receptor <Em>agonist</Em> caused modest weight loss on
                 its own in an early human study (
                 <a href={REF.roell} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -262,54 +171,37 @@ export default function Article() {
               </Callout>
             </Section>
 
-            <Section title="What the trial does and does not show">
-              <P>
-                Return to the 20.2% versus 13.7%. It is a real, prospective,
-                head-to-head result, and it establishes that this molecule produced
-                more weight loss than that one at their respective maximum tolerated
-                doses. What it cannot do is tell you <Em>why</Em>.
-              </P>
-              <P>
-                The trial compared two finished drugs, not two mechanisms. It did not
-                include a version of tirzepatide with the GIP activity removed, or one
-                with the GLP-1 bias undone, so it cannot attribute the margin to the
-                second receptor, to the imbalance, to the biased GLP-1 signaling, or
-                simply to tirzepatide reaching a higher effective dose. Each of those
-                is a live hypothesis. The clean &ldquo;two receptors beat one&rdquo;
-                story is the one thing the trial was not designed to prove, however
-                reasonable it sounds. That gap between a result and its mechanism is
-                the recurring lesson of{" "}
-                <Link href="/insights/mechanism-is-not-proof" className={LINK}>
-                  mechanism is not proof
-                </Link>
-                , running here in the opposite direction: a solid clinical result whose
-                mechanistic explanation is still an inference.
-              </P>
+            <Section title="Three FDA decisions preceded SURMOUNT-5">
+              <P>FDA approved <a className={LINK} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866">Mounjaro for type 2 diabetes in 2022</a> and <a className={LINK} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806">Zepbound for chronic weight management in 2023</a>. On December 20, 2024, Zepbound gained an indication for moderate to severe obstructive sleep apnea in adults with obesity. All three decisions preceded the publication of SURMOUNT-5.</P>
+              <P>That chronology is worth keeping beside the <Link className={LINK} href="/insights/mechanism-is-not-proof">mechanistic evidence</Link>. An approval identifies a use in a population. A receptor assay tells you which cellular responses to investigate.</P>
               <TheTwoReadings />
-            </Section>
-
-            <Section title="What tirzepatide changed">
-              <P>
-                None of this diminishes the drug. It makes it more interesting. The
-                flat &ldquo;two is better than one&rdquo; summary hides the actual
-                engineering, which is a GIP-based molecule carrying a deliberately
-                reshaped GLP-1 signal, tuned by which pathways it favors and how long
-                it stays on the receptor.
-              </P>
-              <Bullets
-                items={[
-                  ["Not a GLP-1 drug with GIP added", "Tirzepatide is built on the GIP sequence and modified to also hit the GLP-1 receptor, not the reverse."],
-                  ["Imbalanced", "At clinical doses it occupies the GIP receptor more than the GLP-1 receptor. The two halves are not equal."],
-                  ["Biased", "At the GLP-1 receptor it favors cAMP signaling over beta-arrestin, so it internalizes the receptor less than native GLP-1 does."],
-                  ["Three measurements", "Blocking GIP receptors reduced insulin release in human islets. A human clamp measured insulin sensitivity and beta-cell function. The mouse study tested insulin sensitivity with weight held constant."],
-                  ["The trial is a result, not a mechanism", "SURMOUNT-5 shows tirzepatide produced more weight loss than semaglutide. It does not isolate which molecular feature caused the difference."],
-                ]}
-              />
             </Section>
 
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
 
+            <details className="text-sm leading-6 text-secondary">
+              <summary className="cursor-pointer font-semibold">Investigators and publications</summary>
+              <ul className="mt-3 space-y-3">
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/40353578/">Aronne LJ, Horn DB, le Roux CW, Ho W, Falcon BL, Gomez Valderas E, Das S, Lee CJ, Glass LC, Senyucel C, Dunn JP, SURMOUNT-5 Trial Investigators · N Engl J Med 2025</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/30473097/">Coskun T, Sloop KW, Loghin C, Alsina-Fernandez J, Urva S, Bokvist KB, Cui X, Briere DA, Cabrera O, Roell WC, Kuchibhotla U, Moyers JS, Benson CT, Gimeno RE, D&apos;Alessio DA, Haupt A · Mol Metab 2018</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/32730231/">Willard FS, Douros JD, Gabe MB, Showalter AD, Wainscott DB, Suter TM, Capozzi ME, van der Velden WJ, Stutsman C, Cardona GR, Urva S, Emmerson PJ, Holst JJ, D&apos;Alessio DA, Coghlan MP, Rosenkilde MM, Campbell JE, Sloop KW · JCI Insight 2020</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33556643/">Novikoff A, O&apos;Brien SL, Bernecker M, Grandl G, Kleinert M, Knerr PJ, Stemmer K, Klingenspor M, Zeigerer A, DiMarchi R, Tschöp MH, Finan B, Calebiro D, Müller TD · Mol Metab 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/35333651/">Sun B, Willard FS, Feng D, Alsina-Fernandez J, Chen Q, Vieth M, Ho JD, Showalter AD, Stutsman C, Ding L, Suter TM, Dunbar JD, Carpenter JW, Mohammed FA, Aihara E, Brown RA, Bueno AB, Emmerson PJ, Moyers JS, Kobilka TS, Coghlan MP, Kobilka BK, Sloop KW · Proc Natl Acad Sci U S A 2022</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/29686402/">Jones B, Buenaventura T, Kanda N, Chabosseau P, Owen BM, Scott R, Goldin R, Angkathunyakul N, Corrêa IR, Bosco D, Johnson PR, Piemonti L, Marchetti P, Shapiro AMJ, Cochran BJ, Hanyaloglu AC, Inoue A, Tan T, Rutter GA, Tomas A, Bloom SR · Nat Commun 2018</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/37277609/">El K, Douros JD, Willard FS, Novikoff A, Sargsyan A, Perez-Tilve D, Wainscott DB, Yang B, Chen A, Wothe D, Coupland C, Tschöp MH, Finan B, D&apos;Alessio DA, Sloop KW, Müller TD, Campbell JE · Nat Metab 2023</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/35468322/">Heise T, Mari A, DeVries JH, Urva S, Li J, Pratt EJ, Coskun T, Thomas MK, Mather KJ, Haupt A, Milicevic Z · Lancet Diabetes Endocrinol 2022</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34003802/">Samms RJ, Christe ME, Collins KA, Pirro V, Droz BA, Holland AK, Friedrich JL, Wojnicki S, Konkol DL, Cosgrove R, Furber EPC, Ruan X, O&apos;Farrell LS, Long AM, Dogra M, Willency JA, Lin Y, Ding L, Cheng CC, Cabrera O, Briere DA, Alsina-Fernandez J, Gimeno RE, Moyers JS, Coskun T, Coghlan MP, Sloop KW, Roell WC · J Clin Invest 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33571454/">Zhang Q, Delessa CT, Augustin R, Bakhti M, Colldén G, Drucker DJ, Feuchtinger A, Caceres CG, Grandl G, Harger A, Herzig S, Hofmann S, Holleman CL, Jastroch M, Keipert S, Kleinert M, Knerr PJ, Kulaj K, Legutko B, Lickert H, Liu X, Luippold G, Lutter D, Malogajski E, Medina MT, Mowery SA, Blutke A, Perez-Tilve D, Salinno C, Sehrer L, DiMarchi RD, Tschöp MH, Stemmer K, Finan B, Wolfrum C, Müller TD · Cell Metab 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/34380697/">Borner T, Geisler CE, Fortin SM, Cosgrove R, Alsina-Fernandez J, Dogra M, Doebley S, Sanchez-Navarro MJ, Leon RM, Gaisinsky J, White A, Bamezai A, Ghidewon MY, Grill HJ, Crist RC, Reiner BC, Ai M, Samms RJ, De Jonghe BC, Hayes MR · Diabetes 2021</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/41391569/">Roell W, Alsina-Fernandez J, Qu H, Coskun T, Benson C, Haupt A, Kelly RP, O&apos;Farrell L, Sloop KW, Steele JP, Ficorilli J, Regmi A, Rettiganti M, Urva S, Mather KJ, Pratt E · Mol Metab 2026</a></li>
+                <li><a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/33020469/">Killion EA, Chen M, Falsey JR, Sivits G, Hager T, Atangan L, Helmering J, Lee J, Li H, Wu B, Cheng Y, Véniant MM, Lloyd DJ · Nat Commun 2020</a></li>
+              </ul>
+            </details>
+            <Section title="The missing arm belongs beside tirzepatide">
+              <P><strong>Settled.</strong> SURMOUNT-5 measured a 6.5 percentage point difference in mean weight loss at 72 weeks.</P>
+              <P><strong>Open.</strong> How much came from GIP receptor activation? Compare tirzepatide with a version matched for exposure and GLP-1 signaling that lacks GIP activity. Put both groups on the scale at week 72.</P>
+            </Section>
             <AlsoOn essay="not-two-drugs-in-one" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
