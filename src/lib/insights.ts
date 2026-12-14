@@ -1053,7 +1053,7 @@ export function alsoOnFor(essay: string): { molecules: string[]; essays: Insight
   const groups: { molecules: string[]; essays: Insight[] }[] = [];
   for (const h of new Set(INSIGHTS.flatMap((i) => i.hormones ?? []))) {
     if (primaryEssayFor(h) !== essay) continue;
-    const others = insightsForHormone(h).filter((i) => i.slug !== essay && canonicalEssay(i) === essay);
+    const others = insightsForHormone(h).filter((i) => i.slug !== essay && collectionLead(i) === essay);
     if (!others.length) continue;
     const key = others.map((i) => i.slug).join();
     const same = groups.find((g) => g.essays.map((i) => i.slug).join() === key);
@@ -1075,9 +1075,15 @@ export function insightsForFamily(family: string): Insight[] {
 // A cross-topic essay can lead another molecule's collection. Keep those
 // destinations canonical to prevent chains and preserve every primary.
 const primaries = new Set(INSIGHTS.flatMap(i => i.hormones ?? []).map(primaryEssayFor));
-export function canonicalEssay(i: Insight) {
+function collectionLead(i: Insight) {
   const lead = i.hormones?.[0];
   return lead && !primaries.has(i.slug) ? primaryEssayFor(lead) ?? i.slug : i.slug;
 }
+
+// The numbering essay answers a separate question while remaining in GLP-1’s “Also on” links.
+export function canonicalEssay(i: Insight) {
+  return i.slug === "is-there-a-glp-4" ? i.slug : collectionLead(i);
+}
+
 export const INDEX_ESSAYS = INSIGHTS.filter(i => canonicalEssay(i) === i.slug)
   .sort((a,b) => b.published.localeCompare(a.published));

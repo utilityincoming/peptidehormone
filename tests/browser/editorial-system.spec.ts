@@ -37,3 +37,19 @@ test("inline links and emphasis preserve spaces and scientific notation", async 
   await page.goto("/insights/written-for-the-brain");
   await expect(article).toContainText("ACTH(4-10)");
 });
+
+test("GLP-4 has its own search destination and stays linked from GLP-1 signaling", async ({ page, request }) => {
+  const path = "/insights/is-there-a-glp-4";
+  const url = "https://peptidehormone.com" + path;
+  await page.goto(path);
+  await expect(page).toHaveTitle("Is There a GLP-4? Why the Next Incretin Isn't a Bigger Number");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap.split(`<loc>${url}</loc>`)).toHaveLength(2);
+  for (const source of ["/insights", "/insights/glp-1-signaling"]) {
+    await page.goto(source);
+    await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+  }
+});
