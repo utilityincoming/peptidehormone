@@ -66,7 +66,7 @@ export default function Article() {
                   Jordan et&nbsp;al., 2008
                 </a>
                 ).{" "}
-                <Link href="/insights/the-signal-you-cant-turn-up" className={LINK}>Leptin</Link>{" "}
+                <Link href="/hormones/leptin" className={LINK}>Leptin</Link>{" "}
                 tells the brain the fat stores are full, yet giving more barely moves common
                 obesity (
                 <a href={REF.leptin} target="_blank" rel="noopener noreferrer" className={LINK}>

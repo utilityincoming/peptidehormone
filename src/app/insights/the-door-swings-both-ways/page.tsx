@@ -125,7 +125,7 @@ export default function Article() {
             <Section title="Door two: the research-peptide door cracks open">
               <P>
                 The opposite motion runs through a different set of molecules. In 2023 the
-                FDA placed several popular research peptides — BPC-157, KPV, MOTS-c, epitalon
+                FDA placed several popular research peptides — <Link href="/hormones/bpc-157" className={LINK}>BPC-157</Link>, KPV, <Link href="/hormones/mots-c" className={LINK}>MOTS-c</Link>, epitalon
                 among them — into its Category 2, the bin for substances it judged to raise
                 significant safety concerns, which in effect barred them from compounding.
                 Compounders and prescribers pushed back; a lawsuit over the opacity of that

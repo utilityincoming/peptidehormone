@@ -103,8 +103,8 @@ export default function Article() {
                   Brines et&nbsp;al., PNAS, 2008
                 </a>
                 ).{" "}
-                <Link href="/insights/written-for-the-brain" className={LINK}>Semax</Link>
-                {" "}derives from ACTH(4–10). The rat experiment measured proteins in the hippocampus.
+                <Link href="/hormones/semax" className={LINK}>Semax</Link>
+                {" "}derives from <Link href="/hormones/acth" className={LINK}>ACTH</Link>(4–10). The rat experiment measured proteins in the hippocampus.
               </P>
               <P>
                 Consider a second tail fragment.{" "}

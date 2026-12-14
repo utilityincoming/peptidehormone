@@ -77,7 +77,7 @@ export default function Article() {
           <article className="space-y-12">
             <Section title="The incretin effect: a clue hidden in plain sight">
               <P>
-                Swallow a dose of glucose and your pancreas releases far more insulin
+                Swallow a dose of glucose and your pancreas releases far more <Link href="/hormones/insulin" className={LINK}>insulin</Link>
                 than if the same glucose were dripped straight into a vein. The
                 difference — the <Em>incretin effect</Em> — is the gut signaling the
                 pancreas that food has arrived, before blood sugar has even fully
