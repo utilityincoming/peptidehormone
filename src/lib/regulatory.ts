@@ -40,7 +40,7 @@ export type RegulatoryStatus = (typeof REGULATORY_STATUSES)[number];
 export const REGULATORY_AS_OF = "2026-12";
 export const LAST_BROAD_REVIEW = "2026-11";
 // FDA product file dated December 10. Other rows retain their earlier dates.
-const DECEMBER_PRODUCTS = new Set(["tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
+const DECEMBER_PRODUCTS = new Set(["cjc-1295", "ipamorelin", "tb-500", "tirzepatide", "retatrutide", "cagrilintide", "pramlintide", "semaglutide"]);
 
 export const FORZINITY_FDA_APPROVAL_DATE = "September 19, 2025";
 
@@ -105,6 +105,8 @@ interface RegulatoryRow {
   basis: string;
   /** Product-specific FDA records for dated approvals and indication changes. */
   approvalRecords?: RegulatorySource[];
+  /** Compounding recommendations are separate from drug approvals. */
+  advisory?: { decision: string; records: RegulatorySource[] };
 }
 
 export interface RegulatoryEntry extends RegulatoryRow {
@@ -420,7 +422,14 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   "tb-500": {
     status: "restricted",
-    basis: `FDA identifies the thymosin β4 fragment LKKTETQ as TB-500. ${WITHDRAWN}`,
+    basis: "FDA lists the withdrawn 503A nomination under LKKTETQ. Its July 2026 briefing specifies the acetylated fragment Ac-LKKTETQ.",
+    advisory: {
+      decision: "Staff recommended against listing it for wound healing. The advisory committee voted 8–6 in favor, with one abstention. The vote alone does not authorize compounding.",
+      records: [
+        { label: "FDA evaluation of TB-500", url: "https://www.fda.gov/media/193349/download" },
+        { label: "July meeting and recordings", url: "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026" },
+      ],
+    },
   },
 
   // ── Analogs: somatostatin & GHRH ──
@@ -457,7 +466,14 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   "cjc-1295": {
     status: "restricted",
-    basis: WITHDRAWN,
+    basis: "FDA lists CJC-1295 among withdrawn nominations and flags reports of increased heart rate and systemic vasodilation.",
+    advisory: {
+      decision: "On December 4, 2024, FDA’s advisory committee voted 13–0 against adding each of three DAC forms to the 503A list. It voted separately on the two forms without DAC.",
+      records: [
+        { label: "Five separate votes, pages 6–7", url: "https://www.fda.gov/media/185642/download" },
+        { label: "FDA review of the five forms", url: "https://www.fda.gov/media/183819/download" },
+      ],
+    },
   },
   sermorelin: {
     status: "withdrawn",
@@ -470,7 +486,14 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   ipamorelin: {
     status: "restricted",
-    basis: "FDA lists ipamorelin acetate among withdrawn nominations under section 503A. The same record separately lists it in Category 2 under the section 503B interim policy for outsourcing facilities.",
+    basis: "FDA lists ipamorelin acetate among withdrawn nominations under section 503A and separately in Category 2 under its 503B interim policy for outsourcing facilities. Reviewers recorded two deaths after bowel surgery in the ipamorelin arm. The relationship to the drug was unclear.",
+    advisory: {
+      decision: "On October 29, 2024, FDA’s advisory committee voted 12–0 against adding ipamorelin and its acetate to the 503A list, with one abstention.",
+      records: [
+        { label: "October vote on ipamorelin", url: "https://www.fda.gov/media/185412/download" },
+        { label: "FDA assessment of postoperative events", url: "https://www.fda.gov/media/182088/download" },
+      ],
+    },
   },
 
   // ── Melanocortin analog ──

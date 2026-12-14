@@ -1,3 +1,4 @@
+import { sequenceFor } from "./sequences";
 import { relatedMolecules, neighborReasons } from "./related";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -162,4 +163,25 @@ test("the repair pilot grades experiments without inventing clearance estimates"
     assert.equal(halfLifeTier(h), undefined);
     assert.ok(relatedMolecules(h).every(item => neighborReasons[slug][item.slug]));
   }
+});
+
+test("CJC-1295 structure and schema both identify the DAC form", () => {
+  const sequence = sequenceFor("cjc-1295")!;
+  assert.equal(sequence.residues?.length, 30);
+  assert.equal(sequence.residues?.slice(-2), "RK");
+  assert.ok(sequence.marks?.some(mark => mark.at === 30 && mark.label.includes("DAC")));
+  const schema = JSON.stringify(hormoneLd(getHormone("cjc-1295")!));
+  assert.match(schema, /91971820/);
+  assert.match(schema, /446262-90-4/);
+  assert.doesNotMatch(schema, /56841945|863288-34-0/);
+});
+
+test("the TB-500 assay and mouse wound study identify different test articles", () => {
+  const h = getHormone("tb-500")!;
+  const mouse = h.facts.findIndex(fact => fact.includes("unacetylated LKKTETQ"));
+  assert.ok(h.factSources[mouse]?.some(source => source.url.includes("12581423")));
+  const cells = h.facts.findIndex(fact => fact.includes("Ac-LKKTE "));
+  assert.ok(h.factSources[cells]?.some(source => source.url.includes("38382158")));
+  assert.equal(h.halfLife, undefined);
+  assert.equal(h.halfLifeMin, undefined);
 });

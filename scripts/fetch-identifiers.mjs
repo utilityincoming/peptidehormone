@@ -292,6 +292,8 @@ async function runAudit(outPath) {
 // links to the wrong entity or the wrong species. A wrong sameAs is worse than
 // none, so these are authoritative and REPLACE the auto entry.
 const OVERRIDES = {
+  // The DAC conjugation site is on Lys30. Wikidata Q5012018 also links the 29-mer.
+  "cjc-1295": { wikipedia: "CJC-1295", pubchem: "91971820", cas: "446262-90-4" },
   // scorer grabbed a "GLP-1 receptor agonist" node — this is glucagon itself
   glucagon: { wikidata: "Q170617", wikipedia: "Glucagon", pubchem: "16186314", drugbank: "DB00040", chebi: "5391", chembl: "CHEMBL266481", cas: "9007-92-5" },
   // "MGF" name-matched a magnesium compound + mecasermin (rIGF-1); neither is MGF

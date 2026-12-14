@@ -1,4 +1,4 @@
-// Selected peer-reviewed references per monograph — curated review articles,
+// Selected peer-reviewed references per monograph — primary studies and reviews,
 // not exhaustive per-claim citations. Every entry was sourced live from PubMed
 // (NCBI E-utilities) and vetted for topical relevance; titles, journals, and
 // years are as returned by PubMed. PMIDs resolve at pubmed.ncbi.nlm.nih.gov.
@@ -256,8 +256,10 @@ export const REFERENCES: Record<string, Reference[]> = {
     { pmid: "42794771", title: "BPC 157 in Rodent Ischemia-Reperfusion Injury: A Critical Review of Preclinical Evidence", source: "International journal of molecular sciences", year: "2026" },
   ],
   "tb-500": [
-    { pmid: "41966639", title: "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance", source: "Sports medicine (Auckland, N.Z.)", year: "2026" },
-    { pmid: "41476424", title: "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians", source: "The American journal of sports medicine", year: "2026" },
+    { pmid: "22962027", title: "Synthesis and characterization of the N-terminal acetylated 17-23 fragment of thymosin beta 4 identified in TB-500, a product suspected to possess doping potential", source: "Drug testing and analysis", year: "2012" },
+    { pmid: "12581423", title: "Thymosin beta 4 and a synthetic peptide containing its actin-binding domain promote dermal wound repair in db/db diabetic mice and in aged mice", source: "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society", year: "2003" },
+    { pmid: "38382158", title: "Simultaneous quantification of TB-500 and its metabolites in in-vitro experiments and rats by UHPLC-Q-Exactive orbitrap MS/MS and their screening by wound healing activities in-vitro", source: "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences", year: "2024" },
+    { pmid: "23084823", title: "Doping control analysis of TB-500, a synthetic version of an active region of thymosin β₄, in equine urine and plasma by liquid chromatography-mass spectrometry", source: "Journal of chromatography. A", year: "2012" },
   ],
   leuprolide: [
     { pmid: "1794035", title: "Leuprorelin. A review of its pharmacology and therapeutic use in prostatic disorders", source: "Drugs & aging", year: "1991" },
@@ -291,8 +293,8 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
   "cjc-1295": [
     { pmid: "16352683", title: "Prolonged stimulation of growth hormone (GH) and insulin-like growth factor I secretion by CJC-1295, a long-acting analog of GH-releasing hormone, in healthy adults", source: "The Journal of clinical endocrinology and metabolism", year: "2006" },
-    { pmid: "41966639", title: "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance", source: "Sports medicine (Auckland, N.Z.)", year: "2026" },
-    { pmid: "26771670", title: "Netnography of Female Use of the Synthetic Growth Hormone CJC-1295: Pulses and Potions", source: "Substance use & misuse", year: "2016" },
+    { pmid: "15817669", title: "Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats: identification of CJC-1295 as a long-lasting GRF analog", source: "Endocrinology", year: "2005" },
+    { pmid: "17018654", title: "Pulsatile secretion of growth hormone (GH) persists during continuous stimulation by CJC-1295, a long-acting GH-releasing hormone analog", source: "The Journal of clinical endocrinology and metabolism", year: "2006" },
   ],
   sermorelin: [
     { pmid: "18046908", title: "Sermorelin: a better approach to management of adult-onset growth hormone insufficiency?", source: "Clinical interventions in aging", year: "2006" },
@@ -301,8 +303,8 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
   ipamorelin: [
     { pmid: "9849822", title: "Ipamorelin, the first selective growth hormone secretagogue", source: "European journal of endocrinology", year: "1998" },
-    { pmid: "10373343", title: "Ipamorelin, a new growth-hormone-releasing peptide, induces longitudinal bone growth in rats", source: "Growth hormone & IGF research", year: "1999" },
-    { pmid: "41966639", title: "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance", source: "Sports medicine (Auckland, N.Z.)", year: "2026" },
+    { pmid: "10496658", title: "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers", source: "Pharmaceutical research", year: "1999" },
+    { pmid: "25331030", title: "Prospective, randomized, controlled, proof-of-concept study of the Ghrelin mimetic ipamorelin for the management of postoperative ileus in bowel resection patients", source: "International journal of colorectal disease", year: "2014" },
   ],
   "pt-141": [
     { pmid: "31429064", title: "Bremelanotide: First Approval", source: "Drugs", year: "2019" },

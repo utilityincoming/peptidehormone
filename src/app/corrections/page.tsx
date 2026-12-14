@@ -11,6 +11,21 @@ export const metadata = pageMetadata({
 
 const changes = [
   {
+    path: "/hormones/cjc-1295", title: "CJC-1295 and the extra lysine",
+    change: "The sequence and chemical identifiers described a 29-residue analog beside a half-life for the 30-residue DAC form. The sequence, PubChem record and CAS number now identify the albumin-binding molecule.",
+    source: "FDA comparison of CJC-1295 forms, December 2024", url: "https://www.fda.gov/media/183819/download",
+  },
+  {
+    path: "/insights/the-clock-under-the-list", title: "Which two peptides were tested together",
+    change: "The essay extended a rat experiment to CJC-1295 and ipamorelin. Bowers and colleagues tested a different releasing peptide with GHRH. The revised essay also removes a duration assigned to the no-DAC form without a matching human measurement.",
+    source: "Bowers and colleagues, Endocrinology, 1991", url: "https://pubmed.ncbi.nlm.nih.gov/2004615/",
+  },
+  {
+    path: "/insights/the-active-site-sold-as-the-whole", title: "The mouse wound experiment",
+    change: "The figure credited TB-500 with a result from aged mice. The mice received unacetylated LKKTETQ. The figure now separates that molecule from Ac-LKKTETQ and its shorter breakdown product.",
+    source: "FDA review of fragment pharmacology, July 2026", url: "https://www.fda.gov/media/193349/download",
+  },
+  {
     path: "/pipeline", title: "Cibinetide trial results",
     change: "The pipeline showed no registered readout for cibinetide. The phase 2 sarcoidosis trial has posted results. The pipeline now separates posted results from estimated primary completion and missing registry coverage.",
     source: "ClinicalTrials.gov results for NCT02039687",
