@@ -1,3 +1,4 @@
+import { PassageReturn } from "@/components/PassageReturn";
 import mark from "@/assets/brand.json";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -65,6 +66,8 @@ export function SiteHeader() {
 
 export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
   return (
+    <>
+    <PassageReturn />
     <footer className="site-colophon border-t border-ink/[0.06] bg-surface-deep">
       <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
@@ -108,5 +111,6 @@ export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
         <p className="text-muted">© {process.env.BUILD_YEAR} Peptide Hormone</p>
       </Container>
     </footer>
+    </>
   );
 }

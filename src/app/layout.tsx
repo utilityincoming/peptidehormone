@@ -73,6 +73,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <span hidden dangerouslySetInnerHTML={{ __html: "<!-- 360° · Every claim should lead back to its source. -->" }} />
         <JsonLd data={siteLd()} />
         {children}
         <Analytics />
