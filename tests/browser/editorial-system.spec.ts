@@ -54,6 +54,11 @@ for (const { slug, title, collection } of [
     title: "Calorie Restriction, Semaglutide and Longevity in Old Mice",
     collection: "peptide-half-life-engineering",
   },
+  {
+    slug: "when-the-mix-goes-solid",
+    title: "When a Peptide Mix Goes Solid: Gelling and Degradation",
+    collection: "the-hormone-we-tried-to-block",
+  },
 ]) {
   test(`${slug} has its own canonical and stays linked from ${collection}`, async ({ page, request }) => {
     const path = `/insights/${slug}`;
