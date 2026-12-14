@@ -752,6 +752,8 @@ const BASE: Entry[] = [
     ],
     mw: 4526,
     halfLife: "~13–15 days (310–366 h)",
+    pkNote: "In their single-dose phase 1 study, Briere and colleagues reported geometric mean terminal half-lives of 310–366 hours (about 13–15 days) across the 0.4–12 mg groups. At 0.04 and 0.12 mg, follow-up was too short for reliable estimates.",
+    pkSources: [{ label: "Briere et al., single-dose study, Table S11 (2025)", url: "https://pubmed.ncbi.nlm.nih.gov/41109426/" }],
     halfLifeMin: 20160,
   },
   {
@@ -3675,6 +3677,30 @@ export function halfLifeAnswer(h: Hormone): string {
   return `The estimated half-life of ${label} is ${h.halfLife}.`;
 }
 
+// Answer the identity question and distinguish what the cited records establish.
+const profileAnswers: Partial<Record<string, { q: string; a: string; evidence: string }>> = {
+  eloralintide: {
+    q: "What is eloralintide?",
+    a: "Eloralintide is an investigational 37-amino-acid peptide modeled on amylin. It activates amylin receptors. EloraTZP pairs eloralintide with tirzepatide.",
+    evidence: "The 2025 Lancet paper reports a Lilly-funded phase 2 trial of eloralintide alone versus placebo in 263 adults. The combination results come from a separate trial that Lilly presented at EASD in 2026.",
+  },
+  insulin: {
+    q: "Is insulin a peptide hormone?",
+    a: "Yes. Mature human insulin has 51 amino acids split between two chains, A and B. Pancreatic beta cells release the hormone as blood glucose rises.",
+    evidence: "A 2022 review in Metabolism describes how insulin regulates glucose uptake. For the history of insulin as a diabetes treatment, see the 2021 centenary review in Nature Medicine.",
+  },
+  pyy: {
+    q: "What is peptide YY (PYY)?",
+    a: "Peptide YY is a 36-amino-acid gut hormone that intestinal L-cells release after a meal. The numbers in PYY3–36 tell you which amino acids remain after the first two are removed.",
+    evidence: "The 2024 review of gut hormones and appetite covers PYY’s role in satiety. Measuring fullness after one meal tells you little about weight change over months.",
+  },
+  somatostatin: {
+    q: "What is somatostatin (SST)?",
+    a: "Somatostatin (SST) is a peptide hormone that restrains growth hormone release from the pituitary. It also slows secretion in the digestive tract.",
+    evidence: "The 2025 Endocrine Reviews article describes five somatostatin receptors, SSTR1 through SSTR5. The numbers on those receptors identify subtypes. The numbers on SST-14 and SST-28 give peptide length.",
+  },
+};
+
 /**
  * Search-oriented FAQ for a monograph, composed ENTIRELY from the molecule's own
  * vetted fields (summary, class, mechanism, evidence tier, half-life) — no new
@@ -3688,8 +3714,9 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
   const label = h.abbr ?? h.name;
   const evidence = h.evidence ?? "Established";
   const type = h.type ?? "endogenous";
+  const profile = profileAnswers[h.slug];
   const faq = [
-    {
+    profile ? { q: profile.q, a: profile.a } : {
       q: `What is ${h.name}${h.abbr ? ` (${h.abbr})` : ""}?`,
       a: `${h.summary} Structurally it is ${h.class}.`,
     },
@@ -3699,9 +3726,9 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
     },
     {
       q: `How strong is the evidence for ${label}?`,
-      a: h.slug === "thymosin-alpha-1"
+      a: profile?.evidence ?? (h.slug === "thymosin-alpha-1"
         ? "Thymosin α1 has been studied in human clinical trials. The phase 3 TESTS sepsis trial found no statistically significant difference in 28-day mortality. An older chronic hepatitis B trial reported a virologic response, which measures viral markers."
-        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`,
+        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`),
     },
   ];
   if (h.halfLife || h.pkNote) {

@@ -106,7 +106,8 @@ export default function WhatIsAPeptideHormone() {
                 A leading <Em>signal peptide</Em> routes it into the endoplasmic
                 reticulum and is then clipped off, leaving a <Link href="/glossary#prohormone" className={LINK}>prohormone</Link>.
                 In <a className={LINK} href="https://www.uniprot.org/uniprotkb/P01308/entry#sequence">human preproinsulin</a>,
-                removing the first 24 residues leaves proinsulin.
+                removing the first 24 residues leaves proinsulin. Further processing releases{" "}
+                <Link href="/hormones/insulin" className={LINK}>mature insulin</Link> and C-peptide.
                 Enzymes called convertases cut the prohormone at specific sites to
                 release the mature, active peptide, which is packaged into vesicles
                 and released on demand by exocytosis.
