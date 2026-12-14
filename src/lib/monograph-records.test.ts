@@ -1,5 +1,5 @@
 import { sequenceFor } from "./sequences";
-import { relatedMolecules, neighborReasons } from "./related";
+import { relatedMolecules, neighborReasons, physiologyLinks } from "./related";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getHormone, HORMONES, hormoneFaq } from "./hormones";
@@ -233,4 +233,24 @@ test("molecule-specific answers match the FAQ graph and retain the trial context
   assert.equal(eloralintide.pkSources?.[0].url, "https://pubmed.ncbi.nlm.nih.gov/41109426/");
   assert.match(eloralintide.pkNote!, /0\.04 and 0\.12 mg/);
   assert.match(hormoneFaq(eloralintide)[2].a, /263 adults.*separate trial/);
+});
+
+test("physiology links reach distinct monographs without displacing parent or child cards", () => {
+  for (const [source, targets] of Object.entries(physiologyLinks)) {
+    const h = getHormone(source);
+    assert.ok(h, source);
+    const cards = relatedMolecules(h).map(item => item.slug);
+    assert.ok(cards.length <= 5);
+    assert.equal(new Set(cards).size, cards.length);
+    assert.ok(!cards.includes(source));
+    if (h.parent) assert.equal(cards[0], h.parent);
+    for (const child of HORMONES.filter(item => item.parent === source)) {
+      assert.ok(cards.includes(child.slug), child.slug);
+    }
+    for (const target of Object.keys(targets)) {
+      assert.ok(cards.includes(target), `${source} → ${target}`);
+      assert.notEqual(getHormone(target)?.family, h.family);
+      assert.ok(neighborReasons[source][target]?.trim());
+    }
+  }
 });

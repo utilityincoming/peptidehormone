@@ -93,7 +93,7 @@ export default function Article() {
                 Two hypothalamic signals set that rhythm, and they pull in opposite
                 directions.{" "}
                 <Link href="/hormones/ghrh" className={LINK}>GHRH</Link>{" "}
-                — growth-hormone-releasing hormone — is the accelerator; somatostatin
+                — growth-hormone-releasing hormone — is the accelerator; <Link href="/hormones/somatostatin" className={LINK}>somatostatin</Link>
                 is the brake. A GH pulse is what you get when GHRH rises while
                 somatostatin falls. And there is a second accelerator the body
                 discovered later:{" "}

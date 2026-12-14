@@ -85,7 +85,7 @@ export default function WhatIsAPeptideHormone() {
             <Section title="The short version">
               <P>
                 <Em>A peptide hormone is a chain of amino acids that one cell releases to signal another.</Em>{" "}
-                Oxytocin has nine residues. The main form of human{" "}
+                <Link href="/hormones/oxytocin" className={LINK}>Oxytocin</Link> has nine residues. The main form of human{" "}
                 <a className={LINK} href="https://www.uniprot.org/uniprotkb/P01241/entry#sequence">growth hormone</a>{" "}
                 has 191. Longer chains are often called protein hormones. There is no single length cutoff
                 for the group that includes insulin, glucagon and <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>.

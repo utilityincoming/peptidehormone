@@ -175,14 +175,14 @@ export default function Article() {
                 Three catalog hormones you would never group by function are siblings here:{" "}
                 <Link href="/insights/two-ways-to-ask-for-growth" className={LINK}>growth
                 hormone</Link> (JAK2/STAT5, driving IGF-1 transcription in the liver),{" "}
-                <Link href="/insights/the-hormone-discovered-twice" className={LINK}>leptin</Link>{" "}
+                <Link href="/hormones/leptin" className={LINK}>leptin</Link>{" "}
                 (JAK2/STAT3 in the hypothalamus), and the erythropoietin whose tissue-protective
                 fragment became{" "}
                 <Link href="/insights/epo-without-the-blood" className={LINK}>ARA-290</Link>. The
                 shared receptor class explains the shared feel — slow, transcriptional, built to
                 change what a cell is making rather than to flip it on and off. It even clarifies
                 an exception-to-the-exception:{" "}
-                <Link href="/insights/the-hormone-discovered-twice" className={LINK}>adiponectin</Link>&rsquo;s
+                <Link href="/hormones/adiponectin" className={LINK}>adiponectin</Link>&rsquo;s
                 receptor looks like a GPCR&rsquo;s seven-pass coil but is wired backwards and
                 signals as a membrane enzyme instead (
                 <a href={REF.adipo} target="_blank" rel="noopener noreferrer" className={LINK}>

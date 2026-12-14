@@ -1,6 +1,6 @@
 // Related-molecule selection for monograph cards.
 // Order: the parent hormone, engineered children, siblings that share that
-// parent, then the rest of the family. The first five are what the page shows.
+// parent, reviewed physiological connections, then the rest of the family.
 // Insights stay a separate list (insightsForHormone) so a card is always a molecule.
 
 import { getHormone, hormonesByFamily, HORMONES, type Hormone } from "@/lib/hormones";
@@ -15,12 +15,29 @@ export function relatedMolecules(h: Hormone, limit = 5): Hormone[] {
   if (h.parent) push(getHormone(h.parent));
   for (const child of HORMONES) if (child.parent === h.slug) push(child);
   if (h.parent) for (const sib of HORMONES) if (sib.parent === h.parent) push(sib);
+  for (const slug of Object.keys(physiologyLinks[h.slug] ?? {})) push(getHormone(slug));
   for (const member of hormonesByFamily(h.family)) push(member);
   return out.slice(0, limit);
 }
 
-// Only the paired monographs with reviewed comparisons override the card summary.
+// Cross-family cards need a specific reason to appear ahead of the family list.
+export const physiologyLinks: Record<string, Record<string, string>> = {
+  crh: { acth: "Follow the signal from the pituitary to the adrenal cortex, where ACTH stimulates cortisol synthesis." },
+  acth: { crh: "Trace ACTH release back to the hypothalamic signal that stimulates pituitary corticotrophs." },
+  ghrelin: {
+    pyy: "Compare the rise in ghrelin before a meal with the rise in PYY after it.",
+    leptin: "Ghrelin varies around meals. Leptin reports the size of fat stores over a longer interval.",
+  },
+  pyy: { ghrelin: "Compare the intestinal signal after a meal with the stomach signal that rises before it." },
+  leptin: { pyy: "Compare the signal from fat stores with the shorter signal intestinal cells release after a meal." },
+  insulin: { adiponectin: "See how circulating adiponectin relates to insulin sensitivity." },
+  adiponectin: { insulin: "Follow insulin from pancreatic beta cells to glucose uptake in muscle and fat." },
+  amylin: { calcitonin: "The calcitonin receptor pairs with an accessory protein to form an amylin receptor." },
+  eloralintide: { calcitonin: "The AMY1 receptor in eloralintide assays pairs the calcitonin receptor with RAMP1." },
+  calcitonin: { amylin: "See how an accessory protein changes the calcitonin receptor’s response to amylin." },
+};
 export const neighborReasons: Record<string, Record<string, string>> = {
+  ...physiologyLinks,
   humanin: { "mots-c": "Both appear in human blood samples. One study compared ages, the other measured changes after cycling." },
   "mots-c": { humanin: "Compare the mouse insulin experiments with the rat studies of humanin and its analogs." },
   "aod-9604": {

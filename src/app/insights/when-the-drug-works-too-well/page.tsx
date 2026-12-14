@@ -84,7 +84,7 @@ export default function Article() {
               <Bullets
                 items={[
                   ["Hunger turns up", "Ghrelin, the stomach's hunger signal, rises. Appetite climbs above where it sat before you ever lost the weight - the drive to eat is not just restored, it is amplified."],
-                  ["Fullness turns down", "Leptin, the hormone fat tissue uses to report how much fuel is in the tank, falls with fat mass - and satiety signals like PYY drop with it. Meals stop registering as filling as quickly."],
+                  ["Fullness turns down", <>Leptin, the hormone fat tissue uses to report how much fuel is in the tank, falls with fat mass - and satiety signals like <Link href="/hormones/pyy" className={LINK}>PYY</Link> drop with it. Meals stop registering as filling as quickly.</>],
                   ["The engine idles lower", "Energy expenditure falls by more than the smaller body should require - adaptive thermogenesis. You burn fewer calories at rest than a never-dieted person of the same size."],
                 ]}
               />

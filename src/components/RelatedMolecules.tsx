@@ -9,7 +9,7 @@ export function RelatedMolecules({ items, reasons }: { items: Hormone[]; reasons
     <section className="mt-12">
       <h2 className="font-display text-2xl font-semibold">Commonly researched with</h2>
       <p className="mt-3 text-sm leading-6 text-ink/55">
-        The same family or the same design lineage. These are neighbors in the catalog, not a regimen.
+        These molecules share a family, a design lineage or a physiological connection. Their inclusion here does not imply a regimen.
       </p>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.map((item) => {

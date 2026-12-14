@@ -46,7 +46,7 @@ export function Callout({ label = "Key insight", children }: { label?: string; c
   );
 }
 
-export function Bullets({ items }: { items: [string, string][] }) {
+export function Bullets({ items }: { items: [string, ReactNode][] }) {
   return (
     <ul className="space-y-3">
       {items.map(([head, body]) => (
