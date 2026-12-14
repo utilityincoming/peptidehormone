@@ -173,9 +173,9 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   }],
   "pramlintide": [{
     actions: { AMY: "agonist" },
-    title: "Pramlintide and amylin receptor agonism",
-    url: "https://pubmed.ncbi.nlm.nih.gov/38188526/",
-    finding: "This metabolic study identifies pramlintide as an amylin receptor agonist.",
+    title: "Fletcher et al., amylin receptor pharmacology",
+    url: "https://pubmed.ncbi.nlm.nih.gov/33727283/",
+    finding: "Fletcher and colleagues used pramlintide as an amylin receptor-selective agonist in their comparison of receptor binding and activation.",
   }],
   "eloralintide": [{
     actions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
