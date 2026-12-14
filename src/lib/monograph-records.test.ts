@@ -211,3 +211,26 @@ test("metabolic outcomes retain the relevant species, molecule and linked record
     assert.ok(relatedMolecules(h).every(item => neighborReasons[slug][item.slug]));
   }
 });
+
+test("molecule-specific answers match the FAQ graph and retain the trial context", () => {
+  for (const [slug, detail] of [
+    ["insulin", /51 amino acids/],
+    ["pyy", /PYY3–36/],
+    ["somatostatin", /pituitary/],
+    ["eloralintide", /EloraTZP/],
+  ] as const) {
+    const h = getHormone(slug)!;
+    const faq = hormoneFaq(h);
+    assert.match(faq[0].a, detail);
+    const graph = JSON.stringify(hormoneLd(h));
+    for (const { q, a } of faq) {
+      assert.ok(graph.includes(JSON.stringify(q)));
+      assert.ok(graph.includes(JSON.stringify(a)));
+    }
+  }
+  const eloralintide = getHormone("eloralintide")!;
+  assert.match(eloralintide.pkNote!, /single-dose phase 1.*terminal half-lives of 310–366 hours/);
+  assert.equal(eloralintide.pkSources?.[0].url, "https://pubmed.ncbi.nlm.nih.gov/41109426/");
+  assert.match(eloralintide.pkNote!, /0\.04 and 0\.12 mg/);
+  assert.match(hormoneFaq(eloralintide)[2].a, /263 adults.*separate trial/);
+});

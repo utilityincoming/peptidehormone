@@ -213,12 +213,21 @@ export default function Article() {
 
             <Section title="What a C20 diacid buys: two weeks">
               <P>
-                The 12-week phase 1 study is the one with the numbers. Dosed once a week
-                without escalation, eloralintide reached peak plasma concentration three to
-                five and a half days after injection and had a terminal half-life of 310 to
-                366 hours, which is 13 to 15 days. Exposure rose in proportion to dose, with
+                After a single injection, median time to peak plasma concentration ranged
+                from three to five and a half days. In the 0.4 to 12 mg groups, geometric
+                mean terminal half-lives ranged from 310 to 366 hours, about 13 to 15 days.
+                At the two lowest doses, 0.04 and 0.12 mg, sampling covered less than two
+                half-lives. The investigators judged those estimates unreliable (
+                <a href={REF.discovery} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  Briere et al., Molecular Metabolism 2025, Table S11
+                </a>
+                ).
+              </P>
+              <P>
+                A separate phase 1 trial followed weekly dosing without escalation for
+                12 weeks. At week 12, exposure rose in proportion to dose, with
                 dose-normalised ratios of 1.1 for area under the curve and 1.0 for peak
-                concentration, which is what you want from a drug that will be titrated (
+                concentration (
                 <a href={REF.phase1} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Bhattachar et al., Diabetes Obes Metab 2026
                 </a>
