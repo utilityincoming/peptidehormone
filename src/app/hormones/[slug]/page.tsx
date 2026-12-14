@@ -29,6 +29,7 @@ import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import { hormoneFigure } from "@/components/hormone-figures";
 import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
 import LiveEvidenceBlock from "@/components/LiveEvidence";
+import { QuarterlyTrial } from "@/components/QuarterlyTrials";
 import { SignalPlate } from "@/components/SignalPlate";
 import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
@@ -527,6 +528,7 @@ export default async function HormonePage({
             )}
             <AskResearch source="profile" topic={h.name} question={`Which effects of ${h.name} have been shown in humans, and which come only from receptor or animal studies? Cite the primary studies.`} />
             <LiveEvidenceBlock slug={h.slug} label={h.abbr ?? h.name} />
+            <QuarterlyTrial slug={h.slug} />
 
             {references.length > 0 && (
               <section className="profile-section">
