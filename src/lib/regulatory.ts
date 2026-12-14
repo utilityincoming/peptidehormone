@@ -454,7 +454,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   sermorelin: {
     status: "withdrawn",
-    basis: "Geref was approved for diagnostic testing of pituitary growth hormone reserve in 1990 and for treatment of children with growth failure due to growth hormone deficiency in 1997. The sponsor discontinued marketing in 2008. FDA withdrawal of both approvals took effect June 18, 2009.",
+    basis: "Geref was approved for diagnostic testing of pituitary growth hormone reserve in 1990 and for treatment of children with growth failure due to growth hormone deficiency in 1997. The sponsor discontinued marketing in 2008. FDA withdrawal of both approvals took effect June 18, 2009. On March 4, 2013, FDA published its finding that neither product had been withdrawn from sale for reasons of safety or effectiveness.",
     approvalRecords: [
       { label: "Diagnostic product", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863" },
       { label: "Pediatric treatment product", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020443" },

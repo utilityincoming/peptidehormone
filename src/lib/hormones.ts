@@ -277,6 +277,11 @@ const BASE: Entry[] = [
     mw: 4113.6,
     halfLife: "~7 days (~165 h)",
     halfLifeMin: 9900,
+    pkNote: "The Ozempic label reports about one week in humans. The 46.1 hours in Lau’s discovery paper came from intravenous administration in mini-pigs.",
+    pkSources: [
+      { label: "Ozempic §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98" },
+      { label: "Lau et al., discovery paper, J Med Chem 2015", url: "https://pubmed.ncbi.nlm.nih.gov/26308095/" },
+    ],
   },
   {
     slug: "tirzepatide",
@@ -2427,7 +2432,7 @@ const BASE: Entry[] = [
     type: "analog",
     evidence: "Clinical",
     parent: "ghrh",
-    summary: "An FDA-approved GHRH analog that selectively trims visceral fat.",
+    summary: "A 44-residue GHRH analog approved for excess abdominal fat in adults with HIV-associated lipodystrophy.",
     class: "Stabilized GHRH(1-44) analog",
     source: "Synthetic analog of GHRH",
     receptor: "GHRH receptor (GHRHR), a class B GPCR",
@@ -2436,8 +2441,14 @@ const BASE: Entry[] = [
       "Tesamorelin is a stabilized analog of human GHRH(1-44) that stimulates pituitary GH secretion and raises IGF-1 while retaining the endogenous pulsatile pattern. In randomized trials it selectively reduced visceral adipose tissue, which is the basis of its approval for HIV-associated lipodystrophy.",
     facts: [
       "The FDA first approved Egrifta in 2010 for adults with HIV-associated lipodystrophy.",
-      "Its signature clinical effect is a reduction in visceral, not subcutaneous, fat.",
-      "Because the GH is released through the pituitary, it stays feedback-regulated rather than overriding the axis.",
+      {
+        text: "Falutz and colleagues randomized 412 adults. CT showed a 15.2% fall in visceral fat with tesamorelin and a 5.0% rise with placebo after 26 weeks.",
+        sources: [{ label: "Falutz et al., randomized trial, NEJM 2007", url: "https://pubmed.ncbi.nlm.nih.gov/18057338/" }],
+      },
+      {
+        text: "The 2025 Egrifta WR label excludes weight management. It says Egrifta WR and SV are not substitutable and long-term cardiovascular safety remains unknown.",
+        sources: [{ label: "Egrifta WR §§1–2, 11", url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf" }],
+      },
     ],
     questions: [
       "Why does tesamorelin preferentially reduce visceral fat?",
@@ -2503,9 +2514,12 @@ const BASE: Entry[] = [
     mechanism:
       "Sermorelin corresponds to the first 29 residues of human growth hormone-releasing hormone. It activates GHRH receptors on pituitary cells, stimulating the release of endogenous growth hormone.",
     facts: [
-      "The two Geref approvals covered different uses of the same peptide.",
       {
-        text: "The FDA approved diagnostic Geref in 1990 and the product for children with growth hormone deficiency in 1997.",
+        text: "Prakash and Goa’s 1999 review distinguished the rapid pituitary response from the more limited evidence for growth in prepubertal children.",
+        sources: [{ label: "Pediatric clinical review, BioDrugs 1999", url: "https://pubmed.ncbi.nlm.nih.gov/18031173/" }],
+      },
+      {
+        text: "FDA approved diagnostic Geref on December 28, 1990 and the treatment for children with growth failure due to idiopathic GH deficiency on September 26, 1997.",
         sources: [
           { label: "Diagnostic Geref", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863" },
           { label: "Pediatric Geref", url: "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020443" },
@@ -2526,6 +2540,7 @@ const BASE: Entry[] = [
     mwApprox: true,
     halfLife: "~11-12 min",
     halfLifeMin: 11,
+    pkNote: "The estimate describes circulating sermorelin. It gives no duration for the pituitary GH response or the effect on growth.",
   },
   {
     slug: "ipamorelin",
@@ -3228,7 +3243,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "semaglutide": {
     card: "For diabetes and obesity, a weekly injection built from a short-lived gut hormone.",
     availability: "Approved formulations treat type 2 diabetes or obesity. Research vials have a separate status.",
-    lead: "Two substitutions and a fatty-diacid chain turned a two-minute hormone into the weekly drug every newer obesity peptide is measured against.",
+    lead: "Injected semaglutide has a half-life of about one week in humans, but that figure alone cannot tell you how long appetite suppression lasts.",
   },
   "tirzepatide": {
     card: "One drug, three approved uses including obstructive sleep apnea.",
@@ -3480,7 +3495,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "tesamorelin": {
     card: "In HIV-associated lipodystrophy, excess abdominal fat is the treatment target.",
     availability: "Approved for excess abdominal fat in adults with HIV-associated lipodystrophy.",
-    lead: "The FDA approved tesamorelin to reduce excess abdominal fat in adults with HIV-associated lipodystrophy.",
+    lead: "Tesamorelin reduced visceral fat by 15.2% over 26 weeks in adults with HIV-associated lipodystrophy, while long-term cardiovascular safety remains unsettled.",
   },
   "cjc-1295": {
     card: "A growth hormone research peptide sold under one name in two distinct forms.",
@@ -3490,7 +3505,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "sermorelin": {
     card: "Growth hormone deficiency once had a diagnostic and therapeutic agent in sermorelin.",
     availability: "Formerly approved for testing pituitary function and treating childhood growth hormone deficiency. The branded product was discontinued.",
-    lead: "The FDA first approved Geref as a diagnostic agent in 1990 and approved a pediatric treatment product in 1997.",
+    lead: "Sermorelin triggered pituitary growth hormone release in diagnostic testing, but a single response tells little about a child’s eventual height.",
   },
   "ipamorelin": {
     card: "A growth hormone secretagogue once studied for bowel recovery after surgery.",
