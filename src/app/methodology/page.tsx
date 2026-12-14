@@ -17,8 +17,9 @@ import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
 
 // Publish the same six devices and prohibited-language inventory used by editors.
 const voice = readFileSync("VOICE.md", "utf8");
-const devices = Array.from(voice.matchAll(/^\d+\. (.+)$/gm), match => match[1]);
+const devices = Array.from(voice.split("## Six devices")[1].split("##")[0].matchAll(/^\d+\. (.+)$/gm), match => match[1]);
 const prohibited = voice.split("## Prohibited language")[1].trim().split(" Use “free”")[0];
+if (devices.length !== 6 || !prohibited) throw new Error("Check the public style note against VOICE.md");
 const MOLECULES = HORMONES.length;
 const FAMILY_COUNT = FAMILIES.length;
 const REFERENCE_COUNT = Object.values(REFERENCES).reduce((n, list) => n + list.length, 0);

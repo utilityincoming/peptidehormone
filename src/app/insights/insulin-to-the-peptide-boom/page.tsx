@@ -56,10 +56,10 @@ export default function Article() {
                 Thompson who was dying of type 1 diabetes. His blood sugar fell. He
                 lived. On wards full of children in diabetic comas, doctors went
                 bed to bed with the new extract; the story goes that some were waking
-                before the team had finished the round.
+                before the doctors had finished the round.
               </P>
               <P>
-                In January 1922 the Toronto group used a purified pancreatic extract to treat Leonard Thompson. The clinical change was measurable. His blood glucose fell after the team gave him <Link href="/hormones/insulin" className={LINK}>insulin</Link>.
+                In January 1922 the Toronto group used a purified pancreatic extract to treat Leonard Thompson. The clinical change was measurable. His blood glucose fell after the group gave him <Link href="/hormones/insulin" className={LINK}>insulin</Link>.
               </P>
               <Callout label="The template">
                 Almost everything that followed — fertility medicine, the diabetes

@@ -24,3 +24,16 @@ test("the style note leads to dated corrections with open records", async ({ pag
   await expect(page.locator("main time[datetime]")).toBeVisible();
   await expect(page.locator("main section a[href^=https]").first()).toBeVisible();
 });
+
+test("inline links and emphasis preserve spaces and scientific notation", async ({ page }) => {
+  await page.goto("/insights/the-lizard-that-ate-twice-a-year");
+  const article = page.locator("article");
+  await expect(article).toContainText("liraglutide (Victoza, 2010)");
+  await expect(article).toContainText("on (tirzepatide)");
+  await page.goto("/insights/two-ways-to-bottle-a-gland");
+  await expect(article).toContainText("preparation — thymosin fraction 5");
+  await page.goto("/insights/read-by-the-brain");
+  await expect(article).toContainText("maintenance dosing (Lilly");
+  await page.goto("/insights/written-for-the-brain");
+  await expect(article).toContainText("ACTH(4-10)");
+});
