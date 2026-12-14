@@ -76,7 +76,7 @@ Run all four checks above, verify a preview using Stripe test credentials, and c
 
 ### IndexNow
 
-Successful production deployments compare the current production build on the runner to the last successful Ping IndexNow revision on main. The cache stores only SHA-256 hashes keyed by sitemap URL. A cache miss rebuilds the previous revision, including on the first deployment. Failed submissions do not advance the baseline. Bump the cache key version on both steps when changing the fingerprint algorithm.
+Successful production deployments compare the current production build on the runner to the last successful Ping IndexNow revision on main. Each successful incremental run saves an artifact of SHA-256 hashes keyed by sitemap URL. The next run retrieves it by run ID. Missing or expired artifacts, including after a manual full submission, trigger a rebuild of that exact revision. Failed submissions do not advance the baseline. Bump `SNAPSHOT_NAME` when changing the fingerprint algorithm.
 
 The script checks the live key and sitemap, skips unchanged pages and sends only added or changed URLs still in the sitemap. It ignores framework scripts, style changes, nonces and shared site chrome outside main. A sitemap mismatch stops the run. For recovery or a deliberate full submission use Actions → Ping IndexNow → Run workflow on main → full. Locally, use `node scripts/indexnow-snapshot.mjs http://127.0.0.1:3100 before.json` against each production build (change the output name on the second run). Pass `--full --dry-run` to preview the entire sitemap.
 
