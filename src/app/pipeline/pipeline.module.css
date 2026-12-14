@@ -184,3 +184,63 @@
     font-size: 0.75rem;
   }
 }
+
+.landscape { scroll-margin-top: 5.5rem; }
+.landscape a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.landscape a:hover { text-decoration-thickness: 2px; }
+.landscape a[download], .landscape a[href^="#"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+.cover {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #14372e;
+  color: #f5f6f0;
+  border-radius: var(--card-radius);
+}
+.cover h2 { color: inherit; max-width: 26ch; }
+.cover > p:first-child, .stats dd { color: #d9f99d; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid #ffffff45;
+  padding-top: 1.25rem;
+}
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: end; gap: .5rem; }
+.stats dt { font-size: .9rem; }
+.stats dd { font: 600 clamp(2rem, 4vw, 3rem)/1 var(--font-space-grotesk), sans-serif; }
+.chart {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--card-rule);
+  border-radius: var(--card-radius);
+}
+.bar, .bar dd { display: grid; align-items: center; gap: .75rem; }
+.bar { grid-template-columns: 42% 1fr; font-size: .875rem; }
+.bar dd { grid-template-columns: 1fr 2ch; font-variant-numeric: tabular-nums; text-align: right; }
+.bar span, .bar i { display: block; height: .65rem; border-radius: .15rem; background: var(--panel); }
+.bar i { background: var(--accent-teal); }
+.chart:nth-child(2) .bar i { background: var(--accent-blue); }
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-block: 2.5rem;
+}
+.landscape h3 { color: var(--ink); font-size: 1.15rem; font-weight: 600; }
+.notes p { margin-top: .85rem; line-height: 1.75; color: var(--text-secondary); }
+@media (max-width: 48rem) {
+  .notes, .stats { grid-template-columns: 1fr; }
+  .stats > div { flex-direction: row-reverse; justify-content: end; align-items: center; }
+  .stats dd { min-width: 2.2ch; }
+}
