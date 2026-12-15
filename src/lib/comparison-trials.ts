@@ -18,6 +18,76 @@ type TrialEvidence = {
 };
 
 const evidence: Partial<Record<string, TrialEvidence>> = {
+  "cagrilintide-vs-liraglutide": {
+    intro: "Cagrilintide activates amylin and calcitonin receptors. Liraglutide activates GLP-1 receptors. A phase 2 trial compared the two directly in adults without diabetes.",
+    heading: "Weight change at 26 weeks",
+    trials: [{
+      name: "Cagrilintide dose-finding trial",
+      sourceType: "ScholarlyArticle",
+      publication: "Lau et al., The Lancet, 2021",
+      url: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
+      registration: { id: "NCT03856047", url: "https://clinicaltrials.gov/study/NCT03856047" },
+      design: "Investigators randomized 706 adults with overweight or obesity to five weekly cagrilintide doses, daily liraglutide or placebo. Participants knew which drug regimen they were assigned to. They did not know whether their injections contained active drug or placebo.",
+      outcome: "Assuming participants stayed on treatment, estimated mean weight loss was 10.8% with cagrilintide 4.5 mg and 9.0% with liraglutide 3 mg. The difference was 1.8 percentage points.",
+    }],
+    context: "The comparison depends on the dose. Across the five cagrilintide groups, mean weight loss ranged from 6.0% to 10.8%. Only the highest dose supplied the 10.8% figure.",
+  },
+  "insulin-vs-semaglutide": {
+    intro: "SUSTAIN 4 compared weekly semaglutide with daily insulin glargine, a long-acting basal insulin. Participants had type 2 diabetes and had never used insulin.",
+    heading: "A1C fell from a mean of 8.17%",
+    trials: [{
+      name: "SUSTAIN 4",
+      sourceType: "ScholarlyArticle",
+      publication: "Aroda et al., The Lancet Diabetes & Endocrinology, 2017",
+      url: "https://pubmed.ncbi.nlm.nih.gov/28344112/",
+      registration: { id: "NCT02128932", url: "https://clinicaltrials.gov/study/NCT02128932" },
+      design: "Investigators randomly assigned 1,089 adults to two semaglutide doses or insulin glargine. Participants continued metformin, with or without a sulfonylurea.",
+      outcome: "At week 30, mean A1C fell by 1.21 percentage points with semaglutide 0.5 mg, 1.64 points with semaglutide 1 mg and 0.83 points with insulin glargine.",
+    }],
+    context: "Glargine supplies background insulin between meals. This trial did not test replacing mealtime insulin or withdrawing insulin from people already taking it.",
+  },
+  "insulin-vs-tirzepatide": {
+    intro: "SURPASS-4 compared tirzepatide with insulin glargine in adults with type 2 diabetes and elevated cardiovascular risk. The primary comparison measured blood sugar control over a year.",
+    heading: "A1C at 52 weeks in SURPASS-4",
+    trials: [{
+      name: "SURPASS-4",
+      sourceType: "ScholarlyArticle",
+      publication: "Del Prato et al., The Lancet, 2021",
+      url: "https://pubmed.ncbi.nlm.nih.gov/34672967/",
+      registration: { id: "NCT03730662", url: "https://clinicaltrials.gov/study/NCT03730662" },
+      design: "Investigators randomized 2,002 adults taking oral diabetes medication to weekly tirzepatide or daily insulin glargine. The primary analysis compared the two higher tirzepatide doses with glargine.",
+      outcome: "Mean A1C fell by 2.43 percentage points with tirzepatide 10 mg, 2.58 points with 15 mg and 1.44 points with insulin glargine. Gastrointestinal symptoms, including nausea and diarrhea, were more frequent with tirzepatide.",
+    }],
+    context: "Cardiovascular risk helped determine who entered the trial. The A1C differences alone do not establish a reduction in heart attacks or strokes.",
+  },
+  "octreotide-vs-pasireotide": {
+    intro: "In adults with acromegaly, more participants reached both hormone targets with long-acting pasireotide than with long-acting octreotide. High blood sugar was also more frequent with pasireotide.",
+    heading: "Two hormone targets and a glucose tradeoff",
+    trials: [{
+      name: "Long-acting pasireotide versus octreotide",
+      sourceType: "ScholarlyArticle",
+      publication: "Colao et al., Journal of Clinical Endocrinology & Metabolism, 2014",
+      url: "https://pubmed.ncbi.nlm.nih.gov/24423324/",
+      registration: { id: "NCT00600886", url: "https://clinicaltrials.gov/study/NCT00600886" },
+      design: "The double-blind trial randomized 358 people who had received no prior drug treatment for acromegaly. At month 12, biochemical control required both growth hormone below 2.5 μg/L and IGF-1 in the normal range.",
+      outcome: "Both targets were met by 31.3% of participants on pasireotide and 19.2% on octreotide. Investigators recorded hyperglycemia-related adverse events in 57.3% and 21.7%, respectively.",
+    }],
+    context: "The two hormone measurements define the trial’s endpoint. They leave open how much each person’s symptoms improved.",
+  },
+  "semaglutide-vs-survodutide": {
+    intro: "Both drugs activate GLP-1 receptors. Survodutide also activates glucagon receptors. A 16-week trial measured how blood sugar and weight changed in adults with type 2 diabetes.",
+    heading: "Semaglutide served as an open-label comparator",
+    trials: [{
+      name: "Survodutide phase 2 dose-response trial",
+      sourceType: "ScholarlyArticle",
+      publication: "Blüher et al., Diabetologia, 2024",
+      url: "https://pubmed.ncbi.nlm.nih.gov/38095657/",
+      registration: { id: "NCT04153929", url: "https://clinicaltrials.gov/study/NCT04153929" },
+      design: "Investigators randomized 413 adults taking metformin to six survodutide regimens, placebo or weekly semaglutide up to 1 mg. The semaglutide arm was open-label. Change in A1C was the primary endpoint.",
+      outcome: "At week 16, mean A1C fell by 1.46 percentage points with weekly survodutide up to 0.9 mg and 1.47 points with semaglutide. For weight, a secondary endpoint, the largest mean reduction was 8.7% in a different survodutide group (up to 1.8 mg twice weekly). Mean weight loss with semaglutide was 5.3%.",
+    }],
+    context: "The similar A1C estimates for those two groups do not establish equivalence. The study followed participants for 16 weeks and did not test semaglutide 2.4 mg for obesity.",
+  },
   "retatrutide-vs-semaglutide": {
     intro: "In adults with type 2 diabetes, Lilly reported larger reductions in A1C and body weight with retatrutide than with semaglutide 2 mg. The trial leaves the comparison in people without diabetes open.",
     heading: "A1C was the primary endpoint at 80 weeks",

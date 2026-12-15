@@ -36,6 +36,21 @@ for (const [slug, reports, context, registration] of [
     ["LEAD-6", "19515413", /twice-daily immediate-release.*1\.12 percentage points with liraglutide and 0\.79 with exenatide/],
     ["DURATION-6", "23141817", /weekly extended-release.*1\.48 percentage points with liraglutide and 1\.28 with exenatide/],
   ], "did not establish noninferiority"],
+  ["cagrilintide-vs-liraglutide", [
+    ["Cagrilintide dose-finding trial", "34798060", /706 adults.*10\.8% with cagrilintide 4\.5 mg and 9\.0% with liraglutide 3 mg/],
+  ], "Assuming participants stayed on treatment", "NCT03856047"],
+  ["insulin-vs-semaglutide", [
+    ["SUSTAIN 4", "28344112", /1,089 adults.*week 30.*1\.21 percentage points.*1\.64 points.*0\.83 points with insulin glargine/],
+  ], "mealtime insulin", "NCT02128932"],
+  ["insulin-vs-tirzepatide", [
+    ["SURPASS-4", "34672967", /2,002 adults.*2\.43 percentage points.*2\.58 points.*1\.44 points with insulin glargine/],
+  ], "heart attacks or strokes", "NCT03730662"],
+  ["octreotide-vs-pasireotide", [
+    ["Long-acting pasireotide versus octreotide", "24423324", /358 people.*31\.3%.*19\.2%.*57\.3%.*21\.7%/],
+  ], "biochemical control", "NCT00600886"],
+  ["semaglutide-vs-survodutide", [
+    ["Survodutide phase 2 dose-response trial", "38095657", /413 adults.*open-label.*1\.46 percentage points.*1\.47 points.*8\.7%.*different survodutide group.*5\.3%/],
+  ], "do not establish equivalence", "NCT04153929"],
   ["retatrutide-vs-semaglutide", [
     ["TRANSCEND-T2D-2", "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-delivered-greater-a1c-reduction-and-more",
       /type 2 diabetes.*2\.2 percentage points.*1\.8 points.*secondary endpoint.*19\.5%.*20\.9%.*9\.4% with semaglutide 2 mg/],
