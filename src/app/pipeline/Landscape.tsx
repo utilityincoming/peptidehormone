@@ -1,3 +1,5 @@
+import { Citation } from "./Citation";
+import { Dictionary } from "./Dictionary";
 import { QuarterlyProfiles } from "@/components/QuarterlyTrials";
 import { Container } from "@/components/site";
 import data from "./q4-2026.json";
@@ -30,7 +32,13 @@ function Figure({ kind, title, note }: {
         ))}
       </dl>
       <p className="mb-2 text-sm leading-6 text-secondary">{note}</p>
-      <a className="mt-auto" href={`${base}/${kind}.svg`} download>Download {kind === "phases" ? "phase" : "location"} figure (SVG)</a>
+      <div className="mt-auto flex flex-wrap gap-x-5">
+        {["svg", "png"].map(format => (
+          <a key={format} href={`${base}/${kind}.${format}`} download>
+            Download {kind === "phases" ? "phase" : "location"} figure ({format.toUpperCase()})
+          </a>
+        ))}
+      </div>
     </figure>
   );
 }
@@ -105,15 +113,15 @@ export function Landscape() {
             <a href={base + "/terms.csv"} download>Download matching terms (CSV)</a>
             <a href="#phase-ladder">Back to trials by phase ↑</a>
           </div>
+          <Dictionary />
         </div>
         <section aria-labelledby="cite-q4-2026" className="mt-5 border-t border-ink/15 pt-6">
           <h3 id="cite-q4-2026">Cite this report</h3>
-          <p className="mt-2 text-sm leading-6 text-secondary">
-            Peptide Hormone. <cite>Q4 2026 Peptide Development Landscape</cite>. Published{" "}
-            <time dateTime="2026-12-14">December 14, 2026</time>.{" "}
-            <a className="[overflow-wrap:anywhere]" href={permalink}>{permalink}</a>
-          </p>
-          <a href={base + "/peptide-landscape-2026-q4.bib"} download>Download citation (BibTeX)</a>
+          <Citation permalink={permalink} />
+          <div className="flex flex-wrap gap-x-6">
+            <a href={base + "/peptide-landscape-2026-q4.bib"} download>Download citation (BibTeX)</a>
+            <a href={base + "/peptide-landscape-2026-q4.ris"} download>Download citation (RIS)</a>
+          </div>
         </section>
       </section>
     </Container>
