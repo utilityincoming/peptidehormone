@@ -296,6 +296,12 @@ export default function Article() {
                 are evidence that the amylin axis, played alone, keeps delivering past the
                 26-week mark, which until 2025 was an open question. <Grade g="clinical" />
               </P>
+              <P>
+                The phase 2 trial excluded people with diabetes. The{" "}
+                <Link href="/pipeline#q4-2026" className={LINK}>October 28 registration in the Q4 2026 landscape</Link>{" "}
+                puts type 2 diabetes and elevated cardiovascular risk at the center of a
+                phase 3 eloralintide study. That study was still recruiting on December 14.
+              </P>
             </Section>
 
             <Section title="EloraTZP tested two separate injections">
