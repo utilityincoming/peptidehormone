@@ -355,6 +355,12 @@ const BASE: Entry[] = [
           { label: "Marso et al., LEADER", url: "https://pubmed.ncbi.nlm.nih.gov/27295427/" },
         ],
       },
+      {
+        text: "Novo Nordisk’s SCALE Kids trial enrolled 82 children with obesity. Among the 75 with week 56 measurements, mean BMI fell 6.7% with liraglutide (52 children) and rose 2.1% with placebo (23 children).",
+        sources: [
+          { label: "SCALE Kids registry results, November 2026", url: "https://clinicaltrials.gov/study/NCT04775082?tab=results" },
+        ],
+      },
       "Approved for type 2 diabetes and weight management.",
     ],
     narrative: [
@@ -459,9 +465,10 @@ const BASE: Entry[] = [
         ],
       },
       {
-        text: "TRIUMPH-2 studied adults with obesity and type 2 diabetes. A separate phase 3 trial studied knee osteoarthritis pain in people with obesity.",
+        text: "TRIUMPH-2 studied adults with obesity and type 2 diabetes. In Lilly’s separate trial of 445 adults with overweight or obesity and knee osteoarthritis, participants rated pain on a 0–10 scale. At week 68, the modeled mean reduction was 4.48 points with 9 mg, 4.41 with 12 mg and 2.43 with placebo.",
         sources: [
           { label: "TRIUMPH-2", url: "https://pubmed.ncbi.nlm.nih.gov/42810372/" },
+          { label: "Knee pain registry results, December 2026", url: "https://clinicaltrials.gov/study/NCT05931367?tab=results" },
           { label: "Knee osteoarthritis trial", url: "https://pubmed.ncbi.nlm.nih.gov/43001755/" },
         ],
       },
@@ -1837,6 +1844,12 @@ const BASE: Entry[] = [
         text: "Japp and colleagues found that intravenous [Pyr1]apelin-13 increased cardiac index and lowered mean arterial pressure. In a separate experiment, intracoronary apelin-36 increased the maximum rate of rise of left ventricular pressure.",
         sources: [
           { label: "Japp et al.", url: "https://pubmed.ncbi.nlm.nih.gov/20385929/" },
+        ],
+      },
+      {
+        text: "Monnerat and colleagues induced water retention in 15 healthy adults. In their randomized crossover trial, neither dose of intravenous [Pyr¹]apelin-13 produced a clinically meaningful difference in four-hour urine output versus placebo.",
+        sources: [
+          { label: "Monnerat et al., Nature Communications, 2026", url: "https://pubmed.ncbi.nlm.nih.gov/43035494/" },
         ],
       },
     ],
