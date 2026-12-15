@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("generated pairs identify their source and link to relevant editorials", async ({ page }) => {
   await page.goto("/compare/retatrutide-vs-tirzepatide");
-  await expect(page.getByText("Auto-generated comparison", {exact:true})).toBeVisible();
+  await expect(page.getByText("Comparison with trial evidence", {exact:true})).toBeVisible();
   const editorial = page.getByRole("link", { name: /Related editorial · Semaglutide vs Tirzepatide/i });
   await expect(editorial).toHaveAttribute("href", "/compare/semaglutide-vs-tirzepatide");
   await editorial.click();

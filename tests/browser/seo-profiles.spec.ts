@@ -36,6 +36,11 @@ for (const [slug, reports, context, registration] of [
     ["LEAD-6", "19515413", /twice-daily immediate-release.*1\.12 percentage points with liraglutide and 0\.79 with exenatide/],
     ["DURATION-6", "23141817", /weekly extended-release.*1\.48 percentage points with liraglutide and 1\.28 with exenatide/],
   ], "did not establish noninferiority"],
+  ["retatrutide-vs-tirzepatide", [
+    ["TRIUMPH-5", "https://clinicaltrials.gov/study/NCT06662383", /percentage change in body weight.*week 80.*no results posted/],
+    ["TRIUMPH-1", "42814954", /2,339 adults.*week 80.*25\.0%.*3\.9% with placebo/],
+    ["SURMOUNT-1", "35658024", /2,539 adults.*week 72.*20\.9%.*3\.1% with placebo/],
+  ], "eight extra weeks", "NCT05929066"],
   ["cagrilintide-vs-eloralintide", [
     ["Cagrilintide at 26 weeks", "34798060", /706 adults.*6\.0% to 10\.8%.*3\.0% with placebo/],
     ["Eloralintide at 48 weeks", "41207310", /263 adults.*20% in the 9 mg group.*0\.4% with placebo/],

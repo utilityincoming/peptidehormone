@@ -18,6 +18,39 @@ type TrialEvidence = {
 };
 
 const evidence: Partial<Record<string, TrialEvidence>> = {
+  "retatrutide-vs-tirzepatide": {
+    intro: "Retatrutide adds glucagon receptor activity to the GIP and GLP-1 targets it shares with tirzepatide. Which drug produces greater weight loss? The direct comparison, TRIUMPH-5, has no posted results.",
+    heading: "One head-to-head trial and two placebo comparisons",
+    trials: [
+      {
+        name: "TRIUMPH-5",
+        sourceType: "WebPage",
+        publication: "ClinicalTrials.gov · NCT06662383",
+        url: "https://clinicaltrials.gov/study/NCT06662383",
+        design: "Lilly’s randomized, double-blind phase 3 trial compares retatrutide with tirzepatide in adults with obesity. The primary endpoint is percentage change in body weight from baseline to week 80.",
+        outcome: "On December 15, 2026, the registry listed the trial as active, with recruitment closed and no results posted.",
+      },
+      {
+        name: "TRIUMPH-1",
+        sourceType: "ScholarlyArticle",
+        publication: "Jastreboff et al., NEJM, 2026",
+        url: "https://pubmed.ncbi.nlm.nih.gov/42814954/",
+        registration: { id: "NCT05929066", url: "https://clinicaltrials.gov/study/NCT05929066" },
+        design: "Investigators randomly assigned 2,339 adults with obesity and without diabetes to one of three retatrutide doses or placebo.",
+        outcome: "At week 80, mean weight loss was 25.0% with retatrutide 12 mg and 3.9% with placebo.",
+      },
+      {
+        name: "SURMOUNT-1",
+        sourceType: "ScholarlyArticle",
+        publication: "Jastreboff et al., NEJM, 2022",
+        url: "https://pubmed.ncbi.nlm.nih.gov/35658024/",
+        registration: { id: "NCT04184622", url: "https://clinicaltrials.gov/study/NCT04184622" },
+        design: "Investigators randomly assigned 2,539 adults without diabetes to one of three tirzepatide doses or placebo. Eligibility included obesity or overweight with a weight-related complication.",
+        outcome: "At week 72, mean weight loss was 20.9% with tirzepatide 15 mg and 3.1% with placebo.",
+      },
+    ],
+    context: "Both published estimates include participants who stopped treatment. Each trial randomized participants within its own population. Subtracting 20.9% from 25.0% mixes differences in eligibility and eight extra weeks of follow-up with any difference between the drugs.",
+  },
   "cagrilintide-vs-eloralintide": {
     intro: "Both peptides activate amylin receptors. The cagrilintide trial measured weight change at 26 weeks. The eloralintide trial ran for 48 weeks. Neither tested the drugs head to head.",
     heading: "Weight change in separate phase 2 trials",
