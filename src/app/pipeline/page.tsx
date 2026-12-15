@@ -1,6 +1,7 @@
 import { Landscape } from "./Landscape";
 import { JsonLd } from "@/components/JsonLd";
-import { standalonePageLd } from "@/lib/jsonld";
+import { pipelineLd } from "@/lib/jsonld";
+import landscape from "./q4-2026.json";
 import { Ladder } from "./Ladder";
 import { getFamily } from "@/lib/families";
 import { pipelinePosition, readoutReason } from "@/lib/pipeline";
@@ -42,7 +43,7 @@ function row(h: Hormone) {
 export default function Pipeline() {
   return (
     <>
-      <JsonLd data={standalonePageLd("/pipeline", "Clinical pipeline")} />
+      <JsonLd data={pipelineLd(landscape.total)} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <Container className="page-intro">

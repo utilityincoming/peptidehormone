@@ -62,3 +62,28 @@ test("the landscape and five monographs link to each other and the registry", as
     await expect(note.getByRole("link", { name: /trial landscape/ })).toHaveAttribute("href", "/pipeline#q4-2026");
   }
 });
+
+test("the Q4 dataset describes the published snapshot and its CSV downloads", async ({ page }) => {
+  await page.goto("/pipeline");
+  const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+    scripts.flatMap(script => JSON.parse(script.textContent!)["@graph"] ?? []));
+  const datasets = graph.filter(node => node["@type"] === "Dataset");
+  expect(datasets).toHaveLength(1);
+  const [dataset] = datasets;
+  const url = "https://peptidehormone.com/pipeline";
+  const edition = page.locator("#q4-2026");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+  expect(graph.find(node => node["@id"] === url).hasPart).toEqual({ "@id": dataset["@id"] });
+  expect(dataset["@id"]).toBe(url + "#q4-2026");
+  expect(dataset.url).toBe(dataset["@id"]);
+  expect(dataset.name).toBe((await edition.locator("h2").innerText()).trim());
+  expect(dataset.datePublished).toBe(await edition.locator("time").getAttribute("datetime"));
+  expect(dataset.temporalCoverage).toBe("2026-10-01/2026-12-14");
+  expect(dataset.description).toContain("60 distinct interventional trials");
+  const files = await edition.locator('a[download][href$=".csv"]').evaluateAll(links =>
+    links.map(link => new URL(link.getAttribute("href")!, "https://peptidehormone.com").href));
+  expect(files).toHaveLength(2);
+  expect(dataset.distribution).toEqual(files.map(contentUrl => expect.objectContaining({
+    "@type": "DataDownload", contentUrl, encodingFormat: "text/csv",
+  })));
+});
