@@ -12,14 +12,24 @@ export function reviewEvidence(previous: Snapshot, next: Snapshot, slugs: string
   for (const slug of catalog) {
     const row = next[slug];
     if (!row?.terms.length) throw new Error(`Missing evidence for ${slug}`);
-    const { trials, papers } = row;
-    for (const count of [trials.total, trials.recruiting, trials.phase1, trials.phase2,
+    const { trials, papers, registry } = row;
+    for (const count of [registry.all, registry.observational, registry.expandedAccess,
+      trials.total, trials.recruiting, trials.phase1, trials.phase2,
       trials.phase3, trials.phase4, papers.total, papers.recent, papers.recentSince]) {
       if (!Number.isSafeInteger(count) || count < 0) throw new Error(`Invalid count for ${slug}`);
     }
     // A combined phase may appear in more than one bin.
-    if (Math.max(trials.recruiting, trials.phase1, trials.phase2, trials.phase3, trials.phase4) > trials.total ||
+    if (trials.total + registry.observational + registry.expandedAccess !== registry.all ||
+        Math.max(trials.recruiting, trials.phase1, trials.phase2, trials.phase3, trials.phase4) > trials.total ||
         papers.recent > papers.total) throw new Error(`Inconsistent counts for ${slug}`);
+
+    for (const [url, type] of [[row.urls.trials, "int"], [row.urls.observational, "obs"], [row.urls.expandedAccess, "exp"]]) {
+      const query = new URL(url).searchParams;
+      if (!query.get("intr") || query.get("aggFilters") !== `studyType:${type}` ||
+          query.get("intr") !== new URL(row.urls.trials).searchParams.get("intr")) {
+        throw new Error(`Incorrect registry filter for ${slug}`);
+      }
+    }
 
     const old = previous[slug];
     const changes: string[] = [];

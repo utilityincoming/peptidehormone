@@ -241,3 +241,23 @@ test("primer and glossary distinguish precursor stages", async ({ page }) => {
     await expect(page.locator("#" + term)).toBeVisible();
   }
 });
+
+test("monograph and pipeline separate registry study types", async ({ page }) => {
+  const { trials, registry, urls } = LIVE_EVIDENCE.insulin;
+  await page.goto("/hormones/insulin");
+  const section = page.getByRole("heading", { name: "In the literature", exact: true }).locator("..").locator("..");
+  for (const [label, count, url] of [
+    ["Interventional trials", trials.total, urls.trials],
+    ["Observational studies", registry.observational, urls.observational],
+    ["Expanded access", registry.expandedAccess, urls.expandedAccess],
+  ] as const) {
+    const link = section.getByRole("link").filter({ hasText: label });
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link).toContainText(count.toLocaleString("en-US"));
+  }
+
+  await page.goto("/pipeline");
+  await expect(page.locator('[data-molecule="insulin"]')).toContainText(`registry matches: ${trials.total} ·`);
+  await expect(page.locator('[data-molecule="apelin"] a', { hasText: "Registry search" }))
+    .toHaveAttribute("href", LIVE_EVIDENCE.apelin.urls.trials);
+});

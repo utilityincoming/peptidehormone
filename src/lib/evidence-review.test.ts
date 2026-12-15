@@ -29,3 +29,12 @@ test("published counts are consistent and exclude the ambiguous ELA abbreviation
   assert.deepEqual(reviewEvidence(LIVE_EVIDENCE, LIVE_EVIDENCE, Object.keys(LIVE_EVIDENCE)), []);
   assert.ok(!LIVE_EVIDENCE.elabela.terms.includes("ELA"));
 });
+
+test("registry counts must reconcile and links must use the correct study type and molecule", () => {
+  const registry = { ...sample.registry, all: sample.registry.all + 1 };
+  assert.throws(() => reviewEvidence(snapshot, { insulin: { ...sample, registry } }, ["insulin"]), /Inconsistent/);
+  for (const trials of [sample.urls.observational, LIVE_EVIDENCE.apelin.urls.trials]) {
+    const urls = { ...sample.urls, trials };
+    assert.throws(() => reviewEvidence(snapshot, { insulin: { ...sample, urls } }, ["insulin"]), /filter/);
+  }
+});
