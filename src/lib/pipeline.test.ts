@@ -21,3 +21,11 @@ test("search counts alone cannot establish a trial phase", () => {
   assert.equal(pipelinePosition("humanin").stage, 0);
   assert.equal(pipelinePosition("amycretin", 3).stage, 3);
 });
+
+test("a missing snapshot remains distinct from a measured zero", () => {
+  const missing = pipelinePosition("untracked-test-molecule");
+  assert.equal(missing.group, 2);
+  assert.equal(missing.matches, "unavailable");
+  assert.match(missing.note, /unavailable/);
+  assert.equal(pipelinePosition("elabela").group, 1);
+});
