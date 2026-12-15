@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Is EloraTZP the same as CagriSema or amycretin?",
-    a: "No. CagriSema is Novo's two-pen stack of cagrilintide (a dual amylin/calcitonin agonist) plus semaglutide. Amycretin is Novo's unimolecular GLP-1-plus-amylin peptide. EloraTZP is Lilly's two-molecule stack of a selective amylin agonist plus tirzepatide (GIP/GLP-1), intended as one co-formulated injection. Three answers to the same question — two satiety families — with different chemistry, different incretin half, and no head-to-head.",
+    a: "No. CagriSema is Novo's combination of cagrilintide (a dual amylin/calcitonin agonist) plus semaglutide. Amycretin is Novo's unimolecular GLP-1-plus-amylin peptide. EloraTZP is Lilly's two-molecule stack of a selective amylin agonist plus tirzepatide (GIP/GLP-1), intended as one co-formulated injection. Three answers to the same question — two satiety families — with different chemistry, different incretin half, and no head-to-head.",
   },
   {
     q: "Why did so many people discontinue EloraTZP?",
@@ -83,19 +83,16 @@ export default function Article() {
                 : a selective amylin receptor agonist stacked on a dual GIP and GLP-1
                 receptor agonist. In the phase 2b study the two drugs were separate
                 once-weekly injections. The product Lilly says it will take into phase 3
-                is a co-formulation — one syringe, two molecules, each keeping its own
-                pharmacokinetics.
+                combines both peptides in one formulation.
               </P>
               <P>
                 That design is the point.{" "}
                 <Link href="/insights/the-molecule-that-is-both-halves" className={LINK}>
                   Amycretin
                 </Link>{" "}
-                welds GLP-1 and amylin into one chain and fixes the ratio. CagriSema is
-                two pens of cagrilintide plus semaglutide. EloraTZP is the third answer:
-                two satiety families, independently engineered, mixed rather than fused.
-                A two-week amylin analog and a five-day dual <Term slug="incretin">incretin</Term> in the same
-                injection is a mixture, not a molecule.
+                welds GLP-1 and amylin into one chain and fixes the ratio. CagriSema pairs
+                cagrilintide with semaglutide. EloraTZP pairs eloralintide with
+                tirzepatide, so the <Term slug="incretin">incretin</Term> component also activates the GIP receptor.
               </P>
               <Callout label="The reframe">
                 The 23% headline is not &ldquo;amylin beat tirzepatide.&rdquo; It is
@@ -135,7 +132,7 @@ export default function Article() {
                   ],
                   [
                     "The arithmetic",
-                    "The top combination beat tirzepatide 15 mg by 8.5 points of weight. Eloralintide alone contributed about 11 to 12 points here. Less than fully additive — two satiety signals converging on overlapping hindbrain circuits would predict that — and still the largest number reported in this population to date. Do not rank it against retatrutide: there is no head-to-head.",
+                    "Lilly reported 23.3% mean weight loss with the combination versus 14.8% with tirzepatide 15 mg alone. The 8.5 percentage point difference compares two randomized arms. It does not identify which brain circuits the drugs share.",
                   ],
                   [
                     "The cost",
@@ -165,16 +162,16 @@ export default function Article() {
               <Bullets
                 items={[
                   [
-                    "CagriSema — two pens",
-                    "Cagrilintide (dual amylin and calcitonin receptor agonist) plus semaglutide. Ratio can, in principle, be tuned. Two injections, two manufacturing paths.",
+                    "CagriSema — two peptides",
+                    "Cagrilintide (dual amylin and calcitonin receptor agonist) plus semaglutide.",
                   ],
                   [
                     "Amycretin — one chain",
                     "GLP-1 and amylin agonism welded into a single peptide. One pharmacokinetic profile, one titration — and a GLP-1-to-amylin ratio that cannot be dialled.",
                   ],
                   [
-                    "EloraTZP — one syringe, two molecules",
-                    "Selective amylin agonist plus tirzepatide (GIP/GLP-1). Co-formulation keeps each half-life; phase 2b still used two pens. The incretin half is already the dual agonist, not semaglutide.",
+                    "EloraTZP — two peptides, three targets",
+                    "Selective amylin agonist plus tirzepatide (GIP/GLP-1). The incretin half is already the dual agonist, not semaglutide.",
                   ],
                 ]}
               />
@@ -203,8 +200,8 @@ export default function Article() {
                     "Estimands, missing-data handling, which arm hit 27%, and whether the 8.5-point gap survives the primary analysis — none of that is in a press release.",
                   ],
                   [
-                    "Co-formulation is not two pens",
-                    "Phase 2b mixed two injections. Phase 3 of one product has to show the mixture still behaves when the two peptides share a vial.",
+                    "The formulation changes after phase 2b",
+                    "Participants received separate injections in phase 2b. Lilly proposed testing the combined formulation in phase 3.",
                   ],
                   [
                     "No league table",

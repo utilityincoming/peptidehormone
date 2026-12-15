@@ -15,6 +15,7 @@ export const metadata: Metadata = insightMetadata(insight, "The GLP-3 Bull Case:
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
+  triumph5: "https://clinicaltrials.gov/study/NCT06662383",
   triumph1: "https://pubmed.ncbi.nlm.nih.gov/42814954/", // Jastreboff et al. 2026, NEJM — TRIUMPH-1, treatment-regimen weight
   triumph2: "https://pubmed.ncbi.nlm.nih.gov/42810372/", // Bellido et al. 2026, Lancet — TRIUMPH-2, obesity + type 2 diabetes
   lilly1: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss", // 21 May 2026 — TRIUMPH-1 efficacy estimand + 104-week extension
@@ -46,7 +47,7 @@ const FAQS = [
   },
   {
     q: "Is retatrutide better than tirzepatide or semaglutide?",
-    a: "Against semaglutide there is now a head-to-head: in TRANSCEND-T2D-2, retatrutide lowered A1C 2.2 vs 1.8 points and produced 19.5\u201320.9% weight loss vs 9.4% for Ozempic 2 mg over 80 weeks, in type 2 diabetes. Against tirzepatide there is no head-to-head trial; cross-trial league tables compare different populations and durations, so any \u201cbetter than Zepbound\u201d claim is an inference, not a measurement.",
+    a: "Against semaglutide there is now a head-to-head: in TRANSCEND-T2D-2, retatrutide lowered A1C 2.2 vs 1.8 points and produced 19.5\u201320.9% weight loss vs 9.4% for Ozempic 2 mg over 80 weeks, in type 2 diabetes. Lilly registered TRIUMPH-5 to compare retatrutide with tirzepatide in adults with obesity. The registry lists no results. Separate placebo-controlled trials leave that comparison open.",
   },
   {
     q: "When will retatrutide be approved?",
@@ -193,19 +194,21 @@ export default function Article() {
                 adults with type 2 diabetes, mean A1C 8.3%, baseline weight 225.8&nbsp;lb
                 — not the obesity-without-diabetes population of TRIUMPH-1, and not a
                 comparison against Zepbound (tirzepatide) at its obesity dose. The
-                bull case against semaglutide is measured. The bull case against
-                tirzepatide remains an inference — no head-to-head exists.
+                semaglutide comparison leaves the question about tirzepatide open.
               </P>
-              <Callout label="Asterisk two: the missing head-to-head">
+              <Callout label="Asterisk two: the result still missing">
                 SURMOUNT-5 already showed tirzepatide beating semaglutide 20.2% to
                 13.7% at 72 weeks (
                 <a href={REF.surmount5} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Aronne et&nbsp;al., NEJM, 2025
                 </a>
-                ). Retatrutide has no equivalent trial against tirzepatide. Until one
-                reads out, &ldquo;better than Zepbound&rdquo; is the comparison the
-                designs cannot support — the same discipline the site applies to every
-                other cross-trial league table.
+                ). Lilly&rsquo;s{" "}
+                <a href={REF.triumph5} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  TRIUMPH-5 registry record
+                </a>{" "}
+                describes a randomized comparison of retatrutide and tirzepatide in adults
+                with obesity. The primary endpoint is percentage change in body weight at
+                week 80. The record lists no results.
               </Callout>
             </Section>
 
@@ -315,7 +318,7 @@ export default function Article() {
 
             <Section title="The verdict, with prices attached">
               <P>
-                At week 80 of TRIUMPH-1 the published treatment-regimen estimate was a mean 25.0% reduction at 12 mg. The missing comparator for the claim about tirzepatide is a randomized tirzepatide arm.
+                At week 80 of TRIUMPH-1 the published treatment-regimen estimate was a mean 25.0% reduction at 12 mg. TRIUMPH-1 used placebo. TRIUMPH-5 puts tirzepatide in the comparator arm.
               </P>
               <P>
                 What would falsify it: a head-to-head against tirzepatide that fails to
