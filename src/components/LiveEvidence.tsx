@@ -1,7 +1,7 @@
 import { LIVE_EVIDENCE, LIVE_EVIDENCE_RETRIEVED, type LiveEvidence } from "@/lib/evidence-live";
 import { TierBadge } from "@/components/evidence";
 
-// "In the literature" — the live-registry block on a monograph. Two counts,
+// "In the literature" — the live-registry block on a monograph. Counts,
 // each a straight retrieval from a primary public registry (ClinicalTrials.gov,
 // PubMed), stamped with the date it was pulled and linked to the exact query so
 // the reader can re-run it. A count is a `reference` claim about a registry, not
@@ -15,7 +15,7 @@ export function liveEvidenceFor(slug: string): LiveEvidence | undefined {
 const RETRIEVED_ISO = `${LIVE_EVIDENCE_RETRIEVED}T00:00:00Z`;
 
 const SCOPE_TRIALS =
-  "Registered studies whose listed intervention matches this molecule's name or verified aliases. A registry count — it says how much work exists, not how it turned out.";
+  "ClinicalTrials.gov interventional studies matching the listed terms. A match may refer to a comparator or a related compound.";
 const SCOPE_PAPERS =
   "PubMed records with this molecule's name or verified aliases in the title or abstract. A search count, not a curated set — includes reviews, case reports, and animal work.";
 
@@ -73,7 +73,7 @@ export default function LiveEvidenceBlock({ slug, label }: { slug: string; label
           className="group block rounded-2xl border border-ink/10 bg-panel/30 p-5 transition-colors hover:border-accent/40"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium uppercase tracking-wide text-ink/40">Registered trials</span>
+            <span className="text-xs font-medium uppercase tracking-wide text-ink/40">Interventional trials</span>
             <TierBadge tier="reference" scopeNote={SCOPE_TRIALS} retrievedAt={RETRIEVED_ISO} showDate={false} />
           </div>
           <div className="mt-1 font-display text-2xl font-semibold text-ink tabular-nums">
@@ -117,15 +117,26 @@ export default function LiveEvidenceBlock({ slug, label }: { slug: string; label
           </span>
         </a>
       </div>
-      <p className="mt-3 text-xs leading-5 text-ink/40">
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm text-secondary">
+        <span>Other registry matches</span>
+        <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+          href={d.urls.observational} target="_blank" rel="noopener noreferrer">
+          Observational studies · {n(d.registry.observational)}
+        </a>
+        <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+          href={d.urls.expandedAccess} target="_blank" rel="noopener noreferrer">
+          Expanded access · {n(d.registry.expandedAccess)}
+        </a>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-secondary">
         Searched as {d.terms.map((t, i) => (
           <span key={t}>
             {i > 0 && ", "}
             <span className="font-mono text-ink/55">{t}</span>
           </span>
         ))}
-        . Counts are search hits from the primary registries, not a curated set and not a
-        grade – a measure of how much work exists on {label}, not how it turned out.
+        . Phase and recruiting counts cover interventional trials only. A match may involve
+        a comparator or a related molecule. These counts do not determine the evidence grade for {label}.
       </p>
     </section>
   );

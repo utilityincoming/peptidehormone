@@ -59,7 +59,7 @@ export default function Pipeline() {
           </h2>
           <p id="phase-key" className="my-4 max-w-prose text-sm leading-6 text-secondary">
             Registry snapshot · {LIVE_EVIDENCE_RETRIEVED}. The filled cell marks the furthest documented
-            stage. P1–P4 count registry matches by phase under each name. Searches can include analogs, so
+            stage. Registry matches count interventional trials only. P1–P4 break them down by phase. Searches include analogs, so
             counts alone cannot establish a stage. Filed refers to the combination product. Unconfirmed means
             no stage could be verified. Trial records checked December 13, 2026. Primary completion marks
             the last data collection for the primary outcome. Results may appear later. Readout sorts by

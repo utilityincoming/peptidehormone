@@ -135,18 +135,27 @@ async function pmCount(term) {
 
 const FIVE_Y = new Date().getFullYear() - 4; // inclusive: this year plus the previous four
 
-async function fetchOne(h, aliases) {
+export async function fetchOne(h, aliases) {
   const terms = termsFor(h, aliases);
   const cq = ctQuery(terms);
   const pq = pmQuery(terms);
 
-  const total = await ctCount(cq);
+  // Apply the same study-type filters to counts and reader-facing links.
+  const search = (type) => `&aggFilters=studyType:${type}`;
+  const link = (type) => `https://clinicaltrials.gov/search?intr=${encodeURIComponent(cq)}${search(type)}`;
+  const all = await ctCount(cq);
+  const total = await ctCount(cq, search("int"));
+  const observational = await ctCount(cq, search("obs"));
+  const expandedAccess = await ctCount(cq, search("exp"));
+  if (total + observational + expandedAccess !== all) {
+    throw new Error("ClinicalTrials.gov study types do not reconcile");
+  }
   const phases = {};
   for (const p of ["1", "2", "3", "4"]) {
-    phases[p] = await ctCount(cq, `&aggFilters=phase:${p}`);
+    phases[p] = await ctCount(cq, `${search("int")},phase:${p}`);
     await sleep(150);
   }
-  const recruiting = await ctCount(cq, "&filter.overallStatus=RECRUITING");
+  const recruiting = await ctCount(cq, search("int") + "&filter.overallStatus=RECRUITING");
   await sleep(400); // NCBI: max 3 req/s without an API key
   const papers = await pmCount(pq);
   await sleep(400);
@@ -154,10 +163,13 @@ async function fetchOne(h, aliases) {
 
   return {
     terms,
+    registry: { all, observational, expandedAccess },
     trials: { total, phase1: phases["1"], phase2: phases["2"], phase3: phases["3"], phase4: phases["4"], recruiting },
     papers: { total: papers, recent, recentSince: FIVE_Y },
     urls: {
-      trials: `https://clinicaltrials.gov/search?intr=${encodeURIComponent(cq)}`,
+      trials: link("int"),
+      observational: link("obs"),
+      expandedAccess: link("exp"),
       papers: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pq)}`,
     },
   };
@@ -175,10 +187,12 @@ function emit(data, retrieved) {
 export interface LiveEvidence {
   /** The exact search terms used (name, abbreviation, verified aliases). */
   terms: string[];
+  registry: { all: number; observational: number; expandedAccess: number };
+  /** Only interventional studies contribute to these counts. */
   trials: { total: number; phase1: number; phase2: number; phase3: number; phase4: number; recruiting: number };
   papers: { total: number; recent: number; recentSince: number };
   /** The live queries the counts came from — re-run them to check. */
-  urls: { trials: string; papers: string };
+  urls: { trials: string; observational: string; expandedAccess: string; papers: string };
 }
 
 export const LIVE_EVIDENCE_RETRIEVED = ${JSON.stringify(retrieved)};
@@ -226,7 +240,7 @@ async function main() {
   console.log(`wrote src/lib/evidence-live.ts (${Object.keys(data).length} molecules, ${retrieved})`);
 }
 
-main().catch((e) => {
+if (import.meta.main) main().catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });
