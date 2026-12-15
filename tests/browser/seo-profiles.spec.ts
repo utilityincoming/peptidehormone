@@ -36,6 +36,10 @@ for (const [slug, reports, context, registration] of [
     ["LEAD-6", "19515413", /twice-daily immediate-release.*1\.12 percentage points with liraglutide and 0\.79 with exenatide/],
     ["DURATION-6", "23141817", /weekly extended-release.*1\.48 percentage points with liraglutide and 1\.28 with exenatide/],
   ], "did not establish noninferiority"],
+  ["retatrutide-vs-semaglutide", [
+    ["TRANSCEND-T2D-2", "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-delivered-greater-a1c-reduction-and-more",
+      /type 2 diabetes.*2\.2 percentage points.*1\.8 points.*secondary endpoint.*19\.5%.*20\.9%.*9\.4% with semaglutide 2 mg/],
+  ], "Eli Lilly sponsor disclosure", "NCT06260722"],
   ["retatrutide-vs-tirzepatide", [
     ["TRIUMPH-5", "https://clinicaltrials.gov/study/NCT06662383", /percentage change in body weight.*week 80.*no results posted/],
     ["TRIUMPH-1", "42814954", /2,339 adults.*week 80.*25\.0%.*3\.9% with placebo/],
