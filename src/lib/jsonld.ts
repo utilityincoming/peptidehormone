@@ -85,6 +85,44 @@ export function standalonePageLd(path: string, name: string): Node {
   return graph(nodes);
 }
 
+// The frozen registry sample is part of the pipeline, separate from the filterable ladder.
+export function pipelineLd(trialCount: number): Node {
+  const path = "/pipeline";
+  const url = abs(path);
+  const name = "Clinical pipeline";
+  const dataset = { "@id": url + "#q4-2026" };
+  const csv = (name: string, file: string) => ({
+    "@type": "DataDownload",
+    name,
+    encodingFormat: "text/csv",
+    contentUrl: abs("/landscape/2026-q4/" + file),
+  });
+
+  return graph([
+    { ...webPage(url, name), hasPart: dataset },
+    breadcrumbLd([{ name: "Home", path: "/" }, { name, path }], url + "#breadcrumb"),
+    {
+      "@type": "Dataset",
+      ...dataset,
+      url: dataset["@id"],
+      name: "Q4 2026 Peptide Development Landscape",
+      description: `Quarter-to-date sample of ${trialCount} distinct interventional trials on ClinicalTrials.gov. The sample covers new registrations, first results postings and updates to terminated or withdrawn trials. Matching includes drug and biological interventions in comparator arms.`,
+      creator: ORG_REF,
+      publisher: ORG_REF,
+      datePublished: "2026-12-14",
+      temporalCoverage: "2026-10-01/2026-12-14",
+      inLanguage: "en",
+      isBasedOn: "https://clinicaltrials.gov/",
+      measurementTechnique: "Case-insensitive whole-name matching against 80 catalog entries, counting each ClinicalTrials.gov identifier once.",
+      variableMeasured: ["Trial phase", "Recruitment status", "Study location", "First posting date", "First results posting date", "Last update date"],
+      distribution: [
+        csv("ClinicalTrials.gov trial records", "trials.csv"),
+        csv("Catalog intervention matching terms", "terms.csv"),
+      ],
+    },
+  ]);
+}
+
 // ── Site-wide: Organization + WebSite (rendered once, in the layout) ──
 export function siteLd(): Node {
   return graph([
