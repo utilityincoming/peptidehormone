@@ -34,6 +34,7 @@ jobs:
       - name: Reproduce the landscape figures from the published records
         run: |
           python3 scripts/landscape.py
+          node scripts/landscape-png.mjs --check
           git diff --exit-code -- public/landscape/2026-q4 src/app/pipeline/q4-2026.json
       - name: Test the agent against disposable Redis and Postgres
         env:
