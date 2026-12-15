@@ -1,3 +1,4 @@
+import { LandscapeEngagement } from "./LandscapeEngagement";
 import { Citation } from "./Citation";
 import { Dictionary } from "./Dictionary";
 import { QuarterlyProfiles } from "@/components/QuarterlyTrials";
@@ -47,7 +48,7 @@ export function Landscape() {
   const leading = data.families["Incretins & metabolic"];
   return (
     <Container className="pb-16">
-      <section id="q4-2026" aria-labelledby="landscape-title" className={styles.landscape}>
+      <LandscapeEngagement className={styles.landscape}>
         <header className={styles.cover}>
           <p className="font-mono text-xs uppercase tracking-widest">Quarter to date · October 1 – December 14, 2026</p>
           <h2 id="landscape-title" className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -123,7 +124,7 @@ export function Landscape() {
             <a href={base + "/peptide-landscape-2026-q4.ris"} download>Download citation (RIS)</a>
           </div>
         </section>
-      </section>
+      </LandscapeEngagement>
     </Container>
   );
 }
