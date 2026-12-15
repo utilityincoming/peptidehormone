@@ -2,6 +2,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LINK } from "@/components/insight";
 import { notFound } from "next/navigation";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { getHormone, hormonesByFamily, type Hormone } from "@/lib/hormones";
@@ -126,6 +127,21 @@ export default async function FamilyHub({
                 {family.overview.map((p, i) => (
                   <p key={i} className="text-[15px] leading-7 text-ink/70">{p}</p>
                 ))}
+                {family.slug === "incretins-metabolic" && (
+                  <p className="text-[15px] leading-7 text-ink/70">
+                    In the <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 trial sample</Link>,
+                    51 of 60 studies listed at least one member of this family. The trial comparing
+                    MariTide with semaglutide counts once even though both drugs belong here.
+                  </p>
+                )}
+                {family.slug === "neuropeptides" && (
+                  <p className="text-[15px] leading-7 text-ink/70">
+                    All five neuropeptide studies in the{" "}
+                    <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry sample</Link>{" "}
+                    listed oxytocin. Two were new registrations and three were updates to
+                    trials marked terminated.
+                  </p>
+                )}
               </div>
             </section>
 

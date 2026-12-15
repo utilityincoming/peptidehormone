@@ -120,6 +120,11 @@ export default function Methodology() {
                 phase and keep search counts out of evidence grades. The counts contain no results dates.
               </P>
               <P>
+                The <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry snapshot</Link>{" "}
+                groups trials by their registered phase. Its two combined phase 2/3 trials each
+                appear once in a separate bar, so the phase counts add up to 60 distinct trials.
+              </P>
+              <P>
                 PubMed searches use the Title/Abstract field, which also covers author keywords.
                 The same initials sometimes name unrelated things. CCK appears in papers about cholecystokinin
                 and in papers that used a cell counting kit. We search the full hormone name and require

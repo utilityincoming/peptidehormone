@@ -160,7 +160,13 @@ export default function Article() {
                 SURMOUNT-1 compared tirzepatide with placebo over 72 weeks. The phase 2 maridebart cafraglutide study compared its dosing regimens with placebo over 52 weeks. Both molecules act at GLP-1 receptors too. Neither comparison isolates the effect of changing GIP activity alone.
               </P>
               <P>
-                It also reframes GIP itself. Far from a settled &ldquo;second incretin,&rdquo;
+                The <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 trial landscape</Link>{" "}
+                includes a different comparator. On October 8, ClinicalTrials.gov posted a phase 3
+                study of maridebart cafraglutide versus semaglutide in adults with type 2 diabetes.
+                The December 14 snapshot listed the study as recruiting.
+              </P>
+              <P>
+                The paradox reframes GIP itself. Far from a settled &ldquo;second incretin,&rdquo;
                 it is an open question the industry is probing from both ends at once — the
                 same spirit in which the{" "}
                 <Link href="/insights/the-triple-agonist" className={LINK}>triple agonist</Link>{" "}
