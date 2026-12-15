@@ -18,6 +18,20 @@ type TrialEvidence = {
 };
 
 const evidence: Partial<Record<string, TrialEvidence>> = {
+  "retatrutide-vs-semaglutide": {
+    intro: "In adults with type 2 diabetes, Lilly reported larger reductions in A1C and body weight with retatrutide than with semaglutide 2 mg. The trial leaves the comparison in people without diabetes open.",
+    heading: "A1C was the primary endpoint at 80 weeks",
+    trials: [{
+      name: "TRANSCEND-T2D-2",
+      sourceType: "WebPage",
+      publication: "Eli Lilly sponsor disclosure, October 28, 2026",
+      url: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-delivered-greater-a1c-reduction-and-more",
+      registration: { id: "NCT06260722", url: "https://clinicaltrials.gov/study/NCT06260722" },
+      design: "This randomized, open-label phase 3 trial enrolled adults with type 2 diabetes whose blood sugar remained above target on metformin with or without an SGLT2 inhibitor. The primary question was whether retatrutide 12 mg lowered A1C at least as much as semaglutide 2 mg within a prespecified margin.",
+      outcome: "From a mean baseline of 8.3%, A1C fell by 2.2 percentage points in both retatrutide groups (9 mg and 12 mg) and by 1.8 points with semaglutide 2 mg. Mean weight loss, a secondary endpoint, was 19.5% with retatrutide 9 mg, 20.9% with 12 mg and 9.4% with semaglutide 2 mg.",
+    }],
+    context: "These figures come from Lilly’s announcement. A peer-reviewed trial report would allow closer scrutiny of the analysis. Lilly estimated outcomes assuming participants stayed on treatment for 80 weeks, allowing dose changes and interruptions, without adding another glucose-lowering drug for more than 14 days.",
+  },
   "retatrutide-vs-tirzepatide": {
     intro: "Retatrutide adds glucagon receptor activity to the GIP and GLP-1 targets it shares with tirzepatide. Which drug produces greater weight loss? The direct comparison, TRIUMPH-5, has no posted results.",
     heading: "One head-to-head trial and two placebo comparisons",
