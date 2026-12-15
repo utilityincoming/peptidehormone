@@ -20,3 +20,11 @@ git show HEAD:src/lib/evidence-live.ts > "$previous/previous.ts"
 npm run evidence:refresh
 npx --no-install tsx scripts/review-evidence.ts "$previous/previous.ts"
 ```
+
+## PubMed search audit, December 15, 2026
+
+The [audit CSV](pubmed-audit-2026-12-15.csv) records the 80 original and revised PubMed searches, totals, publication-year counts since 2022 and sampled PMIDs. All original totals reproduced through NCBI ESearch. The screen used the first 12 IDs per original search in API order, or all available IDs for smaller sets. The 946 results included 790 unique IDs across overlapping searches. Three were book records. We screened article metadata for collisions and checked candidate examples against their titles and available abstracts. This was a targeted screen. It does not estimate the fraction of false hits across PubMed.
+
+For each of 13 revised searches, intersecting the query with the positive PMID in the CSV retained that record. Each of the 12 listed unrelated examples dropped out. The GLP-3 fish paper and the newly included vasopressin paper came from targeted follow-up queries outside the first 12 IDs. PubMed reported no indexed phrase for LY3537031 on the audit date. The brenipatide name still returned one record.
+
+The query rules in `scripts/fetch-evidence.mjs` apply only to PubMed. Short forms such as CCK require supporting terms. The full name still matches independently. Filters for longer names such as insulin-like growth factor retain selected co-mentions. Some mixed papers and abbreviation-only papers will be missed. A record leaving the count does not establish that it was irrelevant. Both count windows and the reader link use the same base expression. Future changes to the PubMed URL trigger review even if the count stays flat.

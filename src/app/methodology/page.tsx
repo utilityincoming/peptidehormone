@@ -114,10 +114,20 @@ export default function Methodology() {
                 searches for interventional trials, observational studies and expanded access.
                 Only interventional trials contribute to the pipeline counts, phase bars and recruiting figures.
                 A combined phase 2/3 trial counts once in the total and once in each phase. Some trials list no numbered phase.
-                The PubMed search matches titles or abstracts. The live results change as records change.
+                The live results change as records change.
                 A missing snapshot leaves coverage unresolved. A zero means the search returned no matches.
                 Matches may include related compounds. We check individual records before assigning a trial
                 phase and keep search counts out of evidence grades. The counts contain no results dates.
+              </P>
+              <P>
+                PubMed searches use the Title/Abstract field, which also covers author keywords.
+                The same initials sometimes name unrelated things. CCK appears in papers about cholecystokinin
+                and in papers that used a cell counting kit. We search the full hormone name and require
+                supporting terms for ambiguous initials. For overlapping names such as glucagon and
+                glucagon-like peptide, we filter longer phrases and retain some mixed records through
+                specific terms such as “glucagon receptor.” These rules miss some relevant papers and leave
+                some unrelated matches. Open <Em>Exact PubMed search</Em> on affected monographs to check
+                the query. The recent count adds a publication-year filter to the same search.
               </P>
               <P>
                 One honest limit: monograph mechanisms <Em>summarize</Em> public

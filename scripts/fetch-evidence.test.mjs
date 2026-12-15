@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fetchOne } from "./fetch-evidence.mjs";
+import { fetchOne, fetchPapers, pubmedQuery } from "./fetch-evidence.mjs";
 
 const molecule = { slug: "example", name: "Example" };
 
@@ -32,4 +32,28 @@ test("study types partition registry hits and every phase and recruiting query i
 test("an unmatched study type stops the refresh", async t => {
   t.mock.method(globalThis, "fetch", async () => Response.json({ totalCount: 1 }));
   await assert.rejects(fetchOne(molecule, {}), /do not reconcile/);
+});
+
+test("the recent count and PubMed link use the same scoped search as the total", async t => {
+  const queries = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    queries.push(new URL(url).searchParams.get("term"));
+    return Response.json({ esearchresult: { count: "12" } });
+  });
+  const { url, papers } = await fetchPapers("cck", ["Cholecystokinin", "CCK"]);
+  const query = new URL(url).searchParams.get("term");
+  assert.match(query, /"Cholecystokinin"\[tiab\] OR \("CCK"\[tiab\] AND /);
+  assert.deepEqual(queries, [query, `(${query}) AND ${papers.recentSince}:3000[dp]`]);
+});
+
+test("PubMed-specific rules preserve registry terms and published links", async () => {
+  const { LIVE_EVIDENCE } = await import("../src/lib/evidence-live.ts");
+  for (const [slug, row] of Object.entries(LIVE_EVIDENCE)) {
+    const terms = [...row.terms];
+    const query = pubmedQuery(slug, terms);
+    assert.deepEqual(terms, row.terms);
+    assert.equal(new URL(row.urls.papers).searchParams.get("term"), query, slug);
+  }
+  assert.match(pubmedQuery("vasopressin", []), /"vasopressin"\[tiab\] OR "antidiuretic hormone"\[tiab\]/);
+  assert.doesNotMatch(pubmedQuery("retatrutide", ["GLP-3"]), /GLP-3/);
 });
