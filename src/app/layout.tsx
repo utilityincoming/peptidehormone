@@ -2,7 +2,7 @@ import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
@@ -76,7 +76,7 @@ export default function RootLayout({
         <span hidden dangerouslySetInnerHTML={{ __html: "<!-- 360° · Every claim should lead back to its source. -->" }} />
         <JsonLd data={siteLd()} />
         {children}
-        <Analytics />
+        <SiteAnalytics />
         {!billingEnabled() && <ExperimentVisit />}
         <SpeedInsights />
       </body>

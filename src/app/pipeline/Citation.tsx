@@ -1,5 +1,6 @@
 "use client";
 
+import { citationCopied } from "./LandscapeEngagement";
 import { useRef, useState } from "react";
 
 export function Citation({ permalink }: { permalink: string }) {
@@ -13,11 +14,13 @@ export function Citation({ permalink }: { permalink: string }) {
     if (!node) return;
     try {
       await navigator.clipboard.writeText(node.innerText);
-      setStatus("Citation copied.");
     } catch {
       window.getSelection()?.selectAllChildren(node);
       setStatus("Copy the selected citation manually.");
+      return;
     }
+    setStatus("Citation copied.");
+    citationCopied(format);
   }
 
   return (
