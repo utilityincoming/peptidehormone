@@ -36,6 +36,7 @@ export function reviewEvidence(previous: Snapshot, next: Snapshot, slugs: string
     if (!old) changes.push("new coverage");
     else {
       if (JSON.stringify(row.terms) !== JSON.stringify(old.terms)) changes.push("search terms changed");
+      if (row.urls.papers !== old.urls.papers) changes.push("PubMed query changed");
       for (const key of ["trials", "papers"] as const) {
         const from = old[key].total;
         const to = row[key].total;

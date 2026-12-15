@@ -261,3 +261,16 @@ test("monograph and pipeline separate registry study types", async ({ page }) =>
   await expect(page.locator('[data-molecule="apelin"] a', { hasText: "Registry search" }))
     .toHaveAttribute("href", LIVE_EVIDENCE.apelin.urls.trials);
 });
+
+test("CCK exposes its scoped PubMed query separately from registry terms", async ({ page }) => {
+  await page.goto("/hormones/cck");
+  const record = LIVE_EVIDENCE.cck;
+  const link = page.getByRole("link").filter({ hasText: "PubMed records" });
+  await expect(link).toHaveAttribute("href", record.urls.papers);
+  await expect(link).toContainText(record.papers.total.toLocaleString("en-US"));
+  await expect(link).toContainText(record.papers.recent.toLocaleString("en-US"));
+  const details = page.locator("details").filter({ hasText: "Exact PubMed search" });
+  await details.locator("summary").click();
+  await expect(details.locator("code")).toHaveText(new URL(record.urls.papers).searchParams.get("term")!);
+  await expect(page.getByRole("link").filter({ hasText: "Interventional trials" })).toHaveAttribute("href", record.urls.trials);
+});

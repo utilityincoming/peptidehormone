@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Live evidence counts for every catalog molecule — how much registered trial
- * activity and peer-reviewed literature exists for it RIGHT NOW, from the two
+ * activity and indexed literature exists for it, from the two
  * primary public registries. The monograph "In the literature" block renders
  * these as retrieval-stamped counts with a link to the exact live query, so a
  * reader can re-run the search and get the same (or a newer) number.
@@ -13,8 +13,8 @@
  * Sources
  *   ClinicalTrials.gov API v2  — studies whose INTERVENTION matches the molecule
  *     exactly (query.intr, EXPANSION[None]), by phase (aggFilters) + recruiting.
- *   PubMed E-utilities esearch — Title/Abstract hits for the molecule's name,
- *     abbreviation and verified brand aliases; plus the last-five-year slice.
+ *   PubMed E-utilities esearch — molecule-specific Title/Abstract queries,
+ *     with a second count restricted by publication year.
  *
  * Node 26 with tsx for the local editorial snapshot. Writes src/lib/evidence-live.ts.
  *   node scripts/fetch-evidence.mjs            # refresh everything
@@ -120,6 +120,45 @@ const PM = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi";
 const ctQuery = (terms) => terms.map((t) => `EXPANSION[None]${/[\s-]/.test(t) ? `"${t}"` : t}`).join(" OR ");
 const pmQuery = (terms) => terms.map((t) => `"${t}"[tiab]`).join(" OR ");
 
+// Keep registry aliases separate. PubMed tokenizes hyphens and folds case,
+// so e.g. CCK also matches the unrelated Cell Counting Kit-8 assay.
+const contextual = {
+  cck: ["CCK", "CCK receptor", "CCK receptors", "CCK neurons", "CCK release", "satiety", "gastrin"],
+  lh: ["LH", "FSH", "GnRH", "gonadotropin", "gonadotrophin", "ovulation", "testosterone", "LH surge", "LH pulses"],
+  anp: ["ANP", "natriuretic", "BNP", "NPPA", "atrial", "natriuresis"],
+  crh: ["CRH", "corticotropin", "corticotrophin", "ACTH", "CRH neurons", "hypothalamic", "cortisol"],
+  trh: ["TRH", "thyrotropin", "thyroid", "TSH", "prolactin", "TRH receptor"],
+  pth: ["PTH", "parathyroid", "calcium", "phosphate", "vitamin D", "osteoporosis", "bone", "hyperparathyroidism"],
+  dsip: ["DSIP", "sleep", "peptide", "nonapeptide"],
+};
+
+// A longer molecule name can contain the entire shorter name. Retain mixed
+// papers when they independently name a familiar endpoint or receptor.
+const overlaps = {
+  glucagon: ["glucagon-like peptide", "glucagon receptor", "glucagon secretion", "plasma glucagon", "glucagon levels", "glucagon concentrations"],
+  calcitonin: ["calcitonin gene related peptide", "calcitonin receptor", "serum calcitonin", "salmon calcitonin", "calcitonin levels"],
+  insulin: ["insulin-like growth factor", "insulin resistance", "insulin sensitivity", "insulin secretion", "insulin therapy", "insulin receptor", "plasma insulin", "insulin levels"],
+};
+
+export function pubmedQuery(slug, terms) {
+  if (slug === "vasopressin") return pmQuery(["vasopressin", "antidiuretic hormone", "desmopressin"]);
+  if (slug === "retatrutide") return pmQuery(["retatrutide", "LY3437943"]);
+  if (slug === "secretin") {
+    return `(${pmQuery(terms)}) NOT (${pmQuery(["PilQ", "YscC", "secretin domain", "outer membrane secretin", "TonB"])})`;
+  }
+  if (Object.hasOwn(contextual, slug)) {
+    const [short, ...context] = contextual[slug];
+    const names = terms.filter(t => t !== short);
+    if (slug === "lh") names.push("luteinising hormone");
+    return `${pmQuery(names)} OR ("${short}"[tiab] AND (${pmQuery(context)}))`;
+  }
+  if (Object.hasOwn(overlaps, slug)) {
+    const [longer, ...specific] = overlaps[slug];
+    return `((${pmQuery(terms)}) NOT "${longer}"[tiab]) OR (${pmQuery(specific)})`;
+  }
+  return pmQuery(terms);
+}
+
 async function ctCount(q, extra = "") {
   const url = `${CT}?query.intr=${encodeURIComponent(q)}&countTotal=true&pageSize=1&fields=NCTId${extra}`;
   const { totalCount } = await getJson(url);
@@ -135,10 +174,21 @@ async function pmCount(term) {
 
 const FIVE_Y = new Date().getFullYear() - 4; // inclusive: this year plus the previous four
 
+export async function fetchPapers(slug, terms) {
+  const pq = pubmedQuery(slug, terms);
+  const papers = await pmCount(pq);
+  await sleep(400);
+  const recent = await pmCount(`(${pq}) AND ${FIVE_Y}:3000[dp]`);
+
+  return {
+    papers: { total: papers, recent, recentSince: FIVE_Y },
+    url: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pq)}`,
+  };
+}
+
 export async function fetchOne(h, aliases) {
   const terms = termsFor(h, aliases);
   const cq = ctQuery(terms);
-  const pq = pmQuery(terms);
 
   // Apply the same study-type filters to counts and reader-facing links.
   const search = (type) => `&aggFilters=studyType:${type}`;
@@ -157,20 +207,18 @@ export async function fetchOne(h, aliases) {
   }
   const recruiting = await ctCount(cq, search("int") + "&filter.overallStatus=RECRUITING");
   await sleep(400); // NCBI: max 3 req/s without an API key
-  const papers = await pmCount(pq);
-  await sleep(400);
-  const recent = await pmCount(`(${pq}) AND ${FIVE_Y}:3000[dp]`);
+  const { papers, url } = await fetchPapers(h.slug, terms);
 
   return {
     terms,
     registry: { all, observational, expandedAccess },
     trials: { total, phase1: phases["1"], phase2: phases["2"], phase3: phases["3"], phase4: phases["4"], recruiting },
-    papers: { total: papers, recent, recentSince: FIVE_Y },
+    papers,
     urls: {
       trials: link("int"),
       observational: link("obs"),
       expandedAccess: link("exp"),
-      papers: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pq)}`,
+      papers: url,
     },
   };
 }

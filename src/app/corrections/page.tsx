@@ -92,6 +92,19 @@ export default function Corrections() {
             ClinicalTrials.gov insulin search across all study types
           </a>
         </section>
+        <section className="space-y-3 border-b border-ink/10 py-6">
+          <h3 className="font-display text-2xl font-semibold">
+            <Link className={LINK} href="/hormones/cck">Cholecystokinin and the CCK-8 assay</Link>
+          </h3>
+          <p className="leading-7">
+            Our PubMed search counted papers that used CCK-8 to measure cell viability. Requiring context
+            for the initials reduced the December 15 count from 48,315 to 16,181. Some relevant papers
+            that use only the abbreviation will also fall outside this search.
+          </p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43190423/" className={LINK}>
+            An excluded record that used Cell Counting Kit-8
+          </a>
+        </section>
         <h2 className="mt-10 font-display text-xl font-semibold"><time dateTime="2026-12-13">December 13, 2026</time></h2>
         {changes.map(item => <section key={item.path} className="space-y-3 border-b border-ink/10 py-6">
           <h3 className="font-display text-2xl font-semibold"><Link className={LINK} href={item.path}>{item.title}</Link></h3>

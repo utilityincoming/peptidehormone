@@ -52,6 +52,8 @@ function PhaseBar({ t }: { t: LiveEvidence["trials"] }) {
 export default function LiveEvidenceBlock({ slug, label }: { slug: string; label: string }) {
   const d = liveEvidenceFor(slug);
   if (!d) return null;
+  const pubmed = new URL(d.urls.papers).searchParams.get("term");
+  const separateQuery = pubmed !== d.terms.map(term => `"${term}"[tiab]`).join(" OR ");
   const recentShare = d.papers.total ? Math.round((d.papers.recent / d.papers.total) * 100) : 0;
 
   return (
@@ -129,7 +131,7 @@ export default function LiveEvidenceBlock({ slug, label }: { slug: string; label
         </a>
       </div>
       <p className="mt-2 text-xs leading-5 text-secondary">
-        Searched as {d.terms.map((t, i) => (
+        {separateQuery ? "ClinicalTrials.gov terms" : "Searched as"}{" "}{d.terms.map((t, i) => (
           <span key={t}>
             {i > 0 && ", "}
             <span className="font-mono text-ink/55">{t}</span>
@@ -138,6 +140,12 @@ export default function LiveEvidenceBlock({ slug, label }: { slug: string; label
         . Phase and recruiting counts cover interventional trials only. A match may involve
         a comparator or a related molecule. These counts do not determine the evidence grade for {label}.
       </p>
+      {separateQuery && (
+        <details className="mt-2 text-sm leading-6 text-secondary">
+          <summary className="cursor-pointer py-2 font-semibold text-accent">Exact PubMed search</summary>
+          <code className="block rounded-lg bg-panel/40 p-3 text-xs leading-5 [overflow-wrap:anywhere]">{pubmed}</code>
+        </details>
+      )}
     </section>
   );
 }

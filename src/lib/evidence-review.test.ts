@@ -38,3 +38,9 @@ test("registry counts must reconcile and links must use the correct study type a
     assert.throws(() => reviewEvidence(snapshot, { insulin: { ...sample, urls } }, ["insulin"]), /filter/);
   }
 });
+
+test("a PubMed query change triggers review even at identical totals", () => {
+  const urls = { ...sample.urls, papers: "https://pubmed.ncbi.nlm.nih.gov/?term=insulin" };
+  const flags = reviewEvidence(snapshot, { insulin: { ...sample, urls } }, ["insulin"]);
+  assert.match(flags[0], /PubMed query changed/);
+});
