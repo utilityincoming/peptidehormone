@@ -10,7 +10,12 @@ test("the fixed landscape remains independent of ladder filters and exposes its 
   await expect(edition).toContainText("51 of 60");
   await expect(edition.locator("figure")).toHaveCount(2);
   const files = await edition.locator("a[download]").evaluateAll(links => links.map(link => link.getAttribute("href")!));
-  expect(files).toHaveLength(4);
+  expect(files).toHaveLength(5);
+  const citation = edition.getByRole("region", { name: "Cite this report" });
+  const url = "https://peptidehormone.com/pipeline#q4-2026";
+  await expect(citation.getByRole("link", { name: url })).toHaveAttribute("href", url);
+  await expect(citation.locator("time")).toHaveAttribute("datetime", "2026-12-14");
+  await expect(citation.getByRole("link", { name: /BibTeX/ })).toHaveAttribute("download", "");
   for (const file of files) {
     const response = await request.get(file);
     expect(response.status()).toBe(200);
@@ -21,6 +26,12 @@ test("the fixed landscape remains independent of ladder filters and exposes its 
     } else if (file.endsWith("trials.csv")) {
       expect(new Set(text.match(/^NCT\d{8}/gm)).size).toBe(60);
       expect(text.match(/https:\/\/clinicaltrials.gov\/study\/NCT\d{8}/g)).toHaveLength(60);
+    } else if (file.endsWith(".bib")) {
+      expect(text).toContain("@techreport{PeptideHormone2026Q4,");
+      expect(text).toContain("{{Peptide Hormone}}");
+      expect(text).toContain(`{{${await citation.locator("cite").innerText()}}}`);
+      expect(text).toContain("{2026-12-14}");
+      expect(text).toContain(`{${url}}`);
     } else {
       expect(text.trim().split("\n")).toHaveLength(81);
     }
