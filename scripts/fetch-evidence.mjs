@@ -34,7 +34,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url, tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { "user-agent": UA, accept: "application/json" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (e) {
@@ -65,7 +65,7 @@ function readAliases() {
 
 // Abbreviations too ambiguous to search on their own (they collide with
 // unrelated terms in the literature). The full name still carries the query.
-const SKIP_ABBR = new Set(["GH", "GIP", "MGF", "CNP", "ADH", "SST", "IAPP", "Tβ4", "α-MSH", "GDF-8"]);
+const SKIP_ABBR = new Set(["ELA", "GH", "GIP", "MGF", "CNP", "ADH", "SST", "IAPP", "Tβ4", "α-MSH", "GDF-8"]);
 
 // Molecule-specific extra terms the catalog name alone would miss — verified
 // INNs and the spellings the literature actually uses. Additive only.
@@ -122,11 +122,15 @@ const pmQuery = (terms) => terms.map((t) => `"${t}"[tiab]`).join(" OR ");
 
 async function ctCount(q, extra = "") {
   const url = `${CT}?query.intr=${encodeURIComponent(q)}&countTotal=true&pageSize=1&fields=NCTId${extra}`;
-  return (await getJson(url)).totalCount ?? 0;
+  const { totalCount } = await getJson(url);
+  if (!Number.isSafeInteger(totalCount) || totalCount < 0) throw new Error("Invalid ClinicalTrials.gov count");
+  return totalCount;
 }
 async function pmCount(term) {
   const url = `${PM}?db=pubmed&retmode=json&retmax=0&term=${encodeURIComponent(term)}`;
-  return Number((await getJson(url)).esearchresult?.count ?? 0);
+  const { esearchresult } = await getJson(url);
+  if (!/^\d+$/.test(esearchresult?.count) || esearchresult.error) throw new Error("Invalid PubMed count");
+  return Number(esearchresult.count);
 }
 
 const FIVE_Y = new Date().getFullYear() - 4; // inclusive: this year plus the previous four
