@@ -15,7 +15,12 @@ for (const [slug, essay, source, outcome] of [
     await page.goto("/hormones/" + slug);
     const properties = page.locator("#pharmacokinetics");
     await expect(properties).toContainText("Preclinical");
-    await expect(properties.locator("[data-profile-washout-empty]")).toContainText("Without a reliable human half-life");
+    if (slug === "bpc-157") {
+      await expect(properties).toContainText("No reliable human half-life is established; an elimination curve would imply precision the evidence does not have.");
+      await expect(properties.locator("[data-profile-washout-empty]")).toHaveCount(0);
+    } else {
+      await expect(properties.locator("[data-profile-washout-empty]")).toContainText("Without a reliable human half-life");
+    }
     await expect(page.locator("main a[href*='" + source + "']").first()).toBeAttached();
     if (slug === "bpc-157") {
       await expect(page.locator("dd").filter({ hasText: "8–6" })).toContainText("left the list unchanged");

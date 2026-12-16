@@ -2166,7 +2166,7 @@ const BASE: Entry[] = [
         ],
       },
       {
-        text: "The bladder report included 12 patients and the infusion pilot included two. Adding report counts does not establish how many distinct people took part.",
+        text: "The bladder report included 12 patients and the infusion pilot included two. Adding report counts does not establish how many distinct people took part, because the reports come from one clinic and concern different conditions.",
         sources: [
           { label: "Bladder study", url: "https://pubmed.ncbi.nlm.nih.gov/39325560/" },
           { label: "Infusion pilot", url: "https://pubmed.ncbi.nlm.nih.gov/40131143/" },
@@ -2185,7 +2185,7 @@ const BASE: Entry[] = [
       "Why is BPC-157's mechanism considered poorly defined?",
     ],
     mw: 1419.5,
-    pkNote: "The cited evidence does not establish a reliable circulating half-life in humans.",
+    pkNote: "No reliable human half-life is established; an elimination curve would imply precision the evidence does not have.",
   },
   {
     slug: "tb-500",
@@ -3527,7 +3527,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "bpc-157": {
     card: "A much-discussed repair peptide with little controlled human evidence.",
     availability: "Repair research spans animal models and three uncontrolled human pilots. A placebo-controlled hamstring study is underway.",
-    lead: "Eleven of twelve patients reported less knee pain after BPC-157 alone, but the clinic had no placebo group to measure how much relief came from the peptide.",
+    lead: "Eleven of the twelve patients given BPC-157 alone reported less knee pain, but the clinic had no placebo group to measure how much relief came from the peptide.",
   },
   "tb-500": {
     card: "The aged mice received LKKTETQ. The TB-500 sample contained Ac-LKKTETQ.",
@@ -3692,6 +3692,11 @@ export function halfLifeAnswer(h: Hormone): string {
 
 // Answer the identity question and distinguish what the cited records establish.
 const profileAnswers: Partial<Record<string, { q: string; a: string; evidence: string }>> = {
+  "bpc-157": {
+    q: "What is BPC-157?",
+    a: "A synthetic peptide tested in animal repair models and three uncontrolled human reports. The largest followed 16 knee-pain patients and had no placebo group.",
+    evidence: "PeptideHormone grades BPC-157 at the \"Preclinical\" evidence tier — the evidence is largely animal or in-vitro, with human data thin or absent. It is catalogued as a community research peptide outside the approved-drug system, and the tier is an editorial judgment about the public literature.",
+  },
   eloralintide: {
     q: "What is eloralintide?",
     a: "Eloralintide is an investigational 37-amino-acid peptide modeled on amylin. It activates amylin receptors. EloraTZP pairs eloralintide with tirzepatide.",
@@ -3731,7 +3736,7 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
   const faq = [
     profile ? { q: profile.q, a: profile.a } : {
       q: `What is ${h.name}${h.abbr ? ` (${h.abbr})` : ""}?`,
-      a: `${h.summary} Structurally it is ${h.class}.`,
+      a: h.lead,
     },
     {
       q: `How does ${label} work?`,
@@ -3741,7 +3746,7 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
       q: `How strong is the evidence for ${label}?`,
       a: profile?.evidence ?? (h.slug === "thymosin-alpha-1"
         ? "Thymosin α1 has been studied in human clinical trials. The phase 3 TESTS sepsis trial found no statistically significant difference in 28-day mortality. An older chronic hepatitis B trial reported a virologic response, which measures viral markers."
-        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature that can change as the science does.`),
+        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature.`),
     },
   ];
   if (h.halfLife || h.pkNote) {

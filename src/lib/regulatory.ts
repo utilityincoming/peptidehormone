@@ -778,7 +778,7 @@ export function regulatoryFaq(h: Hormone): { q: string; a: string } | undefined 
   const yes = entry.status === "approved";
   return {
     q: `Is ${label} FDA-approved?`,
-    a: `${yes ? "Yes" : "No"} — as of ${formatAsOf(entry.verified)}, ${label} is ${meta.clause}. ${entry.basis} Status is US-centric and can change; check the FDA record for the current position.`,
+    a: `${yes ? "Yes" : "No"} — as of ${formatAsOf(entry.verified)}, ${label} is ${meta.clause}. ${entry.basis} Status is US-centric and changes; check the FDA record for the current position.`,
   };
 }
 
