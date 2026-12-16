@@ -480,6 +480,9 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.receptor-more { position: relative; z-index: 1; }
+.receptor-more summary { cursor: pointer; }
+.receptor-more ul { margin: 4px 0 0; padding: 0; list-style: none; }
 .tier-pill {
   align-self: flex-start;
   border-radius: 999px;

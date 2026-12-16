@@ -33,6 +33,23 @@ test("a keyboard reader can widen profile prose with JavaScript disabled", async
   }
 });
 
+test("hidden catalog receptors stay in the metadata rank", async ({ page }) => {
+  await page.goto("/catalog");
+  const card = page.locator(".catalog-card", { has: page.getByRole("link", { name: /^Somatostatin/ }) });
+  const more = card.locator(".receptor-more");
+  await expect(more).toBeVisible();
+  await expect(more.locator("summary")).toHaveText("+3 more");
+  await more.locator("summary").click();
+  await expect(more).toContainText("SSTR3");
+  await expect(more).toContainText("SSTR5");
+  await expect(page).toHaveURL(/\/catalog$/);
+});
+
+test("the monograph keeps the sequence rail off the catalog card", async ({ page }) => {
+  await page.goto("/hormones/oxytocin");
+  await expect(page.locator(".signal-plate .sequence-anchor, .signal-plate .sequence-rail").first()).toBeVisible();
+});
+
 test("the compact catalog adapts from one column to four", async ({ page }) => {
   await page.goto("/catalog");
   const card = page.locator(".catalog-card").first();
