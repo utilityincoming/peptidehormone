@@ -175,23 +175,33 @@ export default function CatalogBrowser() {
             const extra = targets.length - shown.length;
             const tier = h.evidence ?? "Established";
             return (
-              <Link
+              <article
                 key={h.slug}
-                href={`/hormones/${h.slug}`}
-                className="catalog-card group min-w-0 bg-surface focus-visible:-outline-offset-4"
+                className="catalog-card group relative min-w-0 bg-surface"
               >
                 <CardArt slug={h.slug} family={h.family} clause={h.card} />
-                <h3 className="catalog-name group-hover:underline group-focus-visible:underline">
-                  {h.name}
-                  {h.abbr && <span className="font-mono text-[11px] font-normal"> · {h.abbr}</span>}
+                <h3 className="catalog-name">
+                  <Link href={`/hormones/${h.slug}`} className="after:absolute after:inset-0 group-hover:underline focus-visible:-outline-offset-4">
+                    {h.name}
+                    {h.abbr && <span className="font-mono text-[11px] font-normal"> · {h.abbr}</span>}
+                  </Link>
                 </h3>
                 <p className="catalog-desc text-secondary">{h.card}</p>
                 <div className="catalog-meta">
                   {match && <p>Matched {match.label}{match.note && ` · ${match.note}`}</p>}
                   <p className="receptor-row">
                     {shown.length ? shown.map((id) => `${RECEPTORS[id]} · ${ACTION_LABELS[documentedAction(h, id)]}`).join(" · ") : "Direct receptor action · Unknown"}
-                    {extra > 0 && <span> +{extra} more</span>}
                   </p>
+                  {extra > 0 && (
+                    <details className="receptor-more">
+                      <summary>+{extra} more</summary>
+                      <ul>
+                        {targets.slice(2).map((id) => (
+                          <li key={id}>{RECEPTORS[id]} · {ACTION_LABELS[documentedAction(h, id)]}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                   <p>
                     {h.mw ? <span>{h.mwApprox ? "≈" : "~"}{h.mw.toLocaleString()} Da</span> : null}
                     {h.mw && h.halfLife ? " · " : null}
@@ -199,7 +209,7 @@ export default function CatalogBrowser() {
                   </p>
                 </div>
                 <TierPill tier={tier} familyAccent={fam?.accent} />
-              </Link>
+              </article>
             );
           })}
         </div>
