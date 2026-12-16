@@ -10,6 +10,8 @@ import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare"
 import { insightsForFamily } from "@/lib/insights";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
+import { CardArt } from "@/components/CardArt";
+import { TierPill } from "@/components/TierPill";
 import { JsonLd } from "@/components/JsonLd";
 import { familyLd } from "@/lib/jsonld";
 import { composeMetaDescription, pageMetadata } from "@/lib/meta";
@@ -168,7 +170,6 @@ export default async function FamilyHub({
             </section>
 
             <section className="mt-12">
-              <Kicker>Signaling biology</Kicker>
               <h2 className="font-display text-2xl font-semibold">Key signals</h2>
               <div className="mt-5 overflow-hidden reference-card">
                 {family.signals.map((s, i) => {
@@ -197,7 +198,6 @@ export default async function FamilyHub({
             </section>
 
             <section className="mt-12">
-              <Kicker>Evidence</Kicker>
               <h2 className="font-display text-2xl font-semibold">Reference notes</h2>
               <ul className="mt-5 divide-y divide-ink/10">
                 {family.notes.map((n, i) => (
@@ -210,14 +210,14 @@ export default async function FamilyHub({
 
             {deepDives.length > 0 && (
               <section className="mt-12">
-                <Kicker>Reading room</Kicker>
+                {analogs.length === 0 && <Kicker>Reading room</Kicker>}
                 <h2 className="font-display text-2xl font-semibold">Deep-dives in this family</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   Long-form articles on how these molecules actually work — mechanism,
                   evidence, and the state of the science.
                 </p>
                 <div className="mt-6 grid items-start gap-3">
-                  {Array.from(readingGroups, ([subject, entries], index) => {
+                  {Array.from(readingGroups).sort(([a], [b]) => (a === "" ? -1 : b === "" ? 1 : 0)).map(([subject, entries], index) => {
                     const molecule = getHormone(subject);
                     return (
                       <details key={subject} open={index === 0} className="reference-card bg-surface">
@@ -257,12 +257,11 @@ export default async function FamilyHub({
                 </p>
                 <div className="mt-5 grid gap-px overflow-hidden reference-card bg-ink/10 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
                   {analogs.map((a) => (
-                    <Link key={a.slug} href={`/hormones/${a.slug}`} className="group bg-raised p-5 transition-colors hover:bg-inset focus-visible:bg-inset">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-display text-base font-semibold">{a.name}</span>
-                        <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${compoundTierClasses(a.evidence ?? "Established")}`}>{a.evidence ?? "Established"}</span>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-6 text-ink/60">{a.summary}</p>
+                    <Link key={a.slug} href={`/hormones/${a.slug}`} className="group flex flex-col gap-2 bg-raised p-4">
+                      <CardArt slug={a.slug} family={family.slug} clause={a.card || a.summary} />
+                      <span className="catalog-name">{a.name}</span>
+                      <p className="catalog-desc text-ink/60">{a.summary}</p>
+                      <TierPill tier={a.evidence ?? "Established"} familyAccent={family.accent} />
                     </Link>
                   ))}
                 </div>
@@ -278,20 +277,20 @@ export default async function FamilyHub({
               <ul className="mt-3 grid gap-2 text-sm">
                 {familyPair && (
                   <li>
-                    <SidebarAction href={compareHref(...familyPair)} kicker="Featured comparison">
+                    <SidebarAction href={compareHref(...familyPair)}>
                       {getHormone(familyPair[0])?.name} <span className="font-normal text-muted">vs</span> {getHormone(familyPair[1])?.name}
                     </SidebarAction>
                   </li>
                 )}
                 {hasCompareSection && (
                   <li>
-                    <SidebarAction href={`/compare#${family.slug}`} kicker="Browse">
+                    <SidebarAction href={`/compare#${family.slug}`}>
                       All {family.name.toLowerCase()} comparisons
                     </SidebarAction>
                   </li>
                 )}
                 <li>
-                  <SidebarAction href="/tools/compare" kicker="Interactive">
+                  <SidebarAction href="/tools/compare">
                     Build a custom lineup
                   </SidebarAction>
                 </li>
@@ -349,14 +348,13 @@ export default async function FamilyHub({
   );
 }
 
-function SidebarAction({ href, kicker, children }: { href: string; kicker: string; children: React.ReactNode }) {
+function SidebarAction({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       className="group flex items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3 py-2.5 transition-colors hover:border-accent"
     >
       <span className="grid min-w-0 flex-1">
-        <span className="font-mono text-[11px] uppercase tracking-wide text-muted">{kicker}</span>
         <span className="font-semibold leading-5 text-ink group-hover:text-accent">{children}</span>
       </span>
       <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>

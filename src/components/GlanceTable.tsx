@@ -3,6 +3,8 @@
 import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { TierPill } from "./TierPill";
+import { compoundHue } from "@/lib/evidence/compound";
 
 export interface GlanceRow {
   slug: string;
@@ -34,7 +36,7 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
     <div data-glance-table className="overflow-x-auto reference-card">
       <table className="glance-table w-full border-collapse text-left text-sm [&_:is(td,th)]:px-3">
         <thead>
-          <tr className="border-b border-ink/10 bg-panel text-xs uppercase tracking-wide text-muted">
+          <tr className="bg-panel text-xs uppercase tracking-wide text-muted">
             <Th disabled={rows.length < 2} onClick={() => setSort("name")} active={sort === "name"}>Molecule</Th>
             <th data-cell="receptor" className="p-4 font-medium">Receptor</th>
             <Th disabled={rows.length < 2} onClick={() => setSort("evidence")} active={sort === "evidence"}>Evidence</Th>
@@ -53,18 +55,38 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
                 {row.abbr && <span className="ml-2 font-mono text-xs text-ink/40">{row.abbr}</span>}
               </td>
               <td data-cell="receptor" data-label="Receptor" className="max-w-xs p-4 align-top leading-6 text-ink/65">{row.receptor}</td>
-              <td data-cell="evidence" className="p-4 align-top">
-                <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${row.evidenceClass}`}>{row.evidence}</span>
+              <td data-cell="evidence" className={`tier-rule tier-${compoundHue(row.evidence)} p-4 align-top`}>
+                <TierPill tier={row.evidence} />
               </td>
-              <td data-cell="mw" data-label="Mass (Da)" className="whitespace-nowrap p-4 align-top text-right font-mono text-xs tabular-nums text-ink/70">
-                {row.mw ? `${row.mwApprox ? "≈" : "~"}${row.mw.toLocaleString()}` : "—"}
+              <td data-cell="mw" data-label="Mass (Da)" className="whitespace-nowrap p-4 align-top text-right text-ink/70">
+                {row.mw ? (
+                  <>
+                    <span className="numeral">{row.mwApprox ? "≈" : "~"}{row.mw.toLocaleString()}</span>
+                    <span className="unit"> Da</span>
+                  </>
+                ) : "—"}
               </td>
-              <td data-cell="halflife" data-label="Half-life" className="min-w-[6rem] p-4 align-top leading-6 text-ink/70">{row.halfLife ?? "—"}</td>
+              <td data-cell="halflife" data-label="Half-life" className="min-w-[6rem] p-4 align-top leading-6 text-ink/70">
+                <HalfLife value={row.halfLife} />
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+function HalfLife({ value }: { value?: string }) {
+  if (!value) return "—";
+  const split = value.match(/^([^()]*)(\([^)]*\))?\s*$/);
+  const main = (split?.[1] ?? value).trim();
+  const note = split?.[2]?.trim();
+  return (
+    <>
+      <span className="numeral">{main}</span>
+      {note && <span className="halflife-note">{note}</span>}
+    </>
   );
 }
 

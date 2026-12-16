@@ -3,7 +3,7 @@
   background: var(--surface);
 }
 .hero { border-bottom: 1px solid var(--card-rule); }
-.title { font-size: clamp(2rem, 5.3vw, 4.25rem); font-weight: 300; line-height: 1.04; letter-spacing: -.05em; }
+.title { font-size: clamp(28px, 4vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
 .title > strong, .title > span { display: block; }
 .title strong { font-weight: 650; }
 .heroPlate { position: relative; overflow: hidden; background: #172825; border-radius: var(--card-radius); }
@@ -13,7 +13,7 @@
 .heroGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; padding-block: 1.75rem; }
 .heroCopy { display: contents; }
 .heroCopy h1, .heroLookup { grid-column: 1 / -1; }
-.heroCopy h1 { font-size: clamp(2.15rem, 9.5vw, 4rem); }
+.heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
   .heroPlate figcaption { position: static; background: #172825; padding: .35rem .45rem; font-size: 10px; }
@@ -21,7 +21,7 @@
 @media (min-width: 768px) {
   .heroGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 3rem; }
   .heroCopy { display: block; }
-  .heroCopy h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
   .heroCopy p { margin-top: 1rem; }
   .heroPlate { grid-column: 2; grid-row: 1 / span 2; }
   .heroLookup { grid-column: 1; }

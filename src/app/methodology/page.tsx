@@ -89,7 +89,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section kicker="Primary records" title="Sourcing">
+            <Section title="Sourcing">
               <P>
                 Every monograph&rsquo;s reference list was pulled live from{" "}
                 <a
@@ -154,7 +154,7 @@ export default function Methodology() {
               <EvidenceLadder />
             </Section>
 
-            <Section kicker="Claim review" title="Tiering the claim, not the compound">
+            <Section title="Tiering the claim, not the compound">
               <P>
                 The ladder above grades a whole molecule at a glance — useful, but coarse.
                 A single entry mixes claims of very different weight: a molecular weight you
@@ -181,7 +181,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section kicker="Catalog criteria" title="How molecules are classified">
+            <Section title="How molecules are classified">
               <P>
                 Alongside the evidence tier, each entry is tagged by what kind of molecule
                 it actually is — because &ldquo;peptide&rdquo; spans everything from a
@@ -213,7 +213,7 @@ export default function Methodology() {
               a reference and a sales page.
             </Callout>
 
-            <Section kicker="Clinical scope" title="Which product did the source describe?">
+            <Section title="Which product did the source describe?">
               <P>
                 Check the jurisdiction and the formulation on the label. An approval covers
                 the named drug product and indication. A research reagent with the same
@@ -221,7 +221,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section kicker="Funding" title="How the reference is funded">
+            <Section title="How the reference is funded">
               <P>{fundingStatement()}</P>
               <P>
                 The{" "}
@@ -235,7 +235,7 @@ export default function Methodology() {
               </P>
             </Section>
 
-            <Section kicker="Style note" title="How we write a claim">
+            <Section title="How we write a claim">
               <P>Write one checkable claim per sentence. Identify who measured what, in which
                 population or model. Distinguish an investigator’s paper from a sponsor’s announcement
                 and a trial registration from posted results.</P>

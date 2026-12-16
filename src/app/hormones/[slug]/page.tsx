@@ -220,7 +220,7 @@ export default async function HormonePage({
           {/* ── Main column ── */}
           <div className="profile-reading min-w-0">
             <fieldset aria-label="Reading width" className="reading-width mb-6 hidden sm:block">
-              <legend className="text-sm font-semibold">Reading width</legend>
+              <legend className="reading-width-label">Reading width</legend>
               <div className="mt-1 flex gap-4 text-sm">
                 <label><input type="radio" name="reading-width" value="standard" defaultChecked /> Standard</label>
                 <label><input type="radio" name="reading-width" value="wide" /> Wide</label>

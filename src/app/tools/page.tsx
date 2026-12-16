@@ -93,7 +93,6 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
                     <div className="mb-4">
                       <SignalToolArtwork kind={tool.preview} />
                     </div>
-                    <Kicker>{tool.tag}</Kicker>
                     <h2 className="mt-1.5 font-display text-xl font-semibold leading-snug">
                       {tool.name}
                     </h2>

@@ -48,7 +48,7 @@ export default function FamiliesPage() {
 
         <Container className="py-12 md:py-14">
           <div className="grid gap-px overflow-hidden reference-card bg-ink/10 md:grid-cols-2">
-            {FAMILIES.map((f) => {
+            {FAMILIES.map((f, index) => {
               const members = hormonesByFamily(f.slug);
               return (
                 <section key={f.slug} id={f.slug} aria-labelledby={`${f.slug}-title`} className="scroll-mt-24 bg-surface p-6 sm:p-7">
@@ -60,7 +60,7 @@ export default function FamiliesPage() {
                       <FamilyGlyph slug={f.slug} className="h-5 w-5" />
                     </span>
                     <div>
-                      <Kicker>Signaling family</Kicker>
+                      {(index === 0 || index === FAMILIES.length - 1) && <Kicker>Signaling family</Kicker>}
                       <h2 id={`${f.slug}-title`} className={`font-display text-xl font-semibold ${f.accent}`}>
                         <Link href={`/families/${f.slug}`} className="hover:underline">{f.name}</Link>
                       </h2>

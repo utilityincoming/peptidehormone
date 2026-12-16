@@ -510,7 +510,6 @@ export default function CyclePlanner({
       {peptides.length > 0 && (
         <section className="grid gap-5 lg:grid-cols-[1fr_1.05fr]">
           <div className="rounded-2xl border border-ink/10 bg-surface p-6">
-            <Kicker>Materials</Kicker>
             <h2 className="mb-4 font-display text-xl font-semibold">Supply list</h2>
             <ul className="space-y-2.5">
               {supply.map((l) => (
@@ -542,7 +541,6 @@ export default function CyclePlanner({
           {/* Evidence snapshot — reviews the stack's support instead of selling it */}
           <div className="cp-no-print flex flex-col justify-between rounded-2xl border border-ink/10 bg-surface p-6">
             <div>
-              <Kicker>Protocol review</Kicker>
               <h2 className="mt-2 font-display text-2xl font-semibold">
                 Evidence snapshot
               </h2>
