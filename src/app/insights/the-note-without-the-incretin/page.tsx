@@ -296,16 +296,21 @@ export default function Article() {
                 are evidence that the amylin axis, played alone, keeps delivering past the
                 26-week mark, which until 2025 was an open question. <Grade g="clinical" />
               </P>
+              <P>
+                The phase 2 trial excluded people with diabetes. The{" "}
+                <Link href="/pipeline#q4-2026" className={LINK}>October 28 registration in the Q4 2026 landscape</Link>{" "}
+                puts type 2 diabetes and elevated cardiovascular risk at the center of a
+                phase 3 eloralintide study. That study was still recruiting on December 14.
+              </P>
             </Section>
 
-            <Section title="Two receptor families, one syringe: EloraTZP">
+            <Section title="EloraTZP tested two separate injections">
               <P>
-                If a selective amylin agonist loses 20% on its own, the obvious experiment
-                is to add it to the best incretin. Lilly ran it in the harder population,
-                adults with obesity <Em>and</Em> type 2 diabetes, where every class loses
-                less weight. The phase 2b trial randomised 367 people across ten arms for 48
-                weeks and reported at EASD in Milan on 30 September 2026. It is a press
-                release and a conference presentation; the paper has not been published (
+                The earlier monotherapy trial enrolled adults without diabetes. Lilly
+                tested the combination in adults with obesity and type 2 diabetes.
+                The 48-week phase 2b trial randomized 367 participants across ten arms.
+                The figures below come from Lilly&rsquo;s announcement at EASD in Milan
+                on 30 September 2026 (
                 <a href={REF.eloraTzp} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lilly, September 2026
                 </a>
@@ -324,7 +329,7 @@ export default function Article() {
                   ],
                   [
                     "The arithmetic",
-                    "The combination beat tirzepatide by 8.5 points of weight, and eloralintide alone contributed 11 to 12 points in this population. Less than fully additive, which is what two satiety signals converging on the same hindbrain circuits would predict, and still the largest number reported in people with type 2 diabetes to date.",
+                    "At week 48, mean weight loss differed by 8.5 percentage points between the combination and tirzepatide 15 mg alone. Adding the two single-drug percentages would count the change seen with placebo twice.",
                   ],
                   [
                     "The cost",
@@ -337,14 +342,11 @@ export default function Article() {
                 ]}
               />
               <P>
-                The design language matters here. Cagrilintide with semaglutide, the
-                combination called CagriSema, is two pens;{" "}
-                <Link href="/hormones/amycretin" className={LINK}>amycretin</Link> is the
-                attempt to write GLP-1 and amylin into one peptide. EloraTZP is a third
-                answer: two separate molecules, co-formulated into one injection, each able
-                to keep its own pharmacokinetics. A two-week amylin agonist and a five-day
-                dual incretin in the same syringe is a mixture, not a molecule, and Lilly
-                says phase 3 of that co-formulation begins by the end of 2026.{" "}
+                CagriSema pairs cagrilintide with semaglutide.{" "}
+                <Link href="/hormones/amycretin" className={LINK}>Amycretin</Link>{" "}
+                carries GLP-1 and amylin activity on one peptide. In the EloraTZP trial,
+                participants received eloralintide and tirzepatide as separate injections.
+                Lilly announced plans to test a combined formulation in phase 3.{" "}
                 <Grade g="reference" />
               </P>
             </Section>
@@ -689,7 +691,7 @@ function EloraTzpFigure() {
 
       </EssayDiagram>
       <figcaption className="figure-caption">
-        Week 48 in 367 participants with obesity and type 2 diabetes (unpublished press release). Two receptor families, less than fully additive, and still the largest number yet in type 2 diabetes.
+        Lilly reported these week 48 estimates for a trial of 367 participants with obesity and type 2 diabetes. The combination arms used separate injections.
       </figcaption>
     </figure>
   );

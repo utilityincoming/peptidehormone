@@ -78,6 +78,33 @@ export default function Corrections() {
       <Container className="max-w-3xl py-16">
         <h1 className="page-title">Corrections</h1>
         <p className="page-summary">Each entry links to the corrected page and the record behind the change.</p>
+        <h2 className="mt-10 font-display text-xl font-semibold"><time dateTime="2026-12-15">December 15, 2026</time></h2>
+        <section className="space-y-3 border-b border-ink/10 py-6">
+          <h3 className="font-display text-2xl font-semibold">
+            <Link className={LINK} href="/hormones/insulin">Which registry records count as trials</Link>
+          </h3>
+          <p className="leading-7">
+            We counted every study type as an interventional trial. Of 6,374 insulin matches on December 15,
+            5,407 were interventional trials, 962 were observational studies and five were expanded-access records.
+            Monographs now separate the three counts. The pipeline counts interventional trials only.
+          </p>
+          <a href="https://clinicaltrials.gov/search?intr=EXPANSION%5BNone%5DInsulin" className={LINK}>
+            ClinicalTrials.gov insulin search across all study types
+          </a>
+        </section>
+        <section className="space-y-3 border-b border-ink/10 py-6">
+          <h3 className="font-display text-2xl font-semibold">
+            <Link className={LINK} href="/hormones/cck">Cholecystokinin and the CCK-8 assay</Link>
+          </h3>
+          <p className="leading-7">
+            Our PubMed search counted papers that used CCK-8 to measure cell viability. Requiring context
+            for the initials reduced the December 15 count from 48,315 to 16,181. Some relevant papers
+            that use only the abbreviation will also fall outside this search.
+          </p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43190423/" className={LINK}>
+            An excluded record that used Cell Counting Kit-8
+          </a>
+        </section>
         <h2 className="mt-10 font-display text-xl font-semibold"><time dateTime="2026-12-13">December 13, 2026</time></h2>
         {changes.map(item => <section key={item.path} className="space-y-3 border-b border-ink/10 py-6">
           <h3 className="font-display text-2xl font-semibold"><Link className={LINK} href={item.path}>{item.title}</Link></h3>

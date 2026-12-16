@@ -1,3 +1,4 @@
+import { LIVE_EVIDENCE } from "../../src/lib/evidence-live";
 import { expect, test, type Page } from "@playwright/test";
 import { NOTED_SLUGS } from "../../src/lib/supplier-notes";
 import { getHormone } from "../../src/lib/hormones";
@@ -204,7 +205,9 @@ test("the pipeline distinguishes curated registrations from ambiguous registry m
     .toHaveAttribute("href", "https://clinicaltrials.gov/study/NCT07668414");
 
   const noTrial = table.getByRole("rowgroup").filter({ hasText: "No registered trial documented" });
-  await expect(noTrial.locator('[data-molecule="epitalon"]')).toContainText("No match verifies");
+  await expect(noTrial.locator('[data-molecule="epitalon"]')).toContainText(
+    LIVE_EVIDENCE.epitalon.trials.total ? "No match verifies" : "No registered study in this search",
+  );
   expect(await table.locator("[data-molecule]").evaluateAll(rows => rows.every(row =>
     row.querySelectorAll("[data-position]").length === 1 &&
     row.textContent?.includes("registry matches:") && !row.textContent.includes("Unknown")
@@ -215,13 +218,15 @@ test("the pipeline distinguishes curated registrations from ambiguous registry m
   await expect(page.getByRole("region", { name: "Where this is going" })).toContainText("No verified intervention trial");
 });
 
-test("pipeline separates posted results, estimated completion and missing coverage", async ({ page }) => {
+test("pipeline separates posted results, estimated completion and registry counts", async ({ page }) => {
   await page.goto("/pipeline");
   await expect(page.locator('[data-molecule="ara-290"]').getByText("Results posted"))
     .toHaveAttribute("href", "https://clinicaltrials.gov/study/NCT02039687?tab=results");
   await expect(page.locator('[data-molecule="amycretin"]')).toContainText("Estimated primary completion in June 2028");
-  const missing = page.locator("tbody").filter({ has: page.locator('th[scope="rowgroup"]', { hasText: "Registry snapshot unavailable" }) });
-  await expect(missing.locator('[data-molecule="apelin"]')).toContainText("unavailable");
+  await expect(page.locator('th[scope="rowgroup"]', { hasText: "Registry snapshot unavailable" })).toHaveCount(0);
+  for (const slug of ["apelin", "elabela", "thymosin-alpha-1", "glutathione"]) {
+    await expect(page.locator(`[data-molecule="${slug}"]`)).toContainText(/registry matches: \d+/);
+  }
   await expect(page.getByText("No registered readout in snapshot")).toHaveCount(0);
 });
 
@@ -235,4 +240,37 @@ test("primer and glossary distinguish precursor stages", async ({ page }) => {
   for (const term of ["preprohormone", "prohormone"]) {
     await expect(page.locator("#" + term)).toBeVisible();
   }
+});
+
+test("monograph and pipeline separate registry study types", async ({ page }) => {
+  const { trials, registry, urls } = LIVE_EVIDENCE.insulin;
+  await page.goto("/hormones/insulin");
+  const section = page.getByRole("heading", { name: "In the literature", exact: true }).locator("..").locator("..");
+  for (const [label, count, url] of [
+    ["Interventional trials", trials.total, urls.trials],
+    ["Observational studies", registry.observational, urls.observational],
+    ["Expanded access", registry.expandedAccess, urls.expandedAccess],
+  ] as const) {
+    const link = section.getByRole("link").filter({ hasText: label });
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link).toContainText(count.toLocaleString("en-US"));
+  }
+
+  await page.goto("/pipeline");
+  await expect(page.locator('[data-molecule="insulin"]')).toContainText(`registry matches: ${trials.total} ·`);
+  await expect(page.locator('[data-molecule="apelin"] a', { hasText: "Registry search" }))
+    .toHaveAttribute("href", LIVE_EVIDENCE.apelin.urls.trials);
+});
+
+test("CCK exposes its scoped PubMed query separately from registry terms", async ({ page }) => {
+  await page.goto("/hormones/cck");
+  const record = LIVE_EVIDENCE.cck;
+  const link = page.getByRole("link").filter({ hasText: "PubMed records" });
+  await expect(link).toHaveAttribute("href", record.urls.papers);
+  await expect(link).toContainText(record.papers.total.toLocaleString("en-US"));
+  await expect(link).toContainText(record.papers.recent.toLocaleString("en-US"));
+  const details = page.locator("details").filter({ hasText: "Exact PubMed search" });
+  await details.locator("summary").click();
+  await expect(details.locator("code")).toHaveText(new URL(record.urls.papers).searchParams.get("term")!);
+  await expect(page.getByRole("link").filter({ hasText: "Interventional trials" })).toHaveAttribute("href", record.urls.trials);
 });

@@ -180,6 +180,8 @@ export default function Article() {
                   Schnitzer et&nbsp;al., NEJM, 2026
                 </a>
                 ). The investigators analyzed pain and weight separately. A lower pain score alone leaves open how much relief followed from carrying less weight.
+                The <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry snapshot</Link>{" "}
+                dates the first results posting for TRIUMPH-4 to December 9.
               </P>
             </Section>
             <Section title="Fewer kilograms leave the heart question open">

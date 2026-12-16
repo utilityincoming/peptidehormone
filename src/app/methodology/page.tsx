@@ -110,12 +110,29 @@ export default function Methodology() {
               </P>
               <P>
                 The {LIVE_EVIDENCE_RETRIEVED} snapshot covers {HORMONES.filter(h => LIVE_EVIDENCE[h.slug]).length} of {MOLECULES} molecules.
-                Where available, <Em>In the literature</Em> links to the exact searches for interventional
-                studies on <a href="https://clinicaltrials.gov/" className={LINK}>ClinicalTrials.gov</a> and
-                titles or abstracts in PubMed. Running those searches today may return different counts.
+                Each monograph’s <Em>In the literature</Em> section links to separate <a href="https://clinicaltrials.gov/" className={LINK}>ClinicalTrials.gov</a>{" "}
+                searches for interventional trials, observational studies and expanded access.
+                Only interventional trials contribute to the pipeline counts, phase bars and recruiting figures.
+                A combined phase 2/3 trial counts once in the total and once in each phase. Some trials list no numbered phase.
+                The live results change as records change.
                 A missing snapshot leaves coverage unresolved. A zero means the search returned no matches.
                 Matches may include related compounds. We check individual records before assigning a trial
                 phase and keep search counts out of evidence grades. The counts contain no results dates.
+              </P>
+              <P>
+                The <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry snapshot</Link>{" "}
+                groups trials by their registered phase. Its two combined phase 2/3 trials each
+                appear once in a separate bar, so the phase counts add up to 60 distinct trials.
+              </P>
+              <P>
+                PubMed searches use the Title/Abstract field, which also covers author keywords.
+                The same initials sometimes name unrelated things. CCK appears in papers about cholecystokinin
+                and in papers that used a cell counting kit. We search the full hormone name and require
+                supporting terms for ambiguous initials. For overlapping names such as glucagon and
+                glucagon-like peptide, we filter longer phrases and retain some mixed records through
+                specific terms such as “glucagon receptor.” These rules miss some relevant papers and leave
+                some unrelated matches. Open <Em>Exact PubMed search</Em> on affected monographs to check
+                the query. The recent count adds a publication-year filter to the same search.
               </P>
               <P>
                 One honest limit: monograph mechanisms <Em>summarize</Em> public

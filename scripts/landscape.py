@@ -93,6 +93,15 @@ def chart(key, title, items, note):
 def summarize(rows):
     if len({r['nct'] for r in rows}) != len(rows):
         raise ValueError('Duplicate NCT number')
+    lookup = {name.lower(): row['family'] for row in read('terms.csv')
+              for name in row['intervention_names'].split('|')}
+    for row in rows:
+        expected = {lookup[name.lower()] for name in row['interventions'].split('|')}
+        if sorted(expected) != row['families'].split('|'):
+            raise ValueError(f"Family mismatch for {row['nct']}")
+        countries = row['countries'].split('|')
+        if len(countries) != len(set(countries)):
+            raise ValueError(f"Repeated location for {row['nct']}")
     phase = Counter(r['phase'] for r in rows)
     places = Counter(c for r in rows for c in r['countries'].split('|') if c)
     families = Counter(c for r in rows for c in r['families'].split('|'))

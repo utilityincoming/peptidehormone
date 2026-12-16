@@ -21,7 +21,8 @@ test("the style note leads to dated corrections with open records", async ({ pag
   await expect(page.getByRole("heading", {name: "Six devices"}).locator("..").locator("ol li")).toHaveCount(6);
   await page.getByRole("link", {name: /Dated corrections/}).click();
   await expect(page).toHaveURL(/\/corrections$/);
-  await expect(page.locator("main time[datetime]")).toBeVisible();
+  await expect(page.locator('main time[datetime="2026-12-15"]')).toBeVisible();
+  await expect(page.locator('main time[datetime="2026-12-13"]')).toBeVisible();
   await expect(page.locator("main section a[href^=https]").first()).toBeVisible();
 });
 

@@ -30,14 +30,15 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm run check:voice
-      - run: node --test scripts/indexnow.test.mjs
+      - run: node --test scripts/indexnow.test.mjs scripts/fetch-evidence.test.mjs
       - name: Reproduce the landscape figures from the published records
         run: |
           python3 scripts/landscape.py
+          node scripts/landscape-png.mjs --check
           git diff --exit-code -- public/landscape/2026-q4 src/app/pipeline/q4-2026.json
       - name: Test the agent against disposable Redis and Postgres
         env:
-          AGENT_TEST_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
+          AGENT_TEST_POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
         run: |
           sudo apt-get install -y redis-server redis-tools
           redis-server --bind 127.0.0.1 --port 6391 --daemonize yes --save "" --appendonly no

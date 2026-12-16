@@ -1,7 +1,5 @@
 name: Refresh live evidence counts
 
-# Monthly pull of ClinicalTrials.gov + PubMed counts for every catalog molecule.
-# Opens a PR (never pushes to main) so a human eyeballs the diff before it ships.
 on:
   schedule:
     - cron: "17 6 1 * *"
@@ -13,21 +11,52 @@ permissions:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BRANCH: chore/evidence-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: npm ci
-      - run: npm run evidence:refresh
-      - uses: peter-evans/create-pull-request@v8
+      - name: Collect and validate the full catalog
+        run: |
+          cp src/lib/evidence-live.ts "$RUNNER_TEMP/previous.ts"
+          npm run evidence:refresh
+          npx --no-install tsx scripts/review-evidence.ts "$RUNNER_TEMP/previous.ts" > "$RUNNER_TEMP/review.md"
+          cp src/lib/evidence-live.ts "$RUNNER_TEMP/evidence-live.ts"
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the snapshot and flags before requesting a PR
+        uses: actions/upload-artifact@v7
         with:
-          branch: chore/evidence-refresh
-          title: "chore(evidence): monthly registry count refresh"
-          commit-message: "chore(evidence): refresh live registry counts"
-          body: |
-            Automated monthly refresh of `src/lib/evidence-live.ts` from ClinicalTrials.gov and PubMed.
-            Review the diff for any molecule whose count moved sharply – that usually means a search-term collision, not a literature event.
-          labels: evidence
-          delete-branch: true
+          name: evidence-review
+          path: |
+            ${{ runner.temp }}/evidence-live.ts
+            ${{ runner.temp }}/review.md
+          if-no-files-found: error
+      - name: Prepare a review branch and request a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/lib/evidence-live.ts docs/evidence
+          if git diff --cached --quiet; then
+            echo "No changes since the last refresh." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git switch -c "$BRANCH"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh registry counts for $(date -u +%F)"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
+          echo "[Review changes and open a PR]($compare)" >> "$GITHUB_STEP_SUMMARY"
+          if url=$(gh pr create --base main --head "$BRANCH" --title "Monthly evidence refresh $(date -u +%F)" --body-file "$RUNNER_TEMP/review.md" 2>"$RUNNER_TEMP/pr-error"); then
+            echo "[Review pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
+          elif grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-error"; then
+            echo "::warning::PR creation is disabled. Open the saved comparison from the run summary."
+            echo "GitHub requires a manual PR. Use the comparison above and include the review flags." >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat "$RUNNER_TEMP/pr-error" >&2
+            exit 1
+          fi

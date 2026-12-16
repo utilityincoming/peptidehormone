@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Live evidence counts for every catalog molecule — how much registered trial
- * activity and peer-reviewed literature exists for it RIGHT NOW, from the two
+ * activity and indexed literature exists for it, from the two
  * primary public registries. The monograph "In the literature" block renders
  * these as retrieval-stamped counts with a link to the exact live query, so a
  * reader can re-run the search and get the same (or a newer) number.
@@ -13,8 +13,8 @@
  * Sources
  *   ClinicalTrials.gov API v2  — studies whose INTERVENTION matches the molecule
  *     exactly (query.intr, EXPANSION[None]), by phase (aggFilters) + recruiting.
- *   PubMed E-utilities esearch — Title/Abstract hits for the molecule's name,
- *     abbreviation and verified brand aliases; plus the last-five-year slice.
+ *   PubMed E-utilities esearch — molecule-specific Title/Abstract queries,
+ *     with a second count restricted by publication year.
  *
  * Node 26 with tsx for the local editorial snapshot. Writes src/lib/evidence-live.ts.
  *   node scripts/fetch-evidence.mjs            # refresh everything
@@ -34,7 +34,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url, tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { "user-agent": UA, accept: "application/json" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (e) {
@@ -65,7 +65,7 @@ function readAliases() {
 
 // Abbreviations too ambiguous to search on their own (they collide with
 // unrelated terms in the literature). The full name still carries the query.
-const SKIP_ABBR = new Set(["GH", "GIP", "MGF", "CNP", "ADH", "SST", "IAPP", "Tβ4", "α-MSH", "GDF-8"]);
+const SKIP_ABBR = new Set(["ELA", "GH", "GIP", "MGF", "CNP", "ADH", "SST", "IAPP", "Tβ4", "α-MSH", "GDF-8"]);
 
 // Molecule-specific extra terms the catalog name alone would miss — verified
 // INNs and the spellings the literature actually uses. Additive only.
@@ -120,41 +120,105 @@ const PM = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi";
 const ctQuery = (terms) => terms.map((t) => `EXPANSION[None]${/[\s-]/.test(t) ? `"${t}"` : t}`).join(" OR ");
 const pmQuery = (terms) => terms.map((t) => `"${t}"[tiab]`).join(" OR ");
 
+// Keep registry aliases separate. PubMed tokenizes hyphens and folds case,
+// so e.g. CCK also matches the unrelated Cell Counting Kit-8 assay.
+const contextual = {
+  cck: ["CCK", "CCK receptor", "CCK receptors", "CCK neurons", "CCK release", "satiety", "gastrin"],
+  lh: ["LH", "FSH", "GnRH", "gonadotropin", "gonadotrophin", "ovulation", "testosterone", "LH surge", "LH pulses"],
+  anp: ["ANP", "natriuretic", "BNP", "NPPA", "atrial", "natriuresis"],
+  crh: ["CRH", "corticotropin", "corticotrophin", "ACTH", "CRH neurons", "hypothalamic", "cortisol"],
+  trh: ["TRH", "thyrotropin", "thyroid", "TSH", "prolactin", "TRH receptor"],
+  pth: ["PTH", "parathyroid", "calcium", "phosphate", "vitamin D", "osteoporosis", "bone", "hyperparathyroidism"],
+  dsip: ["DSIP", "sleep", "peptide", "nonapeptide"],
+};
+
+// A longer molecule name can contain the entire shorter name. Retain mixed
+// papers when they independently name a familiar endpoint or receptor.
+const overlaps = {
+  glucagon: ["glucagon-like peptide", "glucagon receptor", "glucagon secretion", "plasma glucagon", "glucagon levels", "glucagon concentrations"],
+  calcitonin: ["calcitonin gene related peptide", "calcitonin receptor", "serum calcitonin", "salmon calcitonin", "calcitonin levels"],
+  insulin: ["insulin-like growth factor", "insulin resistance", "insulin sensitivity", "insulin secretion", "insulin therapy", "insulin receptor", "plasma insulin", "insulin levels"],
+};
+
+export function pubmedQuery(slug, terms) {
+  if (slug === "vasopressin") return pmQuery(["vasopressin", "antidiuretic hormone", "desmopressin"]);
+  if (slug === "retatrutide") return pmQuery(["retatrutide", "LY3437943"]);
+  if (slug === "secretin") {
+    return `(${pmQuery(terms)}) NOT (${pmQuery(["PilQ", "YscC", "secretin domain", "outer membrane secretin", "TonB"])})`;
+  }
+  if (Object.hasOwn(contextual, slug)) {
+    const [short, ...context] = contextual[slug];
+    const names = terms.filter(t => t !== short);
+    if (slug === "lh") names.push("luteinising hormone");
+    return `${pmQuery(names)} OR ("${short}"[tiab] AND (${pmQuery(context)}))`;
+  }
+  if (Object.hasOwn(overlaps, slug)) {
+    const [longer, ...specific] = overlaps[slug];
+    return `((${pmQuery(terms)}) NOT "${longer}"[tiab]) OR (${pmQuery(specific)})`;
+  }
+  return pmQuery(terms);
+}
+
 async function ctCount(q, extra = "") {
   const url = `${CT}?query.intr=${encodeURIComponent(q)}&countTotal=true&pageSize=1&fields=NCTId${extra}`;
-  return (await getJson(url)).totalCount ?? 0;
+  const { totalCount } = await getJson(url);
+  if (!Number.isSafeInteger(totalCount) || totalCount < 0) throw new Error("Invalid ClinicalTrials.gov count");
+  return totalCount;
 }
 async function pmCount(term) {
   const url = `${PM}?db=pubmed&retmode=json&retmax=0&term=${encodeURIComponent(term)}`;
-  return Number((await getJson(url)).esearchresult?.count ?? 0);
+  const { esearchresult } = await getJson(url);
+  if (!/^\d+$/.test(esearchresult?.count) || esearchresult.error) throw new Error("Invalid PubMed count");
+  return Number(esearchresult.count);
 }
 
 const FIVE_Y = new Date().getFullYear() - 4; // inclusive: this year plus the previous four
 
-async function fetchOne(h, aliases) {
-  const terms = termsFor(h, aliases);
-  const cq = ctQuery(terms);
-  const pq = pmQuery(terms);
-
-  const total = await ctCount(cq);
-  const phases = {};
-  for (const p of ["1", "2", "3", "4"]) {
-    phases[p] = await ctCount(cq, `&aggFilters=phase:${p}`);
-    await sleep(150);
-  }
-  const recruiting = await ctCount(cq, "&filter.overallStatus=RECRUITING");
-  await sleep(400); // NCBI: max 3 req/s without an API key
+export async function fetchPapers(slug, terms) {
+  const pq = pubmedQuery(slug, terms);
   const papers = await pmCount(pq);
   await sleep(400);
   const recent = await pmCount(`(${pq}) AND ${FIVE_Y}:3000[dp]`);
 
   return {
-    terms,
-    trials: { total, phase1: phases["1"], phase2: phases["2"], phase3: phases["3"], phase4: phases["4"], recruiting },
     papers: { total: papers, recent, recentSince: FIVE_Y },
+    url: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pq)}`,
+  };
+}
+
+export async function fetchOne(h, aliases) {
+  const terms = termsFor(h, aliases);
+  const cq = ctQuery(terms);
+
+  // Apply the same study-type filters to counts and reader-facing links.
+  const search = (type) => `&aggFilters=studyType:${type}`;
+  const link = (type) => `https://clinicaltrials.gov/search?intr=${encodeURIComponent(cq)}${search(type)}`;
+  const all = await ctCount(cq);
+  const total = await ctCount(cq, search("int"));
+  const observational = await ctCount(cq, search("obs"));
+  const expandedAccess = await ctCount(cq, search("exp"));
+  if (total + observational + expandedAccess !== all) {
+    throw new Error("ClinicalTrials.gov study types do not reconcile");
+  }
+  const phases = {};
+  for (const p of ["1", "2", "3", "4"]) {
+    phases[p] = await ctCount(cq, `${search("int")},phase:${p}`);
+    await sleep(150);
+  }
+  const recruiting = await ctCount(cq, search("int") + "&filter.overallStatus=RECRUITING");
+  await sleep(400); // NCBI: max 3 req/s without an API key
+  const { papers, url } = await fetchPapers(h.slug, terms);
+
+  return {
+    terms,
+    registry: { all, observational, expandedAccess },
+    trials: { total, phase1: phases["1"], phase2: phases["2"], phase3: phases["3"], phase4: phases["4"], recruiting },
+    papers,
     urls: {
-      trials: `https://clinicaltrials.gov/search?intr=${encodeURIComponent(cq)}`,
-      papers: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pq)}`,
+      trials: link("int"),
+      observational: link("obs"),
+      expandedAccess: link("exp"),
+      papers: url,
     },
   };
 }
@@ -171,10 +235,12 @@ function emit(data, retrieved) {
 export interface LiveEvidence {
   /** The exact search terms used (name, abbreviation, verified aliases). */
   terms: string[];
+  registry: { all: number; observational: number; expandedAccess: number };
+  /** Only interventional studies contribute to these counts. */
   trials: { total: number; phase1: number; phase2: number; phase3: number; phase4: number; recruiting: number };
   papers: { total: number; recent: number; recentSince: number };
   /** The live queries the counts came from — re-run them to check. */
-  urls: { trials: string; papers: string };
+  urls: { trials: string; observational: string; expandedAccess: string; papers: string };
 }
 
 export const LIVE_EVIDENCE_RETRIEVED = ${JSON.stringify(retrieved)};
@@ -222,7 +288,7 @@ async function main() {
   console.log(`wrote src/lib/evidence-live.ts (${Object.keys(data).length} molecules, ${retrieved})`);
 }
 
-main().catch((e) => {
+if (import.meta.main) main().catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });

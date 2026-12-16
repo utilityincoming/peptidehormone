@@ -156,6 +156,11 @@ export default function Article() {
                 drug. Any trial that matters has to show an effect that is not just appetite
                 suppression wearing a new label.
               </Callout>
+              <P>
+                A separate phase 2 study asks whether semaglutide helps people with cannabis
+                use disorder. In the <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 trial snapshot</Link>,
+                the registry listed that study as awaiting recruitment.
+              </P>
             </Section>
 
             <Section title="What brenipatide actually is">

@@ -20,6 +20,7 @@ const REF = {
   tatemoto: "https://pubmed.ncbi.nlm.nih.gov/9792798/", // Tatemoto et al. 1998, BBRC — apelin isolated from bovine stomach
   chng: "https://pubmed.ncbi.nlm.nih.gov/24316148/", // Chng et al. 2013, Dev Cell — ELABELA, a second APJ ligand required in zebrafish
   pauli: "https://pubmed.ncbi.nlm.nih.gov/24407481/", // Pauli et al. 2014, Science — Toddler, the same peptide, found independently
+  monnerat: "https://pubmed.ncbi.nlm.nih.gov/43035494/",
   demota: "https://pubmed.ncbi.nlm.nih.gov/15231996/", // De Mota et al. 2004, PNAS — apelin opposes vasopressin
   japp: "https://pubmed.ncbi.nlm.nih.gov/20385929/", // Japp et al. 2010, Circulation — acute apelin infusion in healthy humans
   barnes: "https://pubmed.ncbi.nlm.nih.gov/23519586/", // Barnes et al. 2013, Circ Heart Fail — sustained APJ agonism in heart failure
@@ -37,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What does apelin do?",
-    a: "In people, infusing the stable 13-amino-acid form raises cardiac output and lowers blood pressure and peripheral resistance, and a six-hour infusion did the same in patients with chronic heart failure. In the brain it is made in the same neurons as vasopressin and pushes fluid balance the other way, increasing water loss. It is also released by fat and by contracting muscle; in aging mice, restoring the signal improved muscle function. Those last effects are established in animals and associations in people, not as an approved treatment.",
+    a: "In people, infusing the stable 13-amino-acid form raises cardiac output and lowers blood pressure and peripheral resistance, and a six-hour infusion did the same in patients with chronic heart failure. Apelin-17 increased urine output in lactating mice. In 15 healthy adults with experimentally induced water retention, intravenous [Pyr¹]apelin-13 made no clinically meaningful difference to urine output versus placebo. It is also released by fat and by contracting muscle; in aging mice, restoring the signal improved muscle function. Those last effects are established in animals and associations in people, not as an approved treatment.",
   },
   {
     q: "What is the difference between apelin-13 and apelin-36?",
@@ -233,24 +234,33 @@ export default function Article() {
                 heart-failure treatment.
               </P>
               <P>
-                The same peptide has a second, older job in fluid balance. Apelin and
-                vasopressin are made in the same magnocellular neurons of the
-                hypothalamus. Vasopressin tells the kidney to keep water. Apelin
-                inhibits those neurons, lowers vasopressin release, and increases
+                De Mota and colleagues found apelin and vasopressin in the same
+                hypothalamic neurons in lactating rats. Delivering apelin into the brain
+                dampened the firing of those neurons. In lactating mice, apelin-17
+                given by that route lowered circulating vasopressin and increased
                 urine output (
                 <a href={REF.demota} target="_blank" rel="noopener noreferrer" className={LINK}>
                   De&nbsp;Mota et&nbsp;al., 2004
                 </a>
-                ). Water deprivation pushes the pair in opposite directions: vasopressin
-                out into the blood, apelin held back in the cell. It is a push-pull
-                pair inside one neuron, analogous to the way the{" "}
+                ).
+              </P>
+              <P>
+                <a href={REF.monnerat} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  Monnerat and colleagues
+                </a>{" "}
+                induced water retention in 15 healthy adults. Each received intravenous
+                [Pyr¹]apelin-13 at two doses and placebo on separate visits. Neither dose
+                produced a clinically meaningful difference in four-hour urine output
+                versus placebo. The peptide, route and population all differed from the mouse experiment.
+              </P>
+              <P>
+                The pairing of apelin and vasopressin in rodents recalls how the{" "}
                 <Link href="/insights/the-heart-is-a-gland" className={LINK}>
                   natriuretic peptides
                 </Link>{" "}
                 oppose aldosterone from a different gland. The receptor class is
                 different — APJ is an ordinary GPCR, the natriuretic receptors are
-                guanylyl cyclases — and the peptide is different. The logic, shed the
-                fluid, rhymes.{" "}
+                guanylyl cyclases — and the peptide is different.{" "}
                 <Link href="/insights/four-ways-to-hear-a-hormone" className={LINK}>
                   Which receptor class
                 </Link>{" "}
