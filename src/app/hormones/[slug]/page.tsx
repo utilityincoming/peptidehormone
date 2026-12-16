@@ -82,6 +82,7 @@ export default async function HormonePage({
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
+  const statusLabel = h.slug === "bpc-157" ? "Not compounding-eligible" : regMeta?.label;
 
   // Lineage = the native hormone plus every analog engineered from it. Show a
   // comparison deep-link whenever this molecule sits in such a lineage.
@@ -171,7 +172,7 @@ export default async function HormonePage({
                   title={`Regulatory status (US): ${regMeta.clause}`}
                   className={`rounded-sm border px-3 py-1 font-medium underline-offset-2 hover:underline ${regulatoryClasses(regMeta.hue)}`}
                 >
-                  US status · {regMeta.label}
+                  US status · {statusLabel}
                 </a>
               )}
             </div>
@@ -358,13 +359,19 @@ export default async function HormonePage({
                     </div>
                   )}
                 </div>
-                {h.halfLifeMin ? <HalfLifeOverlay hormones={[h]} /> : <p data-profile-washout-empty className="figure-note mt-3">{claimByField.experimental_model && !h.halfLife
-                  ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
-                  : h.slug === "cjc-1295"
-                    ? "The study gives a range for the DAC form. A single curve would hide that spread."
-                    : h.slug === "tesamorelin"
-                      ? "A single curve would combine two formulations with different elimination times."
-                      : "No single half-life was selected for an elimination curve."}</p>}
+                {h.halfLifeMin ? (
+                  <HalfLifeOverlay hormones={[h]} />
+                ) : h.slug === "bpc-157" ? null : (
+                  <p data-profile-washout-empty className="figure-note mt-3">
+                    {claimByField.experimental_model && !h.halfLife
+                      ? `${claimByField.experimental_model.scopeNote} Without a reliable human half-life, an elimination curve would give a false impression of precision.`
+                      : h.slug === "cjc-1295"
+                        ? "The study gives a range for the DAC form. A single curve would hide that spread."
+                        : h.slug === "tesamorelin"
+                          ? "A single curve would combine two formulations with different elimination times."
+                          : "No single half-life was selected for an elimination curve."}
+                  </p>
+                )}
                 <p className="mt-3 text-xs leading-5 text-ink/40">
                   Each figure carries
                   its own provenance tier, and the floor is the weakest of them, as the{" "}
@@ -388,7 +395,7 @@ export default async function HormonePage({
 
             <RelatedMolecules items={neighbors} reasons={neighborReasons[h.slug]} />
 
-            {h.slug === "bpc-157" && <BpcHumanEvidence>{!h.narrative?.length && bridge}</BpcHumanEvidence>}
+            {h.slug === "bpc-157" && <BpcHumanEvidence />}
 
             {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
               <section className="profile-section">
@@ -439,7 +446,7 @@ export default async function HormonePage({
                     <span
                       className={`rounded-sm border px-3 py-1 text-xs font-medium ${regulatoryClasses(regMeta.hue)}`}
                     >
-                      US status · {regMeta.label}
+                      US status · {statusLabel}
                     </span>
                     <span className="text-sm leading-6 text-ink/70">
                       {h.abbr ?? h.name} is {regMeta.clause}.

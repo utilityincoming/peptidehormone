@@ -1,6 +1,6 @@
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { Kicker } from "@/components/Kicker";
-import type { ReactNode } from "react";
+import { Children, Fragment, cloneElement, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
 import { statusNote } from "@/lib/status-note";
 import { alsoOnFor } from "@/lib/insights";
@@ -29,8 +29,41 @@ export function Section({ title, kicker, children }: { title: string; kicker?: s
   );
 }
 
+/** Space before a parenthesis, space after an em dash, none inside parentheses, none after a compound hyphen. */
+export function normalizeProse(children: ReactNode): ReactNode {
+  const nodes = Children.toArray(children).flatMap((node) =>
+    isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment
+      ? Children.toArray(node.props.children)
+      : [node],
+  );
+  const walked = nodes.map((node) =>
+    isValidElement<{ children?: ReactNode }>(node) && node.props.children != null
+      ? cloneElement(node, { ...node.props, children: normalizeProse(node.props.children) })
+      : node,
+  );
+  const out: ReactNode[] = [];
+  for (let i = 0; i < walked.length; i++) {
+    const cur = walked[i];
+    const prev = out[out.length - 1];
+    const next = walked[i + 1];
+    if (typeof cur !== "string") {
+      out.push(cur);
+      continue;
+    }
+    let text = cur.replace(/\(\s+/g, "(").replace(/[^\S\n]+\)/g, ")");
+    text = text.replace(/—(?=\S)/g, "— ");
+    if (text.trim() === "" && typeof prev === "string" && /\($/.test(prev) && isValidElement(next)) continue;
+    if (text.trim() === "" && isValidElement(prev) && typeof next === "string" && /^\s*\)/.test(next)) continue;
+    if (isValidElement(prev) && /^\(/.test(text)) text = ` ${text}`;
+    if (isValidElement(next) && /-\s+$/.test(text)) text = text.replace(/-\s+$/, "-");
+    if ((isValidElement(next) || (typeof next === "string" && /^\S/.test(next))) && /—$/.test(text)) text = `${text} `;
+    out.push(text);
+  }
+  return out;
+}
+
 export function P({ children }: { children: ReactNode }) {
-  return <p className="article-prose">{children}</p>;
+  return <p className="article-prose">{normalizeProse(children)}</p>;
 }
 
 export function Em({ children }: { children: ReactNode }) {

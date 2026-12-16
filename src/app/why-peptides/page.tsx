@@ -120,7 +120,7 @@ export default function WhyPeptides() {
               </P>
             </Section>
 
-            <Section title="Who makes this.">
+            <Section kicker="Method" title="Who makes this.">
               <P>
                 One person maintains Peptide Hormone. Each entry links a claim to what a lab measured,
                 a trial registered or a regulator decided. The authority rests with the records in
@@ -135,9 +135,16 @@ export default function WhyPeptides() {
                 A receptor experiment tells you where a molecule binds. To find out whether
                 anyone felt better, open the trial and look for the outcome it measured.
               </P>
+              <P>
+                We are bullish on the science and sceptical on the page. A signaling system
+                this old, this economical and this suddenly writable has earned the first. A
+                field where a mechanism can be three rungs above its evidence has earned the
+                second.
+              </P>
               <ul className="space-y-2.5 text-[15px] leading-7">
                 <CrossLink href="/catalog" label="Browse the catalog — every molecule, graded and cross-linked" />
-                <CrossLink href="/insights/peptide-half-life-engineering" label="How semaglutide lasts a week: two minutes to seven days" />
+                <CrossLink href="/insights/peptide-half-life-engineering" label="How long does semaglutide last? Two minutes to seven days — How the gap was engineered." />
+                <CrossLink href="/methodology" label="Methodology" />
               </ul>
             </Section>
 

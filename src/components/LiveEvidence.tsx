@@ -121,14 +121,24 @@ export default function LiveEvidenceBlock({ slug, label }: { slug: string; label
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm text-secondary">
         <span>Other registry matches</span>
-        <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
-          href={d.urls.observational} target="_blank" rel="noopener noreferrer">
-          Observational studies · {n(d.registry.observational)}
-        </a>
-        <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
-          href={d.urls.expandedAccess} target="_blank" rel="noopener noreferrer">
-          Expanded access · {n(d.registry.expandedAccess)}
-        </a>
+        {d.registry.observational === 0 && d.registry.expandedAccess === 0 ? (
+          <span>No observational or expanded-access records.</span>
+        ) : (
+          <>
+            {d.registry.observational > 0 && (
+              <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+                href={d.urls.observational} target="_blank" rel="noopener noreferrer">
+                Observational studies · {n(d.registry.observational)}
+              </a>
+            )}
+            {d.registry.expandedAccess > 0 && (
+              <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+                href={d.urls.expandedAccess} target="_blank" rel="noopener noreferrer">
+                Expanded access · {n(d.registry.expandedAccess)}
+              </a>
+            )}
+          </>
+        )}
       </div>
       <p className="mt-2 text-xs leading-5 text-secondary">
         {separateQuery ? "ClinicalTrials.gov terms" : "Searched as"}{" "}{d.terms.map((t, i) => (

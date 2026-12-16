@@ -9,7 +9,7 @@ import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 import { GlossaryTip as Term } from "@/components/GlossaryTip";
-import { AlsoOn } from "@/components/insight";
+import { AlsoOn, normalizeProse } from "@/components/insight";
 
 const insight = getInsight("getting-the-molecule-in")!;
 
@@ -290,7 +290,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="text-[15px] leading-7 text-ink/75">{children}</p>;
+  return <p className="text-[15px] leading-7 text-ink/75">{normalizeProse(children)}</p>;
 }
 
 function Em({ children }: { children: React.ReactNode }) {

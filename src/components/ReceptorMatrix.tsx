@@ -81,7 +81,7 @@ export function ReceptorMatrix({ hormones, diffOnly = false, disabled = false }:
         <Link href={`/hormones/${h.slug}#mechanism`} className="font-medium underline">{h.name}</Link>
         {" · "}{h.receptorActions === "indirect" ? "Receptor-independent mechanism. " :
           h.receptorActions === "unidentified" || !h.receptorActions ? "Direct receptor unknown. " : ""}
-        {h.receptor}
+        {h.receptor.replace(/^No established receptor(?:[;.]|\s)+/i, "")}
         <MechanismEvidence hormone={h} />
       </li>)}
     </ul>
