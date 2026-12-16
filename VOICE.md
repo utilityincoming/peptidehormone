@@ -1,5 +1,7 @@
 # Peptide Hormone voice
 
+The name is two words. In running text, sentence case: Peptide Hormone. In the wordmark, title case: Peptide Hormone. Do not close the words into PeptideHormone. The domain stays peptidehormone.com.
+
 Write as a reference editor addressing a curious reader. Use ordinary verbs, name the molecule and distinguish measurements in people from modeling or laboratory observations. Give each page at least one declarative sentence that makes a checkable claim. If a line asks the reader to act, it should explain what they can learn. Remove a pitch that adds no information.
 
 ## Six devices

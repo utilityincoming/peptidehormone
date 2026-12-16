@@ -13,7 +13,7 @@ const MOLECULES = HORMONES.length;
 const FAMILY_COUNT = FAMILIES.length;
 
 const DESCRIPTION =
-  "The body already speaks in peptides — short chains of amino acids that carry almost every instruction worth giving. This is why PeptideHormone exists: to map that language, and the engineering now rewriting it, with equal parts wonder and rigor.";
+  "The body already speaks in peptides — short chains of amino acids that carry almost every instruction worth giving. This is why Peptide Hormone exists: to map that language, and the engineering now rewriting it, with equal parts wonder and rigor.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/why-peptides",
