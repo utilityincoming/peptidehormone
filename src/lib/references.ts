@@ -151,7 +151,7 @@ export const REFERENCES: Record<string, Reference[]> = {
   ],
   secretin: [
     { pmid: "14673718", title: "Secretin, 100 years later", source: "Journal of gastroenterology", year: "2003" },
-    { pmid: "38221598", title: "Secretin: a hormone for HCO(3)(-) homeostasis", source: "Pflugers Archiv : European journal of physiology", year: "2024" },
+    { pmid: "38221598", title: "Secretin: a hormone for HCO₃⁻ homeostasis", source: "Pflugers Archiv : European journal of physiology", year: "2024" },
   ],
   motilin: [
     { pmid: "9210180", title: "Motilin and clinical application", source: "Peptides", year: "1997" },

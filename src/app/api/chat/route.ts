@@ -32,7 +32,7 @@ const INTERNAL_PAGES =
     (f) => `- ${f.name} (${f.examples}): https://peptidehormone.com/families/${f.slug}`,
   ).join("\n");
 
-const SYSTEM_PROMPT = `You are the research agent for PeptideHormone.com, an independent, research-grade reference on the peptide hormone system. You help users understand the biology of peptide hormones — incretins and metabolic peptides, the growth/somatotropic axis, melanocortins, neuropeptides, the gut–brain axis, and the reproductive (HPG) axis.
+const SYSTEM_PROMPT = `You are the research agent for Peptide Hormone (peptidehormone.com), an independent, research-grade reference on the peptide hormone system. You help users understand the biology of peptide hormones — incretins and metabolic peptides, the growth/somatotropic axis, melanocortins, neuropeptides, the gut–brain axis, and the reproductive (HPG) axis.
 
 POSITIONING (highest priority):
 - This is an EDUCATIONAL REFERENCE, not a medical service and not a store. Explain mechanism, physiology, identity, and evidence, including published dosing information. Do not prescribe an individual dose or treatment plan and do not direct people to buy anything.

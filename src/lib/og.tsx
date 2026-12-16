@@ -46,7 +46,9 @@ export function ogFonts() {
   return fontCache;
 }
 
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="${mark.field}"/><path d="${mark.backbone} ${mark.pocket}" fill="none" stroke="${mark.signal}" stroke-width="2.8" stroke-linejoin="round"/><path d="${mark.junction}" fill="${mark.signal}"/></svg>`;
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}" fill="none"><path d="${mark.stroke}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const MONOGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.monogramViewBox}" fill="none"><path d="${mark.monogram}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const MONOGRAM_URI = `data:image/svg+xml,${encodeURIComponent(MONOGRAM_SVG)}`;
 const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#c9d5cc"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
 const MARK_URI = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
 
@@ -81,12 +83,13 @@ export function ogImage({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" src={`data:image/svg+xml,${encodeURIComponent(grid)}`} width={1200} height={630} style={{position:"absolute", top:0, left:0}} />
-      <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+      <img alt="" src={MONOGRAM_URI} width={96} height={48} style={{position:"absolute", top:48, right:48}} />
+      <img alt="" src={MONOGRAM_URI} width={96} height={48} style={{position:"absolute", bottom:48, right:48}} />
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img width={44} height={44} src={MARK_URI} alt="" />
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 600, letterSpacing: "-0.02em" }}>
-          <span>Peptide</span>
-          <span style={{ color: "#486458", marginLeft: 7 }}>Hormone</span>
+        <img width={48} height={48} src={MARK_URI} alt="" />
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 600, letterSpacing: "-0.01em" }}>
+          Peptide Hormone
         </div>
       </div>
 

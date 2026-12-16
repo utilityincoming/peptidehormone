@@ -30,7 +30,7 @@ export interface PassEmail {
 }
 
 export function passEmailSubject(): string {
-  return "Your PeptideHormone Research Pass code";
+  return "Your Peptide Hormone Research Pass code";
 }
 
 export function passEmailText({ code, researchUrl }: PassEmail): string {

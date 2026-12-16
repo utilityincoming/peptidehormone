@@ -11,20 +11,18 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`page-shell ${className}`}>{children}</div>;
 }
 
-export function PeptideMark({ className = "" }: { className?: string }) {
-  return <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-    <rect width="40" height="40" rx="6" fill={mark.field} />
-    <path d={mark.backbone + " " + mark.pocket} stroke={mark.signal} strokeWidth="2.8" strokeLinejoin="round" />
-    <path d={mark.junction} fill={mark.signal} />
+export function PeptideMark({ className = "", solid = false }: { className?: string; solid?: boolean }) {
+  return <svg viewBox={mark.viewBox} fill="none" className={className} aria-hidden="true">
+    <path d={mark.stroke} stroke={mark.coral} strokeWidth={solid ? 7 : 2.6} strokeLinejoin="round" strokeLinecap="round" />
   </svg>;
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <Link href="/" className={`brand-lockup inline-flex items-center gap-2.5 ${className}`}>
-      <PeptideMark className="size-8 shrink-0" />
-      <span className="font-display text-[15px] font-semibold tracking-tight">
-        Peptide <span className="text-muted">Hormone</span>
+    <Link href="/" className={`brand-lockup inline-flex items-center gap-2 ${className}`}>
+      <PeptideMark className="size-6 shrink-0" />
+      <span className={`text-[15px] font-semibold tracking-[-0.01em] ${compact ? "max-[479px]:hidden" : ""}`}>
+        Peptide Hormone
       </span>
     </Link>
   );
@@ -41,7 +39,7 @@ export function SiteHeader() {
   return (
     <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface/80 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <Wordmark />
+        <Wordmark compact />
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
           <nav id="primary-nav" aria-label="Site" className="hidden items-center gap-6 text-sm text-secondary lg:flex lg:gap-8">
             {PRIMARY_LINKS.map(({ href, label }) => (

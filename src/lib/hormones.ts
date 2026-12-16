@@ -3695,7 +3695,7 @@ const profileAnswers: Partial<Record<string, { q: string; a: string; evidence: s
   "bpc-157": {
     q: "What is BPC-157?",
     a: "A synthetic peptide tested in animal repair models and three uncontrolled human reports. The largest followed 16 knee-pain patients and had no placebo group.",
-    evidence: "PeptideHormone grades BPC-157 at the \"Preclinical\" evidence tier — the evidence is largely animal or in-vitro, with human data thin or absent. It is catalogued as a community research peptide outside the approved-drug system, and the tier is an editorial judgment about the public literature.",
+    evidence: "Peptide Hormone grades BPC-157 at the \"Preclinical\" evidence tier — the evidence is largely animal or in-vitro, with human data thin or absent. It is catalogued as a community research peptide outside the approved-drug system, and the tier is an editorial judgment about the public literature.",
   },
   eloralintide: {
     q: "What is eloralintide?",
@@ -3746,7 +3746,7 @@ export function hormoneFaq(h: Hormone): { q: string; a: string }[] {
       q: `How strong is the evidence for ${label}?`,
       a: profile?.evidence ?? (h.slug === "thymosin-alpha-1"
         ? "Thymosin α1 has been studied in human clinical trials. The phase 3 TESTS sepsis trial found no statistically significant difference in 28-day mortality. An older chronic hepatitis B trial reported a virologic response, which measures viral markers."
-        : `PeptideHormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature.`),
+        : `Peptide Hormone grades ${label} at the "${evidence}" evidence tier — ${EVIDENCE_CLAUSE[evidence]}. It is catalogued as ${TYPE_CLAUSE[type]}, and the tier is an editorial judgment about the public literature.`),
     },
   ];
   if (h.halfLife || h.pkNote) {
