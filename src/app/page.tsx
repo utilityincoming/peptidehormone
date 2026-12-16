@@ -190,7 +190,6 @@ export default function Home() {
 
         <section className="border-b border-ink/10 bg-panel/50" aria-labelledby="agent-example">
           <Container className="py-7 sm:py-9">
-            <Kicker>Research question</Kicker>
             <h2 id="agent-example" className="max-w-2xl font-display text-2xl font-semibold">
               Why does semaglutide stay in the blood longer than GLP-1?
             </h2>
@@ -203,7 +202,6 @@ export default function Home() {
         <section id="families" className={`${styles.families} border-b border-ink/[0.06] editorial-section`}>
           <Container>
             <div className="max-w-2xl">
-              <Kicker>Catalog</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 {referenceCounts.families} signaling families
               </h2>
@@ -275,7 +273,6 @@ export default function Home() {
         {/* ── At a glance ── */}
         <section className="border-y border-ink/15">
           <Container className="py-6">
-            <Kicker>Reference coverage</Kicker>
             <h2 className="font-display text-2xl font-semibold">The catalog in numbers</h2>
             <ul className={styles.stats}>
               {STATS.map((s) => (
@@ -376,7 +373,6 @@ export default function Home() {
             {/* ── Lead figure: from a two-minute hormone to three receptors ── */}
             <figure>
               <figcaption className="max-w-3xl">
-                <Kicker>Featured explainer</Kicker>
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   One peptide, three receptors
                 </h2>
@@ -447,7 +443,6 @@ export default function Home() {
         <section id="approach" className="editorial-section">
           <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <Kicker>Editorial standards</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 How we grade evidence
               </h2>

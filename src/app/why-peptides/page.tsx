@@ -120,7 +120,7 @@ export default function WhyPeptides() {
               </P>
             </Section>
 
-            <Section kicker="Method" title="Who makes this.">
+            <Section title="Who makes this.">
               <P>
                 One person maintains Peptide Hormone. Each entry links a claim to what a lab measured,
                 a trial registered or a regulator decided. The authority rests with the records in
