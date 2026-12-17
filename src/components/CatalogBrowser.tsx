@@ -3,7 +3,7 @@
 import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { CardArt } from "./CardArt";
+import { FamilyEmblem } from "./FamilyEmblem";
 import { TierPill } from "./TierPill";
 import { HORMONES, EVIDENCE_TIERS } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
@@ -11,8 +11,6 @@ import { documentedAction } from "@/lib/receptor-sources";
 import { SearchIcon } from "./SearchPresentation";
 import { catalogNameMatch } from "@/lib/catalog-search";
 import { FAMILIES } from "@/lib/families";
-import { compoundTierClasses } from "@/components/evidence";
-import { GlanceTable } from "@/components/GlanceTable";
 
 const PRESENT_TIERS = EVIDENCE_TIERS.filter((t) =>
   HORMONES.some((h) => (h.evidence ?? "Established") === t),
@@ -39,7 +37,6 @@ export default function CatalogBrowser() {
   const [action, setAction] = useState("all");
   const [availability, setAvailability] = useState("all");
   const [sort, setSort] = useState<Sort>("family");
-  const [asTable, setAsTable] = useState(false);
 
   // Seed the search from a ?q= param so the homepage sitelinks-searchbox (and any
   // shared /catalog?q=… deep link) lands pre-filtered. Client-only, read after
@@ -99,30 +96,6 @@ export default function CatalogBrowser() {
             placeholder="Search names, aliases, codes, receptors, or sources"
             className="flex-1 rounded-xl border border-ink/15 bg-panel/40 px-4 py-2.5 text-[15px] text-ink outline-none placeholder:text-ink/35 focus:border-accent/60"
           /></div>
-          <div className="flex shrink-0 overflow-hidden rounded-xl border border-ink/15 text-sm">
-            {(["family", "name", "mw", "halflife"] as Sort[]).map((s) => (
-              <button
-                key={s}
-                disabled={results.length < 2}
-                type="button"
-                onClick={() => setSort(s)}
-                aria-pressed={sort === s}
-                title={`Sort by ${s === "mw" ? "molecular weight" : s === "halflife" ? "half-life" : SORT_LABEL[s]}`}
-                className={`px-3.5 py-2.5 transition-colors ${
-                  sort === s ? "bg-accent/20 text-accent" : "bg-panel/40 text-ink/50 hover:text-ink/80"
-                }`}
-              >
-                {SORT_LABEL[s]}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setAsTable((v) => !v)}
-            className="self-start rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/60 hover:text-accent"
-          >
-            {asTable ? "Show cards" : "Show comparison table"}
-          </button>
         </div>
 
         <div className="catalog-facets">
@@ -148,70 +121,73 @@ export default function CatalogBrowser() {
         <div data-catalog-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/50">
           No molecules match. Try a broader search or clear the filters.
         </div>
-      ) : asTable ? (
-        <div className="mt-4">
-          <GlanceTable
-            rows={results.map((h) => ({
-              slug: h.slug,
-              name: h.name,
-              abbr: h.abbr,
-              receptor: h.receptor,
-              evidence: h.evidence ?? "Established",
-              evidenceClass: compoundTierClasses(h.evidence ?? "Established"),
-              mw: h.mw,
-              mwApprox: h.mwApprox,
-              halfLife: h.halfLife,
-              halfLifeMin: h.halfLifeMin,
-            }))}
-          />
-        </div>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {results.map((h) => {
-            const fam = FAMILY_MAP[h.family];
-            const match = catalogNameMatch(h, query);
-            const targets = receptor === "all" ? catalogTargets.get(h.slug) ?? [] : [receptor as ReceptorId];
-            const shown = targets.slice(0, 2);
-            const extra = targets.length - shown.length;
-            const tier = h.evidence ?? "Established";
-            return (
-              <article
-                key={h.slug}
-                className="catalog-card group relative min-w-0 bg-surface"
-              >
-                <CardArt slug={h.slug} family={h.family} clause={h.card} />
-                <h3 className="catalog-name">
-                  <Link href={`/hormones/${h.slug}`} className="after:absolute after:inset-0 group-hover:underline focus-visible:-outline-offset-4">
-                    {h.name}
-                    {h.abbr && <span className="font-mono text-[11px] font-normal"> · {h.abbr}</span>}
-                  </Link>
-                </h3>
-                <p className="catalog-desc text-secondary">{h.card}</p>
-                <div className="catalog-meta">
-                  {match && <p>Matched {match.label}{match.note && ` · ${match.note}`}</p>}
-                  <p className="receptor-row">
-                    {shown.length ? shown.map((id) => `${RECEPTORS[id]} · ${ACTION_LABELS[documentedAction(h, id)]}`).join(" · ") : "Direct receptor action · Unknown"}
-                  </p>
-                  {extra > 0 && (
-                    <details className="receptor-more">
-                      <summary>+{extra} more</summary>
-                      <ul>
-                        {targets.slice(2).map((id) => (
-                          <li key={id}>{RECEPTORS[id]} · {ACTION_LABELS[documentedAction(h, id)]}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                  <p>
-                    {h.mw ? <span>{h.mwApprox ? "≈" : "~"}{h.mw.toLocaleString()} Da</span> : null}
-                    {h.mw && h.halfLife ? " · " : null}
-                    {h.halfLife ? <span>t½ {h.halfLife}</span> : null}
-                  </p>
-                </div>
-                <TierPill tier={tier} familyAccent={fam?.accent} />
-              </article>
-            );
-          })}
+        <div className="catalog-index mt-4">
+          <table>
+            <thead>
+              <tr>
+                {(["name", "family", "halflife", "mw"] as Sort[]).map((key) => (
+                  <th key={key} scope="col">
+                    <button type="button" aria-pressed={sort === key} onClick={() => setSort(key)} disabled={results.length < 2}>
+                      {SORT_LABEL[key]}
+                    </button>
+                  </th>
+                ))}
+                <th scope="col">Receptor</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((h) => {
+                const fam = FAMILY_MAP[h.family];
+                const targets = receptor === "all" ? catalogTargets.get(h.slug) ?? [] : [receptor as ReceptorId];
+                const shown = targets.slice(0, 2);
+                const extra = targets.length - shown.length;
+                const tier = h.evidence ?? "Established";
+                const receptorLine = shown.length
+                  ? shown.map((id) => `${RECEPTORS[id]} · ${ACTION_LABELS[documentedAction(h, id)]}`).join(" · ")
+                  : "Direct receptor action · Unknown";
+                return (
+                  <tr key={h.slug} className="catalog-card">
+                    <td>
+                      <Link href={`/hormones/${h.slug}`}>
+                        {h.name}
+                        {h.abbr ? <span className="numeral"> · {h.abbr}</span> : null}
+                        <span className="sr-only"> {receptorLine}</span>
+                      </Link>
+                    </td>
+                    <td>
+                      <span className="inline-flex items-center gap-2">
+                        <FamilyEmblem slug={h.family} size={16} />
+                        {fam?.name}
+                      </span>
+                    </td>
+                    <td className="numeral">{h.halfLife ?? "—"}</td>
+                    <td className="numeral">{h.mw ? `${h.mwApprox ? "≈" : ""}${h.mw.toLocaleString()}` : "—"}</td>
+                    <td>
+                      {receptorLine}
+                      {extra > 0 && (
+                        <details className="receptor-more">
+                          <summary>+{extra} more</summary>
+                          <ul>
+                            {targets.slice(2).map((id) => (
+                              <li key={id}>{RECEPTORS[id]} · {ACTION_LABELS[documentedAction(h, id)]}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </td>
+                    <td>
+                      <span className="inline-flex items-center gap-2">
+                        <i className="evidence-ramp" data-tier={tier} title={tier} />
+                        <TierPill tier={tier} familyAccent={fam?.accent} />
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

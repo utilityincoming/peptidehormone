@@ -50,13 +50,25 @@ test("the monograph keeps the sequence rail off the catalog card", async ({ page
   await expect(page.locator(".signal-plate .sequence-anchor, .signal-plate .sequence-rail").first()).toBeVisible();
 });
 
-test("the compact catalog adapts from one column to four", async ({ page }) => {
+test("the catalog index shows twelve hairline rows with a sticky header", async ({ page }) => {
   await page.goto("/catalog");
-  const card = page.locator(".catalog-card").first();
-  for (const [width, columns] of [[320, 1], [768, 2], [1280, 4], [1920, 4]]) {
+  const index = page.locator(".catalog-index");
+  for (const width of [320, 768, 1280, 1920]) {
     await page.setViewportSize({width, height:900});
-    expect(await card.evaluate(el => getComputedStyle(el.parentElement!).gridTemplateColumns.split(" ").length)).toBe(columns);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const metrics = await index.evaluate((el) => {
+      const row = el.querySelector("tbody tr");
+      const head = el.querySelector("thead th");
+      const rowH = row ? row.getBoundingClientRect().height : 0;
+      const headH = head ? head.getBoundingClientRect().height : 0;
+      return {
+        visible: Math.floor((el.clientHeight - headH) / rowH),
+        sticky: head ? getComputedStyle(head).position : "",
+        pageOverflow: document.documentElement.scrollWidth,
+      };
+    });
+    expect(metrics.visible).toBe(12);
+    expect(metrics.sticky).toBe("sticky");
+    expect(metrics.pageOverflow).toBe(width);
   }
 });
 

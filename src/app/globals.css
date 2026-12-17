@@ -43,6 +43,36 @@
   --plot-stroke: 2;
   --background: var(--surface);
   --foreground: var(--ink);
+
+  /* Surface tiers: depth from hairline and contrast, not shadow. */
+  --tier-substrate: var(--surface);
+  --tier-raised: var(--surface-raised);
+  --tier-figure: var(--panel);
+  --tier-well: var(--surface-inset);
+  --hairline: 1px;
+  --hairline-strong: 2px;
+  --hairline-color: #5C6B64;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  /* Evidence ramp: cool → warm, lightness rising. Swatches, not body text. */
+  --evidence-established: #08343C;
+  --evidence-clinical: #1A5674;
+  --evidence-investigational: #5A6288;
+  --evidence-preclinical: #8C6840;
+  --evidence-limited: #AA7A44;
+  /* Structure elements. The ligand is always amber. */
+  --figure-ligand: #805721;
+  --figure-carbon: #3E5248;
+  --figure-pocket: #1A5674;
+  --figure-leader: #5C6B64;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
 }
 
 /* Same roles on a deep slate paper. Plate gold stays on the homepage plate. */
@@ -67,6 +97,16 @@
     --accent-amber: #E0B56A;
     --accent-rose: #E0A3B4;
     --plate-gold: #D4B072;
+    --hairline-color: #9AABA3;
+    --evidence-established: #C5EEF3;
+    --evidence-clinical: #8EC8DC;
+    --evidence-investigational: #A9A6D0;
+    --evidence-preclinical: #B89258;
+    --evidence-limited: #B07848;
+    --figure-ligand: #E0B56A;
+    --figure-carbon: #C5D0C8;
+    --figure-pocket: #8EC8DC;
+    --figure-leader: #9AABA3;
   }
 }
 
@@ -88,6 +128,16 @@
   --color-accent-amber: var(--accent-amber);
   --color-accent-rose: var(--accent-rose);
   --color-plate-gold: var(--plate-gold);
+  --color-tier-substrate: var(--tier-substrate);
+  --color-tier-raised: var(--tier-raised);
+  --color-tier-figure: var(--tier-figure);
+  --color-tier-well: var(--tier-well);
+  --color-evidence-established: var(--evidence-established);
+  --color-evidence-clinical: var(--evidence-clinical);
+  --color-evidence-investigational: var(--evidence-investigational);
+  --color-evidence-preclinical: var(--evidence-preclinical);
+  --color-evidence-limited: var(--evidence-limited);
+  --color-figure-ligand: var(--figure-ligand);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-space-grotesk);
@@ -845,3 +895,114 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
     animation: passage-turn 600ms ease-in-out;
   }
 }
+
+/* Instrument figure spec. Radii stay at 2px. Numerals are tabular mono. */
+.numeral, .figure-credit, .figure-mark, .catalog-index :is(td, th) {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.figure-card {
+  background: var(--tier-figure);
+  border: var(--hairline) solid var(--hairline-color);
+  border-radius: 2px;
+  padding: var(--space-2);
+}
+.figure-well {
+  background: var(--tier-well);
+  border: var(--hairline) solid var(--hairline-color);
+  border-radius: 2px;
+}
+.figure-mark {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.figure-caption-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.figure-credit {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.figure-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: 12px;
+}
+.figure-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.figure-swatch { width: 16px; height: 8px; border-radius: 1px; }
+.figure-text summary { cursor: pointer; font-size: 12px; color: var(--text-secondary); }
+.scale-bar { font-size: 11px; }
+.evidence-ramp {
+  display: inline-block;
+  width: 2.5rem;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--evidence-established);
+}
+.evidence-ramp[data-tier="Clinical"] { background: var(--evidence-clinical); }
+.evidence-ramp[data-tier="Investigational"] { background: var(--evidence-investigational); }
+.evidence-ramp[data-tier="Preclinical"] { background: var(--evidence-preclinical); }
+.evidence-ramp[data-tier="Limited"] { background: var(--evidence-limited); }
+
+.catalog-index {
+  max-height: calc(2.5rem + 12 * 2.5rem);
+  overflow: auto;
+  border: var(--hairline) solid var(--hairline-color);
+  border-radius: 2px;
+  background: var(--tier-substrate);
+}
+.catalog-index table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.catalog-index thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 2.5rem;
+  background: var(--tier-raised);
+  border-bottom: var(--hairline) solid var(--hairline-color);
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.catalog-index tbody tr { height: 2.5rem; }
+.catalog-index td {
+  border-bottom: var(--hairline) solid var(--hairline-color);
+  padding: 0 8px;
+  vertical-align: middle;
+}
+.catalog-index th { padding: 0 8px; }
+.catalog-index .catalog-card {
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+}
+.catalog-index button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.catalog-index button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+
+.residue-ladder { position: relative; }
+.residue-strip { display: flex; flex-wrap: wrap; gap: 2px; }
+.residue-strip button {
+  width: 1.5rem;
+  height: 1.75rem;
+  border: var(--hairline) solid var(--hairline-color);
+  border-radius: 1px;
+  background: var(--tier-well);
+  font-family: var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.residue-strip button[data-marked="true"] { border-color: var(--figure-ligand); }
+.residue-strip button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.decay-plot { width: 100%; height: auto; background: var(--tier-well); border: var(--hairline) solid var(--hairline-color); border-radius: 2px; }
+.annotation-bracket { fill: none; stroke: var(--figure-leader); stroke-width: 1; }
+.ligand-stroke { stroke: var(--figure-ligand); }
+circle.ligand-stroke { fill: var(--figure-ligand); stroke: none; }

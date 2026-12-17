@@ -1,4 +1,5 @@
 import { InstrumentHeader } from "@/components/InstrumentHeader";
+import { FigureCaption, FigureCredit, FigureLegend, FigureMark, FigureText, ScaleBar } from "@/components/figure/FigureChrome";
 import { ProfilePlateImage } from "./ProfilePlateImage";
 import figure from "@/lib/structures/retatrutide-receptors.json";
 
@@ -48,14 +49,14 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
                     <path
                       d={d}
                       fill="none"
-                      stroke="var(--surface)"
+                      stroke="#F5F6F0"
                       strokeWidth="10.5"
                       strokeLinejoin="round"
                     />
                     <path
                       d={d}
                       fill="none"
-                      stroke="var(--figure-receptor)"
+                      stroke="currentColor"
                       strokeOpacity={0.2 + (i / NEAR) * 0.5}
                       strokeWidth="6.5"
                       strokeLinecap="round"
@@ -67,21 +68,27 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
                 <path
                   d={pep}
                   fill="none"
-                  stroke="var(--surface)"
+                  stroke="#F5F6F0"
                   strokeWidth="14"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
+                  className="ligand-stroke"
                   d={pep}
                   fill="none"
-                  stroke="var(--figure-analog)"
+                  stroke="#805721"
                   strokeWidth="8.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx={nTerm[0]} cy={nTerm[1]} r="6.5" fill="var(--ink)" />
-                <circle cx={nTerm[0]} cy={nTerm[1]} r="3" fill="var(--figure-analog)" />
+                <circle cx={nTerm[0]} cy={nTerm[1]} r="6.5" fill="currentColor" />
+                <circle className="ligand-stroke" cx={nTerm[0]} cy={nTerm[1]} r="3" fill="#805721" stroke="none" />
+                <ResidueCallouts peptide={s.peptide} />
+                <g transform={`translate(8 ${height - 14})`} fill="currentColor" stroke="currentColor" fontSize="8" fontFamily="ui-monospace, monospace">
+                  <path d="M0 4H32M0 0v4M32 0v4" fill="none" strokeWidth="1" />
+                  <text x="36" y="6">10 Å</text>
+                </g>
               </svg>}
               <p className="mt-2 text-center font-display text-sm font-semibold sm:text-base">
                 <span className="sm:hidden">{s.short}</span>
@@ -101,6 +108,21 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
       </div>
 
       <figcaption className="figure-caption">
+        <FigureMark n="01" />
+        <FigureCaption>
+          The amber trace is retatrutide in the orthosteric pocket of each receptor. Leader lines mark the N-terminus and a contact residue along the deposited backbone.
+        </FigureCaption>
+        <ScaleBar label="10 Å, from the projection scale of 3.2 px/Å" />
+        <FigureLegend items={[
+          { label: "Ligand (retatrutide)", color: "var(--figure-ligand)" },
+          { label: "Receptor backbone", color: "var(--figure-receptor)" },
+        ]} />
+        <FigureCredit>
+          PDB {structures.map((s) => s.id).join(" / ")} · PMID {paper.pmid} · DOI {paper.doi}
+        </FigureCredit>
+        <FigureText>
+          <p>Three cryo-EM alpha-carbon traces of retatrutide. GLP-1R is PDB 8YW3 at {structures[0].resolution.toFixed(2)} Å, GIPR is PDB 8YW4 at {structures[1].resolution.toFixed(2)} Å, and GCGR is PDB 8YW5 at {structures[2].resolution.toFixed(2)} Å. The scale bar is 10 Å. The fatty-acid side chain, G protein, and nanobody are omitted.</p>
+        </FigureText>
         <p>The colored trace shows retatrutide bound inside each receptor. Each panel links to its deposited coordinates and lists the experimental resolution.</p>
         <details className="mt-3 text-xs leading-5 text-muted">
           <summary className="cursor-pointer text-secondary">How to read these structures</summary>
@@ -118,5 +140,18 @@ export function StructureHero({ compactPayload = false }: { compactPayload?: boo
         )}
       </figcaption>
     </figure>
+  );
+}
+
+function ResidueCallouts({ peptide }: { peptide: number[][] }) {
+  const n = peptide[0];
+  const contact = peptide[Math.min(8, peptide.length - 1)];
+  return (
+    <g fill="currentColor" stroke="currentColor" fontSize="8" fontFamily="ui-monospace, monospace">
+      <path d={`M${n[0]} ${n[1]} L${n[0] + 16} ${n[1] - 18}`} fill="none" strokeWidth="1" />
+      <text x={n[0] + 18} y={n[1] - 20}>N-term</text>
+      <path d={`M${contact[0]} ${contact[1]} L${contact[0] - 22} ${contact[1] + 16}`} fill="none" strokeWidth="1" />
+      <text x={contact[0] - 70} y={contact[1] + 20}>pocket</text>
+    </g>
   );
 }

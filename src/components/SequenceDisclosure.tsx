@@ -5,7 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import type { PeptideSequence } from "@/lib/sequences";
 import type { SequenceViewer } from "./SequenceViewer";
 
-export function SequenceDisclosure({ seq, disabled = false }: { seq: PeptideSequence; disabled?: boolean }) {
+export function SequenceDisclosure({
+  seq,
+  disabled = false,
+  halfLifeMin,
+  halfLife,
+}: {
+  seq: PeptideSequence;
+  disabled?: boolean;
+  halfLifeMin?: number;
+  halfLife?: string;
+}) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const [Viewer, setViewer] = useState<typeof SequenceViewer | null>(null);
   const chains = seq.chains ?? [{name: "", residues: seq.residues ?? ""}];
@@ -25,7 +35,7 @@ export function SequenceDisclosure({ seq, disabled = false }: { seq: PeptideSequ
   if (!chains.some(c => c.residues)) return <p data-disclosure-empty>No sequence is documented for this form. Check the source record.</p>;
   return <details data-sequence-disclosure ref={disclosure} className="mt-2" onToggle={enhance}>
     <summary aria-disabled={disabled || undefined} onClick={disabled ? event => event.preventDefault() : undefined}>Inspect sequence and chemical features</summary>
-    {Viewer ? <Viewer seq={seq} /> : <div>
+    {Viewer ? <Viewer seq={seq} halfLifeMin={halfLifeMin} halfLife={halfLife} /> : <div>
       <p className="font-semibold">{seq.form}</p>
       {chains.map((c, i) => <div key={i}>
         {c.name && <p className="figure-note">{c.name}</p>}

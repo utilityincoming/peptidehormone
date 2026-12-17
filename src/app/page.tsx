@@ -384,7 +384,7 @@ export default function Home() {
               <div className="mx-auto mt-8 max-w-2xl">
                 <div>
                   <p className="text-sm text-plate-gold">Retatrutide at three receptors</p>
-                  <StructureHero compactPayload />
+                  <StructureHero />
                 </div>
               </div>
 
