@@ -9,9 +9,9 @@ export const contentType = OG_CONTENT_TYPE;
 // two minutes; the engineered analogs last about a week. Linear scale, so the
 // native bar is honestly a sliver. Values mirror the catalog's half-lives.
 const ROWS = [
-  { name: "Native GLP-1", value: "~2 min", width: 6, color: "#865C27" },
-  { name: "Semaglutide", value: "~7 days · 1 receptor", width: 480, color: "#2C5F86" },
-  { name: "Retatrutide", value: "~6 days · 3 receptors", width: 411, color: "#34566A" },
+  { name: "Native GLP-1", value: "~2 min", width: 6, color: "#805721" },
+  { name: "Semaglutide", value: "~7 days · 1 receptor", width: 480, color: "#1A5674" },
+  { name: "Retatrutide", value: "~6 days · 3 receptors", width: 411, color: "#08343C" },
 ];
 
 function HalfLifeArt() {
@@ -40,6 +40,7 @@ export default async function Image() {
       eyebrow: "Independent · research-grade",
       title: "How peptide hormones carry a signal",
       art: <HalfLifeArt />,
+      credit: "Fig. 01 · catalog half-life · not a measured curve",
     }),
     { ...size, fonts: await ogFonts() },
   );

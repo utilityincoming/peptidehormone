@@ -9,7 +9,7 @@ export function SignalPlate({ hormone: h }: { hormone: Hormone }) {
   return <figure className="signal-plate" data-origin={h.type}>
     <figcaption className="font-display text-lg font-semibold">Sequence to signal</figcaption>
     <SequenceAnchor hormone={h} />
-    {seq && <SequenceDisclosure key={seq.slug} seq={seq} />}
+    {seq && <SequenceDisclosure key={seq.slug} seq={seq} halfLifeMin={h.halfLifeMin} halfLife={h.halfLife} />}
     {seq && <p className="figure-note mt-1">{seq.sourceUrl ? <a className="underline" href={seq.sourceUrl}>{seq.source}</a> : seq.source}</p>}
     <dl className="signal-stages">
       {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor}</dd></div>}

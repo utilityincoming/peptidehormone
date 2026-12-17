@@ -58,6 +58,7 @@ export function ogImage({
   subtitle,
   accent = "#20584B",
   art,
+  credit,
 }: {
   eyebrow: string;
   title: string;
@@ -65,6 +66,8 @@ export function ogImage({
   accent?: string;
   /** Optional graphic rendered under the subtitle (Satori-safe markup). */
   art?: ReactElement;
+  /** Mono source line. Defaults to the site name. */
+  credit?: string;
 }): ReactElement {
   return (
     <div
@@ -75,8 +78,9 @@ export function ogImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px",
-        backgroundColor: "#F4F6EF",
-        borderLeft: `8px solid ${accent}`,
+        backgroundColor: "#F5F6F0",
+        border: "1px solid #5C6B64",
+        borderLeft: `2px solid ${accent}`,
         color: "#182B37",
         fontFamily: "Space Grotesk, Scientific Symbols, sans-serif",
       }}
@@ -138,8 +142,8 @@ export function ogImage({
 
       {/* Footer */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", fontSize: 26, color: "#586775" }}>
-          peptidehormone.com
+        <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.04em", color: "#40554A" }}>
+          {credit ?? "peptidehormone.com"}
         </div>
       </div>
     </div>
