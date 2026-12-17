@@ -56,7 +56,10 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
               </td>
               <td data-cell="receptor" data-label="Receptor" className="max-w-xs p-4 align-top leading-6 text-ink/65">{row.receptor}</td>
               <td data-cell="evidence" className={`tier-rule tier-${compoundHue(row.evidence)} p-4 align-top`}>
-                <TierPill tier={row.evidence} />
+                <span className="inline-flex items-center gap-2">
+                  <i className="evidence-ramp" data-tier={row.evidence} aria-hidden />
+                  <TierPill tier={row.evidence} />
+                </span>
               </td>
               <td data-cell="mw" data-label="Mass (Da)" className="whitespace-nowrap p-4 align-top text-right text-ink/70">
                 {row.mw ? (

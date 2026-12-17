@@ -79,6 +79,21 @@ const MARKS: Record<string, ReactNode> = {
   ),
 };
 
+export const FAMILY_SYMMETRY: Record<string, string> = {
+  "incretins-metabolic": "Twofold mirror of one response curve.",
+  "growth-repair": "Repeated pulses rising from one baseline.",
+  melanocortins: "Fivefold spokes from one receptor hub.",
+  neuropeptides: "Bilateral branches from one soma.",
+  "gut-appetite": "Concentric rings from one source.",
+  "reproductive-gonadal": "A pulse mirrored across its midline.",
+  adipokines: "One gauge arc and its needle.",
+  "calcium-bone": "A balance beam with equal arms.",
+  cardiovascular: "One spike on a flat baseline.",
+  "muscle-tgfb": "A rise stopped by a horizontal cap.",
+  repair: "Mirror symmetry across a joined break.",
+  mitochondrial: "Twofold ellipse with a folded interior.",
+};
+
 const SIZES = [16, 24, 48, 96] as const;
 
 export function FamilyEmblem({
