@@ -9,7 +9,8 @@ import { getHormone, hormonesByFamily, type Hormone } from "@/lib/hormones";
 import { compareHref, comparePairPath, uniqueComparePairs } from "@/lib/compare";
 import { insightsForFamily } from "@/lib/insights";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { FamilyGlyph } from "@/components/FamilyGlyph";
+import { FAMILY_SYMMETRY, FamilyEmblem } from "@/components/FamilyEmblem";
+import { FigureCaption, FigureCredit, FigureMark, FigureText, ScaleBar } from "@/components/figure/FigureChrome";
 import { CardArt } from "@/components/CardArt";
 import { TierPill } from "@/components/TierPill";
 import { JsonLd } from "@/components/JsonLd";
@@ -99,14 +100,18 @@ export default async function FamilyHub({
               <span aria-hidden>/</span>
               <span className={family.accent}>{family.name}</span>
             </nav>
-            <span
-              className={`mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl ${family.accent}`}
-              style={{
-                backgroundColor: "color-mix(in oklab, currentColor 12%, transparent)",
-              }}
-            >
-              <FamilyGlyph slug={family.slug} className="h-8 w-8" />
-            </span>
+            <figure className={`figure-card mt-6 max-w-xs ${family.accent}`}>
+              <FigureMark n="01" />
+              <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
+              <figcaption className="mt-3 grid gap-2">
+                <FigureCaption>{FAMILY_SYMMETRY[family.slug]}</FigureCaption>
+                <ScaleBar label="not to scale" />
+                <FigureCredit>Peptide Hormone family index · geometric mark, not a deposited structure</FigureCredit>
+                <FigureText>
+                  <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
+                </FigureText>
+              </figcaption>
+            </figure>
             <h1 className={`mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl ${family.accent}`}>
               {family.name}
             </h1>
@@ -327,8 +332,9 @@ export default async function FamilyHub({
                   <li key={f.slug}>
                     <Link
                       href={`/families/${f.slug}`}
-                      className={`transition-colors hover:text-ink ${f.accent}`}
+                      className={`inline-flex items-center gap-2 transition-colors hover:text-ink ${f.accent}`}
                     >
+                      <FamilyEmblem slug={f.slug} size={16} />
                       {f.name}
                     </Link>
                   </li>

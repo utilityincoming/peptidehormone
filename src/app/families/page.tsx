@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { FamilyGlyph } from "@/components/FamilyGlyph";
+import { FamilyEmblem } from "@/components/FamilyEmblem";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
 import { FAMILIES } from "@/lib/families";
@@ -53,11 +53,8 @@ export default function FamiliesPage() {
               return (
                 <section key={f.slug} id={f.slug} aria-labelledby={`${f.slug}-title`} className="scroll-mt-24 bg-surface p-6 sm:p-7">
                   <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] ${f.accent}`}
-                      style={{ backgroundColor: "color-mix(in oklab, currentColor 12%, transparent)" }}
-                    >
-                      <FamilyGlyph slug={f.slug} className="h-5 w-5" />
+                    <span className={`inline-flex shrink-0 ${f.accent}`}>
+                      <FamilyEmblem slug={f.slug} size={48} />
                     </span>
                     <div>
                       {(index === 0 || index === FAMILIES.length - 1) && <Kicker>Signaling family</Kicker>}

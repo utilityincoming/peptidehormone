@@ -19,6 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       title: family?.name ?? "Peptide hormones",
       subtitle: family?.tagline,
       accent: accentHex(family?.accent),
+      credit: `Fig. 01 · ${family?.name ?? "Family"} · geometric mark, not a structure`,
     }),
     { ...size, fonts: await ogFonts() },
   );
