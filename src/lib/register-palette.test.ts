@@ -47,8 +47,10 @@ test("figure roles keep teal, oxblood, and ligand brass apart", () => {
   const levels = [native, analog, ligand].map(luminance);
   assert.equal(new Set(levels.map((level) => level.toFixed(3))).size, 3);
   for (const ground of ["#F2ECE1", "#D9D3C7"]) {
-    const ratio = (luminance(ground) + 0.05) / (luminance(ligand) + 0.05);
-    assert.ok(ratio >= 4.5, ground);
+    const lighter = luminance(ground);
+    const darker = luminance(ligand);
+    const contrast = (lighter + 0.05) / (darker + 0.05);
+    assert.ok(contrast >= 4.5, ground);
   }
 });
 
