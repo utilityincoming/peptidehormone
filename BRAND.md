@@ -18,3 +18,5 @@ The header lockup is the stroke mark at 24px, an 8px gap, and the wordmark at 15
 The name is Peptide Hormone. Sentence case in running text, title case in the wordmark. See VOICE.md.
 
 The register is a two-ink print on bone. Ink is `#14110F`. Ground is bone `#F2ECE1`, panels are concrete `#D9D3C7`, the primary ink is Pacific teal `#0F5E63`, and the accent ink is oxblood `#7A2B2B`. Brass `#A98B4E` is the hairline. The stroke in `brand.json` stays under the key `coral` so existing callers keep working.
+
+Figure series use teal for the native or agonist arm and oxblood for the analog or antagonist arm. A third series stays on the oxblood plate and is drawn dashed; a fourth is dotted. Ligand strokes and the amber token use darkened brass `#6B5424`, which clears 4.5:1 on concrete. Hairline brass stays `#A98B4E` and is not used for text.

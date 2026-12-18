@@ -16,7 +16,7 @@ export function accentHex(cls?: string): string {
     "text-accent": "#0F5E63",
     "text-accent-teal": "#0F5E63",
     "text-accent-blue": "#7A2B2B",
-    "text-accent-amber": "#7A2B2B",
+    "text-accent-amber": "#6B5424",
     "text-accent-purple": "#7A2B2B",
     "text-accent-rose": "#7A2B2B",
   };

@@ -25,9 +25,13 @@
   --panel: var(--concrete);
   --accent: #0F5E63;
   --accent-teal: #0F5E63;
+  /* Analog, antagonist, and any second series. One oxblood plate. */
   --accent-blue: var(--oxblood);
+  /* A further series stays oxblood and is drawn dashed, not as a new ink. */
   --accent-purple: var(--oxblood);
-  --accent-amber: var(--oxblood);
+  /* Ligand metal. Darkened from the hairline brass so labels clear 4.5:1. */
+  --accent-amber: #6B5424;
+  /* A fourth series stays oxblood and is drawn dotted. */
   --accent-rose: var(--oxblood);
   --plate-gold: var(--brass);
 
@@ -76,8 +80,10 @@
   --evidence-investigational: #9A564C;
   --evidence-preclinical: #C4B0A6;
   --evidence-limited: #D9D3C7;
-  /* Ligand strokes use a darkened brass so the metal stays visible on bone. */
+  /* Ligand strokes use the same darkened brass as amber. */
   --figure-ligand: #6B5424;
+  --figure-agonist: #0F5E63;
+  --figure-antagonist: #7A2B2B;
   --figure-carbon: #3A332C;
   --figure-pocket: #0F5E63;
   --figure-leader: #A98B4E;
@@ -290,10 +296,10 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 
 :root {
   --figure-native: var(--accent-teal);
-  --figure-analog: var(--accent-blue);
+  --figure-analog: var(--oxblood);
   --figure-receptor: var(--text-secondary);
   --figure-membrane: var(--surface-deep);
-  --figure-signal: var(--accent-purple);
+  --figure-signal: var(--oxblood);
 }
 [data-origin="endogenous"] { --ligand: var(--figure-native); }
 [data-origin="analog"] { --ligand: var(--figure-analog); }
@@ -349,13 +355,14 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .matrix-values button i { flex-shrink: 0; width: .42rem; height: .42rem; border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .matrix-values button[aria-expanded="true"] i { transform: rotate(225deg); }
 .action-label { --tone: var(--text-secondary); display: inline-flex; align-items: baseline; gap: .45rem; color: var(--tone); background: color-mix(in srgb, var(--tone) 10%, var(--surface)); border-radius: .3rem; padding: .35rem .6rem; font-weight: 600; line-height: 1.4; }
-.action-label[data-action="agonist"], .action-label[data-action="cellActivation"] { --tone: var(--accent-teal); }
-.action-label[data-action="antagonist"] { --tone: var(--accent-purple); }
-.action-label[data-action="clearance"] { --tone: var(--accent-blue); }
+.action-label[data-action="agonist"], .action-label[data-action="cellActivation"] { --tone: var(--figure-agonist); }
+.action-label[data-action="antagonist"] { --tone: var(--figure-antagonist); }
+.action-label[data-action="clearance"] { --tone: var(--figure-antagonist); }
 .action-label a, .target-evidence a { text-decoration: underline; text-underline-offset: .18em; }
 .action-label::before { content: ""; align-self: center; flex: none; width: .48rem; height: .48rem; border: 1.5px solid currentColor; border-radius: 50%; }
 .action-label[data-action="agonist"]::before { background: currentColor; }
 .action-label[data-action="antagonist"]::before { height: .16rem; border-radius: 0; background: currentColor; }
+.action-label[data-action="clearance"]::before { border-radius: 0; border-style: dashed; }
 .action-label[data-action="unknown"] { background: transparent; font-weight: 400; }
 .action-label[data-action="unknown"]::before { border-style: dashed; }
 .target-evidence { background: var(--panel); border-top: 1px solid var(--card-rule); }
@@ -1054,6 +1061,10 @@ circle.ligand-stroke { fill: var(--figure-ligand); stroke: none; }
   background-size: 4px 4px;
   mask-image: radial-gradient(ellipse at center, transparent 58%, #000 92%);
 }
+
+/* Extra series stay on the oxblood plate. Dash and dot keep them apart from a solid analog stroke. */
+svg [stroke="var(--accent-purple)"] { stroke-dasharray: 6 3.5; }
+svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 
 @keyframes field-drift {
   from { translate: 0 0; }

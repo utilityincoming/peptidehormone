@@ -230,7 +230,7 @@ function CyclePreview() {
         ))}
         {blocks.map(({ start, end }, index) => (
           <rect key={start} x={xFor(start)} y={13 + index * 20} width={xFor(end) - xFor(start)}
-            height="9" rx="2" fill="var(--accent-amber)" opacity={1 - index * .19} />
+            height="9" rx="2" fill={index === 1 ? "var(--figure-analog)" : "var(--figure-native)"} opacity={index === 2 ? 0.45 : 1} stroke={index === 2 ? "var(--figure-analog)" : "none"} strokeDasharray={index === 2 ? "3 2" : undefined} />
         ))}
       </svg>
     </PreviewFrame>
