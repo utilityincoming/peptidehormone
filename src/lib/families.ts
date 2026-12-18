@@ -384,7 +384,7 @@ const ACCENT_RGB: Record<string, string> = {
   "text-accent-teal": "15, 94, 99",
   "text-accent-blue": "122, 43, 43",
   "text-accent-purple": "122, 43, 43",
-  "text-accent-amber": "122, 43, 43",
+  "text-accent-amber": "107, 84, 36",
   "text-accent-rose": "122, 43, 43",
 };
 

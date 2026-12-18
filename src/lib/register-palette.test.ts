@@ -36,6 +36,22 @@ test("the evidence ramp runs brass to oxblood to concrete and stays ordered in g
   for (let i = 1; i < levels.length; i++) assert.ok(levels[i] > levels[i - 1] + 0.02);
 });
 
+test("figure roles keep teal, oxblood, and ligand brass apart", () => {
+  const native = token("--figure-agonist");
+  const analog = token("--figure-antagonist");
+  const ligand = token("--figure-ligand");
+  assert.equal(native, "#0F5E63");
+  assert.equal(analog, "#7A2B2B");
+  assert.equal(ligand, "#6B5424");
+  assert.equal(token("--accent-amber"), ligand);
+  const levels = [native, analog, ligand].map(luminance);
+  assert.equal(new Set(levels.map((level) => level.toFixed(3))).size, 3);
+  for (const ground of ["#F2ECE1", "#D9D3C7"]) {
+    const ratio = (luminance(ground) + 0.05) / (luminance(ligand) + 0.05);
+    assert.ok(ratio >= 4.5, ground);
+  }
+});
+
 test("printed tier ink stays darker than concrete and ordered the same way", () => {
   const tiers = [
     token("--tier-established"),

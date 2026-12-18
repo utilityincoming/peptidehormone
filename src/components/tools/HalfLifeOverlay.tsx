@@ -32,7 +32,7 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
             const t = end * (single ? progress : progress ** 3);
             return `${j ? "L" : "M"}${500*t/end},${100*(1-2**(-t/half))}`;
           });
-          return <path key={h.slug} d={points.join(" ")} fill="none" stroke={i ? "var(--accent-teal)" : "var(--accent)"} strokeDasharray={i ? "6 4" : undefined} strokeWidth="var(--plot-stroke)" vectorEffect="non-scaling-stroke" />;
+          return <path key={h.slug} d={points.join(" ")} fill="none" stroke={i ? "var(--figure-analog)" : "var(--figure-native)"} strokeDasharray={i > 1 ? "6 4" : undefined} strokeWidth="var(--plot-stroke)" vectorEffect="non-scaling-stroke" />;
         })}
       </svg>;
   if (single?.halfLifeMin) return <figure className="scientific-frame mt-4">
@@ -54,7 +54,7 @@ export function HalfLifeOverlay({ hormones }: { hormones: Hormone[] }) {
       {hormones.map((h, i) => (
         <li key={h.slug} className="min-w-0">
           <p className="font-medium">
-            {h.halfLifeMin ? <span aria-hidden className={i ? "text-accent-teal" : "text-accent"}>{i ? "┄ " : "━ "}</span> : null}
+            {h.halfLifeMin ? <span aria-hidden className={i ? "text-accent-blue" : "text-accent"}>{i > 1 ? "┄ " : "━ "}</span> : null}
             {h.name}{h.halfLife && ` · ${h.halfLife}`}
           </p>
           {(!h.halfLifeMin || h.pkNote) && (

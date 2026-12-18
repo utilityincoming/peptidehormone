@@ -31,7 +31,7 @@ const RETATRUTIDE_ARMS = [
       y: 150,
     },
     {
-      color: "var(--accent-amber)",
+      color: "var(--accent-purple)",
       receptor: "GCGR",
       effect: "Energy expenditure",
       y: 240,
@@ -40,9 +40,8 @@ const RETATRUTIDE_ARMS = [
 
 /** Retatrutide: one acylated peptide, three receptor arms, three effects. */
 function RetatrutideTriAgonist(): ReactNode {
-  // Three arms fan from a single peptide to three receptors, each carrying a
-  // distinct physiological contribution. GLP-1 = brand accent, GIP = blue,
-  // glucagon = amber (the energy-expenditure arm the tri-agonist adds).
+  // Three arms, two inks. GLP-1 is teal, GIP is solid oxblood, and the
+  // glucagon arm is the same oxblood plate drawn dashed.
   const arms = RETATRUTIDE_ARMS;
   const startX = 196;
   const startY = 150;
@@ -1220,7 +1219,7 @@ const FIGURES: Record<string, HormoneFigure> = {
         <p className="text-sm font-semibold">Retatrutide activates three receptors</p>
         <dl className="mt-3 grid gap-3">
           {RETATRUTIDE_ARMS.map(({ receptor, effect, color }) => (
-            <div key={receptor} className="border-l-2 pl-3" style={{ borderColor: color }}>
+            <div key={receptor} className="border-l-2 pl-3" style={{ borderColor: color, borderStyle: color.includes("purple") ? "dashed" : "solid" }}>
               <dt className="font-semibold">{receptor}</dt>
               <dd className="text-sm text-secondary">{effect}</dd>
             </div>
