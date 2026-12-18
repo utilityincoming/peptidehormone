@@ -11,9 +11,11 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`page-shell ${className}`}>{children}</div>;
 }
 
-export function PeptideMark({ className = "", solid = false }: { className?: string; solid?: boolean }) {
-  return <svg viewBox={mark.viewBox} fill="none" className={className} aria-hidden="true">
-    <path d={mark.stroke} stroke={mark.coral} strokeWidth={solid ? 7 : 2.6} strokeLinejoin="round" strokeLinecap="round" />
+export function PeptideMark({ className = "" }: { className?: string }) {
+  return <svg viewBox={mark.viewBox} className={className} aria-hidden="true">
+    <rect x={mark.bond.x} y={mark.bond.y} width={mark.bond.width} height={mark.bond.height} fill={mark.ligand} />
+    <circle cx={mark.native.cx} cy={mark.native.cy} r={mark.native.r} fill={mark.teal} />
+    <circle cx={mark.analog.cx} cy={mark.analog.cy} r={mark.analog.r} fill={mark.oxblood} />
   </svg>;
 }
 
