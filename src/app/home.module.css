@@ -3,20 +3,20 @@
   background: var(--surface);
 }
 .hero { border-bottom: 1px solid var(--card-rule); }
-.title { font-size: clamp(28px, 4vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.title { font-size: clamp(28px, 4vw, 44px); font-weight: 400; line-height: 1.12; letter-spacing: 0; font-synthesis: none; }
 .title > strong, .title > span { display: block; }
-.title strong { font-weight: 650; }
-.heroPlate { position: relative; overflow: hidden; background: #172825; border-radius: var(--card-radius); }
+.title strong { font-weight: 400; }
+.heroPlate { position: relative; overflow: hidden; background: var(--concrete); border-radius: var(--card-radius); }
 .heroPlate picture { display: block; aspect-ratio: 3 / 2; }
 .heroPlate img { display: block; width: 100%; height: auto; }
-.heroPlate figcaption { position: absolute; inset: auto 0 0; padding: 1.75rem 1rem .8rem; background: linear-gradient(transparent, rgb(10 18 18 / 96%) 65%); color: white; font: 12px/1.4 var(--font-geist-mono), monospace; }
+.heroPlate figcaption { position: absolute; inset: auto 0 0; padding: .7rem 1rem; background: var(--bone); color: var(--ink); font: 12px/1.4 var(--font-geist-mono), monospace; border-top: 1px solid var(--brass); }
 .heroGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; padding-block: 1.75rem; }
 .heroCopy { display: contents; }
 .heroCopy h1, .heroLookup { grid-column: 1 / -1; }
 .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
-  .heroPlate figcaption { position: static; background: #172825; padding: .35rem .45rem; font-size: 10px; }
+  .heroPlate figcaption { position: static; background: var(--bone); padding: .35rem .45rem; font-size: 10px; }
 }
 @media (min-width: 768px) {
   .heroGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 3rem; }
@@ -36,21 +36,16 @@
 .atlas section[id] { scroll-margin-top: 90px; }
 
 .hero {
-  position: relative; isolation: isolate; background-color: var(--surface-brand); color: #f2f6e9;
-  border-bottom: 3px solid #9dbd82;
+  position: relative; isolation: isolate; background-color: var(--bone); color: var(--ink);
+  border-bottom: 1px solid var(--brass);
 }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background-image: linear-gradient(90deg, #a6c7aa12 1px, transparent 1px), linear-gradient(#a6c7aa0c 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-.heroCopy p { color: #d6e4d6; }
-.title span strong { color: var(--brand-signal); }
-.heroPlate { border: 1px solid #799983; box-shadow: 0 3px 12px #0e201c30; }
-.heroPlate figcaption { letter-spacing: .035em; }
-.heroLookup input { color: var(--ink); border-color: #778e7b; }
-.heroLookup button { background: var(--brand-signal); color: #19352a; }
-.heroLookup button:hover { background: #e9ffc8; }
+.heroCopy p { color: var(--text-secondary); font-family: var(--font-caslon-text), Palatino, serif; font-style: italic; }
+.title span strong { color: var(--accent); }
+.heroPlate { border: 1px solid var(--brass); box-shadow: 1.5px 1px 0 rgb(122 43 43 / 35%); }
+.heroPlate figcaption { letter-spacing: .04em; }
+.heroLookup input { color: var(--ink); border-color: var(--brass); }
+.heroLookup button { background: var(--accent); color: var(--bone); }
+.heroLookup button:hover { background: #0C4C50; }
 @media (min-width: 768px) {
   .heroGrid { padding-block: clamp(3rem, 4vw, 4.25rem); }
   .heroCopy h1 { font-size: clamp(3.4rem, 5.2vw, 4.75rem); }

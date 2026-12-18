@@ -1,7 +1,7 @@
 import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Libre_Caslon_Display, Libre_Caslon_Text } from "next/font/google";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -18,16 +18,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const caslonDisplay = Libre_Caslon_Display({
+  variable: "--font-caslon",
+  weight: "400",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const caslonText = Libre_Caslon_Text({
+  variable: "--font-caslon-text",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "optional",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -69,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caslonDisplay.variable} ${caslonText.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         {/* Keyboard escape hatch past the sticky header and nav. Visually hidden

@@ -9,8 +9,6 @@ export function ProfilePlateImage({ id, width, height, alt }: {
     return widths.map(w => `/artwork/structures/${id}-${theme}-${w}.${format} ${w}w`).join(", ");
   }
   return <picture>
-    <source media="(prefers-color-scheme: dark)" type="image/avif" srcSet={candidates("dark", "avif")} sizes={sizes} />
-    <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet={candidates("dark", "webp")} sizes={sizes} />
     <source type="image/avif" srcSet={candidates("light", "avif")} sizes={sizes} />
     {/* Native picture selects the prebuilt, themed candidate without an optimizer round trip. */}
     <img src={`/artwork/structures/${id}-light-${widths[0]}.webp`} srcSet={candidates("light", "webp")} sizes={sizes}

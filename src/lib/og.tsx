@@ -13,14 +13,14 @@ export const OG_CONTENT_TYPE = "image/png";
 // Map a Tailwind accent class (from the families data) to its hex value.
 export function accentHex(cls?: string): string {
   const map: Record<string, string> = {
-    "text-accent": "#20584B",
-    "text-accent-teal": "#2F6B52",
-    "text-accent-blue": "#2C5F86",
-    "text-accent-amber": "#865C27",
-    "text-accent-purple": "#605A79",
-    "text-accent-rose": "#885768",
+    "text-accent": "#0F5E63",
+    "text-accent-teal": "#0F5E63",
+    "text-accent-blue": "#7A2B2B",
+    "text-accent-amber": "#7A2B2B",
+    "text-accent-purple": "#7A2B2B",
+    "text-accent-rose": "#7A2B2B",
   };
-  return (cls && map[cls]) || "#20584B";
+  return (cls && map[cls]) || "#0F5E63";
 }
 
 // The site's display face, bundled (latin subset, OFL — see src/assets/fonts)
@@ -29,34 +29,38 @@ export function accentHex(cls?: string): string {
 // Every opengraph-image route passes this as ImageResponse's `fonts`.
 const FONT_DIR = join(process.cwd(), "src/assets/fonts");
 let fontCache: Promise<
-  { name: string; data: Buffer; weight: 400 | 600; style: "normal" }[]
+  { name: string; data: Buffer; weight: 400; style: "normal" | "italic" }[]
 > | null = null;
 
 export function ogFonts() {
-  fontCache ??= Promise.all(
-    [...([400, 600] as const).map(async (weight) => ({
-      name: "Space Grotesk",
-      data: await readFile(join(FONT_DIR, `space-grotesk-latin-${weight}-normal.woff`)),
-      weight,
-      style: "normal" as const,
-    })), readFile(join(FONT_DIR, "scientific-symbols.woff")).then(data => ({
+  fontCache ??= Promise.all([
+    readFile(join(FONT_DIR, "libre-caslon-display-latin-400-normal.woff")).then(data => ({
+      name: "Libre Caslon Display", data, weight: 400 as const, style: "normal" as const,
+    })),
+    readFile(join(FONT_DIR, "libre-caslon-text-latin-400-normal.woff")).then(data => ({
+      name: "Libre Caslon Text", data, weight: 400 as const, style: "normal" as const,
+    })),
+    readFile(join(FONT_DIR, "libre-caslon-text-latin-400-italic.woff")).then(data => ({
+      name: "Libre Caslon Text", data, weight: 400 as const, style: "italic" as const,
+    })),
+    readFile(join(FONT_DIR, "scientific-symbols.woff")).then(data => ({
       name: "Scientific Symbols", data, weight: 400 as const, style: "normal" as const,
-    }))],
-  );
+    })),
+  ]);
   return fontCache;
 }
 
 const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}" fill="none"><path d="${mark.stroke}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const MONOGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.monogramViewBox}" fill="none"><path d="${mark.monogram}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const MONOGRAM_URI = `data:image/svg+xml,${encodeURIComponent(MONOGRAM_SVG)}`;
-const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#c9d5cc"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
+const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#A98B4E"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
 const MARK_URI = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
 
 export function ogImage({
   eyebrow,
   title,
   subtitle,
-  accent = "#20584B",
+  accent = "#0F5E63",
   art,
   credit,
 }: {
@@ -78,11 +82,11 @@ export function ogImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px",
-        backgroundColor: "#F5F6F0",
-        border: "1px solid #5C6B64",
+        backgroundColor: "#F2ECE1",
+        border: "1px solid #A98B4E",
         borderLeft: `2px solid ${accent}`,
-        color: "#182B37",
-        fontFamily: "Space Grotesk, Scientific Symbols, sans-serif",
+        color: "#14110F",
+        fontFamily: "Libre Caslon Text, Scientific Symbols, serif",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -92,7 +96,7 @@ export function ogImage({
       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img width={48} height={48} src={MARK_URI} alt="" />
-        <div style={{ display: "flex", fontSize: 28, fontWeight: 600, letterSpacing: "-0.01em" }}>
+        <div style={{ display: "flex", fontFamily: "Libre Caslon Display, Libre Caslon Text, serif", fontSize: 28, fontWeight: 400, letterSpacing: "0.01em" }}>
           Peptide Hormone
         </div>
       </div>
@@ -102,9 +106,9 @@ export function ogImage({
         <div
           style={{
             display: "flex",
-            fontSize: 24,
+            fontSize: 22,
             textTransform: "uppercase",
-            letterSpacing: "0.12em",
+            letterSpacing: "0.16em",
             color: accent,
             marginBottom: 22,
           }}
@@ -114,10 +118,12 @@ export function ogImage({
         <div
           style={{
             display: "flex",
-            fontSize: title.length > 60 ? 52 : 66,
-            fontWeight: 600,
-            lineHeight: 1.05,
-            letterSpacing: "-0.03em",
+            fontFamily: "Libre Caslon Display, Libre Caslon Text, serif",
+            fontSize: title.length > 60 ? 52 : 64,
+            fontWeight: 400,
+            lineHeight: 1.08,
+            letterSpacing: "0",
+            textShadow: "2px 1px 0 #7A2B2B",
             maxWidth: 1000,
           }}
         >
@@ -127,9 +133,11 @@ export function ogImage({
           <div
             style={{
               display: "flex",
+              fontFamily: "Libre Caslon Text, serif",
+              fontStyle: "italic",
               fontSize: 30,
-              lineHeight: 1.35,
-              color: "#4A5964",
+              lineHeight: 1.4,
+              color: "#3A332C",
               marginTop: 26,
               maxWidth: 920,
             }}
@@ -142,7 +150,7 @@ export function ogImage({
 
       {/* Footer */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.04em", color: "#40554A" }}>
+        <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.04em", color: "#3A332C" }}>
           {credit ?? "peptidehormone.com"}
         </div>
       </div>

@@ -380,12 +380,12 @@ export function getFamily(slug: string): Family | undefined {
 
 // Numeric accent values for translucent family markers.
 const ACCENT_RGB: Record<string, string> = {
-  "text-accent": "52, 86, 106",
-  "text-accent-teal": "62, 107, 88",
-  "text-accent-blue": "56, 105, 130",
-  "text-accent-purple": "96, 90, 121",
-  "text-accent-amber": "134, 92, 39",
-  "text-accent-rose": "136, 87, 104",
+  "text-accent": "15, 94, 99",
+  "text-accent-teal": "15, 94, 99",
+  "text-accent-blue": "122, 43, 43",
+  "text-accent-purple": "122, 43, 43",
+  "text-accent-amber": "122, 43, 43",
+  "text-accent-rose": "122, 43, 43",
 };
 
 /** The `r, g, b` triplet behind a family accent class, for tints. */
