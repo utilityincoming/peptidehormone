@@ -50,8 +50,12 @@ export function ogFonts() {
   return fontCache;
 }
 
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}" fill="none"><path d="${mark.stroke}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-const MONOGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.monogramViewBox}" fill="none"><path d="${mark.monogram}" stroke="${mark.coral}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+function ligandBar(shift = 0) {
+  const { native, analog, bond } = mark;
+  return `<g transform="translate(${shift} 0)"><rect x="${bond.x}" y="${bond.y}" width="${bond.width}" height="${bond.height}" fill="${mark.ligand}"/><circle cx="${native.cx}" cy="${native.cy}" r="${native.r}" fill="${mark.teal}"/><circle cx="${analog.cx}" cy="${analog.cy}" r="${analog.r}" fill="${mark.oxblood}"/></g>`;
+}
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}">${ligandBar()}</svg>`;
+const MONOGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.monogramViewBox}">${ligandBar(mark.monogramShift)}</svg>`;
 const MONOGRAM_URI = `data:image/svg+xml,${encodeURIComponent(MONOGRAM_SVG)}`;
 const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#A98B4E"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
 const MARK_URI = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
