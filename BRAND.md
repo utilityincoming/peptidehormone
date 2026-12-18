@@ -1,6 +1,6 @@
 # Peptide Hormone mark
 
-The mark is the oxytocin receptor Cα trace from PDB 7RYC, cropped to the residues nearest the bound peptide and drawn as one coral stroke (`#E4694B`) on a transparent field.
+The mark is the oxytocin receptor Cα trace from PDB 7RYC, cropped to the residues nearest the bound peptide and drawn as one oxblood stroke (`#7A2B2B`) on a transparent field.
 
 | File | Use |
 |---|---|
@@ -17,4 +17,4 @@ The header lockup is the stroke mark at 24px, an 8px gap, and the wordmark at 15
 
 The name is Peptide Hormone. Sentence case in running text, title case in the wordmark. See VOICE.md.
 
-Colour tokens set from the brief: `--ink: #16232B`, `--slate: #1C2A33`. The coral stroke is `#E4694B`. The rest of the palette line was cut off, so paper and the other roles stay as they are.
+The register is a two-ink print on bone. Ink is `#14110F`. Ground is bone `#F2ECE1`, panels are concrete `#D9D3C7`, the primary ink is Pacific teal `#0F5E63`, and the accent ink is oxblood `#7A2B2B`. Brass `#A98B4E` is the hairline. The stroke in `brand.json` stays under the key `coral` so existing callers keep working.

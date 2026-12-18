@@ -7,7 +7,7 @@ export function InsightCard({ post }: { post: Insight }) {
   const family = getFamily(post.family);
   return (
     <article className="insight-card group relative">
-      <CardArt slug={post.slug} family={post.family} clause={post.summary} />
+      <CardArt slug={post.slug} family={post.family} clause={post.summary} className="insight-cover share-card" />
       <h2 className="mt-3 text-[19px] font-semibold leading-snug">
         <Link href={`/insights/${post.slug}`} className="after:absolute after:inset-0">{post.title}</Link>
       </h2>

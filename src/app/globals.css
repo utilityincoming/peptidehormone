@@ -1,29 +1,35 @@
 @import "tailwindcss";
 
-/* Alabaster paper, slate ink, and separated accents for figures and links.
-   Teal and blue sit far enough apart to read as different families. */
+/* Sun-bleached campus print shop. Teal and oxblood are the only print inks.
+   Bone, concrete, and brass are ground and metal. Chartreuse is a tick, not a fill. */
 :root {
   color-scheme: light;
-  --text-secondary: #40554A;
-  --text-muted: #52635A;
-  --ink: #16232B;
-  --slate: #1C2A33;
-  --surface: #F5F6F0;
-  --surface-deep: #E6EAE0;
-  --surface-brand: #14372E;
-  --brand-signal: #D5F59C;
-  --surface-raised: #FDFEF9;
-  --surface-inset: #E7EEE4;
-  --utility-rule: #906438;
-  --elevation: 0 2px 5px rgb(18 49 36 / 5%);
-  --panel: #EAF0E6;
-  --accent: #20584B;
-  --accent-teal: #316B43;
-  --accent-blue: #2C5F86;
-  --accent-purple: #605A79;
-  --accent-amber: #805721;
-  --accent-rose: #885768;
-  --plate-gold: #876332;
+  --bone: #F2ECE1;
+  --concrete: #D9D3C7;
+  --oxblood: #7A2B2B;
+  --brass: #A98B4E;
+  --eucalyptus: #4A6B57;
+  --chartreuse: #C8D93F;
+  --text-secondary: #3A332C;
+  --text-muted: #4E463E;
+  --ink: #14110F;
+  --slate: #14110F;
+  --surface: var(--bone);
+  --surface-deep: #E6DFD2;
+  --surface-brand: var(--concrete);
+  --brand-signal: #0F5E63;
+  --surface-raised: #F7F3EB;
+  --surface-inset: var(--concrete);
+  --utility-rule: var(--eucalyptus);
+  --elevation: 1px 1px 0 rgb(20 17 15 / 10%);
+  --panel: var(--concrete);
+  --accent: #0F5E63;
+  --accent-teal: #0F5E63;
+  --accent-blue: var(--oxblood);
+  --accent-purple: var(--oxblood);
+  --accent-amber: var(--oxblood);
+  --accent-rose: var(--oxblood);
+  --plate-gold: var(--brass);
 
   --space-inline: calc(var(--spacing) * 2);
   --space-card: calc(var(--spacing) * 3);
@@ -31,11 +37,11 @@
   --reading-measure: 60ch;
   --reading-measure-wide: 76ch;
   --page-width: 72rem;
-  --page-gutter: clamp(1rem, 3vw, 2rem);
-  --section-space: clamp(3rem, 6vw, 5rem);
-  --card-rule: color-mix(in srgb, var(--ink) 18%, var(--surface));
-  --focus-ring: #697e8a;
-  --focus-halo: #fff;
+  --page-gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --section-space: clamp(3.5rem, 8vw, 6.5rem);
+  --card-rule: color-mix(in srgb, var(--brass) 72%, var(--ink));
+  --focus-ring: #0F5E63;
+  --focus-halo: #F2ECE1;
   --card-radius: 2px;
   --figure-inset: clamp(.75rem, 2vw, 1.25rem);
   --stroke-fine: 1.5;
@@ -51,7 +57,7 @@
   --tier-well: var(--surface-inset);
   --hairline: 1px;
   --hairline-strong: 2px;
-  --hairline-color: #5C6B64;
+  --hairline-color: var(--brass);
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -61,53 +67,24 @@
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
-  /* Evidence ramp: cool → warm, lightness rising. Swatches, not body text. */
-  --evidence-established: #08343C;
-  --evidence-clinical: #1A5674;
-  --evidence-investigational: #5A6288;
-  --evidence-preclinical: #8C6840;
-  --evidence-limited: #AA7A44;
-  /* Structure elements. The ligand is always amber. */
-  --figure-ligand: #805721;
-  --figure-carbon: #3E5248;
-  --figure-pocket: #1A5674;
-  --figure-leader: #5C6B64;
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
-}
-
-/* Same roles on a deep slate paper. Plate gold stays on the homepage plate. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --focus-ring: #8599a5;
-    --focus-halo: #121a20;
-    --text-secondary: #C5D0D6;
-    --text-muted: #A8B6BF;
-    --ink: #F3F0E8;
-    --surface: #111D19;
-    --surface-deep: #0C1612;
-    --surface-raised: #1B2A22;
-    --surface-inset: #101B16;
-    --utility-rule: #D3AA75;
-    --panel: #1B2C25;
-    --accent: #A2D5BF;
-    --accent-teal: #6FBF96;
-    --accent-blue: #7EB4D4;
-    --accent-purple: #B7B0D4;
-    --accent-amber: #E0B56A;
-    --accent-rose: #E0A3B4;
-    --plate-gold: #D4B072;
-    --hairline-color: #9AABA3;
-    --evidence-established: #C5EEF3;
-    --evidence-clinical: #8EC8DC;
-    --evidence-investigational: #A9A6D0;
-    --evidence-preclinical: #B89258;
-    --evidence-limited: #B07848;
-    --figure-ligand: #E0B56A;
-    --figure-carbon: #C5D0C8;
-    --figure-pocket: #8EC8DC;
-    --figure-leader: #9AABA3;
-  }
+  /* Evidence ramp: dark brass → oxblood → concrete. Lightness rises in that
+     order, so the sequence still ranks in grayscale. Swatches, not body text.
+     The named brass #A98B4E is the hairline; the first step is the same hue
+     printed heavier so it stays darker than oxblood. */
+  --evidence-established: #32280E;
+  --evidence-clinical: #7A2B2B;
+  --evidence-investigational: #9A564C;
+  --evidence-preclinical: #C4B0A6;
+  --evidence-limited: #D9D3C7;
+  /* Ligand strokes use a darkened brass so the metal stays visible on bone. */
+  --figure-ligand: #6B5424;
+  --figure-carbon: #3A332C;
+  --figure-pocket: #0F5E63;
+  --figure-leader: #A98B4E;
+  --font-serif: var(--font-caslon), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-space-grotesk: var(--font-caslon), Palatino, "Palatino Linotype", serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --frond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200' viewBox='0 0 360 200'%3E%3Cg fill='%2314110F' fill-opacity='0.12'%3E%3Cpath d='M-30 170C40 140 90 30 160 16 110 90 60 150 0 186Z'/%3E%3Cpath d='M50 210C120 160 150 40 250-10 180 80 140 160 80 214Z'/%3E%3Cpath d='M200 190C250 130 280 40 360 18 310 100 270 150 220 196Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -149,8 +126,10 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: var(--grain);
   color: var(--foreground);
+  line-height: 1.7;
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -159,21 +138,24 @@ body {
   box-shadow: 0 0 0 6px var(--focus-halo);
 }
 
-/* Display face is h1 only. H2 and H3 stay in the body face at 600. */
+/* Caslon for headlines and titles. Weight stays 400 so the display face is not synthesized bold. */
 h1,
 h1.font-display,
 h1.page-title {
-  font-family: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
+  font-family: var(--font-caslon), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   font-size: clamp(28px, 4vw, 44px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  max-height: calc(1.05 * 44px * 3);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: 1.12;
+  max-height: calc(1.12 * 44px * 3);
   overflow: hidden;
+  text-shadow: 0 1px 0 rgb(247 243 235 / 75%), 1.5px 1px 0 rgb(122 43 43 / 45%);
 }
 :is(h2, h3).font-display {
-  font-family: var(--font-geist-sans), sans-serif;
-  font-weight: 600;
+  font-family: var(--font-caslon), Palatino, "Palatino Linotype", serif;
+  font-weight: 400;
+  font-synthesis: none;
   letter-spacing: 0;
 }
 
@@ -270,11 +252,14 @@ h1.page-title {
   }
 
   .page-title {
-    @apply font-display text-4xl font-semibold leading-tight sm:text-5xl;
+    @apply font-display text-4xl leading-tight sm:text-5xl;
+    font-weight: 400;
   }
 
   .page-summary {
-    @apply mt-4 max-w-2xl text-lg leading-7 text-secondary;
+    @apply mt-4 max-w-2xl text-lg leading-8 text-secondary;
+    font-family: var(--font-caslon-text), Palatino, serif;
+    font-style: italic;
   }
 
   .reference-card {
@@ -283,8 +268,10 @@ h1.page-title {
   }
 
   .figure-caption {
-    @apply mt-3 border-t pt-3 text-sm leading-6 text-secondary;
-    border-color: var(--card-rule);
+    @apply mt-3 border-t pt-3 text-sm leading-7 text-secondary;
+    border-color: var(--brass);
+    font-family: var(--font-caslon-text), Palatino, serif;
+    font-style: italic;
   }
 
   .figure-caption a {
@@ -332,18 +319,19 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .compare-hero {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .48fr);
   align-items: center; gap: calc(2 * var(--space-group)); margin-top: var(--space-group);
-  padding: clamp(1.35rem, 4vw, 3rem); border-radius: .75rem;
-  background: var(--surface-brand); color: #f3f5ed;
+  padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 2px;
+  background: var(--concrete); color: var(--ink);
+  background-image: var(--frond);
 }
-.compare-hero h1 { font-family: var(--font-fraunces), "Iowan Old Style", Palatino, serif; }
-.matrix-heading, .sequence-heading { font-family: var(--font-geist-sans), sans-serif; font-weight: 600; }
-.compare-hero h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.05; font-weight: 500; }
-.compare-hero p { margin-top: var(--space-card); max-width: 51ch; color: #d0dedd; line-height: 1.55; }
-.sequence-example { padding: 1rem 1.15rem; border: 1px solid #587075; border-radius: .4rem; background: #25473C; }
-.sequence-example > span:first-child { display: flex; justify-content: space-between; margin-bottom: .75rem; color: #e1e8df; font-size: .85rem; }
+.compare-hero h1 { font-family: var(--font-caslon), Palatino, serif; }
+.matrix-heading, .sequence-heading { font-family: var(--font-caslon), Palatino, serif; font-weight: 400; }
+.compare-hero h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: 0; line-height: 1.12; font-weight: 400; }
+.compare-hero p { margin-top: var(--space-card); max-width: 51ch; color: var(--text-secondary); line-height: 1.7; font-family: var(--font-caslon-text), Palatino, serif; font-style: italic; }
+.sequence-example { padding: 1rem 1.15rem; border: 1px solid var(--brass); border-radius: 2px; background: var(--bone); }
+.sequence-example > span:first-child { display: flex; justify-content: space-between; margin-bottom: .75rem; color: var(--ink); font-size: .85rem; }
 .example-chain { display: grid; grid-template-columns: repeat(9,1fr); gap: .18rem; margin-top: .24rem; }
-.example-chain > span { text-align: center; font: .9rem/1.65 var(--font-mono), monospace; color: #d5dfdb; border: 1px solid #536970; border-radius: .15rem; }
-.example-chain > [data-diff="true"] { color: #192e30; background: #d9c58e; border-color: #d9c58e; font-weight: 700; }
+.example-chain > span { text-align: center; font: .9rem/1.65 var(--font-mono), monospace; color: var(--ink); border: 1px solid var(--brass); border-radius: 2px; }
+.example-chain > [data-diff="true"] { color: var(--bone); background: var(--oxblood); border-color: var(--oxblood); font-weight: 700; }
 .comparison-controls { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-block: 1px solid var(--card-rule); padding: .9rem 0; }
 .lineage-presets { flex: 1 1 14rem; }
 .lineage-presets summary { cursor: pointer; font-weight: 600; padding-block: .45rem; }
@@ -392,10 +380,10 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 /* Profile navigation and evidence use the same visual vocabulary as the comparer. */
 .profile-hero { grid-template-columns: minmax(0, 1fr) auto; scroll-margin-top: 6rem; }
 .profile-hero h1 { overflow-wrap: anywhere; }
-.profile-hero h1 small { display: inline-block; margin-left: .6em; font-size: .4em; letter-spacing: 0; color: #c6ddd8; }
+.profile-hero h1 small { display: inline-block; margin-left: .6em; font-size: .4em; letter-spacing: 0; color: var(--text-secondary); }
 .profile-hero p { max-width: 68ch; }
-.profile-compare { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: .35rem; background: #e3eee5; color: #183631; font-weight: 600; }
-.profile-compare:hover { background: white; }
+.profile-compare { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: 2px; background: var(--bone); color: var(--accent); font-weight: 600; border: 1px solid var(--brass); }
+.profile-compare:hover { background: var(--surface-raised); }
 .profile-sections { display: flex; flex-wrap: wrap; gap: var(--space-inline) var(--space-group); margin-top: calc(2 * var(--space-card)); border-top: 1px solid var(--card-rule); padding-top: var(--space-card); }
 .profile-sections a { display: inline-block; padding: var(--space-inline) 0; text-decoration: underline; text-underline-offset: .25em; }
 .profile-actions { border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .55rem; background: var(--panel); padding: clamp(1rem, 2.5vw, 1.75rem); }
@@ -410,10 +398,10 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   .compare-hero.profile-hero { grid-template-columns: 1fr; }
 }
 
-.structure-cover { overflow: hidden; border-radius: .65rem; background: #10272d; color: #f0f4e9; }
+.structure-cover { overflow: hidden; border-radius: 2px; background: var(--concrete); color: var(--ink); background-image: var(--frond); }
 .structure-cover img { width: 100%; }
-.structure-cover figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; padding: .85rem 1.05rem; border-top: 1px solid #46605f; font-size: .9rem; }
-.structure-cover figcaption a { color: #d2e6d9; font-size: .8rem; text-decoration: underline; }
+.structure-cover figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; padding: .85rem 1.05rem; border-top: 1px solid var(--brass); font-size: .9rem; font-family: var(--font-caslon-text), Palatino, serif; font-style: italic; }
+.structure-cover figcaption a { color: var(--accent); font-size: .8rem; text-decoration: underline; font-style: normal; }
 .lookup-bar, .catalog-search { display: flex; align-items: center; gap: var(--space-inline); padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
 .lookup-bar input { width: 0; }
@@ -451,16 +439,16 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   border-width: 0 1px 1px 0;
   transform: rotate(45deg);
 }
-.search-masthead { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: .75rem; background: var(--surface-brand); color: #f3f5ed; }
-.search-submit { border-radius: .35rem; background: var(--ink); color: var(--surface); padding: .45rem .9rem; font-weight: 600; }
-.search-dialog-heading { margin-bottom: 1rem; background: var(--surface-brand); color: #f3f5ed; }
+.search-masthead { padding: clamp(1.5rem, 5vw, 3rem); border-radius: 2px; background: var(--concrete); color: var(--ink); background-image: var(--frond); }
+.search-submit { border-radius: 2px; background: var(--accent); color: var(--bone); padding: .45rem .9rem; font-weight: 600; }
+.search-dialog-heading { margin-bottom: 1rem; background: var(--concrete); color: var(--ink); }
 .search-match { color: inherit; background: color-mix(in srgb, var(--accent-teal) 20%, transparent); border-radius: .15em; }
 
 .search-types { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .6rem; }
 .search-types button { min-height: 44px; min-width: 44px; padding: .4rem .65rem; border-radius: .4rem; border: 1px solid var(--card-rule); color: var(--ink); background: var(--surface); font-size: .875rem; }
 .search-types button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 650; }
-.search-masthead .search-types button { color: #e1eeea; background: transparent; border-color: #708784; }
-.search-masthead .search-types button[aria-pressed="true"] { background: #dbede6; color: #153431; border-color: #dbede6; }
+.search-masthead .search-types button { color: var(--ink); background: transparent; border-color: var(--brass); }
+.search-masthead .search-types button[aria-pressed="true"] { background: var(--accent); color: var(--bone); border-color: var(--accent); }
 .search-count { display: inline-block; margin-inline-start: .35em; padding-inline: .4em; border-radius: .35em; background: color-mix(in srgb, currentColor 12%, transparent); font-variant-numeric: tabular-nums; }
 @media (max-width: 28rem) {
   .search-types:has(.search-count) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -575,10 +563,15 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .reading-width-label {
   display: block;
   margin-bottom: 8px;
+  font-family: var(--font-caslon-text), Palatino, serif;
+  font-variant-caps: all-small-caps;
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: none;
+  border-bottom: 1px solid var(--brass);
+  width: fit-content;
+  padding-bottom: 0.2rem;
 }
 .glance-table { border-collapse: separate; border-spacing: 0; }
 @media (min-width: 40.01rem) {
@@ -818,8 +811,9 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 .insight-cover { border: 1px solid var(--card-rule); content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
 .insight-card:is(:hover, :has(a:focus-visible)) h2 { text-decoration: underline; text-underline-offset: .16em; }
 @media (prefers-reduced-motion: no-preference) {
-  .insight-cover { transition: transform 160ms ease; }
-  .insight-card:is(:hover, :has(a:focus-visible)) .insight-cover { transform: translateY(-2px); }
+  .insight-card:is(:hover, :has(a:focus-visible)) .share-card .misreg {
+    translate: 0.5px -0.5px;
+  }
 }
 
 .insight-card a:focus-visible::after { outline: inherit; outline-offset: inherit; border-radius: var(--card-radius); }
@@ -827,21 +821,22 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 /* The same registration marks frame the navigation, figures and editorial rails. */
 .site-masthead { background: var(--surface-raised); border-color: var(--card-rule); }
 .brand-lockup { width: fit-content; color: var(--ink); }
-.brand-lockup > span { font-weight: 650; font-size: 1rem; letter-spacing: -.045em; }
+.brand-lockup > span { font-family: var(--font-caslon), Palatino, serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.01em; }
 .brand-lockup > span > span { color: var(--text-secondary); font-weight: 450; }
 .site-colophon { border-top: 3px solid var(--accent); }
 .manifesto-signature { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-rule); }
-.section-kicker { display: flex; align-items: center; gap: .6rem; }
+.section-kicker { display: flex; align-items: center; gap: .6rem; width: fit-content; padding-bottom: .35rem; border-bottom: 1px solid var(--brass); font-family: var(--font-caslon-text), Palatino, serif; font-variant-caps: all-small-caps; font-size: .72rem; letter-spacing: .18em; line-height: 1.4; }
 .section-kicker::before, .instrument-header::before {
   content: ""; flex: none; width: 1.125rem; height: .5rem;
-  background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px);
-  color: var(--accent);
+  background: repeating-linear-gradient(90deg, var(--chartreuse) 0 2px, transparent 2px 6px);
 }
 .instrument-header {
   display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem;
-  margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--card-rule);
-  font: 500 .6875rem/1.55 var(--font-geist-mono), monospace;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary);
+  margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--brass);
+  font-family: var(--font-caslon-text), Palatino, serif;
+  font-variant-caps: all-small-caps;
+  font-size: .6875rem; line-height: 1.55;
+  letter-spacing: .16em; text-transform: none; color: var(--text-secondary);
 }
 .instrument-header > :last-child { margin-inline-start: auto; letter-spacing: .02em; }
 main { counter-reset: editorial-figure; }
@@ -862,15 +857,15 @@ main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, detai
 }
 .compound-tier, .regulatory-pill { border-radius: 999px; }
 .tier-pill.compound-tier { letter-spacing: 0.06em; }
-/* Okabe–Ito subset. Blue, bluish green, reddish purple, slate, and orange
-   stay separable under deuteranopia and protanopia; the printed tier name
-   and the silhouette mark carry the grade when hue collapses. */
+/* Dark end of the brass → oxblood → concrete ramp. Lightness still rises
+   from established to limited, and every step stays at least 4.5:1 on concrete.
+   The printed grade and the silhouette carry the step when hue collapses. */
 :root {
-  --tier-established: #0072B2;
-  --tier-clinical: #009E73;
-  --tier-investigational: #CC79A7;
-  --tier-preclinical: #5C6B73;
-  --tier-limited: #E69F00;
+  --tier-established: #241C0C;
+  --tier-clinical: #3C2818;
+  --tier-investigational: #54281E;
+  --tier-preclinical: #7A2B2B;
+  --tier-limited: #7A4032;
 }
 .tier-teal { color: var(--tier-established); border-color: color-mix(in srgb, var(--tier-established) 20%, transparent); background: color-mix(in srgb, var(--tier-established) 8%, transparent); }
 .tier-blue { color: var(--tier-clinical); border-color: color-mix(in srgb, var(--tier-clinical) 20%, transparent); background: color-mix(in srgb, var(--tier-clinical) 8%, transparent); }
@@ -878,7 +873,7 @@ main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, detai
 .tier-slate { color: var(--tier-preclinical); border-color: color-mix(in srgb, var(--tier-preclinical) 20%, transparent); background: color-mix(in srgb, var(--tier-preclinical) 8%, transparent); }
 .tier-amber { color: var(--tier-limited); border-color: color-mix(in srgb, var(--tier-limited) 20%, transparent); background: color-mix(in srgb, var(--tier-limited) 8%, transparent); }
 .regulatory-pill::before { content: ""; display: inline-block; vertical-align: .07em; margin-right: .45em; width: .55em; height: .55em; border: 1.5px solid currentColor; border-radius: 50%; }
-main article .article-prose { font-family: Georgia, "Times New Roman", serif; font-size: 1.09rem; line-height: 1.75; }
+main article .article-prose { font-family: var(--font-caslon-text), Palatino, Georgia, serif; font-size: 1.09rem; line-height: 1.85; }
 .profile-reading .profile-section { padding-top: clamp(1.4rem, 3vw, 2.5rem); }
 .figure-caption { text-wrap: pretty; }
 .source-utility, section[aria-labelledby="sourcing"], .availability-index #standard {
@@ -913,13 +908,18 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   border-radius: 2px;
 }
 .figure-mark {
+  font-family: var(--font-caslon-text), Palatino, serif;
+  font-variant-caps: all-small-caps;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-transform: none;
   color: var(--text-secondary);
+  border-bottom: 1px solid var(--brass);
+  width: fit-content;
+  padding-bottom: 0.2rem;
 }
 .figure-caption-serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-caslon-text), Palatino, serif;
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.45;
@@ -945,6 +945,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   width: 2.5rem;
   height: 8px;
   border-radius: 1px;
+  border: 1px solid var(--brass);
   background: var(--evidence-established);
 }
 .evidence-ramp[data-tier="Clinical"] { background: var(--evidence-clinical); }
@@ -953,7 +954,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .evidence-ramp[data-tier="Limited"] { background: var(--evidence-limited); }
 
 .catalog-index {
-  max-height: calc(2.5rem + 12 * 2.5rem);
+  max-height: calc(2.5rem + 12 * 2.5rem + 2px);
   overflow: auto;
   border: var(--hairline) solid var(--hairline-color);
   border-radius: 2px;
@@ -965,15 +966,18 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   top: 0;
   z-index: 1;
   height: 2.5rem;
-  background: var(--tier-raised);
+  background: var(--concrete);
+  background-image: var(--frond);
   border-bottom: var(--hairline) solid var(--hairline-color);
   text-align: left;
-  font-weight: 500;
+  font-family: var(--font-caslon-text), Palatino, serif;
+  font-variant-caps: all-small-caps;
+  font-weight: 400;
   font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-transform: none;
 }
-.catalog-index tbody tr { height: 2.5rem; }
+.catalog-index tbody tr { height: 2.5rem; min-height: 0; }
 .catalog-index td {
   border-bottom: var(--hairline) solid var(--hairline-color);
   padding: 0 8px;
@@ -1006,3 +1010,70 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .annotation-bracket { fill: none; stroke: var(--figure-leader); stroke-width: 1; }
 .ligand-stroke { stroke: var(--figure-ligand); }
 circle.ligand-stroke { fill: var(--figure-ligand); stroke: none; }
+
+/* Concrete panels carry a palm-frond shadow at 12 percent. The grain sits in
+   the paper itself. Optical fields dissolve at the edge in a halftone and
+   drift only while scrolling. Share cards nudge the misregistered plate by
+   half a pixel on hover. Reduced motion holds every field still. */
+.signal-plate,
+.catalog-controls,
+.profile-facts,
+.profile-actions,
+.figure-card,
+.figure-well,
+.heroPlate,
+.glance-table thead th {
+  background-image: var(--frond);
+}
+
+.insight-card h2,
+.catalog-name {
+  font-family: var(--font-caslon), Palatino, serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.family-emblem,
+.family-glyph {
+  color: var(--oxblood);
+}
+.family-emblem {
+  background: var(--bone);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+.optical-field {
+  position: relative;
+  background: var(--bone);
+}
+.optical-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--bone) 0.7px, transparent 1.15px);
+  background-size: 4px 4px;
+  mask-image: radial-gradient(ellipse at center, transparent 58%, #000 92%);
+}
+
+@keyframes field-drift {
+  from { translate: 0 0; }
+  to { translate: -10px 6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .optical-field {
+      animation: field-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optical-field,
+  .share-card .misreg {
+    animation: none;
+    translate: none;
+  }
+}

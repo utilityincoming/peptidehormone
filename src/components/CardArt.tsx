@@ -1,14 +1,17 @@
 import { accentRGB, getFamily } from "@/lib/families";
 import { cardArt, cardArtAlt, type ArtMark } from "@/lib/card-art";
 
-const CORAL = "#E4694B";
-const SLATE = "#1C2A33";
+const TEAL = "#0F5E63";
+const OXBLOOD = "#7A2B2B";
+const BONE = "#F2ECE1";
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
 function polar(cx: number, cy: number, r: number, a: number) {
-  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  return [r2(cx + r * Math.cos(a)), r2(cy + r * Math.sin(a))];
 }
 
-function Marks({ marks, w, h }: { marks: ArtMark[]; w: number; h: number }) {
+function Marks({ marks, w, h, ink }: { marks: ArtMark[]; w: number; h: number; ink: string }) {
   const sx = w / 100;
   const sy = h / 100;
   const s = Math.min(sx, sy);
@@ -16,22 +19,22 @@ function Marks({ marks, w, h }: { marks: ArtMark[]; w: number; h: number }) {
     <>
       {marks.map((mark, i) => {
         if (mark.kind === "rays") {
-          const x = mark.x * sx;
-          const y = mark.y * sy;
+          const x = r2(mark.x * sx);
+          const y = r2(mark.y * sy);
           return (
-            <g key={i} stroke={CORAL} fill="none" strokeWidth={1}>
+            <g key={i} stroke={ink} fill="none" strokeWidth={1}>
               {Array.from({ length: mark.count }, (_, n) => {
                 const a = mark.rot + (n / mark.count) * Math.PI * 2;
                 const len = mark.len * s;
-                return <line key={n} x1={x} y1={y} x2={x + Math.cos(a) * len} y2={y + Math.sin(a) * len} />;
+                return <line key={n} x1={x} y1={y} x2={r2(x + Math.cos(a) * len)} y2={r2(y + Math.sin(a) * len)} />;
               })}
             </g>
           );
         }
         if (mark.kind === "arcs") {
-          const cx = mark.cx * sx;
-          const cy = mark.cy * sy;
-          const r = mark.r * s;
+          const cx = r2(mark.cx * sx);
+          const cy = r2(mark.cy * sy);
+          const r = r2(mark.r * s);
           const [x1, y1] = polar(cx, cy, r, mark.start);
           const [x2, y2] = polar(cx, cy, r, mark.start + mark.sweep);
           const large = mark.sweep > Math.PI ? 1 : 0;
@@ -39,7 +42,7 @@ function Marks({ marks, w, h }: { marks: ArtMark[]; w: number; h: number }) {
             <path
               key={i}
               d={`M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`}
-              stroke={CORAL}
+              stroke={ink}
               fill="none"
               strokeWidth={1.25}
             />
@@ -52,22 +55,22 @@ function Marks({ marks, w, h }: { marks: ArtMark[]; w: number; h: number }) {
               dots.push(
                 <circle
                   key={`${row}-${col}`}
-                  cx={mark.ox * sx + col * mark.gap * s}
-                  cy={mark.oy * sy + row * mark.gap * s}
-                  r={mark.dot * s}
-                  fill={CORAL}
+                  cx={r2(mark.ox * sx + col * mark.gap * s)}
+                  cy={r2(mark.oy * sy + row * mark.gap * s)}
+                  r={r2(mark.dot * s)}
+                  fill={ink}
                 />,
               );
             }
           }
           return <g key={i}>{dots}</g>;
         }
-        const cx = mark.cx * sx;
-        const cy = mark.cy * sy;
+        const cx = r2(mark.cx * sx);
+        const cy = r2(mark.cy * sy);
         return (
-          <g key={i} fill="none" stroke={CORAL} strokeWidth={1}>
+          <g key={i} fill="none" stroke={ink} strokeWidth={1}>
             {Array.from({ length: mark.n }, (_, n) => (
-              <circle key={n} cx={cx} cy={cy} r={(mark.r + n * mark.r * 0.55) * s} />
+              <circle key={n} cx={cx} cy={cy} r={r2((mark.r + n * mark.r * 0.55) * s)} />
             ))}
           </g>
         );
@@ -80,10 +83,12 @@ export function CardArt({
   slug,
   family,
   clause,
+  className = "",
 }: {
   slug: string;
   family: string;
   clause: string;
+  className?: string;
 }) {
   const spec = cardArt(slug, family);
   const record = getFamily(family);
@@ -100,15 +105,20 @@ export function CardArt({
       aria-hidden={hidden ? true : undefined}
       className={hidden ? "card-art card-art-wide" : "card-art card-art-narrow"}
     >
-      <rect width={w} height={h} fill={SLATE} />
-      <Marks marks={spec.marks} w={w} h={h} />
-      <rect width={w} height={h} fill={`rgb(${tint})`} fillOpacity={0.08} />
+      <rect width={w} height={h} fill={BONE} />
+      <g transform="translate(1.5 1)">
+        <Marks marks={spec.marks} w={w} h={h} ink={OXBLOOD} />
+      </g>
+      <Marks marks={spec.marks} w={w} h={h} ink={TEAL} />
+      <rect width={w} height={h} fill={`rgb(${tint})`} fillOpacity={0.06} />
     </svg>
   );
   return (
-    <div className="card-art-frame">
-      {plate(320, 240, false)}
-      {plate(768, 432, true)}
+    <div className={`card-art-frame optical-field ${className}`}>
+      <div className="misreg">
+        {plate(320, 240, false)}
+        {plate(768, 432, true)}
+      </div>
     </div>
   );
 }

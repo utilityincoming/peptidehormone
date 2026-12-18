@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getHormone } from "@/lib/hormones";
 
 /* ── Homepage graphics ───────────────────────────────────────────────────────
@@ -21,33 +20,84 @@ export type ToolPreviewKind = "half-life" | "compare" | "cycle";
 
 const SIGNAL_ARTWORK = {
   "half-life": {
-    file: "rays",
-    alt: "Abstract half-life artwork: coral dots growing along a fan of blue lines, like a dose building toward steady state",
+    alt: "Abstract half-life artwork: oxblood dots growing along a fan of teal lines, like a dose building toward steady state",
   },
   compare: {
-    file: "arcs",
-    alt: "Abstract comparison artwork: a blue curve and a coral curve crossing and weaving past each other",
+    alt: "Abstract comparison artwork: a teal curve and an oxblood curve crossing and weaving past each other",
   },
   cycle: {
-    file: "matrix",
-    alt: "Abstract cycle artwork: a grid of dots with coral at the centre fading to smaller blue dots toward the edges",
+    alt: "Abstract cycle artwork: a grid of dots with oxblood at the centre fading to smaller teal dots toward the edges",
   },
-} satisfies Record<ToolPreviewKind, { file: string; alt: string }>;
+} satisfies Record<ToolPreviewKind, { alt: string }>;
 
 export function SignalToolArtwork({ kind }: { kind: ToolPreviewKind }) {
-  const { file, alt } = SIGNAL_ARTWORK[kind];
+  const { alt } = SIGNAL_ARTWORK[kind];
   return (
-    <picture className="flex aspect-[2/1] justify-center overflow-hidden rounded-sm bg-[#060b25]">
-      <source type="image/avif" srcSet={`/artwork/signal-tool-${file}.avif`} />
-      <Image
-        unoptimized
-        src={`/artwork/signal-tool-${file}.webp`}
-        alt={alt}
-        width={384}
-        height={384}
-        className="h-full w-auto object-contain"
-      />
-    </picture>
+    <div className="optical-field aspect-[2/1] overflow-hidden bg-surface">
+      <svg viewBox="0 0 320 160" role="img" aria-label={alt} className="h-full w-full">
+        <rect width="320" height="160" fill="#F2ECE1" />
+        {kind === "half-life" ? <SignalRays /> : kind === "compare" ? <SignalArcs /> : <SignalMatrix />}
+      </svg>
+    </div>
+  );
+}
+
+function SignalRays() {
+  const lines = (key: string) => Array.from({ length: 8 }, (_, i) => {
+    const y = 150 - i * 14;
+    return <line key={`${key}-${i}`} x1="24" y1="136" x2="300" y2={y} />;
+  });
+  const dots = (key: string) => Array.from({ length: 7 }, (_, i) => {
+    const t = (i + 1) / 7;
+    return <circle key={`${key}-${i}`} cx={24 + t * 250} cy={136 - t * 98} r={3 + i * 1.6} />;
+  });
+  return (
+    <>
+      <g transform="translate(1.5 1)" fill="#7A2B2B" stroke="#7A2B2B" strokeWidth="1.25">
+        {lines("offset")}
+        {dots("offset")}
+      </g>
+      <g fill="none" stroke="#0F5E63" strokeWidth="1.25">
+        {lines("ink")}
+      </g>
+      <g fill="#0F5E63">{dots("ink")}</g>
+    </>
+  );
+}
+
+function SignalArcs() {
+  return (
+    <>
+      <g transform="translate(1.5 1)" fill="none" strokeWidth="2">
+        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="#7A2B2B" />
+        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="#0F5E63" />
+      </g>
+      <g fill="none" strokeWidth="2">
+        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="#0F5E63" />
+        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="#7A2B2B" />
+      </g>
+    </>
+  );
+}
+
+function SignalMatrix() {
+  const dots = (key: string) => {
+    const nodes = [];
+    for (let row = 0; row < 6; row++) {
+      for (let col = 0; col < 12; col++) {
+        const dist = Math.hypot(col - 5.5, row - 2.5);
+        const r = Math.max(1.1, 5.2 - dist * 0.7);
+        const ink = dist < 2.2 ? "#7A2B2B" : "#0F5E63";
+        nodes.push(<circle key={`${key}-${row}-${col}`} cx={28 + col * 24} cy={22 + row * 22} r={r} fill={ink} />);
+      }
+    }
+    return nodes;
+  };
+  return (
+    <>
+      <g transform="translate(1.5 1)" opacity="0.9">{dots("offset")}</g>
+      <g>{dots("ink")}</g>
+    </>
   );
 }
 

@@ -37,7 +37,7 @@ const PRIMARY_LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface/80 backdrop-blur">
+    <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface">
       <Container className="flex h-16 items-center justify-between">
         <Wordmark compact />
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
