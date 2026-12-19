@@ -1,7 +1,7 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
@@ -44,7 +44,13 @@ export default function SearchDialog({ disabled = false }: { disabled?: boolean 
   );
 }
 
+// The shortcut badge names the modifier the visitor's keyboard has. The server
+// cannot know it, so it renders the universal "/" and the client fills in the rest.
+const noSubscribe = () => () => {};
+const platformKeys = () => (/Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "⌘K /" : "Ctrl K /");
+
 function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open: boolean; disabled: boolean }) {
+  const keys = useSyncExternalStore(noSubscribe, platformKeys, () => "/");
   return (
     <button
       type="button"
@@ -58,7 +64,7 @@ function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open:
     >
       <SearchIcon className="h-4 w-4 shrink-0 text-accent" />
       <span className="hidden min-[360px]:inline">Search</span>
-      <kbd aria-hidden className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline after:content-['⌘K_/']" />
+      <kbd aria-hidden data-keys={keys} className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline after:content-[attr(data-keys)]" />
     </button>
   );
 }
