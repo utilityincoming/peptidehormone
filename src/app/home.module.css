@@ -41,6 +41,10 @@
 }
 .heroCopy p { color: var(--text-secondary); font-family: var(--font-caslon-text), Palatino, serif; font-style: italic; }
 .title span strong { color: var(--accent); }
+/* The global h1 cap (three lines at 44px) is sized for body headings and
+   clips this display headline's descenders. At display size the oxblood
+   plate offset reads as a misprint, so it is lighter here. */
+.heroCopy h1 { max-height: none; overflow: visible; text-shadow: 0 1px 0 rgb(247 243 235 / 75%), 1px 1px 0 rgb(122 43 43 / 22%); }
 .heroPlate { border: 1px solid var(--brass); box-shadow: 1.5px 1px 0 rgb(122 43 43 / 35%); }
 .heroPlate figcaption { letter-spacing: .04em; }
 .heroLookup input { color: var(--ink); border-color: var(--brass); }
