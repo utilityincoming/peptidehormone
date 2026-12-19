@@ -1,38 +1,56 @@
-// Capture the original, theme-aware deposited-coordinate SVGs on the homepage.
+// Cut raster plates from the same theme-aware inline SVGs the homepage renders.
 // Start the production app first, then run AUDIT_URL=http://localhost:3100 node scripts/build-profile-plates.mjs.
+//
+// Only the light theme is cut: the site has no dark stylesheet. Each plate is
+// captured once at its largest width and downsampled, so every size comes from
+// one render of one source.
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 
 const output = "public/artwork/structures";
+const PLATES = [
+  { stem: "retatrutide-propagation", selector: 'svg[aria-labelledby="retatrutide-propagation-title"]', widths: [480, 960, 1920] },
+  { stem: "7RYC", selector: 'svg[aria-labelledby="oxytocin-plate-title"]', widths: [480, 960, 1440] },
+];
+
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
-  const page = await browser.newPage({ viewport: { width: 1500, height: 1200 }, reducedMotion: "reduce" });
+  const page = await browser.newPage({ viewport: { width: 2000, height: 1400 }, reducedMotion: "reduce" });
   await page.goto(process.env.AUDIT_URL || "http://localhost:3100");
-  for (const tone of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: tone });
-    for (const id of ["7RYC", "8YW3", "8YW4", "8YW5"]) {
-      const oxytocin = id === "7RYC";
-      const svg = page.locator(oxytocin ? 'svg[aria-labelledby="oxytocin-plate-title"]' : `svg[aria-label*="${id}"]`);
-      const widths = oxytocin ? [480, 960, 1440] : [157, 314, 628];
-      // A detached clone at export resolution avoids constraining the image to
-      // the column width while retaining the document fonts and theme tokens.
-      await svg.evaluate((el, width) => {
-        const copy = el.cloneNode(true);
-        copy.id = "export-plate";
-        copy.style.cssText = `position:absolute;top:0;left:0;width:${width}px;height:auto;max-width:none;background:var(--surface);z-index:999`;
-        document.body.append(copy);
-      }, widths.at(-1));
-      await page.evaluate(() => document.fonts.ready);
-      const copy = page.locator("#export-plate");
-      const png = await copy.screenshot();
-      await copy.evaluate(el => el.remove());
-      for (const width of widths) {
-        const stem = `${output}/${id}-${tone}-${width}`;
-        await sharp(png).resize(width).avif({ quality: 65, chromaSubsampling: "4:4:4" }).toFile(stem + ".avif");
-        await sharp(png).resize(width).webp({ quality: 86 }).toFile(stem + ".webp");
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  for (const { stem, selector, widths } of PLATES) {
+    const svg = page.locator(selector).first();
+    if (!(await svg.count())) { console.warn(`skip ${stem}: ${selector} not on the page`); continue; }
+    // A detached clone at export width keeps the document fonts and the
+    // plate's ink tokens without being constrained to the column.
+    await svg.evaluate((el, width) => {
+      // Resolve the plate's ink tokens onto the clone, then hide everything
+      // else, so sticky headers and floating panels cannot print into it.
+      const plate = el.closest(".figure-plate") ?? document.documentElement;
+      const style = getComputedStyle(plate);
+      const copy = el.cloneNode(true);
+      copy.id = "export-plate";
+      for (const v of ["--plate-ligand", "--plate-receptor", "--plate-inset", "--ink"]) {
+        copy.style.setProperty(v, style.getPropertyValue(v));
       }
+      copy.style.cssText += `;position:absolute;top:0;left:0;width:${width}px;height:auto;max-width:none;background:${style.getPropertyValue("--plate-inset") || "#fff"};z-index:2147483647`;
+      const veil = document.createElement("style");
+      veil.id = "export-veil";
+      veil.textContent = "body > *:not(#export-plate) { visibility: hidden !important; }";
+      document.body.append(veil, copy);
+      window.scrollTo(0, 0);
+    }, widths.at(-1));
+    await page.evaluate(() => document.fonts.ready);
+    const copy = page.locator("#export-plate");
+    const png = await copy.screenshot();
+    await copy.evaluate((el) => { el.remove(); document.getElementById("export-veil")?.remove(); });
+    for (const width of widths) {
+      const file = `${output}/${stem}-light-${width}`;
+      await sharp(png).resize(width).avif({ quality: 65, chromaSubsampling: "4:4:4" }).toFile(file + ".avif");
+      await sharp(png).resize(width).webp({ quality: 86 }).toFile(file + ".webp");
+      console.log(file);
     }
   }
 } finally {

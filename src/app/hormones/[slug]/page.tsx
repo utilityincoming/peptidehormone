@@ -6,7 +6,8 @@ import { sequenceFor } from "@/lib/sequences";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
-import { StructureHero } from "@/components/StructureHero";
+import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
+import { FigurePlate } from "@/components/figure/FigurePlate";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
 import type { Metadata } from "next";
@@ -45,6 +46,8 @@ const essayLinkLabels: Readonly<Record<string, string>> = {
   "when-the-drug-works-too-well": "Stopping Ozempic and the return of appetite",
   "the-clock-you-cant-audit": "Epitalon and the evidence for longevity",
 };
+
+const PLATED_MONOGRAPHS = new Set(["retatrutide"]);
 
 export function generateStaticParams() {
   return HORMONES.map((h) => ({ slug: h.slug }));
@@ -106,6 +109,8 @@ export default async function HormonePage({
   const evidenceFloor = monographFloor(h);
 
   const figure = hormoneFigure(h.slug);
+  // Plated monographs. The rest join at rollout, once each figure has a credit and text version.
+  const plated = PLATED_MONOGRAPHS.has(h.slug);
 
   const note = supplierNote(h);
   const bridge = note && <p className="article-prose mt-5">{note.bridge}</p>;
@@ -230,9 +235,20 @@ export default async function HormonePage({
             <ProfileReceptorActions hormone={h} />
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
-              <SignalPlate hormone={h} />
+              <SignalPlate hormone={h} plate={plated ? { n: "01" } : undefined} />
               {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
-              {figure ? (
+              {figure && plated && figure.plate ? (
+                <div className="mt-8">
+                  <FigurePlate n="02" id="pathway-schematic" label={h.name} reference="Pathway schematic" pair={figure.plate.pair}
+                    caption={figure.caption} credit={figure.plate.credit} textVersion={figure.plate.textVersion}
+                    legend={[{ label: "Ligand", role: "ligand" }, { label: "Receptor", role: "receptor" }]}>
+                    {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
+                    <div className={figure.compact ? "wide-pathway" : undefined}>
+                      <div className="diagram-window" role="region" aria-label="Mechanism diagram" tabIndex={0}>{figure.svg}</div>
+                    </div>
+                  </FigurePlate>
+                </div>
+              ) : figure ? (
                 <figure className="diagram-frame scientific-frame mt-8">
       <InstrumentHeader label={h.name} reference="Pathway schematic" />
                   {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
@@ -246,10 +262,7 @@ export default async function HormonePage({
                 </figure>
               ) : null}
               {h.slug === "retatrutide" && (
-                <details className="reference-card mt-4 p-4">
-                  <summary className="cursor-pointer font-semibold">View the three deposited receptor structures</summary>
-                  <div className="mt-4"><StructureHero compactPayload /></div>
-                </details>
+                <div className="mt-8"><RetatrutidePropagation n="03" raster /></div>
               )}
             </section>
 

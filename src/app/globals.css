@@ -71,15 +71,25 @@
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
-  /* Evidence ramp: dark brass → oxblood → concrete. Lightness rises in that
-     order, so the sequence still ranks in grayscale. Swatches, not body text.
-     The named brass #A98B4E is the hairline; the first step is the same hue
-     printed heavier so it stays darker than oxblood. */
-  --evidence-established: #32280E;
-  --evidence-clinical: #7A2B2B;
-  --evidence-investigational: #9A564C;
-  --evidence-preclinical: #C4B0A6;
-  --evidence-limited: #D9D3C7;
+  /* Evidence ramp: cool (Established) to warm (Limited). Lightness rises about
+     14 L* per step, so the order holds in grayscale. Source of truth:
+     src/lib/figure-palette.ts. Swatches carry an ink hairline; the tier name
+     is always printed beside them. */
+  --evidence-established: #013B61;
+  --evidence-clinical: #05676B;
+  --evidence-investigational: #678A60;
+  --evidence-preclinical: #C3A564;
+  --evidence-limited: #EDC8A8;
+  /* Figure plates: one amber ligand and one receptor ink per context. Each
+     clears 3:1 against the other and against the plate inset. */
+  --plate-inset-surface: #F7F3EB;
+  --ink-ligand: #B77805;
+  --ink-pair-metabolic: #033D3D;
+  --ink-pair-neuroendocrine: #292F69;
+  --ink-pair-reproductive: #54234B;
+  --ink-pair-growth: #193D1B;
+  --ink-pair-vascular-mineral: #621D1C;
+  --ink-pair-mitochondrial: #3B3530;
   /* Ligand strokes use the same darkened brass as amber. */
   --figure-ligand: #6B5424;
   --figure-agonist: #0F5E63;
@@ -868,11 +878,11 @@ main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, detai
    from established to limited, and every step stays at least 4.5:1 on concrete.
    The printed grade and the silhouette carry the step when hue collapses. */
 :root {
-  --tier-established: #241C0C;
-  --tier-clinical: #3C2818;
-  --tier-investigational: #54281E;
-  --tier-preclinical: #7A2B2B;
-  --tier-limited: #7A4032;
+  --tier-established: #023353;
+  --tier-clinical: #024345;
+  --tier-investigational: #2F4E29;
+  --tier-preclinical: #654C11;
+  --tier-limited: #7F4E1E;
 }
 .tier-teal { color: var(--tier-established); border-color: color-mix(in srgb, var(--tier-established) 20%, transparent); background: color-mix(in srgb, var(--tier-established) 8%, transparent); }
 .tier-blue { color: var(--tier-clinical); border-color: color-mix(in srgb, var(--tier-clinical) 20%, transparent); background: color-mix(in srgb, var(--tier-clinical) 8%, transparent); }
@@ -952,7 +962,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   width: 2.5rem;
   height: 8px;
   border-radius: 1px;
-  border: 1px solid var(--brass);
+  border: 1px solid color-mix(in srgb, var(--ink) 72%, transparent);
   background: var(--evidence-established);
 }
 .evidence-ramp[data-tier="Clinical"] { background: var(--evidence-clinical); }
@@ -1087,4 +1097,81 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
     animation: none;
     translate: none;
   }
+}
+
+/* ── Figure plate ─────────────────────────────────────────────────────────────
+   Hairline frame, inset surface, caption block. See components/figure/FigurePlate. */
+.figure-plate { margin: 0; min-width: 0; }
+.figure-plate[data-ink-pair="metabolic"] { --plate-receptor: var(--ink-pair-metabolic); }
+.figure-plate[data-ink-pair="neuroendocrine"] { --plate-receptor: var(--ink-pair-neuroendocrine); }
+.figure-plate[data-ink-pair="reproductive"] { --plate-receptor: var(--ink-pair-reproductive); }
+.figure-plate[data-ink-pair="growth"] { --plate-receptor: var(--ink-pair-growth); }
+.figure-plate[data-ink-pair="vascular-mineral"] { --plate-receptor: var(--ink-pair-vascular-mineral); }
+.figure-plate[data-ink-pair="mitochondrial"] { --plate-receptor: var(--ink-pair-mitochondrial); }
+.figure-plate {
+  --plate-ligand: var(--ink-ligand);
+  --plate-inset: var(--plate-inset-surface);
+}
+.figure-plate-frame {
+  border: var(--hairline) solid var(--card-rule);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  padding: calc(var(--figure-inset) * .75);
+}
+.figure-plate-header { margin-bottom: .6rem; }
+.figure-plate-model { border: 1px solid var(--card-rule); padding: 0 .35rem; border-radius: 1px; }
+.figure-plate-inset {
+  background: var(--plate-inset);
+  border: var(--hairline) solid color-mix(in srgb, var(--card-rule) 55%, transparent);
+  border-radius: 1px;
+  padding: calc(var(--figure-inset) * .75);
+  min-width: 0;
+}
+.figure-plate-inset > svg { display: block; width: 100%; height: auto; }
+.figure-plate-caption {
+  display: grid;
+  gap: .55rem;
+  padding: .85rem .1rem 0;
+  max-width: 68ch;
+}
+.figure-plate-keys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
+.figure-plate-keys .figure-legend { gap: .3rem 1rem; color: var(--text-secondary); }
+.figure-plate-keys .figure-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.figure-plate .scale-bar { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); }
+.figure-plate .scale-basis { color: var(--text-secondary); }
+.figure-credit-label { font-variant-caps: all-small-caps; letter-spacing: .08em; }
+.figure-text-body { margin-top: .4rem; font-size: .85rem; line-height: 1.55; color: var(--text-secondary); }
+.figure-text-body > * + * { margin-top: .5rem; }
+
+/* Propagation arcs draw once on entry. Without motion, or without CSS, they are simply drawn. */
+@keyframes plate-arc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plate-node-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .plate-arc { stroke-dasharray: 1 1; animation: plate-arc-draw 700ms cubic-bezier(.3,.7,.2,1) both; animation-delay: var(--arc-delay, 0ms); }
+  .plate-node { animation: plate-node-in 260ms ease-out both; animation-delay: var(--arc-delay, 0ms); }
+}
+.propagation-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; text-align: center; }
+.propagation-panels li { display: flex; flex-direction: column; min-width: 0; }
+.propagation-receptor { font-size: .8125rem; color: var(--ink); }
+.propagation-panels a { font-size: .75rem; color: var(--text-secondary); text-decoration: underline; text-underline-offset: .18em; }
+.propagation-panels a:hover { color: var(--accent); }
+/* Inside a plate, figure roles resolve to the plate's ink pair. */
+.figure-plate { --figure-ligand: var(--plate-ligand); --ligand: var(--plate-receptor); }
+.figure-plate .sequence-anchor { color: var(--plate-ligand); }
+.figure-plate .sequence-rail svg path { stroke-width: 2; }
+.figure-plate .decay-plot { background: var(--plate-inset); }
+.figure-plate .residue-strip button { color: var(--ink); background: var(--plate-inset); }
+.figure-plate .residue-strip button[data-marked="true"] { border-color: var(--plate-ligand); box-shadow: inset 0 -3px 0 var(--plate-ligand); }
+.figure-plate .signal-stages > div { border: 1px dashed var(--plate-receptor); }
+.figure-plate .signal-stages > div:last-child { border-color: var(--ink); }
+.figure-plate-inset > .compact-pathway + .wide-pathway, .figure-plate-inset > .wide-pathway { min-width: 0; }
+.propagation-panels a span { white-space: nowrap; }
+.figure-plate .scale-bar { white-space: nowrap; flex-wrap: wrap; }
+.figure-plate .scale-basis { white-space: normal; }
+@media (max-width: 40rem) {
+  .figure-plate-frame { padding: .4rem; }
+  .figure-plate-inset { padding: .35rem; }
+  .figure-plate-header { margin-bottom: .4rem; }
+  .propagation-receptor { font-size: .75rem; line-height: 1.3; }
+  .propagation-panels a { display: flex; flex-direction: column; font-size: .6875rem; line-height: 1.4; }
 }

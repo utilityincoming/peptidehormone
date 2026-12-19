@@ -12,7 +12,8 @@
 .heroPlate figcaption { position: absolute; inset: auto 0 0; padding: .7rem 1rem; background: var(--bone); color: var(--ink); font: 12px/1.4 var(--font-geist-mono), monospace; border-top: 1px solid var(--brass); }
 .heroGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; padding-block: 1.75rem; }
 .heroCopy { display: contents; }
-.heroCopy h1, .heroLookup { grid-column: 1 / -1; }
+.heroCopy h1, .heroLookup, .heroFigure { grid-column: 1 / -1; }
+.heroFigure { min-width: 0; }
 .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
@@ -23,7 +24,9 @@
   .heroCopy { display: block; }
   .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
   .heroCopy p { margin-top: 1rem; }
-  .heroPlate { grid-column: 2; grid-row: 1 / span 2; }
+  .heroGrid { align-items: start; grid-template-rows: auto 1fr; }
+  .heroCopy { padding-top: 2rem; }
+  .heroFigure { grid-column: 2; grid-row: 1 / span 2; }
   .heroLookup { grid-column: 1; }
 }
 .stats { display: flex; justify-content: space-between; gap: .7rem; overflow-x: auto; margin-top: 1rem; }

@@ -17,7 +17,7 @@ import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
-import { StructureHero } from "@/components/StructureHero";
+import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
 import { SequenceSignalHero } from "@/components/SequenceSignalHero";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
 import { regulatoryFor, regulatoryMeta, LAST_BROAD_REVIEW, formatAsOf } from "@/lib/regulatory";
@@ -134,13 +134,9 @@ export default function Home() {
                 Explore the hormones, the drugs built from them, and the evidence behind each molecule.
               </p>
             </div>
-            <figure className={styles.heroPlate}>
-              <picture>
-                <source media="(max-width: 767px)" type="image/avif" srcSet="/artwork/oxytocin-pocket-520.avif" />
-                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} loading="eager" fetchPriority="high" unoptimized />
-              </picture>
-              <figcaption>Oxytocin · PDB 7RYC</figcaption>
-            </figure>
+            <div className={styles.heroFigure}>
+              <RetatrutidePropagation />
+            </div>
             <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
@@ -258,7 +254,7 @@ export default function Home() {
                 The hormone is nine amino acids long, and a bond between two cysteines closes part of it into that ring.
               </p>
               <figure className="structure-cover">
-                <Image src="/artwork/oxytocin-oxtr.webp" alt="Amber oxytocin in the binding pocket of its teal receptor" width={1440} height={1080} sizes="(min-width: 1024px) 672px, 95vw" />
+                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} sizes="(min-width: 1024px) 672px, 95vw" />
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
                 <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
               </figure>
@@ -370,22 +366,14 @@ export default function Home() {
 
         <section aria-label="Featured explainer" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
           <Container>
-            {/* ── Lead figure: from a two-minute hormone to three receptors ── */}
-            <figure>
-              <figcaption className="max-w-3xl">
+            <div>
+              <div className="max-w-3xl">
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   One peptide, three receptors
                 </h2>
                 <p className="mt-3 text-base leading-7 text-secondary">
-                  Retatrutide activates the GLP-1, GIP, and glucagon receptors. Look for the same peptide in the binding pocket of each receptor below.
+                  Retatrutide activates the GLP-1, GIP, and glucagon receptors. <a href="#retatrutide-propagation" className="underline underline-offset-2 hover:text-accent">Figure 1</a> traces the same peptide in the pocket of each receptor, then follows the signal to cAMP.
                 </p>
-              </figcaption>
-
-              <div className="mx-auto mt-8 max-w-2xl">
-                <div>
-                  <p className="text-sm text-plate-gold">Retatrutide at three receptors</p>
-                  <StructureHero />
-                </div>
               </div>
 
               {frontier && frontierReg && (
@@ -435,7 +423,7 @@ export default function Home() {
                   How we grade evidence
                 </Link>
               </p>
-            </figure>
+            </div>
           </Container>
         </section>
 
