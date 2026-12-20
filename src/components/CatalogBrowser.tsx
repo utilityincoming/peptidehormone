@@ -117,12 +117,7 @@ export default function CatalogBrowser() {
 
       {/* Grid */}
       <h2 className="sr-only">Matching molecules</h2>
-      {results.length === 0 ? (
-        <div data-catalog-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/50">
-          No molecules match. Try a broader search or clear the filters.
-        </div>
-      ) : (
-        <div className="catalog-index mt-4">
+      <div className="catalog-index mt-4">
           <table>
             <thead>
               <tr>
@@ -140,6 +135,13 @@ export default function CatalogBrowser() {
               </tr>
             </thead>
             <tbody>
+              {results.length === 0 && (
+                <tr data-catalog-empty>
+                  <td colSpan={6} className="p-10 text-center text-ink/50">
+                    No molecules match. Try a broader search or clear the filters.
+                  </td>
+                </tr>
+              )}
               {results.map((h) => {
                 const fam = FAMILY_MAP[h.family];
                 const targets = receptor === "all" ? catalogTargets.get(h.slug) ?? [] : [receptor as ReceptorId];
@@ -191,7 +193,6 @@ export default function CatalogBrowser() {
             </tbody>
           </table>
         </div>
-      )}
     </div>
   );
 }
@@ -214,4 +215,4 @@ function Facet({ label, value, change, options }: {
   </label>;
 }
 
-CatalogBrowser.states = controlStates(".catalog-controls button[aria-pressed]", "[data-catalog-empty]");
+CatalogBrowser.states = controlStates(".catalog-index th button[aria-pressed]", "[data-catalog-empty]");

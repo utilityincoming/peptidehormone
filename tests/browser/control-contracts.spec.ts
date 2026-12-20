@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("catalog sort disables for an empty result and recovers after clearing", async ({page}) => {
   await page.goto("/catalog");
-  const sort = page.locator(".catalog-controls button[aria-pressed]").first();
+  const sort = page.locator(".catalog-index th button[aria-pressed]").first();
   await expect(sort).toBeEnabled();
   await page.getByRole("searchbox", {name:"Search the catalog"}).fill("no-such-molecule-2027");
   await expect(page.locator("[data-catalog-empty]")).toBeVisible();
