@@ -1,3 +1,4 @@
+import { FigureGuard } from "@/components/figure/FigureGuard";
 import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
@@ -85,6 +86,7 @@ export default function RootLayout({
         </a>
         <span hidden dangerouslySetInnerHTML={{ __html: "<!-- 360° · Every claim should lead back to its source. -->" }} />
         <JsonLd data={siteLd()} />
+        {process.env.NODE_ENV === "development" && <FigureGuard />}
         {children}
         <SiteAnalytics />
         {!billingEnabled() && <ExperimentVisit />}
