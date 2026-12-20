@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -323,8 +324,10 @@ function NatriureticLoop() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>A thermostat for the circulation: stretch releases the peptide, the peptide unloads
+        the heart, and the unloading relieves the stretch. BNP&rsquo;s level is the clinical
+        readout; sacubitril works by protecting the peptide from neprilysin rather than adding more.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -349,11 +352,6 @@ function NatriureticLoop() {
         <path d={`M ${cxOf(0)} ${bot} l -4 7 h 8 z`} fill="var(--accent-teal)" fillOpacity={0.65} stroke="none" />
         <text x={(cxOf(0) + cxOf(3)) / 2} y={186} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="11">↓ blood volume + pressure → less cardiac stretch (the loop closes)</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        A thermostat for the circulation: stretch releases the peptide, the peptide unloads
-        the heart, and the unloading relieves the stretch. BNP&rsquo;s level is the clinical
-        readout; sacubitril works by protecting the peptide from neprilysin rather than adding more.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

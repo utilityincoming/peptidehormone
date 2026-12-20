@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -211,8 +212,9 @@ export default function Article() {
 /* ── One peptide, two receptors, two worlds ── */
 function ForkFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>One peptide, two receptors, two worlds: through CCK-1 in the gut it is the meal&rsquo;s satiety brake; through CCK-2 in
+        the brain its CCK-4 fragment is a reliable panic trigger. The same molecule says &ldquo;enough&rdquo; and sets off the alarm.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 214"
         className="w-full"
         role="img"
@@ -242,10 +244,6 @@ function ForkFigure() {
         <text x="450" y="182" textAnchor="middle" fill="var(--accent-amber)" fontSize="13" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">panic — the alarm</text>
         <text x="450" y="200" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">a lab trigger for panic</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        One peptide, two receptors, two worlds: through CCK-1 in the gut it is the meal&rsquo;s satiety brake; through CCK-2 in
-        the brain its CCK-4 fragment is a reliable panic trigger. The same molecule says &ldquo;enough&rdquo; and sets off the alarm.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

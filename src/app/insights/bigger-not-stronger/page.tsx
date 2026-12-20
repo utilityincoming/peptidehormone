@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -325,8 +326,9 @@ function SizeVsFunction() {
   const rowY = (i: number) => top + 30 + i * 96;
   const barH = 46;
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="ACE-083 in facioscapulohumeral dystrophy produced a large, significant increase in muscle volume on MRI but no significant improvement in functional tests.">
+    <EssayPlate n="01" family={insight.family} caption={<>The drug hit its primary endpoint — a large, significant gain in muscle volume —
+        and missed the functional secondary endpoints. Same molecule, two answers.</>}>
+      <EssayDiagram plated smallestLabel={10.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="ACE-083 in facioscapulohumeral dystrophy produced a large, significant increase in muscle volume on MRI but no significant improvement in functional tests.">
         <text x={zeroX} y={top} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           ACE-083 · phase 2 FSHD
         </text>
@@ -362,11 +364,7 @@ function SizeVsFunction() {
           );
         })}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The drug hit its primary endpoint — a large, significant gain in muscle volume —
-        and missed the functional secondary endpoints. Same molecule, two answers.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 
@@ -384,8 +382,9 @@ function PlatformFates() {
   const cy = H / 2;
   const yAt = (i: number) => padY + i * (rowH + gap);
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Acceleron's ligand-trap platform yielded four molecules: sotatercept and luspatercept were approved for non-muscle diseases, while the muscle programs ACE-031 and ACE-083 were halted.">
+    <EssayPlate n="02" family={insight.family} caption={<>One platform, four molecules. The two aimed at muscle were pulled; the two aimed
+        at what looked like side effects — blood and the lung — reached the market.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Acceleron's ligand-trap platform yielded four molecules: sotatercept and luspatercept were approved for non-muscle diseases, while the muscle programs ACE-031 and ACE-083 were halted.">
         {/* hub */}
         <rect x={12} y={cy - 34} width={hubX - 24} height={68} rx={12} fill="var(--panel)" stroke="var(--accent-purple)" strokeOpacity="0.4" />
         <text x={(hubX - 12) / 2 + 6} y={cy - 6} textAnchor="middle" fill="var(--color-ink)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -415,11 +414,7 @@ function PlatformFates() {
           );
         })}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        One platform, four molecules. The two aimed at muscle were pulled; the two aimed
-        at what looked like side effects — blood and the lung — reached the market.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

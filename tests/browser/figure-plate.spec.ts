@@ -124,3 +124,27 @@ test("the oxytocin plate keeps its inks without CSS", async ({ page }) => {
   expect(strokes).not.toContain("none");
   expect(strokes).toEqual(expect.arrayContaining(["rgb(183, 120, 5)", "rgb(41, 47, 105)"]));
 });
+
+test("every plated essay numbers its figures in reading order, each with caption, source and text version", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Plate structure does not depend on the viewport.");
+  test.setTimeout(180_000);
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const essays = readdirSync("src/app/insights", { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .filter((slug) => { try { return readFileSync(`src/app/insights/${slug}/page.tsx`, "utf8").includes("<EssayPlate "); } catch { return false; } });
+  expect(essays.length).toBeGreaterThan(60);
+  for (const slug of essays) {
+    await page.goto(`/insights/${slug}`);
+    const plates = page.locator("figure.figure-plate");
+    const marks = await plates.locator(".figure-mark").allTextContents();
+    expect(marks.length, slug).toBeGreaterThan(0);
+    expect(marks, `${slug} numbering`).toEqual(marks.map((_, i) => `Fig. ${String(i + 1).padStart(2, "0")}`));
+    for (const plate of await plates.all()) {
+      await expect(plate.locator(".figure-caption-serif")).not.toBeEmpty();
+      await expect(plate.locator(".figure-credit")).toContainText("Source");
+      expect(((await plate.locator(".figure-text-body").textContent()) ?? "").length, slug).toBeGreaterThan(40);
+      await expect(plate.locator(".instrument-header")).toHaveCount(1);
+    }
+  }
+});

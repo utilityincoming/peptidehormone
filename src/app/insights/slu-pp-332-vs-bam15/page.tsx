@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -186,8 +187,9 @@ function MechanismTable() {
 /* ── Two engines, two places in the cell ── */
 function MechanismFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11}
+    <EssayPlate n="01" family={insight.family} caption={<>Same slogan, different engines — and different addresses in the cell. One rewrites the instructions at the nucleus;
+        the other loosens the energy accounting at the mitochondrial membrane. &ldquo;Mitochondrial booster&rdquo; hides the gap.</>}>
+      <EssayDiagram plated smallestLabel={11}
         viewBox="0 0 600 248"
         className="w-full"
         role="img"
@@ -219,10 +221,6 @@ function MechanismFigure() {
         <polygon points="508,150 496,144 496,156" fill="var(--accent-amber)" />
         <text x="450" y="214" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">proton leak → burn more fuel</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Same slogan, different engines — and different addresses in the cell. One rewrites the instructions at the nucleus;
-        the other loosens the energy accounting at the mitochondrial membrane. &ldquo;Mitochondrial booster&rdquo; hides the gap.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

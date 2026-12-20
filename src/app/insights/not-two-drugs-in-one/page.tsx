@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -236,8 +237,10 @@ function SignalPicture() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Native GLP-1 drives both arms. Tirzepatide leans on the cAMP arm and triggers less
+        of the beta-arrestin shut-off, keeping more receptor at the cell surface. That is
+        &ldquo;biased&rdquo; agonism.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -265,12 +268,7 @@ function SignalPicture() {
         {/* labels for emphasis */}
         <text x={cx} y={cy + 52} textAnchor="middle" fill="var(--accent)" fontSize="10.5" fontWeight="600">biased toward the top arm</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Native GLP-1 drives both arms. Tirzepatide leans on the cAMP arm and triggers less
-        of the beta-arrestin shut-off, keeping more receptor at the cell surface. That is
-        &ldquo;biased&rdquo; agonism.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

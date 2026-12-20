@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import { ThymosinSepsisFigure } from "@/components/ThymosinClinicalEvidence";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -222,8 +223,8 @@ export default function Article() {
 /* ── Two routes: one thymic extract, stopped at a mixture (thymalin) vs run down to one 28-aa sequence (thymosin α1) ── */
 function TwoRoutesDiagram() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Two research approaches to the thymus: a peptide mixture and a single defined peptide.</>}>
+      <EssayDiagram plated smallestLabel={9.5}
         viewBox="0 0 560 320"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -261,9 +262,6 @@ function TwoRoutesDiagram() {
         <text x="228" y="284" fill="var(--accent-rose)" fillOpacity="0.9" fontSize="10.5" fontFamily="var(--font-mono, monospace)">28 residues · defined peptide</text>
         <text x="524" y="224" textAnchor="end" fill="var(--accent-rose)" fontSize="9.5" fontFamily="var(--font-mono, monospace)" letterSpacing="0.06em">WHITE BOX</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two research approaches to the thymus: a peptide mixture and a single defined peptide.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

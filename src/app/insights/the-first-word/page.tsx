@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import AtlasArticleArt from "@/components/AtlasArticleArt";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -281,8 +282,9 @@ export default function Article() {
 /* ── The 1902 loop: acid in, a blood-borne message, bicarbonate back ── */
 function SecretinLoopFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>The 1902 result in one loop: acid in the duodenum, a message carried by blood rather than nerve, bicarbonate back from
+        the pancreas. That blood-borne message is what the word &ldquo;hormone&rdquo; was coined to name.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 212"
         className="w-full"
         role="img"
@@ -307,10 +309,6 @@ function SecretinLoopFigure() {
         <polygon points="206,120 219,124 215,112" fill="var(--accent)" />
         <text x="300" y="172" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace">HCO₃⁻ neutralizes the acid → signal falls</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The 1902 result in one loop: acid in the duodenum, a message carried by blood rather than nerve, bicarbonate back from
-        the pancreas. That blood-borne message is what the word &ldquo;hormone&rdquo; was coined to name.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

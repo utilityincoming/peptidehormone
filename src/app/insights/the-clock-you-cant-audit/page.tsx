@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -241,8 +242,10 @@ function AuditDiagram() {
   ];
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Epitalon&rsquo;s problem isn&rsquo;t the size of its claim — it&rsquo;s that the
+        claim lives in the corner where little of it has been checked by anyone outside the
+        group that made it.</>}>
+      <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -273,11 +276,6 @@ function AuditDiagram() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Epitalon&rsquo;s problem isn&rsquo;t the size of its claim — it&rsquo;s that the
-        claim lives in the corner where little of it has been checked by anyone outside the
-        group that made it.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

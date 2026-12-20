@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -361,8 +362,10 @@ function PulseDecoder() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9}
+    <EssayPlate n="01" family={insight.family} caption={<>The same receptor, read three ways. Pulses switch the axis on; a constant agonist
+        flares then desensitizes it off; an antagonist blocks it off immediately. Frequency,
+        not amount, is the signal.</>}>
+      <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -403,11 +406,6 @@ function PulseDecoder() {
         <line x1={PL} y1={344} x2={PR} y2={344} stroke="var(--color-ink)" strokeOpacity={0.15} strokeWidth={1} />
         <text x={PR} y={358} textAnchor="end" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10">time →</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The same receptor, read three ways. Pulses switch the axis on; a constant agonist
-        flares then desensitizes it off; an antagonist blocks it off immediately. Frequency,
-        not amount, is the signal.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

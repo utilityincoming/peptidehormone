@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -410,8 +411,10 @@ function ReportTimeline() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11}
+    <EssayPlate n="01" family={insight.family} caption={<>The gut&rsquo;s peptides are sequenced against the meal: CCK and secretin at the
+        start, GLP-1 and PYY together from the distal L-cells, motilin between meals. The
+        drugs of the incretin era amplify one line of this report.</>}>
+      <EssayDiagram plated smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -469,11 +472,6 @@ function ReportTimeline() {
         <text x={355} y={292} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="11">after the meal →</text>
         <text x={565} y={292} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="11">fasting</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The gut&rsquo;s peptides are sequenced against the meal: CCK and secretin at the
-        start, GLP-1 and PYY together from the distal L-cells, motilin between meals. The
-        drugs of the incretin era amplify one line of this report.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

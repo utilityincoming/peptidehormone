@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -200,8 +201,9 @@ function DefenseDiagram() {
   const targetY = 176, targetH = 52, targetW = 300, targetX = (W - targetW) / 2;
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="After weight loss the body defends its fat mass three ways - rising hunger, falling fullness signals, and lower energy expenditure - all pushing weight back up">
+    <EssayPlate n="01" family={insight.family} caption={<>A GLP-1 drug works against all three arms at once. Stop it and the three arms,
+        which never went away, are simply unopposed again.</>}>
+      <EssayDiagram plated smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="After weight loss the body defends its fat mass three ways - rising hunger, falling fullness signals, and lower energy expenditure - all pushing weight back up">
         {arms.map((a, i) => {
           const x = x0 + i * (boxW + gap);
           const cx = x + boxW / 2;
@@ -228,11 +230,7 @@ function DefenseDiagram() {
           the defended weight, reasserting itself
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        A GLP-1 drug works against all three arms at once. Stop it and the three arms,
-        which never went away, are simply unopposed again.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 
@@ -244,8 +242,8 @@ function TrajectoryChart() {
   const grid = [0, -5, -10, -15, -20];
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Schematic weight trajectory: everyone loses weight on the drug, then at the stop point those who keep taking it hold or keep losing while those who stop regain most of it within a year">
+    <EssayPlate n="02" family={insight.family} caption={<>Illustrative group trajectories in a randomized withdrawal trial. Individual responses vary.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Schematic weight trajectory: everyone loses weight on the drug, then at the stop point those who keep taking it hold or keep losing while those who stop regain most of it within a year">
         {/* gridlines + y labels */}
         {grid.map((g) => (
           <g key={g}>
@@ -288,10 +286,7 @@ function TrajectoryChart() {
           about a year later
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Illustrative group trajectories in a randomized withdrawal trial. Individual responses vary.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

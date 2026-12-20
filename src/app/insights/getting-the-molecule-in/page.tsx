@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -351,8 +352,9 @@ function RoutesDiagram() {
   const yAt = (i: number) => 10 + i * (rowH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Four routes a peptide can take into the body and whether each one works">
+    <EssayPlate n="01" family={insight.family} caption={<>Four ways in. Two are blocked outright, one is conditional, and one just works —
+        which is why the needle is still the default.</>}>
+      <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Four routes a peptide can take into the body and whether each one works">
         {routes.map((r, i) => (
           <g key={r.route}>
             <rect
@@ -381,10 +383,6 @@ function RoutesDiagram() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Four ways in. Two are blocked outright, one is conditional, and one just works —
-        which is why the needle is still the default.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

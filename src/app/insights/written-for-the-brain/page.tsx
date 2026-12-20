@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -217,8 +218,9 @@ function DerivationFigure() {
     </>
   );
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>The same fragment-engineering play on two parents: keep the one clause that reaches the brain, armor it against
+        peptidases, drop the rest. The cut is the believable half; what the kept clause does in a person still needs the trial.</>}>
+      <EssayDiagram plated smallestLabel={9.5}
         viewBox="0 0 600 196"
         className="w-full"
         role="img"
@@ -228,10 +230,6 @@ function DerivationFigure() {
         <line x1="34" y1="104" x2="566" y2="104" stroke="var(--color-ink)" strokeOpacity="0.08" strokeWidth="1" />
         <Row y={148} parent="Tuftsin" parentSub="immune peptide" frag="Selank" keep="re-pointed to anxiety" drop="immune signaling" tone="var(--accent-teal)" />
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The same fragment-engineering play on two parents: keep the one clause that reaches the brain, armor it against
-        peptidases, drop the rest. The cut is the believable half; what the kept clause does in a person still needs the trial.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

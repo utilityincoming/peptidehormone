@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -141,8 +142,8 @@ export default function Article() {
 /* ── One peptide, two readings: intracellular Bax brake vs secreted receptor → STAT3 ── */
 function TwoRoomsDiagram() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={8.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Guo tracked Bax inside cells. Hashimoto tested the response to extracellular humanin in neuronal models.</>}>
+      <EssayDiagram plated smallestLabel={8.5}
         viewBox="0 0 620 372"
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -213,9 +214,6 @@ function TwoRoomsDiagram() {
 
         <text x="465" y="308" textAnchor="middle" fill="var(--accent-blue)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Pro-survival genes</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Guo tracked Bax inside cells. Hashimoto tested the response to extracellular humanin in neuronal models.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -142,8 +143,8 @@ function StackDiagram() {
   const yAt = (i: number) => padTop + i * (layerH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Three questions about exposure, measurement and comparison">
+    <EssayPlate n="01" family={insight.family} caption={<>Record the exposure, outcome and comparison separately. A report of one person’s experience often stops after the first two.</>}>
+      <EssayDiagram plated viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Three questions about exposure, measurement and comparison">
         {/* build-order arrow: base upward */}
         <g>
           <line x1={46} y1={yAt(layers.length - 1) + layerH - 6} x2={46} y2={yAt(0) + 10} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
@@ -174,9 +175,6 @@ function StackDiagram() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Record the exposure, outcome and comparison separately. A report of one person’s experience often stops after the first two.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

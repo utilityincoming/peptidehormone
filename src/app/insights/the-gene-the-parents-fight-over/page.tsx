@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -240,8 +241,8 @@ function TugOfWar() {
   const axisY = 150;
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram subject="IGF-2 · fetal growth" smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Mouse model of imprinting. Paternal Igf2 supplies a growth signal and maternal Igf2r contributes to its clearance.</>}>
+      <EssayDiagram plated subject="IGF-2 · fetal growth" smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -285,9 +286,6 @@ function TugOfWar() {
           <marker id="tow-l" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L7 4.5 L0 9 z" fill="var(--color-ink)" fillOpacity="0.45" /></marker>
         </defs>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Mouse model of imprinting. Paternal Igf2 supplies a growth signal and maternal Igf2r contributes to its clearance.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

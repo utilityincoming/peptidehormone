@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -304,8 +305,10 @@ function TimeReader() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="01" family={insight.family} caption={<>The gaps are the signal. Spaced pulses let the receptor recover and answer each beat; a
+        continuous level erases the pattern and the receptor goes quiet — the shared mechanism
+        under every pulsatile axis.</>}>
+      <EssayDiagram plated
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -335,11 +338,6 @@ function TimeReader() {
         <line x1={PL} y1={288} x2={PR} y2={288} stroke="var(--color-ink)" strokeOpacity={0.15} strokeWidth={1} />
         <text x={PR} y={294} textAnchor="end" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10">time →</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The gaps are the signal. Spaced pulses let the receptor recover and answer each beat; a
-        continuous level erases the pattern and the receptor goes quiet — the shared mechanism
-        under every pulsatile axis.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

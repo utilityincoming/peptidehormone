@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -283,8 +284,9 @@ function TwoDestinations() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9}
+    <EssayPlate n="01" family={insight.family} caption={<>The metabolic destination is proven; the reward-and-mood destination is the dashed
+        hypothesis brenipatide&rsquo;s Phase 3 trials exist to test.</>}>
+      <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -311,10 +313,6 @@ function TwoDestinations() {
         <Node x={424} y={216} title="Reward &amp; mood arm" sub="mesolimbic dopamine — craving, depression" proven={false} />
         <text x={424} y={252} fill="var(--color-ink)" fillOpacity={0.55} fontSize="9" fontWeight="700">THE BET · IN PHASE 3</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The metabolic destination is proven; the reward-and-mood destination is the dashed
-        hypothesis brenipatide&rsquo;s Phase 3 trials exist to test.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
