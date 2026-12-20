@@ -65,3 +65,43 @@ The production build and ESLint completed successfully. All 54 repository browse
 - Browser focus and accessibility-tree checks do not establish the spoken output of VoiceOver, NVDA or TalkBack. A separate narrow stress probe used CSS zoom on a 320px viewport. The sequence strip reflowed and selected annotations remained readable. At an effective width below 320px, the surrounding monograph still overflowed.
 - The research tests used controlled responses. No paid model request, live quota exhaustion, payment or pass redemption was performed. A retrieved citation URL match confirms that a returned record was linked, not that it supports every sentence.
 - The 501-match case is synthetic. The live index cannot produce 501 distinct matches. The site has no minimum query length beyond a nonempty query.
+
+## Follow-up checks for the reference pages
+
+The IDs below refer to the original route rows at 320, 768, 1280 and 1920 pixels. The original measurements and route inventory remain unchanged.
+
+### 1. Homepage heading
+
+G001 and change-register S01. The no-script browser test expects exactly one H1 with the nine-amino-acid sentence and a following paragraph beginning “Peptide hormones carry signals.”
+
+### 2. FigurePlate
+
+G001, G122 and G140. The existing plate supplies the numbered caption, credit, legend, scale and text disclosure. A development observer warns once per bare figure, including after navigation. The browser checks reject bare figures and verify the caption and source slots.
+
+### 3. Coordinate text
+
+G001, G122 and G140. The structure generators retain author chain IDs and resolution. The server-rendered text snapshot in `src/lib/structures/plate-text.txt` covers projections, smoothing, gaps, omissions and schematic layers. Review the diff when coordinates change. The pocket close-up has no calibrated scale.
+
+### 4. Catalog density
+
+G002. Unknown direct actions are counted across the filtered rows. Weight uses one decimal and the source approximation flag. The focus test opens the additional targets and checks Enter closes them. The four-width test checks twelve rows, the sticky header, pinned names and page width.
+
+### 5. Essay covers
+
+G001 and G003. The shared cover numbers essays from the oldest end of the registry and uses the family accent. The no-script check counts the homepage picks, indexed covers and reading times. The card test compares the link name with the heading.
+
+### 6. Plate images
+
+G001. Run `node scripts/build-plate-assets.mjs 7RYC` to regenerate the six WebPs and static import manifest. For another accession, pass the source render as the second argument. Static imports fail the build when a selected manifest lacks a file. The 1920px export enlarges the 960px source.
+
+### 7. Family emblems
+
+G001 and G014–G025. The home grid and family mastheads share the same twelve drawings. The no-script check counts titled SVGs against the registry. The emblem suite measures rotational and reflection symmetry, ink coverage and centering.
+
+### 8. Evidence ramp
+
+G002, G009 and monograph glance tables. Both scales separate adjacent stops by at least 10 CIE L* units. Palette tests check both token sets and the 3:1 minimum for every fill. The regenerated tier-contrast.json records the five fills against paper and the dark border using the linear RGB simulation matrices from design-system.spec.ts. The minimum is 3.78:1 for Limited under protanopia on dark. Printed labels retain their separate 4.5:1 check.
+
+### 9. Accessibility verification
+
+G001, G002, G003 and the shared header and figure controls. The browser follow-up suite runs with JavaScript and styles disabled for the server markup checks. The compact home link retains its accessible name, the regulatory label uses the darker amber text token and figure disclosures have a 24px minimum target. Run the axe gate against the current sitemap without replacing historical measurements.

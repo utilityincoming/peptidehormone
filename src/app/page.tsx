@@ -419,7 +419,7 @@ export default function Home() {
               {frontier && frontierReg && (
                 <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
                   <p>
-                    <span className="font-medium text-plate-gold">
+                    <span className="font-medium text-accent-amber">
                       U.S. regulatory status
                     </span>{" "}
                     {frontierReg.basis}
