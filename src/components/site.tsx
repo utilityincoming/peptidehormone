@@ -37,7 +37,9 @@ const PRIMARY_LINKS = [
   { href: "/tools", label: "Tools" },
 ];
 
-export function SiteHeader() {
+/** `inlineSearch` names a page's own search field (the homepage lookup): the
+ * header then shows no search button and its shortcuts focus that field. */
+export function SiteHeader({ inlineSearch }: { inlineSearch?: string } = {}) {
   return (
     <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface">
       <Container className="flex h-16 items-center justify-between">
@@ -54,9 +56,13 @@ export function SiteHeader() {
               </SectionNavLink>
             ))}
           </nav>
-          <div className="lg:border-l lg:border-ink/10 lg:pl-5">
-            <SearchDialog />
-          </div>
+          {inlineSearch ? (
+            <SearchDialog inline={inlineSearch} />
+          ) : (
+            <div className="lg:border-l lg:border-ink/10 lg:pl-3">
+              <SearchDialog />
+            </div>
+          )}
           <MobileNav primaryLinks={PRIMARY_LINKS} />
         </div>
       </Container>
