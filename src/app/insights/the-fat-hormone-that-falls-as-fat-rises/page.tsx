@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-fat-hormone-that-falls-as-fat-rises")!;
 
@@ -384,7 +385,8 @@ export default function Article() {
 /* ── The two signals from fat, side by side ── */
 function FatSignals() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Two hormones from the same cell, moving in opposite directions. Leptin measures
+        the size of the fat store; adiponectin tracks its condition.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
@@ -408,10 +410,6 @@ function FatSignals() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        Two hormones from the same cell, moving in opposite directions. Leptin measures
-        the size of the fat store; adiponectin tracks its condition.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-hormone-we-tried-to-block")!;
 
@@ -405,7 +406,9 @@ export default function Article() {
 /* ── The mirror: blocking the glucagon receptor vs. activating it alongside GLP-1 ── */
 function MirrorTable() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Antagonist column: LY2409021 in type 2 diabetes and receptor-knockout mice. Agonist
+        column: dual and triple agonist trials, where the effect of the glucagon component
+        is inferred from the whole molecule.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
@@ -429,11 +432,6 @@ function MirrorTable() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        Antagonist column: LY2409021 in type 2 diabetes and receptor-knockout mice. Agonist
-        column: dual and triple agonist trials, where the effect of the glucagon component
-        is inferred from the whole molecule.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

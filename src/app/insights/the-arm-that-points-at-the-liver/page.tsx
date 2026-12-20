@@ -9,6 +9,7 @@ import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 import { LINK, Section, P, Em, Callout, Bullets, CrossLink, StatusNote, Term, AlsoOn } from "@/components/insight";
 import { DocumentedRange } from "@/components/DocumentedRange";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-arm-that-points-at-the-liver")!;
 
@@ -259,7 +260,8 @@ function ArmSwapFigure() {
     />
   );
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Survodutide keeps GLP-1 and adds glucagon (amber) where tirzepatide adds
+        GIP (blue) — the swapped arm, not a bigger count, is the whole idea.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
@@ -288,10 +290,6 @@ function ArmSwapFigure() {
           ))}
         </tbody>
       </table>
-      <figcaption className="px-4 py-3 text-xs text-ink/40">
-        Survodutide keeps GLP-1 and adds glucagon (amber) where tirzepatide adds
-        GIP (blue) — the swapped arm, not a bigger count, is the whole idea.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

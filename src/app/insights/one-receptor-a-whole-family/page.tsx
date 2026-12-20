@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("one-receptor-a-whole-family")!;
 
@@ -202,8 +203,10 @@ function ConvergenceDiagram() {
   const d1y = 74, d2y = 174;
 
   return (
-    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11}
+    <EssayPlate n="01" family={insight.family} caption={<>Several ligands, one shared receptor. Block a single ligand and the rest still
+        signal; block the receptor and the whole family is shut out at once.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
+      <EssayDiagram plated smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full min-w-[560px] max-w-2xl"
         role="img"
@@ -258,11 +261,7 @@ function ConvergenceDiagram() {
           <text x={dx + dw / 2} y={d2y + 24} textAnchor="middle" fill="var(--color-ink)" fontSize="13.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Muscle growth</text>
           <text x={dx + dw / 2} y={d2y + 42} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5">held in check</text>
         </g>
-      </EssayDiagram>
-      <figcaption className="figure-caption">
-        Several ligands, one shared receptor. Block a single ligand and the rest still
-        signal; block the receptor and the whole family is shut out at once.
-      </figcaption>
-    </figure>
+      </EssayDiagram></div>
+    </EssayPlate>
   );
 }

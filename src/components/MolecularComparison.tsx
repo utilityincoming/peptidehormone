@@ -1,4 +1,6 @@
 import { ReceptorMatrix } from "./ReceptorMatrix";
+import { FigurePlate } from "./figure/FigurePlate";
+import { inkPairForFamily } from "@/lib/figure-palette";
 import type { Hormone } from "@/lib/hormones";
 import { sequenceFor } from "@/lib/sequences";
 
@@ -10,13 +12,16 @@ const REGISTER_GROUPS = [
   ["glp-1", "semaglutide", "liraglutide"],
 ];
 
-export function MolecularComparison({ hormones, diffOnly = false }: { hormones: Hormone[]; diffOnly?: boolean }) {
+export function MolecularComparison({ hormones, diffOnly = false, n }: { hormones: Hormone[]; diffOnly?: boolean; n: string }) {
   const reference = hormones[0];
   if (!reference || hormones.length < 2) return null;
   const group = REGISTER_GROUPS.find(slugs => slugs.includes(reference.slug));
   const base = sequenceFor(reference.slug);
-  return <figure className="signal-plate compare-plate">
-    <figcaption className="sr-only">Receptor profile and sequence differences</figcaption>
+  const names = hormones.map((h) => h.name).join(", ");
+  return <FigurePlate n={n} id="molecular-comparison" label="Receptor profile and sequence" pair={inkPairForFamily(reference.family)}
+    caption={<>Which receptors {names} act on, and where their chains differ, position by position, when they share a numbering register.</>}
+    credit={<>Catalog receptor records and the sequence sources listed under each form.</>}
+    textVersion={<p>The receptor matrix above is a table, and the sequence differences are listed as text under each molecule. Both read in order with styles turned off.</p>}>
     <ReceptorMatrix hormones={hormones} diffOnly={diffOnly} />
     <h3 className="sequence-heading">Sequence differences</h3>
     <div className="sequence-grid">
@@ -41,5 +46,5 @@ export function MolecularComparison({ hormones, diffOnly = false }: { hormones: 
       })}
     </div>
     <p className="figure-note mt-3">Differences use one-based positions in the displayed forms. X denotes a non-coded residue. Chemical attachments are listed under each form.</p>
-  </figure>;
+  </FigurePlate>;
 }

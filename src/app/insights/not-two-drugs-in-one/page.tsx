@@ -275,7 +275,8 @@ function SignalPicture() {
 /* ── Two readings of the same head-to-head result ── */
 function TheTwoReadings() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>The head-to-head trial lives in the last row: a measured difference in weight loss,
+        with the molecular reason for it still unproven.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
@@ -299,10 +300,6 @@ function TheTwoReadings() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        The head-to-head trial lives in the last row: a measured difference in weight loss,
-        with the molecular reason for it still unproven.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

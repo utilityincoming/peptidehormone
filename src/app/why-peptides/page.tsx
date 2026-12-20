@@ -2,6 +2,8 @@ import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FigurePlate } from "@/components/figure/FigurePlate";
+import { NEUTRAL_PAIR } from "@/lib/figure-palette";
 import { Container, Wordmark, SiteHeader, SiteFooter } from "@/components/site";
 import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
@@ -196,11 +198,20 @@ function SignalLadder() {
   const maxLog = Math.max(...rows.map((r) => Math.log10(r.minutes)));
 
   return (
-    <figure className="scientific-frame">
-      <figcaption className="font-mono text-[11px] uppercase tracking-wide text-ink/40">
-        One signal, three ways to say it
-      </figcaption>
-      <ul className="mt-5 space-y-4">
+    <FigurePlate n="01" id="signal-ladder" label="One signal, three ways to say it" reference="Log scale" pair={NEUTRAL_PAIR}
+      caption={<>
+        Circulating half-life on a logarithmic scale, read from the catalog. On a linear
+        axis the native peptide would be a fraction of a pixel beside semaglutide — which
+        is precisely the gap the engineering had to close. A fourth route drops the
+        peptide altogether:{" "}
+        <Link href="/insights/glp-1-in-a-pill" className="underline decoration-ink/20 underline-offset-2 hover:text-accent">
+          small molecules that trip the same receptor
+        </Link>{" "}
+        answer to a different clock entirely.
+      </>}
+      credit={<>Half-lives from each molecule&rsquo;s catalog entry, which cites its source.</>}
+      textVersion={<ul>{rows.map((r) => <li key={r.slug}>{r.label}: {r.halfLife}. {r.sub}</li>)}</ul>}>
+      <ul className="space-y-4">
         {rows.map((r, i) => (
           <li key={r.slug}>
             <div className="flex items-baseline justify-between gap-4">
@@ -231,16 +242,6 @@ function SignalLadder() {
           </li>
         ))}
       </ul>
-      <p className="figure-caption">
-        Circulating half-life on a logarithmic scale, read from the catalog. On a linear
-        axis the native peptide would be a fraction of a pixel beside semaglutide — which
-        is precisely the gap the engineering had to close. A fourth route drops the
-        peptide altogether:{" "}
-        <Link href="/insights/glp-1-in-a-pill" className="text-ink/60 underline decoration-ink/20 underline-offset-2 hover:text-accent">
-          small molecules that trip the same receptor
-        </Link>{" "}
-        answer to a different clock entirely.
-      </p>
-    </figure>
+    </FigurePlate>
   );
 }

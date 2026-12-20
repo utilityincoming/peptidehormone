@@ -417,8 +417,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 
 .structure-cover { overflow: hidden; border-radius: 2px; background: var(--concrete); color: var(--ink); background-image: var(--frond); }
 .structure-cover img { width: 100%; }
-.structure-cover figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; padding: .85rem 1.05rem; border-top: 1px solid var(--brass); font-size: .9rem; font-family: var(--font-caslon-text), Palatino, serif; font-style: italic; }
-.structure-cover figcaption a { color: var(--accent); font-size: .8rem; text-decoration: underline; font-style: normal; }
 .lookup-bar, .catalog-search { display: flex; align-items: center; gap: var(--space-inline); padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
 .lookup-bar input { width: 0; }

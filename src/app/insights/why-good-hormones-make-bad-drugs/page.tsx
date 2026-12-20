@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("why-good-hormones-make-bad-drugs")!;
 
@@ -207,7 +208,8 @@ function FailureModeFigure() {
     { n: "4", mode: "A real mechanism, wrong disease", example: "elamipretide: failed broad, fit Barth" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-5">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Four recurring ways a physiologically real hormone resists becoming a drug — a taxonomy of the gap between knowing how
+        a signal works and being able to use it.</>}>
       <div className="text-center font-mono text-[11px] uppercase tracking-wide text-ink/45">
         Vivid biology → uncooperative pharmacology
       </div>
@@ -224,10 +226,6 @@ function FailureModeFigure() {
           </li>
         ))}
       </ul>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        Four recurring ways a physiologically real hormone resists becoming a drug — a taxonomy of the gap between knowing how
-        a signal works and being able to use it.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

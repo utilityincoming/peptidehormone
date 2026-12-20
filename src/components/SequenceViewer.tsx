@@ -92,7 +92,7 @@ export function SequenceViewer({
         </div>;
       })}
       <p className="figure-note residue-instructions" aria-live="polite">{description || "Use the arrow keys to inspect residues, or Home and End to reach either end."}</p>
-      <figure className="figure-well mt-3 p-2">
+      <div className="figure-well mt-3 p-2">
         <svg className="decay-plot" viewBox="0 0 320 120" role="img" aria-label="Plasma fraction remaining versus time">
           <path d="M32 8 V100 H308" fill="none" stroke="currentColor" strokeWidth="1" />
           {Array.from({ length: 4 }, (_, i) => {
@@ -153,7 +153,7 @@ export function SequenceViewer({
             {halfLifeMin ? ` At ${hours.toFixed(1)} hours the model retains ${(fraction! * 100).toFixed(0)} percent, using t½ ${halfLife ?? `${halfLifeMin} min`}.` : " No half-life is attached."}
           </p>
         </FigureText>
-      </figure>
+      </div>
       {seq.marks.length > 0 && <details className="figure-note">
         <summary>All sequence annotations</summary>
         <ul>{seq.marks.map((mark, index) =>

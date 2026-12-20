@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-packet-and-the-peptide")!;
 
@@ -318,10 +319,7 @@ function MismatchDiagram() {
   ];
 
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4">
-      <figcaption className="mb-3 text-center font-display text-[13px] font-semibold text-ink/70">
-        Three columns that do not answer each other
-      </figcaption>
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Three columns that do not answer each other.</>}>
       <div className="grid gap-3 sm:grid-cols-3">
         {cols.map((c) => (
           <div key={c.h} className="rounded-xl border border-ink/10 bg-panel/50 p-3">
@@ -334,6 +332,6 @@ function MismatchDiagram() {
           </div>
         ))}
       </div>
-    </figure>
+    </EssayPlate>
   );
 }

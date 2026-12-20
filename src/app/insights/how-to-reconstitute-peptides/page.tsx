@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("how-to-reconstitute-peptides")!;
 
@@ -294,8 +295,9 @@ export default function Article() {
 
 function ConcentrationDiagram() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-5">
-      <EssayDiagram smallestLabel={13} viewBox="0 0 640 210" className="mx-auto w-full max-w-xl" role="img" aria-label="Concentration equals the nominal mass in the vial divided by the final solution volume, so changing volume changes the mass contained in every milliliter">
+    <EssayPlate n="01" family={insight.family} caption={<>This relationship checks concentration; it does not select a safe diluent,
+        volume, dose, syringe, or storage period.</>}>
+      <EssayDiagram plated smallestLabel={13} viewBox="0 0 640 210" className="mx-auto w-full max-w-xl" role="img" aria-label="Concentration equals the nominal mass in the vial divided by the final solution volume, so changing volume changes the mass contained in every milliliter">
         <rect x="30" y="45" width="170" height="92" rx="18" fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.55" />
         <text x="115" y="80" textAnchor="middle" fill="var(--color-ink)" fontSize="17" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">vial mass</text>
         <text x="115" y="108" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="14">label claim</text>
@@ -310,10 +312,6 @@ function ConcentrationDiagram() {
         <path d="M 115 152 C 210 195, 455 195, 552 152" fill="none" stroke="var(--accent-amber)" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 6" />
         <text x="334" y="190" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="13">A different volume produces a different concentration.</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        This relationship checks concentration; it does not select a safe diluent,
-        volume, dose, syringe, or storage period.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

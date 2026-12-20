@@ -166,7 +166,7 @@ export default function Article() {
                   modified intention-to-treat analysis, the trial found no statistically
                   significant difference on that outcome.
                 </P>
-                <ThymosinSepsisFigure />
+                <ThymosinSepsisFigure n="02" />
               </Section>
             </div>
 

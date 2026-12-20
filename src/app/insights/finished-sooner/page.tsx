@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("finished-sooner")!;
 
@@ -154,7 +155,13 @@ function Figure() {
     ["Placebo", "REDEFINE-1", "−3.0%", "GI events 39.9%"],
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Phase 2 weight figures are the trial-product estimand (Lau et al., Lancet 2021);
+        the treatment-policy estimand was similar. REDEFINE-1 weight figures are the
+        treatment-policy estimand (Garvey et al., NEJM 2025). The combination row is not a
+        forecast for cagrilintide alone. Registries:{" "}
+        <a href={REF.phase2Registry} className="underline decoration-ink/20 underline-offset-2">NCT03856047</a>
+        {", "}
+        <a href={REF.redefineRegistry} className="underline decoration-ink/20 underline-offset-2">NCT05567796</a>.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Weight outcomes by trial arm">
       <table className="w-full min-w-[540px] text-left text-[14px]">
         <thead>
@@ -176,16 +183,7 @@ function Figure() {
         </tbody>
       </table>
       </div>
-      <figcaption className="px-4 py-3 text-xs leading-5 text-ink/40">
-        Phase 2 weight figures are the trial-product estimand (Lau et al., Lancet 2021);
-        the treatment-policy estimand was similar. REDEFINE-1 weight figures are the
-        treatment-policy estimand (Garvey et al., NEJM 2025). The combination row is not a
-        forecast for cagrilintide alone. Registries:{" "}
-        <a href={REF.phase2Registry} className="underline decoration-ink/20 underline-offset-2">NCT03856047</a>
-        {", "}
-        <a href={REF.redefineRegistry} className="underline decoration-ink/20 underline-offset-2">NCT05567796</a>.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

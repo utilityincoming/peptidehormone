@@ -426,7 +426,9 @@ function FunctionScorecard() {
     { drug: "Apitegromab", setting: "SMA (phase 3, on SMN therapy)", size: "Muscle preserved", fn: "Motor score improved", won: true },
   ];
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
+    <EssayPlate n="03" family={insight.family} setInText caption={<>The first two moved size and not function. Apitegromab moved function — added on
+        top of therapy that had already repaired the nerve-to-muscle connection.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Muscle-brake drugs scored on whether they moved muscle size versus muscle function
@@ -454,11 +456,7 @@ function FunctionScorecard() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        The first two moved size and not function. Apitegromab moved function — added on
-        top of therapy that had already repaired the nerve-to-muscle connection.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

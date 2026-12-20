@@ -293,7 +293,8 @@ function Numbers() {
     { measure: "Discontinued for adverse events", drug: "≈ 18%", placebo: "≈ 2%", note: "" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>Rounded from the pooled phase-3 publication and the FDA label; the two trials differed
+        slightly and are given here as ranges. Every efficacy row is a questionnaire score.</>}>
       <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="RECONNECT trial outcomes">
         <table className="w-full text-left text-sm">
         <thead>
@@ -316,11 +317,7 @@ function Numbers() {
         </tbody>
         </table>
       </div>
-      <figcaption className="px-4 py-3 text-xs text-ink/40">
-        Rounded from the pooled phase-3 publication and the FDA label; the two trials differed
-        slightly and are given here as ranges. Every efficacy row is a questionnaire score.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 
@@ -334,7 +331,7 @@ function Ledger() {
     { need: "Measured outcomes", brem: "Desire and distress scores", kpv: "Inflammatory signals in cell and mouse studies" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="03" family={insight.family} setInText caption={<>Same parent hormone, opposite ends, no overlap on any row that matters for desire.</>}>
       <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Evidence comparison">
         <table className="w-full text-left text-sm">
         <thead>
@@ -355,9 +352,6 @@ function Ledger() {
         </tbody>
         </table>
       </div>
-      <figcaption className="px-4 py-3 text-xs text-ink/40">
-        Same parent hormone, opposite ends, no overlap on any row that matters for desire.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

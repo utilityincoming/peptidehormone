@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("glp-3-bull-case")!;
 
@@ -382,7 +383,10 @@ export default function Article() {
 /* ── The published-ceiling ladder — primary analyses, not on-treatment figures ── */
 function CeilingTable() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Published primary analyses that count everyone randomized — different trials,
+        populations, and durations, so the ladder is context, not a ranking.
+        CagriSema&rsquo;s REDEFINE-1 primary is the treatment-policy estimand (−20.4%);
+        its on-treatment figure was 22.7%.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
@@ -411,12 +415,6 @@ function CeilingTable() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        Published primary analyses that count everyone randomized — different trials,
-        populations, and durations, so the ladder is context, not a ranking.
-        CagriSema&rsquo;s REDEFINE-1 primary is the treatment-policy estimand (−20.4%);
-        its on-treatment figure was 22.7%.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

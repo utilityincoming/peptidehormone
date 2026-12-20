@@ -122,7 +122,7 @@ test("inspect a residue, compare the nine-residue hormones, and share a time sca
   await expect(plate.locator("[aria-live]")).toContainText("ring disulfide");
 
   await page.goto("/tools/compare?ids=oxytocin,vasopressin");
-  const comparison = page.locator(".signal-plate");
+  const comparison = page.locator("#molecular-comparison");
   await expect(comparison).toContainText("3 · I → F");
   await expect(comparison).toContainText("8 · L → R");
 
@@ -148,7 +148,7 @@ test("compares direct receptor actions and explains unknown targets", async ({ p
   const glp = matrix.getByRole("row", { name: /^GLP-1 receptor / });
   await expect(glp.locator(".action-label")).toHaveText(["Activates", "Activates", "Unknown"]);
   await page.goto("/compare/bpc-157-vs-tb-500");
-  await expect(page.locator(".signal-plate li").filter({ hasText: "Direct receptor unknown." })).toHaveCount(2);
+  await expect(page.locator("#molecular-comparison li").filter({ hasText: "Direct receptor unknown." })).toHaveCount(2);
 });
 
 test("shows separate IGF-II sources for signaling and clearance", async ({ page }) => {

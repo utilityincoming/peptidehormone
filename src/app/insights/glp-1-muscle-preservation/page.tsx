@@ -310,7 +310,8 @@ function TrialTable() {
   ];
 
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>The first two rows describe registered comparisons. BELIEVE reports body composition. A scan alone leaves walking speed and strength unresolved.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Phase-2 obesity trials of myostatin/activin-pathway antibodies combined with GLP-1 drugs
@@ -336,10 +337,7 @@ function TrialTable() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        The first two rows describe registered comparisons. BELIEVE reports body composition. A scan alone leaves walking speed and strength unresolved.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

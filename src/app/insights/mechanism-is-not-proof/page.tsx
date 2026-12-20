@@ -88,9 +88,8 @@ export default function Article() {
               </P>
             </Section>
 
-            <figure id="what-did-the-experiment-measure" className="scroll-mt-24">
-              <figcaption className="font-display text-2xl font-semibold">What did the experiment measure?</figcaption>
-              <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+            <EssayPlate n="01" id="what-did-the-experiment-measure" family={insight.family} setInText caption={<>What did the experiment measure? Binding, signaling and human outcomes are three different questions.</>}>
+              <ol className=" grid gap-3 sm:grid-cols-3">
                 <li className="rounded-lg border border-ink/10 bg-panel/40 p-4">
                   <p className="text-sm font-semibold text-accent">01 · Binding</p>
                   <p className="mt-2 font-semibold">Does it bind?</p>
@@ -107,7 +106,7 @@ export default function Article() {
                   <p className="mt-2 text-sm leading-6 text-secondary">A controlled study compares a defined outcome between groups. The population, comparator, and follow-up determine how far you can generalize.</p>
                 </li>
               </ol>
-            </figure>
+            </EssayPlate>
 
             <Section title="The ladder">
               <P>
@@ -293,7 +292,7 @@ function EvidenceLadder() {
   const gap = (H - y0 - 24) / n;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Set a claim&rsquo;s confidence by its highest rung of real evidence — not its most
+    <EssayPlate n="02" family={insight.family} caption={<>Set a claim&rsquo;s confidence by its highest rung of real evidence — not its most
         flattering sentence. Most of the peptide world sells a low rung in the language of a
         high one.</>}>
       <EssayDiagram plated smallestLabel={8.5}

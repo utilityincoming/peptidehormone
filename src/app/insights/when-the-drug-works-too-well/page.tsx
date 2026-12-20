@@ -323,7 +323,8 @@ function TrialTable() {
   ];
 
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10">
+    <EssayPlate n="03" family={insight.family} setInText caption={<>STEP 4 and SURMOUNT-4 randomized the withdrawal decision. The STEP 1 extension was observational.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Weight after stopping semaglutide or tirzepatide
@@ -344,10 +345,7 @@ function TrialTable() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <figcaption className="border-t border-ink/10 p-3 text-center text-xs text-ink/40">
-        STEP 4 and SURMOUNT-4 randomized the withdrawal decision. The STEP 1 extension was observational.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

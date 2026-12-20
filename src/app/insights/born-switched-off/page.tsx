@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("born-switched-off")!;
 
@@ -209,8 +210,10 @@ function ActivationDiagram() {
   const midY = boxY + boxH / 2;
 
   return (
-    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Two cuts in a fixed order activate myostatin. Each precursor state offers
+        a place to intervene. The diagram shows timing, not comparative selectivity.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full min-w-[560px] max-w-2xl"
         role="img"
@@ -271,11 +274,7 @@ function ActivationDiagram() {
             </g>
           );
         })}
-      </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two cuts in a fixed order activate myostatin. Each precursor state offers
-        a place to intervene. The diagram shows timing, not comparative selectivity.
-      </figcaption>
-    </figure>
+      </EssayDiagram></div>
+    </EssayPlate>
   );
 }

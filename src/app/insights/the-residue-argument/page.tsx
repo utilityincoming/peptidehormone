@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-residue-argument")!;
 
@@ -318,7 +319,9 @@ export default function Article() {
 function ResidueTable() {
   const font = "var(--font-space-grotesk), sans-serif";
   return (
-    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Four drugs, four therapeutic areas, one design move: change the residue the body&rsquo;s
+        enzymes act on, and leave the rest of the chain alone.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="scroll-table-caption">
       <table className="w-full border-collapse text-left text-[13px]">
         <caption id="scroll-table-caption" className="sr-only">
           Four peptide drugs and the single residue-level change that separates each from its parent
@@ -355,11 +358,7 @@ function ResidueTable() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        Four drugs, four therapeutic areas, one design move: change the residue the body&rsquo;s
-        enzymes act on, and leave the rest of the chain alone.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

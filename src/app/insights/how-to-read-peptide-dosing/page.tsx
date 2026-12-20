@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("how-to-read-peptide-dosing")!;
 
@@ -364,7 +365,8 @@ export default function Article() {
 
 function KindTable() {
   return (
-    <figure tabIndex={0} aria-labelledby="scroll-table-caption" className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Four kinds of peptide milligram: on a label, in a trial protocol, in a preclinical experiment, and by community convention.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="scroll-table-caption">
       <table className="w-full min-w-[36rem] text-left text-[13px] leading-6">
         <caption id="scroll-table-caption" className="sr-only">
           Four kinds of peptide milligram: label, trial protocol, preclinical experiment, and community convention
@@ -389,6 +391,7 @@ function KindTable() {
           ))}
         </tbody>
       </table>
-    </figure>
+      </div>
+    </EssayPlate>
   );
 }
