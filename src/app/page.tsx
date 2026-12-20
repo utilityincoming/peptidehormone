@@ -119,7 +119,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={standalonePageLd("/", "Peptide Hormone")} />
-      <SiteHeader />
+      <SiteHeader inlineSearch="home-molecule-query" />
 
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>
         {/* ── Hero ── */}

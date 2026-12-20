@@ -14,7 +14,7 @@ import { searchHref, type ResultType } from "@/lib/search-types";
  * navigation; results are the shared, dependency-free index so they match the
  * server-rendered /search page.
  */
-export default function SearchDialog({ disabled = false }: { disabled?: boolean } = {}) {
+export default function SearchDialog({ disabled = false, inline }: { disabled?: boolean; inline?: string } = {}) {
   const [open, setOpen] = useState(false);
 
   // Global shortcuts to open the palette.
@@ -29,13 +29,20 @@ export default function SearchDialog({ disabled = false }: { disabled?: boolean 
         !isTypingTarget(e.target);
       if ((cmdK || slash) && !document.querySelector("dialog:modal")) {
         e.preventDefault();
-        setOpen(true);
+        // A page with its own search box (the homepage lookup) takes the
+        // shortcut there instead of opening a second search on top of it.
+        const field = inline ? document.getElementById(inline) : null;
+        if (field instanceof HTMLInputElement) {
+          field.focus({ preventScroll: true });
+          field.scrollIntoView({ block: "center" });
+        } else setOpen(true);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [disabled]);
+  }, [disabled, inline]);
 
+  if (inline) return null;
   return (
     <>
       <SearchTrigger disabled={disabled} open={open} onClick={() => setOpen(true)} />
@@ -44,8 +51,8 @@ export default function SearchDialog({ disabled = false }: { disabled?: boolean 
   );
 }
 
-// The shortcut badge names the modifier the visitor's keyboard has. The server
-// cannot know it, so it renders the universal "/" and the client fills in the rest.
+// The tooltip names the modifier the visitor's keyboard has. The server cannot
+// know it, so it renders the universal "/" and the client fills in the rest.
 const noSubscribe = () => () => {};
 const platformKeys = () => (/Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "⌘K /" : "Ctrl K /");
 
@@ -59,12 +66,10 @@ function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open:
       aria-label="Search the reference"
       aria-haspopup="dialog"
       aria-expanded={open}
-      title="Search the reference (⌘K, Ctrl+K, or /)"
-      className="inline-flex h-10 items-center gap-2 rounded-sm border border-accent/40 bg-panel px-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:bg-surface-deep aria-expanded:border-accent min-[360px]:px-3 xl:min-w-36"
+      title={`Search the reference (${keys})`}
+      className="inline-flex size-10 items-center justify-center rounded-sm text-accent transition-colors hover:bg-surface-deep aria-expanded:bg-surface-deep"
     >
-      <SearchIcon className="h-4 w-4 shrink-0 text-accent" />
-      <span className="hidden min-[360px]:inline">Search</span>
-      <kbd aria-hidden data-keys={keys} className="ml-auto hidden rounded-sm border border-ink/15 bg-surface px-1.5 py-0.5 font-mono text-xs text-secondary lg:inline after:content-[attr(data-keys)]" />
+      <SearchIcon className="h-5 w-5 shrink-0" />
     </button>
   );
 }

@@ -27,7 +27,7 @@ test("narrow a search and reopen the same result type", async ({ page }) => {
 });
 
 test("quick search carries the article filter into full results", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/catalog");
   await page.getByRole("button", { name: "Search the reference" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Articles", exact: true }).click();
@@ -45,7 +45,7 @@ test("counts cover every match and stay consistent across search surfaces", asyn
   const totals = [matches.length, ...["Hormone", "Family", "Insight"].map(kind =>
     matches.filter(record => record.kind === kind).length)];
   const labels = ["All", "Molecules", "Families", "Articles"];
-  await page.goto("/");
+  await page.goto("/catalog");
   await page.getByRole("button", { name: "Search the reference" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("searchbox").fill(query);
@@ -85,7 +85,7 @@ test("empty filters offer one-tap switches on both search surfaces", async ({ pa
 });
 
 test("catalog variants keep their context from quick search to the molecule profile", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/catalog");
   await page.getByRole("button", { name: "Search the reference" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("searchbox").fill("CJC-1295 (no-DAC)");
@@ -95,4 +95,16 @@ test("catalog variants keep their context from quick search to the molecule prof
   await expect(match).toContainText("Non-DAC variant covered in this entry");
   await match.click();
   await expect(page).toHaveURL(/\/hormones\/cjc-1295$/);
+});
+
+test("the homepage has one search, and the shortcuts reach it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("button", { name: "Search the reference" })).toHaveCount(0);
+  const lookup = page.getByRole("searchbox", { name: "Find a molecule" });
+  await page.locator("body").press("/");
+  await expect(lookup).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await lookup.blur();
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(lookup).toBeFocused();
 });
