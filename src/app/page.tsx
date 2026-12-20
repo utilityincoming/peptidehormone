@@ -147,11 +147,11 @@ export default function Home() {
           <Container className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="atlas-title" className={styles.title}>
-                <strong>Peptide hormones</strong>{" "}
-                <span>carry <strong>signals.</strong></span>
+                <strong>Nine amino acids</strong>{" "}
+                <span>can make a <strong>uterus contract.</strong></span>
               </h1>
               <p className="mt-4 max-w-lg leading-7 text-secondary">
-                Explore the hormones, the drugs built from them, and the evidence behind each molecule.
+                Peptide hormones carry signals. Explore the hormones, the drugs built from them, and the evidence behind each molecule.
               </p>
             </div>
             <div className={styles.heroFigure}>

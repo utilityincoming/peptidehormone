@@ -40,3 +40,4 @@ Major,G083-320,src/app/insights/the-peptide-exercise-writes/page.tsx,Make the sc
 Minor,"G002-320, G118-320",src/components/CatalogBrowser.tsx,Tighten catalog cards. Use the existing reading measure for narrative text and underline citation links.
 Minor,"G002-320, G118-320",src/app/hormones/[slug]/page.tsx,Tighten catalog cards. Use the existing reading measure for narrative text and underline citation links.
 Minor,S26,src/components/site.tsx,Set the shared footer to PeptideHormone.com © 2027.
+Minor,S01,src/app/page.tsx,Restore the nine-amino-acid headline and move the signal statement into the deck.
