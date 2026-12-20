@@ -950,7 +950,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 }
 .figure-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .figure-swatch { width: 16px; height: 8px; border-radius: 1px; }
-.figure-text summary { cursor: pointer; font-size: 12px; color: var(--text-secondary); }
+.figure-text summary { min-height: 24px; cursor: pointer; font-size: 12px; color: var(--text-secondary); }
 .scale-bar { font-size: 11px; }
 @media (prefers-color-scheme: dark) {
   :root {
