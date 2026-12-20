@@ -34,21 +34,17 @@ export function lightness(hex: string): number {
 }
 
 // ── Evidence ramp ────────────────────────────────────────────────────────────
-// Cool (Established) to warm (Limited). Lightness rises about 14 L* per step,
-// so the order survives grayscale and photocopying. The tier name is always
-// printed beside a swatch, and each swatch carries an ink hairline so the two
-// pale steps still meet 3:1 as graphical objects on bone.
-
+// Cool to warm with at least 10 L* between steps, reversed on dark ground.
 export const EVIDENCE_TIERS = ["Established", "Clinical", "Investigational", "Preclinical", "Limited"] as const;
 export type EvidenceTier = (typeof EVIDENCE_TIERS)[number];
 
 /** Swatch fills: badges' rules, glance-table rules, ramp keys. */
 export const EVIDENCE_RAMP: Record<EvidenceTier, Pair> = {
-  Established: { light: "#013B61", dark: "#B4DCFE" },
-  Clinical: { light: "#05676B", dark: "#6CBDC2" },
-  Investigational: { light: "#678A60", dark: "#719569" },
-  Preclinical: { light: "#C3A564", dark: "#866928" },
-  Limited: { light: "#EDC8A8", dark: "#794A19" },
+  Established: { light: "#000934", dark: "#C5FEFF" },
+  Clinical: { light: "#002A2E", dark: "#87E4EA" },
+  Investigational: { light: "#074610", dark: "#91C67B" },
+  Preclinical: { light: "#774A00", dark: "#BF9538" },
+  Limited: { light: "#B0531C", dark: "#C3672F" },
 };
 
 /** Printed tier ink: the same hue sequence, dark enough for 4.5:1 on concrete. */
