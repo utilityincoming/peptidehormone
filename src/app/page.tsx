@@ -1,3 +1,4 @@
+import pocket from "@/lib/structures/oxytocin-signal.json";
 import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
 import { standalonePageLd } from "@/lib/jsonld";
@@ -9,13 +10,14 @@ import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import Image from "next/image";
+import pocketImages from "@/lib/structures/7RYC.assets";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
 import { getHormone, HORMONES } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { FamilyGlyph } from "@/components/FamilyGlyph";
-import { HomeReadingPlate } from "@/components/HomeReadingPlate";
+import { FamilyEmblem } from "@/components/FamilyEmblem";
+import { InsightCover } from "@/components/InsightCover";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
@@ -257,7 +259,7 @@ export default function Home() {
                           "color-mix(in oklab, currentColor 12%, transparent)",
                       }}
                     >
-                      <FamilyGlyph slug={f.slug} className="h-5 w-5" />
+                      <FamilyEmblem slug={f.slug} size={24} />
                     </span>
                     <h3 className={`min-w-0 flex-1 font-display text-lg font-semibold leading-snug ${f.accent}`}>
                       {f.name}
@@ -294,8 +296,12 @@ export default function Home() {
               <FigurePlate n="02" id="oxytocin-pocket" label="Structure study" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
                 caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
                 credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
-                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. The sequence and the signal it starts are drawn in the next figure.</p>}>
-                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} sizes="(min-width: 1024px) 672px, 95vw" />
+                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
+                  <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
+                  <Image unoptimized src={pocketImages.fallback} alt="Oxytocin nestled in its receptor’s binding pocket" />
+                </picture>
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
               </FigurePlate>
               <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="03" /></div>
@@ -346,7 +352,7 @@ export default function Home() {
                 href={`/insights/${lead.slug}`}
                 className="group mt-8 grid overflow-hidden reference-card bg-surface transition-colors hover:bg-panel md:grid-cols-[1.1fr_1fr]"
               >
-                <HomeReadingPlate slug={lead.slug} className="aspect-[16/9] md:aspect-auto md:min-h-72" />
+                <h3 className="flex"><InsightCover post={lead} large /></h3>
                 <div className="flex flex-col justify-center p-7 md:p-10">
                   <div className="flex items-center gap-4">
                     <span
@@ -358,9 +364,6 @@ export default function Home() {
                       {lead.readingMinutes} min
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold leading-snug sm:text-3xl">
-                    {lead.title}
-                  </h3>
                   <p className="mt-3 leading-7 text-secondary">{lead.summary}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform group-hover:translate-x-0.5">
                     Read the essay <span aria-hidden>→</span>
@@ -378,7 +381,7 @@ export default function Home() {
                     href={`/insights/${post.slug}`}
                     className="group flex flex-col overflow-hidden reference-card bg-surface transition-colors hover:bg-panel"
                   >
-                    <HomeReadingPlate slug={post.slug} className="aspect-[16/9] sm:max-h-52" />
+                    <h3 className="flex"><InsightCover post={post} /></h3>
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span
@@ -390,9 +393,6 @@ export default function Home() {
                           {post.readingMinutes} min
                         </span>
                       </div>
-                      <h3 className="mt-3 font-display text-lg font-semibold leading-snug">
-                        {post.title}
-                      </h3>
                       <p className="mt-2 text-sm leading-6 text-secondary">
                         {post.summary}
                       </p>
@@ -419,7 +419,7 @@ export default function Home() {
               {frontier && frontierReg && (
                 <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
                   <p>
-                    <span className="font-medium text-plate-gold">
+                    <span className="font-medium text-accent-amber">
                       U.S. regulatory status
                     </span>{" "}
                     {frontierReg.basis}
