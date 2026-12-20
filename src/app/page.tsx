@@ -12,7 +12,7 @@ import Image from "next/image";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
-import { getHormone } from "@/lib/hormones";
+import { getHormone, HORMONES } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { HomeReadingPlate } from "@/components/HomeReadingPlate";
@@ -96,6 +96,12 @@ const LINEAGE: {
   },
 ];
 
+function countByFamily(): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const h of HORMONES) counts[h.family] = (counts[h.family] ?? 0) + 1;
+  return counts;
+}
+
 function lineageSeries(): TimelineSeries[] {
   return LINEAGE.flatMap((l) => {
     const h = getHormone(l.slug);
@@ -127,6 +133,9 @@ export default function Home() {
   const frontierReg = regulatoryFor("retatrutide");
   const [lead, ...rest] = homeReading();
   const leadFamily = lead ? getFamily(lead.family) : undefined;
+  // Catalog molecules per family, counted from the catalog so the grid
+  // cannot disagree with the family hubs.
+  const familySize = countByFamily();
   return (
     <>
       <JsonLd data={standalonePageLd("/", "Peptide Hormone")} />
@@ -222,6 +231,7 @@ export default function Home() {
         <section id="families" className={`${styles.families} border-b border-ink/[0.06] editorial-section`}>
           <Container>
             <div className="max-w-2xl">
+              <Kicker>Browse by role</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 {referenceCounts.families} signaling families
               </h2>
@@ -235,30 +245,34 @@ export default function Home() {
                 <Link
                   key={f.slug}
                   href={`/families/${f.slug}`}
-                  className="group block bg-surface p-7 transition-colors hover:bg-panel"
+                  className="group flex flex-col bg-surface p-6 transition-colors hover:bg-panel"
                 >
-                  <div className="flex items-start justify-between">
+                  {/* Glyph, name and arrow share one row, so the card spends
+                      its height on what the family does. */}
+                  <div className="flex items-center gap-3">
                     <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-[4px] ${f.accent}`}
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] ${f.accent}`}
                       style={{
                         backgroundColor:
                           "color-mix(in oklab, currentColor 12%, transparent)",
                       }}
                     >
-                      <FamilyGlyph slug={f.slug} className="h-[22px] w-[22px]" />
+                      <FamilyGlyph slug={f.slug} className="h-5 w-5" />
                     </span>
+                    <h3 className={`min-w-0 flex-1 font-display text-lg font-semibold leading-snug ${f.accent}`}>
+                      {f.name}
+                    </h3>
                     <span
-                      className="text-ink/25 transition-all group-hover:translate-x-0.5 group-hover:text-ink/70"
+                      className="text-ink/30 transition-all group-hover:translate-x-0.5 group-hover:text-ink/70"
                       aria-hidden
                     >
                       →
                     </span>
                   </div>
-                  <h3 className={`mt-5 font-display text-lg font-semibold ${f.accent}`}>
-                    {f.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-secondary">{f.blurb}</p>
-                  <p className="mt-4 text-xs font-medium text-muted">
+                  <p className="mt-3 text-sm leading-6 text-secondary">{f.blurb}</p>
+                  <p className="mt-auto pt-3 text-xs font-medium text-muted">
+                    <span className="font-mono text-ink/70">{familySize[f.slug] ?? 0} molecules</span>
+                    {" · "}
                     {f.examples}
                   </p>
                 </Link>
