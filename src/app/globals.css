@@ -1023,6 +1023,19 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 }
 .catalog-index tbody td:first-child { z-index: 1; }
 .catalog-index thead th:first-child { z-index: 2; background: var(--concrete); background-image: var(--frond); }
+/* On narrow screens the pinned name would fill the frame and hide evidence.
+   The tier pill already carries word, glyph and color, so the ramp bar goes;
+   the name takes what is left beside the pill and cuts long names (the link
+   keeps the full name, and its title shows it). */
+@media (max-width: 48rem) {
+  .catalog-index .evidence-ramp { display: none; }
+  .catalog-index tbody td:first-child a {
+    display: block;
+    max-width: min(22rem, 100vw - 13.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 .catalog-index .receptor-more { display: inline-block; margin-inline-start: .5em; }
 .catalog-index .receptor-more[open] { display: block; margin-inline-start: 0; }
 .catalog-index .receptor-more ul { white-space: normal; padding-block: .25rem; }

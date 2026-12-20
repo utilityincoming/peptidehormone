@@ -126,15 +126,17 @@ export default function CatalogBrowser() {
           <table>
             <thead>
               <tr>
-                {(["name", "family", "halflife", "mw"] as Sort[]).map((key) => (
-                  <th key={key} scope="col">
-                    <button type="button" aria-pressed={sort === key} onClick={() => setSort(key)} disabled={results.length < 2}>
-                      {SORT_LABEL[key]}
-                    </button>
-                  </th>
-                ))}
-                <th scope="col">Receptor</th>
-                <th scope="col">Evidence</th>
+                {(["name", "evidence", "family", "halflife", "mw", "receptor"] as const).map((key) =>
+                  key === "evidence" || key === "receptor" ? (
+                    <th key={key} scope="col">{key === "evidence" ? "Evidence" : "Receptor"}</th>
+                  ) : (
+                    <th key={key} scope="col">
+                      <button type="button" aria-pressed={sort === key} onClick={() => setSort(key)} disabled={results.length < 2}>
+                        {SORT_LABEL[key]}
+                      </button>
+                    </th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>
@@ -150,11 +152,17 @@ export default function CatalogBrowser() {
                 return (
                   <tr key={h.slug} className="catalog-card">
                     <td>
-                      <Link href={`/hormones/${h.slug}`}>
+                      <Link href={`/hormones/${h.slug}`} title={h.abbr ? `${h.name} · ${h.abbr}` : h.name}>
                         {h.name}
                         {h.abbr ? <span className="numeral"> · {h.abbr}</span> : null}
                         <span className="sr-only"> {receptorLine}</span>
                       </Link>
+                    </td>
+                    <td>
+                      <span className="inline-flex items-center gap-2">
+                        <i className="evidence-ramp" data-tier={tier} title={tier} />
+                        <TierPill tier={tier} familyAccent={fam?.accent} />
+                      </span>
                     </td>
                     <td>
                       <span className="inline-flex items-center gap-2">
@@ -176,12 +184,6 @@ export default function CatalogBrowser() {
                           </ul>
                         </details>
                       )}
-                    </td>
-                    <td>
-                      <span className="inline-flex items-center gap-2">
-                        <i className="evidence-ramp" data-tier={tier} title={tier} />
-                        <TierPill tier={tier} familyAccent={fam?.accent} />
-                      </span>
                     </td>
                   </tr>
                 );
