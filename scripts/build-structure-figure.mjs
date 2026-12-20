@@ -98,6 +98,7 @@ function chains(cif) {
       a.label_entity_id === receptorId ? "receptor" : a.label_entity_id === peptideId ? "peptide" : null;
     if (!which) continue;
     ca[which].push({
+      chain: a.auth_asym_id,
       seq: Number(a.auth_seq_id),
       comp: a.label_comp_id,
       p: [Number(a.Cartn_x), Number(a.Cartn_y), Number(a.Cartn_z)],
@@ -149,7 +150,7 @@ function project(entry, ca) {
 
   const recSegs = segments(ca.receptor).map((s) => smooth(s.map((a) => a.p)).map(to2d));
   const pepPts = smooth(pep).map(to2d);
-  return { entry, recSegs, pepPts, modelled: ca.peptide.length, receptorResidues: ca.receptor.length };
+  return { entry: { ...entry, receptorChain: ca.receptor[0].chain, peptideChain: ca.peptide[0].chain }, recSegs, pepPts, modelled: ca.peptide.length, receptorResidues: ca.receptor.length };
 }
 
 async function citation(id) {
@@ -212,6 +213,8 @@ async function main() {
       id: entry.id,
       receptor: entry.receptor,
       short: entry.short,
+      receptorChain: entry.receptorChain,
+      peptideChain: entry.peptideChain,
       ...meta,
       receptorResidues,
       peptideResiduesModelled: modelled,

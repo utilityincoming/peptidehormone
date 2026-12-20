@@ -1,3 +1,4 @@
+import pocket from "@/lib/structures/oxytocin-signal.json";
 import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
 import { standalonePageLd } from "@/lib/jsonld";
@@ -294,7 +295,7 @@ export default function Home() {
               <FigurePlate n="02" id="oxytocin-pocket" label="Structure study" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
                 caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
                 credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
-                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. The sequence and the signal it starts are drawn in the next figure.</p>}>
+                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
                 <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} sizes="(min-width: 1024px) 672px, 95vw" />
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
               </FigurePlate>

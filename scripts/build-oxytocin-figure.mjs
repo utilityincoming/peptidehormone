@@ -30,7 +30,9 @@ const receptor=segments.flatMap(seg=>seg.slice(1).map((a,i)=>{
  const smoothed=j=>mean(seg.slice(Math.max(0,j-2),Math.min(seg.length,j+3)).map(a=>a.p));
  const p=project(smoothed(i)),q=project(smoothed(i+1));return {points:[p,q],depth:(p[2]+q[2])/2};
 })).sort((a,b)=>a.depth-b.depth);
-const data={pdb:"7RYC",source,sourceSha256:createHash("sha256").update(raw).digest("hex"),sequence,disulfide:[1,6],receptorChain:"O",peptideChain:"L",receptorResidues:rec.length,peptide:pep.map(a=>project(a.p)),receptor,method:"Orthographic C-alpha projection; receptor smoothed +/-2 residues within continuous segments; ligand unsmoothed. G protein, antibody, ions and side chains omitted."};
+const resolution = Number(raw.match(/^REMARK   2 RESOLUTION\.\s+([\d.]+)/m)?.[1]);
+if (!resolution) throw new Error("Missing PDB resolution");
+const data={resolution,pdb:"7RYC",source,sourceSha256:createHash("sha256").update(raw).digest("hex"),sequence,disulfide:[1,6],receptorChain:"O",peptideChain:"L",receptorResidues:rec.length,peptide:pep.map(a=>project(a.p)),receptor,method:"Orthographic C-alpha projection; receptor smoothed +/-2 residues within continuous segments; ligand unsmoothed. G protein, antibody, ions and side chains omitted."};
 const output=JSON.stringify(data)+"\n";
 const path=new URL("../src/lib/structures/oxytocin-signal.json",import.meta.url);
 if(process.argv.includes("--check")){if(await readFile(path,"utf8")!==output)throw new Error("Projection differs");console.log("7RYC projection verified");}
