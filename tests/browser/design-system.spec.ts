@@ -60,12 +60,21 @@ test("the catalog index shows twelve hairline rows with a sticky header", async 
       const head = el.querySelector("thead th");
       const rowH = row ? row.getBoundingClientRect().height : 0;
       const headH = head ? head.getBoundingClientRect().height : 0;
+      // Cells must sit side by side in a row and stay inside it, not stack and spill.
+      const cells = row ? [...row.querySelectorAll("td")].map((td) => td.getBoundingClientRect()) : [];
+      const top = row ? row.getBoundingClientRect().top : 0;
       return {
+        display: row ? getComputedStyle(row).display : "",
+        pinned: row ? getComputedStyle(row.querySelector("td")!).position : "",
+        sameLine: cells.every((c) => Math.abs(c.top - top) < 1 && c.bottom <= top + rowH + 1),
         visible: Math.floor((el.clientHeight - headH) / rowH),
         sticky: head ? getComputedStyle(head).position : "",
         pageOverflow: document.documentElement.scrollWidth,
       };
     });
+    expect(metrics.display).toBe("table-row");
+    expect(metrics.sameLine).toBe(true);
+    expect(metrics.pinned).toBe("sticky");
     expect(metrics.visible).toBe(12);
     expect(metrics.sticky).toBe("sticky");
     expect(metrics.pageOverflow).toBe(width);

@@ -1001,11 +1001,31 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   vertical-align: middle;
 }
 .catalog-index th { padding: 0 8px; }
+/* Rows carry .catalog-card for the shared hover state, but stay table rows:
+   the card's flex column would stack the six cells inside one 2.5rem row and
+   spill them over the rows below. One line per row keeps the twelve-row
+   window; long receptor strings scroll sideways inside the frame. */
 .catalog-index .catalog-card {
+  display: table-row;
+  min-height: 0;
+  padding: 0;
   box-shadow: none;
   background: transparent;
   border: 0;
 }
+.catalog-index :is(td, th) { white-space: nowrap; }
+/* The name stays pinned while the other columns scroll sideways. */
+.catalog-index :is(tbody td, thead th):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--tier-substrate);
+  box-shadow: inset -1px 0 var(--hairline-color);
+}
+.catalog-index tbody td:first-child { z-index: 1; }
+.catalog-index thead th:first-child { z-index: 2; background: var(--concrete); background-image: var(--frond); }
+.catalog-index .receptor-more { display: inline-block; margin-inline-start: .5em; }
+.catalog-index .receptor-more[open] { display: block; margin-inline-start: 0; }
+.catalog-index .receptor-more ul { white-space: normal; padding-block: .25rem; }
 .catalog-index button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .catalog-index button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
 
