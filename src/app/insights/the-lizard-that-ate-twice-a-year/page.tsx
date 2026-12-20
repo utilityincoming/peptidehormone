@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -342,8 +343,8 @@ function LineageDiagram() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="From human GLP-1's fatal weakness to the modern drug class, via a single amino-acid substitution in Gila monster venom">
+    <EssayPlate n="01" family={insight.family} caption={<>One residue the enzyme couldn&rsquo;t grip turned an unusable hormone into a drug class.</>}>
+      <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="From human GLP-1's fatal weakness to the modern drug class, via a single amino-acid substitution in Gila monster venom">
         {steps.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
           const y2 = yAt(i + 1);
@@ -376,10 +377,7 @@ function LineageDiagram() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        One residue the enzyme couldn&rsquo;t grip turned an unusable hormone into a drug class.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

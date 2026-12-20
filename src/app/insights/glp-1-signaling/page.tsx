@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -253,8 +254,8 @@ function PathwayDiagram() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram subject="GLP-1 · pancreatic β cell" smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="GLP-1 signaling cascade in the pancreatic beta cell">
+    <EssayPlate n="01" family={insight.family} caption={<>The GLP-1 cascade amplifies a calcium-dependent step the glucose signal has already triggered.</>}>
+      <EssayDiagram plated subject="GLP-1 · pancreatic β cell" smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="GLP-1 signaling cascade in the pancreatic beta cell">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
           const y2 = yAt(i + 1);
@@ -287,9 +288,6 @@ function PathwayDiagram() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The GLP-1 cascade amplifies a calcium-dependent step the glucose signal has already triggered.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

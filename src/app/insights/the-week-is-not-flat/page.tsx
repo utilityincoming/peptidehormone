@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -267,8 +268,9 @@ function Grade({ g }: { g: keyof typeof GRADES }) {
 /* ── One dosing interval: the level falls by about half across the week ── */
 function WeeklyCurveFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="01" family={insight.family} caption={<>A ~1-week half-life (159–195&nbsp;h) means about half the dose is gone by the next injection. The week has a high end
+        and a low end; appetite on day six is the curve on its way down, not the drug wearing off.</>}>
+      <EssayDiagram plated
         viewBox="0 0 600 250"
         className="w-full"
         role="img"
@@ -299,10 +301,6 @@ function WeeklyCurveFigure() {
         <text x="70" y="208" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">inject · day 0</text>
         <text x="540" y="208" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">day 7 · next dose</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        A ~1-week half-life (159–195&nbsp;h) means about half the dose is gone by the next injection. The week has a high end
-        and a low end; appetite on day six is the curve on its way down, not the drug wearing off.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -272,8 +273,8 @@ function AxesOfAdvance() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox="0 0 600 350" className="w-full" role="img" aria-label="Four axes of advance branching out from GLP-1: adding new hormone axes like amylin, GIP antagonism, oral or monthly delivery, and muscle-sparing outcomes">
+    <EssayPlate n="01" family={insight.family} caption={<>The next step isn&rsquo;t a higher number on one axis — it&rsquo;s four different axes at once.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox="0 0 600 350" className="w-full" role="img" aria-label="Four axes of advance branching out from GLP-1: adding new hormone axes like amylin, GIP antagonism, oral or monthly delivery, and muscle-sparing outcomes">
         {axes.map((a) => {
           const r = along(a.x, a.y, 44, 12); // start past the center node, stop before the dot
           return (
@@ -315,9 +316,6 @@ function AxesOfAdvance() {
           today
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The next step isn&rsquo;t a higher number on one axis — it&rsquo;s four different axes at once.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

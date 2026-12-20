@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -363,8 +364,9 @@ function LifespanVsMetabolism() {
   const lifespan = { ctrl: 0.55, cr: 0.67, sema: 0.68 };
   const metab = { ctrl: 0.7, cr: 0.5, sema: 0.69 };
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Two bar panels: calorie restriction and late-life semaglutide both extend median lifespan by a similar margin, but only calorie restriction lowers metabolic rate; semaglutide holds it near control">
+    <EssayPlate n="01" family={insight.family} caption={<>Schematic of the paper&rsquo;s reported directions, not digitised data. Same
+        dividend on the left; only one arm turned the engine down on the right.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Two bar panels: calorie restriction and late-life semaglutide both extend median lifespan by a similar margin, but only calorie restriction lowers metabolic rate; semaglutide holds it near control">
         <Panel x={30} title="Median lifespan" data={lifespan} note="both arms ≈ +12% over control" />
         <Panel x={300} title="Resting metabolic rate" data={metab} note="CR falls · semaglutide holds" />
         {ARMS.map((a, i) => (
@@ -374,11 +376,7 @@ function LifespanVsMetabolism() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Schematic of the paper&rsquo;s reported directions, not digitised data. Same
-        dividend on the left; only one arm turned the engine down on the right.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

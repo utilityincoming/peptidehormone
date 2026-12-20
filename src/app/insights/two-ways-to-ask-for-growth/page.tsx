@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -258,8 +259,9 @@ function TwoButtons() {
   };
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Two receptors signal the same pituitary cells. Somatostatin inhibits GH release,
+        and IGF-1 feeds back on the system. The curve sketches normal pulses before stimulation.</>}>
+      <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -312,10 +314,6 @@ function TwoButtons() {
         <path d={`M ${(PLOT.x0 + PLOT.x1) / 2} ${PLOT.base + 34} C 360 364, 150 360, 110 158`} fill="none" stroke="var(--color-ink)" strokeOpacity={0.28} strokeWidth={1.4} strokeDasharray="4 3" markerEnd="url(#ab-minus)" />
         <text x={360} y={360} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">liver IGF-1 feedback (−) — the loop self-limits</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two receptors signal the same pituitary cells. Somatostatin inhibits GH release,
-        and IGF-1 feeds back on the system. The curve sketches normal pulses before stimulation.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

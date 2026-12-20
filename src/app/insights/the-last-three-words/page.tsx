@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -137,8 +138,8 @@ function SequenceDiagram() {
     i >= 5 && i <= 8 ? "core" : i >= 10 ? "kpv" : "context"; // 0-indexed: 5–8 = His-Phe-Arg-Trp, 10–12 = Lys-Pro-Val
   const x = (i: number) => 14 + i * 44;
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="01" family={insight.family} caption={<>The central sequence occupies residues 6–9. The fragment tested separately starts at residue 11.</>}>
+      <EssayDiagram plated
         viewBox="0 0 600 156"
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -174,18 +175,15 @@ function SequenceDiagram() {
         <text x="518" y="126" textAnchor="middle" fill="var(--accent-amber)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Lys-Pro-Val — KPV</text>
         <text x="518" y="141" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">the tail, kept</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The central sequence occupies residues 6–9. The fragment tested separately starts at residue 11.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 
 /* ── Gut delivery: PepT1 (induced in inflammation) carries KPV in, where it blocks NF-κB from within ── */
 function TransportDiagram() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="02" family={insight.family} caption={<>Dalmasso and colleagues measured peptide uptake, inflammatory signaling and cytokine secretion in cell cultures.</>}>
+      <EssayDiagram plated
         viewBox="0 0 520 372"
         className="mx-auto w-full max-w-md"
         role="img"
@@ -243,9 +241,6 @@ function TransportDiagram() {
         <text x="260" y="324" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Cytokine secretion decreased</text>
         <text x="260" y="343" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11.5">cell culture readout</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Dalmasso and colleagues measured peptide uptake, inflammatory signaling and cytokine secretion in cell cultures.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

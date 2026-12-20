@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -255,8 +256,9 @@ export default function Article() {
 /* ── Two keys, one lock: the hormone and the antibiotic hit the same receptor ── */
 function MotilinKeyFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Two very different molecules, one receptor: the hormone built to pace the gut and an antibiotic built to kill bacteria
+        both switch on the same motilin receptor — which is the whole reason erythromycin empties the stomach.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 224"
         className="w-full"
         role="img"
@@ -283,10 +285,6 @@ function MotilinKeyFigure() {
         <polygon points="300,184 294,172 306,172" fill="var(--color-ink)" fillOpacity="0.4" />
         <text x="300" y="202" textAnchor="middle" fill="var(--accent)" fontSize="13" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">the housekeeper wave — the stomach empties</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two very different molecules, one receptor: the hormone built to pace the gut and an antibiotic built to kill bacteria
-        both switch on the same motilin receptor — which is the whole reason erythromycin empties the stomach.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

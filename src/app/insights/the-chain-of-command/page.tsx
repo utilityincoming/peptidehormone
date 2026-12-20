@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -272,8 +273,9 @@ function CascadeDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={8.5}
+    <EssayPlate n="01" family={insight.family} caption={<>Two axes, one architecture: the command amplifies on the way down, and the output
+        hormone feeds back to restrain its own commanders on the way up.</>}>
+      <EssayDiagram plated smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -293,10 +295,6 @@ function CascadeDiagram() {
         <Column cx={colX[0]} label="STRESS · HPA" tiers={[["CRH", "hypothalamus"], ["ACTH", "pituitary"], ["Cortisol", "adrenal cortex"]]} />
         <Column cx={colX[1]} label="THYROID · HPT" tiers={[["TRH", "hypothalamus"], ["TSH", "pituitary"], ["Thyroid hormone", "thyroid"]]} />
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two axes, one architecture: the command amplifies on the way down, and the output
-        hormone feeds back to restrain its own commanders on the way up.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

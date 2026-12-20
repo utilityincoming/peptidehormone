@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -431,8 +432,9 @@ function TwoPoolsDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Oxytocin is made in the hypothalamus but released by two separate routes: from the posterior pituitary into the bloodstream for peripheral jobs like uterine contraction, and directly into the brain's bonding circuit; injected oxytocin enters the blood pool and cannot meaningfully cross the blood-brain barrier to reach the bonding circuit">
+    <EssayPlate n="01" family={insight.family} caption={<>Two release routes from one source. Injected oxytocin enters the left column and
+        stays there — the bonding circuit is supplied by the right one.</>}>
+      <EssayDiagram plated smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Oxytocin is made in the hypothalamus but released by two separate routes: from the posterior pituitary into the bloodstream for peripheral jobs like uterine contraction, and directly into the brain's bonding circuit; injected oxytocin enters the blood pool and cannot meaningfully cross the blood-brain barrier to reach the bonding circuit">
         {/* connectors from top box to the two routes */}
         <line x1={W / 2 - 60} y1={topY + 82} x2={leftX + boxW / 2} y2={midY - 4} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
         <line x1={W / 2 + 60} y1={topY + 82} x2={rightX + boxW / 2} y2={midY - 4} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
@@ -456,10 +458,6 @@ function TwoPoolsDiagram() {
         <Box x={leftX} y={botY} w={boxW} label="Uterus, breast, vasculature" sub="labor, milk ejection, tone" stroke="var(--color-ink)" />
         <Box x={rightX} y={botY} w={boxW} label="Nucleus accumbens, amygdala" sub="the bonding circuit" stroke="var(--accent-teal)" fill="color-mix(in srgb, var(--accent-teal) 12%, transparent)" />
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two release routes from one source. Injected oxytocin enters the left column and
-        stays there — the bonding circuit is supplied by the right one.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

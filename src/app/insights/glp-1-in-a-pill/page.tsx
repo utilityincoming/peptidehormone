@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -280,8 +281,8 @@ function SameLockTwoKeys() {
   ] as const;
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="A long peptide and a compact small molecule both dock the same GLP-1 receptor and switch it on — the receptor reads the signal, not the sender">
+    <EssayPlate n="01" family={insight.family} caption={<>Two keys of completely different make — one a long peptide, one a rugged small molecule — turning the same lock.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="A long peptide and a compact small molecule both dock the same GLP-1 receptor and switch it on — the receptor reads the signal, not the sender">
         {/* membrane */}
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="24" y1={membraneY + 8} x2={W - 24} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
@@ -334,9 +335,6 @@ function SameLockTwoKeys() {
           same &ldquo;on&rdquo; ↓
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two keys of completely different make — one a long peptide, one a rugged small molecule — turning the same lock.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

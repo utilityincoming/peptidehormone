@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -141,8 +142,8 @@ export default function Article() {
 /* ── Keep one clause: isolate the GH tail, lose the payoff ── */
 function ClauseFigure() {
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="01" family={insight.family} caption={<>The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.</>}>
+      <EssayDiagram plated
         viewBox="0 0 600 236"
         className="w-full"
         role="img"
@@ -174,9 +175,6 @@ function ClauseFigure() {
         <text x="300" y="192" textAnchor="middle" fill="var(--accent-teal)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Mice · increased lipolysis</text>
         <text x="300" y="214" textAnchor="middle" fill="var(--accent-amber)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Adults · no significant advantage at 12 or 24 weeks</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

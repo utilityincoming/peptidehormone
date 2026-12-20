@@ -2,6 +2,7 @@ import { NO_AFFILIATE } from "@/lib/trust";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -295,8 +296,9 @@ function ReachableFunnel() {
   const y0 = 14;
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={14}
+    <EssayPlate n="01" family={insight.family} caption={<>Identity is the whole top of the funnel. Availability is only the bottom — and it&rsquo;s
+        the tier you actually act on.</>}>
+      <EssayDiagram plated smallestLabel={14}
         viewBox={`0 0 ${W} ${y0 * 2 + tiers.length * barH + (tiers.length - 1) * gap}`}
         className="w-full"
         role="img"
@@ -336,11 +338,7 @@ function ReachableFunnel() {
           );
         })}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Identity is the whole top of the funnel. Availability is only the bottom — and it&rsquo;s
-        the tier you actually act on.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

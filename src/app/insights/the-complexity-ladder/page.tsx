@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -267,8 +268,8 @@ function ComplexityLadder() {
   const lx = 210; // label start x
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
+    <EssayPlate n="01" family={insight.family} caption={<>Length is one clue. A functional assay asks whether the assembled molecule performs its expected job.</>}>
+      <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label="Examples of short peptides and folded proteins. Measuring mass and testing biological activity answer different questions.">
         {/* complexity axis */}
         <text x="26" y="30" fill="var(--color-ink)" fillOpacity="0.4" fontSize="11" fontFamily="var(--font-geist-mono), monospace" style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>Molecular complexity ↑</text>
@@ -294,10 +295,7 @@ function ComplexityLadder() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Length is one clue. A functional assay asks whether the assembled molecule performs its expected job.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

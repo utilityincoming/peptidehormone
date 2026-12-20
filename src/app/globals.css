@@ -1199,6 +1199,9 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate .signal-stages > div:last-child { border-color: var(--ink); }
 .figure-plate-inset > .compact-pathway + .wide-pathway, .figure-plate-inset > .wide-pathway { min-width: 0; }
 .propagation-panels a span { white-space: nowrap; }
+/* Essay diagrams set a minimum width for their smallest label; the plate
+   gives back the side padding so they get the same width as before plating. */
+.essay-plate .figure-plate-inset { padding-inline: 4px; }
 /* Sequence index above a structure plate: a chemical index, not a geometry. */
 .plate-sequence { margin: 0 0 .5rem; }
 .plate-sequence ol { display: grid; grid-template-columns: repeat(9, minmax(0, 2rem)); gap: .25rem; margin: .25rem 0; padding: 0; list-style: none; }

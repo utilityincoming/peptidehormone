@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -423,8 +424,9 @@ function FourGates() {
   const mono = "var(--font-geist-mono), monospace";
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>The pharmacy (503A) path. A molecule must clear every gate; the names on the right are
+        where each one stops today.</>}>
+      <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -471,10 +473,6 @@ function FourGates() {
           May be compounded for that patient
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        The pharmacy (503A) path. A molecule must clear every gate; the names on the right are
-        where each one stops today.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

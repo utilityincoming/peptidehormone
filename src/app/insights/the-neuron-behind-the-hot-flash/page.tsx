@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -364,8 +365,10 @@ function KndyDiagram() {
   );
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram subject="KNDy · hypothalamic signaling" smallestLabel={10.5}
+    <EssayPlate n="01" family={insight.family} caption={<>One population of neurons has two outputs. Kisspeptin drives the reproductive
+        pulse; neurokinin B reaches the thermostat. Without estrogen to restrain the
+        cell, the second output becomes a hot flash.</>}>
+      <EssayDiagram plated subject="KNDy · hypothalamic signaling" smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -412,11 +415,6 @@ function KndyDiagram() {
         <line x1={613} y1={92} x2={613} y2={136} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
         <line x1={613} y1={172} x2={613} y2={216} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        One population of neurons has two outputs. Kisspeptin drives the reproductive
-        pulse; neurokinin B reaches the thermostat. Without estrogen to restrain the
-        cell, the second output becomes a hot flash.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

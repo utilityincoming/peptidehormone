@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -154,8 +155,8 @@ function SignalFlow() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Under glucose restriction in cells, MOTS-c movement into the nucleus depended on AMPK activity. Researchers also measured changes in gene expression.">
+    <EssayPlate n="01" family={insight.family} caption={<>Kim’s group tracked the location of MOTS-c during metabolic stress in cells. The cycling study measured its abundance in blood and muscle.</>}>
+      <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Under glucose restriction in cells, MOTS-c movement into the nucleus depended on AMPK activity. Researchers also measured changes in gene expression.">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
           const y2 = yAt(i + 1);
@@ -188,9 +189,6 @@ function SignalFlow() {
           </g>
         ))}
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Kim’s group tracked the location of MOTS-c during metabolic stress in cells. The cycling study measured its abundance in blood and muscle.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

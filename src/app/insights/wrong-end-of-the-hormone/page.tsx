@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -231,8 +232,9 @@ function SequenceMap() {
   const isCore = (i: number) => i >= 5 && i <= 8;
   const isTail = (i: number) => i >= 10;
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9}
+    <EssayPlate n="01" family={insight.family} caption={<>Two fragments of one hormone, cut from opposite ends. Bremelanotide is a cyclised,
+        seven-residue version of the middle; KPV is the last three residues on the right.</>}>
+      <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-xl"
         role="img"
@@ -275,11 +277,7 @@ function SequenceMap() {
           The KPV study measured PepT1 uptake in cells.
         </text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        Two fragments of one hormone, cut from opposite ends. Bremelanotide is a cyclised,
-        seven-residue version of the middle; KPV is the last three residues on the right.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 

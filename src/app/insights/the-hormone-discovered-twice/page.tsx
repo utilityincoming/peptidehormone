@@ -1,6 +1,7 @@
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
@@ -279,8 +280,10 @@ function LeptinCurve() {
   const toPts = (pts: [number, number][]) => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={9.5}
+    <EssayPlate n="01" family={insight.family} caption={<>In common obesity the amber line is already high — so adding more leptin pushes
+        on a response that has flattened. The gap between signal and response is leptin
+        resistance.</>}>
+      <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"
         role="img"
@@ -307,11 +310,6 @@ function LeptinCurve() {
         <line x1={X1 - 40} y1={leptin[leptin.length - 1][1]} x2={X1 - 40} y2={response[response.length - 1][1]} stroke="var(--accent-amber)" strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="3 3" />
         <text x={X1 - 34} y={(leptin[leptin.length - 1][1] + response[response.length - 1][1]) / 2 + 4} fill="var(--color-ink)" fillOpacity={0.6} fontSize="9.5">resistance</text>
       </EssayDiagram>
-      <figcaption className="figure-caption">
-        In common obesity the amber line is already high — so adding more leptin pushes
-        on a response that has flattened. The gap between signal and response is leptin
-        resistance.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
