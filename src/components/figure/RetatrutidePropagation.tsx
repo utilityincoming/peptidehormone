@@ -19,6 +19,8 @@ import { FigurePlate } from "./FigurePlate";
 
 const PAIR = "metabolic" as const;
 const { width: PW, height: PH, structures } = figure;
+const { unitsPerAngstrom, smoothingResidues } = figure.view;
+const barLength = 10 * unitsPerAngstrom;
 const W = 600;
 const MARGIN = 12;
 const GAP = (W - 2 * MARGIN - 3 * PW) / 2;
@@ -86,7 +88,7 @@ export function RetatrutidePropagation({ n = "01", id = "retatrutide-propagation
           which drives adenylyl cyclase and raises cAMP.
         </>
       }
-      scale={{ label: "10 Å", basis: "bar drawn in each panel, 3.2 units/Å projection" }}
+      scale={{ label: "10 Å", basis: `bar drawn in each panel, ${unitsPerAngstrom} units/Å projection` }}
       legend={[
         { label: "Ligand, retatrutide", role: "ligand" },
         { label: "Receptor Cα trace", role: "receptor" },
@@ -103,16 +105,16 @@ export function RetatrutidePropagation({ n = "01", id = "retatrutide-propagation
         <>
           <p>
             Retatrutide bound to three receptors, from cryo-EM alpha-carbon traces in one shared frame.
-            {structures.map((s) => ` ${s.receptor}: PDB ${s.id} at ${s.resolution.toFixed(2)} Å, ${s.peptideResiduesModelled} peptide residues modelled.`).join("")}
+            {structures.map((s) => ` ${s.receptor}: PDB ${s.id} at ${s.resolution.toFixed(2)} Å, receptor chain ${s.receptorChain}, peptide chain ${s.peptideChain}, ${s.peptideResiduesModelled} peptide residues modelled.`).join("")}
           </p>
           <p>
             The peptide enters each receptor from above. Its N-terminus, marked with a dot, sits deepest in the
             receptor core. Only resolved residues are drawn: the first {lo === hi ? hi : `${lo}–${hi}`}. Receptor
-            traces are smoothed over ±2 residues and gaps are not bridged. Each panel carries a 10 Å scale bar at
-            3.2 units per ångström.
+            traces are smoothed over ±{smoothingResidues} residues and gaps are not bridged. Each panel carries a 10 Å scale bar at{" "}
+            {unitsPerAngstrom} units per ångström.
           </p>
           <p>
-            Omitted from the traces: the fatty-acid side chain, the G protein and the stabilizing nanobody.
+            The traces omit unresolved residues, all atoms except alpha carbons, the fatty-acid side chain, the G protein and the stabilizing nanobody.
           </p>
           <p>
             Below the rule the figure is schematic, not from coordinates. Each receptor sits in a membrane band
@@ -187,8 +189,8 @@ export function RetatrutidePropagation({ n = "01", id = "retatrutide-propagation
                 <text x={nTerm[0] + 20} y={nTerm[1] - 20} stroke="none" fontSize="14">N</text>
               </g>
               <g transform={`translate(4 ${PH - 12})`} fill={INK} stroke={INK} fontSize="13">
-                <path d="M0 6H32M0 1v8M32 1v8" fill="none" strokeWidth="1.25" />
-                <text x="37" y="10" stroke="none">10 Å</text>
+                <path d={`M0 6H${barLength}M0 1v8M${barLength} 1v8`} fill="none" strokeWidth="1.25" />
+                <text x={barLength + 5} y="10" stroke="none">10 Å</text>
               </g>
             </g>
           );

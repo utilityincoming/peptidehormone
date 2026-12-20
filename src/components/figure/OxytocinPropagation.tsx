@@ -111,7 +111,7 @@ export function OxytocinPropagation({ n = "02", id = "oxytocin-propagation", ras
       pair={PAIR}
       model
       label="Cryo-EM structure, then schematic relay"
-      reference={<a href="https://www.rcsb.org/structure/7RYC" className="numeral">PDB 7RYC · 2.90 Å</a>}
+      reference={<a href="https://www.rcsb.org/structure/7RYC" className="numeral">PDB {data.pdb} · {data.resolution.toFixed(2)} Å</a>}
       caption={
         <>
           Oxytocin traced in the pocket of its receptor, OXTR, from deposited cryo-EM coordinates. Beyond the
@@ -142,9 +142,9 @@ export function OxytocinPropagation({ n = "02", id = "oxytocin-propagation", ras
           </p>
           <p>
             Peptide (chain {data.peptideChain}) and receptor (chain {data.receptorChain}) alpha-carbon traces are
-            projected from PDB 7RYC, a 2.90 Å cryo-EM structure, at {S} units per ångström. All {data.receptorResidues}{" "}
+            projected from PDB {data.pdb}, a {data.resolution.toFixed(2)} Å cryo-EM structure, at {S} units per ångström. All {data.receptorResidues}{" "}
             modelled receptor residues lie inside the solid ring. Receptor traces are smoothed over ±2 residues; gaps
-            are not bridged. Side chains, ions, the engineered miniG complex and antibody are omitted. The figure shows
+            are not bridged. The traces omit unresolved residues, non-alpha-carbon atoms, side chains, ions, the engineered miniG complex and antibody. The figure shows
             one bound conformation, not a folding trajectory.
           </p>
           <p>
