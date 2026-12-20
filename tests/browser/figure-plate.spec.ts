@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Plated routes so far. Rollout adds routes here until every figure is plated.
-const ROUTES = ["/", "/hormones/retatrutide"];
+const ROUTES = ["/", "/hormones/retatrutide", "/hormones/oxytocin"];
 
 function luminance(rgb: string): number {
   const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((c) => {
@@ -92,4 +92,35 @@ test("the monograph's propagation raster reserves its final size", async ({ page
     expect(await size()).toEqual(before);
     expect(await img.evaluate((el) => (el as HTMLImageElement).currentSrc)).toMatch(/retatrutide-propagation-light-(480|960|1920)\.avif$/);
   } finally { release(); }
+});
+
+test("the oxytocin plate puts coordinates inside the ring and the Gq relay beyond it", async ({ page }) => {
+  await page.goto("/");
+  const plate = page.locator("#oxytocin-propagation");
+  await expect(plate).toBeVisible();
+  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 02");
+  await expect(plate.getByRole("list", { name: "Oxytocin amino acid sequence" }).locator("li")).toHaveCount(9);
+  const svg = plate.locator("svg[role=img]");
+  for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG → PKC", "deposited coordinates", "is schematic", "10 Å"]) await expect(svg).toContainText(step);
+  await expect(plate.locator(".figure-text-body")).toContainText("Gq is a major OXTR signaling route, not its only coupling partner.");
+  await expect(plate.getByRole("link", { name: /PDB 7RYC/ }).first()).toBeVisible();
+  // Every receptor and ligand vertex lies inside the solid boundary ring.
+  const inside = await svg.evaluate((el) => {
+    const ring = el.querySelector("circle[data-boundary]")!;
+    const [cx, cy, r] = ["cx", "cy", "r"].map((a) => Number(ring.getAttribute(a)));
+    const coords = [...el.querySelectorAll("path[data-coords]")]
+      .flatMap((p) => [...(p.getAttribute("d") ?? "").matchAll(/[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]));
+    return { n: coords.length, worst: Math.max(...coords.map(([x, y]) => Math.hypot(x - cx, y - cy))) - r };
+  });
+  expect(inside.n).toBeGreaterThan(500);
+  expect(inside.worst).toBeLessThan(0);
+});
+
+test("the oxytocin plate keeps its inks without CSS", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.querySelectorAll('link[rel="stylesheet"], style').forEach((el) => el.remove()));
+  const strokes = await page.locator("#oxytocin-propagation svg[role=img] path").evaluateAll((paths) =>
+    [...new Set(paths.map((p) => getComputedStyle(p).stroke))]);
+  expect(strokes).not.toContain("none");
+  expect(strokes).toEqual(expect.arrayContaining(["rgb(183, 120, 5)", "rgb(41, 47, 105)"]));
 });

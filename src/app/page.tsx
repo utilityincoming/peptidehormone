@@ -18,7 +18,7 @@ import { HomeReadingPlate } from "@/components/HomeReadingPlate";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
-import { SequenceSignalHero } from "@/components/SequenceSignalHero";
+import { OxytocinPropagation } from "@/components/figure/OxytocinPropagation";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
 import { regulatoryFor, regulatoryMeta, LAST_BROAD_REVIEW, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
@@ -258,7 +258,7 @@ export default function Home() {
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
                 <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
               </figure>
-              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><SequenceSignalHero compactPayload /></div>
+              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="02" /></div>
               <Link href="/hormones/oxytocin" className={styles.specimenLink}>
                 Explore oxytocin <span aria-hidden>→</span>
               </Link>

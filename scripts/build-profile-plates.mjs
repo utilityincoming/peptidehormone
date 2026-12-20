@@ -11,7 +11,7 @@ import sharp from "sharp";
 const output = "public/artwork/structures";
 const PLATES = [
   { stem: "retatrutide-propagation", selector: 'svg[aria-labelledby="retatrutide-propagation-title"]', widths: [480, 960, 1920] },
-  { stem: "7RYC", selector: 'svg[aria-labelledby="oxytocin-plate-title"]', widths: [480, 960, 1440] },
+  { stem: "oxytocin-propagation", selector: 'svg[aria-labelledby="oxytocin-propagation-title"]', widths: [480, 960, 1920] },
 ];
 
 await mkdir(output, { recursive: true });

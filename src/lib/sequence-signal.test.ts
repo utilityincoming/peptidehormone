@@ -12,14 +12,17 @@ test("oxytocin plate declares chemical identity, coordinate provenance and conce
   assert.deepEqual(data.disulfide, [1, 6]);
   assert.equal(data.receptorResidues, 285);
   assert.match(data.sourceSha256, /^[a-f0-9]{64}$/);
-  const component = read("src/components/SequenceSignalHero.tsx");
-  for (const term of ["Cys1–Cys6", "Gly9", "precursor", "schematic", "not a folding trajectory", "miniG", "aria-describedby", "<details", "<summary"]) assert.ok(component.includes(term), term);
+  const component = read("src/components/figure/OxytocinPropagation.tsx");
+  for (const term of ["Cys1–Cys6", "Gly9", "precursor", "schematic", "not a folding trajectory", "miniG", "aria-describedby", "FigurePlate", "textVersion"]) assert.ok(component.includes(term), term);
+  // The coupling caveat travels verbatim from the earlier plate.
+  assert.ok(component.includes("Gq is a major OXTR signaling route, not its only coupling partner."));
+  assert.ok(component.includes("Binding transitions, membrane and downstream signal relay are schematic, not deposited coordinates or"));
   assert.doesNotMatch(component, /use client|useEffect|setInterval/);
 });
 test("homepage leads with the propagation plate and retains the sourced structure figures", () => {
   const home = read("src/app/page.tsx");
   const hero = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── At a glance'));
-  assert.match(hero, /SequenceSignalHero/);
+  assert.match(hero, /<OxytocinPropagation n="02" \/>/);
   assert.match(home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families')), /<HeroTimeline series=\{series\}/);
   assert.ok(existsSync("src/components/figure/RetatrutidePropagation.tsx"));
   const top = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families'));

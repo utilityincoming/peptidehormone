@@ -32,7 +32,7 @@ import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
 import LiveEvidenceBlock from "@/components/LiveEvidence";
 import { QuarterlyTrial } from "@/components/QuarterlyTrials";
 import { SignalPlate } from "@/components/SignalPlate";
-import { SequenceSignalHero } from "@/components/SequenceSignalHero";
+import { OxytocinPropagation } from "@/components/figure/OxytocinPropagation";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
 import { SupplierBlock } from "@/components/SupplierBlock";
 import { supplierNote } from "@/lib/supplier-notes";
@@ -47,7 +47,7 @@ const essayLinkLabels: Readonly<Record<string, string>> = {
   "the-clock-you-cant-audit": "Epitalon and the evidence for longevity",
 };
 
-const PLATED_MONOGRAPHS = new Set(["retatrutide"]);
+const PLATED_MONOGRAPHS = new Set(["retatrutide", "oxytocin"]);
 
 export function generateStaticParams() {
   return HORMONES.map((h) => ({ slug: h.slug }));
@@ -236,7 +236,7 @@ export default async function HormonePage({
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} plate={plated ? { n: "01" } : undefined} />
-              {h.slug === "oxytocin" && <SequenceSignalHero compactPayload />}
+              {h.slug === "oxytocin" && <div className="mt-8"><OxytocinPropagation n="02" raster /></div>}
               {figure && plated && figure.plate ? (
                 <div className="mt-8">
                   <FigurePlate n="02" id="pathway-schematic" label={h.name} reference="Pathway schematic" pair={figure.plate.pair}
