@@ -12,13 +12,16 @@
 .heroPlate figcaption { position: absolute; inset: auto 0 0; padding: .7rem 1rem; background: var(--bone); color: var(--ink); font: 12px/1.4 var(--font-geist-mono), monospace; border-top: 1px solid var(--brass); }
 .heroGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; padding-block: 1.75rem; }
 .heroCopy { display: contents; }
-.heroCopy h1, .heroLookup, .heroFigure { grid-column: 1 / -1; }
+.heroCopy h1, .heroCopy p, .heroLookup, .heroFigure { grid-column: 1 / -1; }
 .heroFigure { min-width: 0; }
 .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
   /* On a phone the lookup comes before the figure, so it is in the first screen. */
   .heroLookup { order: 1; }
+  /* A phone keeps the headline clearly above the italic tagline. */
+  .heroCopy h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .heroCopy p { font-size: 1.0625rem; line-height: 1.6; }
   .heroFigure { order: 2; }
   .heroPlate figcaption { position: static; background: var(--bone); padding: .35rem .45rem; font-size: 10px; }
 }
@@ -27,8 +30,11 @@
   .heroCopy { display: block; }
   .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
   .heroCopy p { margin-top: 1.25rem; }
-  .heroGrid { align-items: start; grid-template-rows: auto 1fr; }
-  .heroCopy { padding-top: 2rem; }
+  /* The figure is taller than the copy: centre the copy and lookup against it
+     instead of leaving an empty column under the chips. */
+  .heroGrid { grid-template-rows: 1fr 1fr; }
+  .heroCopy { align-self: end; }
+  .heroLookup { align-self: start; }
   .heroFigure { grid-column: 2; grid-row: 1 / span 2; }
   .heroLookup { grid-column: 1; }
 }
