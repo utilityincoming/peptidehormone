@@ -1,78 +1,82 @@
 import type { ReactNode } from "react";
 
-/* Heraldic-brutalist family marks. One symmetry per family, drawn in a 96px
-   tile so 16/24/48/96 stay centered. Single ink via currentColor. The brass
-   edge is a border on the tile, not a second ink in the mark. */
+/* Heraldic-brutalist family marks on one 96-unit tile. Every mark is drawn in
+   one ink (currentColor) at one stroke weight, W, so 16/24/48/96 share a
+   texture. Each family owns one symmetry, and no two families share one:
+   the repeated part is drawn once and copied by rotation or reflection, so
+   the symmetry is exact, not eyeballed. Ink is balanced on the tile's center
+   (centroid within 2 units) and kept to a narrow coverage band so no mark
+   reads heavier than another; tests/browser/family-emblems.spec.ts measures
+   both. The brass edge is a border on the tile, not a second ink. */
+
+const W = 10;
+const C = 48;
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: W, strokeLinejoin: "miter" as const, strokeLinecap: "butt" as const };
+const turns = (n: number, part: ReactNode) =>
+  Array.from({ length: n }, (_, i) => <g key={i} transform={`rotate(${(360 / n) * i} ${C} ${C})`}>{part}</g>);
+const polar = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)].map((v) => +v.toFixed(2));
+};
+const hexagon = Array.from({ length: 6 }, (_, i) => polar(27, i * 60).join(" ")).join(" L");
 
 const MARKS: Record<string, ReactNode> = {
-  "incretins-metabolic": (
-    <g fill="currentColor">
-      <path d="M48 14 74 38H58L48 28 38 38H22Z" />
-      <path d="M48 82 74 58H58L48 68 38 58H22Z" />
-    </g>
-  ),
-  "growth-repair": (
-    <g fill="currentColor">
-      <path d="M16 76H80V84H16Z" />
-      <path d="M22 64H30V76H22Z M34 52H42V76H34Z M46 40H54V76H46Z M58 28H66V76H58Z M70 16H78V76H70Z" />
-    </g>
-  ),
+  /* D2: one response curve, mirrored across both axes. */
+  "incretins-metabolic": <path {...stroke} d="M22 42 48 20 74 42 M22 54 48 76 74 54" />,
+  /* Translation: one pulse, repeated three times along a baseline. */
+  "growth-repair": <path {...stroke} d="M10 58H86M20 58V24M48 58V24M76 58V24" />,
+  /* D5: five receptor spokes (MC1R–MC5R) from one hub. */
   melanocortins: (
-    <g fill="currentColor">
-      <path d="M48 40H56V56H48Z" />
-      <path d="M48 14 56 32H40Z M70 26 58 40V32Z M78 52 60 56V46Z M62 78 52 60H60Z M26 70 40 58H48Z M18 44 36 48V56Z" />
+    <g>
+      <circle cx={C} cy={C} r="10" fill="currentColor" />
+      {turns(5, <path {...stroke} d={`M${C} ${C - 17}V${C - 38}`} />)}
     </g>
   ),
+  /* D1, vertical axis: two branches from one soma. */
   neuropeptides: (
-    <g fill="currentColor">
-      <path d="M40 68H56V82H40Z" />
-      <path d="M48 68 22 28H36L48 48 60 28H74Z" />
+    <g>
+      <path {...stroke} d="M24 24 48 50 72 24 M48 50V84" />
+      <circle cx={C} cy="50" r="11" fill="currentColor" />
     </g>
   ),
-  "gut-appetite": (
-    <path
-      fill="currentColor"
-      fillRule="evenodd"
-      d="M16 16H80V80H16Z M28 28H68V68H28Z M40 40H56V56H40Z"
-    />
-  ),
-  "reproductive-gonadal": (
-    <g fill="currentColor">
-      <path d="M14 42H32L48 26 64 42H82L48 12Z" />
-      <path d="M14 54H32L48 70 64 54H82L48 84Z" />
-    </g>
-  ),
+  /* D4: four signals into one square chamber. */
+  "gut-appetite": <path {...stroke} d="M48 14V34M48 62V82M14 48H34M62 48H82M36 36H60V60H36Z" />,
+  /* C2: a pulse up, answered by its point reflection. */
+  "reproductive-gonadal": <path {...stroke} d="M14 60H34V34H48V62H62V36H82" />,
+  /* C3: three droplets, each trailing an arc, turning one way. */
   adipokines: (
-    <g fill="currentColor">
-      <path d="M18 64A30 30 0 0 1 78 64H64A16 16 0 0 0 32 64Z" />
-      <path d="M44 62 62 28H52L46 48H40Z" />
+    <g>
+      {turns(3, (
+        <>
+          <path {...stroke} d={`M${polar(26, -50).join(" ")}A26 26 0 0 1 ${polar(26, 40).join(" ")}`} />
+          <circle cx={polar(26, -50)[0]} cy={polar(26, -50)[1]} r="9" fill="currentColor" />
+        </>
+      ))}
     </g>
   ),
+  /* D6: the hexagonal mineral lattice cell, with its center. */
   "calcium-bone": (
-    <g fill="currentColor">
-      <path d="M14 38H82V48H14Z M44 48H52V68H44Z M28 68H68V78H28Z" />
-      <path d="M18 26H32V38H18Z M64 26H78V38H64Z" />
+    <g>
+      <path {...stroke} d={`M${hexagon}Z`} />
+      <circle cx={C} cy={C} r="7" fill="currentColor" />
     </g>
   ),
-  cardiovascular: (
-    <path fill="currentColor" d="M10 52H32L44 52 48 22 54 66 62 52H86V62H66L54 78 48 36 40 62H10Z" />
-  ),
+  /* Glide reflection: each beat is the last one flipped and moved on. */
+  cardiovascular: <path {...stroke} d="M8 48 20 30 36 66 48 48 60 30 76 66 88 48" />,
+  /* D1, horizontal axis: a source, its signal line, and the bar that stops it (the inhibition mark). */
   "muscle-tgfb": (
-    <g fill="currentColor">
-      <path d="M18 18H78V30H18Z" />
-      <path d="M48 80 72 42H58V30H38V42H24Z" />
+    <g>
+      <circle cx="18" cy={C} r="11" fill="currentColor" />
+      <path {...stroke} d="M18 48H60M71 22V74" />
     </g>
   ),
-  repair: (
-    <g fill="currentColor">
-      <path d="M10 42H34V54H10Z M62 42H86V54H62Z" />
-      <path d="M48 26 70 48 48 70 26 48Z" />
-    </g>
-  ),
+  /* C4: four unequal brackets closing in, one turn at a time. */
+  repair: <g>{turns(4, <path {...stroke} d="M20 46V20H36" />)}</g>,
+  /* Continuous rotation: a double membrane, ring around a core. */
   mitochondrial: (
-    <g fill="currentColor">
-      <path fillRule="evenodd" d="M20 30H76A14 14 0 0 1 76 66H20A14 14 0 0 1 20 30Z M32 38H64A6 6 0 0 1 64 58H32A6 6 0 0 1 32 38Z" />
-      <path d="M36 48 44 40V46H52L60 40V46H66L56 56H48L40 56V50H36Z" />
+    <g>
+      <circle {...stroke} cx={C} cy={C} r="27" />
+      <circle cx={C} cy={C} r="8" fill="currentColor" />
     </g>
   ),
 };
@@ -83,17 +87,17 @@ const FALLBACK: ReactNode = (
 
 export const FAMILY_SYMMETRY: Record<string, string> = {
   "incretins-metabolic": "Twofold mirror of one response curve.",
-  "growth-repair": "Repeated pulses rising from one baseline.",
+  "growth-repair": "One pulse repeated along a baseline.",
   "melanocortins": "Fivefold spokes from one receptor hub.",
   neuropeptides: "Bilateral branches from one soma.",
-  "gut-appetite": "Concentric rings from one source.",
-  "reproductive-gonadal": "A pulse mirrored across its midline.",
-  adipokines: "One gauge arc and its needle.",
-  "calcium-bone": "A balance beam with equal arms.",
-  cardiovascular: "One spike on a flat baseline.",
-  "muscle-tgfb": "A rise stopped by a horizontal cap.",
-  repair: "Mirror symmetry across a joined break.",
-  mitochondrial: "Twofold ellipse with a folded interior.",
+  "gut-appetite": "Fourfold signals into one chamber.",
+  "reproductive-gonadal": "A pulse answered by its point reflection.",
+  adipokines: "Threefold droplets turning one way.",
+  "calcium-bone": "Sixfold lattice cell around its center.",
+  cardiovascular: "Each beat glides into the next.",
+  "muscle-tgfb": "A signal stopped by a bar, mirrored top to bottom.",
+  repair: "Fourfold brackets closing in.",
+  mitochondrial: "A ring around a core, the same from every angle.",
 };
 
 const SIZES = [16, 24, 48, 96] as const;
@@ -117,6 +121,7 @@ export function FamilyEmblem({
       height={size}
       viewBox="0 0 96 96"
       className="family-emblem"
+      data-family={slug}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
