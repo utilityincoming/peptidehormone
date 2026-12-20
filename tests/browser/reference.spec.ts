@@ -111,7 +111,7 @@ test("sequence figures cite the records for the displayed molecular form", async
 test("inspect a residue, compare the nine-residue hormones, and share a time scale", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await page.goto("/hormones/oxytocin");
-  const plate = page.locator(".signal-plate");
+  const plate = page.locator(":is(.signal-plate, #sequence-to-signal)");
   await plate.getByText("Inspect sequence and chemical features").press("Enter");
   await plate.getByRole("button", { name: /C1 ·/ }).press("Enter");
   await expect(plate.locator("[aria-live]")).toContainText("ring disulfide");

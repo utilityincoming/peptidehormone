@@ -14,13 +14,13 @@ test("the residue viewer loads on inspection and identifiers use a native disclo
   await expect(record).toBeVisible();
 });
 
-test("oxytocin keeps the same frame before and after the PDB image decodes", async ({page}) => {
+test("oxytocin keeps the same frame before and after the propagation raster decodes", async ({page}) => {
   let release!: () => void;
   const hold = new Promise<void>(resolve => { release = resolve; });
-  await page.route("**/artwork/structures/7RYC-*", async route => { await hold; await route.continue(); });
+  await page.route("**/artwork/structures/oxytocin-propagation-*", async route => { await hold; await route.continue(); });
   try {
     await page.goto("/hormones/oxytocin", {waitUntil:"domcontentloaded"});
-    const image = page.getByRole("img", {name:/receptor-bound oxytocin fold/i});
+    const image = page.locator("#oxytocin-propagation picture img");
     await image.scrollIntoViewIfNeeded();
     await page.evaluate(() => document.fonts.ready);
     const size = () => image.evaluate(el => [el.clientWidth, el.clientHeight]);
@@ -29,5 +29,6 @@ test("oxytocin keeps the same frame before and after the PDB image decodes", asy
     release();
     await image.evaluate(img => (img as HTMLImageElement).decode());
     expect(await size()).toEqual(pending);
+    expect(await image.evaluate(el => (el as HTMLImageElement).currentSrc)).toMatch(/oxytocin-propagation-light-(480|960|1920)\.avif$/);
   } finally { release(); }
 });

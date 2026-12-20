@@ -47,7 +47,7 @@ test("hidden catalog receptors stay in the metadata rank", async ({ page }) => {
 
 test("the monograph keeps the sequence rail off the catalog card", async ({ page }) => {
   await page.goto("/hormones/oxytocin");
-  await expect(page.locator(".signal-plate .sequence-anchor, .signal-plate .sequence-rail").first()).toBeVisible();
+  await expect(page.locator(":is(.signal-plate, #sequence-to-signal) :is(.sequence-anchor, .sequence-rail)").first()).toBeVisible();
 });
 
 test("the catalog index shows twelve hairline rows with a sticky header", async ({ page }) => {

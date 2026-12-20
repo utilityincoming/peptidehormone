@@ -1199,6 +1199,12 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate .signal-stages > div:last-child { border-color: var(--ink); }
 .figure-plate-inset > .compact-pathway + .wide-pathway, .figure-plate-inset > .wide-pathway { min-width: 0; }
 .propagation-panels a span { white-space: nowrap; }
+/* Sequence index above a structure plate: a chemical index, not a geometry. */
+.plate-sequence { margin: 0 0 .5rem; }
+.plate-sequence ol { display: grid; grid-template-columns: repeat(9, minmax(0, 2rem)); gap: .25rem; margin: .25rem 0; padding: 0; list-style: none; }
+.plate-sequence li { display: grid; place-items: center; min-height: 1.6rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--plate-inset); color: var(--ink); font: 500 .8125rem var(--font-geist-mono), ui-monospace, monospace; }
+.plate-sequence li[data-cys] { border: 2px solid var(--plate-ligand); }
+.plate-sequence p { font-size: .75rem; color: var(--ink); }
 .figure-plate .scale-bar { white-space: nowrap; flex-wrap: wrap; }
 .figure-plate .scale-basis { white-space: normal; }
 @media (max-width: 40rem) {
