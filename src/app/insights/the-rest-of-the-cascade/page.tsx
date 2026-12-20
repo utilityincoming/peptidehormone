@@ -336,7 +336,7 @@ export default function Article() {
 }
 
 /* ── The Leydig-cell steroid cascade. Under an LH or hCG signal the whole
-      chain runs (rose); exogenous testosterone supplies only the end product
+      chain runs (dash-dot outline); exogenous testosterone supplies only the end product
       and, peripherally, some estradiol (the ink bracket). Several upstream
       steroids feed brain-active neurosteroids (✦). ── */
 function CascadeFigure() {
@@ -354,7 +354,7 @@ function CascadeFigure() {
   const H = 40;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Under an LH or hCG signal, the Leydig cell runs the whole chain (rose). Exogenous
+    <EssayPlate n="01" family={insight.family} caption={<>Under an LH or hCG signal, the Leydig cell runs the whole chain (dash-dot boxes and bracket). Exogenous
         testosterone supplies only the end product and, out in the periphery, some
         estradiol (ink bracket) &ndash; leaving the upstream steroids, and the testis&rsquo;s
         own estradiol, unmade. Illustrative pathway, not to scale.</>}>
@@ -362,7 +362,7 @@ function CascadeFigure() {
         viewBox="0 0 640 508"
         className="mx-auto w-full max-w-xl"
         role="img"
-        aria-label="A diagram of the steroid cascade inside a Leydig cell, drawn as a vertical chain of seven boxes. From the top: cholesterol (the raw material), then pregnenolone, progesterone, 17-hydroxyprogesterone, androstenedione, testosterone, and finally estradiol. The step from cholesterol to pregnenolone is labelled as the StAR, LH-controlled step. The step from testosterone to estradiol is labelled aromatase. A rose bracket down the left spans pregnenolone through estradiol, marked as the full cascade that runs when the cell is driven by LH or by hCG. An ink bracket on the right spans only testosterone and estradiol, marked as what testosterone replacement supplies. Pregnenolone, progesterone, and estradiol are flagged as precursors to brain-active neurosteroids; progesterone is annotated as feeding allopregnanolone, a GABA-A modulator."
+        aria-label="A diagram of the steroid cascade inside a Leydig cell, drawn as a vertical chain of seven boxes. From the top: cholesterol (the raw material), then pregnenolone, progesterone, 17-hydroxyprogesterone, androstenedione, testosterone, and finally estradiol. The step from cholesterol to pregnenolone is labelled as the StAR, LH-controlled step. The step from testosterone to estradiol is labelled aromatase. A dash-dot bracket down the left spans pregnenolone through estradiol, marked as the full cascade that runs when the cell is driven by LH or by hCG. An ink bracket on the right spans only testosterone and estradiol, marked as what testosterone replacement supplies. Pregnenolone, progesterone, and estradiol are flagged as precursors to brain-active neurosteroids; progesterone is annotated as feeding allopregnanolone, a GABA-A modulator."
       >
         <defs>
           <marker id="casc-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">

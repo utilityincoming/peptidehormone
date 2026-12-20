@@ -1103,7 +1103,8 @@ circle.ligand-stroke { fill: var(--figure-ligand); stroke: none; }
   mask-image: radial-gradient(ellipse at center, transparent 58%, #000 92%);
 }
 
-/* Extra series stay on the oxblood plate. Dash and dot keep them apart from a solid analog stroke. */
+/* Outside plates, extra series stay on the oxblood plate. Dash and dot keep them apart from a solid analog stroke.
+   Inside plates the family ink takes over: see the figure plate block. */
 svg [stroke="var(--accent-purple)"] { stroke-dasharray: 6 3.5; }
 svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 
@@ -1143,6 +1144,37 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   --plate-ligand: var(--ink-ligand);
   --plate-inset: var(--plate-inset-surface);
 }
+
+/* Inside a plate the receptor ink is the family's, not the site's teal and
+   oxblood (#386). Every series token resolves to that one ink, re-declared here
+   because :root computes var() references once and children inherit the hex.
+   Series then separate by stroke pattern, which survives grayscale: first
+   solid, second dashed, third dotted, fourth dash-dot. Screens of the receptor
+   ink were rejected: at 60–70% they fall to the ligand amber's lightness. */
+.figure-plate {
+  --accent: var(--plate-receptor);
+  --accent-teal: var(--plate-receptor);
+  --oxblood: var(--plate-receptor);
+  --accent-blue: var(--plate-receptor);
+  --accent-purple: var(--plate-receptor);
+  --accent-rose: var(--plate-receptor);
+  --brand-signal: var(--plate-receptor);
+  --color-accent: var(--plate-receptor);
+  --color-accent-teal: var(--plate-receptor);
+  --color-accent-blue: var(--plate-receptor);
+  --color-accent-purple: var(--plate-receptor);
+  --color-accent-rose: var(--plate-receptor);
+  --figure-native: var(--plate-receptor);
+  --figure-analog: var(--plate-receptor);
+  --figure-signal: var(--plate-receptor);
+  --figure-agonist: var(--plate-receptor);
+  --figure-antagonist: var(--plate-receptor);
+}
+.figure-plate svg :not(text)[stroke="var(--accent-blue)"],
+.figure-plate svg :not(text)[stroke="var(--oxblood)"] { stroke-dasharray: 6 3.5; }
+.figure-plate svg :not(text)[stroke="var(--accent-purple)"] { stroke-dasharray: 1.4 2.2; }
+.figure-plate svg :not(text)[stroke="var(--accent-rose)"] { stroke-dasharray: 6 2.2 1.4 2.2; }
+.figure-plate .action-label[data-action="antagonist"], .figure-plate .action-label[data-action="clearance"] { text-decoration: underline dashed; }
 .figure-plate-frame {
   border: var(--hairline) solid var(--card-rule);
   border-radius: var(--card-radius);

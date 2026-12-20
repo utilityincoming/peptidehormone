@@ -347,19 +347,19 @@ export default function HalfLifeCalculator({
           </label>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-secondary">
             <li className="flex items-center gap-2">
-              <span aria-hidden className="w-5 border-t-2 border-accent" /> Repeated doses
+              <Swatch /> Repeated doses
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden className="w-5 border-t-2 border-dashed border-accent-teal" /> Single dose
+              <Swatch dash="5 4" thin /> Single dose
             </li>
             {chart.comparePath && (
               <li className="flex items-center gap-2">
-                <span aria-hidden className="w-5 border-t-2 border-accent-blue" /> Repeated doses, second half-life
+                <Swatch dash="6 2.2 1.4 2.2" /> Repeated doses, second half-life
               </li>
             )}
             {chart.steadyPeak !== null && (
               <li className="flex items-center gap-2">
-                <span aria-hidden className="w-5 border-t-2 border-dotted border-accent/55" /> Steady-state peak
+                <Swatch dash="2 4" thin /> Steady-state peak
               </li>
             )}
           </ul>
@@ -394,7 +394,7 @@ export default function HalfLifeCalculator({
                 <path d={chart.multiPath} fill="none" stroke="var(--accent)" strokeWidth="var(--plot-stroke)"
                   strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 {chart.comparePath && (
-                  <path d={chart.comparePath} fill="none" stroke="var(--accent-blue)" strokeWidth="var(--plot-stroke)"
+                  <path d={chart.comparePath} fill="none" stroke="var(--accent-rose)" strokeWidth="var(--plot-stroke)"
                     strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 )}
               </svg>
@@ -422,6 +422,12 @@ export default function HalfLifeCalculator({
       )}
     </div>
   );
+}
+
+/** Legend key drawn with the plot's own stroke pattern: inside a plate every
+ *  series shares the family receptor ink, so the pattern is the key. */
+function Swatch({ dash, thin }: { dash?: string; thin?: boolean }) {
+  return <svg aria-hidden width="22" height="6" className="shrink-0"><line x1="1" x2="21" y1="3" y2="3" stroke="var(--accent)" strokeWidth={thin ? 1.5 : 2.5} strokeDasharray={dash} /></svg>;
 }
 
 function NumberField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {

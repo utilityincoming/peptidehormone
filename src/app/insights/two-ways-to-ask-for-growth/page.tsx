@@ -271,7 +271,7 @@ function TwoButtons() {
           Two accelerators, one brake, one pulse
         </text>
         <text x={W / 2} y={42} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10.5">
-          blue = stimulate (+) · grey = inhibit (−)
+          dashed = stimulate (+) · solid grey = inhibit (−)
         </text>
 
         {/* input arrows into the pituitary */}

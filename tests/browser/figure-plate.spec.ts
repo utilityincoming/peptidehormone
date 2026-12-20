@@ -34,6 +34,21 @@ async function plateInks(page: Page, selector: string) {
   });
 }
 
+// The site's own teal and oxblood. Inside a plate the receptor ink is the
+// family's, so neither may be painted there.
+const SITE_INKS = ["rgb(15, 94, 99)", "rgb(122, 43, 43)"];
+async function siteInksIn(plate: import("@playwright/test").Locator) {
+  return plate.evaluate((root, banned) => {
+    const hits: string[] = [];
+    for (const el of [root, ...root.querySelectorAll("*")]) {
+      const s = getComputedStyle(el);
+      for (const v of [s.color, s.fill, s.stroke, s.borderTopColor, s.borderLeftColor, s.backgroundColor])
+        if (banned.some((b) => v.startsWith(b))) hits.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} ${v}`);
+    }
+    return [...new Set(hits)].slice(0, 5);
+  }, SITE_INKS);
+}
+
 for (const route of ROUTES) {
   test(`${route}: every plate carries a mark, caption, source and text version`, async ({ page }) => {
     await page.goto(route);
@@ -54,6 +69,7 @@ for (const route of ROUTES) {
       expect(ratio(inks.ligand, inks.inset), `${id} ligand/inset`).toBeGreaterThanOrEqual(3);
       expect(ratio(inks.receptor, inks.inset), `${id} receptor/inset`).toBeGreaterThanOrEqual(3);
       expect(ratio(inks.ligand, inks.receptor), `${id} ligand/receptor`).toBeGreaterThanOrEqual(3);
+      expect(await siteInksIn(plate), `${id} prints the site's teal or oxblood`).toEqual([]);
     }
   });
 }
@@ -153,6 +169,7 @@ test("every plated essay numbers its figures in reading order, each with caption
       await expect(plate.locator(".figure-credit")).toContainText("Source");
       expect(((await plate.locator(".figure-text-body").textContent()) ?? "").length, slug).toBeGreaterThan(40);
       await expect(plate.locator(".instrument-header")).toHaveCount(1);
+      expect(await siteInksIn(plate), `${slug} prints the site's teal or oxblood`).toEqual([]);
     }
   }
 });
