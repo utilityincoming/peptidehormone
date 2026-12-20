@@ -17,13 +17,16 @@
 .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
+  /* On a phone the lookup comes before the figure, so it is in the first screen. */
+  .heroLookup { order: 1; }
+  .heroFigure { order: 2; }
   .heroPlate figcaption { position: static; background: var(--bone); padding: .35rem .45rem; font-size: 10px; }
 }
 @media (min-width: 768px) {
   .heroGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 3rem; }
   .heroCopy { display: block; }
   .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
-  .heroCopy p { margin-top: 1rem; }
+  .heroCopy p { margin-top: 1.25rem; }
   .heroGrid { align-items: start; grid-template-rows: auto 1fr; }
   .heroCopy { padding-top: 2rem; }
   .heroFigure { grid-column: 2; grid-row: 1 / span 2; }
@@ -53,6 +56,10 @@
 .heroLookup input { color: var(--ink); border-color: var(--brass); }
 .heroLookup button { background: var(--accent); color: var(--bone); }
 .heroLookup button:hover { background: #0C4C50; }
+.heroChips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .85rem; font-size: .875rem; }
+.heroChips span { color: var(--text-secondary); margin-right: .15rem; }
+.heroChips a { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 .75rem; border: 1px solid var(--card-rule); border-radius: .4rem; color: var(--accent); }
+.heroChips a:hover { border-color: var(--accent); background: var(--surface); }
 @media (min-width: 768px) {
   .heroGrid { padding-block: clamp(3rem, 4vw, 4.25rem); }
   .heroCopy h1 { font-size: clamp(3.4rem, 5.2vw, 4.75rem); }

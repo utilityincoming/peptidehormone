@@ -47,6 +47,13 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   },
 ];
 
+// Shortcuts under the hero lookup, straight to the most-read monographs. Names
+// come from the catalog, and a slug that leaves the catalog drops out.
+const HERO_CHIPS = ["semaglutide", "tirzepatide", "oxytocin", "bpc-157"].flatMap((slug) => {
+  const h = getHormone(slug);
+  return h ? [{ slug, name: h.name }] : [];
+});
+
 // At-a-glance coverage — counts driven from the data so they never drift.
 // The page is a server component, so the large HORMONES array stays server-side.
 const STATS: { n: string; label: string }[] = [
@@ -139,7 +146,7 @@ export default function Home() {
             </div>
             <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
-                <label htmlFor="home-molecule-query" className="mb-2 block text-sm font-medium">
+                <label htmlFor="home-molecule-query" className="sr-only">
                   Find a molecule
                 </label>
                 <div className="lookup-bar">
@@ -148,7 +155,7 @@ export default function Home() {
                     name="q"
                     type="search"
                     required
-                    placeholder="e.g. oxytocin"
+                    placeholder="Find a molecule"
                     className="h-12 min-w-0 flex-1 rounded border border-ink/20 bg-panel px-3 text-base placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                   />
                   <button className="h-12 rounded bg-accent px-4 font-medium text-surface hover:bg-accent/90">
@@ -156,6 +163,12 @@ export default function Home() {
                   </button>
                 </div>
               </form>
+              <nav aria-label="Popular molecules" className={styles.heroChips}>
+                <span aria-hidden>Popular</span>
+                {HERO_CHIPS.map((h) => (
+                  <Link key={h.slug} href={`/hormones/${h.slug}`}>{h.name}</Link>
+                ))}
+              </nav>
             </div>
 
           </Container>

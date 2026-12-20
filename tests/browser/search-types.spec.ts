@@ -108,3 +108,11 @@ test("the homepage has one search, and the shortcuts reach it", async ({ page })
   await page.keyboard.press("ControlOrMeta+k");
   await expect(lookup).toBeFocused();
 });
+
+test("homepage chips go straight to molecule profiles", async ({ page }) => {
+  await page.goto("/");
+  const chips = page.getByRole("navigation", { name: "Popular molecules" }).getByRole("link");
+  await expect(chips).toHaveText(["Semaglutide", "Tirzepatide", "Oxytocin", "BPC-157"]);
+  await chips.filter({ hasText: "Oxytocin" }).click();
+  await expect(page).toHaveURL(/\/hormones\/oxytocin$/);
+});
