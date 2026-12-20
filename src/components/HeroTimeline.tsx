@@ -33,6 +33,8 @@ export interface TimelineSeries {
   color: string;
   /** Emphasised series (drawn heavier). */
   lead?: boolean;
+  /** SVG dash pattern, for a series that shares its ink with another. */
+  dash?: string;
   /** Evidence-tier chip: label + classes. Absent for native hormones. */
   tier?: { label: string; classes: string };
   /** Regulatory chip: label + classes. */
@@ -100,7 +102,6 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
     <div data-timeline-empty={series.length === 0 || undefined}>
       {series.length === 0 && <p>No half-life records are available. Open a molecule profile to check its evidence.</p>}
       {/* scrubber */}
-      <p className="mb-2 text-sm text-secondary">Drag to compare · or focus the slider and use arrow keys.</p>
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
         <label htmlFor={sliderId} className="shrink-0 text-sm font-medium text-ink/90 sm:w-56">
           {dayLabel(day)}
@@ -185,6 +186,7 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
                   fill="none"
                   stroke={s.color}
                   strokeWidth={s.lead ? "var(--stroke-emphasis)" : "var(--plot-stroke)"}
+                  strokeDasharray={s.dash}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
@@ -242,11 +244,17 @@ export default function HeroTimeline({ series }: { series: TimelineSeries[] }) {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="flex items-center gap-2 font-display text-base font-semibold">
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: s.color }}
-                    aria-hidden
-                  />
+                  {/* A line sample, not a dot, so a dashed curve is told apart
+                      from a solid one in the same ink. */}
+                  <svg viewBox="0 0 20 4" className="h-1 w-5 shrink-0 overflow-visible" aria-hidden>
+                    <line
+                      x1="1" x2="19" y1="2" y2="2"
+                      stroke={s.color}
+                      strokeWidth={s.lead ? 3 : 2}
+                      strokeDasharray={s.dash ? "4 3" : undefined}
+                      strokeLinecap="round"
+                    />
+                  </svg>
                   {s.name}
                 </span>
                 <span
