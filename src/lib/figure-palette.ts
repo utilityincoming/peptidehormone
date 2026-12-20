@@ -6,8 +6,10 @@
 // which writes `var(--token, #hex)`, so a figure still prints its two inks
 // when stylesheets are off.
 //
-// Dark values are solved and tested here, but no stylesheet applies them:
-// the site has run light-only since the bone-stock reprint.
+// globals.css applies the dark values under prefers-color-scheme: dark. In a
+// dark plate, text set in the receptor hue uses a tint (the receptor ink mixed
+// 35% toward the page ink), because no single dark receptor ink can clear both
+// 4.5:1 for text and 3:1 from the amber ligand. Strokes keep the ink itself.
 
 export type Theme = "light" | "dark";
 type Pair = Record<Theme, string>;

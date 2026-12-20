@@ -82,11 +82,13 @@ const [c1, c6] = data.disulfide.map((n) => pep[n - 1]);
 
 /** Raster plates are cut from this same SVG by scripts/build-profile-plates.mjs. */
 function OxytocinRaster({ alt }: { alt: string }) {
-  const set = (format: string) =>
-    OXYTOCIN_RASTER_WIDTHS.map((w) => `/artwork/structures/oxytocin-propagation-light-${w}.${format} ${w}w`).join(", ");
+  const set = (format: string, theme = "light") =>
+    OXYTOCIN_RASTER_WIDTHS.map((w) => `/artwork/structures/oxytocin-propagation-${theme}-${w}.${format} ${w}w`).join(", ");
   const sizes = "(min-width: 1024px) 640px, 92vw";
   return (
     <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/avif" srcSet={set("avif", "dark")} sizes={sizes} />
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet={set("webp", "dark")} sizes={sizes} />
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <img src="/artwork/structures/oxytocin-propagation-light-960.webp" srcSet={set("webp")} sizes={sizes} alt={alt}
         width={OXYTOCIN_VIEWBOX.width} height={OXYTOCIN_VIEWBOX.height} loading="lazy" decoding="async"

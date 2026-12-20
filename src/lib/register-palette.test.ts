@@ -57,13 +57,13 @@ test("printed tier ink stays darker than concrete and ordered the same way", () 
   for (let i = 1; i < levels.length; i++) assert.ok(levels[i] > levels[i - 1]);
 });
 
-test("inside a plate every series token resolves to the family receptor ink", () => {
+test("inside a plate every series token resolves to the family receptor ink or its text tint", () => {
   const series = [...css.matchAll(/^\s*(--(?:color-)?(?:accent(?:-(?:teal|blue|purple|rose))?|oxblood|brand-signal|figure-(?:native|analog|signal|agonist|antagonist))):/gm)]
     .map((m) => m[1]);
   const plate = [...css.matchAll(/\.figure-plate \{([^}]*)\}/g)].map((m) => m[1]).join("\n");
   assert.ok(new Set(series).size >= 15, "series tokens found");
   for (const name of new Set(series)) {
-    assert.match(plate, new RegExp(`${name}:\\s*var\\(--plate-receptor\\)`), name);
+    assert.match(plate, new RegExp(`${name}:\\s*var\\(--plate-receptor(?:-text)?\\)`), name);
   }
   for (const [token, pattern] of [["accent-blue", "6 3.5"], ["accent-purple", "1.4 2.2"], ["accent-rose", "6 2.2 1.4 2.2"]]) {
     assert.ok(css.includes(`.figure-plate svg :not(text)[stroke="var(--${token})"]`) && css.includes(pattern), token);

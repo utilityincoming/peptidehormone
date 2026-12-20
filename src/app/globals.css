@@ -957,16 +957,61 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .figure-swatch { width: 16px; height: 8px; border-radius: 1px; }
 .figure-text summary { min-height: 24px; cursor: pointer; font-size: 12px; color: var(--text-secondary); }
 .scale-bar { font-size: 11px; }
+/* ── Dark theme ───────────────────────────────────────────────────────────────
+   The same print, on a dark ground. Every value here is the dark half of a pair
+   solved in src/lib/figure-palette.ts or checked by register-palette.test.ts:
+   text clears 4.5:1 on every ground, figure inks clear 3:1 against the plate
+   inset and each other, and the evidence ramp reverses so lightness still
+   orders the tiers. Components read tokens, so nothing below names a component
+   except where light-only effects (paper highlights) have to be switched off. */
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
+    --bone: #1A1714;
+    --concrete: #2A2622;
+    --oxblood: #E29A90;
+    --eucalyptus: #93BBA2;
+    --text-secondary: #CFC6B8;
+    --text-muted: #B5AB9C;
+    --ink: #EDE6DA;
+    --slate: #EDE6DA;
+    --surface-deep: #24201C;
+    --brand-signal: #6FC3C8;
+    --surface-raised: #1E1B18;
+    --elevation: 1px 1px 0 rgb(0 0 0 / 45%);
+    --accent: #6FC3C8;
+    --accent-teal: #6FC3C8;
+    --accent-amber: #E0B76A;
+    --focus-ring: #6FC3C8;
+    --focus-halo: #1A1714;
     --evidence-established: #C5FEFF;
     --evidence-clinical: #87E4EA;
     --evidence-investigational: #91C67B;
     --evidence-preclinical: #BF9538;
     --evidence-limited: #C3672F;
+    --plate-inset-surface: #1E1B18;
+    --ink-ligand: #FEC06F;
+    --ink-pair-metabolic: #357B7B;
+    --ink-pair-neuroendocrine: #616DAD;
+    --ink-pair-reproductive: #956089;
+    --ink-pair-growth: #557A55;
+    --ink-pair-vascular-mineral: #A75C56;
+    --ink-pair-mitochondrial: #776F6A;
+    --figure-ligand: #E0B76A;
+    --figure-agonist: #6FC3C8;
+    --figure-antagonist: #E29A90;
+    --figure-carbon: #CFC6B8;
+    --figure-pocket: #6FC3C8;
+    --tier-established: #CAE6FE;
+    --tier-clinical: #9AE1E4;
+    --tier-investigational: #ADD0A5;
+    --tier-preclinical: #CEB686;
+    --tier-limited: #CDA37F;
+    --sequence-decay: #E0B76A;
   }
-  /* The surrounding paper remains light. Give the inverted scale its own ground. */
-  :root .evidence-ramp { border-color: #1A1714; box-shadow: 0 0 0 1px #1A1714; }
+  /* Paper highlights read as blur on a dark ground. */
+  h1, h1.font-display, .font-display { text-shadow: none; }
+  .catalog-links { border-left-color: var(--eucalyptus); }
 }
 .evidence-ramp {
   display: inline-block;
@@ -1156,33 +1201,49 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate {
   --plate-ligand: var(--ink-ligand);
   --plate-inset: var(--plate-inset-surface);
+  --plate-receptor-text: var(--plate-receptor);
+}
+/* On a dark inset no receptor ink can clear both 4.5:1 for text and 3:1 from
+   the amber ligand, so plate text takes a tint: the receptor hue mixed 35%
+   toward the ink. Strokes and fills keep the receptor ink itself. Every pair
+   then clears 4.9:1 on inset, panel and tint grounds. */
+@media (prefers-color-scheme: dark) {
+  .figure-plate { --plate-receptor-text: color-mix(in srgb, var(--plate-receptor) 65%, var(--ink)); }
 }
 
 /* Inside a plate the receptor ink is the family's, not the site's teal and
-   oxblood (#386). Every series token resolves to that one ink, re-declared here
-   because :root computes var() references once and children inherit the hex.
-   Series then separate by stroke pattern, which survives grayscale: first
-   solid, second dashed, third dotted, fourth dash-dot. Screens of the receptor
-   ink were rejected: at 60–70% they fall to the ligand amber's lightness. */
+   oxblood (#386). Series tokens are re-declared here because :root computes
+   var() references once and children inherit the hex. Tailwind's theme is
+   inline, so text utilities read these raw tokens: they take the text tint
+   (equal to the receptor ink in light, lifted in dark). SVG shapes painted with
+   the same tokens are pinned to the receptor ink itself below, so strokes and
+   fills stay two inks with the amber ligand in either theme.
+   Series separate by stroke pattern, which survives grayscale: first solid,
+   second dashed, third dotted, fourth dash-dot. Screens of the receptor ink
+   were rejected: at 60–70% they fall to the ligand amber's lightness. */
 .figure-plate {
-  --accent: var(--plate-receptor);
-  --accent-teal: var(--plate-receptor);
-  --oxblood: var(--plate-receptor);
-  --accent-blue: var(--plate-receptor);
-  --accent-purple: var(--plate-receptor);
-  --accent-rose: var(--plate-receptor);
-  --brand-signal: var(--plate-receptor);
-  --color-accent: var(--plate-receptor);
-  --color-accent-teal: var(--plate-receptor);
-  --color-accent-blue: var(--plate-receptor);
-  --color-accent-purple: var(--plate-receptor);
-  --color-accent-rose: var(--plate-receptor);
+  --accent: var(--plate-receptor-text);
+  --accent-teal: var(--plate-receptor-text);
+  --oxblood: var(--plate-receptor-text);
+  --accent-blue: var(--plate-receptor-text);
+  --accent-purple: var(--plate-receptor-text);
+  --accent-rose: var(--plate-receptor-text);
+  --brand-signal: var(--plate-receptor-text);
+  --color-accent: var(--plate-receptor-text);
+  --color-accent-teal: var(--plate-receptor-text);
+  --color-accent-blue: var(--plate-receptor-text);
+  --color-accent-purple: var(--plate-receptor-text);
+  --color-accent-rose: var(--plate-receptor-text);
   --figure-native: var(--plate-receptor);
   --figure-analog: var(--plate-receptor);
   --figure-signal: var(--plate-receptor);
-  --figure-agonist: var(--plate-receptor);
-  --figure-antagonist: var(--plate-receptor);
+  --figure-agonist: var(--plate-receptor-text);
+  --figure-antagonist: var(--plate-receptor-text);
 }
+.figure-plate svg :not(text):is([stroke="var(--accent)"], [stroke="var(--accent-teal)"], [stroke="var(--oxblood)"],
+  [stroke="var(--accent-blue)"], [stroke="var(--accent-purple)"], [stroke="var(--accent-rose)"]) { stroke: var(--plate-receptor); }
+.figure-plate svg :not(text):is([fill="var(--accent)"], [fill="var(--accent-teal)"], [fill="var(--oxblood)"],
+  [fill="var(--accent-blue)"], [fill="var(--accent-purple)"], [fill="var(--accent-rose)"]) { fill: var(--plate-receptor); }
 .figure-plate svg :not(text)[stroke="var(--accent-blue)"],
 .figure-plate svg :not(text)[stroke="var(--oxblood)"] { stroke-dasharray: 6 3.5; }
 .figure-plate svg :not(text)[stroke="var(--accent-purple)"] { stroke-dasharray: 1.4 2.2; }

@@ -35,7 +35,7 @@ export function SignalToolArtwork({ kind }: { kind: ToolPreviewKind }) {
   return (
     <div className="optical-field aspect-[2/1] overflow-hidden bg-surface">
       <svg viewBox="0 0 320 160" role="img" aria-label={alt} className="h-full w-full">
-        <rect width="320" height="160" fill="#F2ECE1" />
+        <rect width="320" height="160" fill="var(--bone)" />
         {kind === "half-life" ? <SignalRays /> : kind === "compare" ? <SignalArcs /> : <SignalMatrix />}
       </svg>
     </div>
@@ -53,14 +53,14 @@ function SignalRays() {
   });
   return (
     <>
-      <g transform="translate(1.5 1)" fill="#7A2B2B" stroke="#7A2B2B" strokeWidth="1.25">
+      <g transform="translate(1.5 1)" fill="var(--oxblood)" stroke="var(--oxblood)" strokeWidth="1.25">
         {lines("offset")}
         {dots("offset")}
       </g>
-      <g fill="none" stroke="#0F5E63" strokeWidth="1.25">
+      <g fill="none" stroke="var(--accent-teal)" strokeWidth="1.25">
         {lines("ink")}
       </g>
-      <g fill="#0F5E63">{dots("ink")}</g>
+      <g fill="var(--accent-teal)">{dots("ink")}</g>
     </>
   );
 }
@@ -69,12 +69,12 @@ function SignalArcs() {
   return (
     <>
       <g transform="translate(1.5 1)" fill="none" strokeWidth="2">
-        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="#7A2B2B" />
-        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="#0F5E63" />
+        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="var(--oxblood)" />
+        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="var(--accent-teal)" />
       </g>
       <g fill="none" strokeWidth="2">
-        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="#0F5E63" />
-        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="#7A2B2B" />
+        <path d="M20 120 C 90 120 110 30 180 40 S 260 130 304 70" stroke="var(--accent-teal)" />
+        <path d="M20 48 C 80 40 120 130 190 110 S 250 30 304 96" stroke="var(--oxblood)" />
       </g>
     </>
   );
@@ -87,7 +87,7 @@ function SignalMatrix() {
       for (let col = 0; col < 12; col++) {
         const dist = Math.hypot(col - 5.5, row - 2.5);
         const r = Math.max(1.1, 5.2 - dist * 0.7);
-        const ink = dist < 2.2 ? "#7A2B2B" : "#0F5E63";
+        const ink = dist < 2.2 ? "var(--oxblood)" : "var(--accent-teal)";
         nodes.push(<circle key={`${key}-${row}-${col}`} cx={28 + col * 24} cy={22 + row * 22} r={r} fill={ink} />);
       }
     }
