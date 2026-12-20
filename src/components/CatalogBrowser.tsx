@@ -22,6 +22,8 @@ const FAMILY_MAP = Object.fromEntries(
 
 type Sort = "family" | "name" | "mw" | "halflife";
 const SORT_LABEL: Record<Sort, string> = { family: "Family", name: "A–Z", mw: "MW", halflife: "t½" };
+const daltons = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const empty = <span className="text-secondary"><span aria-hidden="true">—</span><span className="sr-only">Unknown</span></span>;
 const FAMILY_ORDER = Object.fromEntries(FAMILIES.map((f, i) => [f.slug, i]));
 
 const receptorOptions = comparedReceptors(HORMONES.map(h => h.receptorActions))
@@ -82,6 +84,8 @@ export default function CatalogBrowser() {
     });
   }, [query, family, evidence, sort, receptor, action, availability]);
 
+  const unknown = receptor === "all" ? results.filter(h => !catalogTargets.get(h.slug)?.length).length : 0;
+
   return (
     <div>
       {/* Controls */}
@@ -107,7 +111,9 @@ export default function CatalogBrowser() {
         </div>
       </div>
       <div className="mt-6 flex items-center justify-between gap-2">
-        <p role="status" className="text-sm text-secondary">{results.length} {results.length === 1 ? "molecule" : "molecules"}</p>
+        <p role="status" className="text-sm text-secondary">{results.length} {results.length === 1 ? "molecule" : "molecules"}
+          {unknown > 0 && ` · Direct receptor action · Unknown (${unknown})`}
+        </p>
         {(query || [family, evidence, receptor, action, availability].some(v => v !== "all")) &&
           <button className="text-sm font-medium text-accent underline" onClick={() => {
             setQuery(""); setFamily("all"); setEvidence("all"); setReceptor("all"); setAction("all"); setAvailability("all");
@@ -117,7 +123,7 @@ export default function CatalogBrowser() {
 
       {/* Grid */}
       <h2 className="sr-only">Matching molecules</h2>
-      <div className="catalog-index mt-4">
+      <div className="catalog-index relative mt-4">
           <table>
             <thead>
               <tr>
@@ -150,7 +156,7 @@ export default function CatalogBrowser() {
                 const tier = h.evidence ?? "Established";
                 const receptorLine = shown.length
                   ? shown.map((id) => `${RECEPTORS[id]} · ${ACTION_LABELS[documentedAction(h, id)]}`).join(" · ")
-                  : "Direct receptor action · Unknown";
+                  : null;
                 return (
                   <tr key={h.slug} className="catalog-card">
                     <td>
@@ -172,13 +178,16 @@ export default function CatalogBrowser() {
                         {fam?.name}
                       </span>
                     </td>
-                    <td className="numeral">{h.halfLife ?? "—"}</td>
-                    <td className="numeral">{h.mw ? `${h.mwApprox ? "≈" : ""}${h.mw.toLocaleString()}` : "—"}</td>
+                    <td className="numeral">{h.halfLife ?? empty}</td>
+                    <td className="numeral">{h.mw != null ? `${h.mwApprox ? "≈" : ""}${daltons.format(h.mw)}` : empty}</td>
                     <td>
-                      {receptorLine}
+                      {receptorLine ?? empty}
                       {extra > 0 && (
                         <details className="receptor-more">
-                          <summary>+{extra} more</summary>
+                          <summary onFocus={event => {
+                            const details = event.currentTarget.closest("details");
+                            if (details && event.currentTarget.matches(":focus-visible")) details.open = true;
+                          }}>+{extra} more</summary>
                           <ul>
                             {targets.slice(2).map((id) => (
                               <li key={id}>{RECEPTORS[id]} · {ACTION_LABELS[documentedAction(h, id)]}</li>
