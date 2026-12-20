@@ -13,9 +13,14 @@ async function checkSearch(page: Page, shortcut: string) {
   await expect(trigger).toBeFocused();
 }
 
-test("the featured half-life slider is usable in the first viewport", async ({ page }) => {
+// The hero leads with the retatrutide figure (#388); the half-life model is the
+// section right after it, so it must start within the first two screens.
+test("the featured half-life slider follows the hero and is usable", async ({ page }) => {
   await page.goto("/");
   const slider = page.getByRole("slider").first();
+  const top = await slider.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  expect(top).toBeLessThan(2 * page.viewportSize()!.height);
+  await slider.scrollIntoViewIfNeeded();
   await expect(slider).toBeInViewport({ ratio: 1 });
   const initial = await slider.inputValue();
   await slider.focus();
