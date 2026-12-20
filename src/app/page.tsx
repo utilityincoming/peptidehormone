@@ -74,6 +74,7 @@ const LINEAGE: {
   receptors: string[];
   color: string;
   lead?: boolean;
+  dash?: string;
 }[] = [
   { slug: "glp-1", name: "Native GLP-1", receptors: ["GLP-1"], color: "var(--accent-amber)" },
   { slug: "semaglutide", name: "Semaglutide", receptors: ["GLP-1"], color: "var(--accent-blue)" },
@@ -82,6 +83,8 @@ const LINEAGE: {
     name: "Tirzepatide",
     receptors: ["GIP", "GLP-1"],
     color: "var(--accent-teal)",
+    // Shares teal with retatrutide, so it is told apart by dash.
+    dash: "7 6",
   },
   {
     slug: "retatrutide",
@@ -174,18 +177,18 @@ export default function Home() {
           </Container>
         </section>
 
-        <section className="border-b border-ink/10">
-          <Container className="py-8">
+        <section className="border-b border-ink/10" aria-labelledby="half-life-title">
+          <Container className="py-10 sm:py-14">
             <Kicker>Half-life model</Kicker>
-            <h2 className="font-display text-xl font-semibold sm:text-2xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
-            <p className="my-3 text-sm leading-6 text-secondary">Move the slider to see how much of each molecule remains in a simple model of one dose.</p>
+            <h2 id="half-life-title" className="max-w-3xl font-display text-2xl font-semibold sm:text-3xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
+            <p className="mb-5 mt-3 max-w-2xl leading-7 text-secondary">How much of one dose is left over two weeks, in a simple model. Drag across the chart or use the slider.</p>
             <HeroTimeline series={series} />
             <div className="mt-6">
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent">
-                <Link href="/catalog" className="hover:underline">Catalog <span aria-hidden>→</span></Link>
-                <Link href="/pipeline" className="hover:underline">Trial pipeline →</Link>
-                <a href="#families" className="hover:underline">Browse hormone families <span aria-hidden>↓</span></a>
-                <Link href="/tools/compare" prefetch={false} className="underline underline-offset-2">Analog comparison</Link>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-accent [&_a:hover]:underline [&_a]:underline-offset-4">
+                <Link href="/tools/compare" prefetch={false}>Compare analogs <span aria-hidden>→</span></Link>
+                <Link href="/pipeline">Trial pipeline <span aria-hidden>→</span></Link>
+                <Link href="/catalog">Full catalog <span aria-hidden>→</span></Link>
+                <a href="#families">Hormone families <span aria-hidden>↓</span></a>
               </div>
               <p className="mt-4 text-sm text-secondary">
                 New to the subject?{" "}
