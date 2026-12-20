@@ -202,12 +202,19 @@ export default function Home() {
         </section>
 
         <section className="border-b border-ink/10 bg-panel/50" aria-labelledby="agent-example">
-          <Container className="py-7 sm:py-9">
-            <h2 id="agent-example" className="max-w-2xl font-display text-2xl font-semibold">
-              Why does semaglutide stay in the blood longer than GLP-1?
-            </h2>
-            <p className="mt-2 max-w-2xl text-secondary">Semaglutide binds to albumin and resists breakdown by DPP-4. The agent can show you the studies behind each finding.</p>
-            <AskResearch source="home" topic="semaglutide" question="Why does semaglutide stay in the blood longer than GLP-1? Cite the evidence for albumin binding and resistance to DPP-4." />
+          <Container className="grid gap-6 py-10 sm:py-14 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12">
+            <div>
+              <Kicker>Research agent</Kicker>
+              <h2 id="agent-example" className="max-w-xl font-display text-2xl font-semibold sm:text-3xl">
+                Why does semaglutide stay in the blood longer than GLP-1?
+              </h2>
+            </div>
+            <div className="border-l-2 border-plate-gold/60 pl-5">
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">Short answer</p>
+              <p className="mt-2 text-lg leading-8">It binds to albumin and resists breakdown by the enzyme DPP-4.</p>
+              <p className="mt-2 leading-7 text-secondary">Ask the agent and it cites the studies behind each part of that answer.</p>
+              <AskResearch variant="button" className="mt-5" source="home" topic="semaglutide" question="Why does semaglutide stay in the blood longer than GLP-1? Cite the evidence for albumin binding and resistance to DPP-4." />
+            </div>
           </Container>
         </section>
 
