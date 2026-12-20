@@ -19,21 +19,40 @@ const DRY_RUN = process.argv.includes("--dry-run");
 
 const host = new URL(SITE_URL).host;
 
-async function fetchText(url) {
+const canonicalMap = "https://peptidehormone.com/sitemap.xml";
+const productionMap = "https://peptidehormone.vercel.app/sitemap.xml";
+
+async function fetchText(url, fallback) {
   const res = await fetch(url, { headers: { "user-agent": "peptidehormone-indexnow/1.0" } });
+  if (res.status === 403 && fallback) {
+    await res.body?.cancel();
+    console.warn("IndexNow: canonical sitemap returned 403. Reading the Vercel production sitemap.");
+    return fetchText(fallback);
+  }
   if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
   return res.text();
 }
 
 /** Collect <loc> values, following sitemap index files one level deep. */
-async function sitemapUrls(url) {
-  const xml = await fetchText(url);
+async function sitemapUrls(url, fallback) {
+  const xml = await fetchText(url, fallback);
   const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
   if (/<sitemapindex[\s>]/.test(xml)) {
-    const nested = await Promise.all(locs.map(sitemapUrls));
+    const nested = await Promise.all(locs.map(loc => sitemapUrls(loc)));
     return nested.flat();
   }
   return locs;
+}
+
+export async function liveUrls(site) {
+  const root = site + "/sitemap.xml";
+  const all = await sitemapUrls(root, root === canonicalMap ? productionMap : undefined);
+  const origin = new URL(site).origin;
+  const live = [...new Set(all)].filter(u => {
+    try { return new URL(u).origin === origin; } catch { return false; }
+  });
+  if (!live.length) throw new Error("Sitemap yielded no URLs for this host");
+  return live;
 }
 
 async function main() {
@@ -43,11 +62,7 @@ async function main() {
   const served = (await fetchText(keyUrl)).trim();
   if (served !== KEY) throw new Error(`Key file at ${keyUrl} does not match INDEXNOW_KEY`);
 
-  const all = await sitemapUrls(`${SITE_URL}/sitemap.xml`);
-  const live = [...new Set(all)].filter((u) => {
-    try { return new URL(u).host === host; } catch { return false; }
-  });
-  if (live.length === 0) throw new Error("Sitemap yielded no URLs for this host");
+  const live = await liveUrls(SITE_URL);
   const full = process.argv.includes("--full");
   const files = process.argv.slice(2).filter(arg => !arg.startsWith("--"));
   if (!full && files.length !== 2) throw new Error("Expected previous.json current.json or explicit --full");
