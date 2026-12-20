@@ -149,6 +149,8 @@ body {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 6px var(--focus-halo);
+  /* Paint the outline and its halo immediately, including on transition-colors buttons. */
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
 }
 
 /* Caslon for headlines and titles. Weight stays 400 so the display face is not synthesized bold. */
@@ -860,6 +862,9 @@ main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, detai
 }
 :is(a.reference-card, .catalog-card, .insight-card):is(:hover, :focus-visible, :focus-within) {
   border-color: var(--accent); box-shadow: inset 0 1px var(--accent), var(--elevation);
+}
+a.reference-card:focus-visible {
+  box-shadow: inset 0 1px var(--accent), 0 0 0 6px var(--focus-halo);
 }
 .profile-facts, .catalog-controls, .matrix-scroll thead, .glance-table thead,
 .pair-fields thead { background-color: var(--surface-inset); }

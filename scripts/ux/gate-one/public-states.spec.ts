@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { Citation } from "../../../src/app/pipeline/Citation";
+import { LandscapeEngagement } from "../../../src/app/pipeline/LandscapeEngagement";
 import { build } from "esbuild";
 import { SequenceViewer } from "../../../src/components/SequenceViewer";
 import { GlossaryTip } from "../../../src/components/GlossaryTip";
@@ -21,6 +23,8 @@ test("public control selectors resolve to keyboard and pointer states", async ({
     ["/tools/half-life", HalfLifeCalculator.states, ""],
     ["/tools/compare", AnalogComparer.states, ""],
     ["/tools/cycle-planner?g=custom", CyclePlanner.states, ""],
+    ["/pipeline", LandscapeEngagement.states, ""],
+    ["/pipeline", Citation.states, ""],
     ["/catalog", MobileNav.states, ""],
     ["/catalog", SearchDialog.states, ""],
   ] as const) {

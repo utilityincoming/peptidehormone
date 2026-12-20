@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { track } from "@vercel/analytics";
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
@@ -62,3 +63,9 @@ export function LandscapeEngagement({ children, className }: { children: ReactNo
     </section>
   );
 }
+
+// The report delegates events to its descendant controls.
+LandscapeEngagement.states = controlStates(
+  "#q4-2026 :is(a[href], select, button, summary)",
+  "#q4-2026:empty",
+);
