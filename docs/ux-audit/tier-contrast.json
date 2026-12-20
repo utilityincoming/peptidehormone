@@ -1,114 +1,102 @@
 [
   {
     "theme": "light",
-    "label": "REFERENCE",
-    "normal": 5.06,
-    "protanopia": 4.82,
-    "deuteranopia": 5.24
+    "label": "ESTABLISHED",
+    "swatch": "#000934",
+    "background": "#F2ECE1",
+    "Lstar": 4.0,
+    "normal": 16.41,
+    "protanopia": 15.65,
+    "deuteranopia": 16.35
   },
   {
     "theme": "light",
     "label": "CLINICAL",
-    "normal": 5.06,
-    "protanopia": 4.82,
-    "deuteranopia": 5.24
+    "swatch": "#002A2E",
+    "background": "#F2ECE1",
+    "Lstar": 14.7,
+    "normal": 13.03,
+    "protanopia": 12.48,
+    "deuteranopia": 13.41
+  },
+  {
+    "theme": "light",
+    "label": "INVESTIGATIONAL",
+    "swatch": "#074610",
+    "background": "#F2ECE1",
+    "Lstar": 25.15,
+    "normal": 9.44,
+    "protanopia": 8.97,
+    "deuteranopia": 9.79
   },
   {
     "theme": "light",
     "label": "PRECLINICAL",
-    "normal": 5.94,
-    "protanopia": 5.81,
-    "deuteranopia": 6.03
+    "swatch": "#774A00",
+    "background": "#F2ECE1",
+    "Lstar": 35.63,
+    "normal": 6.46,
+    "protanopia": 7.09,
+    "deuteranopia": 6.11
   },
   {
     "theme": "light",
-    "label": "THIRD-PARTY",
-    "normal": 5.94,
-    "protanopia": 5.81,
-    "deuteranopia": 6.03
-  },
-  {
-    "theme": "light",
-    "label": "VENDOR-REPORTED",
-    "normal": 5.14,
-    "protanopia": 5.6,
-    "deuteranopia": 4.88
-  },
-  {
-    "theme": "light",
-    "label": "COMMUNITY",
-    "normal": 5.14,
-    "protanopia": 5.6,
-    "deuteranopia": 4.88
-  },
-  {
-    "theme": "light",
-    "label": "THIRD-PARTY",
-    "normal": 5.94,
-    "protanopia": 5.81,
-    "deuteranopia": 6.03
-  },
-  {
-    "theme": "light",
-    "label": "THIRD-PARTY",
-    "normal": 5.94,
-    "protanopia": 5.81,
-    "deuteranopia": 6.03
+    "label": "LIMITED",
+    "swatch": "#B0531C",
+    "background": "#F2ECE1",
+    "Lstar": 46.31,
+    "normal": 4.36,
+    "protanopia": 5.26,
+    "deuteranopia": 3.92
   },
   {
     "theme": "dark",
-    "label": "REFERENCE",
-    "normal": 6.47,
-    "protanopia": 6.73,
-    "deuteranopia": 6.28
+    "label": "ESTABLISHED",
+    "swatch": "#C5FEFF",
+    "background": "#1A1714",
+    "Lstar": 95.99,
+    "normal": 16.14,
+    "protanopia": 16.94,
+    "deuteranopia": 15.62
   },
   {
     "theme": "dark",
     "label": "CLINICAL",
-    "normal": 6.47,
-    "protanopia": 6.73,
-    "deuteranopia": 6.28
+    "swatch": "#87E4EA",
+    "background": "#1A1714",
+    "Lstar": 85.29,
+    "normal": 12.17,
+    "protanopia": 13.14,
+    "deuteranopia": 11.54
+  },
+  {
+    "theme": "dark",
+    "label": "INVESTIGATIONAL",
+    "swatch": "#91C67B",
+    "background": "#1A1714",
+    "Lstar": 74.72,
+    "normal": 8.98,
+    "protanopia": 9.29,
+    "deuteranopia": 8.75
   },
   {
     "theme": "dark",
     "label": "PRECLINICAL",
-    "normal": 8.13,
-    "protanopia": 8.02,
-    "deuteranopia": 8.19
+    "swatch": "#BF9538",
+    "background": "#1A1714",
+    "Lstar": 64.04,
+    "normal": 6.44,
+    "protanopia": 5.95,
+    "deuteranopia": 6.74
   },
   {
     "theme": "dark",
-    "label": "THIRD-PARTY",
-    "normal": 8.13,
-    "protanopia": 8.02,
-    "deuteranopia": 8.19
-  },
-  {
-    "theme": "dark",
-    "label": "VENDOR-REPORTED",
-    "normal": 7.29,
-    "protanopia": 6.78,
-    "deuteranopia": 7.61
-  },
-  {
-    "theme": "dark",
-    "label": "COMMUNITY",
-    "normal": 7.29,
-    "protanopia": 6.78,
-    "deuteranopia": 7.61
-  },
-  {
-    "theme": "dark",
-    "label": "THIRD-PARTY",
-    "normal": 8.13,
-    "protanopia": 8.02,
-    "deuteranopia": 8.19
-  },
-  {
-    "theme": "dark",
-    "label": "THIRD-PARTY",
-    "normal": 8.13,
-    "protanopia": 8.02,
-    "deuteranopia": 8.19
+    "label": "LIMITED",
+    "swatch": "#C3672F",
+    "background": "#1A1714",
+    "Lstar": 53.5,
+    "normal": 4.51,
+    "protanopia": 3.78,
+    "deuteranopia": 4.98
   }
 ]

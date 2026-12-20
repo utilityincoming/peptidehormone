@@ -1094,3 +1094,11 @@ export function canonicalEssay(i: Insight) {
 
 export const INDEX_ESSAYS = INSIGHTS.filter(i => canonicalEssay(i) === i.slug)
   .sort((a,b) => b.published.localeCompare(a.published));
+
+// Entries are prepended. Number from the oldest end so new essays leave existing covers intact.
+const essayNumbers = new Map(INSIGHTS.map(({ slug }, index) => [slug, INSIGHTS.length - index]));
+export function essayNumber(slug: string) {
+  const number = essayNumbers.get(slug);
+  if (!number) throw new Error(`Missing essay number for ${slug}`);
+  return number;
+}

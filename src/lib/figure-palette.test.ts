@@ -48,10 +48,12 @@ test("printed tier ink clears 4.5:1 on surfaces and its own pill tint, ordered l
   }
 });
 
-test("the three darkest light swatches meet 3:1 alone; pale ones rely on the ink hairline", () => {
+test("all swatches clear 3:1 on their ground in both themes", () => {
   assert.match(css, /\.evidence-ramp \{[^}]*border: 1px solid color-mix\(in srgb, var\(--ink\) 72%/);
   assert.ok(contrast("#4F4A44", "#F2ECE1") >= 3); // the 72% ink hairline on bone, rounded down
-  for (const t of ["Established", "Clinical", "Investigational"] as const) {
+  for (const t of EVIDENCE_TIERS) {
+    assert.ok(contrast(EVIDENCE_RAMP[t].dark, "#1A1714") >= 3, t);
+    assert.ok(css.includes(`--evidence-${EVIDENCE_TOKEN[t]}: ${EVIDENCE_RAMP[t].dark};`), t);
     assert.ok(contrast(EVIDENCE_RAMP[t].light, "#F2ECE1") >= 3, t);
   }
 });

@@ -1,3 +1,4 @@
+import { getFamily } from "@/lib/families";
 import type { ReactNode } from "react";
 
 /* Heraldic-brutalist family marks on one 96-unit tile. Every mark is drawn in
@@ -100,7 +101,7 @@ export const FAMILY_SYMMETRY: Record<string, string> = {
   mitochondrial: "A ring around a core, the same from every angle.",
 };
 
-const SIZES = [16, 24, 48, 96] as const;
+type EmblemSize = 16 | 24 | 48 | 96;
 
 export function FamilyMark({ slug }: { slug: string }) {
   return MARKS[slug] ?? FALLBACK;
@@ -112,7 +113,7 @@ export function FamilyEmblem({
   title,
 }: {
   slug: string;
-  size?: (typeof SIZES)[number];
+  size?: EmblemSize;
   title?: string;
 }) {
   return (
@@ -126,6 +127,7 @@ export function FamilyEmblem({
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
+      <title>{title ?? getFamily(slug)?.name ?? slug}</title>
       <FamilyMark slug={slug} />
     </svg>
   );

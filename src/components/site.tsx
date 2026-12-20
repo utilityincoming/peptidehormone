@@ -21,7 +21,7 @@ export function PeptideMark({ className = "" }: { className?: string }) {
 
 export function Wordmark({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <Link href="/" className={`brand-lockup inline-flex items-center gap-2 ${className}`}>
+    <Link href="/" aria-label="Peptide Hormone" className={`brand-lockup inline-flex items-center gap-2 ${className}`}>
       <PeptideMark className="size-6 shrink-0" />
       <span className={`text-[15px] font-semibold tracking-[-0.01em] ${compact ? "max-[479px]:hidden" : ""}`}>
         Peptide Hormone
