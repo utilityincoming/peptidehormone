@@ -43,3 +43,5 @@ Inset, ligand and receptor each clear 3:1 against the other two, so the ligand s
 The five tiers run cool to warm with lightness rising about 14 L* per step: Established `#013B61`, Clinical `#05676B`, Investigational `#678A60`, Preclinical `#C3A564`, Limited `#EDC8A8`. Swatches carry an ink hairline. Printed tier names use the darker ink row in `src/lib/figure-palette.ts`, which clears 4.5:1 on concrete. The tier name is always printed beside the color.
 
 `src/lib/figure-palette.ts` is the source of truth for both. `figure-palette.test.ts` fails if `globals.css` drifts from it or if any pair drops below its contrast floor. Dark values are solved and tested there but not applied: the site has no dark stylesheet.
+
+The dark theme follows the reader's system setting. It is the same print on a dark ground (`#1A1714`, panels `#2A2622`), with every value the dark half of a pair in `src/lib/figure-palette.ts`. Inside a dark plate, strokes and fills keep the family's receptor ink. Text set in that hue uses a tint mixed 35% toward the page ink, which clears 4.5:1. Raster plates are cut in both themes and served by `prefers-color-scheme`.

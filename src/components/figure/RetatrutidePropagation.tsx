@@ -48,11 +48,13 @@ export const PROPAGATION_RASTER_WIDTHS = [480, 960, 1920] as const;
 
 /** Raster plates are cut from this same SVG by scripts/build-profile-plates.mjs. */
 function PropagationRaster({ alt }: { alt: string }) {
-  const set = (format: string) =>
-    PROPAGATION_RASTER_WIDTHS.map((w) => `/artwork/structures/retatrutide-propagation-light-${w}.${format} ${w}w`).join(", ");
+  const set = (format: string, theme = "light") =>
+    PROPAGATION_RASTER_WIDTHS.map((w) => `/artwork/structures/retatrutide-propagation-${theme}-${w}.${format} ${w}w`).join(", ");
   const sizes = "(min-width: 1024px) 640px, 92vw";
   return (
     <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/avif" srcSet={set("avif", "dark")} sizes={sizes} />
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet={set("webp", "dark")} sizes={sizes} />
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <img src="/artwork/structures/retatrutide-propagation-light-960.webp" srcSet={set("webp")} sizes={sizes} alt={alt}
         width={PROPAGATION_VIEWBOX.width} height={PROPAGATION_VIEWBOX.height} loading="lazy" decoding="async"

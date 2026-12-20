@@ -1,9 +1,10 @@
 // Cut raster plates from the same theme-aware inline SVGs the homepage renders.
 // Start the production app first, then run AUDIT_URL=http://localhost:3100 node scripts/build-profile-plates.mjs.
 //
-// Only the light theme is cut: the site has no dark stylesheet. Each plate is
-// captured once at its largest width and downsampled, so every size comes from
-// one render of one source.
+// Both themes are cut, each from the page rendered in that color scheme, so
+// the dark raster carries the dark plate inset and dark ink pair. Each plate is
+// captured once per theme at its largest width and downsampled, so every size
+// comes from one render of one source.
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
@@ -19,7 +20,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 try {
   const page = await browser.newPage({ viewport: { width: 2000, height: 1400 }, reducedMotion: "reduce" });
   await page.goto(process.env.AUDIT_URL || "http://localhost:3100");
-  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  for (const theme of ["light", "dark"]) {
+  await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
   for (const { stem, selector, widths } of PLATES) {
     const svg = page.locator(selector).first();
     if (!(await svg.count())) { console.warn(`skip ${stem}: ${selector} not on the page`); continue; }
@@ -47,11 +49,12 @@ try {
     const png = await copy.screenshot();
     await copy.evaluate((el) => { el.remove(); document.getElementById("export-veil")?.remove(); });
     for (const width of widths) {
-      const file = `${output}/${stem}-light-${width}`;
+      const file = `${output}/${stem}-${theme}-${width}`;
       await sharp(png).resize(width).avif({ quality: 65, chromaSubsampling: "4:4:4" }).toFile(file + ".avif");
       await sharp(png).resize(width).webp({ quality: 86 }).toFile(file + ".webp");
       console.log(file);
     }
+  }
   }
 } finally {
   await browser.close();

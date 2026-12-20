@@ -70,3 +70,9 @@
   .heroGrid { padding-block: clamp(3rem, 4vw, 4.25rem); }
   .heroCopy h1 { font-size: clamp(3.4rem, 5.2vw, 4.75rem); }
 }
+
+@media (prefers-color-scheme: dark) {
+  .heroCopy h1 { text-shadow: none; }
+  .heroPlate { box-shadow: 1.5px 1px 0 rgb(0 0 0 / 45%); }
+  .heroLookup button:hover { background: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
+}

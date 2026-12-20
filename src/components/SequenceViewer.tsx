@@ -108,7 +108,7 @@ export function SequenceViewer({
                 return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
               }).join("")}
               fill="none"
-              stroke="#805721"
+              stroke="var(--sequence-decay, #805721)"
               className="ligand-stroke"
               strokeWidth="1.5"
             />
@@ -119,7 +119,7 @@ export function SequenceViewer({
               cx={32 + (hours / span) * 276}
               cy={100 - 92 * fraction}
               r="3"
-              fill="#805721"
+              fill="var(--sequence-decay, #805721)"
             />
           )}
           <text x="4" y="16" fontSize="9" fill="currentColor">1</text>
