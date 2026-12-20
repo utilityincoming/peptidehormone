@@ -10,8 +10,15 @@ export function inspectRing() {
   const chain = [];
   for (let p = el.parentElement; p; p = p.parentElement)
     chain.unshift(getComputedStyle(p));
-  const complex = chain.some(
-    (s) => s.backgroundImage !== "none" || Number(s.opacity) < 1,
+  // An opaque, centered, unblurred outer shadow surrounds the outline on
+  // both edges, even over the paper grain. Reject partial coverage.
+  const shadow = style.boxShadow.replace(/^(?:rgba?\([^)]+\) [^,]+ inset, )+/, "");
+  const halo = /^(rgb\([^)]+\)) 0px 0px 0px ([\d.]+)px$/.exec(shadow);
+  const offset = parseFloat(style.outlineOffset);
+  const surrounds = halo && offset > 0 &&
+    Number(halo[2]) > offset + parseFloat(style.outlineWidth);
+  const complex = Number(style.opacity) < 1 || chain.some(
+    (s) => Number(s.opacity) < 1 || (!surrounds && s.backgroundImage !== "none"),
   );
   ctx.fillStyle = "white";
   ctx.fillRect(0, 0, 1, 1);
@@ -23,6 +30,10 @@ export function inspectRing() {
       .reduce((v, c, i) => v + c * [0.2126, 0.7152, 0.0722][i], 0);
   for (const s of chain) {
     ctx.fillStyle = s.backgroundColor;
+    ctx.fillRect(0, 0, 1, 1);
+  }
+  if (surrounds) {
+    ctx.fillStyle = halo[1];
     ctx.fillRect(0, 0, 1, 1);
   }
   const bg = luminance();

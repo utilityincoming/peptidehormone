@@ -248,3 +248,20 @@ test("search index network failure offers server-rendered results", async ({
     page.getByRole("link", { name: "View full results" }),
   ).toHaveAttribute("href", /q=oxytocin/);
 });
+
+test("focus contrast requires a complete opaque halo over patterned surfaces", async ({ page }) => {
+  await page.setContent(`
+    <style>
+      body { background-image: linear-gradient(black, white) }
+      button { outline: 3px solid black; outline-offset: 2px }
+    </style>
+    <button style="box-shadow: 0 0 0 6px white">High contrast</button>
+    <button style="box-shadow: 0 0 0 6px black">No contrast</button>
+    <button style="box-shadow: 0 0 0 5px white">Too narrow</button>
+    <button style="box-shadow: 0 0 0 6px #ffffff80">Translucent</button>
+  `);
+  for (const [i, ratio] of [21, 1, null, null].entries()) {
+    await page.locator("button").nth(i).focus();
+    expect((await page.evaluate(inspectRing))?.ratio).toBe(ratio);
+  }
+});

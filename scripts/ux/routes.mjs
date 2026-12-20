@@ -51,7 +51,18 @@ async function audit(path) {
         .or(agent.getByText("Research Pass active.", { exact: true }))
         .first().waitFor();
     }
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      // Chromium sometimes retains the fallback font's baseline inside native
+      // selects. Recreate their layout boxes with the final fonts on both runs.
+      for (const select of document.querySelectorAll("[data-pair-picker] select")) {
+        const original = select.getAttribute("style");
+        select.style.display = "none";
+        void select.offsetHeight;
+        if (original === null) select.removeAttribute("style");
+        else select.setAttribute("style", original);
+      }
+    });
     const shot = await page.screenshot({
       path: target + "/" + file,
       animations: "disabled",

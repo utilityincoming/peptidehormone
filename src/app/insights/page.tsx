@@ -37,13 +37,13 @@ export default async function InsightsIndex() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <section className="border-b border-ink/[0.06]" aria-labelledby="insights-title">
-          {/* Keep the summary and count links from rewrapping when Geist arrives on narrow screens. */}
-          <Container className="page-intro max-md:[font-family:system-ui,sans-serif]">
+          <Container className="page-intro @container max-md:[font-family:system-ui,sans-serif]">
             <div>
               <h1 id="insights-title" className="page-title">
                 Insights
               </h1>
-              <p className="page-summary">
+              {/* Reserve the final italic Caslon line count while its narrower fallback is visible. */}
+              <p className="page-summary min-h-[3lh] @[321px]:min-h-[2lh] @[635px]:min-h-0">
                 Research essays on peptide hormones, their receptors, and how they signal.
               </p>
             </div>
