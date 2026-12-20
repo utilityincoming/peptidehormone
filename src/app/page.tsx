@@ -16,7 +16,7 @@ import styles from "./home.module.css";
 import { getHormone, HORMONES } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
-import { HomeReadingPlate } from "@/components/HomeReadingPlate";
+import { InsightCover } from "@/components/InsightCover";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
@@ -347,7 +347,7 @@ export default function Home() {
                 href={`/insights/${lead.slug}`}
                 className="group mt-8 grid overflow-hidden reference-card bg-surface transition-colors hover:bg-panel md:grid-cols-[1.1fr_1fr]"
               >
-                <HomeReadingPlate slug={lead.slug} className="aspect-[16/9] md:aspect-auto md:min-h-72" />
+                <h3 className="flex"><InsightCover post={lead} large /></h3>
                 <div className="flex flex-col justify-center p-7 md:p-10">
                   <div className="flex items-center gap-4">
                     <span
@@ -359,9 +359,6 @@ export default function Home() {
                       {lead.readingMinutes} min
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold leading-snug sm:text-3xl">
-                    {lead.title}
-                  </h3>
                   <p className="mt-3 leading-7 text-secondary">{lead.summary}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform group-hover:translate-x-0.5">
                     Read the essay <span aria-hidden>→</span>
@@ -379,7 +376,7 @@ export default function Home() {
                     href={`/insights/${post.slug}`}
                     className="group flex flex-col overflow-hidden reference-card bg-surface transition-colors hover:bg-panel"
                   >
-                    <HomeReadingPlate slug={post.slug} className="aspect-[16/9] sm:max-h-52" />
+                    <h3 className="flex"><InsightCover post={post} /></h3>
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span
@@ -391,9 +388,6 @@ export default function Home() {
                           {post.readingMinutes} min
                         </span>
                       </div>
-                      <h3 className="mt-3 font-display text-lg font-semibold leading-snug">
-                        {post.title}
-                      </h3>
                       <p className="mt-2 text-sm leading-6 text-secondary">
                         {post.summary}
                       </p>
