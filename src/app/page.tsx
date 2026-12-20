@@ -10,6 +10,7 @@ import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import Image from "next/image";
+import pocketImages from "@/lib/structures/7RYC.assets";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
@@ -296,7 +297,11 @@ export default function Home() {
                 caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
                 credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
                 textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
-                <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} sizes="(min-width: 1024px) 672px, 95vw" />
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
+                  <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
+                  <Image unoptimized src={pocketImages.fallback} alt="Oxytocin nestled in its receptor’s binding pocket" />
+                </picture>
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
               </FigurePlate>
               <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="03" /></div>
