@@ -19,4 +19,27 @@ The name is Peptide Hormone. Sentence case in running text, title case in the wo
 
 The register is a two-ink print on bone. Ink is `#14110F`. Ground is bone `#F2ECE1`, panels are concrete `#D9D3C7`, the primary ink is Pacific teal `#0F5E63`, and the accent ink is oxblood `#7A2B2B`. Brass `#A98B4E` is the hairline. The bond in the mark uses the darkened ligand brass `#6B5424`. The key `coral` in `brand.json` remains the oxblood node so older callers keep a color.
 
-Figure series use teal for the native or agonist arm and oxblood for the analog or antagonist arm. A third series stays on the oxblood plate and is drawn dashed; a fourth is dotted. Ligand strokes and the amber token use darkened brass `#6B5424`, which clears 4.5:1 on concrete. Hairline brass stays `#A98B4E` and is not used for text.
+Data series in charts use teal for the native or agonist arm and oxblood for the analog or antagonist arm. A third series stays on the oxblood plate and is drawn dashed; a fourth is dotted. The amber text token stays darkened brass `#6B5424`, which clears 4.5:1 on concrete. Hairline brass stays `#A98B4E` and is not used for text.
+
+## Figure plates
+
+Every figure renders inside `<FigurePlate>` (`src/components/figure/FigurePlate.tsx`). The plate has a hairline frame, an inset `#F7F3EB`, a numbered mark, an italic serif caption, a mono source credit, optional legend and scale bar, and a text version. Caption, credit and text version are required props.
+
+A plate prints in two inks. The ligand is always amber `#B77805`. The receptor ink is one of six sanctioned pairs, chosen by the molecule's family:
+
+| Pair | Receptor ink | Families |
+|---|---|---|
+| Metabolic | `#033D3D` | Incretins & metabolic, gut & appetite, adipokines |
+| Neuroendocrine | `#292F69` | Neuropeptides, melanocortins |
+| Reproductive | `#54234B` | Reproductive & gonadal |
+| Growth and repair | `#193D1B` | Growth & repair, muscle & TGF-β, repair |
+| Vascular and mineral | `#621D1C` | Cardiovascular, calcium & bone |
+| Mitochondrial | `#3B3530` | Mitochondrial |
+
+Inset, ligand and receptor each clear 3:1 against the other two, so the ligand separates from the receptor by lightness alone and holds in grayscale. Receptor depth is drawn by stroke width and occlusion, never by opacity. Schematic parts are dashed ink and are labeled schematic. Propagation arcs draw once on load and hold still under reduced motion. SVG paints use `ink()`, which carries a literal fallback so figures keep their inks with CSS disabled.
+
+## Evidence ramp
+
+The five tiers run cool to warm with lightness rising about 14 L* per step: Established `#013B61`, Clinical `#05676B`, Investigational `#678A60`, Preclinical `#C3A564`, Limited `#EDC8A8`. Swatches carry an ink hairline. Printed tier names use the darker ink row in `src/lib/figure-palette.ts`, which clears 4.5:1 on concrete. The tier name is always printed beside the color.
+
+`src/lib/figure-palette.ts` is the source of truth for both. `figure-palette.test.ts` fails if `globals.css` drifts from it or if any pair drops below its contrast floor. Dark values are solved and tested there but not applied: the site has no dark stylesheet.

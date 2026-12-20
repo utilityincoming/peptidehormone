@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ink, type InkPair } from "@/lib/figure-palette";
 
 /**
  * Per-monograph figures. Keyed by hormone slug; each is an original,
@@ -15,23 +16,25 @@ export interface HormoneFigure {
   /** The SVG itself. */
   svg: ReactNode;
   compact?: ReactNode;
+  /** Plate metadata. A figure with it renders in <FigurePlate>; rollout fills the rest. */
+  plate?: { pair: InkPair; credit: ReactNode; textVersion: ReactNode };
 }
 
 const RETATRUTIDE_ARMS = [
     {
-      color: "var(--accent)",
+      color: ink("receptor", "metabolic"),
       receptor: "GLP-1R",
       effect: "Satiety · insulin",
       y: 60,
     },
     {
-      color: "var(--accent-blue)",
+      color: ink("receptor", "metabolic"),
       receptor: "GIPR",
       effect: "Insulin · adipose",
       y: 150,
     },
     {
-      color: "var(--accent-purple)",
+      color: ink("receptor", "metabolic"),
       receptor: "GCGR",
       effect: "Energy expenditure",
       y: 240,
@@ -40,98 +43,48 @@ const RETATRUTIDE_ARMS = [
 
 /** Retatrutide: one acylated peptide, three receptor arms, three effects. */
 function RetatrutideTriAgonist(): ReactNode {
-  // Three arms, two inks. GLP-1 is teal, GIP is solid oxblood, and the
-  // glucagon arm is the same oxblood plate drawn dashed.
+  // Metabolic ink pair: the ligand is amber and every receptor prints in the
+  // pair's receptor ink. Receptors are told apart by their labels, not by hue.
   const arms = RETATRUTIDE_ARMS;
   const startX = 196;
   const startY = 150;
   const recX = 372;
+  const LIGAND = ink("ligand", "metabolic");
+  const RECEPTOR = ink("receptor", "metabolic");
+  const INSET = ink("inset", "metabolic");
+  const INK = ink("ink", "metabolic");
 
   return (
     <svg
       viewBox="0 0 640 300"
-      className="w-full"
+      width="100%"
       role="img"
-      aria-label="Retatrutide is a single acylated peptide whose signal fans out to three receptors — GLP-1R, GIPR and the glucagon receptor — each adding a distinct metabolic effect"
+      aria-label="Retatrutide is a single acylated peptide whose signal fans out to three receptors — GLP-1R, GIPR and the glucagon receptor — each labeled with a selected physiological effect"
     >
-      {/* connecting arms */}
-      {arms.map((a) => {
-        const c1x = startX + 60;
-        return (
-          <g key={a.receptor}>
-            <path
-              d={`M ${startX} ${startY} C ${c1x} ${startY}, ${recX - 60} ${a.y}, ${recX - 6} ${a.y}`}
-              fill="none"
-              stroke={a.color}
-              strokeOpacity="0.55"
-              strokeWidth="var(--plot-stroke)"
-            />
-            <circle cx={recX - 6} cy={a.y} r="3" fill={a.color} />
-          </g>
-        );
-      })}
-
-      {/* the single peptide */}
-      <g>
-        <circle
-          cx={startX - 96}
-          cy={startY}
-          r="54"
-          fill="color-mix(in srgb, var(--accent) 12%, transparent)"
-          stroke="var(--accent)"
-          strokeOpacity="0.65"
-          strokeWidth="var(--plot-stroke)"
+      {arms.map((a, i) => (
+        <path
+          key={a.receptor}
+          className="plate-arc"
+          style={{ ["--arc-delay" as string]: `${150 + i * 90}ms` }}
+          pathLength={1}
+          d={`M ${startX - 42} ${startY} C ${startX + 60} ${startY}, ${recX - 60} ${a.y}, ${recX - 4} ${a.y}`}
+          fill="none"
+          stroke={LIGAND}
+          strokeWidth="3"
+          strokeLinecap="round"
         />
-        <text
-          x={startX - 96}
-          y={startY - 6}
-          textAnchor="middle"
-          fill="var(--color-ink)"
-          fontSize="15"
-          fontWeight="600"
-          fontFamily="var(--font-space-grotesk), sans-serif"
-        >
-          Retatrutide
-        </text>
-        <text
-          x={startX - 96}
-          y={startY + 14}
-          textAnchor="middle"
-          fill="var(--color-ink)"
-          fillOpacity="0.5"
-          fontSize="11"
-        >
-          one peptide
-        </text>
+      ))}
+      <g>
+        <circle cx={startX - 96} cy={startY} r="54" fill={INSET} stroke={LIGAND} strokeWidth="4" />
+        <text x={startX - 96} y={startY - 4} textAnchor="middle" fill={INK} fontSize="15">Retatrutide</text>
+        <text x={startX - 96} y={startY + 16} textAnchor="middle" fill={INK} fontSize="12">one peptide</text>
       </g>
-
-      {/* receptors + effects */}
       {arms.map((a) => (
         <g key={a.receptor}>
-          <rect
-            x={recX}
-            y={a.y - 26}
-            width={244}
-            height={52}
-            rx={12}
-            fill="var(--panel)"
-            stroke={a.color}
-            strokeOpacity="0.5"
-            strokeWidth="var(--stroke-fine)"
-          />
-          <text
-            x={recX + 16}
-            y={a.y - 4}
-            fill="var(--color-ink)"
-            fontSize="15"
-            fontWeight="600"
-            fontFamily="var(--font-space-grotesk), sans-serif"
-          >
-            {a.receptor}
-          </text>
-          <text x={recX + 16} y={a.y + 15} fill="var(--color-ink)" fillOpacity="0.55" fontSize="12">
-            {a.effect}
-          </text>
+          <rect x={recX} y={a.y - 26} width={244} height={52} rx={2} fill={INSET} stroke={RECEPTOR} strokeWidth="2.5" />
+          <rect x={recX} y={a.y - 26} width={8} height={52} fill={RECEPTOR} />
+          <text x={recX + 20} y={a.y - 4} fill={INK} fontSize="15">{a.receptor}</text>
+          <text x={recX + 20} y={a.y + 15} fill={INK} fontSize="12">{a.effect}</text>
         </g>
       ))}
     </svg>
@@ -1211,15 +1164,31 @@ const FIGURES: Record<string, HormoneFigure> = {
     alt: "Retatrutide's single peptide signalling through three receptors",
     caption: (
       <>
-        Retatrutide activates GLP-1R, GIPR, and GCGR. Each branch shows a selected physiological effect. Branch width carries no potency information.
+        Retatrutide activates GLP-1R, GIPR, and GCGR. Each branch is labeled with a selected physiological effect of that receptor. Branch width carries no potency information.
       </>
     ),
+    plate: {
+      pair: "metabolic",
+      credit: (
+        <>
+          Receptor agonism: <a href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Cell Metab 2022, PMID 35985340</a>.
+          Branch labels summarize each receptor’s established physiology, not effects measured for retatrutide.
+        </>
+      ),
+      textVersion: (
+        <>
+          <p>Schematic. One retatrutide peptide connects to three receptors with branches of equal weight.</p>
+          <ul>{RETATRUTIDE_ARMS.map((a) => <li key={a.receptor}>{a.receptor}: {a.effect}.</li>)}</ul>
+          <p>Branch width does not show potency. The developing group studied food intake and energy expenditure in animals.</p>
+        </>
+      ),
+    },
     compact: (
       <div>
         <p className="text-sm font-semibold">Retatrutide activates three receptors</p>
         <dl className="mt-3 grid gap-3">
           {RETATRUTIDE_ARMS.map(({ receptor, effect, color }) => (
-            <div key={receptor} className="border-l-2 pl-3" style={{ borderColor: color, borderStyle: color.includes("purple") ? "dashed" : "solid" }}>
+            <div key={receptor} className="border-l-2 pl-3" style={{ borderColor: color }}>
               <dt className="font-semibold">{receptor}</dt>
               <dd className="text-sm text-secondary">{effect}</dd>
             </div>

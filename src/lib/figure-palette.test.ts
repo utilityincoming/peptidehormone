@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import {
+  EVIDENCE_INK, EVIDENCE_RAMP, EVIDENCE_TIERS, EVIDENCE_TOKEN, FAMILY_INK_PAIR, INK_PAIRS,
+  LIGAND_AMBER, PLATE_INSET, contrast, lightness, type Theme,
+} from "./figure-palette";
+import { FAMILIES } from "./families";
+
+const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+const token = (name: string) => {
+  const m = css.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`));
+  assert.ok(m, name);
+  return m[1].toUpperCase();
+};
+const SURFACE: Record<Theme, string[]> = { light: ["#F2ECE1", "#F7F3EB"], dark: ["#1A1714", "#1E1B18"] };
+const CONCRETE: Record<Theme, string> = { light: "#D9D3C7", dark: "#2A2622" };
+
+test("the evidence ramp runs cool to warm with monotonic lightness in both themes", () => {
+  const light = EVIDENCE_TIERS.map((t) => lightness(EVIDENCE_RAMP[t].light));
+  const dark = EVIDENCE_TIERS.map((t) => lightness(EVIDENCE_RAMP[t].dark));
+  for (let i = 1; i < 5; i++) {
+    // At least 10 L* between neighbours, so adjacent grades separate in grayscale.
+    assert.ok(light[i] - light[i - 1] >= 10, `light ${EVIDENCE_TIERS[i]}`);
+    assert.ok(dark[i - 1] - dark[i] >= 10, `dark ${EVIDENCE_TIERS[i]}`);
+  }
+});
+
+test("globals.css mirrors the ramp and the printed tier ink", () => {
+  for (const t of EVIDENCE_TIERS) {
+    assert.equal(token(`--evidence-${EVIDENCE_TOKEN[t]}`), EVIDENCE_RAMP[t].light, t);
+  }
+  const ink = ["established", "clinical", "investigational", "preclinical", "limited"].map((n) => token(`--tier-${n}`));
+  assert.deepEqual(ink, EVIDENCE_TIERS.map((t) => EVIDENCE_INK[t].light));
+});
+
+test("printed tier ink clears 4.5:1 on surfaces and its own pill tint, ordered like the ramp", () => {
+  for (const theme of ["light", "dark"] as Theme[]) {
+    const levels = EVIDENCE_TIERS.map((t) => lightness(EVIDENCE_INK[t][theme]));
+    for (let i = 1; i < 5; i++) {
+      assert.ok(theme === "light" ? levels[i] > levels[i - 1] : levels[i] < levels[i - 1], `${theme} order`);
+    }
+    for (const t of EVIDENCE_TIERS) {
+      for (const ground of [...SURFACE[theme], CONCRETE[theme]]) {
+        assert.ok(contrast(EVIDENCE_INK[t][theme], ground) >= 4.5, `${theme} ${t} on ${ground}`);
+      }
+    }
+  }
+});
+
+test("the three darkest light swatches meet 3:1 alone; pale ones rely on the ink hairline", () => {
+  assert.match(css, /\.evidence-ramp \{[^}]*border: 1px solid color-mix\(in srgb, var\(--ink\) 72%/);
+  assert.ok(contrast("#4F4A44", "#F2ECE1") >= 3); // the 72% ink hairline on bone, rounded down
+  for (const t of ["Established", "Clinical", "Investigational"] as const) {
+    assert.ok(contrast(EVIDENCE_RAMP[t].light, "#F2ECE1") >= 3, t);
+  }
+});
+
+test("each ink pair separates ligand, receptor and inset by 3:1 in both themes", () => {
+  for (const theme of ["light", "dark"] as Theme[]) {
+    const inset = PLATE_INSET[theme];
+    const ligand = LIGAND_AMBER[theme];
+    assert.ok(contrast(ligand, inset) >= 3, `${theme} ligand/inset`);
+    for (const [key, pair] of Object.entries(INK_PAIRS)) {
+      const receptor = pair.receptor[theme];
+      assert.ok(contrast(receptor, inset) >= 3, `${theme} ${key} receptor/inset`);
+      assert.ok(contrast(receptor, ligand) >= 3, `${theme} ${key} receptor/ligand`);
+    }
+  }
+});
+
+test("globals.css mirrors the six pairs, the ligand and the inset", () => {
+  assert.equal(Object.keys(INK_PAIRS).length, 6);
+  assert.equal(token("--ink-ligand"), LIGAND_AMBER.light);
+  assert.equal(token("--plate-inset-surface"), PLATE_INSET.light);
+  for (const [key, pair] of Object.entries(INK_PAIRS)) {
+    assert.equal(token(`--ink-pair-${key}`), pair.receptor.light, key);
+    assert.match(css, new RegExp(`\\.figure-plate\\[data-ink-pair="${key}"\\] \\{ --plate-receptor: var\\(--ink-pair-${key}\\); \\}`));
+  }
+});
+
+test("every family maps to one sanctioned pair", () => {
+  for (const f of FAMILIES) assert.ok(FAMILY_INK_PAIR[f.slug] in INK_PAIRS, f.slug);
+  assert.equal(Object.keys(FAMILY_INK_PAIR).length, FAMILIES.length);
+});

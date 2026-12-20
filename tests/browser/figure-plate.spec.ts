@@ -1,0 +1,95 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// Plated routes so far. Rollout adds routes here until every figure is plated.
+const ROUTES = ["/", "/hormones/retatrutide"];
+
+function luminance(rgb: string): number {
+  const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((c) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const ratio = (a: string, b: string) => {
+  const [lo, hi] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+async function plateInks(page: Page, selector: string) {
+  return page.locator(selector).evaluate((plate) => {
+    const style = getComputedStyle(plate);
+    const probe = (v: string) => {
+      const el = document.createElement("i");
+      el.style.color = `var(${v})`;
+      plate.append(el);
+      const c = getComputedStyle(el).color;
+      el.remove();
+      return c;
+    };
+    return { ligand: probe("--plate-ligand"), receptor: probe("--plate-receptor"), inset: probe("--plate-inset"), pair: style.getPropertyValue("--plate-receptor") };
+  });
+}
+
+for (const route of ROUTES) {
+  test(`${route}: every plate carries a mark, caption, source and text version`, async ({ page }) => {
+    await page.goto(route);
+    const plates = page.locator("figure.figure-plate");
+    expect(await plates.count()).toBeGreaterThan(0);
+    for (const plate of await plates.all()) {
+      await expect(plate.locator(".figure-mark")).toHaveText(/^Fig\. \d{2}$/);
+      await expect(plate.locator(".figure-caption-serif")).not.toBeEmpty();
+      await expect(plate.locator(".figure-credit")).toContainText(/Source/);
+      await expect(plate.locator("details.figure-text > summary")).toHaveText("Text version");
+      expect(((await plate.locator(".figure-text-body").textContent()) ?? "").length).toBeGreaterThan(40);
+      const id = await plate.getAttribute("id");
+      const inks = await plateInks(page, `#${id}`);
+      expect(ratio(inks.ligand, inks.inset), `${id} ligand/inset`).toBeGreaterThanOrEqual(3);
+      expect(ratio(inks.receptor, inks.inset), `${id} receptor/inset`).toBeGreaterThanOrEqual(3);
+      expect(ratio(inks.ligand, inks.receptor), `${id} ligand/receptor`).toBeGreaterThanOrEqual(3);
+    }
+  });
+}
+
+test("the hero depicts propagation: one ligand, three deposited panels, a relay to cAMP", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("main section").first().locator("#retatrutide-propagation");
+  await expect(hero).toBeVisible();
+  const svg = hero.locator("svg[role=img]").first();
+  await expect(svg.locator(".plate-arc")).toHaveCount(3);
+  await expect(svg).toContainText("cAMP");
+  for (const id of ["8YW3", "8YW4", "8YW5"]) await expect(hero.getByRole("link", { name: new RegExp(`PDB ${id}`) })).toBeVisible();
+  await expect(hero).toContainText("10 Å");
+  await expect(hero.locator(".figure-text-body")).toContainText("fatty-acid side chain, the G protein and the stabilizing nanobody");
+  await expect(page.locator("main section").first().locator('img[src*="oxytocin-pocket"]')).toHaveCount(0);
+});
+
+test("arcs hold still under reduced motion and the figure keeps its inks without CSS", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const arc = page.locator("#retatrutide-propagation .plate-arc").first();
+  expect(await arc.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await page.evaluate(() => document.querySelectorAll('link[rel="stylesheet"], style').forEach((el) => el.remove()));
+  const strokes = await page.locator("#retatrutide-propagation svg[role=img] path").evaluateAll((paths) =>
+    [...new Set(paths.map((p) => getComputedStyle(p).stroke))]);
+  expect(strokes).not.toContain("none");
+  expect(strokes).toEqual(expect.arrayContaining(["rgb(183, 120, 5)", "rgb(3, 61, 61)"]));
+});
+
+test("the monograph's propagation raster reserves its final size", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  let release!: () => void;
+  const hold = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/artwork/structures/retatrutide-propagation-*", async (route) => { await hold; await route.continue(); });
+  try {
+    await page.goto("/hormones/retatrutide", { waitUntil: "domcontentloaded" });
+    const img = page.locator('#retatrutide-propagation picture img');
+    await img.scrollIntoViewIfNeeded();
+    const size = () => img.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    const before = await size();
+    expect(before[1]).toBeGreaterThan(0);
+    release();
+    await img.evaluate((el) => (el as HTMLImageElement).decode());
+    expect(await size()).toEqual(before);
+    expect(await img.evaluate((el) => (el as HTMLImageElement).currentSrc)).toMatch(/retatrutide-propagation-light-(480|960|1920)\.avif$/);
+  } finally { release(); }
+});

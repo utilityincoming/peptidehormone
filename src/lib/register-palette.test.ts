@@ -22,20 +22,6 @@ function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-test("the evidence ramp runs brass to oxblood to concrete and stays ordered in grayscale", () => {
-  const ramp = [
-    token("--evidence-established"),
-    token("--evidence-clinical"),
-    token("--evidence-investigational"),
-    token("--evidence-preclinical"),
-    token("--evidence-limited"),
-  ];
-  assert.equal(ramp[1], "#7A2B2B");
-  assert.equal(ramp[4], "#D9D3C7");
-  const levels = ramp.map(luminance);
-  for (let i = 1; i < levels.length; i++) assert.ok(levels[i] > levels[i - 1] + 0.02);
-});
-
 test("figure roles keep teal, oxblood, and ligand brass apart", () => {
   const native = token("--figure-agonist");
   const analog = token("--figure-antagonist");
