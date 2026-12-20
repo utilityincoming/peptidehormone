@@ -261,7 +261,7 @@ function ArmSwapFigure() {
   );
   return (
     <EssayPlate n="01" family={insight.family} setInText caption={<>Survodutide keeps GLP-1 and adds glucagon (amber) where tirzepatide adds
-        GIP (blue) — the swapped arm, not a bigger count, is the whole idea.</>}>
+        GIP — the swapped arm, not a bigger count, is the whole idea.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">

@@ -633,7 +633,7 @@ function CagrilintideStackedAxes(): ReactNode {
 }
 
 /** Amycretin: one peptide, two receptor arms — the unimolecular answer to the
- *  CagriSema two-pen stack. GLP-1R (accent) and AMYR (blue) arms fan from a
+ *  CagriSema two-pen stack. GLP-1R (solid) and AMYR (dashed) arms fan from a
  *  single peptide; a small "oral + SC" tag under the peptide names the second
  *  ambition, formulation breadth. */
 function AmycretinUnimolecular(): ReactNode {
@@ -1213,7 +1213,7 @@ const FIGURES: Record<string, HormoneFigure> = {
     alt: "Survodutide's single peptide signalling through the GLP-1 and glucagon receptors, with the GIP arm left unplayed",
     caption: (
       <>
-        The same two-arm shape as tirzepatide, one arm swapped. The blue GIP
+        The same two-arm shape as tirzepatide, one arm swapped. The GIP
         note is dashed out; in its place the amber glucagon arm reaches the{" "}
         <em>liver</em> — the energy-expenditure and hepatic-fat lever that makes
         this a dual agonist aimed as much at MASH as at the scale.

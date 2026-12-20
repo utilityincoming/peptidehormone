@@ -19,7 +19,7 @@ The name is Peptide Hormone. Sentence case in running text, title case in the wo
 
 The register is a two-ink print on bone. Ink is `#14110F`. Ground is bone `#F2ECE1`, panels are concrete `#D9D3C7`, the primary ink is Pacific teal `#0F5E63`, and the accent ink is oxblood `#7A2B2B`. Brass `#A98B4E` is the hairline. The bond in the mark uses the darkened ligand brass `#6B5424`. The key `coral` in `brand.json` remains the oxblood node so older callers keep a color.
 
-Data series in charts use teal for the native or agonist arm and oxblood for the analog or antagonist arm. A third series stays on the oxblood plate and is drawn dashed; a fourth is dotted. The amber text token stays darkened brass `#6B5424`, which clears 4.5:1 on concrete. Hairline brass stays `#A98B4E` and is not used for text.
+Data series in charts use teal for the native or agonist arm and oxblood for the analog or antagonist arm. A third series stays on the oxblood plate and is drawn dashed; a fourth is dotted. Inside a figure plate the receptor ink is the family's instead (`src/lib/figure-palette.ts`): every series token resolves to that one ink, and series separate by stroke pattern alone, first solid, second dashed, third dotted, fourth dash-dot. Ligand stays amber. Captions name a series by its pattern or its label, never by a color. The amber text token stays darkened brass `#6B5424`, which clears 4.5:1 on concrete. Hairline brass stays `#A98B4E` and is not used for text.
 
 ## Figure plates
 
