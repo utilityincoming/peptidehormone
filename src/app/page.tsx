@@ -16,7 +16,7 @@ import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
 import { getHormone, HORMONES } from "@/lib/hormones";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { FamilyGlyph } from "@/components/FamilyGlyph";
+import { FamilyEmblem } from "@/components/FamilyEmblem";
 import { InsightCover } from "@/components/InsightCover";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
@@ -259,7 +259,7 @@ export default function Home() {
                           "color-mix(in oklab, currentColor 12%, transparent)",
                       }}
                     >
-                      <FamilyGlyph slug={f.slug} className="h-5 w-5" />
+                      <FamilyEmblem slug={f.slug} size={24} />
                     </span>
                     <h3 className={`min-w-0 flex-1 font-display text-lg font-semibold leading-snug ${f.accent}`}>
                       {f.name}
