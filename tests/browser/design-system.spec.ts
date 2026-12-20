@@ -67,6 +67,9 @@ test("the catalog index shows twelve hairline rows with a sticky header", async 
         display: row ? getComputedStyle(row).display : "",
         pinned: row ? getComputedStyle(row.querySelector("td")!).position : "",
         sameLine: cells.every((c) => Math.abs(c.top - top) < 1 && c.bottom <= top + rowH + 1),
+        // Evidence sits next to the name, inside the frame before any sideways scroll.
+        evidenceHead: el.querySelectorAll("thead th")[1]?.textContent?.trim() ?? "",
+        evidenceInView: cells[1] ? cells[1].right <= el.getBoundingClientRect().right + 1 : false,
         visible: Math.floor((el.clientHeight - headH) / rowH),
         sticky: head ? getComputedStyle(head).position : "",
         pageOverflow: document.documentElement.scrollWidth,
@@ -75,6 +78,8 @@ test("the catalog index shows twelve hairline rows with a sticky header", async 
     expect(metrics.display).toBe("table-row");
     expect(metrics.sameLine).toBe(true);
     expect(metrics.pinned).toBe("sticky");
+    expect(metrics.evidenceHead).toBe("Evidence");
+    expect(metrics.evidenceInView).toBe(true);
     expect(metrics.visible).toBe(12);
     expect(metrics.sticky).toBe("sticky");
     expect(metrics.pageOverflow).toBe(width);
