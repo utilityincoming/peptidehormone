@@ -71,15 +71,12 @@
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
-  /* Evidence ramp: cool (Established) to warm (Limited). Lightness rises about
-     14 L* per step, so the order holds in grayscale. Source of truth:
-     src/lib/figure-palette.ts. Swatches carry an ink hairline; the tier name
-     is always printed beside them. */
-  --evidence-established: #013B61;
-  --evidence-clinical: #05676B;
-  --evidence-investigational: #678A60;
-  --evidence-preclinical: #C3A564;
-  --evidence-limited: #EDC8A8;
+  /* Cool to warm, at least 10 L* per step. See figure-palette.ts. */
+  --evidence-established: #000934;
+  --evidence-clinical: #002A2E;
+  --evidence-investigational: #074610;
+  --evidence-preclinical: #774A00;
+  --evidence-limited: #B0531C;
   /* Figure plates: one amber ligand and one receptor ink per context. Each
      clears 3:1 against the other and against the plate inset. */
   --plate-inset-surface: #F7F3EB;
@@ -955,6 +952,17 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .figure-swatch { width: 16px; height: 8px; border-radius: 1px; }
 .figure-text summary { cursor: pointer; font-size: 12px; color: var(--text-secondary); }
 .scale-bar { font-size: 11px; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --evidence-established: #C5FEFF;
+    --evidence-clinical: #87E4EA;
+    --evidence-investigational: #91C67B;
+    --evidence-preclinical: #BF9538;
+    --evidence-limited: #C3672F;
+  }
+  /* The surrounding paper remains light. Give the inverted scale its own ground. */
+  :root .evidence-ramp { border-color: #1A1714; box-shadow: 0 0 0 1px #1A1714; }
+}
 .evidence-ramp {
   display: inline-block;
   width: 2.5rem;
