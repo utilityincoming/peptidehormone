@@ -5,13 +5,16 @@ import { QuarterlyProfiles } from "@/components/QuarterlyTrials";
 import { Container } from "@/components/site";
 import data from "./q4-2026.json";
 import styles from "./pipeline.module.css";
+import { FigurePlate } from "@/components/figure/FigurePlate";
+import { NEUTRAL_PAIR } from "@/lib/figure-palette";
 
 const base = "/landscape/2026-q4";
 const permalink = "https://peptidehormone.com/pipeline#q4-2026";
 const study = "https://clinicaltrials.gov/study/";
 const application = "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=";
 
-function Figure({ kind, title, note }: {
+function Figure({ n, kind, title, note }: {
+  n: string;
   kind: "phases" | "locations";
   title: string;
   note: string;
@@ -19,8 +22,11 @@ function Figure({ kind, title, note }: {
   const rows = data[kind];
   const max = Math.max(...rows.map(([, count]) => Number(count)));
   return (
-    <figure className={styles.chart}>
-      <figcaption className="font-display text-xl font-semibold">{title}</figcaption>
+    <FigurePlate n={n} id={`landscape-${kind}`} label={title} reference="ClinicalTrials.gov, Q4 2026" pair={NEUTRAL_PAIR}
+      className={styles.chart}
+      caption={<>{note}</>}
+      credit={<>Counted from a ClinicalTrials.gov registry sample of trials naming a catalog drug, October 1 – December 14, 2026.</>}
+      textVersion={<p>The chart is a list: each {kind === "phases" ? "phase" : "location"} and its trial count read in order, largest first, with styles turned off.</p>}>
       <dl className="my-5 space-y-3">
         {rows.map(([name, count]) => (
           <div className={styles.bar} key={name}>
@@ -32,7 +38,6 @@ function Figure({ kind, title, note }: {
           </div>
         ))}
       </dl>
-      <p className="mb-2 text-sm leading-6 text-secondary">{note}</p>
       <div className="mt-auto flex flex-wrap gap-x-5">
         {["svg", "png"].map(format => (
           <a key={format} href={`${base}/${kind}.${format}`} download>
@@ -40,7 +45,7 @@ function Figure({ kind, title, note }: {
           </a>
         ))}
       </div>
-    </figure>
+    </FigurePlate>
   );
 }
 
@@ -65,9 +70,9 @@ export function Landscape() {
           </dl>
         </header>
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          <Figure kind="phases" title="Trials by registered phase"
+          <Figure n="01" kind="phases" title="Trials by registered phase"
             note="Each bar counts distinct trials. A combined Phase 2/3 study occupies its own category. The ladder above tracks molecules." />
-          <Figure kind="locations" title="Most frequent study locations"
+          <Figure n="02" kind="locations" title="Most frequent study locations"
             note={`${data.located} trials listed sites across ${data.places} countries and territories. Each trial counts once per location, even with multiple sites there.`} />
         </div>
         <div className={styles.notes}>

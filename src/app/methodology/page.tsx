@@ -14,6 +14,8 @@ import { REFERENCES } from "@/lib/references";
 import { TierBadge, EvidenceFloor } from "@/components/evidence";
 import { TIERS as TIER_META, TIER_ORDER, type Claim, type Tier } from "@/lib/evidence/types";
 import { COMPOUND_TIERS, type CompoundTier } from "@/lib/evidence/compound";
+import { FigurePlate } from "@/components/figure/FigurePlate";
+import { NEUTRAL_PAIR } from "@/lib/figure-palette";
 
 // Publish the same six devices and prohibited-language inventory used by editors.
 const voice = readFileSync("VOICE.md", "utf8");
@@ -151,7 +153,7 @@ export default function Methodology() {
                 <Em>strength of the evidence</Em>, not how interesting or promising the
                 molecule is.
               </P>
-              <EvidenceLadder />
+              <EvidenceLadder n="01" />
             </Section>
 
             <Section title="Tiering the claim, not the compound">
@@ -167,7 +169,7 @@ export default function Methodology() {
                 promising it is. A well-replicated rodent study is still <Em>preclinical</Em>.
                 Raising an evidence grade requires a source.
               </P>
-              <ClaimTierStandard />
+              <ClaimTierStandard n="02" />
             </Section>
 
             <Section kicker="Lot verification" title="Reading lab reports">
@@ -290,39 +292,32 @@ export default function Methodology() {
 }
 
 /* ── Evidence ladder: five rungs, strongest at the top ── */
-function EvidenceLadder() {
+function EvidenceLadder({ n }: { n: string }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <FigurePlate n={n} id="evidence-ladder" label="Evidence ladder" reference="Five tiers, strongest first" pair={NEUTRAL_PAIR}
+      caption={<>The badge grades the weight of the evidence, not how promising the molecule is.</>}
+      credit={<>This site&rsquo;s evidence standard, defined on this page.</>}
+      textVersion={<p>The ladder is a list: each tier&rsquo;s name and definition read in order, strongest first, with styles turned off.</p>}>
       <ol className="divide-y divide-ink/[0.06]">
-        {TIERS.map((tier, i) => {
-          // Fade the accent rail from full (Established) to faint (Limited).
-          const opacity = 1 - i * 0.17;
-          return (
-            <li key={tier.name} className="flex gap-4 p-5">
-              <div className="flex flex-col items-center pt-0.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-accent"
-                  style={{ opacity }}
-                  aria-hidden
-                />
-                {i < TIERS.length - 1 && (
-                  <span className="mt-1 w-px flex-1 bg-ink/10" aria-hidden />
-                )}
-              </div>
-              <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-wide text-accent">
-                  {tier.name}
-                </h3>
-                <p className="mt-1.5 text-[15px] leading-7 text-ink/75">{tier.body}</p>
-              </div>
-            </li>
-          );
-        })}
+        {TIERS.map((tier, i) => (
+          <li key={tier.name} className="flex gap-4 p-5">
+            <div className="flex flex-col items-center pt-1">
+              {/* The tier's own ramp swatch: cool for Established through warm for Limited. */}
+              <i className="evidence-ramp" data-tier={tier.name} aria-hidden />
+              {i < TIERS.length - 1 && (
+                <span className="mt-1 w-px flex-1 bg-ink/10" aria-hidden />
+              )}
+            </div>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-wide text-accent">
+                {tier.name}
+              </h3>
+              <p className="mt-1.5 text-[15px] leading-7 text-ink/75">{tier.body}</p>
+            </div>
+          </li>
+        ))}
       </ol>
-      <figcaption className="border-t border-ink/[0.06] px-5 py-3 text-center text-xs text-ink/40">
-        The badge grades the weight of the evidence — not how promising the molecule is.
-      </figcaption>
-    </figure>
+    </FigurePlate>
   );
 }
 
@@ -365,9 +360,17 @@ const DEMO_CLAIMS: Claim[] = [
   demoClaim("reported_dose_range", "community", "dose_convention"),
 ];
 
-function ClaimTierStandard() {
+function ClaimTierStandard({ n }: { n: string }) {
   return (
-    <figure className="space-y-6 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-6">
+    <FigurePlate n={n} id="claim-tier-standard" label="Claim-level standard" reference="Illustrative record" pair={NEUTRAL_PAIR}
+      caption={<>Illustrative: a rendering of the standard, not claims about any one molecule. The floor is computed from
+        the per-claim tiers, so a page is only as strong as its weakest load-bearing claim. The catalog&rsquo;s single
+        badge is that floor, surfaced up front.</>}
+      credit={<>This site&rsquo;s claim standard, defined on this page; the records shown are made up for the example.</>}
+      textVersion={<p>Six provenance tiers, strongest first, each with its badge, name and definition, then two badges of the
+        same tier showing a current and a stale date, then the computed page-level floor for three example claims. All of
+        it reads as text with styles turned off.</p>}>
+      <div className="space-y-6">
       {/* Legend — the six provenance tiers, strongest first */}
       <ul className="space-y-3">
         {TIER_ORDER.map((tier) => (
@@ -403,11 +406,7 @@ function ClaimTierStandard() {
         </div>
       </div>
 
-      <figcaption className="border-t border-ink/[0.06] pt-4 text-xs leading-5 text-ink/40">
-        Illustrative — a rendering of the standard, not claims about any one molecule. The
-        floor is computed from the per-claim tiers: a page is only as strong as its weakest
-        load-bearing claim. The catalog&rsquo;s single badge is that floor, surfaced up front.
-      </figcaption>
-    </figure>
+      </div>
+    </FigurePlate>
   );
 }

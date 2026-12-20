@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-trial-that-hasnt-reported")!;
 
@@ -249,8 +250,8 @@ function HumanRecordFigure() {
   const trialRows = rows(60, 10);
   const trialH = trialRows * step;
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram
+    <EssayPlate n="01" family={insight.family} caption={<>Each square on the left represents one enrollment across three reports. The right shows planned enrollment in the hamstring trial.</>}>
+      <EssayDiagram plated
         viewBox={`0 0 560 ${y0 + Math.max(rows(16, 8) * step + 24 + rows(12, 8) * step + 24 + step, trialH * 2 + 40) + 30}`}
         className="mx-auto w-full max-w-lg"
         role="img"
@@ -278,9 +279,6 @@ function HumanRecordFigure() {
         {grid(60, 10, col2, y0 + trialH + 12, "transparent", "var(--color-ink)", true)}
         <text x={col2 + 10 * step + 6} y={y0 + trialH + 22} fill="var(--color-ink)" fillOpacity="0.6" fontSize="10" fontFamily="var(--font-mono, monospace)">placebo · 60</text>
       </EssayDiagram>
-      <figcaption className="mt-3 text-center text-xs leading-5 text-ink/50">
-        Each square on the left represents one enrollment across three reports. The right shows planned enrollment in the hamstring trial.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

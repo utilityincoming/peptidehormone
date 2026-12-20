@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
+import { FigurePlate } from "@/components/figure/FigurePlate";
 import Image from "next/image";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
@@ -269,12 +270,14 @@ export default function Home() {
               <p className="mb-4 leading-7 text-secondary">
                 The hormone is nine amino acids long, and a bond between two cysteines closes part of it into that ring.
               </p>
-              <figure className="structure-cover">
+              <FigurePlate n="02" id="oxytocin-pocket" label="Structure study" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
+                caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
+                credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
+                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. The sequence and the signal it starts are drawn in the next figure.</p>}>
                 <Image src="/artwork/oxytocin-pocket.webp" alt="Oxytocin nestled in its receptor’s binding pocket" width={960} height={640} sizes="(min-width: 1024px) 672px, 95vw" />
                 <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
-                <figcaption><span>Oxytocin bound to its receptor</span><a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a></figcaption>
-              </figure>
-              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="02" /></div>
+              </FigurePlate>
+              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="03" /></div>
               <Link href="/hormones/oxytocin" className={styles.specimenLink}>
                 Explore oxytocin <span aria-hidden>→</span>
               </Link>

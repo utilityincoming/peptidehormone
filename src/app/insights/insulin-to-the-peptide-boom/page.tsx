@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("insulin-to-the-peptide-boom")!;
 
@@ -222,8 +223,10 @@ function Timeline() {
   const yAt = (i: number) => padTop + i * row;
 
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
-      <EssayDiagram smallestLabel={15} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Timeline of peptide medicine from 1922 to 2026">
+    <EssayPlate n="01" family={insight.family}
+      caption={<>Peptide medicine on one rail, from insulin in 1922 to 2026: each tick is a milestone named in this essay.</>}
+      textVersion={<ul>{items.map((it) => <li key={it.year}>{it.year}: {it.label}</li>)}</ul>}>
+      <EssayDiagram plated smallestLabel={15} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Timeline of peptide medicine from 1922 to 2026">
         <line x1={railX} y1={yAt(0)} x2={railX} y2={yAt(items.length - 1)} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="2" />
         {items.map((it, i) => (
           <g key={it.year}>
@@ -238,6 +241,6 @@ function Timeline() {
           </g>
         ))}
       </EssayDiagram>
-    </figure>
+    </EssayPlate>
   );
 }

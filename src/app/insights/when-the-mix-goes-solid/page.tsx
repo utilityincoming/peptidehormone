@@ -485,7 +485,8 @@ function ReceptorReadout() {
     { h: "Aggregate", s: "Not a ligand. Missing dose, undesigned depot, and a repetitive particle the immune system is better at seeing.", c: "var(--accent-rose)" },
   ];
   return (
-    <figure className="my-2 overflow-hidden reference-card bg-surface p-4">
+    <EssayPlate n="03" family={insight.family} setInText caption={<>Four species one blend can hand the body. Only the first is the molecule
+        the label, the protocol, or the receptor pharmacology was about.</>}>
       <div className="grid gap-3 sm:grid-cols-2">
         {cols.map((col) => (
           <div key={col.h} className="rounded-xl border border-ink/10 bg-panel/50 p-4">
@@ -494,10 +495,6 @@ function ReceptorReadout() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        Four species one blend can hand the body. Only the first is the molecule
-        the label, the protocol, or the receptor pharmacology was about.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

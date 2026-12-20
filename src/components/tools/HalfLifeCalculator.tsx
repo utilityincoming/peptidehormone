@@ -1,6 +1,7 @@
 "use client";
 
-import { InstrumentHeader } from "@/components/InstrumentHeader";
+import { FigurePlate } from "@/components/figure/FigurePlate";
+import { NEUTRAL_PAIR } from "@/lib/figure-palette";
 import { track } from "@vercel/analytics";
 import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useMemo, useState } from "react";
@@ -325,8 +326,19 @@ export default function HalfLifeCalculator({
         : "Enter a positive half-life, interval and dose. Leave the second half-life blank for a single curve."}</p>
       {/* Chart */}
       {chart && (
-        <figure id="modeled-curve" tabIndex={-1} className="scientific-frame scroll-mt-24">
-      <InstrumentHeader model label="Elimination" reference={logTime ? "Time · shifted log scale" : "Time · linear scale"} />
+        <div id="modeled-curve" tabIndex={-1} className="scroll-mt-24">
+        <FigurePlate n="01" id="half-life-calculator" model label="Elimination" reference={logTime ? "Time · shifted log scale" : "Time · linear scale"} pair={NEUTRAL_PAIR}
+          caption={<>
+            Eight equal doses enter at the selected interval. After the eighth, the plot follows washout for five half-lives of the slower curve.
+            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="/tools/half-life#model-assumptions">Model equations and assumptions</a>
+          </>}
+          credit={<>Computed in your browser from the half-life, dose and interval you entered. A one-compartment model, not measured data.</>}
+          textVersion={<ul>
+            <li>Half-life: {halfLife} {UNIT_LABEL[unit]}{compare.trim() ? `; second half-life ${compare} ${UNIT_LABEL[unit]}` : ""}.</li>
+            <li>Dose {dose} every {interval} {UNIT_LABEL[unit]}.</li>
+            {ready && <li>Steady-state range {fmt(troughSS, 0)}–{fmt(peakSS, 0)}, reached in about {dur(timeToSteady, unit)}; accumulation {fmt(accumulation, 2)}×.</li>}
+            {durationRows.map((r) => <li key={r.pct}>Down to {r.pct}: {dur(r.t, unit)}.</li>)}
+          </ul>}>
           <h3 className="font-display text-lg font-semibold">Modeled concentration over time</h3>
           <label className="figure-note mt-2 flex items-center gap-2">Time scale
             <select className="rounded border bg-surface p-1" value={logTime ? "log" : "linear"} onChange={e => setLogTime(e.target.value === "log")}>
@@ -405,11 +417,8 @@ export default function HalfLifeCalculator({
               ].filter(Boolean).join("\n")}
             />
           </div>
-          <figcaption className="figure-caption">
-            Eight equal doses enter at the selected interval. After the eighth, the plot follows washout for five half-lives of the slower curve.
-            Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="/tools/half-life#model-assumptions">Model equations and assumptions</a>
-          </figcaption>
-        </figure>
+        </FigurePlate>
+        </div>
       )}
     </div>
   );

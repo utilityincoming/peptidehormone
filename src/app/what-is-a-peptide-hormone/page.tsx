@@ -2,6 +2,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FigurePlate } from "@/components/figure/FigurePlate";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
@@ -119,7 +120,7 @@ export default function WhatIsAPeptideHormone() {
                 another way in the gut to make <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>
                 {" "}— same source, different scissors, different hormone.
               </P>
-              <BiosynthesisFigure />
+              <BiosynthesisFigure n="01" />
             </Section>
 
             <Section title="What peptide hormones do: their functions">
@@ -233,18 +234,26 @@ export default function WhatIsAPeptideHormone() {
    active peptides. Worked with proglucagon, the catalog's own example, so the
    fragments link back to real monographs. Pure inline SVG with theme CSS vars so
    it renders on the surrounding paper surface and honors the surrounding type scale. */
-function BiosynthesisFigure() {
+function BiosynthesisFigure({ n }: { n: string }) {
   return (
-    <figure className="mt-8 rounded-2xl border border-ink/10 bg-surface-deep/60 p-6">
+    <FigurePlate n={n} id="biosynthesis" label="Biosynthesis" reference="Proglucagon, schematic" pair="metabolic" className="mt-8"
+      caption={<>
+        One gene, one precursor, several hormones. Proglucagon is cut one way in the
+        pancreatic alpha cell to release glucagon, and another in the intestinal
+        L-cell to release GLP-1 and GLP-2 — which is why the same chain can both
+        raise and lower the body&rsquo;s response to a meal.
+      </>}
+      credit={<>Drawn for this primer from the processing of proglucagon. A schematic, not to scale.</>}
+      textVersion={<p>A preprohormone loses its signal peptide in the endoplasmic reticulum to become a prohormone, proglucagon. Prohormone convertases then cut it at paired basic residues into the active peptides: GLP-1, glucagon and GLP-2.</p>}>
       <svg viewBox="0 0 720 250" className="w-full" role="img" aria-label="How a peptide hormone matures: a preprohormone loses its signal peptide to become a prohormone, which convertases cut into the active peptides — shown with proglucagon yielding GLP-1, glucagon, and GLP-2.">
         <defs>
           <marker id="bioArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)" fillOpacity="0.35" />
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)" fillOpacity="0.6" />
           </marker>
         </defs>
 
         {/* Stage 1 — preprohormone (signal peptide + prohormone chain) */}
-        <text x="40" y="38" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.45">
+        <text x="40" y="38" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.78">
           1 · PREPROHORMONE
         </text>
         <rect x="40" y="48" width="110" height="32" rx="6" fill="var(--accent-amber)" fillOpacity="0.22" stroke="var(--accent-amber)" strokeOpacity="0.5" />
@@ -253,22 +262,22 @@ function BiosynthesisFigure() {
         <text x="417" y="68" textAnchor="middle" style={{ fontSize: 12 }} fill="var(--ink)" fillOpacity="0.7">proglucagon chain</text>
 
         {/* Arrow 1 */}
-        <line x1="360" y1="90" x2="360" y2="110" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="1.5" markerEnd="url(#bioArrow)" />
-        <text x="372" y="104" style={{ fontSize: 11 }} fill="var(--ink)" fillOpacity="0.5">signal peptide removed (in the ER)</text>
+        <line x1="360" y1="90" x2="360" y2="110" stroke="var(--ink)" strokeOpacity="0.6" strokeWidth="1.5" markerEnd="url(#bioArrow)" />
+        <text x="372" y="104" style={{ fontSize: 11 }} fill="var(--ink)" fillOpacity="0.78">signal peptide removed (in the ER)</text>
 
         {/* Stage 2 — prohormone */}
-        <text x="154" y="130" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.45">
+        <text x="154" y="130" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.78">
           2 · PROHORMONE
         </text>
         <rect x="154" y="140" width="526" height="32" rx="6" fill="var(--ink)" fillOpacity="0.08" stroke="var(--ink)" strokeOpacity="0.14" />
         <text x="417" y="160" textAnchor="middle" style={{ fontSize: 12 }} fill="var(--ink)" fillOpacity="0.7">proglucagon</text>
 
         {/* Arrow 2 */}
-        <line x1="417" y1="182" x2="417" y2="200" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="1.5" markerEnd="url(#bioArrow)" />
-        <text x="429" y="196" style={{ fontSize: 11 }} fill="var(--ink)" fillOpacity="0.5">convertases cut at paired basic residues</text>
+        <line x1="417" y1="182" x2="417" y2="200" stroke="var(--ink)" strokeOpacity="0.6" strokeWidth="1.5" markerEnd="url(#bioArrow)" />
+        <text x="429" y="196" style={{ fontSize: 11 }} fill="var(--ink)" fillOpacity="0.78">convertases cut at paired basic residues</text>
 
         {/* Stage 3 — active peptides */}
-        <text x="40" y="222" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.45">
+        <text x="40" y="222" className="fill-current" style={{ fontSize: 12, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }} fill="var(--ink)" fillOpacity="0.78">
           3 · ACTIVE PEPTIDES
         </text>
         <g>
@@ -280,12 +289,6 @@ function BiosynthesisFigure() {
           <text x="592" y="225" textAnchor="middle" style={{ fontSize: 12 }} fill="var(--ink)" fillOpacity="0.85">GLP-2</text>
         </g>
       </svg>
-      <figcaption className="mt-4 border-t border-ink/[0.06] pt-4 text-sm leading-6 text-ink/55">
-        One gene, one precursor, several hormones. Proglucagon is cut one way in the
-        pancreatic alpha cell to release glucagon, and another in the intestinal
-        L-cell to release GLP-1 and GLP-2 — which is why the same chain can both
-        raise and lower the body&rsquo;s response to a meal.
-      </figcaption>
-    </figure>
+    </FigurePlate>
   );
 }

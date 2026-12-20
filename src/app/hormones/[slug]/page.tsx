@@ -1,13 +1,14 @@
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
-import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { sequenceFor } from "@/lib/sequences";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
 import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
 import { FigurePlate } from "@/components/figure/FigurePlate";
+import { findDescription } from "@/components/figure/describe";
+import { inkPairForFamily } from "@/lib/figure-palette";
 import { ThymosinClinicalEvidence, ThymosinPharmacistQuestions, ThymosinVialGuide } from "@/components/ThymosinClinicalEvidence";
 import { BpcHumanEvidence } from "@/components/BpcHumanEvidence";
 import type { Metadata } from "next";
@@ -47,7 +48,6 @@ const essayLinkLabels: Readonly<Record<string, string>> = {
   "the-clock-you-cant-audit": "Epitalon and the evidence for longevity",
 };
 
-const PLATED_MONOGRAPHS = new Set(["retatrutide", "oxytocin"]);
 
 export function generateStaticParams() {
   return HORMONES.map((h) => ({ slug: h.slug }));
@@ -109,8 +109,10 @@ export default async function HormonePage({
   const evidenceFloor = monographFloor(h);
 
   const figure = hormoneFigure(h.slug);
-  // Plated monographs. The rest join at rollout, once each figure has a credit and text version.
-  const plated = PLATED_MONOGRAPHS.has(h.slug);
+  // Figures are numbered in the order this page renders them.
+  let figureCount = 0;
+  const nextFigure = () => String(++figureCount).padStart(2, "0");
+  const pathwayText = figure && (figure.plate?.textVersion ?? findDescription(figure.svg));
 
   const note = supplierNote(h);
   const bridge = note && <p className="article-prose mt-5">{note.bridge}</p>;
@@ -235,12 +237,15 @@ export default async function HormonePage({
             <ProfileReceptorActions hormone={h} />
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
-              <SignalPlate hormone={h} plate={plated ? { n: "01" } : undefined} />
-              {h.slug === "oxytocin" && <div className="mt-8"><OxytocinPropagation n="02" raster /></div>}
-              {figure && plated && figure.plate ? (
+              <SignalPlate hormone={h} n={nextFigure()} />
+              {h.slug === "oxytocin" && <div className="mt-8"><OxytocinPropagation n={nextFigure()} raster /></div>}
+              {figure && pathwayText && (
                 <div className="mt-8">
-                  <FigurePlate n="02" id="pathway-schematic" label={h.name} reference="Pathway schematic" pair={figure.plate.pair}
-                    caption={figure.caption} credit={figure.plate.credit} textVersion={figure.plate.textVersion}
+                  <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
+                    pair={figure.plate?.pair ?? inkPairForFamily(h.family)}
+                    caption={figure.caption}
+                    credit={figure.plate?.credit ?? <>Drawn for this monograph from the receptor pharmacology it cites. Arms show which receptors are engaged, not relative potency.</>}
+                    textVersion={typeof pathwayText === "string" ? <p>{pathwayText}</p> : pathwayText}
                     legend={[{ label: "Ligand", role: "ligand" }, { label: "Receptor", role: "receptor" }]}>
                     {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
                     <div className={figure.compact ? "wide-pathway" : undefined}>
@@ -248,21 +253,9 @@ export default async function HormonePage({
                     </div>
                   </FigurePlate>
                 </div>
-              ) : figure ? (
-                <figure className="diagram-frame scientific-frame mt-8">
-      <InstrumentHeader label={h.name} reference="Pathway schematic" />
-                  {figure.compact && <div className="compact-pathway">{figure.compact}</div>}
-                  <div className={figure.compact ? "wide-pathway" : undefined}>
-                    <p className="diagram-hint">Scroll across to read the full diagram.</p>
-                    <div className="diagram-window" role="region" aria-label="Mechanism diagram" tabIndex={0}>{figure.svg}</div>
-                  </div>
-                  <figcaption className="figure-caption">
-                    {figure.caption}
-                  </figcaption>
-                </figure>
-              ) : null}
+              )}
               {h.slug === "retatrutide" && (
-                <div className="mt-8"><RetatrutidePropagation n="03" raster /></div>
+                <div className="mt-8"><RetatrutidePropagation n={nextFigure()} raster /></div>
               )}
             </section>
 
@@ -373,7 +366,7 @@ export default async function HormonePage({
                   )}
                 </div>
                 {h.halfLifeMin ? (
-                  <HalfLifeOverlay hormones={[h]} />
+                  <HalfLifeOverlay hormones={[h]} n={nextFigure()} />
                 ) : h.slug === "bpc-157" ? null : (
                   <p data-profile-washout-empty className="figure-note mt-3">
                     {claimByField.experimental_model && !h.halfLife
@@ -401,7 +394,7 @@ export default async function HormonePage({
 
             {h.slug === "thymosin-alpha-1" && (
               <>
-                <ThymosinClinicalEvidence />
+                <ThymosinClinicalEvidence n={nextFigure()} />
                 <ThymosinPharmacistQuestions />
               </>
             )}

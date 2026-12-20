@@ -73,8 +73,8 @@ export default async function ComparePage({
                 })}
               </Link>
             </div>
-            <figure className="mt-5 rounded-lg border border-ink/10 bg-panel/40 p-5">
-              <figcaption className="font-semibold">Oxytocin and vasopressin have distinct roles</figcaption>
+            <div className="mt-5 rounded-lg border border-ink/10 bg-panel/40 p-5">
+              <h3 className="font-semibold">Oxytocin and vasopressin have distinct roles</h3>
               <dl className="mt-4 grid gap-5 text-sm leading-6 sm:grid-cols-2">
                 <div>
                   <dt className="font-semibold">Oxytocin</dt>
@@ -95,7 +95,7 @@ export default async function ComparePage({
               <div className="tap-row mt-4 flex flex-wrap gap-4 text-sm font-medium text-accent">
                 <Link href="/insights/two-residues-apart" className="underline">Read Two Residues Apart</Link>
               </div>
-            </figure>
+            </div>
           </section>
 
           <section className="mt-16 max-w-2xl">

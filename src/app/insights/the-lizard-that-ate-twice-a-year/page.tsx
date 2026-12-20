@@ -390,7 +390,8 @@ function BestSellers() {
     { code: "—", molecule: "Cagrilintide", slug: "cagrilintide", note: "amylin analog · paired as CagriSema" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>Vendor shorthand: the &ldquo;number&rdquo; is a receptor count, not a GLP
+        version. Names are used to explain the science, not to endorse a source.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
@@ -411,10 +412,6 @@ function BestSellers() {
           ))}
         </tbody>
       </table>
-      <figcaption className="px-4 py-3 text-xs text-ink/40">
-        Vendor shorthand: the &ldquo;number&rdquo; is a receptor count, not a GLP
-        version. Names are used to explain the science, not to endorse a source.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

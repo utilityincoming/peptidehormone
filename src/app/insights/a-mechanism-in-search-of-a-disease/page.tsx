@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("a-mechanism-in-search-of-a-disease")!;
 
@@ -247,7 +248,8 @@ function IndicationFigure() {
     { label: "Barth syndrome", sub: "a cardiolipin (TAZ) defect", verdict: "fit" },
   ];
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-5">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>A broad mitochondrial mechanism that missed its two big controlled trials, and found its foothold in the one disease
+        whose molecular defect is cardiolipin itself — the lipid the drug stabilizes.</>}>
       <div className="text-center font-mono text-[11px] uppercase tracking-wide text-ink/45">
         One mechanism: stabilize cardiolipin
       </div>
@@ -287,10 +289,6 @@ function IndicationFigure() {
           );
         })}
       </ul>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        A broad mitochondrial mechanism that missed its two big controlled trials, and found its foothold in the one disease
-        whose molecular defect is cardiolipin itself — the lipid the drug stabilizes.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

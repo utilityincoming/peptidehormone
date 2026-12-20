@@ -1,4 +1,5 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { findDescription } from "./describe";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { FigurePlate } from "./FigurePlate";
 
@@ -10,36 +11,34 @@ import { FigurePlate } from "./FigurePlate";
    the words a screen reader hears and the words a reader can expand are the
    same words. A diagram without one fails the build. */
 
-function findDescription(node: ReactNode): string | undefined {
-  let found: string | undefined;
-  Children.forEach(node, (child) => {
-    if (found || !isValidElement<{ "aria-label"?: unknown; children?: ReactNode }>(child)) return;
-    const label = child.props["aria-label"];
-    found = typeof label === "string" && label.length > 40 ? label : findDescription(child.props.children);
-  });
-  return found;
-}
-
-export function EssayPlate({ n, family, caption, children, textVersion }: {
+export function EssayPlate({ n, id, family, caption, children, textVersion, setInText = false }: {
   n: string;
+  id?: string;
   /** The essay's family slug; picks the plate's ink pair. */
   family: string;
   caption: ReactNode;
   children: ReactNode;
   /** Defaults to the diagram's aria-label. */
   textVersion?: ReactNode;
+  /** A table or text layout is its own text version: say so instead of describing it. */
+  setInText?: boolean;
 }) {
-  const description = textVersion ?? findDescription(children);
+  const description = textVersion ?? (setInText
+    ? "This figure is set as text, not drawn: its contents above read in order with styles turned off, and a screen reader reads them as they stand."
+    : findDescription(children));
   if (!description) throw new Error(`Essay figure ${n} has no text version: give its diagram an aria-label or pass textVersion.`);
   return (
     <FigurePlate
       n={n}
+      id={id}
       className="my-2 essay-plate"
-      label="Editorial diagram"
       reference="Schematic"
       pair={inkPairForFamily(family)}
       caption={caption}
-      credit={<>Drawn for this essay from the studies it links in the text. A schematic, not deposited data.</>}
+      label={setInText ? "Editorial table" : "Editorial diagram"}
+      credit={setInText
+        ? <>Compiled for this essay from the studies it links in the text.</>
+        : <>Drawn for this essay from the studies it links in the text. A schematic, not deposited data.</>}
       textVersion={typeof description === "string" ? <p>{description}</p> : description}
     >
       {children}

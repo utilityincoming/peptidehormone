@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("where-the-powder-comes-from")!;
 
@@ -43,7 +44,7 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <figure>
+            <EssayPlate n="01" family={insight.family} setInText caption={<>Studio illustration of lyophilized material in a sample vial.</>}>
               <Image
                 src="/editorial/lab-sample-vials.webp"
                 alt="Amber and clear glass sample vials in a stainless-steel rack, with a white powder cake visible in the clear vial."
@@ -52,10 +53,7 @@ export default function Article() {
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="h-auto w-full rounded-2xl border border-ink/10"
               />
-              <figcaption className="mt-2 text-xs text-secondary">
-                Studio illustration of lyophilized material in a sample vial.
-              </figcaption>
-            </figure>
+            </EssayPlate>
             <Section title="Which step happened where?">
               <P>
                 A vial might carry the address of a distributor. Its batch record might name a

@@ -859,7 +859,7 @@ export const SEQUENCES: PeptideSequence[] = [
       { at: 2, kind: "modification", label: "Aib2", detail: "X is aminoisobutyric acid, in place of Ala8 of GLP-1(7–37)." },
       { at: 31, kind: "acylation", label: "Lys31", detail: "A C18 fatty diacid is attached through γ-Glu and two AEEA units. This is Lys37 in GLP-1(7–37) numbering." },
       { at: 32, kind: "modification", label: "Linker 32–35", detail: "Four glycines join the GLP-1 half to the amylin-receptor half." },
-      { at: 36, kind: "modification", label: "Amylin-receptor half", detail: "Residues 36–68 are the disulfide-free amylin-receptor moiety." },
+      { at: 36, kind: "modification", label: "Amylin-receptor half", detail: "Residues 36–68 form the amylin-receptor moiety, which carries no disulfide bond." },
     ],
   },
   {

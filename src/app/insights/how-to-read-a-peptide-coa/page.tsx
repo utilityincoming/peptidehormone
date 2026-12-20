@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("how-to-read-a-peptide-coa")!;
 
@@ -413,7 +414,8 @@ export default function Article() {
 /* ── Anatomy of a certificate: each line, what it measures, and what it cannot see ── */
 function CoaAnatomy() {
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Every line answers one narrow question. The right-hand column is the part the
+        headline purity figure leaves out.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">
           <caption id="scroll-table-caption" className="sr-only">
@@ -440,10 +442,6 @@ function CoaAnatomy() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-ink/[0.06] px-4 py-3 text-center text-xs text-ink/40">
-        Every line answers one narrow question. The right-hand column is the part the
-        headline purity figure leaves out.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

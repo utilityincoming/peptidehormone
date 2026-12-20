@@ -105,6 +105,9 @@ export const FAMILY_INK_PAIR: Record<string, InkPair> = {
   mitochondrial: "mitochondrial",
 };
 
+/** The graphite pair: for figures that belong to no family (tools, methodology, site-wide explainers). */
+export const NEUTRAL_PAIR: InkPair = "mitochondrial";
+
 export function inkPairForFamily(slug: string): InkPair {
   return FAMILY_INK_PAIR[slug] ?? "mitochondrial";
 }

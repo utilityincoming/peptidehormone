@@ -357,7 +357,19 @@ const VOTES: { slug: string; name: string; before: string; tally: string }[] = [
 
 function VoteTable() {
   return (
-    <figure className="my-2 overflow-x-auto reference-card bg-surface p-4">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>Pharmacy Compounding Advisory Committee, 23&ndash;24 July 2026; tallies from the
+        webcast as recorded by{" "}
+        <a
+          href="https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/"
+          className={LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          McDermott Will &amp; Emery
+        </a>
+        , as FDA had not posted summary minutes at review. The last column equals the
+        second because the vote is advisory; it stays that way until rulemaking ends.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full min-w-[32rem] text-left text-[14px] leading-6">
         <thead className="font-mono text-[11px] uppercase tracking-wide text-ink/45">
           <tr>
@@ -388,21 +400,7 @@ function VoteTable() {
             <td className="py-2.5 text-ink/50">Not on 503A list</td>
           </tr>
         </tbody>
-      </table>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        Pharmacy Compounding Advisory Committee, 23&ndash;24 July 2026; tallies from the
-        webcast as recorded by{" "}
-        <a
-          href="https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/"
-          className={LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          McDermott Will &amp; Emery
-        </a>
-        , as FDA had not posted summary minutes at review. The last column equals the
-        second because the vote is advisory; it stays that way until rulemaking ends.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

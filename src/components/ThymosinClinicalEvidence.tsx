@@ -1,4 +1,6 @@
 import { LINK } from "@/components/insight";
+import { FigurePlate } from "@/components/figure/FigurePlate";
+import { inkPairForFamily } from "@/lib/figure-palette";
 
 export function ThymosinVialGuide() {
   return (
@@ -41,11 +43,17 @@ export function ThymosinPharmacistQuestions() {
   );
 }
 
-export function ThymosinSepsisFigure() {
+export function ThymosinSepsisFigure({ n }: { n: string }) {
   return (
-    <figure className="rounded-lg border border-ink/10 bg-panel/40 p-5">
-      <figcaption className="font-semibold">28-day all-cause mortality in TESTS</figcaption>
-      <dl className="mt-3 grid grid-cols-2 gap-4 text-sm">
+    <FigurePlate n={n} id="tests-mortality" label="Trial result" reference="TESTS · phase 3" pair={inkPairForFamily("repair")}
+      caption={<>28-day all-cause mortality in TESTS, thymosin α1 against placebo in adults with sepsis: no statistically significant difference.</>}
+      credit={<>
+        <a href="https://www.bmj.com/content/388/bmj-2024-082583" className={LINK}>Published trial</a>{" · "}
+        <a href="https://www.bmj.com/content/389/bmj.r1098" className={LINK}>BMJ correction</a>
+      </>}
+      textVersion={<p>Thymosin α1: 23.4% mortality at 28 days, 127 of 542 participants. Placebo: 24.1%, 132 of 547.
+        Corrected hazard ratio 0.97, 95% confidence interval 0.76 to 1.24.</p>}>
+      <dl className="grid grid-cols-2 gap-4 text-sm">
         <div><dt>Thymosin α1</dt><dd className="mt-1 text-2xl font-semibold">23.4%</dd><dd>127 of 542</dd></div>
         <div><dt>Placebo</dt><dd className="mt-1 text-2xl font-semibold">24.1%</dd><dd>132 of 547</dd></div>
       </dl>
@@ -53,15 +61,11 @@ export function ThymosinSepsisFigure() {
         Corrected hazard ratio 0.97 (95% confidence interval 0.76–1.24). The
         interval includes the possibility of lower or higher mortality with thymosin α1.
       </p>
-      <p className="mt-2 text-sm">
-        <a href="https://www.bmj.com/content/388/bmj-2024-082583" className={LINK}>Published trial</a>{" · "}
-        <a href="https://www.bmj.com/content/389/bmj.r1098" className={LINK}>BMJ correction</a>
-      </p>
-    </figure>
+    </FigurePlate>
   );
 }
 
-export function ThymosinClinicalEvidence() {
+export function ThymosinClinicalEvidence({ n }: { n: string }) {
   return (
     <section className="mt-12 space-y-5" aria-labelledby="thymosin-trials">
       <h2 id="thymosin-trials" className="scroll-mt-24 font-display text-2xl font-semibold">What did human studies find?</h2>
@@ -71,7 +75,7 @@ export function ThymosinClinicalEvidence() {
         adults with sepsis. The analysis included 1,089 participants. The trial detected no
         statistically significant difference in 28-day all-cause mortality.
       </p>
-      <ThymosinSepsisFigure />
+      <ThymosinSepsisFigure n={n} />
       <h3 className="font-display text-lg font-semibold">Chronic hepatitis B</h3>
       <p className="text-sm leading-7 text-secondary">
         An older <a href="https://pubmed.ncbi.nlm.nih.gov/9581695/" className={LINK}>randomized trial</a>{" "}

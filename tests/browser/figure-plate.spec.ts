@@ -1,7 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Plated routes so far. Rollout adds routes here until every figure is plated.
-const ROUTES = ["/", "/hormones/retatrutide", "/hormones/oxytocin"];
+const ROUTES = [
+  "/", "/hormones/retatrutide", "/hormones/oxytocin", "/hormones/semaglutide", "/hormones/thymosin-alpha-1",
+  "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin", "/methodology", "/pipeline",
+  "/families/neuropeptides", "/why-peptides", "/what-is-a-peptide-hormone",
+];
 
 function luminance(rgb: string): number {
   const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((c) => {
@@ -35,6 +39,10 @@ for (const route of ROUTES) {
     await page.goto(route);
     const plates = page.locator("figure.figure-plate");
     expect(await plates.count()).toBeGreaterThan(0);
+    // Zero figures outside the plate primitive, numbered in reading order.
+    expect(await page.locator("figure:not(.figure-plate)").count()).toBe(0);
+    const marks = await plates.locator(".figure-mark").allTextContents();
+    expect(marks).toEqual(marks.map((_, i) => `Fig. ${String(i + 1).padStart(2, "0")}`));
     for (const plate of await plates.all()) {
       await expect(plate.locator(".figure-mark")).toHaveText(/^Fig\. \d{2}$/);
       await expect(plate.locator(".figure-caption-serif")).not.toBeEmpty();
@@ -98,7 +106,7 @@ test("the oxytocin plate puts coordinates inside the ring and the Gq relay beyon
   await page.goto("/");
   const plate = page.locator("#oxytocin-propagation");
   await expect(plate).toBeVisible();
-  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 02");
+  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 03");
   await expect(plate.getByRole("list", { name: "Oxytocin amino acid sequence" }).locator("li")).toHaveCount(9);
   const svg = plate.locator("svg[role=img]");
   for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG → PKC", "deposited coordinates", "is schematic", "10 Å"]) await expect(svg).toContainText(step);

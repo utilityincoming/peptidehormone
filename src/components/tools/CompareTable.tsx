@@ -146,12 +146,12 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         </section>;
       })}
     </div>
-    {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} />}
+    {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} n="01" />}
     <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 font-medium">
       <input data-compare-differences disabled={hormones.length < 2} type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
     </label>
     {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
-    <MolecularComparison hormones={hormones} diffOnly={diffOnly} />
+    <MolecularComparison hormones={hormones} diffOnly={diffOnly} n={hormones.length === 2 ? "02" : "01"} />
     <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("one-molecule-five-approvals")!;
 
@@ -383,7 +384,9 @@ export default function Article() {
    thing measured each time.                                                    */
 function ClaimTable() {
   return (
-    <figure className="my-2 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-4">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Semaglutide, United States. One molecule; five decisions, each on a different measurement.
+        A selection: it has further approvals, including its tablet forms.</>}>
+      <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full min-w-[34rem] text-left text-[14px] leading-6">
         <caption className="sr-only">
           Five separate FDA approvals of semaglutide, the claim each allowed, what the supporting
@@ -407,11 +410,7 @@ function ClaimTable() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <figcaption className="mt-3 text-center text-xs text-ink/40">
-        Semaglutide, United States. One molecule; five decisions, each on a different measurement.
-        A selection: it has further approvals, including its tablet forms.
-      </figcaption>
-    </figure>
+      </table></div>
+    </EssayPlate>
   );
 }

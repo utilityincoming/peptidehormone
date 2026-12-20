@@ -1,4 +1,3 @@
-import { InstrumentHeader } from "@/components/InstrumentHeader";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { TierBadge } from "@/components/evidence";
@@ -11,6 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { insightLd } from "@/lib/jsonld";
 import { getInsight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
+import { EssayPlate } from "@/components/figure/EssayPlate";
 
 const insight = getInsight("the-triple-agonist")!;
 
@@ -259,7 +259,10 @@ export default function Article() {
 /* ── Published phase 3 weight analyses — not the on-treatment headline ── */
 function TrialTable() {
   return (
-    <figure className="reference-card my-2 overflow-hidden bg-surface">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>The trials report weight change at the highest published dose and with placebo.
+        The analyses include participants who stopped treatment. TRIUMPH-1 and TRIUMPH-2 use
+        the treatment-regimen estimand, and TRIUMPH-4 uses the treatment-policy estimand.
+        Each trial name links to its publication.</>}>
       <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">
           <caption className="sr-only">
@@ -287,13 +290,7 @@ function TrialTable() {
           </tbody>
         </table>
       </div>
-      <figcaption className="figure-caption mx-4 pb-3">
-        The trials report weight change at the highest published dose and with placebo.
-        The analyses include participants who stopped treatment. TRIUMPH-1 and TRIUMPH-2 use
-        the treatment-regimen estimand, and TRIUMPH-4 uses the treatment-policy estimand.
-        Each trial name links to its publication.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
 
@@ -312,9 +309,8 @@ function AgonismMatrix() {
   const W = 560, colX = [300, 400, 500], headerY = 34, rowY = [90, 140, 190];
 
   return (
-    <figure className="diagram-frame diagram-matrix reference-card my-2 overflow-hidden bg-surface p-4">
+    <EssayPlate n="01" family={insight.family} setInText caption={<>Filled circles mark receptors activated by each molecule. The matrix identifies targets without quantifying relative potency. <Link href="/hormones/retatrutide#mechanism">Retatrutide mechanism and deposited structures</Link></>}>
       <p className="diagram-hint">Scroll across to read the full diagram.</p>
-      <InstrumentHeader label="Receptor matrix" reference="Incretin agonists" />
       <div className="diagram-window [--diagram-width:35rem]" role="region" aria-label="Receptor activation matrix" tabIndex={0}>
       <svg viewBox={`0 0 ${W} 220`} className="w-full" role="img" aria-label="Receptor activation of single, dual, and triple agonists">
         {/* receptor headers */}
@@ -345,9 +341,6 @@ function AgonismMatrix() {
         ))}
       </svg>
       </div>
-      <figcaption className="figure-caption">
-        Filled circles mark receptors activated by each molecule. The matrix identifies targets without quantifying relative potency. <Link href="/hormones/retatrutide#mechanism">Retatrutide mechanism and deposited structures</Link>
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }

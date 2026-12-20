@@ -394,7 +394,8 @@ function Ledger() {
   const mark = { yes: "✓", partial: "~", no: "✗" } as const;
   const tone = { yes: "text-accent", partial: "text-ink/60", no: "text-ink/40" } as const;
   return (
-    <figure className="my-2 overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+    <EssayPlate n="02" family={insight.family} setInText caption={<>The left-hand column is the NIA Interventions Testing Program&rsquo;s
+        standard, which is the bar the field uses for a mouse lifespan result.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>
           <tr className="border-b border-ink/10 text-ink/50">
@@ -413,10 +414,6 @@ function Ledger() {
           ))}
         </tbody>
       </table>
-      <figcaption className="px-4 py-3 text-xs text-ink/40">
-        The left-hand column is the NIA Interventions Testing Program&rsquo;s
-        standard, which is the bar the field uses for a mouse lifespan result.
-      </figcaption>
-    </figure>
+    </EssayPlate>
   );
 }
