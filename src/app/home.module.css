@@ -43,7 +43,6 @@
 .stats span { color: var(--text-secondary); font-size: clamp(.7rem, 1.3vw, .95rem); }
 .stats data { font: 500 clamp(1.5rem, 4vw, 3rem)/1.2 var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums; }
 .specimen { min-width: 0; }
-.specimenLink { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--card-rule); font-size: 12px; color: var(--accent); }
 .families a[class*="group"] { padding: var(--figure-inset); }
 .atlas section[id] { scroll-margin-top: 90px; }
 
