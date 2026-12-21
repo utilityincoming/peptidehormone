@@ -67,6 +67,11 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
+// Another nonapeptide, shown only as a hover note on the oxytocin profile.
+// Heimann et al., PNAS 2007: https://pubmed.ncbi.nlm.nih.gov/18077343/
+const HEMOPRESSIN_NOTE =
+  "Another nonapeptide: hemopressin (PVNFKFLSH), a hemoglobin fragment, acts as an inverse agonist at the CB1 cannabinoid receptor in rodent and cell studies (Heimann et al., PNAS 2007).";
+
 export default async function HormonePage({
   params,
 }: {
@@ -217,7 +222,7 @@ export default async function HormonePage({
               <a href="#evidence">Evidence</a>
             </nav>
             <dl className="profile-facts">
-              <div><dt>Sequence</dt><dd>{residues ? `${residues} residues` : "Unknown"}</dd></div>
+              <div><dt>Sequence</dt><dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>{residues ? `${residues} residues` : "Unknown"}</dd></div>
               <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
               {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
             </dl>
