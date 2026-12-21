@@ -346,13 +346,6 @@ export default function Home() {
               <p className="mt-4 text-lg leading-8 text-secondary">
                 Why do two similar hormones have different effects? What changes during a hot flash? Each essay follows a question through the studies that examined it.
               </p>
-              <Link
-                href="/insights"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
-              >
-                All insights
-                <span aria-hidden>→</span>
-              </Link>
             </div>
 
             {lead && (
@@ -389,7 +382,7 @@ export default function Home() {
                     href={`/insights/${post.slug}`}
                     className="group flex flex-col overflow-hidden reference-card bg-surface transition-colors hover:bg-panel"
                   >
-                    <h3 className="flex"><InsightCover post={post} /></h3>
+                    <h3 className="flex"><InsightCover post={post} compact /></h3>
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span
@@ -409,6 +402,13 @@ export default function Home() {
                 );
               })}
             </div>
+            {/* The index link follows the cards it extends. */}
+            <Link
+              href="/insights"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
+            >
+              All {referenceCounts.essays} essays <span aria-hidden>→</span>
+            </Link>
           </Container>
         </section>
 
