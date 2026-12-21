@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -337,16 +338,23 @@ function NatriureticLoop({ n }: { n: string }) {
       >
         {/* biomarker tag above the peptide box */}
         <text x={cxOf(1)} y={32} textAnchor="middle" fill="var(--accent-teal)" fontSize="10.5" fontWeight="600">BNP blood level = the heart-failure test</text>
-        <line x1={cxOf(1)} y1={37} x2={cxOf(1)} y2={boxY} stroke="var(--accent-teal)" strokeOpacity={0.5} strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={cxOf(1)} y1={37} x2={cxOf(1)} y2={boxY} stroke="var(--accent-teal)" strokeOpacity={0.5} strokeWidth={1} />
 
         {/* the cascade */}
-        {boxes.map((b, i) => <Box key={i} {...b} />)}
+        {boxes.map((b, i) => i === 2 ? (
+          <g key={i}>
+            <RelayStep pair="vascular-mineral" d={`M${b.x} ${cy}H${rightOf(i)}`} />
+            <RelayNode x={408} y={cy} kind="receptor" pair="vascular-mineral" label="NPR-A" side="above" />
+            <RelayNode x={490} y={cy} kind="messenger" pair="vascular-mineral" label="cGMP" side="above" />
+            <text x={408} y={cy + 28} textAnchor="middle" fill="currentColor" fontSize="11">{b.sub}</text>
+          </g>
+        ) : <Box key={i} {...b} />)}
         <Arrow x1={rightOf(0)} x2={boxes[1].x} />
         <Arrow x1={rightOf(1)} x2={boxes[2].x} />
         <Arrow x1={rightOf(2)} x2={boxes[3].x} />
 
         {/* neprilysin / drug note under the peptide→receptor step */}
-        <line x1={363} y1={bot} x2={363} y2={122} stroke="var(--accent-blue)" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={363} y1={bot} x2={363} y2={122} stroke="var(--accent-blue)" strokeOpacity={0.45} strokeWidth={1} />
         <text x={360} y={134} textAnchor="middle" fill="var(--accent-blue)" fillOpacity={0.85} fontSize="10.5">neprilysin clears it fast · sacubitril (Entresto) blocks that to protect the signal</text>
 
         {/* feedback loop back to stretch */}

@@ -1,3 +1,4 @@
+import { RelayNode, RelayShape } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -286,7 +287,7 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
     {
       name: "GPCR",
       sub: "seven-pass switch",
-      msg: "→ cAMP / Ca²⁺",
+      kind: "messenger", msg: "cAMP / Ca²⁺",
       speed: "seconds",
       eg: "GLP-1 · PTH · GnRH · oxytocin",
       share: "most of the catalog",
@@ -294,7 +295,7 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
     {
       name: "Receptor tyrosine kinase",
       sub: "the receptor is the enzyme",
-      msg: "→ PI3K / Akt",
+      kind: "effector", msg: "PI3K / Akt",
       speed: "min–hrs",
       eg: "insulin · IGF-1 · IGF-2",
       share: "growth & metabolism",
@@ -302,7 +303,7 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
     {
       name: "Cytokine receptor",
       sub: "borrows a JAK, sends a STAT",
-      msg: "→ gene transcription",
+      kind: "effector", msg: "JAK / STAT",
       speed: "hours",
       eg: "GH · leptin · EPO",
       share: "gene-expression hormones",
@@ -310,12 +311,12 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
     {
       name: "Guanylyl cyclase",
       sub: "makes its own messenger",
-      msg: "→ cGMP",
+      kind: "messenger", msg: "cGMP",
       speed: "seconds",
       eg: "ANP · BNP · CNP",
       share: "the heart's salt signal",
     },
-  ];
+  ] as const;
   const n = cols.length;
   const pad = 16;
   const gutter = 12;
@@ -354,17 +355,13 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
               <text x={cx} y={top + 18} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.9} fontSize="10.5" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">{c.name}</text>
               <text x={cx} y={top + 32} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="8">{c.sub}</text>
 
-              {/* ligand */}
-              <circle cx={cx} cy={top + 50} r={5} fill="var(--accent)" fillOpacity={0.85} />
-
-              {/* membrane band */}
-              <rect x={x + 8} y={memY} width={cw - 16} height={12} rx={3} fill="var(--color-ink)" fillOpacity={0.09} />
-              {/* arrow through membrane */}
-              <line x1={cx} y1={top + 56} x2={cx} y2={memY + 24} stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={1.3} markerEnd={`url(#rc-arrow)`} />
-
-              {/* second messenger */}
-              <text x={cx} y={memY + 42} textAnchor="middle" fill="var(--accent)" fillOpacity={0.9} fontSize="9.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">{c.msg}</text>
-              <text x={cx} y={memY + 58} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.45} fontSize="8">{c.speed}</text>
+              <rect x={x + 8} y={memY} width={cw - 16} height={12} fill="currentColor" fillOpacity={0.09} />
+              <path d={`M${cx} ${memY + 6}v48`} stroke="currentColor" />
+              <g transform={`translate(${cx} ${memY + 6})`}><RelayShape kind="receptor" pair="mitochondrial" /></g>
+              <g transform={`translate(${cx} ${memY + 54}) scale(.75)`}>
+                <RelayNode x={0} y={0} pair="mitochondrial" kind={c.kind} label={c.msg} side="below" />
+              </g>
+              <text x={cx} y={memY + 96} textAnchor="middle" fill="currentColor" fontSize="10">{c.speed}</text>
 
               {/* examples + share pinned near the bottom */}
               <text x={cx} y={top + colH - 24} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.7} fontSize="7.5" fontFamily="var(--font-space-grotesk), sans-serif">{c.eg}</text>
@@ -373,9 +370,6 @@ function ReceptorClasses({ n: figureNumber }: { n: string }) {
           );
         })}
 
-        <defs>
-          <marker id="rc-arrow" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M1 1 L4 6 L7 1" fill="none" stroke="var(--accent)" strokeOpacity="0.7" strokeWidth="1.3" /></marker>
-        </defs>
       </EssayDiagram>
     </EssayPlate>
   );

@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -289,22 +290,8 @@ function SameLockTwoKeys({ n }: { n: string }) {
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="24" y1={membraneY + 8} x2={W - 24} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
 
-        {/* receptor with a V-notch binding site at the top */}
-        <path
-          d={`M${notchX - 46} ${membraneY + 28}
-              L${notchX - 46} ${notchY + 6}
-              L${notchX - 12} ${notchY}
-              L${notchX} ${notchY + 16}
-              L${notchX + 12} ${notchY}
-              L${notchX + 46} ${notchY + 6}
-              L${notchX + 46} ${membraneY + 28} Z`}
-          fill="var(--accent)"
-          fillOpacity="0.14"
-          stroke="var(--accent)"
-          strokeOpacity="0.5"
-          strokeWidth="1.5"
-        />
-        <text x={notchX} y={membraneY + 20} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.85" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+        <ReceptorFrame x={notchX - 68} y={notchY} width={136} height={membraneY + 28 - notchY} />
+        <text x={notchX} y={membraneY - 1} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.85" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           GLP-1 receptor
         </text>
 
@@ -317,7 +304,7 @@ function SameLockTwoKeys({ n }: { n: string }) {
             <circle cx={x} cy={y} r="7" fill="var(--accent-blue)" fillOpacity="0.9" />
           </g>
         ))}
-        <line x1={chain[chain.length - 1][0]} y1={chain[chain.length - 1][1]} x2={notchX - 12} y2={notchY} stroke="var(--accent-blue)" strokeWidth="2" strokeOpacity="0.35" strokeDasharray="3 4" />
+        <line x1={chain[chain.length - 1][0]} y1={chain[chain.length - 1][1]} x2={notchX - 12} y2={notchY} stroke="var(--accent-blue)" strokeWidth="2" strokeOpacity="0.35" />
         <text x="104" y="38" fill="var(--accent-blue)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Peptide</text>
         <text x="104" y="104" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11" fontFamily="var(--font-geist-mono), monospace">injected · or smuggled</text>
 
@@ -328,7 +315,7 @@ function SameLockTwoKeys({ n }: { n: string }) {
             <circle cx={x} cy={y} r="6" fill="var(--accent)" />
           </g>
         ))}
-        <line x1="470" y1="82" x2={notchX + 12} y2={notchY} stroke="var(--accent)" strokeWidth="2" strokeOpacity="0.35" strokeDasharray="3 4" />
+        <line x1="470" y1="82" x2={notchX + 12} y2={notchY} stroke="var(--accent)" strokeWidth="2" strokeOpacity="0.35" />
         <text x="496" y="38" textAnchor="end" fill="var(--accent)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Small molecule</text>
         <text x="496" y="104" textAnchor="end" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11" fontFamily="var(--font-geist-mono), monospace">swallowed</text>
 

@@ -19,9 +19,7 @@ export function SignalPlate({ hormone: h, n }: { hormone: Hormone; n: string }) 
       : <>{h.name} has no single cataloged peptide chain to draw, so the plate starts at the receptor it acts on
         and its signaling context.</>}
     credit={seq ? (seq.sourceUrl ? <a href={seq.sourceUrl}>{seq.source}</a> : seq.source) : <>The receptor and mechanism sources cited in this monograph.</>}
-    legend={seq
-      ? [{ label: "Peptide chain and marked sites", role: "ligand" }, { label: "Receptor stage", role: "receptor" }, { label: "Signaling stage", role: "schematic" }]
-      : [{ label: "Receptor stage", role: "receptor" }, { label: "Signaling stage", role: "schematic" }]}
+    legend={seq ? [{ label: "Peptide chain and marked sites", role: "ligand" }] : undefined}
     textVersion={<>
       {seq ? <p>{seq.form}. Sequence: {residues}.</p> : <p>No single peptide chain is cataloged for {h.name}.</p>}
       {marks.length > 0 && <ul>{marks.map((m) => <li key={m.label}>{m.label}: {m.detail}</li>)}</ul>}

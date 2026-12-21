@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -236,7 +237,7 @@ function ActivationDiagram({ n }: { n: string }) {
         {/* enzyme gates (the two cuts) */}
         {gates.map((g) => (
           <g key={g.label}>
-            <line x1={g.x} y1={midY - 22} x2={g.x} y2={midY + 22} stroke={states[0].color} strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 3" />
+            <line x1={g.x} y1={midY - 22} x2={g.x} y2={midY + 22} stroke={states[0].color} strokeOpacity="0.5" strokeWidth="1.5" />
             <text x={g.x} y={boxY - 20} textAnchor="middle" fontSize="16" aria-hidden>&#9986;</text>
             <text x={g.x} y={boxY - 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="11.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">{g.label}</text>
             <text x={g.x} y={midY + 38} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.45" fontSize="10.5">{g.sub}</text>
@@ -246,17 +247,12 @@ function ActivationDiagram({ n }: { n: string }) {
         {/* state boxes */}
         {states.map((s, i) => (
           <g key={s.title}>
-            <rect
-              x={cx[i] - rW[i] / 2}
-              y={boxY}
-              width={rW[i]}
-              height={boxH}
-              rx={14}
-              fill={i === 3 ? "color-mix(in srgb, var(--accent-rose) 12%, transparent)" : "var(--panel)"}
-              stroke={s.color}
-              strokeOpacity={i === 3 ? 0.7 : 0.4}
-              strokeWidth={i === 3 ? 2 : 1}
-            />
+            {i === 3 ? (
+              <ReceptorFrame x={cx[i] - rW[i] / 2} y={boxY} width={rW[i]} height={boxH} />
+            ) : (
+              <rect x={cx[i] - rW[i] / 2} y={boxY} width={rW[i]} height={boxH} rx={14}
+                fill="var(--panel, #F7F3EB)" stroke={s.color} strokeOpacity="0.4" />
+            )}
             <text x={cx[i]} y={boxY + 32} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">{s.title}</text>
             <text x={cx[i]} y={boxY + 52} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11.5">{s.sub}</text>
           </g>
@@ -270,7 +266,7 @@ function ActivationDiagram({ n }: { n: string }) {
           const tcx = Math.max(tagW / 2 + 2, Math.min(t.cx, W - tagW / 2 - 2));
           return (
             <g key={t.text}>
-              <line x1={t.to} y1={boxY + boxH} x2={t.to} y2={t.y - 12} stroke={t.color} strokeOpacity="0.5" strokeWidth="1.25" strokeDasharray="2 3" />
+              <line x1={t.to} y1={boxY + boxH} x2={t.to} y2={t.y - 12} stroke={t.color} strokeOpacity="0.5" strokeWidth="1.25" />
               <rect x={tcx - tagW / 2} y={t.y - 12} width={tagW} height={22} rx={11} fill="var(--surface)" stroke={t.color} strokeOpacity="0.55" strokeWidth="1" />
               <text x={tcx} y={t.y + 3} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="11" fontFamily="var(--font-space-grotesk), sans-serif">{t.text}</text>
             </g>

@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -239,7 +240,7 @@ function ConvergenceDiagram({ n }: { n: string }) {
         ))}
 
         {/* receptor hub */}
-        <rect x={rx} y={ry} width={rw} height={rh} rx={16} fill="color-mix(in srgb, var(--accent-blue) 10%, transparent)" stroke="var(--accent-blue)" strokeOpacity="0.7" strokeWidth="2" />
+        <ReceptorFrame x={rx} y={ry} width={rw} height={rh} />
         <text x={rcx} y={ry + 42} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Activin type II</text>
         <text x={rcx} y={ry + 62} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">receptor</text>
         <text x={rcx} y={ry + 84} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.6" fontSize="11.5">ActRIIA / ActRIIB</text>
@@ -251,7 +252,7 @@ function ConvergenceDiagram({ n }: { n: string }) {
 
         {/* downstream nodes */}
         <g>
-          <rect x={dx} y={d1y} width={dw} height={dh} rx={12} fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.35" strokeWidth="1" />
+          <ReceptorFrame x={dx} y={d1y} width={dw} height={dh} />
           <text x={dx + dw / 2} y={d1y + 24} textAnchor="middle" fill="var(--color-ink)" fontSize="13.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Type I: ALK4 / ALK5</text>
           <text x={dx + dw / 2} y={d1y + 42} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">switches on Smad2/3</text>
         </g>

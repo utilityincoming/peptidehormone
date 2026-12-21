@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -217,34 +218,17 @@ function PedalDiagram({ n }: { n: string }) {
         <rect x="300" y="8" width="220" height="30" rx="8" fill="color-mix(in srgb, var(--accent-purple) 12%, transparent)" stroke="var(--accent-purple)" strokeOpacity="0.5" />
         <text x="410" y="28" textAnchor="middle" fill="var(--accent-purple)" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="0.08em">BRAKE</text>
 
-        {/* accelerator nodes */}
         {[
-          { y: 54, a: "GH → IGF-1", b: "the systemic growth signal" },
-          { y: 138, a: "IGF-1R → Akt / mTOR", b: "muscle protein synthesis ↑" },
-        ].map((n) => (
-          <g key={`a-${n.y}`}>
-            <rect x="40" y={n.y} width="220" height="58" rx="12" fill="var(--panel)" stroke="var(--accent-teal)" strokeOpacity="0.4" />
-            <text x="150" y={n.y + 25} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">{n.a}</text>
-            <text x="150" y={n.y + 44} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11.5">{n.b}</text>
-          </g>
-        ))}
-        {/* brake nodes */}
-        {[
-          { y: 54, a: "Myostatin · Activin A", b: "TGF-β brake ligands" },
-          { y: 138, a: "ActRIIB → Smad2/3", b: "muscle protein synthesis ↓" },
-        ].map((n) => (
-          <g key={`b-${n.y}`}>
-            <rect x="300" y={n.y} width="220" height="58" rx="12" fill="var(--panel)" stroke="var(--accent-purple)" strokeOpacity="0.4" />
-            <text x="410" y={n.y + 25} textAnchor="middle" fill="var(--color-ink)" fontSize="15" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">{n.a}</text>
-            <text x="410" y={n.y + 44} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11.5">{n.b}</text>
-          </g>
-        ))}
-
-        {/* vertical connectors within each column */}
-        {[150, 410].map((x) => (
-          <g key={`c-${x}`}>
-            <line x1={x} y1="112" x2={x} y2="136" stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
-            <path d={`M ${x - 5} 129 L ${x} 137 L ${x + 5} 129`} fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
+          { x: 150, ligand: "GH → IGF-1", sub: "the systemic growth signal", receptor: "IGF-1R", effector: "Akt / mTOR", change: "↑" },
+          { x: 410, ligand: "Myostatin · Activin A", sub: "TGF-β brake ligands", receptor: "ActRIIB", effector: "Smad2/3", change: "↓" },
+        ].map(({ x, ligand, sub, receptor, effector, change }) => (
+          <g key={receptor} transform={`translate(${x} 0)`} fill="currentColor" textAnchor="middle">
+            <text y="74" fontSize="15" fontWeight="600">{ligand}</text>
+            <text y="94" fontSize="12">{sub}</text>
+            <RelayStep pair="growth" d="M0 103L-62 141H62" />
+            <RelayNode pair="growth" x={-62} y={141} kind="receptor" label={receptor} side="above" />
+            <RelayNode pair="growth" x={62} y={141} kind="effector" label={effector} side="above" />
+            <text y="181" fontSize="13">muscle protein synthesis {change}</text>
           </g>
         ))}
 

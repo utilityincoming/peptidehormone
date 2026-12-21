@@ -9,7 +9,7 @@ import { figureRegistry, validateFigures } from "./figure-registry";
 
 test("inline fragments separate once, including across absent optional content", () => {
   for (const parts of [["Unknown", "Affinity"], ["~minutes", "(biphasic clearance)"],
-    ["hormone", "1", "essay"], ["emblem", "Not to scale"]]) {
+    ["hormone", "1", "essay"], ["PDB", "7RYC"]]) {
     const markup = renderToStaticMarkup(el(Inline, { children: parts.flatMap(s => [null, el("span", { key: s }, s)]) }));
     assert.equal(markup.replace(/<[^>]+>/g, ""), parts.join(" "));
   }

@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -228,47 +229,25 @@ export default function Article() {
 
 /* ── The GLP-1 receptor's two signals, and which one tirzepatide favors ── */
 function SignalPicture({ n }: { n: string }) {
-  const W = 720;
-  const H = 230;
-  const INK = "var(--color-ink)";
-  const cx = 150;
-  const cy = 115;
-
-  const Head = ({ x, y, dir = 1 }: { x: number; y: number; dir?: number }) => (
-    <path d={`M ${x} ${y} l ${-7 * dir} -4 v 8 z`} fill={INK} fillOpacity={0.45} />
-  );
-
   return (
     <EssayPlate n={n} family={insight.family} caption={<>Native GLP-1 drives both arms. Tirzepatide leans on the cAMP arm and triggers less
         of the beta-arrestin shut-off, keeping more receptor at the cell surface. That is
         &ldquo;biased&rdquo; agonism.</>}>
       <EssayDiagram plated smallestLabel={10.5}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox="0 0 470 180"
         className="mx-auto w-full max-w-2xl"
         role="img"
         aria-label="The GLP-1 receptor sends two signals. The G-protein / cAMP arm drives insulin release; the beta-arrestin arm switches the receptor off and pulls it inside the cell. Native GLP-1 drives both. Tirzepatide favors the cAMP arm and causes less internalization, which is what 'biased agonism' means."
       >
-        {/* receptor */}
-        <rect x={cx - 66} y={cy - 28} width={132} height={56} rx={12} fill="color-mix(in srgb, var(--accent) 13%, transparent)" stroke="var(--accent)" strokeOpacity={0.6} strokeWidth={1.2} />
-        <text x={cx} y={cy - 4} textAnchor="middle" fill={INK} fillOpacity={0.9} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">GLP-1 receptor</text>
-        <text x={cx} y={cy + 14} textAnchor="middle" fill={INK} fillOpacity={0.5} fontSize="10.5">one receptor, two signals</text>
-
-        {/* top arm: cAMP (favored) */}
-        <line x1={cx + 66} y1={cy - 12} x2={454} y2={46} stroke="var(--accent)" strokeOpacity={0.75} strokeWidth={2.4} />
-        <Head x={462} y={44} />
-        <rect x={464} y={22} width={232} height={48} rx={10} fill="var(--panel)" stroke="var(--accent)" strokeOpacity={0.5} strokeWidth={1.2} />
-        <text x={480} y={42} fill={INK} fillOpacity={0.9} fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">G-protein → cAMP</text>
-        <text x={480} y={59} fill={INK} fillOpacity={0.55} fontSize="10.5">the insulin signal · tirzepatide favors this</text>
-
-        {/* bottom arm: beta-arrestin (reduced) */}
-        <line x1={cx + 66} y1={cy + 12} x2={454} y2={184} stroke={INK} strokeOpacity={0.3} strokeWidth={1.4} strokeDasharray="4 4" />
-        <Head x={462} y={186} />
-        <rect x={464} y={162} width={232} height={48} rx={10} fill="var(--panel)" stroke={INK} strokeOpacity={0.2} strokeWidth={1.2} />
-        <text x={480} y={182} fill={INK} fillOpacity={0.7} fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">β-arrestin → internalize</text>
-        <text x={480} y={199} fill={INK} fillOpacity={0.5} fontSize="10.5">the shut-off · tirzepatide drives this less</text>
-
-        {/* labels for emphasis */}
-        <text x={cx} y={cy + 52} textAnchor="middle" fill="var(--accent)" fontSize="10.5" fontWeight="600">biased toward the top arm</text>
+        <RelayStep pair="metabolic" d="M65 90L195 38H365M65 90L195 134" />
+        <RelayNode kind="receptor" pair="metabolic" x={65} y={90} label="GLP-1R" side="below" />
+        <RelayNode kind="effector" pair="metabolic" x={195} y={38} label="G protein" side="above" />
+        <RelayNode kind="messenger" pair="metabolic" x={365} y={38} label="cAMP" side="above" />
+        <RelayNode kind="effector" pair="metabolic" x={195} y={134} label="β-arrestin" />
+        <g fill="currentColor" fontSize="13">
+          <text x="195" y="72">Insulin release · favored by tirzepatide</text>
+          <text x="177" y="166">Less internalization with tirzepatide</text>
+        </g>
       </EssayDiagram>
     </EssayPlate>
   );

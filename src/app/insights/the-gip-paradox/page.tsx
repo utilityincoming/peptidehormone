@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -233,7 +234,7 @@ function GipBothWays({ n }: { n: string }) {
         <text x={right.x} y={right.y + 12} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.55" fontSize="11" fontFamily="var(--font-geist-mono), monospace">turns GIP OFF</text>
 
         {/* receptor pill (behind the crossing) */}
-        <rect x={receptor.x - 62} y={receptor.y - 15} width="124" height="30" rx="15" fill="var(--accent)" fillOpacity="0.12" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.5" />
+        <ReceptorFrame x={receptor.x - 62} y={receptor.y - 15} width={124} height={30} />
         <text x={receptor.x} y={receptor.y + 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">GIP receptor</text>
 
         {/* outcome */}

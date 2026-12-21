@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -494,9 +495,10 @@ function BeatAndPressure({ n }: { n: string }) {
         <text x="360" y="26" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
           One peptide, two directions
         </text>
-        <circle cx="118" cy="132" r="62" fill="color-mix(in srgb, var(--accent-teal) 14%, transparent)" stroke="var(--accent-teal)" strokeOpacity="0.7" strokeWidth="1.6" />
-        <text x="118" y="126" textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">[Pyr1]apelin-13</text>
-        <text x="118" y="146" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11">APJ · Gi</text>
+        <text x="20" y="68" fill="currentColor" fontSize="15">[Pyr1]apelin-13</text>
+        <RelayStep pair="vascular-mineral" d="M55 74V132H165M165 132V100H180M165 132V164H180" />
+        <RelayNode kind="receptor" pair="vascular-mineral" x={55} y={132} label="APJ" side="below" />
+        <RelayNode kind="effector" pair="vascular-mineral" x={134} y={132} label="Gi" side="below" />
         <path d="M180 100 C 250 100, 280 78, 330 78" fill="none" stroke="var(--accent-teal)" strokeWidth="2" />
         <path d="M330 78 l -8 4 v -8 z" fill="var(--accent-teal)" />
         <path d="M180 164 C 250 164, 280 186, 330 186" fill="none" stroke="var(--accent-blue)" strokeWidth="2" />

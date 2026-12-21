@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -213,9 +214,9 @@ function SplitDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 300;
 
-  const Box = ({ x, y, w, title, sub, color, op }: { x: number; y: number; w: number; title: string; sub: string; color: string; op: number }) => (
+  const Box = ({ receptor, x, y, w, title, sub, color, op }: { x: number; y: number; w: number; title: string; sub: string; color: string; op: number; receptor?: boolean }) => (
     <g>
-      <rect x={x} y={y} width={w} height={52} rx={10} fill={`color-mix(in srgb, ${color} ${op}%, transparent)`} stroke={color} strokeOpacity={0.6} strokeWidth={1.3} />
+      {receptor ? <ReceptorFrame x={x} y={y} width={w} height={52} /> : <rect x={x} y={y} width={w} height={52} rx={10} fill={`color-mix(in srgb, ${color} ${op}%, transparent)`} stroke={color} strokeOpacity={0.6} strokeWidth={1.3} />}
       <text x={x + w / 2} y={y + 22} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.88} fontSize="12" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">{title}</text>
       <text x={x + w / 2} y={y + 38} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="9.5">{sub}</text>
     </g>
@@ -241,11 +242,11 @@ function SplitDiagram({ n }: { n: string }) {
         <line x1={380} y1={100} x2={530} y2={150} stroke="var(--accent-rose)" strokeOpacity={0.6} strokeWidth={1.8} />
 
         {/* left: red-cell receptor */}
-        <Box x={60} y={150} w={220} title="EPO-receptor homodimer" sub="red blood cell production" color="var(--color-ink)" op={6} />
+        <Box receptor x={60} y={150} w={220} title="EPO-receptor homodimer" sub="red blood cell production" color="var(--color-ink)" op={6} />
         <text x={170} y={232} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">↑ hematocrit · oxygen · doping risk</text>
 
         {/* right: innate repair receptor */}
-        <Box x={420} y={150} w={220} title="Innate repair receptor" sub="EPOR / β-common (CD131)" color="var(--accent-rose)" op={16} />
+        <Box receptor x={420} y={150} w={220} title="Innate repair receptor" sub="EPOR / β-common (CD131)" color="var(--accent-rose)" op={16} />
         <text x={530} y={232} textAnchor="middle" fill="var(--accent-rose)" fillOpacity={0.9} fontSize="10">tissue protection · anti-inflammatory</text>
 
         {/* ARA-290 callout */}

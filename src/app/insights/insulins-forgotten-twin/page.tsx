@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -257,7 +258,7 @@ function AmylinReceptor({ n }: { n: string }) {
         {panels.map((p) => (
           <g key={p.label}>
             {/* CTR core receptor straddling the membrane */}
-            <rect x={p.cx - 20} y={membraneY - 34} width="40" height="66" rx="9" fill="var(--accent)" fillOpacity="0.16" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+            <ReceptorFrame x={p.cx - 20} y={membraneY - 34} width={40} height={66} />
             <text x={p.cx} y={membraneY + 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.85" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
               CTR
             </text>

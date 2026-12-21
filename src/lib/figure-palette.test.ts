@@ -85,3 +85,20 @@ test("every family maps to one sanctioned pair", () => {
   for (const f of FAMILIES) assert.ok(FAMILY_INK_PAIR[f.slug] in INK_PAIRS, f.slug);
   assert.equal(Object.keys(FAMILY_INK_PAIR).length, FAMILIES.length);
 });
+
+test("the contrast audit covers the live ramp in both themes and both simulations", () => {
+  const rows = JSON.parse(readFileSync("docs/ux-audit/tier-contrast.json", "utf8"));
+  assert.equal(rows.length, EVIDENCE_TIERS.length * 2);
+  for (const theme of ["light", "dark"] as const) {
+    for (const tier of EVIDENCE_TIERS) {
+      const entry = rows.find((row: { theme: string; label: string }) =>
+        row.theme === theme && row.label === tier.toUpperCase());
+      assert.equal(entry.swatch, EVIDENCE_RAMP[tier][theme]);
+      assert.equal(entry.Lstar, Number(lightness(entry.swatch).toFixed(2)));
+      assert.ok(css.includes(`--tier-${EVIDENCE_TOKEN[tier]}: ${EVIDENCE_INK[tier][theme]};`));
+      for (const mode of ["normal", "protanopia", "deuteranopia"]) {
+        assert.ok(entry[mode] >= 3, `${tier} in ${theme} under ${mode}`);
+      }
+    }
+  }
+});

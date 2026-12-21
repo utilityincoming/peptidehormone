@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -247,8 +248,7 @@ function UnimolecularDiagram({ n }: { n: string }) {
 
   const Receptor = ({ x, y, label, sub }: { x: number; y: number; label: string; sub: string }) => (
     <g>
-      <rect x={x - 54} y={y - 20} width={108} height={40} rx={10}
-        fill="color-mix(in srgb, var(--accent) 10%, transparent)" stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={1.3} />
+      <ReceptorFrame x={x - 54} y={y - 20} width={108} height={40} />
       <text x={x} y={y - 2} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.85} fontSize="12" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">{label}</text>
       <text x={x} y={y + 13} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.45} fontSize="9">{sub}</text>
     </g>

@@ -1,3 +1,4 @@
+import { RelayNode } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -400,22 +401,24 @@ function KndyDiagram({ n }: { n: string }) {
         <path d="M 206 166 H 250 V 246 H 331" fill="none" stroke={INK} strokeOpacity={0.4} strokeWidth={1.6} />
         <Head x={338} y={246} />
         <text x={292} y={272} textAnchor="middle" fill={ROSE} fontSize="11" fontWeight="600">neurokinin B</text>
-        <Box x={340} y={220} w={140} h={52} name="Thermostat" sub="preoptic area · NK3R" />
+        <path d="M340 246H480" stroke="currentColor" />
+        <RelayNode kind="receptor" pair="neuroendocrine" x={410} y={246} label="NK3R" side="above" />
+        <text x="410" y="274" textAnchor="middle" fill="currentColor" fontSize="11">Preoptic thermostat</text>
         <line x1={480} y1={246} x2={531} y2={246} stroke={INK} strokeOpacity={0.4} strokeWidth={1.6} />
         <Head x={538} y={246} />
         <Box x={540} y={220} w={146} h={52} name="Hot flash" sub="flushing · sweating" hot />
 
         {/* drug block on the lower path */}
         <line x1={292} y1={235} x2={292} y2={257} stroke="var(--accent-blue)" strokeWidth={2.6} />
-        <line x1={292} y1={233} x2={292} y2={190} stroke="var(--accent-blue)" strokeOpacity={0.5} strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={292} y1={233} x2={292} y2={190} stroke="var(--accent-blue)" strokeOpacity={0.5} strokeWidth={1} />
         <text x={270} y={168} fill="var(--accent-blue)" fillOpacity={0.9} fontSize="10.5">NK3 receptor blockers act here</text>
         <text x={270} y={182} fill="var(--accent-blue)" fillOpacity={0.9} fontSize="10.5">(fezolinetant, elinzanetant)</text>
 
         {/* same clock note */}
         <text x={613} y={150} textAnchor="middle" fill={INK} fillOpacity={0.5} fontSize="10.5">same burst,</text>
         <text x={613} y={164} textAnchor="middle" fill={INK} fillOpacity={0.5} fontSize="10.5">same clock</text>
-        <line x1={613} y1={92} x2={613} y2={136} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
-        <line x1={613} y1={172} x2={613} y2={216} stroke={INK} strokeOpacity={0.25} strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={613} y1={92} x2={613} y2={136} stroke={INK} strokeOpacity={0.25} strokeWidth={1} />
+        <line x1={613} y1={172} x2={613} y2={216} stroke={INK} strokeOpacity={0.25} strokeWidth={1} />
       </EssayDiagram>
     </EssayPlate>
   );

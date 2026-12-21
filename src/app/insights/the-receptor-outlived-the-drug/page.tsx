@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -279,7 +280,7 @@ function ReceptorSwapFigure({ n }: { n: string }) {
         {/* ── LEFT: CTR alone → calcitonin ── */}
         <text x="150" y="44" textAnchor="middle" fill="var(--accent-blue)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Calcitonin receptor</text>
         <text x="150" y="62" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11" fontFamily="var(--font-geist-mono), monospace">CTR alone</text>
-        <rect x="110" y="92" width="80" height="54" rx="12" fill="var(--accent-blue)" fillOpacity="0.1" stroke="var(--accent-blue)" strokeOpacity="0.45" strokeWidth="1.5" />
+        <ReceptorFrame x={110} y={92} width={80} height={54} />
         <text x="150" y="124" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">CTR</text>
         <line x1="150" y1="72" x2="150" y2="88" stroke="var(--accent-blue)" strokeWidth="2.5" />
         <polygon points="150,92 144,80 156,80" fill="var(--accent-blue)" />
@@ -289,7 +290,7 @@ function ReceptorSwapFigure({ n }: { n: string }) {
         {/* ── RIGHT: CTR + RAMP → amylin ── */}
         <text x="450" y="44" textAnchor="middle" fill="var(--accent-teal)" fontSize="14" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Amylin receptor</text>
         <text x="450" y="62" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="11" fontFamily="var(--font-geist-mono), monospace">CTR + RAMP</text>
-        <rect x="396" y="92" width="58" height="54" rx="12" fill="var(--accent-blue)" fillOpacity="0.1" stroke="var(--accent-blue)" strokeOpacity="0.45" strokeWidth="1.5" />
+        <ReceptorFrame x={396} y={92} width={58} height={54} />
         <text x="425" y="124" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">CTR</text>
         <rect x="458" y="100" width="46" height="46" rx="11" fill="var(--accent-teal)" fillOpacity="0.14" stroke="var(--accent-teal)" strokeOpacity="0.5" strokeWidth="1.5" />
         <text x="481" y="127" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.7" fontSize="11" fontWeight="600" fontFamily="var(--font-geist-mono), monospace">RAMP</text>

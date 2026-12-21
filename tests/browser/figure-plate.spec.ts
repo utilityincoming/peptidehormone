@@ -62,7 +62,7 @@ for (const route of ROUTES) {
       await expect(plate.locator(".figure-mark")).toHaveText(/^Fig\. \d{2}$/);
       await expect(plate.locator(".figure-caption-serif")).not.toBeEmpty();
       await expect(plate.locator(".figure-credit")).toContainText(/Source/);
-      await expect(plate.locator("details.figure-text > summary")).toHaveText("Text version");
+      await expect(plate.locator("details.figure-text > summary")).toHaveText("Full text version");
       expect(((await plate.locator(".figure-text-body").textContent()) ?? "").length).toBeGreaterThan(40);
       const id = await plate.getAttribute("id");
       const inks = await plateInks(page, `#${id}`);
@@ -74,24 +74,34 @@ for (const route of ROUTES) {
   });
 }
 
-test("the hero depicts propagation: one ligand, three deposited panels, a relay to cAMP", async ({ page }) => {
+test("the hero separates three deposited panels from the relay to cAMP", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("main section").first().locator("#retatrutide-propagation");
   await expect(hero).toBeVisible();
+  const section = page.locator("main section").first();
+  await expect(section.getByText("U.S. regulatory status", { exact: true })).toBeVisible();
+  for (const href of ["/insights/the-triple-agonist", "/insights/is-there-a-glp-4", "/tools/half-life?molecule=retatrutide#catalog-result"]) {
+    await expect(section.locator(`a[href="${href}"]`)).toBeVisible();
+  }
+  await expect(page.getByText("One peptide, three receptors", { exact: true })).toHaveCount(0);
   const svg = hero.locator("svg[role=img]").first();
-  await expect(svg.locator(".plate-arc")).toHaveCount(3);
-  await expect(svg).toContainText("cAMP");
+  await expect(svg.locator("[data-coords]")).toHaveCount(3);
+  await expect(svg.locator("text")).toHaveText(["10 Å", "10 Å", "10 Å"]);
+  await expect(hero).not.toContainText(/cAMP|Gαs|membrane|schematic/i);
+  await expect(hero.locator(".figure-legend li")).toHaveCount(3);
+  await expect(page.locator("#retatrutide-propagation + #retatrutide-relay .figure-mark")).toHaveText("Fig. 02");
+  await expect(page.locator("#retatrutide-relay [data-node=receptor]")).toHaveCount(3);
+  await expect(page.locator("#retatrutide-relay [data-node=effector]")).toHaveCount(4);
+  await expect(page.locator("#retatrutide-relay [data-node=messenger]")).toHaveText("cAMP ↑");
   for (const id of ["8YW3", "8YW4", "8YW5"]) await expect(hero.getByRole("link", { name: new RegExp(`PDB ${id}`) })).toBeVisible();
   await expect(hero).toContainText("10 Å");
   await expect(hero.locator(".figure-text-body")).toContainText("fatty-acid side chain, the G protein and the stabilizing nanobody");
   await expect(page.locator("main section").first().locator('img[src*="oxytocin-pocket"]')).toHaveCount(0);
 });
 
-test("arcs hold still under reduced motion and the figure keeps its inks without CSS", async ({ page }) => {
+test("the traces keep their inks without CSS", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const arc = page.locator("#retatrutide-propagation .plate-arc").first();
-  expect(await arc.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   await page.evaluate(() => document.querySelectorAll('link[rel="stylesheet"], style').forEach((el) => el.remove()));
   const strokes = await page.locator("#retatrutide-propagation svg[role=img] path").evaluateAll((paths) =>
     [...new Set(paths.map((p) => getComputedStyle(p).stroke))]);
@@ -99,36 +109,60 @@ test("arcs hold still under reduced motion and the figure keeps its inks without
   expect(strokes).toEqual(expect.arrayContaining(["rgb(183, 120, 5)", "rgb(3, 61, 61)"]));
 });
 
-test("the monograph's propagation raster reserves its final size", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  let release!: () => void;
-  const hold = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/artwork/structures/retatrutide-propagation-*", async (route) => { await hold; await route.continue(); });
-  try {
-    await page.goto("/hormones/retatrutide", { waitUntil: "domcontentloaded" });
-    const img = page.locator('#retatrutide-propagation picture img');
-    await img.scrollIntoViewIfNeeded();
-    const size = () => img.evaluate((el) => [el.clientWidth, el.clientHeight]);
-    const before = await size();
-    expect(before[1]).toBeGreaterThan(0);
-    release();
-    // A responsive picture may switch candidates while the intercepted request resumes.
-    await expect.poll(() => img.evaluate(el => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
-    await img.evaluate((el) => (el as HTMLImageElement).decode());
-    expect(await size()).toEqual(before);
-    expect(await img.evaluate((el) => (el as HTMLImageElement).currentSrc)).toMatch(/retatrutide-propagation-light-(480|960|1920)\.avif$/);
-  } finally { release(); }
+test("native disclosures dim just their own plate without moving it", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const frames = page.locator("figure .figure-plate-frame");
+  for (const plate of await page.locator("figure").all()) {
+    const summary = plate.locator("details.figure-text > summary");
+    await expect(summary).toHaveText("Full text version");
+    await expect(plate.locator(".figure-text-body")).toBeHidden();
+    const frame = plate.locator(".figure-plate-frame");
+    const top = () => frame.evaluate(el => Math.round(el.getBoundingClientRect().top + scrollY));
+    const before = await top();
+    await summary.click();
+    await expect(plate.locator(".figure-text-body")).toBeVisible();
+    await expect(frame).toHaveCSS("opacity", "0.65");
+    expect(await top()).toBe(before);
+    await summary.click();
+    for (const item of await frames.all()) await expect(item).toHaveCSS("opacity", "1");
+  }
+  await page.close();
 });
 
-test("the oxytocin plate puts coordinates inside the ring and the Gq relay beyond it", async ({ page }) => {
+test("both relays label their three node types and distinguish steps from ring guides", async ({ page }) => {
+  await page.goto("/");
+  for (const key of ["oxytocin", "retatrutide"]) {
+    const relay = page.locator(`#${key}-relay`);
+    await expect(relay.locator("[data-coords]")).toHaveCount(0);
+    for (const [kind, shape] of [["receptor", "path"], ["effector", "rect"], ["messenger", "circle"]]) {
+      const nodes = relay.locator(`[data-node=${kind}]`);
+      expect(await nodes.count()).toBeGreaterThan(0);
+      for (const node of await nodes.all()) {
+        await expect(node.locator(shape)).toHaveCount(1);
+        await expect(node.locator("text")).toHaveText(/\S/);
+      }
+    }
+    for (const step of await relay.locator("[data-step=cited]").all()) await expect(step).toHaveCSS("stroke-dasharray", "none");
+  }
+});
+
+test("the oxytocin plate bounds all coordinates and the next figure carries the Gq relay", async ({ page }) => {
   await page.goto("/");
   const plate = page.locator("#oxytocin-propagation");
   await expect(plate).toBeVisible();
-  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 03");
+  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 04");
   await expect(plate.getByRole("list", { name: "Oxytocin amino acid sequence" }).locator("li")).toHaveCount(9);
   const svg = plate.locator("svg[role=img]");
-  for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG → PKC", "deposited coordinates", "is schematic", "10 Å"]) await expect(svg).toContainText(step);
-  await expect(plate.locator(".figure-text-body")).toContainText("Gq is a major OXTR signaling route, not its only coupling partner.");
+  await expect(svg).toContainText("10 Å");
+  await expect(svg).not.toContainText(/Gαq|PLCβ|schematic/);
+  const relay = page.locator("#oxytocin-propagation + #oxytocin-relay");
+  await expect(relay.locator(".figure-mark")).toHaveText("Fig. 05");
+  await expect(relay.locator("[data-ring]")).toHaveCount(4);
+  await expect(relay.locator(".figure-caption-serif")).toHaveText("Ring spacing shows order, not distance or time.");
+  for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG", "PKC"]) await expect(relay).toContainText(step);
+  await expect(relay.locator(".figure-text-body")).toContainText("Gq is a major OXTR signaling route, not its only coupling partner.");
   await expect(plate.getByRole("link", { name: /PDB 7RYC/ }).first()).toBeVisible();
   // Every receptor and ligand vertex lies inside the solid boundary ring.
   const inside = await svg.evaluate((el) => {

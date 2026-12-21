@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "./figure/Relay";
 import type { ReactNode } from "react";
 
 /* Homepage reading plates.
@@ -108,7 +109,7 @@ function HotFlash() {
           <text x={c.x} y="178" textAnchor="middle" fill={INK} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
             {c.label}
           </text>
-          <path d={`M${c.x} 190 V236`} fill="none" stroke={ACCENT} strokeDasharray="4 5" />
+          <path d={`M${c.x} 190 V236`} fill="none" stroke={ACCENT} />
         </g>
       ))}
       <rect x="150" y="246" width="340" height="56" fill="var(--surface-deep)" stroke={GOLD} />
@@ -153,28 +154,14 @@ function ImprintedGene() {
 }
 
 function GlpSignal() {
-  const steps = [
-    { x: 90, t: "Meal" },
-    { x: 250, t: "GLP-1" },
-    { x: 410, t: "Receptor" },
-    { x: 560, t: "Insulin" },
-  ];
   return (
-    <g>
-      {steps.map((s, i) => (
-        <g key={s.t}>
-          {i < steps.length - 1 && (
-            <path d={`M${s.x + 54} 168 H${steps[i + 1].x - 54}`} stroke={ACCENT} strokeWidth="var(--plot-stroke)" />
-          )}
-          <circle cx={s.x} cy="168" r="48" fill={i === 1 ? "var(--surface-deep)" : FILL} stroke={i === steps.length - 1 ? GOLD : ACCENT} strokeWidth="var(--stroke-fine)" />
-          <text x={s.x} y="174" textAnchor="middle" fill={i === steps.length - 1 ? GOLD : INK} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
-            {s.t}
-          </text>
-        </g>
-      ))}
-      <text x="320" y="280" textAnchor="middle" fill={MUTED} fontSize="20" fontFamily="var(--font-geist-mono), monospace">
-        Glucose still has to be high
-      </text>
+    <g transform="translate(38 20) scale(1.5)">
+      <text x="35" y="64" fill="currentColor" fontSize="16">Meal → GLP-1</text>
+      <RelayStep pair="metabolic" d="M90 75V110H315" />
+      <RelayNode kind="receptor" pair="metabolic" x={90} y={110} label="GLP-1R" side="below" />
+      <RelayNode kind="effector" pair="metabolic" x={190} y={110} label="Gαs" side="below" />
+      <RelayNode kind="messenger" pair="metabolic" x={315} y={110} label="cAMP" side="below" />
+      <text x="190" y="188" textAnchor="middle" fill="currentColor" fontSize="14">Insulin release requires high glucose</text>
     </g>
   );
 }

@@ -1,3 +1,5 @@
+import { RelayShape, type NodeKind } from "./Relay";
+import { figureTranscript } from "./describe";
 import { Inline } from "../Inline";
 import type { ReactNode } from "react";
 import { INK_PAIRS, ink, type InkPair } from "@/lib/figure-palette";
@@ -14,20 +16,16 @@ import { INK_PAIRS, ink, type InkPair } from "@/lib/figure-palette";
    print outside the six sanctioned pairs.
 
    Everything here is semantic HTML. With CSS disabled the plate still reads
-   in order: header, figure, mark, caption, scale, legend, source, text
-   version. SVG inks fall back to literal values via ink(). */
+   in order: header, figure, mark, caption, scale, legend, text version and source. SVG inks fall back to literal values via ink(). */
 
 export type LegendItem = {
   label: string;
-  /** ligand: amber stroke. receptor: the pair's receptor ink. schematic: dashed ink. */
-  role: "ligand" | "receptor" | "schematic";
+  role: "ligand" | "trace" | "terminus" | "step" | NodeKind;
 };
 
 export type ScaleSpec = {
   /** Printed label, e.g. "10 Å". */
   label: string;
-  /** Bar length in CSS px at the plate's rendered size, when it is fixed. */
-  px?: number;
   /** Where the length comes from, e.g. "3.2 px/Å projection". */
   basis?: string;
 };
@@ -62,12 +60,16 @@ export function FigurePlate({
   credit: ReactNode;
   textVersion: ReactNode;
   requiredTerms?: string[];
-  legend?: LegendItem[];
+  legend?: readonly LegendItem[];
   scale?: ScaleSpec;
   className?: string;
   children: ReactNode;
 }) {
   const captionId = id ? `${id}-caption` : undefined;
+  // Keep links out of the clipped preview. The complete rich caption, including
+  // any links, travels with the transcript. Short authored captions fit as-is.
+  const preview = figureTranscript(caption).trim();
+  const extended = typeof caption !== "string" || preview.length > 48;
   return (
     <figure data-required-terms={process.env.NODE_ENV === "development" ? JSON.stringify(requiredTerms) : undefined} id={id} className={`figure-plate ${className}`} data-ink-pair={pair} aria-describedby={captionId}>
       <div className="figure-plate-frame">
@@ -79,50 +81,43 @@ export function FigurePlate({
         <div className="figure-plate-inset">{children}</div>
       </div>
       <figcaption className="figure-plate-caption">
-        <p className="figure-mark">Fig. {n}</p>
-        <p id={captionId} className="figure-caption-serif">{caption}</p>
-        {(scale || legend) && (
+        <div className="figure-caption-line">
+          <p className="figure-mark">Fig. {n}</p>
+          <p id={captionId} className="figure-caption-serif">{preview || caption}</p>
+        </div>
+        {legend && (
           <div className="figure-plate-keys">
-            {scale && <PlateScale {...scale} />}
-            {legend && <PlateLegend items={legend} pair={pair} />}
+            <PlateLegend items={legend} pair={pair} />
           </div>
         )}
-        <p className="figure-credit"><span className="figure-credit-label">Source</span> {credit}</p>
         <details className="figure-text">
-          <summary>Text version</summary>
-          <div className="figure-text-body">{textVersion}</div>
+          <summary>Full text version</summary>
+          <div className="figure-text-body">
+            {extended && <p>{caption}</p>}
+            {textVersion}
+          </div>
+          {scale && <p className="scale-bar numeral">{scale.label} {scale.basis}</p>}
+          <p className="figure-credit"><span className="figure-credit-label">Source</span> {credit}</p>
         </details>
       </figcaption>
     </figure>
   );
 }
 
-function PlateScale({ label, px = 32, basis }: ScaleSpec) {
-  const w = Math.max(16, Math.round(px));
-  return (
-    <p className="scale-bar numeral">
-      <svg width={w + 2} height="9" viewBox={`0 0 ${w + 2} 9`} aria-hidden="true">
-        <path d={`M1 7H${w + 1}M1 1.5V8.5M${w + 1} 1.5V8.5`} fill="none" stroke="currentColor" strokeWidth="1.25" />
-      </svg>{" "}
-      {label}
-      {" "}{basis && <span className="scale-basis">{basis}</span>}
-    </p>
-  );
-}
-
-function PlateLegend({ items, pair }: { items: LegendItem[]; pair: InkPair }) {
+function PlateLegend({ items, pair }: { items: readonly LegendItem[]; pair: InkPair }) {
   return (
     <ul className="figure-legend" aria-label={`Legend, ${INK_PAIRS[pair].label.toLowerCase()} inks`}>
       {items.map((item) => (
         <li key={item.label}>
-          <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true">
-            <path
-              d="M1 5H21"
-              stroke={item.role === "schematic" ? ink("ink", pair) : ink(item.role, pair)}
-              strokeWidth={item.role === "ligand" ? 4 : 2.5}
-              strokeLinecap="round"
-              strokeDasharray={item.role === "schematic" ? "3 3" : undefined}
-            />
+          <svg width="24" height="16" viewBox="-18 -12 36 24" aria-hidden="true">
+            {item.role === "receptor" || item.role === "effector" || item.role === "messenger" ? (
+              <RelayShape kind={item.role} pair={pair} />
+            ) : item.role === "terminus" ? (
+              <circle r="7" fill={ink("ligand", pair)} stroke={ink("receptor", pair)} strokeWidth="4" />
+            ) : (
+              <path d="M-15 0H15" stroke={ink(item.role === "trace" ? "receptor" : item.role === "ligand" ? "ligand" : "ink", pair)}
+                strokeWidth={item.role === "ligand" ? 6 : 3} strokeLinecap="round" />
+            )}
           </svg>
           {item.label}
         </li>
