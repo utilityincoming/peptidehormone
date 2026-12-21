@@ -13,7 +13,7 @@ test("the heading, covers, emblems and plate alternatives ship without client Ja
     await expect(page.locator("main svg.family-emblem title")).toHaveCount(FAMILIES.length);
     await expect(page.locator(".insight-cover")).toHaveCount(homeReading().length);
     await expect(page.locator("figure:not(.figure-plate)")).toHaveCount(0);
-    await expect(page.locator("#oxytocin-pocket .figure-text-body")).toContainText("7RYC");
+    await expect(page.locator("#oxytocin-propagation .figure-text-body")).toContainText("7RYC");
     await page.goto("/insights");
     await expect(page.locator(".insight-card .insight-cover")).toHaveCount(INDEX_ESSAYS.length);
     await expect(page.locator(".insight-card .catalog-meta").filter({ hasText: /\d+ min/ })).toHaveCount(INDEX_ESSAYS.length);

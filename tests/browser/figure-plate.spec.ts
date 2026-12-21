@@ -152,15 +152,15 @@ test("the oxytocin plate bounds all coordinates and the next figure carries the 
   await page.goto("/");
   const plate = page.locator("#oxytocin-propagation");
   await expect(plate).toBeVisible();
-  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 04");
+  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 03");
   await expect(plate.getByRole("list", { name: "Oxytocin amino acid sequence" }).locator("li")).toHaveCount(9);
   const svg = plate.locator("svg[role=img]");
   await expect(svg).toContainText("10 Å");
   await expect(svg).not.toContainText(/Gαq|PLCβ|schematic/);
   const relay = page.locator("#oxytocin-propagation + #oxytocin-relay");
-  await expect(relay.locator(".figure-mark")).toHaveText("Fig. 05");
+  await expect(relay.locator(".figure-mark")).toHaveText("Fig. 04");
   await expect(relay.locator("[data-ring]")).toHaveCount(4);
-  await expect(relay.locator(".figure-caption-serif")).toHaveText("Ring spacing shows order, not distance or time.");
+  await expect(relay.locator(".figure-caption-serif")).toContainText("Ring spacing shows order, not distance or time.");
   for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG", "PKC"]) await expect(relay).toContainText(step);
   await expect(relay.locator(".figure-text-body")).toContainText("Gq is a major OXTR signaling route, not its only coupling partner.");
   await expect(plate.getByRole("link", { name: /PDB 7RYC/ }).first()).toBeVisible();
@@ -206,6 +206,24 @@ test("every plated essay numbers its figures in reading order, each with caption
       expect(((await plate.locator(".figure-text-body").textContent()) ?? "").length, slug).toBeGreaterThan(40);
       await expect(plate.locator(".instrument-header")).toHaveCount(1);
       expect(await siteInksIn(plate), `${slug} prints the site's teal or oxblood`).toEqual([]);
+    }
+  }
+});
+
+test("the four homepage and oxytocin captions fit without truncation", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const path of ["/", "/hormones/oxytocin"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("figure")).toHaveCount(4);
+    for (const figure of await page.locator("figure").all()) {
+      const caption = figure.locator(".figure-caption-serif");
+      const words = (await caption.textContent())!.trim().split(/\s+/);
+      expect(words.length).toBeGreaterThanOrEqual(8);
+      expect(await caption.evaluate(el => el.scrollHeight <= 2 * parseFloat(getComputedStyle(el).lineHeight) + 1)).toBe(true);
+      expect(await figure.locator(".figure-legend li").count()).toBeLessThanOrEqual(3);
+      const text = (await figure.locator(".figure-text-body").textContent())!.trim();
+      expect(text.startsWith(words.join(" ").slice(0, 40))).toBe(false);
     }
   }
 });

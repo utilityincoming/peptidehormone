@@ -1,5 +1,5 @@
+import { ReviewDate } from "@/components/Inline";
 import { figureRegistry } from "@/lib/figure-registry";
-import pocket from "@/lib/structures/oxytocin-signal.json";
 import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
 import { standalonePageLd } from "@/lib/jsonld";
@@ -9,9 +9,6 @@ import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
-import { FigurePlate } from "@/components/figure/FigurePlate";
-import Image from "next/image";
-import pocketImages from "@/lib/structures/7RYC.assets";
 import { FAMILIES, getFamily } from "@/lib/families";
 import { homeReading } from "@/lib/home-reading";
 import styles from "./home.module.css";
@@ -159,6 +156,48 @@ export default function Home() {
                 Peptide hormones carry signals. Explore the hormones, the drugs built from them, and the evidence behind each molecule.
               </p>
             </div>
+            <div className={styles.heroFigure}>
+              <RetatrutidePropagation n={nextFigure()} />
+              <RetatrutideRelay n={nextFigure()} />
+            </div>
+            {frontier && frontierReg && (
+              <div className="col-span-full rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
+                <p className="font-semibold">Retatrutide</p>
+                <p>
+                  <span className="font-medium text-accent-amber">
+                    U.S. regulatory status
+                  </span>{" "}
+                  {frontierReg.basis}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                  {[
+                    { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
+                    { href: "/insights/is-there-a-glp-4", label: "There is no GLP-4" },
+                    ...(frontier.halfLifeMin
+                      ? [
+                          {
+                            href: `/tools/half-life?molecule=${frontier.slug}#catalog-result`,
+                            label: "Model retatrutide’s half-life",
+                          },
+                        ]
+                      : []),
+                  ].map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="inline-flex items-center gap-1.5 font-medium text-ink/90 transition-colors hover:text-accent"
+                    >
+                      {l.label}
+                      <span aria-hidden>→</span>
+                    </Link>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-secondary">
+                  Regulatory status: United States, <ReviewDate date={formatAsOf(LAST_BROAD_REVIEW)} />.{" "}
+                  <Link href="/methodology" className="underline underline-offset-2 hover:text-accent">How we grade evidence</Link>
+                </p>
+              </div>
+            )}
             <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="sr-only">
@@ -184,49 +223,6 @@ export default function Home() {
                   <Link key={h.slug} href={`/hormones/${h.slug}`}>{h.name}</Link>
                 ))}
               </nav>
-              {frontier && frontierReg && (
-                <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
-                  <p className="font-semibold">Retatrutide</p>
-                  <p>
-                    <span className="font-medium text-accent-amber">
-                      U.S. regulatory status
-                    </span>{" "}
-                    {frontierReg.basis}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                    {[
-                      { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
-                      { href: "/insights/is-there-a-glp-4", label: "There is no GLP-4" },
-                      ...(frontier.halfLifeMin
-                        ? [
-                            {
-                              href: `/tools/half-life?molecule=${frontier.slug}#catalog-result`,
-                              label: "Model retatrutide’s half-life",
-                            },
-                          ]
-                        : []),
-                    ].map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        className="inline-flex items-center gap-1.5 font-medium text-ink/90 transition-colors hover:text-accent"
-                      >
-                        {l.label}
-                        <span aria-hidden>→</span>
-                      </Link>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-xs text-secondary">
-                    Regulatory status: United States, reviewed{" "}
-                    {formatAsOf(LAST_BROAD_REVIEW)}.{" "}
-                    <Link href="/methodology" className="underline underline-offset-2 hover:text-accent">How we grade evidence</Link>
-                  </p>
-                </div>
-              )}
-            </div>
-            <div className={styles.heroFigure}>
-              <RetatrutidePropagation n={nextFigure()} />
-              <RetatrutideRelay n={nextFigure()} />
             </div>
           </Container>
         </section>
@@ -332,9 +328,7 @@ export default function Home() {
 
         <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
-            {/* Wide screens set the intro beside the pocket close-up, then give
-                the two plates below room for the sequence and relay. */}
-            <div className={`${styles.specimen} grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-12`}>
+            <div className="mx-auto max-w-3xl">
               <div>
                 <Kicker>Structure study</Kicker>
                 <h2 id="oxytocin-title" className="font-display text-2xl font-semibold sm:text-3xl">
@@ -347,16 +341,6 @@ export default function Home() {
                   Explore oxytocin <span aria-hidden>→</span>
                 </Link>
               </div>
-                <FigurePlate n={nextFigure()} id="oxytocin-pocket" label="Binding pocket" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
-                  caption="Oxytocin’s disulfide ring in the pocket."
-                  credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
-                  textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The next two figures show the sequence and the signal it starts.</p>}>
-                  <picture>
-                    <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
-                    <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
-                    <Image unoptimized src={pocketImages.fallback} alt="Oxytocin nestled in its receptor’s binding pocket" />
-                  </picture>
-                </FigurePlate>
             </div>
             <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20">
               <OxytocinPropagation n={nextFigure()} />

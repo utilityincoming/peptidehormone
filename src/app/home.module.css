@@ -17,12 +17,10 @@
 .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
 .heroCopy p { margin: 0; }
 @media (max-width: 767px) {
-  /* On a phone the lookup comes before the figure, so it is in the first screen. */
-  .heroLookup { order: 1; }
   /* A phone keeps the headline clearly above the italic tagline. */
   .heroCopy h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
   .heroCopy p { font-size: 1.0625rem; line-height: 1.6; }
-  .heroFigure { order: 2; }
+
   .heroPlate figcaption { position: static; background: var(--bone); padding: .35rem .45rem; font-size: 10px; }
 }
 @media (min-width: 768px) {
@@ -33,7 +31,7 @@
   /* Opening either transcript can grow the second row without moving the introduction. */
   .heroGrid { grid-template-rows: auto 1fr; align-items: start; }
   .heroFigure { grid-column: 2; grid-row: 1 / span 2; }
-  .heroLookup { grid-column: 1; }
+  .heroLookup { grid-column: 1; grid-row: 2; }
 }
 /* Five totals on an even grid, each a link to the index it counts: two
    columns on a phone, three on a tablet, one row from 1024px. */
@@ -52,7 +50,6 @@
   .stats > li:last-child:nth-child(odd) { grid-column: auto; }
 }
 @media (min-width: 1024px) { .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.specimen { min-width: 0; }
 .families a[class*="group"] { padding: var(--figure-inset); }
 .atlas section[id] { scroll-margin-top: 90px; }
 

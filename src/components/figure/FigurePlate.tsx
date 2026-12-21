@@ -7,7 +7,8 @@ import { INK_PAIRS, ink, type InkPair } from "@/lib/figure-palette";
 /* ── Figure plate ─────────────────────────────────────────────────────────────
    The only container a figure may render in. A hairline frame holds an inset
    surface; the caption block below carries a numbered mark, an italic serif
-   caption, an optional scale bar and legend, a mono source credit, and a text
+   caption,
+  secondLine, an optional scale bar and legend, a mono source credit, and a text
    version. Caption, credit and text version are required props, so a figure
    cannot ship without them.
 
@@ -20,7 +21,7 @@ import { INK_PAIRS, ink, type InkPair } from "@/lib/figure-palette";
 
 export type LegendItem = {
   label: string;
-  role: "ligand" | "trace" | "terminus" | "step" | NodeKind;
+  role: "ligand" | "trace" | "terminus" | NodeKind;
 };
 
 export type ScaleSpec = {
@@ -38,6 +39,8 @@ export function FigurePlate({
   model = false,
   pair,
   caption,
+  secondLine,
+  relay = false,
   credit,
   textVersion,
   requiredTerms,
@@ -57,6 +60,8 @@ export function FigurePlate({
   model?: boolean;
   pair: InkPair;
   caption: ReactNode;
+  secondLine?: string;
+  relay?: boolean;
   credit: ReactNode;
   textVersion: ReactNode;
   requiredTerms?: string[];
@@ -69,7 +74,14 @@ export function FigurePlate({
   // Keep links out of the clipped preview. The complete rich caption, including
   // any links, travels with the transcript. Short authored captions fit as-is.
   const preview = figureTranscript(caption).trim();
-  const extended = typeof caption !== "string" || preview.length > 48;
+  const extended = !secondLine && (typeof caption !== "string" || preview.length > 48);
+  if (process.env.NODE_ENV === "development") {
+    const opening = (value: string) => value.replace(/\s+/g, " ").trim().slice(0, 40);
+    const lead = opening(figureTranscript(textVersion));
+    if (lead.length === 40 && lead === opening([preview, secondLine].join(" "))) {
+      throw new Error(`Figure ${id ?? n} repeats its caption in the text version.`);
+    }
+  }
   return (
     <figure data-required-terms={process.env.NODE_ENV === "development" ? JSON.stringify(requiredTerms) : undefined} id={id} className={`figure-plate ${className}`} data-ink-pair={pair} aria-describedby={captionId}>
       <div className="figure-plate-frame">
@@ -81,9 +93,11 @@ export function FigurePlate({
         <div className="figure-plate-inset">{children}</div>
       </div>
       <figcaption className="figure-plate-caption">
-        <div className="figure-caption-line">
-          <p className="figure-mark">Fig. {n}</p>
-          <p id={captionId} className="figure-caption-serif">{preview || caption}</p>
+        <div className="figure-caption-line" data-lines={secondLine ? 2 : undefined}>
+          <div className="figure-index"><p className="figure-mark">Fig. {n}</p>
+            {relay && <span>Solid = cited. Dashed = unresolved.</span>}
+          </div>
+          <p id={captionId} className="figure-caption-serif">{preview || caption}{secondLine && <> <span>{secondLine}</span></>}</p>
         </div>
         {legend && (
           <div className="figure-plate-keys">
@@ -93,9 +107,9 @@ export function FigurePlate({
         <details className="figure-text">
           <summary>Full text version</summary>
           <div className="figure-text-body">
-            {extended && <p>{caption}</p>}
             {textVersion}
           </div>
+          {extended && <p className="figure-caption-full">{caption}</p>}
           {scale && <p className="scale-bar numeral">{scale.label} {scale.basis}</p>}
           <p className="figure-credit"><span className="figure-credit-label">Source</span> {credit}</p>
         </details>
@@ -115,7 +129,7 @@ function PlateLegend({ items, pair }: { items: readonly LegendItem[]; pair: InkP
             ) : item.role === "terminus" ? (
               <circle r="7" fill={ink("ligand", pair)} stroke={ink("receptor", pair)} strokeWidth="4" />
             ) : (
-              <path d="M-15 0H15" stroke={ink(item.role === "trace" ? "receptor" : item.role === "ligand" ? "ligand" : "ink", pair)}
+              <path d="M-15 0H15" stroke={ink(item.role === "trace" ? "receptor" : "ligand", pair)}
                 strokeWidth={item.role === "ligand" ? 6 : 3} strokeLinecap="round" />
             )}
           </svg>

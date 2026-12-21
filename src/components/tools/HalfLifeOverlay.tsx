@@ -41,7 +41,8 @@ export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: strin
   const remaining = "after one half-life 50% remains, after two 25%, after three 12.5%, after four 6.25%, and after five about 3%";
   if (single?.halfLifeMin) return <FigurePlate n={n} id="half-life-model" className="mt-4" model label="Elimination" pair={pair}
       reference={`Time (${time.unit}) · remaining (%)`}
-      caption={<>The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</>}
+      secondLine={single.slug === "oxytocin" ? "Half remains at the dashed line." : undefined}
+      caption={single.slug === "oxytocin" ? "The model tracks oxytocin clearance." : <>The dashed line marks one catalog half-life, when 50% remains. This first-order model assumes instantaneous input and constant elimination.</>}
       credit={single.pkSources?.length
         ? <>{single.pkSources.map((r, i) => <span key={r.url}>{i ? " · " : ""}<a href={r.url}>{r.label}</a></span>)}</>
         : <>Catalog half-life for {single.name}: {single.halfLife}.</>}

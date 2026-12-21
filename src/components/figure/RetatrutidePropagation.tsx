@@ -36,7 +36,7 @@ export function RetatrutidePropagation({ n, id = "retatrutide-propagation" }: { 
       model
       label="Cryo-EM structures"
       reference={structures.map((s) => s.id).join(" / ")}
-      caption="Retatrutide in three receptor pockets."
+      caption="Retatrutide binds three receptors." secondLine="Its N-terminus sits deep in each pocket."
       scale={{ label: "10 Å", basis: `bar drawn in each panel, ${unitsPerAngstrom} units/Å projection` }}
       legend={[
         { label: "Ligand, retatrutide", role: "ligand" },
@@ -46,22 +46,20 @@ export function RetatrutidePropagation({ n, id = "retatrutide-propagation" }: { 
       credit={
         <>
           PDB {structures.map((s) => s.id).join(" / ")} · {paper.journal} {paper.year} · PMID {paper.pmid} ·{" "}
-          <a href={`https://doi.org/${paper.doi}`}>DOI {paper.doi}</a> · Agonism at all three receptors:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Cell Metab 2022, PMID 35985340</a>
+          <a href={`https://doi.org/${paper.doi}`}>DOI {paper.doi}</a>
         </>
       }
       requiredTerms={structures.flatMap(s => [s.receptor, s.id])}
       textVersion={
         <>
           <p>
-            Retatrutide bound to three receptors, from cryo-EM alpha-carbon traces in one shared frame.
+            Peptide chain P and receptor chain R share one projection across all three cryo-EM alpha-carbon traces.
             {structures.map((s) => ` ${s.receptor}: PDB ${s.id} at ${s.resolution.toFixed(2)} Å, receptor chain ${s.receptorChain}, peptide chain ${s.peptideChain}, ${s.peptideResiduesModelled} peptide residues modelled.`).join("")}
           </p>
           <p>
             The peptide enters each receptor from above. Its N-terminus, marked with a dot, sits deepest in the
             receptor core. Only resolved residues are drawn: the first {lo === hi ? hi : `${lo}–${hi}`}. Receptor
-            traces are smoothed over ±{smoothingResidues} residues and gaps are not bridged. Each panel carries a 10 Å scale bar at{" "}
-            {unitsPerAngstrom} units per ångström.
+            traces are smoothed over ±{smoothingResidues} residues and gaps are not bridged. Each panel carries a 10 Å scale bar {`at ${unitsPerAngstrom}`} units per ångström.
           </p>
           <p>
             The traces omit unresolved residues, all atoms except alpha carbons, the fatty-acid side chain, the G protein and the stabilizing nanobody.
@@ -126,13 +124,13 @@ export function RetatrutidePropagation({ n, id = "retatrutide-propagation" }: { 
 export function RetatrutideRelay({ n }: { n: string }) {
   return (
     <FigurePlate n={n} id="retatrutide-relay" pair={PAIR} label="Retatrutide · schematic relay"
-      caption="Three receptors raise cAMP through Gs."
-      legend={relayLegend}
-      credit={<>Agonism at all three receptors: <a href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Cell Metab 2022, PMID 35985340</a></>}
+      caption="Three receptors activate Gαs." secondLine="Their signals converge to raise cAMP."
+      relay legend={relayLegend}
+      credit={<>Gs complexes: <a href={`https://doi.org/${structures[0].doi}`}>DOI {structures[0].doi}</a> · Agonism at all three receptors: <a href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Cell Metab 2022, PMID 35985340</a></>}
       requiredTerms={["Gαs", "adenylyl cyclase", "cAMP"]}
       textVersion={
         <>
-          <p>Retatrutide activates the GLP-1, GIP, and glucagon receptors. Each complex was solved bound to Gs,
+          <p>The three branches represent GLP-1, GIP, and glucagon receptor activation by retatrutide. Each complex was solved bound to Gs,
             which drives adenylyl cyclase and raises cAMP.</p>
           <p>
             The figure is schematic, not from coordinates. Each receptor sits in a membrane band
@@ -147,8 +145,8 @@ export function RetatrutideRelay({ n }: { n: string }) {
         <rect x="4" y="38" width="412" height="16" fill={RECEPTOR} fillOpacity=".12" />
         <path d="M4 38H416M4 54H416" stroke={RECEPTOR} fill="none" />
         <g fill={INK} fontSize="14">
-          <text x="8" y="51">Membrane</text>
-          <text x="8" y="79">Cytosol</text>
+          <text x="8" y="51">Membrane</text>{" "}
+          <text x="8" y="79">Cytosol</text>{" "}
         </g>
         {structures.map(({ short }, i) => {
           const x = 104 + 106 * i;
