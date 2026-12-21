@@ -10,7 +10,7 @@ import { CompareTable } from "./CompareTable";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ShareableToolControls } from "@/components/ShareableToolControls";
 import { HORMONES, getHormone, type Hormone } from "@/lib/hormones";
 // Lineage presets, derived from the data: every endogenous hormone that has at
@@ -25,7 +25,13 @@ const LINEAGES = HORMONES.filter((h) => h.type !== "analog" && h.type !== "resea
 
 const MAX = 8;
 
-export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSlugs?: string[]; pairGuides: [string, string][] }) {
+const SelectedGuide = createContext<string | undefined>(undefined);
+
+export function OtherComparison({ href, children }: { href: string; children: ReactNode }) {
+  return useContext(SelectedGuide) === href ? null : <li>{children}</li>;
+}
+
+export default function AnalogComparer({ initialSlugs, pairGuides, children }: { children: ReactNode; initialSlugs?: string[]; pairGuides: [string, string][] }) {
   const validInitial = Array.from(new Set(initialSlugs ?? [])).filter((s) => getHormone(s)).slice(0, MAX);
   const [slugs, setSlugs] = useState<string[]>(
     validInitial.length > 0 ? validInitial : ["semaglutide", "tirzepatide"],
@@ -36,6 +42,8 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
   const pairGuide = selected.length === 2
     ? pairGuides.find(([a, b]) => slugs.includes(a) && slugs.includes(b))
     : undefined;
+
+  const guideHref = pairGuide && `/compare/${[...pairGuide].sort().join("-vs-")}`;
 
   const addable = useMemo(
     () =>
@@ -64,7 +72,8 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
   const remove = (slug: string) => select(slugs.filter((s) => s !== slug));
 
   return (
-    <div className="space-y-8">
+    <SelectedGuide value={guideHref}>
+    <div className="mt-5 space-y-8">
       {selected.length === 2 && (
         <section aria-label="Selected pair" className="reference-card bg-panel/40 p-4 sm:p-5">
           <Kicker>Selected pair</Kicker>
@@ -75,7 +84,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
               <dd className="text-secondary">{h.halfLife ?? h.pkNote ?? "Unknown"}</dd>
             </div>)}
           </dl>
-          {pairGuide && <Link href={`/compare/${[...pairGuide].sort().join("-vs-")}`}
+          {guideHref && <Link href={guideHref}
             className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline sm:min-h-0"
             onClick={() => track("comparison_guide_opened")}>
             Read the evidence for this pair
@@ -138,7 +147,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
             : "Pick a lineage above, or add two molecules to compare."}
         </div>
       ) : (
-        <CompareTable article={pairGuide ? `/compare/${[...pairGuide].sort().join("-vs-")}` : null} hormones={selected} onRemove={remove} />
+        <CompareTable hormones={selected} onRemove={remove} />
       )}
 
       <ShareableToolControls
@@ -170,6 +179,8 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
         Reference values for the native or representative form.
       </p>
     </div>
+    {children}
+    </SelectedGuide>
   );
 }
 

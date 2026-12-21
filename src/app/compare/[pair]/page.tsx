@@ -129,7 +129,7 @@ export default async function ComparePairPage({
             {editorial?.intro ?? evidence?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
           </p>
 
-          <PairPicker key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
+          <PairPicker currentPair={pair} key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
           {evidence && (
             <section aria-labelledby="trial-evidence" className="reference-card mt-6 max-w-3xl p-5 sm:p-6">
               <h2 id="trial-evidence" className="font-display text-2xl font-semibold">{evidence.heading}</h2>

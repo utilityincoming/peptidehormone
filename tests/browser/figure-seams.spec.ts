@@ -49,7 +49,8 @@ test("native alternatives and figure order without JavaScript", async ({ browser
   await expect(matrix.locator(".figure-text-body")).toContainText("GIP receptor: Semaglutide: Unknown. Affinity · Unknown");
   await expect(matrix.locator(".figure-text-body")).toContainText("Ki 0.135 nM");
   await expect(matrix.locator(".sequence-grid")).toContainText("difference: 8");
-  await expect(matrix.locator(".sequence-grid a")).toHaveAttribute("href", article);
+  await expect(page.locator(`main a[href="${article}"]`)).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Read the evidence for this pair" })).toHaveAttribute("href", article);
   await expect(page.locator("#comparison-scroll-hint")).toHaveCount(1);
   await expect(page.locator(".pair-fields")).not.toContainText("Receptor / target");
   await expect(page.locator("#selection-count + label select")).toHaveAccessibleDescription("2 of 8 selected");

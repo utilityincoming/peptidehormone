@@ -5,7 +5,7 @@ import { sequenceFor } from "@/lib/sequences";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import AnalogComparer from "@/components/tools/AnalogComparer";
+import AnalogComparer, { OtherComparison } from "@/components/tools/AnalogComparer";
 import { JsonLd } from "@/components/JsonLd";
 import { toolLd } from "@/lib/jsonld";
 import { getHormone } from "@/lib/hormones";
@@ -54,9 +54,7 @@ export default async function ComparePage({
             <p className="mt-2 leading-6 text-secondary">Compare half-lives and receptor actions side by side. Choose a lineage or add molecules to explore a different comparison.</p>
           </header>
 
-          <div className="mt-5">
-            <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} pairGuides={uniqueComparePairs()} />
-          </div>
+          <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} pairGuides={uniqueComparePairs()}>
 
           <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">
             <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
@@ -144,18 +142,19 @@ export default async function ComparePage({
                 const hb = getHormone(b);
                 if (!ha || !hb) return null;
                 return (
-                  <li key={`${a}-${b}`}>
+                  <OtherComparison key={`${a}-${b}`} href={compareHref(a, b)}>
                     <Link
                       href={compareHref(a, b)}
                       className="inline-flex rounded-full border border-ink/12 bg-panel/40 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-ink"
                     >
                       {ha.abbr ?? ha.name} vs {hb.abbr ?? hb.name}
                     </Link>
-                  </li>
+                  </OtherComparison>
                 );
               })}
             </ul>
           </section>
+          </AnalogComparer>
         </Container>
       </main>
       <SiteFooter />

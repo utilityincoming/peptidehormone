@@ -14,7 +14,7 @@ const REGISTER_GROUPS = [
   ["glp-1", "semaglutide", "liraglutide"],
 ];
 
-export function MolecularComparison({ hormones, diffOnly = false, article, n }: { hormones: Hormone[]; diffOnly?: boolean; article?: string; n: string }) {
+export function MolecularComparison({ hormones, diffOnly = false, n }: { hormones: Hormone[]; diffOnly?: boolean; n: string }) {
   const reference = hormones[0];
   if (!reference || hormones.length < 2) return null;
   const group = REGISTER_GROUPS.find(slugs => slugs.includes(reference.slug));
@@ -55,10 +55,10 @@ export function MolecularComparison({ hormones, diffOnly = false, article, n }: 
     <ReceptorMatrix hormones={hormones} matrix={matrix} />
     <h3 className="sequence-heading">{heading}</h3>
     <div className="sequence-grid">
-      {sequences.map(({ h, seq, summary, comparable }) => {
+      {sequences.map(({ h, seq, summary }) => {
         return <div key={h.slug} className="sequence-record">
           <p className="font-semibold">{h.name}</p>
-          <p className="figure-note mt-2">{summary}{h !== reference && !comparable && article && <> <a href={article} className="underline">Read the comparison article</a></>}</p>
+          <p className="figure-note mt-2">{summary}</p>
           {seq && <details className="figure-note mt-1"><summary>Form and chemistry</summary><p>{seq.form}</p>
             <ul>{seq.marks.map((m,i) => <li key={i}>{m.label} · {m.detail}</li>)}</ul><p>{seq.source}</p>
           </details>}
