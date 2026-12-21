@@ -285,30 +285,33 @@ export default function Home() {
 
         <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
-            <div className={`${styles.specimen} mx-auto max-w-2xl`}>
-              <Kicker>Structure study</Kicker>
-              <h2 id="oxytocin-title" className="mb-4 font-display text-2xl font-medium">
-                Oxytocin’s ring sits in its receptor’s binding pocket
-              </h2>
-              <p className="mb-4 leading-7 text-secondary">
-                The hormone is nine amino acids long, and a bond between two cysteines closes part of it into that ring.
-              </p>
-              <FigurePlate n="02" id="oxytocin-pocket" label="Structure study" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
-                caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
-                credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
-                textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
-                <picture>
-                  <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
-                  <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
-                  <Image unoptimized src={pocketImages.fallback} alt="Oxytocin nestled in its receptor’s binding pocket" />
-                </picture>
-                <a href="#oxytocin-figure" className="block px-4 pt-2 text-sm underline">Explore the sequence and structure ↓</a>
-              </FigurePlate>
-              <div id="oxytocin-figure" className="mt-4 scroll-mt-20"><OxytocinPropagation n="03" /></div>
-              <Link href="/hormones/oxytocin" className={styles.specimenLink}>
-                Explore oxytocin <span aria-hidden>→</span>
-              </Link>
+            {/* Wide screens set the intro beside the pocket close-up, then give
+                the sequence-and-relay figure the full section width. */}
+            <div className={`${styles.specimen} grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12`}>
+              <div>
+                <Kicker>Structure study</Kicker>
+                <h2 id="oxytocin-title" className="font-display text-2xl font-semibold sm:text-3xl">
+                  Oxytocin’s ring sits in its receptor’s binding pocket
+                </h2>
+                <p className="mt-4 max-w-xl leading-7 text-secondary">
+                  The hormone is nine amino acids long, and a bond between two cysteines closes part of it into that ring.
+                </p>
+                <Link href="/hormones/oxytocin" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">
+                  Explore oxytocin <span aria-hidden>→</span>
+                </Link>
+              </div>
+                <FigurePlate n="02" id="oxytocin-pocket" label="Binding pocket" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
+                  caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
+                  credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
+                  textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
+                    <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
+                    <Image unoptimized src={pocketImages.fallback} alt="Oxytocin nestled in its receptor’s binding pocket" />
+                  </picture>
+                </FigurePlate>
             </div>
+            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20"><OxytocinPropagation n="03" /></div>
           </Container>
         </section>
 
