@@ -3,7 +3,7 @@
 import { figureRegistry } from "@/lib/figure-registry";
 import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { HalfLifeOverlay } from "./HalfLifeOverlay";
 import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
 import { regulatoryClasses } from "@/components/evidence";
@@ -41,9 +41,29 @@ function LogBar({ minutes, low, high }: { minutes: number; low: number; high: nu
   </div>;
 }
 
-export function CompareTable({ hormones, onRemove, article = "#main" }: { article?: string | null; hormones: Hormone[]; onRemove?: (slug: string) => void }) {
+// Keep article HTML static. Restore the optional view after hydration and on Back.
+const diffChanged = "comparison-differences-changed";
+function subscribe(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  window.addEventListener(diffChanged, notify);
+  return () => {
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener(diffChanged, notify);
+  };
+}
+
+function setDiffOnly(enabled: boolean) {
+  const url = new URL(window.location.href);
+  if (enabled) url.searchParams.set("diff", "1");
+  else url.searchParams.delete("diff");
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event(diffChanged));
+}
+
+export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRemove?: (slug: string) => void }) {
   const nextFigure = figureRegistry();
-  const [diffOnly, setDiffOnly] = useState(false);
+  const diffOnly = useSyncExternalStore(subscribe,
+    () => new URLSearchParams(window.location.search).get("diff") === "1", () => false);
   const hlValues = hormones.map((h) => h.halfLifeMin).filter((v): v is number => v != null);
   const hlLo = hlValues.length ? Math.min(...hlValues) : 1;
   const hlHi = hlValues.length ? Math.max(...hlValues) : 1;
@@ -162,7 +182,7 @@ export function CompareTable({ hormones, onRemove, article = "#main" }: { articl
     </label>
     {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
     <ComparisonInstructions />
-    <MolecularComparison article={article ?? undefined} hormones={hormones} diffOnly={diffOnly} n={nextFigure()} />
+    <MolecularComparison hormones={hormones} diffOnly={diffOnly} n={nextFigure()} />
     <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>

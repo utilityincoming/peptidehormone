@@ -119,3 +119,49 @@ test("comparison articles distinguish the measured outcomes and record dates", a
   await expect(page.locator("main")).toContainText("public example");
   await expect(page.locator("main")).not.toContainText("fictional");
 });
+
+test("one guide per pair, including reversed selection and changes", async ({ page }) => {
+  const path = "/compare/semaglutide-vs-tirzepatide";
+  await page.goto("/tools/compare?ids=tirzepatide,semaglutide");
+  const links = page.locator(`main a[href="${path}"]`);
+  await expect(links).toHaveText(["Read the evidence for this pair"]);
+  await page.locator("[data-compare-differences]").check();
+  await page.locator("[data-compare-picker]").selectOption("oxytocin");
+  await expect(links).toHaveText(["Semaglutide vs Tirzepatide"]);
+  await page.getByRole("button", { name: "Remove Oxytocin" }).click();
+  await expect(links).toHaveText(["Read the evidence for this pair"]);
+  await expect(page.locator("[data-compare-differences]")).toBeChecked();
+  await links.click();
+  await expect(page).toHaveURL(new RegExp(path + "$"));
+  await expect(page.locator('#molecular-comparison a[href="#main"]')).toHaveCount(0);
+  await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(0);
+  await expect(page.locator("[data-pair-picker] a")).toHaveAttribute("href", "#molecular-comparison");
+  await page.goBack();
+  await expect(page.locator("[data-compare-differences]")).toBeChecked();
+});
+
+for (const route of ["/compare/semaglutide-vs-tirzepatide", "/tools/compare?ids=tirzepatide,semaglutide"]) {
+  test(`share and clear differing rows without changing metadata on ${route}`, async ({ page }) => {
+    const url = new URL(route, "https://peptidehormone.com");
+    url.searchParams.set("ref", "test");
+    await page.goto(url.pathname + url.search + "#molecular-comparison");
+    const toggle = page.locator("[data-compare-differences]");
+    const rows = page.locator(".pair-fields tbody tr");
+    const count = await rows.count();
+    const metadata = () => page.locator('link[rel=canonical], meta[name=robots]').evaluateAll(nodes => nodes.map(n => n.outerHTML));
+    const before = await metadata();
+    await toggle.check();
+    await expect.poll(() => new URL(page.url()).searchParams.get("diff")).toBe("1");
+    await page.reload();
+    await expect(toggle).toBeChecked();
+    expect(await rows.count()).toBeLessThan(count);
+    expect(await metadata()).toEqual(before);
+    await toggle.uncheck();
+    const restored = new URL(page.url());
+    expect(restored.searchParams.has("diff")).toBe(false);
+    expect(restored.searchParams.get("ids")).toBe(url.searchParams.get("ids"));
+    expect(restored.searchParams.get("ref")).toBe("test");
+    expect(restored.hash).toBe("#molecular-comparison");
+    await expect(rows).toHaveCount(count);
+  });
+}
