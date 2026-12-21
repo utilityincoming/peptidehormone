@@ -41,3 +41,13 @@ Minor,"G002-320, G118-320",src/components/CatalogBrowser.tsx,Tighten catalog car
 Minor,"G002-320, G118-320",src/app/hormones/[slug]/page.tsx,Tighten catalog cards. Use the existing reading measure for narrative text and underline citation links.
 Minor,S26,src/components/site.tsx,Set the shared footer to PeptideHormone.com © 2027.
 Minor,S01,src/app/page.tsx,Restore the nine-amino-acid headline and move the signal statement into the deck.
+Major,"G002, G014–G025, G194, G196–G268",src/components/GlanceTable.tsx,Scope column labels and expose the active sort on family and catalog tables. Keep comparison headers accessible at narrow widths.
+Major,"G001, G007–G009, G014–G192, G193–G194, G196–G268",src/lib/figure-registry.ts,Allocate numbers in parent render order. Keep family emblems outside the series and number the family table first.
+Major,"G009, G026–G112, G194, G259",src/components/figure/FigureGuard.tsx,Validate native transcripts and generate table and receptor text from displayed records. Include the pipeline charts added after the baseline.
+Minor,"G014–G025, G194, G259",src/components/Inline.tsx,Separate optional inline labels and notes with one space.
+Major,"S05, S07, G194, G196–G268",src/components/ReceptorMatrix.tsx,Use one receptor matrix with expandable evidence and a shared keyboard hint.
+Major,"G194, G259",src/components/MolecularComparison.tsx,Explain incompatible sequence lengths and link to the available article.
+Major,"G194-320, G259-320",src/components/tools/CompareTable.tsx,Place decade ticks on the shared half-life scale and verify narrow and zoomed labels.
+Major,"G017, G140, G194, G259",tests/browser/dark-theme.spec.ts,Exercise both themes on both comparison surfaces and oxytocin. Keep unit text legible on the family inset.
+Minor,"S05, G194",src/components/tools/AnalogComparer.tsx,Announce the current limit before the molecule picker.
+Minor,"G002, G014–G025, G113–G192, G194, G196–G268",src/components/Inline.tsx,Separate adjacent reading counts and receptor notes as well as badges and source links in unstyled output.

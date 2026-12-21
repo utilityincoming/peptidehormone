@@ -1,5 +1,6 @@
 "use client";
 
+import { validateFigures } from "@/lib/figure-registry";
 import { useEffect } from "react";
 
 /** Development-only guard for server HTML, streamed content and client navigation. */
@@ -11,17 +12,23 @@ export function FigureGuard() {
       warned.add(node);
       console.warn("Render figures through FigurePlate.", node);
     }
-    document.querySelectorAll("figure").forEach(check);
-    const observer = new MutationObserver(records => {
-      for (const record of records) {
-        record.addedNodes.forEach(node => {
-          if (!(node instanceof Element)) return;
-          check(node);
-          node.querySelectorAll("figure").forEach(check);
-        });
-      }
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+    function validate() {
+      document.querySelectorAll("figure").forEach(check);
+      document.querySelectorAll("main:not([hidden])").forEach(main => {
+        validateFigures(Array.from(main.querySelectorAll<HTMLElement>("figure.figure-plate"), plate => ({
+          mark: plate.querySelector(".figure-mark")?.textContent ?? "",
+          text: plate.querySelector(".figure-text-body")?.textContent ?? "",
+          terms: [
+            ...JSON.parse(plate.dataset.requiredTerms ?? "[]"),
+            ...Array.from(plate.querySelectorAll(".figure-plate-inset :is(h3, th[scope=rowgroup], [data-axis], [data-panel])"),
+              el => el.getAttribute("aria-label") ?? el.textContent?.trim() ?? ""),
+          ],
+        })));
+      });
+    }
+    validate();
+    const observer = new MutationObserver(validate);
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
     return () => observer.disconnect();
   }, []);
   return null;

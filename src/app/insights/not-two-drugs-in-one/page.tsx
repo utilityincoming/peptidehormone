@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -70,6 +71,7 @@ const PICTURE: { row: string; simple: string; shown: string }[] = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -142,7 +144,7 @@ export default function Article() {
                 ).
               </P>
               <P>Two years before Willard’s paper, <a href={REF.jones} className={LINK}>Ben Jones and colleagues</a> followed engineered GLP-1 agonists through cells. Compounds that kept more receptors at the surface sustained insulin secretion for longer. The experiment supplied a reason to track where receptors go after binding.</P>
-              <SignalPicture />
+              <SignalPicture n={nextFigure()} />
             </Section>
 
             <Section title="Switch species and the answer changes">
@@ -175,7 +177,7 @@ export default function Article() {
             <Section title="Three FDA decisions preceded SURMOUNT-5">
               <P>FDA approved <a className={LINK} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866">Mounjaro for type 2 diabetes in 2022</a> and <a className={LINK} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806">Zepbound for chronic weight management in 2023</a>. On December 20, 2024, Zepbound gained an indication for moderate to severe obstructive sleep apnea in adults with obesity. All three decisions preceded the publication of SURMOUNT-5.</P>
               <P>That chronology is worth keeping beside the <Link className={LINK} href="/insights/mechanism-is-not-proof">mechanistic evidence</Link>. An approval identifies a use in a population. A receptor assay tells you which cellular responses to investigate.</P>
-              <TheTwoReadings />
+              <TheTwoReadings n={nextFigure()} />
             </Section>
 
             {/* Cross-links */}
@@ -225,7 +227,7 @@ export default function Article() {
 }
 
 /* ── The GLP-1 receptor's two signals, and which one tirzepatide favors ── */
-function SignalPicture() {
+function SignalPicture({ n }: { n: string }) {
   const W = 720;
   const H = 230;
   const INK = "var(--color-ink)";
@@ -237,7 +239,7 @@ function SignalPicture() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Native GLP-1 drives both arms. Tirzepatide leans on the cAMP arm and triggers less
+    <EssayPlate n={n} family={insight.family} caption={<>Native GLP-1 drives both arms. Tirzepatide leans on the cAMP arm and triggers less
         of the beta-arrestin shut-off, keeping more receptor at the cell surface. That is
         &ldquo;biased&rdquo; agonism.</>}>
       <EssayDiagram plated smallestLabel={10.5}
@@ -273,9 +275,9 @@ function SignalPicture() {
 }
 
 /* ── Two readings of the same head-to-head result ── */
-function TheTwoReadings() {
+function TheTwoReadings({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>The head-to-head trial lives in the last row: a measured difference in weight loss,
+    <EssayPlate n={n} family={insight.family} setInText caption={<>The head-to-head trial lives in the last row: a measured difference in weight loss,
         with the molecular reason for it still unproven.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">

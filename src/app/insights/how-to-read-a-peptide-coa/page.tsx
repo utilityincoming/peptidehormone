@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -95,6 +96,7 @@ const LINES: { line: string; example: string; measures: string; blind: string }[
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -282,7 +284,7 @@ export default function Article() {
                 people rely on can be precise and still wrong: the calculation starts
                 from a number on a label that nobody verified.
               </P>
-              <CoaAnatomy />
+              <CoaAnatomy n={nextFigure()} />
             </Section>
 
             <Section title="The lines that are usually missing">
@@ -412,9 +414,9 @@ export default function Article() {
 }
 
 /* ── Anatomy of a certificate: each line, what it measures, and what it cannot see ── */
-function CoaAnatomy() {
+function CoaAnatomy({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Every line answers one narrow question. The right-hand column is the part the
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Every line answers one narrow question. The right-hand column is the part the
         headline purity figure leaves out.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-5">

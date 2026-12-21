@@ -1,5 +1,6 @@
 "use client";
 
+import { figureRegistry } from "@/lib/figure-registry";
 import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { HalfLifeOverlay } from "./HalfLifeOverlay";
 import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
 import { regulatoryClasses } from "@/components/evidence";
 import { MolecularComparison } from "../MolecularComparison";
-import { ComparisonScroll } from "../ComparisonScroll";
+import { ComparisonInstructions, ComparisonScroll } from "../ComparisonScroll";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getHormone, halfLifeForLink, type Hormone } from "@/lib/hormones";
@@ -23,17 +24,32 @@ function typeLabel(t?: Hormone["type"]): string {
   return t === "analog" ? "Analog" : t === "research" ? "Research" : "Endogenous";
 }
 
-function logBar(min: number, lo: number, hi: number): number {
-  if (hi <= lo) return 1;
-  const f = (Math.log10(min) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
-  return 0.06 + 0.94 * Math.max(0, Math.min(1, f));
+function LogBar({ minutes, low, high }: { minutes: number; low: number; high: number }) {
+  const ticks = Array.from({ length: high - low + 1 }, (_, i) => low + i);
+  const percent = 100 * (Math.log10(minutes) - low) / (high - low);
+  return <div className="log-axis mt-2 font-mono text-xs">
+    <div>Log scale (min)</div>
+    <div className="mt-1 h-1.5 bg-ink/10">
+      <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
+    </div>
+    <div className="relative h-7" data-ticks={ticks.length}>
+      {ticks.map(power => <span key={power} className="absolute top-0 whitespace-nowrap pt-2" style={{ left: `${100 * (power - low) / (high - low)}%` }}>
+        <i aria-hidden className="absolute left-0 top-0 h-1 border-l border-current" />
+        <span className={`block ${power === low ? "" : power === high ? "-translate-x-full" : "-translate-x-1/2"}`}>10<sup>{power}</sup></span>
+      </span>)}
+    </div>
+  </div>;
 }
 
-export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRemove?: (slug: string) => void }) {
+export function CompareTable({ hormones, onRemove, article = "#main" }: { article?: string | null; hormones: Hormone[]; onRemove?: (slug: string) => void }) {
+  const nextFigure = figureRegistry();
   const [diffOnly, setDiffOnly] = useState(false);
   const hlValues = hormones.map((h) => h.halfLifeMin).filter((v): v is number => v != null);
   const hlLo = hlValues.length ? Math.min(...hlValues) : 1;
   const hlHi = hlValues.length ? Math.max(...hlValues) : 1;
+
+  const low = Math.ceil(Math.log10(hlLo)) - 1;
+  const high = Math.max(low + 1, Math.ceil(Math.log10(hlHi)));
 
   const rows: { label: string; value: (h: Hormone) => unknown; render: (h: Hormone) => ReactNode }[] = [
     {
@@ -72,7 +88,6 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       ),
     },
     { label: "Class", value: h => h.class, render: (h) => <span className="text-sm leading-6 text-ink/75">{h.class}</span> },
-    { label: "Receptor / target", value: h => h.receptor, render: (h) => <span className="text-sm leading-6 text-ink/75">{h.receptor}</span> },
     {
       label: "Molecular weight", value: h => [h.mw,h.mwApprox].join("/"),
       render: (h) =>
@@ -91,12 +106,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
         h.halfLifeMin != null ? (
           <div>
             <div className="font-mono text-sm text-ink/85">{h.halfLife}</div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
-              <div
-                className="h-full rounded-full bg-accent"
-                style={{ width: `${logBar(h.halfLifeMin, hlLo, hlHi) * 100}%` }}
-              />
-            </div>
+            <LogBar minutes={h.halfLifeMin} low={low} high={high} />
             {(() => {
               const { value, unit } = halfLifeForLink(h.halfLifeMin);
               return (
@@ -139,32 +149,33 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
           <h2 className="font-display text-lg font-semibold"><Link href={`/hormones/${h.slug}`} className="tap hover:underline">{h.name}</Link></h2>
           <Link href={`/families/${h.family}`} className="inline-flex min-h-11 items-center text-xs text-secondary underline sm:min-h-0">{FAMILY_MAP[h.family]?.name}</Link>
           <div className="my-3 flex flex-wrap gap-2 text-xs">
-            <span className={`rounded-lg border px-2 py-1 ${compoundTierClasses(h.evidence ?? "Established")}`}>{h.evidence ?? "Established"}</span>
+            <span className={`rounded-lg border px-2 py-1 ${compoundTierClasses(h.evidence ?? "Established")}`}>{h.evidence ?? "Established"}</span>{" "}
             <span className={`rounded-lg border px-2 py-1 ${status ? regulatoryClasses(status.hue) : ""}`}>{status?.label ?? "Unknown"}</span>
           </div>
           <Link className="inline-flex min-h-11 items-center text-sm text-accent underline sm:min-h-0" href={`/tools?molecule=${h.slug}#half-life`}>Model half-life</Link>
         </section>;
       })}
     </div>
-    {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} n="01" />}
+    {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} n={nextFigure()} />}
     <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 font-medium">
       <input data-compare-differences disabled={hormones.length < 2} type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
     </label>
     {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
-    <MolecularComparison hormones={hormones} diffOnly={diffOnly} n={hormones.length === 2 ? "02" : "01"} />
+    <ComparisonInstructions />
+    <MolecularComparison article={article ?? undefined} hormones={hormones} diffOnly={diffOnly} n={nextFigure()} />
     <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>
           <tr>
-            <th data-corner className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom" />
+            <th scope="col" data-corner className="sticky left-0 z-10 w-32 bg-surface p-4 align-bottom"><span className="sr-only">Molecule</span></th>
             {hormones.map((h) => (
-              <th key={h.slug} className="min-w-[200px] border-l border-ink/[0.06] bg-surface p-4 align-bottom">
+              <th scope="col" key={h.slug} className="min-w-[200px] border-l border-ink/[0.06] bg-surface p-4 align-bottom">
                 <Link href={`/hormones/${h.slug}`} className="tap group block">
                   <div className="font-display text-base font-semibold leading-snug text-ink group-hover:text-accent">
                     {h.name}
                   </div>
                   {h.abbr && <div className="font-mono text-xs text-ink/40">{h.abbr}</div>}
-                </Link>
+                </Link>{" "}
                 {onRemove && <button className="mt-1 inline-flex min-h-11 items-center text-xs text-secondary underline sm:mt-2 sm:min-h-0" onClick={() => onRemove(h.slug)} aria-label={`Remove ${h.name}`}>Remove</button>}
               </th>
             ))}

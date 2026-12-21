@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -24,6 +25,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -71,7 +73,7 @@ export default function Article() {
                 reportedly carried much of the parent complex&rsquo;s activity. The
                 isolated tripeptide is sold as <Em>Cartalax</Em>.
               </P>
-              <DistillationDiagram />
+              <DistillationDiagram n={nextFigure()} />
               <P>
                 If that shape of story feels familiar, it should. It is the same move that
                 gave the <Term slug="melanocortin">melanocortin</Term> family its cleanest fragment &mdash; take a large,
@@ -108,7 +110,7 @@ export default function Article() {
                 the apoptosis trigger, more of the division machinery: chondrocytes that
                 had gone quiet were reported to start dividing again.
               </P>
-              <MechanismDiagram />
+              <MechanismDiagram n={nextFigure()} />
               <P>
                 There is a second, separate line for bone. Cartalax was studied in rats
                 whose bone density had been driven down &mdash; by ovariectomy in one model
@@ -206,9 +208,9 @@ export default function Article() {
 }
 
 /* ── Distillation: a heterogeneous tissue complex resolved by mass spec down to one tripeptide ── */
-function DistillationDiagram() {
+function DistillationDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The whole-cartilage complex is resolved by mass spec, and one recurring tripeptide
+    <EssayPlate n={n} family={insight.family} caption={<>The whole-cartilage complex is resolved by mass spec, and one recurring tripeptide
         &mdash; Ala&ndash;Glu&ndash;Asp &mdash; is pulled out and made on its own as Cartalax.</>}>
       <EssayDiagram plated
         viewBox="0 0 560 300"
@@ -252,9 +254,9 @@ function DistillationDiagram() {
 }
 
 /* ── Mechanism: in the osteoarthritic chondrocyte, AED is claimed to lower p53 and raise PCNA ── */
-function MechanismDiagram() {
+function MechanismDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>The reported effect, and its claimed route: lower the apoptosis trigger p53, raise
+    <EssayPlate n={n} family={insight.family} caption={<>The reported effect, and its claimed route: lower the apoptosis trigger p53, raise
         the proliferation marker PCNA, and quiet chondrocytes divide again. The mechanism
         arrow is the part that still needs independent confirmation.</>}>
       <EssayDiagram plated

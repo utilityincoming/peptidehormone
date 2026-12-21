@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -48,6 +49,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -113,7 +115,7 @@ export default function Article() {
                 cAMP acts through two effectors — protein kinase A (PKA) and Epac2 —
                 and the net result is to potentiate insulin secretion.
               </P>
-              <PathwayDiagram />
+              <PathwayDiagram n={nextFigure()} />
               <P>
                 To test this <Term slug="gpcr">GPCR</Term> pathway in beta cells, compare the insulin released at two glucose concentrations. The amount of glucose present changes the response to GLP-1.
               </P>
@@ -241,7 +243,7 @@ export default function Article() {
 }
 
 /* ── Signaling cascade diagram ── */
-function PathwayDiagram() {
+function PathwayDiagram({ n }: { n: string }) {
   const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "GLP-1 → GLP-1R", sub: "class B GPCR on the β-cell", color: "var(--accent)" },
     { label: "Gαs → adenylyl cyclase", sub: "the receptor couples to Gs", color: "var(--accent-blue)" },
@@ -254,7 +256,7 @@ function PathwayDiagram() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The GLP-1 cascade amplifies a calcium-dependent step the glucose signal has already triggered.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>The GLP-1 cascade amplifies a calcium-dependent step the glucose signal has already triggered.</>}>
       <EssayDiagram plated subject="GLP-1 · pancreatic β cell" smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="GLP-1 signaling cascade in the pancreatic beta cell">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;

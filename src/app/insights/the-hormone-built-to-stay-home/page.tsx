@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -50,6 +51,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -114,7 +116,7 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <GrowthPlateLoop />
+              <GrowthPlateLoop n={nextFigure()} />
               <P>
                 That loop is, in effect, the clock that times bone growth — a self-correcting
                 circuit that sets how fast cartilage becomes bone. It is not a minor detail of
@@ -227,9 +229,9 @@ export default function Article() {
 }
 
 /* ── The PTHrP–Indian Hedgehog loop that paces the growth plate ── */
-function GrowthPlateLoop() {
+function GrowthPlateLoop({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>A self-correcting loop: PTHrP keeps cartilage cells dividing, maturing cells release Indian Hedgehog, and Indian
+    <EssayPlate n={n} family={insight.family} caption={<>A self-correcting loop: PTHrP keeps cartilage cells dividing, maturing cells release Indian Hedgehog, and Indian
         Hedgehog raises PTHrP. Its tempo sets how long a bone grows — PTHrP&rsquo;s real day job, far from blood calcium.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 214"

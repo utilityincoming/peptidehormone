@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -82,6 +83,7 @@ const KINDS: { kind: string; answers: string; example: string; blind: string }[]
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -143,7 +145,7 @@ export default function Article() {
                 trial. Neither licenses the other, and neither licenses a
                 research-chemical vial.
               </P>
-              <KindTable />
+              <KindTable n={nextFigure()} />
               <P>
                 The documented-range box used on insight pages is the planner&rsquo;s
                 number with the provenance badge attached, so the two surfaces cannot
@@ -363,9 +365,9 @@ export default function Article() {
   );
 }
 
-function KindTable() {
+function KindTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Four kinds of peptide milligram: on a label, in a trial protocol, in a preclinical experiment, and by community convention.</>}>
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Four kinds of peptide milligram: on a label, in a trial protocol, in a preclinical experiment, and by community convention.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="scroll-table-caption">
       <table className="w-full min-w-[36rem] text-left text-[13px] leading-6">
         <caption id="scroll-table-caption" className="sr-only">

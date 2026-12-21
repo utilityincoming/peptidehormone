@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -74,6 +75,7 @@ const MIRROR: { row: string; block: string; activate: string }[] = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -297,7 +299,7 @@ export default function Article() {
                 ). The hormone that programs had spent years trying to block was now
                 being designed in.
               </P>
-              <MirrorTable />
+              <MirrorTable n={nextFigure()} />
             </Section>
 
             <Section title="Where that leaves the evidence">
@@ -404,9 +406,9 @@ export default function Article() {
 }
 
 /* ── The mirror: blocking the glucagon receptor vs. activating it alongside GLP-1 ── */
-function MirrorTable() {
+function MirrorTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Antagonist column: LY2409021 in type 2 diabetes and receptor-knockout mice. Agonist
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Antagonist column: LY2409021 in type 2 diabetes and receptor-knockout mice. Agonist
         column: dual and triple agonist trials, where the effect of the glucagon component
         is inferred from the whole molecule.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -49,6 +50,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -137,7 +139,7 @@ export default function Article() {
                 For a peptide to be lawfully compounded by a pharmacy, it has to get
                 through four gates in turn. Failing any one is enough.
               </P>
-              <FourGates />
+              <FourGates n={nextFigure()} />
               <P>
                 The gates are worth taking one at a time, because the two molecules most
                 people ask about fail at <Em>different</Em> ones. BPC-157 stops at the
@@ -408,7 +410,7 @@ export default function Article() {
    Each row is one test, with the molecule that stops there on the right. The
    figure is the article's argument: BPC-157 and semaglutide fail at different
    gates, so they are different stories.                                        */
-function FourGates() {
+function FourGates({ n }: { n: string }) {
   const W = 620;
   const ROW = 64;
   const TOP = 14;
@@ -424,7 +426,7 @@ function FourGates() {
   const mono = "var(--font-geist-mono), monospace";
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The pharmacy (503A) path. A molecule must clear every gate; the names on the right are
+    <EssayPlate n={n} family={insight.family} caption={<>The pharmacy (503A) path. A molecule must clear every gate; the names on the right are
         where each one stops today.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}

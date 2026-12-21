@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -44,6 +45,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -81,7 +83,7 @@ export default function Article() {
             <Section title="Two signals in the cell experiments">
               <P>In <a className={LINK} href={REF.bax}>Nature in 2003</a>, B. Guo and colleagues followed Bax, a protein that moves to mitochondria as cells enter programmed death. Humanin bound Bax and interfered with that movement. The group also identified a matching reading frame in mitochondrial DNA.</P>
               <P>Six years later, <a className={LINK} href={REF.receptor}>Hashimoto and colleagues</a> examined the response to humanin outside the cell. Disabling and restoring receptor components implicated three partners in the response. One of them, gp130, also carries signals from other molecules.</P>
-              <TwoRoomsDiagram />
+              <TwoRoomsDiagram n={nextFigure()} />
               <P>Those experiments give you two places to look for a protective effect. Neither counted how many words a patient remembered a year later.</P>
             </Section>
 
@@ -140,9 +142,9 @@ export default function Article() {
 }
 
 /* ── One peptide, two readings: intracellular Bax brake vs secreted receptor → STAT3 ── */
-function TwoRoomsDiagram() {
+function TwoRoomsDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Guo tracked Bax inside cells. Hashimoto tested the response to extracellular humanin in neuronal models.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Guo tracked Bax inside cells. Hashimoto tested the response to extracellular humanin in neuronal models.</>}>
       <EssayDiagram plated smallestLabel={8.5}
         viewBox="0 0 620 372"
         className="mx-auto w-full max-w-xl"

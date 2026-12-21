@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -39,6 +40,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return <>
     <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
     <SiteHeader />
@@ -80,7 +82,7 @@ export default function Article() {
             <P>The gut is not a sheet of plastic with one hole-size setting. Proteases can destroy a peptide before it reaches the wall; mucus changes its access to the surface; epithelial membranes resist large polar molecules; junctions restrict travel between cells. An enteric coating can postpone release until the intestine without making the released peptide cross it. A protease inhibitor can preserve intact drug without solving permeability. An enhancer can improve crossing while leaving degradation as the limiting step.<Cite n={4} /></P>
             <P>Nor is all peptide absorption the same outcome. Absorbing amino acids or small dietary fragments is not equivalent to absorbing an intact receptor-active drug. Conversely, a peptide intended to act locally in the gastrointestinal tract need not achieve high systemic exposure to have a local effect. The relevant experiment must match the claim: intact circulating drug for a systemic claim, or appropriately demonstrated local pharmacology for a local one.<Cite n={4} /></P>
           </Section>
-          <RouteFigure />
+          <RouteFigure n={nextFigure()} />
           <Section title="SNAC: a small patch of stomach, not a gut-wide opening">
             <P>Buckley and colleagues combined clinical and preclinical work to show something counterintuitive: co-formulated semaglutide was absorbed from the <Em>stomach</Em>, close to the tablet surface. SNAC buffered the local environment, protecting against enzymatic degradation, and transiently facilitated absorption. The reported route was <Em>transcellular</Em> — through epithelial cells — with no evidence of an effect on tight junctions in those experiments.<Cite n={1} /></P>
             <P>That is why “loosens the stomach lining” is an unhelpful shorthand. It sounds like the cells separate, or a large region loses its seal. The semaglutide evidence instead supports a localized, compound-specific process. Reviews describe reduced pepsin activity at the raised local pH, changes favoring semaglutide monomers rather than aggregates, and membrane interactions that help passage. Local buffering is not permanent suppression of acid production throughout the stomach.<Cite n={1} /><Cite n={2} /></P>
@@ -162,9 +164,9 @@ export default function Article() {
 }
 
 /* ── Two helpers, two doors across the epithelium ── */
-function RouteFigure() {
+function RouteFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Same job title, different doors: SNAC ushers semaglutide through the stomach cell itself; C10 loosens the junction
+    <EssayPlate n={n} family={insight.family} caption={<>Same job title, different doors: SNAC ushers semaglutide through the stomach cell itself; C10 loosens the junction
         between intestinal cells. Different routes raise different safety questions — and neither result transfers to the other.</>}>
       <EssayDiagram plated smallestLabel={11}
         viewBox="0 0 600 236"

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -72,6 +73,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -155,7 +157,7 @@ export default function Article() {
                 ). Your blood oxytocin and your brain oxytocin are, in practical terms,
                 separate systems — and only one of them writes bonds.
               </P>
-              <TwoPoolsDiagram />
+              <TwoPoolsDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Why the injection misses">
@@ -409,7 +411,7 @@ export default function Article() {
 }
 
 /* ── Two release routes, two jobs: peripheral blood vs. central bonding ── */
-function TwoPoolsDiagram() {
+function TwoPoolsDiagram({ n }: { n: string }) {
   const W = 560;
   const H = 372;
   const boxW = 230;
@@ -432,7 +434,7 @@ function TwoPoolsDiagram() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two release routes from one source. Injected oxytocin enters the left column and
+    <EssayPlate n={n} family={insight.family} caption={<>Two release routes from one source. Injected oxytocin enters the left column and
         stays there — the bonding circuit is supplied by the right one.</>}>
       <EssayDiagram plated smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Oxytocin is made in the hypothalamus but released by two separate routes: from the posterior pituitary into the bloodstream for peripheral jobs like uterine contraction, and directly into the brain's bonding circuit; injected oxytocin enters the blood pool and cannot meaningfully cross the blood-brain barrier to reach the bonding circuit">
         {/* connectors from top box to the two routes */}

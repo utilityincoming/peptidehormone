@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -88,6 +89,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -183,7 +185,7 @@ export default function Article() {
                 the same shape every time: find the residue the body&rsquo;s
                 enzymes act on, and change just that one.
               </P>
-              <ResidueTable />
+              <ResidueTable n={nextFigure()} />
               <P>
                 Two of these use a <Em>D-amino acid</Em>: the mirror image of the
                 normal form. Body enzymes are built to cut the ordinary L-residues,
@@ -316,10 +318,10 @@ export default function Article() {
    One row per drug: the parent hormone, the one residue-level change, where it
    sits, and what that change bought. The point of the figure is the recurrence
    of a single-letter edit, so the "change" column is the emphasis.            */
-function ResidueTable() {
+function ResidueTable({ n }: { n: string }) {
   const font = "var(--font-space-grotesk), sans-serif";
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Four drugs, four therapeutic areas, one design move: change the residue the body&rsquo;s
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Four drugs, four therapeutic areas, one design move: change the residue the body&rsquo;s
         enzymes act on, and leave the rest of the chain alone.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="scroll-table-caption">
       <table className="w-full border-collapse text-left text-[13px]">

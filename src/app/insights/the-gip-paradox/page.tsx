@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -22,6 +23,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -62,7 +64,7 @@ export default function Article() {
                 <Em>blocking</Em> the very same receptor. Agonist and antagonist, the same
                 target — and both produce substantial weight loss.
               </P>
-              <GipBothWays />
+              <GipBothWays n={nextFigure()} />
               <P>
                 Under the intuition that a receptor is a volume knob — more signal, more
                 effect — this is a contradiction. One of them should be turning the effect
@@ -199,14 +201,14 @@ export default function Article() {
 }
 
 /* ── Opposite inputs at one receptor, same output ── */
-function GipBothWays() {
+function GipBothWays({ n }: { n: string }) {
   const W = 600;
   const left = { x: 130, y: 62 }, right = { x: 470, y: 62 };
   const receptor = { x: 300, y: 126 };
   const outcome = { x: 300, y: 208 };
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Activate the receptor or block it — the two roads meet at the same outcome.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Activate the receptor or block it — the two roads meet at the same outcome.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Tirzepatide activates the GIP receptor and maridebart blocks it, yet both routes lead to weight loss">
         {/* converging paths */}
         <line x1={left.x} y1={left.y + 22} x2={outcome.x - 10} y2={outcome.y - 18} stroke="var(--accent-blue)" strokeWidth="2" strokeOpacity="0.5" />

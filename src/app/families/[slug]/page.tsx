@@ -1,3 +1,5 @@
+import { Inline } from "@/components/Inline";
+import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import type { Metadata } from "next";
@@ -65,6 +67,7 @@ export default async function FamilyHub({
   if (!family) notFound();
 
   const others = FAMILIES.filter((f) => f.slug !== family.slug);
+  const nextFigure = figureRegistry();
   const famHormones = hormonesByFamily(family.slug);
   const comparisons = uniqueComparePairs().filter((pair) => pair.some((slug) => getHormone(slug)?.family === family.slug));
   const familyPair = comparisons.find(pair => pair.every(slug => getHormone(slug)?.family === family.slug));
@@ -101,13 +104,15 @@ export default async function FamilyHub({
               <span aria-hidden>/</span>
               <span className={family.accent}>{family.name}</span>
             </nav>
-            <FigurePlate n="01" id="family-emblem" label="Family emblem" reference="Not to scale" pair={inkPairForFamily(family.slug)}
-              className={`mt-6 max-w-xs ${family.accent}`}
-              caption={<>{FAMILY_SYMMETRY[family.slug]}</>}
-              credit={<>Peptide Hormone family index · geometric mark, not a deposited structure</>}
-              textVersion={<p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>}>
+            <div id="family-emblem" data-kind="mark" className={`mt-6 max-w-xs ${family.accent}`}>
+              <div className="instrument-header"><Inline><span>Family emblem</span><span>Not to scale</span></Inline></div>
               <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
-            </FigurePlate>
+              <p className="figure-caption-serif">{FAMILY_SYMMETRY[family.slug]}</p>
+              <p className="figure-credit">Peptide Hormone family index · geometric mark, not a deposited structure</p>
+              <details className="figure-text"><summary>Text version</summary>
+                <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
+              </details>
+            </div>
             <h1 className={`mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl ${family.accent}`}>
               {family.name}
             </h1>
@@ -154,20 +159,25 @@ export default async function FamilyHub({
               <p className="mt-3 mb-5 text-sm leading-6 text-ink/55">
                 Sort the family by name, evidence, mass, or half-life. The table stays on this page.
               </p>
-              <GlanceTable
-                rows={famHormones.map((h) => ({
-                  slug: h.slug,
-                  name: h.name,
-                  abbr: h.abbr,
-                  receptor: h.receptor,
-                  evidence: h.evidence ?? "Established",
-                  evidenceClass: compoundTierClasses(h.evidence ?? "Established"),
-                  mw: h.mw,
-                  mwApprox: h.mwApprox,
-                  halfLife: h.halfLife,
-                  halfLifeMin: h.halfLifeMin,
-                }))}
-              />
+              <FigurePlate n={nextFigure()} id="family-glance" label={family.name} pair={inkPairForFamily(family.slug)}
+                caption="At a glance" credit="Peptide Hormone catalog"
+                requiredTerms={["receptor", "Evidence", "MW", "Half-life", ...famHormones.map(h => h.name)]}
+                textVersion={<ul>{famHormones.map(h => <li key={h.slug}>{h.name}: receptor {h.receptor}. Evidence: {h.evidence ?? "Established"}. MW: {h.mw ? `${h.mwApprox ? "≈" : "~"}${h.mw} Da` : "—"}. Half-life: {h.halfLife ?? "—"}.</li>)}</ul>}>
+                <GlanceTable
+                  rows={famHormones.map((h) => ({
+                    slug: h.slug,
+                    name: h.name,
+                    abbr: h.abbr,
+                    receptor: h.receptor,
+                    evidence: h.evidence ?? "Established",
+                    evidenceClass: compoundTierClasses(h.evidence ?? "Established"),
+                    mw: h.mw,
+                    mwApprox: h.mwApprox,
+                    halfLife: h.halfLife,
+                    halfLifeMin: h.halfLifeMin,
+                  }))}
+                />
+              </FigurePlate>
             </section>
 
             <section className="mt-12">
@@ -223,19 +233,19 @@ export default async function FamilyHub({
                     return (
                       <details key={subject} open={index === 0} className="reference-card bg-surface">
                         <summary className="cursor-pointer px-4 py-3 font-display font-semibold">
-                          {molecule?.name ?? "Family overview"}
+                          <Inline>{molecule?.name ?? "Family overview"}
                           <span className="ml-2 text-xs font-normal text-muted">{entries.length} {entries.length === 1 ? "essay" : "essays"}</span>
                           {molecule && (
                             <span className="mt-2 block w-fit rounded-sm bg-panel px-2 py-1 font-sans text-xs font-normal text-secondary">
                               {molecule.receptor}
                             </span>
-                          )}
+                          )}</Inline>
                         </summary>
                         <ul className="divide-y divide-ink/10 border-t border-ink/10">
                           {entries.map((essay) => (
                             <li key={essay.slug}>
                               <Link href={`/insights/${essay.slug}`} className="group grid gap-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
-                                <span className="font-medium group-hover:text-accent">{essay.title}</span>
+                                <span className="font-medium group-hover:text-accent">{essay.title}</span>{" "}
                                 <span className="text-xs leading-6 tabular-nums text-muted">{essay.readingMinutes} min read</span>
                               </Link>
                             </li>

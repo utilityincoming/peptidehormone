@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -40,6 +41,7 @@ const FAQS: { q: string; a: string }[] = [
 export const metadata: Metadata = insightMetadata(insight, "Research Peptide Quality: What HPLC and Mass Tests Measure");
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -134,7 +136,7 @@ export default function Article() {
                 recombinantly rather than by cheap synthesis. A &ldquo;small&rdquo; molecule that
                 lives on the hard side because its function depends on folding.
               </P>
-              <ComplexityLadder />
+              <ComplexityLadder n={nextFigure()} />
               <P>
                 The same distinction applies to <Link href="/hormones/follistatin" className={LINK}>follistatin</Link> and{" "}
                 <Link href="/hormones/activin-a" className={LINK}>activin A</Link>. Their disulfide bonds matter to their structure.
@@ -248,7 +250,7 @@ const SOURCES: { label: string; url: string }[] = [
   { label: "PMC — controlling therapeutic antibody glycosylation in mAb manufacturing", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9310845/" },
 ];
 
-function ComplexityLadder() {
+function ComplexityLadder({ n }: { n: string }) {
   const W = 720;
   const H = 470;
   const waterY = 250;
@@ -268,7 +270,7 @@ function ComplexityLadder() {
   const lx = 210; // label start x
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Length is one clue. A functional assay asks whether the assembled molecule performs its expected job.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Length is one clue. A functional assay asks whether the assembled molecule performs its expected job.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label="Examples of short peptides and folded proteins. Measuring mass and testing biological activity answer different questions.">
         {/* complexity axis */}

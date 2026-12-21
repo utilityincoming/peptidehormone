@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -138,7 +140,7 @@ export default function Article() {
               <P>
                 In mice the maternal copy of Igf2r encodes a receptor that clears IGF-2. The two expression patterns fit the parental conflict hypothesis. Measuring which allele a tissue expresses tells you little on its own about why the pattern evolved.
               </P>
-              <TugOfWar />
+              <TugOfWar n={nextFigure()} />
             </Section>
 
             <Section title="Three receptors, and one that only destroys">
@@ -234,14 +236,14 @@ export default function Article() {
 }
 
 /* ── The parental tug-of-war: paternal IGF2 pushes growth, maternal IGF2R clears it ── */
-function TugOfWar() {
+function TugOfWar({ n }: { n: string }) {
   const W = 700;
   const H = 288;
   const midX = W / 2;
   const axisY = 150;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Mouse model of imprinting. Paternal Igf2 supplies a growth signal and maternal Igf2r contributes to its clearance.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Mouse model of imprinting. Paternal Igf2 supplies a growth signal and maternal Igf2r contributes to its clearance.</>}>
       <EssayDiagram plated subject="IGF-2 · fetal growth" smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"

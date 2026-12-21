@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -25,6 +26,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -73,7 +75,7 @@ export default function Article() {
                 &mdash; promotes protein synthesis.
                 The measurements here span circulating IGF-1, transcripts in loaded muscle and experiments with synthetic fragments.
               </P>
-              <PedalDiagram />
+              <PedalDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Growth hormone&rsquo;s messenger">
@@ -109,7 +111,7 @@ export default function Article() {
                 In <a href={REF.splice} className={LINK}>rabbit lower-leg muscle</a>, the investigators measured two IGF-1 transcripts after stretching the muscle with a plaster cast. Both increased within four days. Electrical stimulation alongside stretch produced a larger increase. One splice form has a distinct terminal sequence and is called{" "}
                 <Link href="/hormones/mgf" className={LINK}>MGF</Link>, mechano growth factor.
               </P>
-              <SpliceDiagram />
+              <SpliceDiagram n={nextFigure()} />
               <P>
                 What makes MGF interesting is that the distinct tail &mdash; its{" "}
                 <Em>E-domain</Em> &mdash; appears to act on its own account, activating the
@@ -199,9 +201,9 @@ export default function Article() {
 }
 
 /* ── The two-pedal set-point: accelerator (IGF-1) vs brake (myostatin) ── */
-function PedalDiagram() {
+function PedalDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two opposing inputs set the same number. Myostatin drugs work by easing the brake; the
+    <EssayPlate n={n} family={insight.family} caption={<>Two opposing inputs set the same number. Myostatin drugs work by easing the brake; the
         IGF-1 peptides work by leaning on the accelerator.</>}>
       <EssayDiagram plated smallestLabel={11.5}
         viewBox="0 0 560 372"
@@ -262,9 +264,9 @@ function PedalDiagram() {
 }
 
 /* ── One gene, two products: alternative splicing of IGF-1 → systemic Ea vs local MGF ── */
-function SpliceDiagram() {
+function SpliceDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Same IGF-1 core, different C-terminal E-domain. The synthetic &ldquo;MGF&rdquo; peptide
+    <EssayPlate n={n} family={insight.family} caption={<>Same IGF-1 core, different C-terminal E-domain. The synthetic &ldquo;MGF&rdquo; peptide
         is that E-domain &mdash; the part the fibre only makes when it is worked.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 560 236"

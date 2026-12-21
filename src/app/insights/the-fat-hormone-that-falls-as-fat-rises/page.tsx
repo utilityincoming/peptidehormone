@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -74,6 +75,7 @@ const COMPARE: { row: string; leptin: string; adipo: string }[] = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -164,7 +166,7 @@ export default function Article() {
                 </a>
                 ). Few blood markers track metabolic health as consistently.
               </P>
-              <FatSignals />
+              <FatSignals n={nextFigure()} />
             </Section>
 
             <Section title="The case that it protects">
@@ -383,9 +385,9 @@ export default function Article() {
 }
 
 /* ── The two signals from fat, side by side ── */
-function FatSignals() {
+function FatSignals({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Two hormones from the same cell, moving in opposite directions. Leptin measures
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Two hormones from the same cell, moving in opposite directions. Leptin measures
         the size of the fat store; adiponectin tracks its condition.</>}>
       <div tabIndex={0} aria-labelledby="scroll-table-caption" role="region" className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-[13px] leading-5">

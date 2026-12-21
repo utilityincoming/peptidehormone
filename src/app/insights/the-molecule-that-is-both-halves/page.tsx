@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -46,6 +47,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -166,7 +168,7 @@ export default function Article() {
               <P>
                 For oral <Term slug="bioavailability">bioavailability</Term>, the relevant comparison is exposure after swallowing the study formulation against an appropriate reference dose. A change in weight supplies neither concentration curve. The <Link href="/insights/glp-1-in-a-pill" className={LINK}>semaglutide tablet</Link> has its own formulation data.
               </P>
-              <UnimolecularDiagram />
+              <UnimolecularDiagram n={nextFigure()} />
             </Section>
 
             <Section title="What writing it as one word costs">
@@ -238,7 +240,7 @@ export default function Article() {
 }
 
 /* ── Combination vs unimolecular: two pens or one chain, same two receptors ── */
-function UnimolecularDiagram() {
+function UnimolecularDiagram({ n }: { n: string }) {
   const W = 720;
   const H = 332;
   const MIDX = 360;
@@ -262,7 +264,7 @@ function UnimolecularDiagram() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Both approaches land on the same two receptors. The combination keeps the GLP-1-to-amylin
+    <EssayPlate n={n} family={insight.family} caption={<>Both approaches land on the same two receptors. The combination keeps the GLP-1-to-amylin
         ratio adjustable; the single molecule trades that knob for one dose and one pharmacokinetic
         profile.</>}>
       <EssayDiagram plated smallestLabel={8.5}

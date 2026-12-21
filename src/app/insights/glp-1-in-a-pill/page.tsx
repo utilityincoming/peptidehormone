@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -44,6 +45,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -136,7 +138,7 @@ export default function Article() {
               <P>
                 The <Link href="/insights/permeation-enhancers" className={LINK}>absorption enhancer</Link> helps a peptide cross the stomach lining. The orforglipron trial asks a separate question. Does an oral small molecule activate the same receptor strongly enough to change body weight?
               </P>
-              <SameLockTwoKeys />
+              <SameLockTwoKeys n={nextFigure()} />
               <P>
                 Orforglipron activates the GLP-1 receptor without a peptide chain. Investigators compared it with placebo in a phase 2 obesity trial (
                 <a href={REF.orforglipron} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -262,7 +264,7 @@ export default function Article() {
 }
 
 /* ── Same receptor, two very different keys: peptide vs small molecule ── */
-function SameLockTwoKeys() {
+function SameLockTwoKeys({ n }: { n: string }) {
   const W = 600, membraneY = 178, notchX = 300, notchY = 138;
   // Peptide: a short chain of residues docking from the upper-left.
   const chain = [
@@ -281,7 +283,7 @@ function SameLockTwoKeys() {
   ] as const;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two keys of completely different make — one a long peptide, one a rugged small molecule — turning the same lock.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Two keys of completely different make — one a long peptide, one a rugged small molecule — turning the same lock.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="A long peptide and a compact small molecule both dock the same GLP-1 receptor and switch it on — the receptor reads the signal, not the sender">
         {/* membrane */}
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />

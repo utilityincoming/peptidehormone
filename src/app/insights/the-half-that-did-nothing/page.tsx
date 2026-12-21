@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -43,6 +44,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -78,7 +80,7 @@ export default function Article() {
             </Section>
             <Section title="The last fifteen residues">
               <P>The developers wanted to keep the effect of <Link className={LINK} href="/hormones/growth-hormone">growth hormone</Link> on fat metabolism apart from its effects on growth and <Link className={LINK} href="/hormones/igf-1">IGF-1</Link>. They took residues 177 through 191 and put a tyrosine at the front.</P>
-              <ClauseFigure />
+              <ClauseFigure n={nextFigure()} />
               <P>In <a className={LINK} href="https://pubmed.ncbi.nlm.nih.gov/11673763/">a 14-day experiment published in 2001</a>, M. A. Heffernan and colleagues measured fat oxidation in obese ob/ob mice. The treated mice burned more fat and gained less weight than controls. Slower weight gain in a growing mouse is a different outcome from weight loss in an adult.</P>
               <P>That same year, <a className={LINK} href={REF.heffernan}>Heffernan’s group reported in Endocrinology</a> that the fragment increased expression of the β3-adrenergic receptor in mice. They concluded that the fragment did not stimulate fat breakdown directly through that receptor.</P>
             </Section>
@@ -140,9 +142,9 @@ export default function Article() {
 }
 
 /* ── Keep one clause: isolate the GH tail, lose the payoff ── */
-function ClauseFigure() {
+function ClauseFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>The mouse experiment measured fat metabolism. The 24-week human trial tested weight loss.</>}>
       <EssayDiagram plated
         viewBox="0 0 600 236"
         className="w-full"

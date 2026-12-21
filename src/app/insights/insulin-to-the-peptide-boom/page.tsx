@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -22,6 +23,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -71,7 +73,7 @@ export default function Article() {
             </Section>
 
             <Section title="A hundred-year arc">
-              <Timeline />
+              <Timeline n={nextFigure()} />
             </Section>
 
             <Section title="Scaling the miracle">
@@ -208,7 +210,7 @@ export default function Article() {
 }
 
 /* ── A century in seven beats ── */
-function Timeline() {
+function Timeline({ n }: { n: string }) {
   const items: { year: string; label: string; color: string; highlight?: boolean }[] = [
     { year: "1922", label: "Insulin saves its first patient", color: "var(--accent)" },
     { year: "1960s", label: "Gonadotropins build fertility medicine", color: "var(--accent-blue)" },
@@ -223,7 +225,7 @@ function Timeline() {
   const yAt = (i: number) => padTop + i * row;
 
   return (
-    <EssayPlate n="01" family={insight.family}
+    <EssayPlate n={n} family={insight.family}
       caption={<>Peptide medicine on one rail, from insulin in 1922 to 2026: each tick is a milestone named in this essay.</>}
       textVersion={<ul>{items.map((it) => <li key={it.year}>{it.year}: {it.label}</li>)}</ul>}>
       <EssayDiagram plated smallestLabel={15} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Timeline of peptide medicine from 1922 to 2026">

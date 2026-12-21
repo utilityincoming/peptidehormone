@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -50,6 +51,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function WhatIsAPeptideHormone() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd
@@ -120,7 +122,7 @@ export default function WhatIsAPeptideHormone() {
                 another way in the gut to make <Link href="/hormones/glp-1" className={LINK}>GLP-1</Link>
                 {" "}— same source, different scissors, different hormone.
               </P>
-              <BiosynthesisFigure n="01" />
+              <BiosynthesisFigure n={nextFigure()} />
             </Section>
 
             <Section title="What peptide hormones do: their functions">

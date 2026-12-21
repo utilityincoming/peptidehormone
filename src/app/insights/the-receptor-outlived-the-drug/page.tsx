@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -50,6 +51,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -163,7 +165,7 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <ReceptorSwapFigure />
+              <ReceptorSwapFigure n={nextFigure()} />
               <P>
                 That is an unusual arrangement: the amylin receptor is not a separate
                 gene product but the calcitonin receptor wearing an accessory. Which means the{" "}
@@ -262,9 +264,9 @@ export default function Article() {
 }
 
 /* ── Same receptor core, one accessory protein changes what it hears ── */
-function ReceptorSwapFigure() {
+function ReceptorSwapFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Same core receptor, one accessory protein: alone it hears calcitonin; with a RAMP it hears amylin. The amylin receptor
+    <EssayPlate n={n} family={insight.family} caption={<>Same core receptor, one accessory protein: alone it hears calcitonin; with a RAMP it hears amylin. The amylin receptor
         <Em> is</Em> the calcitonin receptor in a different coat — which is how a faded bone drug ended up inside the obesity agonists.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 236"

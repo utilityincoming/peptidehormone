@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -140,7 +142,7 @@ export default function Article() {
                 </a>
                 ). The balance between formation and resorption depends in part on how long the receptor stays exposed.
               </P>
-              <PTHClock />
+              <PTHClock n={nextFigure()} />
             </Section>
 
             <Section title="PTHrP: the same receptor, the same lesson">
@@ -240,7 +242,7 @@ export default function Article() {
 }
 
 /* ── Same hormone, two schedules, opposite bone outcomes ── */
-function PTHClock() {
+function PTHClock({ n }: { n: string }) {
   const W = 700;
   const H = 320;
   const PL = 150;
@@ -286,7 +288,7 @@ function PTHClock() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The pulse builds, the plateau breaks. Teriparatide&rsquo;s whole trick is delivering
+    <EssayPlate n={n} family={insight.family} caption={<>The pulse builds, the plateau breaks. Teriparatide&rsquo;s whole trick is delivering
         PTH as a daily spike, so bone formation leads resorption before the window closes.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -51,6 +52,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -87,7 +89,7 @@ export default function Article() {
             </Section>
             <Section title="Four letters separate two preparations">
               <P>Look for the name beside the treatment group. Epithalamin is a mixture extracted from the pineal gland. Epitalon, also spelled Epithalon, is a synthetic chain of four amino acids, Ala-Glu-Asp-Gly.</P>
-              <SequenceDiagram />
+              <SequenceDiagram n={nextFigure()} />
               <P>In the <a className={LINK} href={REF.melatonin}>human before-and-after study by Korkushko OV, Khavinson VKh, Shatilo VB, Magdich LV · Bull Exp Biol Med 2004</a>, nighttime melatonin rose in older people whose initial pineal activity was low. They received epithalamin. The developing group’s <a className={LINK} href={REF.monkeys}>later account by Korkushko OV, Lapin BA, Goncharova ND, Khavinson VKh, Shatilo VB, Vengerin AA, Antoniuk-Shcheglova IA, Magdich LV · Adv Gerontol 2007</a> discusses both preparations and both monkeys and people. Read the earlier paper first and you know which bottle stood behind that human result.</P>
             </Section>
             <Section title="In one mouse strain, the longest life changed">
@@ -137,7 +139,7 @@ export default function Article() {
 }
 
 /* ── Four residues, the extract they were inferred from, and the claims hung on them ── */
-function SequenceDiagram() {
+function SequenceDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 260;
   const seq: [string, string][] = [
@@ -151,7 +153,7 @@ function SequenceDiagram() {
   const rose = "var(--accent-rose)";
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Ala-Glu-Asp-Gly is shorter than its own name. The claims hung on it are not.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Ala-Glu-Asp-Gly is shorter than its own name. The claims hung on it are not.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}
         className="mx-auto w-full max-w-2xl"

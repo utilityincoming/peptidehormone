@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -44,6 +45,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -129,7 +131,7 @@ export default function Article() {
                 ). And through that central receptor, the very same molecule does something that
                 could not feel more unlike &ldquo;you&rsquo;re comfortably full.&rdquo;
               </P>
-              <ForkFigure />
+              <ForkFigure n={nextFigure()} />
               <P>
                 The brain-active fragment of CCK is its four-residue C-terminal tail, <Em>CCK-4</Em>.
                 Given to healthy volunteers, it is one of the most reliable chemical triggers of{" "}
@@ -210,9 +212,9 @@ export default function Article() {
 }
 
 /* ── One peptide, two receptors, two worlds ── */
-function ForkFigure() {
+function ForkFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>One peptide, two receptors, two worlds: through CCK-1 in the gut it is the meal&rsquo;s satiety brake; through CCK-2 in
+    <EssayPlate n={n} family={insight.family} caption={<>One peptide, two receptors, two worlds: through CCK-1 in the gut it is the meal&rsquo;s satiety brake; through CCK-2 in
         the brain its CCK-4 fragment is a reliable panic trigger. The same molecule says &ldquo;enough&rdquo; and sets off the alarm.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 214"

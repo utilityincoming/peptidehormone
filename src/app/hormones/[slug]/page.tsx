@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
@@ -115,8 +116,7 @@ export default async function HormonePage({
 
   const figure = hormoneFigure(h.slug);
   // Figures are numbered in the order this page renders them.
-  let figureCount = 0;
-  const nextFigure = () => String(++figureCount).padStart(2, "0");
+  const nextFigure = figureRegistry();
   const pathwayText = figure && (figure.plate?.textVersion ?? findDescription(figure.svg));
 
   const note = supplierNote(h);
@@ -174,10 +174,10 @@ export default async function HormonePage({
             <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
               <span className="rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/65">
                 {typeLabel}
-              </span>
+              </span>{" "}
               <span className={`rounded-full border px-3 py-1 font-medium ${compoundTierClasses(evidence)}`}>
                 Evidence · {evidence}
-              </span>
+              </span>{" "}
               {regMeta && (
                 <a
                   href="#regulatory"

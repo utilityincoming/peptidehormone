@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -48,6 +49,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -147,7 +149,7 @@ export default function Article() {
                 were already public, already graded on this site, and already limited in
                 the ways a fuller slide deck would still have had to say.
               </P>
-              <MismatchDiagram />
+              <MismatchDiagram n={nextFigure()} />
             </Section>
 
             <Section title="The literature answers questions the form did not ask">
@@ -302,7 +304,7 @@ export default function Article() {
   );
 }
 
-function MismatchDiagram() {
+function MismatchDiagram({ n }: { n: string }) {
   const cols: { h: string; rows: string[] }[] = [
     {
       h: "What the packet asked",
@@ -319,7 +321,7 @@ function MismatchDiagram() {
   ];
 
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Three columns that do not answer each other.</>}>
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Three columns that do not answer each other.</>}>
       <div className="grid gap-3 sm:grid-cols-3">
         {cols.map((c) => (
           <div key={c.h} className="rounded-xl border border-ink/10 bg-panel/50 p-3">

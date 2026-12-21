@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -114,7 +116,7 @@ export default function Article() {
                 </a>
                 ).
               </P>
-              <LeptinCeilingFigure />
+              <LeptinCeilingFigure n={nextFigure()} />
               <P>
                 The second is a brake <Em>inside</Em> the neuron. When leptin activates its
                 receptor, it also switches on feedback inhibitors — most famously{" "}
@@ -239,9 +241,9 @@ export default function Article() {
 }
 
 /* ── The transport ceiling: blood leptin climbs, the brain's share plateaus ── */
-function LeptinCeilingFigure() {
+function LeptinCeilingFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Transport into the brain saturates: as fat and blood leptin climb, the signal the brain actually receives flattens out.
+    <EssayPlate n={n} family={insight.family} caption={<>Transport into the brain saturates: as fat and blood leptin climb, the signal the brain actually receives flattens out.
         That gap is leptin resistance — and it is why adding leptin to an already-high level does so little.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 246"

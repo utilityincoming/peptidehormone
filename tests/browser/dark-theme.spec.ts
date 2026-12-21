@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 const ROUTES = [
   "/", "/catalog", "/insights", "/search", "/methodology", "/pipeline", "/why-peptides", "/what-is-a-peptide-hormone",
   "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide", "/families/neuropeptides",
-  "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin",
+  "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin", "/tools/compare?ids=semaglutide,tirzepatide", "/compare/semaglutide-vs-tirzepatide",
   "/insights/the-rest-of-the-cascade", "/insights/the-triple-agonist",
 ];
 const axePath = join(process.cwd(), "node_modules/axe-core/axe.min.js");

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -48,6 +49,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -120,7 +122,7 @@ export default function Article() {
                 ). Combination arms started at eloralintide 1 or 3 mg plus tirzepatide
                 2.5 mg and escalated every four weeks to target.
               </P>
-              <EloraTzpFigure />
+              <EloraTzpFigure n={nextFigure()} />
               <Bullets
                 items={[
                   [
@@ -251,7 +253,7 @@ export default function Article() {
   );
 }
 
-function EloraTzpFigure() {
+function EloraTzpFigure({ n }: { n: string }) {
   const W = 520;
   const H = 220;
   const rows: [string, number, string][] = [
@@ -268,7 +270,7 @@ function EloraTzpFigure() {
   const right = 500;
   const top = 16;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Mean percent body-weight change at 48 weeks, EloraTZP phase 2b (Lilly release, EASD 2026). Not a published primary analysis.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Mean percent body-weight change at 48 weeks, EloraTZP phase 2b (Lilly release, EASD 2026). Not a published primary analysis.</>}>
       <EssayDiagram plated smallestLabel={11}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"

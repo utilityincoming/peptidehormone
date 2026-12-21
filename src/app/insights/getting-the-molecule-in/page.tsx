@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -22,6 +23,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -93,7 +95,7 @@ export default function Article() {
                 unmodified peptides typically show oral <Term slug="bioavailability">bioavailability</Term>{" "}
                 <Em>under 1&ndash;2%</Em>, and for larger ones it rounds to zero.
               </P>
-              <RoutesDiagram />
+              <RoutesDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Skin is a wall too — the 500-dalton rule">
@@ -334,7 +336,7 @@ function CrossLink({ href, label }: { href: string; label: string }) {
 }
 
 /* ── Routes-of-entry diagram ── */
-function RoutesDiagram() {
+function RoutesDiagram({ n }: { n: string }) {
   const routes: {
     route: string;
     barrier: string;
@@ -352,7 +354,7 @@ function RoutesDiagram() {
   const yAt = (i: number) => 10 + i * (rowH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Four ways in. Two are blocked outright, one is conditional, and one just works —
+    <EssayPlate n={n} family={insight.family} caption={<>Four ways in. Two are blocked outright, one is conditional, and one just works —
         which is why the needle is still the default.</>}>
       <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Four routes a peptide can take into the body and whether each one works">
         {routes.map((r, i) => (

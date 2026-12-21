@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -49,6 +50,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -184,7 +186,7 @@ export default function Article() {
                 changes how densely that mass is distributed through liquid. The governing
                 relationship is simple:
               </P>
-              <ConcentrationDiagram />
+              <ConcentrationDiagram n={nextFigure()} />
               <P>
                 If the same nominal vial is mixed with less liquid, each milliliter is more
                 concentrated; with more liquid, each milliliter is less concentrated. That
@@ -293,9 +295,9 @@ export default function Article() {
   );
 }
 
-function ConcentrationDiagram() {
+function ConcentrationDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>This relationship checks concentration; it does not select a safe diluent,
+    <EssayPlate n={n} family={insight.family} caption={<>This relationship checks concentration; it does not select a safe diluent,
         volume, dose, syringe, or storage period.</>}>
       <EssayDiagram plated smallestLabel={13} viewBox="0 0 640 210" className="mx-auto w-full max-w-xl" role="img" aria-label="Concentration equals the nominal mass in the vial divided by the final solution volume, so changing volume changes the mass contained in every milliliter">
         <rect x="30" y="45" width="170" height="92" rx="18" fill="var(--panel)" stroke="var(--accent-blue)" strokeOpacity="0.55" />

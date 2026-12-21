@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -118,7 +120,7 @@ export default function Article() {
                 </a>
                 ). That eleven-mer is ARA-290.
               </P>
-              <SplitDiagram />
+              <SplitDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Why splitting the hormone matters">
@@ -207,7 +209,7 @@ export default function Article() {
 }
 
 /* ── One hormone, two receptors: ARA-290 keeps only the repair arm ── */
-function SplitDiagram() {
+function SplitDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 300;
 
@@ -220,7 +222,7 @@ function SplitDiagram() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>EPO branches to two receptors. ARA-290 is built to engage only the injury-induced repair
+    <EssayPlate n={n} family={insight.family} caption={<>EPO branches to two receptors. ARA-290 is built to engage only the injury-induced repair
         receptor — the tissue protection, without the red cells.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}

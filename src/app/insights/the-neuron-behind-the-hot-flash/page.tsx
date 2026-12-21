@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -63,6 +64,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -218,7 +220,7 @@ export default function Article() {
                 neurokinin B toward the thermostat, which becomes a flash. Same clock,
                 because it is the same cell.
               </P>
-              <KndyDiagram />
+              <KndyDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Testing it in both directions">
@@ -344,7 +346,7 @@ export default function Article() {
 }
 
 /* ── One KNDy burst, two destinations: the LH pulse and the hot flash ── */
-function KndyDiagram() {
+function KndyDiagram({ n }: { n: string }) {
   const W = 720;
   const H = 300;
   const ROSE = "var(--accent-rose)";
@@ -365,7 +367,7 @@ function KndyDiagram() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>One population of neurons has two outputs. Kisspeptin drives the reproductive
+    <EssayPlate n={n} family={insight.family} caption={<>One population of neurons has two outputs. Kisspeptin drives the reproductive
         pulse; neurokinin B reaches the thermostat. Without estrogen to restrain the
         cell, the second output becomes a hot flash.</>}>
       <EssayDiagram plated subject="KNDy · hypothalamic signaling" smallestLabel={10.5}

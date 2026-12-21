@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { TierBadge } from "@/components/evidence";
@@ -84,6 +85,7 @@ const TRIALS: { trial: string; source: string; who: string; time: string; top: s
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -116,7 +118,7 @@ export default function Article() {
               <P>On May 21, 2026, Lilly announced that the highest-dose group in TRIUMPH-1 lost an average of 28.3% of starting weight. Open the <a className={LINK} href={REF.triumph1}>paper by Ania Jastreboff and colleagues</a> and the number beside 12 mg is 25.0%. The scale, the trial and the 80-week visit are the same.</P>
               <P>What changes is the question the statisticians asked about a participant who stopped treatment. Keep that person in mind as you read the three-receptor explanation for the result. The trial randomized people to one molecule at different doses or to placebo.</P>
               <P>Start with <Link className={LINK} href="/hormones/semaglutide">semaglutide</Link>, which activates the GLP-1 receptor. <Link className={LINK} href="/hormones/tirzepatide">Tirzepatide</Link> adds activity at the <Link className={LINK} href="/hormones/gip">GIP</Link> receptor. <Link className={LINK} href="/hormones/retatrutide">Retatrutide</Link> also activates the <Link className={LINK} href="/hormones/glucagon">glucagon</Link> receptor.</P>
-              <AgonismMatrix />
+              <AgonismMatrix n={nextFigure()} />
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["retatrutide"]} /></p>
             </Section>
 
@@ -145,7 +147,7 @@ export default function Article() {
               <P>Different outcomes had different denominators. The knee pain analysis involved 574 participants with osteoarthritis. The sleep apnea analysis involved 243. For these outcomes the paper reports a hybrid approach to events such as treatment failure alongside intention-to-treat analyses.</P>
               <DocumentedRange id="retatrutide" />
               <P>Those numbers are trial targets. The <Link href="/insights/how-to-read-peptide-dosing" className={LINK}>guide to trial doses</Link> separates the starting amount from the assigned target.</P>
-              <TrialTable />
+              <TrialTable n={nextFigure()} />
               <Callout label="The participant who stopped">The 25.0% estimate follows assignment, including people who stopped treatment. The 28.3% in <a href={REF.lilly1} className={LINK}>Lilly’s May release</a> estimates what would happen if participants continued their assigned treatment. The sponsor’s 30.3% comes from a further extension to 104 weeks in a subset with a starting BMI of at least 35.</Callout>
             </Section>
             <Section title="Diabetes changed the study population">
@@ -257,9 +259,9 @@ export default function Article() {
 }
 
 /* ── Published phase 3 weight analyses — not the on-treatment headline ── */
-function TrialTable() {
+function TrialTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>The trials report weight change at the highest published dose and with placebo.
+    <EssayPlate n={n} family={insight.family} setInText caption={<>The trials report weight change at the highest published dose and with placebo.
         The analyses include participants who stopped treatment. TRIUMPH-1 and TRIUMPH-2 use
         the treatment-regimen estimand, and TRIUMPH-4 uses the treatment-policy estimand.
         Each trial name links to its publication.</>}>
@@ -295,7 +297,7 @@ function TrialTable() {
 }
 
 /* ── One / two / three receptors ── */
-function AgonismMatrix() {
+function AgonismMatrix({ n }: { n: string }) {
   const receptors = [
     { name: "GLP-1", color: "var(--accent)" },
     { name: "GIP", color: "var(--accent-blue)" },
@@ -309,7 +311,7 @@ function AgonismMatrix() {
   const W = 560, colX = [300, 400, 500], headerY = 34, rowY = [90, 140, 190];
 
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Filled circles mark receptors activated by each molecule. The matrix identifies targets without quantifying relative potency. <Link href="/hormones/retatrutide#mechanism">Retatrutide mechanism and deposited structures</Link></>}>
+    <EssayPlate n={n} family={insight.family} textVersion={<ul>{rows.map(row => <li key={row.drug}>{row.drug} activates {receptors.filter((_, i) => row.active[i]).map(r => r.name).join(", ")}.</li>)}</ul>} caption={<>Filled circles mark receptors activated by each molecule. The matrix identifies targets without quantifying relative potency. <Link href="/hormones/retatrutide#mechanism">Retatrutide mechanism and deposited structures</Link></>}>
       <p className="diagram-hint">Scroll across to read the full diagram.</p>
       <div className="diagram-window [--diagram-width:35rem]" role="region" aria-label="Receptor activation matrix" tabIndex={0}>
       <svg viewBox={`0 0 ${W} 220`} className="w-full" role="img" aria-label="Receptor activation of single, dual, and triple agonists">

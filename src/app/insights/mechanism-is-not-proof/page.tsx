@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -48,6 +49,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -88,7 +90,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <EssayPlate n="01" id="what-did-the-experiment-measure" family={insight.family} setInText caption={<>What did the experiment measure? Binding, signaling and human outcomes are three different questions.</>}>
+            <EssayPlate n={nextFigure()} id="what-did-the-experiment-measure" family={insight.family} setInText caption={<>What did the experiment measure? Binding, signaling and human outcomes are three different questions.</>}>
               <ol className=" grid gap-3 sm:grid-cols-3">
                 <li className="rounded-lg border border-ink/10 bg-panel/40 p-4">
                   <p className="text-sm font-semibold text-accent">01 · Binding</p>
@@ -130,7 +132,7 @@ export default function Article() {
                 discipline of asking, every time: what is the best evidence here, and which
                 rung is it actually on?
               </P>
-              <EvidenceLadder />
+              <EvidenceLadder n={nextFigure()} />
             </Section>
 
             <Section title="The surrogate trap">
@@ -274,7 +276,7 @@ export default function Article() {
 }
 
 /* ── The evidence ladder: abundant/weak at the bottom, rare/predictive at the top ── */
-function EvidenceLadder() {
+function EvidenceLadder({ n: figureNumber }: { n: string }) {
   const W = 700;
   const H = 360;
   const LX = 150; // left edge of rungs
@@ -292,7 +294,7 @@ function EvidenceLadder() {
   const gap = (H - y0 - 24) / n;
 
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Set a claim&rsquo;s confidence by its highest rung of real evidence — not its most
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>Set a claim&rsquo;s confidence by its highest rung of real evidence — not its most
         flattering sentence. Most of the peptide world sells a low rung in the language of a
         high one.</>}>
       <EssayDiagram plated smallestLabel={8.5}

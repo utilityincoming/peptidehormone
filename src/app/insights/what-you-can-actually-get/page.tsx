@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { NO_AFFILIATE } from "@/lib/trust";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -37,6 +38,7 @@ const FAQS: { q: string; a: string }[] = [
 export const metadata: Metadata = insightMetadata(insight, "Cataloged vs Reachable: Which Research Peptides You Can Source");
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -91,7 +93,7 @@ export default function Article() {
                 step down removes what you can&rsquo;t actually act on — until what&rsquo;s
                 left is the short list you could hold in a vial this month.
               </P>
-              <ReachableFunnel />
+              <ReachableFunnel n={nextFigure()} />
               <P>
                 A missing listing has several possible explanations. The public record here describes status on the review date. It gives you no measurement of factory capacity or production volume.
               </P>
@@ -171,7 +173,7 @@ export default function Article() {
                 time: the studies were short, small, and could not establish safety or
                 effectiveness.
               </P>
-              <VoteTable />
+              <VoteTable n={nextFigure()} />
               <P>
                 Read the table from right to left and the point makes itself. Every row
                 still carries the status it had the morning of the vote. A recommendation
@@ -282,7 +284,7 @@ export default function Article() {
 }
 
 /* ── From the whole literature down to what you can hold this month ── */
-function ReachableFunnel() {
+function ReachableFunnel({ n }: { n: string }) {
   const tiers = [
     { label: "In the literature", w: 520, color: "var(--color-ink)", fillOp: 0.06, strokeOp: 0.18, textOp: 0.55 },
     { label: "Synthesized at research grade", w: 404, color: "var(--accent-blue)", fillOp: 0.12, strokeOp: 0.4, textOp: 0.85 },
@@ -296,7 +298,7 @@ function ReachableFunnel() {
   const y0 = 14;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Identity is the whole top of the funnel. Availability is only the bottom — and it&rsquo;s
+    <EssayPlate n={n} family={insight.family} caption={<>Identity is the whole top of the funnel. Availability is only the bottom — and it&rsquo;s
         the tier you actually act on.</>}>
       <EssayDiagram plated smallestLabel={14}
         viewBox={`0 0 ${W} ${y0 * 2 + tiers.length * barH + (tiers.length - 1) * gap}`}
@@ -355,9 +357,9 @@ const VOTES: { slug: string; name: string; before: string; tally: string }[] = [
   { slug: "semax", name: "Semax", before: "Not on 503A list", tally: "8–5, 1 abstain" },
 ];
 
-function VoteTable() {
+function VoteTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>Pharmacy Compounding Advisory Committee, 23&ndash;24 July 2026; tallies from the
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Pharmacy Compounding Advisory Committee, 23&ndash;24 July 2026; tallies from the
         webcast as recorded by{" "}
         <a
           href="https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/"

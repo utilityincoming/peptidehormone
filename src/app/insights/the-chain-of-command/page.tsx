@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -45,6 +46,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -118,7 +120,7 @@ export default function Article() {
               <P>
                 The pituitary responds to circulating thyroid hormone. That feedback is why the same TSH result means different things when free T4 is low or high.
               </P>
-              <CascadeDiagram />
+              <CascadeDiagram n={nextFigure()} />
             </Section>
 
             <Section title="CRH and ACTH: the stress chain, cut from a bigger word">
@@ -242,7 +244,7 @@ export default function Article() {
 }
 
 /* ── Two parallel three-tier cascades with feedback up the chain ── */
-function CascadeDiagram() {
+function CascadeDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 318;
   const colX = [196, 504]; // HPA, HPT column centers
@@ -273,7 +275,7 @@ function CascadeDiagram() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two axes, one architecture: the command amplifies on the way down, and the output
+    <EssayPlate n={n} family={insight.family} caption={<>Two axes, one architecture: the command amplifies on the way down, and the output
         hormone feeds back to restrain its own commanders on the way up.</>}>
       <EssayDiagram plated smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}

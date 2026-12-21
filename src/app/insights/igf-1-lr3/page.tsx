@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -58,6 +59,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -123,7 +125,7 @@ export default function Article() {
                   ["The “Long”", "A 13-residue extension is added to the N-terminus (a sequence derived from methionyl porcine growth hormone). It is the half of the name that most write-ups forget."],
                 ]}
               />
-              <StructureFigure />
+              <StructureFigure n={nextFigure()} />
               <P>
                 The result is an 83-amino-acid protein of approximately 9,100 Da &ndash;
                 commonly cited as ~9,111 Da, with some references giving ~9,117 Da
@@ -173,7 +175,7 @@ export default function Article() {
                 So binding to the IGFBPs is the <Em>primary half-life&ndash;extending
                 mechanism</Em> for IGF-1. Hold that thought, because it is the crux.
               </P>
-              <HalfLifeFigure />
+              <HalfLifeFigure n={nextFigure()} />
               <P>
                 LR3 was engineered specifically to evade the IGFBPs. Taken on its own,
                 that should make LR3 behave more like <Em>unbound</Em> IGF-1 &ndash; which
@@ -459,7 +461,7 @@ function GradeLegend() {
    Native IGF-1 and LR3 drawn with their shared 70-aa body aligned, so the only
    visual differences are the prepended 13-aa "Long" extension and the residue-3
    swap that gives the "R3".                                                    */
-function StructureFigure() {
+function StructureFigure({ n }: { n: string }) {
   // Geometry: 70-aa body spans x=150..510 in both bars (1 aa ≈ 5.14 px).
   const bodyX = 150, bodyW = 360;
   const extW = Math.round((13 / 70) * bodyW); // 13-aa extension ≈ 67 px
@@ -467,7 +469,7 @@ function StructureFigure() {
   const nativeY = 66, lr3Y = 150;
   const barH = 30;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Same 70-residue core, aligned. LR3 adds the 13-aa &ldquo;Long&rdquo; extension
+    <EssayPlate n={n} family={insight.family} caption={<>Same 70-residue core, aligned. LR3 adds the 13-aa &ldquo;Long&rdquo; extension
         and the position-3 swap. The manufacturer reports reduced binding-protein affinity.</>}>
       <EssayDiagram plated
         viewBox="0 0 560 250"
@@ -517,7 +519,7 @@ function StructureFigure() {
    FAST state (tiny bar), and LR3 sits near the fast end — a little longer for
    protease resistance, but with an uncertain, unmeasured tail in humans.
    Schematic, not to scale.                                                     */
-function HalfLifeFigure() {
+function HalfLifeFigure({ n }: { n: string }) {
   const rows: {
     label: string;
     sub: string;
@@ -533,7 +535,7 @@ function HalfLifeFigure() {
   const rowH = 64, top = 30, x0 = 168;
   const H = top + rows.length * rowH + 24;
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Schematic, not to scale. The binding proteins are what make bound IGF-1 slow;
+    <EssayPlate n={n} family={insight.family} caption={<>Schematic, not to scale. The binding proteins are what make bound IGF-1 slow;
         strip them and you move <em>toward</em> the fast, unbound end &mdash; which is why
         LR3 sits down here, not up with the ternary complex.</>}>
       <EssayDiagram plated smallestLabel={10.5}

@@ -157,6 +157,7 @@ test("shows separate IGF-II sources for signaling and clearance", async ({ page 
   const clearance = matrix.getByRole("row", { name: /^IGF-2 \/ M6P receptor/ });
   await expect(clearance.locator(".action-label")).toHaveText(["Clearance", "Unknown"]);
   await expect(clearance.locator(".action-label a")).toHaveAttribute("href", /31388182/);
+  await page.locator(".receptor-panel > details > summary").click();
   await page.getByText("Receptor evidence for IGF-2", { exact: true }).click();
   await expect(page.getByRole("link", { name: "IGF-II signaling through IR-A", exact: true })).toBeVisible();
 });
@@ -166,6 +167,7 @@ test("distinguishes contextual mechanism evidence from a tested inactive recepto
   const row = page.getByRole("row", { name: /^Growth hormone receptor / });
   await expect(row.locator(".action-label")).toHaveText(["Reported inactive", "Unknown", "Unknown"]);
   await expect(row.getByRole("link")).toHaveAttribute("href", /11673763/);
+  await page.locator(".receptor-panel > details > summary").click();
   await page.getByText("Mechanism evidence for KPV", { exact: true }).press("Enter");
   await expect(page.getByRole("link", { name: "PepT1-mediated uptake of KPV" })).toHaveAttribute("href", /18061177/);
 });

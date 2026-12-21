@@ -1,7 +1,13 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { useId, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
+
+const hint = "comparison-scroll-hint";
+
+export function ComparisonInstructions() {
+  return <span className="sr-only" id={hint}>Use Left and Right to scroll across columns, or Home and End to reach either edge.</span>;
+}
 
 export function ComparisonScroll({ label, className, children, disabled = false }: {
   label: string; disabled?: boolean;
@@ -9,7 +15,6 @@ export function ComparisonScroll({ label, className, children, disabled = false 
   children: ReactNode;
 }) {
   const [position, setPosition] = useState("");
-  const hint = useId();
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
     if (disabled || event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey) return;
     const region = event.currentTarget;
@@ -44,7 +49,6 @@ export function ComparisonScroll({ label, className, children, disabled = false 
 
   if (children == null) return <p data-scroll-empty>Choose comparison records to see the table.</p>;
   return <>
-    <span className="sr-only" id={hint}>Use Left and Right to scroll across columns, or Home and End to reach either edge.</span>
     <div data-comparison-scroll role="region" data-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
       {children}
     </div>

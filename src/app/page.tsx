@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import pocket from "@/lib/structures/oxytocin-signal.json";
 import { AskResearch } from "@/components/AskResearch";
 import { JsonLd } from "@/components/JsonLd";
@@ -131,6 +132,7 @@ function lineageSeries(): TimelineSeries[] {
 }
 
 export default function Home() {
+  const nextFigure = figureRegistry();
   const series = lineageSeries();
   const frontier = getHormone("retatrutide");
   const frontierReg = regulatoryFor("retatrutide");
@@ -158,7 +160,7 @@ export default function Home() {
               </p>
             </div>
             <div className={styles.heroFigure}>
-              <RetatrutidePropagation />
+              <RetatrutidePropagation n={nextFigure()} />
             </div>
             <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
@@ -301,7 +303,7 @@ export default function Home() {
                   Explore oxytocin <span aria-hidden>→</span>
                 </Link>
               </div>
-                <FigurePlate n="02" id="oxytocin-pocket" label="Binding pocket" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
+                <FigurePlate n={nextFigure()} id="oxytocin-pocket" label="Binding pocket" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
                   caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
                   credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
                   textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
@@ -312,7 +314,7 @@ export default function Home() {
                   </picture>
                 </FigurePlate>
             </div>
-            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20"><OxytocinPropagation n="03" /></div>
+            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20"><OxytocinPropagation n={nextFigure()} /></div>
           </Container>
         </section>
 

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -24,6 +25,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -113,7 +115,7 @@ export default function Article() {
                 the aromatase enzyme. Drive the cell with LH or hCG and the whole line
                 runs.
               </P>
-              <CascadeFigure />
+              <CascadeFigure n={nextFigure()} />
               <P>
                 Exogenous testosterone delivers the last box on that line and nothing
                 above it. Your body will still aromatize some of that testosterone into
@@ -193,7 +195,7 @@ export default function Article() {
                 cell, the nurse cell of sperm production, which also makes inhibin B and
                 runs its own aromatase inside the seminiferous tubule.
               </P>
-              <TwoArmFigure />
+              <TwoArmFigure n={nextFigure()} />
               <P>
                 hCG acts at the LH receptor on Leydig cells. In the Coviello study,
                 investigators measured testosterone inside the testis. Testicular
@@ -339,7 +341,7 @@ export default function Article() {
       chain runs (dash-dot outline); exogenous testosterone supplies only the end product
       and, peripherally, some estradiol (the ink bracket). Several upstream
       steroids feed brain-active neurosteroids (✦). ── */
-function CascadeFigure() {
+function CascadeFigure({ n }: { n: string }) {
   const NODES: { y: number; label: string; kind: "rose" | "substrate"; star?: boolean }[] = [
     { y: 46, label: "Cholesterol", kind: "substrate" },
     { y: 114, label: "Pregnenolone", kind: "rose", star: true },
@@ -354,7 +356,7 @@ function CascadeFigure() {
   const H = 40;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Under an LH or hCG signal, the Leydig cell runs the whole chain (dash-dot boxes and bracket). Exogenous
+    <EssayPlate n={n} family={insight.family} caption={<>Under an LH or hCG signal, the Leydig cell runs the whole chain (dash-dot boxes and bracket). Exogenous
         testosterone supplies only the end product and, out in the periphery, some
         estradiol (ink bracket) &ndash; leaving the upstream steroids, and the testis&rsquo;s
         own estradiol, unmade. Illustrative pathway, not to scale.</>}>
@@ -475,9 +477,9 @@ function CascadeFigure() {
       and the steroid/mood arm; FSH (and hMG or recombinant FSH) drive the
       Sertoli cell and the fertility arm. hMG carries both; SERMs and pulsatile
       GnRH act higher, at the pituitary. ── */
-function TwoArmFigure() {
+function TwoArmFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Two signals, two cells. LH (and its stand-in hCG) drive the Leydig cell and the
+    <EssayPlate n={n} family={insight.family} caption={<>Two signals, two cells. LH (and its stand-in hCG) drive the Leydig cell and the
         steroid arm where most of the mood story lives; FSH (and hMG or recombinant FSH)
         drive the Sertoli cell and fertility. hMG carries both; SERMs and pulsatile GnRH
         act higher, at the pituitary. Schematic, not to scale.</>}>

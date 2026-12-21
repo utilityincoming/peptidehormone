@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Plated routes so far. Rollout adds routes here until every figure is plated.
 const ROUTES = [
   "/", "/hormones/retatrutide", "/hormones/oxytocin", "/hormones/semaglutide", "/hormones/thymosin-alpha-1",
-  "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin", "/methodology", "/pipeline",
+  "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin", "/tools/compare?ids=semaglutide,tirzepatide", "/compare/semaglutide-vs-tirzepatide", "/methodology", "/pipeline",
   "/families/neuropeptides", "/why-peptides", "/what-is-a-peptide-hormone",
 ];
 

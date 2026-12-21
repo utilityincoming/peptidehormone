@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -23,6 +24,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -142,7 +144,7 @@ export default function Article() {
                 <Em>glycine</Em> there. DPP-4 cannot get a grip, so the lizard peptide
                 survives longer in circulation. The isolation paper leaves the evolutionary reason open.
               </P>
-              <LineageDiagram />
+              <LineageDiagram n={nextFigure()} />
               <P>
                 Then the part of the story that gets left out of the press releases: Eng
                 could not get his employer interested. He paid for the patent himself,
@@ -233,7 +235,7 @@ export default function Article() {
                 <Em>GLP-3</Em> is retatrutide — a single-, double-, triple-receptor
                 sold as a numbered ladder. Count the receptors each molecule activates and the nickname starts to make sense.
               </P>
-              <BestSellers />
+              <BestSellers n={nextFigure()} />
               <P>
                 That vendor shorthand is a convenience, not a chemistry lesson — the
                 &ldquo;numbers&rdquo; are receptor counts, not GLP versions, and the real
@@ -330,7 +332,7 @@ function CrossLink({ href, label }: { href: string; label: string }) {
 }
 
 /* ── Lineage: one substitution → the whole class ── */
-function LineageDiagram() {
+function LineageDiagram({ n }: { n: string }) {
   const steps: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "Human GLP-1", sub: "Ala at position 2 · half-life ~2 min", color: "var(--accent-blue)" },
     { label: "DPP-4 clips it", sub: "His7 and Ala8 removed in minutes", color: "var(--accent-purple)" },
@@ -343,7 +345,7 @@ function LineageDiagram() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>One residue the enzyme couldn&rsquo;t grip turned an unusable hormone into a drug class.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>One residue the enzyme couldn&rsquo;t grip turned an unusable hormone into a drug class.</>}>
       <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="From human GLP-1's fatal weakness to the modern drug class, via a single amino-acid substitution in Gila monster venom">
         {steps.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;
@@ -382,7 +384,7 @@ function LineageDiagram() {
 }
 
 /* ── The catalog's coded top-sellers ── */
-function BestSellers() {
+function BestSellers({ n }: { n: string }) {
   const rows: { code: string; molecule: string; slug: string; note: string }[] = [
     { code: "GLP-1", molecule: "Semaglutide", slug: "semaglutide", note: "single receptor · acylated + Aib · weekly" },
     { code: "GLP-2", molecule: "Tirzepatide", slug: "tirzepatide", note: "GIP + GLP-1 dual agonist" },
@@ -390,7 +392,7 @@ function BestSellers() {
     { code: "—", molecule: "Cagrilintide", slug: "cagrilintide", note: "amylin analog · paired as CagriSema" },
   ];
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>Vendor shorthand: the &ldquo;number&rdquo; is a receptor count, not a GLP
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Vendor shorthand: the &ldquo;number&rdquo; is a receptor count, not a GLP
         version. Names are used to explain the science, not to endorse a source.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -24,6 +25,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -86,7 +88,7 @@ export default function Article() {
                 different enzymes, in a fixed order. Neither one alone is enough - the
                 sequence is the safety catch.
               </P>
-              <ActivationDiagram />
+              <ActivationDiagram n={nextFigure()} />
               <P>
                 The first cut is made by <Em>furin</Em>, a proprotein convertase, which
                 snips the chain at a four-residue RXXR motif to separate the front{" "}
@@ -185,7 +187,7 @@ export default function Article() {
 }
 
 /* ── The activation cascade: pro-myostatin → (furin) → latent → (tolloid) → active → receptor ── */
-function ActivationDiagram() {
+function ActivationDiagram({ n }: { n: string }) {
   const W = 760, H = 300;
   // Four states across the lane; two enzyme "gates" fall in the gaps between them.
   const boxW = 132, boxH = 76, boxY = 58;
@@ -210,7 +212,7 @@ function ActivationDiagram() {
   const midY = boxY + boxH / 2;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two cuts in a fixed order activate myostatin. Each precursor state offers
+    <EssayPlate n={n} family={insight.family} caption={<>Two cuts in a fixed order activate myostatin. Each precursor state offers
         a place to intervene. The diagram shows timing, not comparative selectivity.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <EssayDiagram plated smallestLabel={10.5}

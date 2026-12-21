@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -48,6 +49,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -122,7 +124,7 @@ export default function Article() {
                 biology is real. The question is how much of it survives contact with a human
                 trial.
               </P>
-              <TwoDestinations />
+              <TwoDestinations n={nextFigure()} />
             </Section>
 
             <Section title="The first human signal, and its asterisk">
@@ -266,7 +268,7 @@ export default function Article() {
 }
 
 /* ── One incretin signal, two destinations: the proven metabolic arm and the bet on reward ── */
-function TwoDestinations() {
+function TwoDestinations({ n }: { n: string }) {
   const W = 700;
   const H = 300;
   const srcX = 150;
@@ -284,7 +286,7 @@ function TwoDestinations() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The metabolic destination is proven; the reward-and-mood destination is the dashed
+    <EssayPlate n={n} family={insight.family} caption={<>The metabolic destination is proven; the reward-and-mood destination is the dashed
         hypothesis brenipatide&rsquo;s Phase 3 trials exist to test.</>}>
       <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}

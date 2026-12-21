@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -54,6 +55,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -130,7 +132,7 @@ export default function Article() {
                 ). The famous gut side effect was not a nuisance to explain away — it was the
                 antibiotic accidentally impersonating a hormone.
               </P>
-              <MotilinKeyFigure />
+              <MotilinKeyFigure n={nextFigure()} />
               <P>
                 That accident became a tool. A low, sub-antibiotic dose of erythromycin is used
                 as a <Em>prokinetic</Em> — a drug to make a sluggish stomach empty — in
@@ -254,9 +256,9 @@ export default function Article() {
 }
 
 /* ── Two keys, one lock: the hormone and the antibiotic hit the same receptor ── */
-function MotilinKeyFigure() {
+function MotilinKeyFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two very different molecules, one receptor: the hormone built to pace the gut and an antibiotic built to kill bacteria
+    <EssayPlate n={n} family={insight.family} caption={<>Two very different molecules, one receptor: the hormone built to pace the gut and an antibiotic built to kill bacteria
         both switch on the same motilin receptor — which is the whole reason erythromycin empties the stomach.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 224"

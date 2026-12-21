@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -23,6 +24,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -70,7 +72,7 @@ export default function Article() {
               <P>
                 Semaglutide has two ways to stay in circulation. Aib at position 8 makes cleavage by DPP-4 harder. A fatty diacid attached through a linker promotes albumin binding. Each modification addresses a different route of loss.
               </P>
-              <HalfLifeLadder />
+              <HalfLifeLadder n={nextFigure()} />
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["maridebart-cafraglutide", "semaglutide", "liraglutide"]} /></p>
             </Section>
 
@@ -113,7 +115,7 @@ export default function Article() {
                 reason albumin and IgG survive for around three weeks while an unmodified peptide
                 in circulation may last only minutes.
               </P>
-              <SalvageLoop />
+              <SalvageLoop n={nextFigure()} />
               <P>Another way to use this recycling pathway is to fuse a peptide to the Fc region of an antibody, as in dulaglutide. The experimental <Link href="/hormones/maridebart-cafraglutide" className={LINK}>maridebart cafraglutide</Link> carries GLP-1 peptides on an antibody. The designs share a route through the cell, but their clearance rates still need measuring separately.</P>
               <Callout label="What the developers gave up">Lau’s group reported stronger albumin binding alongside roughly threefold lower GLP-1 receptor affinity than liraglutide. The weekly candidate gave up some affinity for the very receptor it was meant to activate.</Callout>
             </Section>
@@ -183,7 +185,7 @@ export default function Article() {
 }
 
 /* ── Half-life on a log scale: each trick buys roughly an order of magnitude ── */
-function HalfLifeLadder() {
+function HalfLifeLadder({ n }: { n: string }) {
   const W = 600;
   // log10(minutes) mapped onto x. 1 minute sits at the axis origin.
   const X0 = 92, SPAN = 468, MAX = 4.7;
@@ -208,7 +210,7 @@ function HalfLifeLadder() {
   const TOP = 44, ROW = 42, H = TOP + rows.length * ROW + 8;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Logarithmic scale — each step right is ten times longer. Every rung above the first
+    <EssayPlate n={n} family={insight.family} caption={<>Logarithmic scale — each step right is ten times longer. Every rung above the first
         is a way of borrowing something the body keeps.</>}>
       <EssayDiagram plated smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}
@@ -314,7 +316,7 @@ function FreePeptide({ x, y }: { x: number; y: number }) {
   );
 }
 
-function SalvageLoop() {
+function SalvageLoop({ n }: { n: string }) {
   const W = 620, H = 300;
   // compartments
   const A = { x: 16, w: 150 }, B = { x: 250, w: 150 }, C = { x: 474, w: 130 };
@@ -339,7 +341,7 @@ function SalvageLoop() {
   );
 
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Everything in plasma gets sampled into the cell. FcRn rescues only what it
+    <EssayPlate n={n} family={insight.family} caption={<>Everything in plasma gets sampled into the cell. FcRn rescues only what it
         recognizes — albumin, antibodies, and whatever is hitched to them — and returns it
         to the blood. A fatty-acid chain buys the peptide a seat on that rescue; a naked one
         rides the other arrow.</>}>

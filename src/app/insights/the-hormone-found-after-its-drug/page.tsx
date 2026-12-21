@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -67,6 +68,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -155,7 +157,7 @@ export default function Article() {
                 search had been so hard: you cannot find a peptide by its sequence
                 alone when the sequence alone does not work.
               </P>
-              <DiscoveryTimeline />
+              <DiscoveryTimeline n={nextFigure()} />
             </Section>
 
             <Section title="The signal that says eat">
@@ -407,7 +409,7 @@ export default function Article() {
 }
 
 /* ── The reversed order of discovery: drug → receptor → hormone → enzyme → antagonist ── */
-function DiscoveryTimeline() {
+function DiscoveryTimeline({ n }: { n: string }) {
   const W = 720;
   const H = 190;
   const lineY = 78;
@@ -422,7 +424,7 @@ function DiscoveryTimeline() {
   const gap = (W - 2 * x0) / (steps.length - 1);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The usual order is hormone, receptor, drug. For ghrelin it ran drug, receptor,
+    <EssayPlate n={n} family={insight.family} caption={<>The usual order is hormone, receptor, drug. For ghrelin it ran drug, receptor,
         hormone, and the enzyme and the natural antagonist came later still.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox={`0 0 ${W} ${H}`}

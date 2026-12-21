@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -45,6 +46,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -99,7 +101,7 @@ export default function Article() {
               <P>In <a className={LINK} href={REF.lee2015}>Cell Metabolism in 2015</a>, Lee’s group described a short reading frame inside the mitochondrial 12S ribosomal RNA gene. The sequence encodes 16 amino acids. In cells the investigators linked disruption of folate metabolism to activation of AMPK, an enzyme that responds to energy stress.</P>
               <P>The metabolic finding that matters for diabetes came from the animals in that paper. MOTS-c prevented insulin resistance in mice fed a high-fat diet. Preventing that change in a mouse leaves open whether an adult with established insulin resistance would improve.</P>
               <P>In 2018, <a className={LINK} href={REF.kim2018}>K. H. Kim and colleagues</a> followed the peptide into the nucleus during metabolic stress in cultured cells. AMPK activity mattered for that movement.</P>
-              <SignalFlow />
+              <SignalFlow n={nextFigure()} />
             </Section>
             <Section title="A glucose drink supplies the next test">
               <P>In <a className={LINK} href={REF.registry}>NCT07505745</a>, Hudson Biotech registered a placebo comparison in adults with prediabetes and overweight or obesity. The planned endpoint is the change at 12 weeks in the Matsuda index, an estimate of insulin sensitivity derived from glucose and insulin measurements after an oral glucose drink.</P>
@@ -143,7 +145,7 @@ export default function Article() {
 }
 
 /* ── Signal flow: energy stress → AMPK → MOTS-c relay → adaptive gene program ── */
-function SignalFlow() {
+function SignalFlow({ n }: { n: string }) {
   const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "Glucose restriction", sub: "metabolic stress in cultured cells", color: "var(--accent-teal)" },
     { label: "AMPK activity", sub: "required for the movement measured here", color: "var(--accent-blue)" },
@@ -155,7 +157,7 @@ function SignalFlow() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Kim’s group tracked the location of MOTS-c during metabolic stress in cells. The cycling study measured its abundance in blood and muscle.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Kim’s group tracked the location of MOTS-c during metabolic stress in cells. The cycling study measured its abundance in blood and muscle.</>}>
       <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Under glucose restriction in cells, MOTS-c movement into the nucleus depended on AMPK activity. Researchers also measured changes in gene expression.">
         {nodes.slice(0, -1).map((_, i) => {
           const y1 = yAt(i) + nodeH;

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -55,6 +56,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -128,7 +130,7 @@ export default function Article() {
                 </a>
                 ). The pituitary is not a volume meter. It is a frequency decoder.
               </P>
-              <PulseDecoder />
+              <PulseDecoder n={nextFigure()} />
             </Section>
 
             <Section title="The agonist that turns the system off">
@@ -302,7 +304,7 @@ export default function Article() {
 }
 
 /* ── One receptor, three GnRH inputs, three outcomes ── */
-function PulseDecoder() {
+function PulseDecoder({ n }: { n: string }) {
   const W = 700;
   const H = 372;
   const PL = 190;
@@ -362,7 +364,7 @@ function PulseDecoder() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The same receptor, read three ways. Pulses switch the axis on; a constant agonist
+    <EssayPlate n={n} family={insight.family} caption={<>The same receptor, read three ways. Pulses switch the axis on; a constant agonist
         flares then desensitizes it off; an antagonist blocks it off immediately. Frequency,
         not amount, is the signal.</>}>
       <EssayDiagram plated smallestLabel={9}

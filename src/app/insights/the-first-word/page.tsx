@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -55,6 +56,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -115,7 +117,7 @@ export default function Article() {
                 this reference — every incretin, every releasing hormone — is downstream of
                 the sentence secretin let people write.
               </P>
-              <SecretinLoopFigure />
+              <SecretinLoopFigure n={nextFigure()} />
             </Section>
 
             <Section title="What it actually does">
@@ -280,9 +282,9 @@ export default function Article() {
 }
 
 /* ── The 1902 loop: acid in, a blood-borne message, bicarbonate back ── */
-function SecretinLoopFigure() {
+function SecretinLoopFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The 1902 result in one loop: acid in the duodenum, a message carried by blood rather than nerve, bicarbonate back from
+    <EssayPlate n={n} family={insight.family} caption={<>The 1902 result in one loop: acid in the duodenum, a message carried by blood rather than nerve, bicarbonate back from
         the pancreas. That blood-borne message is what the word &ldquo;hormone&rdquo; was coined to name.</>}>
       <EssayDiagram plated smallestLabel={10.5}
         viewBox="0 0 600 212"

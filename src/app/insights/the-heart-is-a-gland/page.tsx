@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -54,6 +55,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -128,7 +130,7 @@ export default function Article() {
                 and release them. Most of cardiovascular medicine is a negotiation
                 between these two forces. The heart&rsquo;s own hormone is the counter-weight.
               </P>
-              <NatriureticLoop />
+              <NatriureticLoop n={nextFigure()} />
             </Section>
 
             <Section title="The hormone that became a blood test">
@@ -289,7 +291,7 @@ export default function Article() {
 }
 
 /* ── The heart's negative-feedback loop: stretch → peptide → unload → less stretch ── */
-function NatriureticLoop() {
+function NatriureticLoop({ n }: { n: string }) {
   const W = 720;
   const H = 210;
   const boxY = 52;
@@ -324,7 +326,7 @@ function NatriureticLoop() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>A thermostat for the circulation: stretch releases the peptide, the peptide unloads
+    <EssayPlate n={n} family={insight.family} caption={<>A thermostat for the circulation: stretch releases the peptide, the peptide unloads
         the heart, and the unloading relieves the stretch. BNP&rsquo;s level is the clinical
         readout; sacubitril works by protecting the peptide from neprilysin rather than adding more.</>}>
       <EssayDiagram plated smallestLabel={10.5}

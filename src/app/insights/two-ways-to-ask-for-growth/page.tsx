@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -59,6 +60,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -106,7 +108,7 @@ export default function Article() {
             </Section>
             <Section title="The pituitary supplies the hormone">
               <P>Injected GH bypasses the gland. A releasing peptide depends on the pituitary’s own GH-producing cells, the somatotrophs. That dependence gave physicians a way to test the gland itself. The <Link className={LINK} href="/insights/the-pulse-is-the-message">reproductive axis</Link> also responds to the timing of a signal.</P>
-              <TwoButtons />
+              <TwoButtons n={nextFigure()} />
             </Section>
 
             <Section title="Two GHRH designs led to different indications">
@@ -226,7 +228,7 @@ export default function Article() {
 }
 
 /* ── Two accelerators, one brake, one feedback loop, one pulse ── */
-function TwoButtons() {
+function TwoButtons({ n }: { n: string }) {
   const W = 720;
   const H = 384;
 
@@ -259,7 +261,7 @@ function TwoButtons() {
   };
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two receptors signal the same pituitary cells. Somatostatin inhibits GH release,
+    <EssayPlate n={n} family={insight.family} caption={<>Two receptors signal the same pituitary cells. Somatostatin inhibits GH release,
         and IGF-1 feeds back on the system. The curve sketches normal pulses before stimulation.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox={`0 0 ${W} ${H}`}

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -21,6 +22,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -75,7 +77,7 @@ export default function Article() {
               <P>
                 A stack is a combination. If the person describing it also changed their sleep, training or other medication, each change complicates the comparison.
               </P>
-              <StackDiagram />
+              <StackDiagram n={nextFigure()} />
               <P>
                 Suppose someone reports a change in glucose after adding a peptide while adjusting <Link href="/hormones/insulin" className={LINK}>insulin</Link>. Which change accounts for the reading? A list of ingredients leaves that question open.
               </P>
@@ -131,7 +133,7 @@ export default function Article() {
 }
 
 /* ── Exposure, measurement and comparison ── */
-function StackDiagram() {
+function StackDiagram({ n }: { n: string }) {
   // Ordered top → bottom; the base (last) is the highlighted foundation.
   const layers: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "Comparison", sub: "What changed in the control arm?", color: "var(--accent-blue)" },
@@ -143,7 +145,7 @@ function StackDiagram() {
   const yAt = (i: number) => padTop + i * (layerH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Record the exposure, outcome and comparison separately. A report of one person’s experience often stops after the first two.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Record the exposure, outcome and comparison separately. A report of one person’s experience often stops after the first two.</>}>
       <EssayDiagram plated viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="Three questions about exposure, measurement and comparison">
         {/* build-order arrow: base upward */}
         <g>

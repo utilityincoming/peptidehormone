@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -145,7 +147,7 @@ export default function Article() {
                 <Link href="/insights/the-gip-paradox" className={LINK}>incretin co-agonist</Link>{" "}
                 means reading which receptors it touches and in which direction.
               </P>
-              <SubtypeMatrix />
+              <SubtypeMatrix n={nextFigure()} />
             </Section>
 
             <Section title="Two jobs: quiet the hormone, stop the tumor">
@@ -261,7 +263,7 @@ export default function Article() {
 }
 
 /* ── Which receptor subtypes each analog grips, and what they govern ── */
-function SubtypeMatrix() {
+function SubtypeMatrix({ n }: { n: string }) {
   const cols = ["SSTR1", "SSTR2", "SSTR3", "SSTR4", "SSTR5"];
   // affinity grade 0..3 per drug across SSTR1-5
   const rows: { name: string; sub: string; a: number[] }[] = [
@@ -284,7 +286,7 @@ function SubtypeMatrix() {
       : `color-mix(in srgb, var(--accent-blue) ${12 + g * 22}%, transparent)`;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The whole clinical difference between these drugs is the shading of two columns.
+    <EssayPlate n={n} family={insight.family} caption={<>The whole clinical difference between these drugs is the shading of two columns.
         Narrow to SSTR2 for acromegaly and tumors; add SSTR5 for Cushing&rsquo;s, and inherit
         its effect on blood sugar.</>}>
       <EssayDiagram plated smallestLabel={9.5}
