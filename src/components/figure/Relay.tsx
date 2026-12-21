@@ -6,7 +6,6 @@ export const relayLegend = [
   { role: "receptor", label: "Receptor" },
   { role: "effector", label: "Effector" },
   { role: "messenger", label: "Second messenger" },
-  { role: "step", label: "Cited step" },
 ] as const;
 
 // All three glyphs share the same centre and vertical extent. Reuse them in keys.
@@ -37,7 +36,7 @@ export function RelayNode({ kind, pair, x, y, label, side = "right" }: {
         y={side === "above" ? -17 : side === "below" ? 29 : 5}
         textAnchor={side === "right" ? "start" : side === "left" ? "end" : "middle"}
         fill={ink("ink", pair)} stroke={ink("inset", pair)} strokeWidth="4" paintOrder="stroke"
-        fontSize="16" fontWeight="500">{label}</text>
+        fontSize="16" fontWeight="500">{label}</text>{" "}
     </g>
   );
 }

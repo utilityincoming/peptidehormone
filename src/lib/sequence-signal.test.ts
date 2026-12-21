@@ -13,7 +13,11 @@ test("oxytocin plate declares chemical identity, coordinate provenance and conce
   assert.equal(data.receptorResidues, 285);
   assert.match(data.sourceSha256, /^[a-f0-9]{64}$/);
   const component = read("src/components/figure/OxytocinPropagation.tsx");
-  for (const term of ["Cys1–Cys6", "Gly9", "precursor", "schematic", "not a folding trajectory", "miniG", "aria-describedby", "FigurePlate", "textVersion"]) assert.ok(component.includes(term), term);
+  for (const term of ["Cys1–Cys6", "Gly9", "schematic", "not a folding trajectory", "miniG", "aria-describedby", "FigurePlate", "textVersion"]) assert.ok(component.includes(term), term);
+  const [structure, relay] = component.split("export function OxytocinRelay");
+  assert.doesNotMatch(structure, /precursor|P01178|Waltenspühl/);
+  assert.match(relay, /Waltenspühl/);
+  assert.match(read("src/components/SignalPlate.tsx"), /Precursor processing is not pictured/);
   // The coupling caveat travels verbatim from the earlier plate.
   assert.ok(component.includes("Gq is a major OXTR signaling route, not its only coupling partner."));
   assert.ok(component.includes("Binding transitions, membrane and downstream signal relay are schematic, not deposited coordinates or"));

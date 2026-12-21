@@ -45,7 +45,7 @@ export function OxytocinPropagation({ n, id = "oxytocin-propagation" }: { n: str
       model
       label="Cryo-EM structure"
       reference={<a href="https://www.rcsb.org/structure/7RYC" className="numeral">PDB {data.pdb} · {data.resolution.toFixed(2)} Å</a>}
-      caption="Oxytocin in the OXTR binding pocket."
+      caption="Oxytocin binds inside OXTR’s pocket." secondLine="The disulfide holds the ring together."
       scale={{ label: "10 Å", basis: `bar drawn beside the receptor, ${S} units/Å projection` }}
       legend={[
         { label: "Ligand, oxytocin", role: "ligand" },
@@ -53,26 +53,21 @@ export function OxytocinPropagation({ n, id = "oxytocin-propagation" }: { n: str
       ]}
       credit={
         <>
+          Rendered from the deposited cryo-EM structure,{" "}
           <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC</a> ·{" "}
-          <a href="https://www.nature.com/articles/s41594-022-00728-4">Meyerowitz et al., Nat Struct Mol Biol 2022</a> ·
-          Sequence <a href="https://www.uniprot.org/uniprotkb/P01178/entry">UniProt P01178</a> · Coupling{" "}
-          <a href="https://www.nature.com/articles/s41467-022-31325-0">Waltenspühl et al., Nat Commun 2022</a>
+          <a href="https://www.nature.com/articles/s41594-022-00728-4">Meyerowitz et al., Nat Struct Mol Biol 2022</a>
         </>
       }
-      requiredTerms={[data.sequence, data.pdb]}
+      requiredTerms={[data.pdb, "chain L", "chain O"]}
       textVersion={
         <>
           <p>
-            Mature oxytocin is released from a larger precursor. Its sequence is {data.sequence}, nine residues. Its
-            Cys1–Cys6 disulfide constrains the ring, and Gly9 is amidated. The sequence strip is a chemical index, not
-            a claim that unbound oxytocin is linear. Precursor processing is not pictured.
-          </p>
-          <p>
             Peptide (chain {data.peptideChain}) and receptor (chain {data.receptorChain}) alpha-carbon traces are
-            projected from PDB {data.pdb}, a {data.resolution.toFixed(2)} Å cryo-EM structure, at {S} units per ångström. All {data.receptorResidues}{" "}
-            modelled receptor residues lie inside the solid ring. Receptor traces are smoothed over ±2 residues; gaps
+            projected from PDB {data.pdb}, a {data.resolution.toFixed(2)} Å cryo-EM structure, at {S} units per ångström. All {`${data.receptorResidues} modelled`} receptor residues lie inside the solid ring. Receptor traces are smoothed over ±2 residues; gaps
             are not bridged. The traces omit unresolved residues, non-alpha-carbon atoms, side chains, ions, the engineered miniG complex and antibody. The figure shows
             one bound conformation, not a folding trajectory.
+          </p>
+          <p>Oxytocin’s disulfide ring faces into the receptor’s binding pocket. Only peptide chain {data.peptideChain} and receptor chain {data.receptorChain} are shown.
           </p>
         </>
       }
@@ -146,8 +141,8 @@ export function OxytocinRelay({ n }: { n: string }) {
   const plc = position(2);
   return (
     <FigurePlate n={n} id="oxytocin-relay" pair={PAIR} label="Oxytocin · Gq relay" reference="Schematic"
-      caption="Ring spacing shows order, not distance or time."
-      legend={relayLegend}
+      caption="OXTR signals through Gαq to raise Ca²⁺." secondLine="Ring spacing shows order, not distance or time."
+      relay legend={relayLegend}
       credit={<>Coupling <a href="https://www.nature.com/articles/s41467-022-31325-0">Waltenspühl et al., Nat Commun 2022</a></>}
       requiredTerms={["Gαq", "IP₃", "DAG", "Ca²⁺"]}
       textVersion={
@@ -170,7 +165,7 @@ export function OxytocinRelay({ n }: { n: string }) {
         aria-label="OXTR signals via Gαq and PLCβ. IP₃ releases calcium from the ER and DAG activates PKC.">
         <rect x="8" y="34" width="404" height="16" fill={RECEPTOR} fillOpacity=".12" />
         <path d="M8 34H412M8 50H412" stroke={RECEPTOR} fill="none" />
-        <text x="10" y="25" fill={INK} fontSize="14">Membrane</text>
+        <text x="10" y="25" fill={INK} fontSize="14">Membrane</text>{" "}
         {radii.map(r => (
           <path key={r} data-ring="" d={`M${origin.x - r} ${origin.y} a${r} ${r} 0 0 0 ${2 * r} 0`}
             fill="none" stroke={RECEPTOR} strokeOpacity=".45" />

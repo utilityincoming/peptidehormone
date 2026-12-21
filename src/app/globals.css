@@ -414,8 +414,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   .compare-hero.profile-hero { grid-template-columns: 1fr; }
 }
 
-.structure-cover { overflow: hidden; border-radius: 2px; background: var(--concrete); color: var(--ink); background-image: var(--frond); }
-.structure-cover img { width: 100%; }
 .lookup-bar, .catalog-search { display: flex; align-items: center; gap: var(--space-inline); padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
 .lookup-bar input { width: 0; }
@@ -1277,7 +1275,8 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   max-width: 68ch;
 }
 .figure-caption-line { display: flex; align-items: baseline; gap: .8rem; }
-.figure-caption-line .figure-mark { flex: none; }
+.figure-index { display: flex; flex: none; gap: .65rem; align-items: baseline; font-size: .75rem; color: var(--text-secondary); }
+.figure-index .figure-mark { flex: none; }
 .figure-caption-line .figure-caption-serif {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1338,3 +1337,11 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate[id$="-relay"] .figure-plate-inset > svg { max-width: 30rem; margin-inline: auto; }
 #oxytocin-propagation .figure-plate-inset > svg { max-width: 25rem; margin-inline: auto; }
 #oxytocin-propagation .plate-sequence { width: fit-content; margin-inline: auto; }
+
+.figure-caption-line[data-lines] { display: block; }
+.figure-caption-line[data-lines] .figure-caption-serif { display: block; overflow: visible; line-height: 1.45; font-size: clamp(.875rem, 1.6vw, 1.0625rem); }
+.figure-caption-line[data-lines] .figure-caption-serif span { display: block; }
+@media (max-width: 24rem) {
+  .figure-caption-line[data-lines] .figure-caption-serif { font-size: .8125rem; }
+  .figure-caption-line[data-lines] .figure-caption-serif span { font: 400 .75rem/1.57 Arial, sans-serif; }
+}

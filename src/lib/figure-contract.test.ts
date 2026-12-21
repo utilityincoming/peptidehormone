@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement as el } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Inline } from "../components/Inline";
+import { Inline, MolecularWeight, ReviewDate } from "../components/Inline";
 import { comparisonMatrix, matrixText } from "./comparison-matrix";
 import { getHormone } from "./hormones";
 import { figureRegistry, validateFigures } from "./figure-registry";
@@ -29,4 +29,10 @@ test("semaglutide and tirzepatide matrix transcript snapshot", () => {
   const matrix = comparisonMatrix([getHormone("semaglutide")!, getHormone("tirzepatide")!], false);
   assert.equal(matrixText(matrix), `GLP-1 receptor: Semaglutide: Activates. Affinity · IC50 0.38 nM (Displacement of [125I]-GLP1 from human GLP1 receptor expressed in BHK cells after 2 hrs in absence of human serum albumin) / Tirzepatide: Activates. Affinity · Ki 4.23 nM (Radioligand competition in membranes expressing the cloned human receptor)
 GIP receptor: Semaglutide: Unknown. Affinity · Unknown / Tirzepatide: Activates. Affinity · Ki 0.135 nM (Radioligand competition in membranes expressing the cloned human receptor)`);
+});
+
+test("review dates and molecular weights keep one space in server HTML", () => {
+  const text = (element: import("react").ReactNode) => renderToStaticMarkup(element).replace(/<[^>]+>/g, "");
+  assert.equal(text(el(ReviewDate, { date: "November 2026" })), "reviewed November 2026");
+  assert.equal(text(el(MolecularWeight, { mass: 1007.2 })), "~1,007.2 Da");
 });

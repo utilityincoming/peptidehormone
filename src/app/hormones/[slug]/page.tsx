@@ -1,3 +1,4 @@
+import { MolecularWeight } from "@/components/Inline";
 import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
@@ -332,8 +333,7 @@ export default async function HormonePage({
                         Molecular weight
                       </div>
                       <div className="mt-1 font-display text-2xl font-semibold text-ink">
-                        {h.mwApprox ? "≈ " : "~"}
-                        {h.mw.toLocaleString()} <span className="text-base font-medium text-ink/50">Da</span>
+                        <MolecularWeight mass={h.mw} approximate={h.mwApprox} />
                       </div>
                       {claimByField["molecular_weight"] && (
                         <div className="mt-2.5">

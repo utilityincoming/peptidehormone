@@ -14,3 +14,11 @@ test("coordinate plates retain their complete server-rendered text alternatives"
   }).join("\n");
   assert.equal(actual, readFileSync("src/lib/structures/plate-text.txt", "utf8"));
 });
+
+test("rendered plate fragments and successive SVG labels have one separating space", () => {
+  const text = (plate: typeof OxytocinRelay) =>
+    renderToStaticMarkup(createElement(plate, { n: "01" })).replace(/<[^>]+>/g, "");
+  assert.match(text(OxytocinPropagation), /285 modelled/);
+  assert.match(text(RetatrutidePropagation), /at 3\.2 units/);
+  assert.match(text(OxytocinRelay), /Membrane IP₃ Ca²⁺/);
+});
