@@ -1,7 +1,7 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useSyncExternalStore, type FocusEvent } from "react";
 import Link from "next/link";
 import { FamilyEmblem } from "./FamilyEmblem";
 import { TierPill } from "./TierPill";
@@ -9,7 +9,7 @@ import { HORMONES, EVIDENCE_TIERS } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
 import { documentedAction } from "@/lib/receptor-sources";
 import { SearchIcon } from "./SearchPresentation";
-import { catalogNameMatch } from "@/lib/catalog-search";
+import { catalogRank } from "@/lib/catalog-search";
 import { FAMILIES } from "@/lib/families";
 
 const PRESENT_TIERS = EVIDENCE_TIERS.filter((t) =>
@@ -30,26 +30,69 @@ const receptorOptions = comparedReceptors(HORMONES.map(h => h.receptorActions))
   .sort((a, b) => RECEPTORS[a].localeCompare(RECEPTORS[b]));
 const catalogTargets = new Map(HORMONES.map(h => [h.slug, comparedReceptors([h.receptorActions])]));
 
+const changed = "catalog-filters-changed";
+const getSearch = () => window.location.search;
+const serverSearch = () => "";
+
+function subscribe(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  window.addEventListener(changed, notify);
+  return () => {
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener(changed, notify);
+  };
+}
+
+const facets: Record<string, readonly string[]> = {
+  family: FAMILIES.map(f => f.slug),
+  evidence: PRESENT_TIERS,
+  receptor: receptorOptions,
+  action: Object.keys(ACTION_LABELS),
+  availability: ["documented", "missing"],
+};
+
+function update(values: Record<string, string>) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(values)) {
+    if (!value || (key in facets && value === "all")) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event(changed));
+}
+
+// Native focus scrolling treats the area under the pinned name as visible.
+function revealFocus({ currentTarget: frame, target }: FocusEvent<HTMLDivElement>) {
+  if (!target.matches(":focus-visible")) return;
+  const pinned = frame.querySelector("thead th:first-child");
+  if (!pinned || target.closest("td:first-child, th:first-child")) return;
+  const left = pinned.getBoundingClientRect().right + 6;
+  const right = frame.getBoundingClientRect().left + frame.clientWidth - 6;
+  const box = target.getBoundingClientRect();
+  if (box.left < left) frame.scrollLeft += box.left - left;
+  else if (box.right > right) frame.scrollLeft += box.right - right;
+}
+
 export default function CatalogBrowser() {
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
-  const [family, setFamily] = useState<string>("all");
-  const [evidence, setEvidence] = useState<string>("all");
-  const [receptor, setReceptor] = useState("all");
-  const [action, setAction] = useState("all");
-  const [availability, setAvailability] = useState("all");
-  const [sort, setSort] = useState<Sort>("family");
-
-  // Seed the search from a ?q= param so the homepage sitelinks-searchbox (and any
-  // shared /catalog?q=… deep link) lands pre-filtered. Client-only, read after
-  // mount, so /catalog stays statically rendered.
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) setQuery(q);
-  }, []);
+  const params = new URLSearchParams(useSyncExternalStore(subscribe, getSearch, serverSearch));
+  const query = params.get("q") ?? "";
+  const facet = (key: string) => {
+    const value = params.get(key);
+    return value && facets[key].includes(value) ? value : "all";
+  };
+  const family = facet("family");
+  const evidence = facet("evidence");
+  const receptor = facet("receptor");
+  const action = facet("action");
+  const availability = facet("availability");
+  const selectedSort = params.get("sort");
+  const sort = selectedSort && Object.hasOwn(SORT_LABEL, selectedSort)
+    ? selectedSort : query.trim() ? "relevance" : "family";
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const ranks = new Map<string, number>();
     const filtered = HORMONES.filter((h) => {
       if (family !== "all" && h.family !== family) return false;
       if (evidence !== "all" && (h.evidence ?? "Established") !== evidence) return false;
@@ -63,13 +106,16 @@ export default function CatalogBrowser() {
         (action === "all" || value === action) &&
         (availability === "all" || (availability === "documented") === (value !== "unknown"))
       )) return false;
-      if (!q) return true;
-      return Boolean(catalogNameMatch(h, q)) || [h.name, h.abbr ?? "", h.card, h.summary, h.class, h.source, h.receptor]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
+      const rank = catalogRank(h, q);
+      if (rank === undefined) return false;
+      ranks.set(h.slug, rank);
+      return true;
     });
     return filtered.sort((a, b) => {
+      if (sort === "relevance") {
+        const difference = ranks.get(a.slug)! - ranks.get(b.slug)!;
+        if (difference) return difference;
+      }
       if (sort === "family") {
         const fd = (FAMILY_ORDER[a.family] ?? 0) - (FAMILY_ORDER[b.family] ?? 0);
         if (fd !== 0) return fd;
@@ -95,7 +141,7 @@ export default function CatalogBrowser() {
             ref={searchRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => update({ q: e.target.value })}
             aria-label="Search the catalog"
             placeholder="Search names, aliases, codes, receptors, or sources"
             className="flex-1 rounded-xl border border-ink/15 bg-panel/40 px-4 py-2.5 text-[15px] text-ink outline-none placeholder:text-ink/35 focus:border-accent/60"
@@ -103,11 +149,11 @@ export default function CatalogBrowser() {
         </div>
 
         <div className="catalog-facets">
-          <Facet label="Receptor" value={receptor} change={setReceptor} options={receptorOptions.map(id => [id, RECEPTORS[id]])} />
-          <Facet label="Action" value={action} change={setAction} options={Object.entries(ACTION_LABELS)} />
-          <Facet label="Receptor evidence" value={availability} change={setAvailability} options={[["documented", "Source available"], ["missing", "Undocumented"]]} />
-          <Facet label="Family" value={family} change={setFamily} options={FAMILIES.map(f => [f.slug, f.name])} />
-          <Facet label="Evidence tier" value={evidence} change={setEvidence} options={PRESENT_TIERS.map(t => [t, t])} />
+          <Facet label="Receptor" value={receptor} change={value => update({ receptor: value })} options={receptorOptions.map(id => [id, RECEPTORS[id]])} />
+          <Facet label="Action" value={action} change={value => update({ action: value })} options={Object.entries(ACTION_LABELS)} />
+          <Facet label="Receptor evidence" value={availability} change={value => update({ availability: value })} options={[["documented", "Source available"], ["missing", "Undocumented"]]} />
+          <Facet label="Family" value={family} change={value => update({ family: value })} options={FAMILIES.map(f => [f.slug, f.name])} />
+          <Facet label="Evidence tier" value={evidence} change={value => update({ evidence: value })} options={PRESENT_TIERS.map(t => [t, t])} />
         </div>
       </div>
       <div className="mt-6 flex items-center justify-between gap-2">
@@ -116,14 +162,14 @@ export default function CatalogBrowser() {
         </p>
         {(query || [family, evidence, receptor, action, availability].some(v => v !== "all")) &&
           <button className="text-sm font-medium text-accent underline" onClick={() => {
-            setQuery(""); setFamily("all"); setEvidence("all"); setReceptor("all"); setAction("all"); setAvailability("all");
+            update({ q: "", family: "", evidence: "", receptor: "", action: "", availability: "", sort: "" });
             searchRef.current?.focus();
           }}>Clear filters</button>}
       </div>
 
       {/* Grid */}
       <h2 className="sr-only">Matching molecules</h2>
-      <div className="catalog-index relative mt-4">
+      <div onFocus={revealFocus} className="catalog-index relative mt-4">
           <table>
             <thead>
               <tr>
@@ -132,7 +178,7 @@ export default function CatalogBrowser() {
                     <th key={key} scope="col">{key === "evidence" ? "Evidence" : "Receptor"}</th>
                   ) : (
                     <th key={key} scope="col" aria-sort={sort === key ? "ascending" : undefined}>
-                      <button type="button" aria-pressed={sort === key} onClick={() => setSort(key)} disabled={results.length < 2}>
+                      <button type="button" aria-pressed={sort === key} onClick={() => update({ sort: key })} disabled={results.length < 2}>
                         <span className="sr-only">{key === "name" ? "Molecule " : key === "mw" ? "Molecular weight " : key === "halflife" ? "Half-life " : ""}</span>{SORT_LABEL[key]}
                       </button>
                     </th>

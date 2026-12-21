@@ -27,3 +27,54 @@ test("homepage lookup opens a shareable search result", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search the reference" }).fill("tirzepatide");
   await expect(page.getByRole("main").locator('a[href="/hormones/tirzepatide"]')).toBeVisible();
 });
+
+test("catalog ranks identities first and restores explicit choices on reload and Back", async ({ page }) => {
+  await page.goto("/catalog?q=semaglutide&ref=test#main");
+  const input = page.getByRole("searchbox", { name: "Search the catalog" });
+  const first = page.locator(".catalog-index tbody td:first-child a").first();
+  await expect(input).toHaveValue("semaglutide");
+  await expect(first).toHaveAttribute("href", "/hormones/semaglutide");
+  await input.fill("tirzepatide");
+  await expect(first).toHaveAttribute("href", "/hormones/tirzepatide");
+  await expect(page).toHaveURL(/q=tirzepatide/);
+  await page.locator(".catalog-index th button").first().click();
+  await expect(first).toHaveAttribute("href", "/hormones/eloralintide");
+  const receptor = page.getByRole("combobox", { name: "Receptor", exact: true });
+  await receptor.selectOption("GIPR");
+  await page.reload();
+  await expect(input).toHaveValue("tirzepatide");
+  await expect(receptor).toHaveValue("GIPR");
+  await expect(page.locator(".catalog-index th[aria-sort=ascending]")).toContainText("A–Z");
+  await first.click();
+  await expect(page).toHaveURL(/\/hormones\//);
+  await page.goBack();
+  await expect(input).toHaveValue("tirzepatide");
+  await expect(receptor).toHaveValue("GIPR");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page).toHaveURL(/\/catalog\?ref=test#main$/);
+  await expect(input).toBeFocused();
+});
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`catalog keyboard focus clears the pinned column at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/catalog");
+    const frame = page.locator(".catalog-index");
+    await frame.evaluate(el => el.scrollIntoView({ block: "center" }));
+    await page.evaluate(() => document.fonts.ready);
+    await frame.locator("th button").first().focus();
+    for (const control of ["Family", "Half-life", "Molecular weight", "Amycretin", "more"]) {
+      await page.keyboard.press("Tab");
+      const active = page.locator(":focus");
+      await expect(active).toContainText(control);
+      await expect.poll(() => active.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        const pinned = document.querySelector(".catalog-index th")!.getBoundingClientRect();
+        const frame = el.closest(".catalog-index")!.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return (el.closest("td:first-child") !== null || rect.left >= pinned.right) &&
+          rect.right <= frame.right && el.contains(hit);
+      })).toBe(true);
+    }
+  });
+}

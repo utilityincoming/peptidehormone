@@ -34,3 +34,14 @@ export function catalogNameMatch(hormone: Hormone, query: string): NameMatch | u
   // Match exact normalized labels so a fragment of a name cannot imply equivalence.
   return catalogNames(hormone).find(({ label }) => normalizeName(label) === key);
 }
+
+// Search rank is separate from equivalence. Partial names can help discovery
+// without being treated as exact aliases by catalogNameMatch.
+export function catalogRank(h: Hormone, query: string): number | undefined {
+  const q = query.trim().toLowerCase();
+  if (!q) return 0;
+  if (h.name.toLowerCase() === q) return 0;
+  if (catalogNameMatch(h, q)) return 1;
+  if (catalogNames(h).some(({ label }) => label.toLowerCase().includes(q))) return 2;
+  if ([h.card, h.summary, h.class, h.source, h.receptor].some(text => text?.toLowerCase().includes(q))) return 3;
+}
