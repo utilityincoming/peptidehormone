@@ -477,12 +477,13 @@ export default function Home() {
 
         {/* ── Approach ── */}
         <section id="approach" className="editorial-section">
-          <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
-            <div>
+          <Container>
+            <div className="max-w-2xl">
+              <Kicker>Method</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
                 How we grade evidence
               </h2>
-              <p className="mt-4 max-w-md text-lg leading-8 text-secondary">
+              <p className="mt-4 text-lg leading-8 text-secondary">
                 A receptor study can show where a peptide binds. A clinical trial can test whether that finding matters to patients. Each profile identifies the evidence behind its claims and lists the molecule’s regulatory status separately.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -502,17 +503,18 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div>
-              <div className="space-y-px overflow-hidden reference-card bg-ink/10">
-                {PRINCIPLES.map((p) => (
-                  <div key={p.title} className="bg-surface p-7">
-                    <PrincipleIcon name={p.icon} className="h-6 w-6 text-accent" />
-                    <h3 className="mt-4 font-display text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-secondary">{p.body}</p>
+            {/* Three principles in a row under the intro, so the section reads
+                top to bottom instead of leaving a short column beside a tall one. */}
+            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 md:grid-cols-3">
+              {PRINCIPLES.map((p) => (
+                <div key={p.title} className="bg-surface p-6">
+                  <div className="flex items-center gap-3">
+                    <PrincipleIcon name={p.icon} className="h-6 w-6 shrink-0 text-accent" />
+                    <h3 className="font-display text-lg font-semibold">{p.title}</h3>
                   </div>
-                ))}
-              </div>
-
+                  <p className="mt-3 text-sm leading-6 text-secondary">{p.body}</p>
+                </div>
+              ))}
             </div>
           </Container>
         </section>
@@ -523,18 +525,11 @@ export default function Home() {
             <div className="max-w-2xl">
               <Kicker>Research tools</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Explore a peptide’s half-life
+                Tools that read from the catalog
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                Choose a molecule and follow how its modeled concentration changes over time. The calculators use values from the linked profiles.
+                Model a half-life, compare a hormone with its analogs, or lay out a research timeline. Each tool takes its values from the linked profiles, so its numbers match the monographs.
               </p>
-              <Link
-                href="/tools"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-transform hover:translate-x-0.5"
-              >
-                All tools &amp; calculators
-                <span aria-hidden>→</span>
-              </Link>
             </div>
 
             <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
