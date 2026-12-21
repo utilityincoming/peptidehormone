@@ -51,3 +51,5 @@ Major,"G194-320, G259-320",src/components/tools/CompareTable.tsx,Place decade ti
 Major,"G017, G140, G194, G259",tests/browser/dark-theme.spec.ts,Exercise both themes on both comparison surfaces and oxytocin. Keep unit text legible on the family inset.
 Minor,"S05, G194",src/components/tools/AnalogComparer.tsx,Announce the current limit before the molecule picker.
 Minor,"G002, G014–G025, G113–G192, G194, G196–G268",src/components/Inline.tsx,Separate adjacent reading counts and receptor notes as well as badges and source links in unstyled output.
+Major,"G194-320, G259-320",src/components/tools/CompareTable.tsx,Anchor each decade label on a zero-width tick so the last label does not widen stacked rows.
+Major,G001-320,src/app/home.module.css,Keep the shared focus outline and halo above adjacent stat links.

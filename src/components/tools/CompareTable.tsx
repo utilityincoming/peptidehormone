@@ -33,9 +33,9 @@ function LogBar({ minutes, low, high }: { minutes: number; low: number; high: nu
       <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
     </div>
     <div className="relative h-7" data-ticks={ticks.length}>
-      {ticks.map(power => <span key={power} className="absolute top-0 whitespace-nowrap pt-2" style={{ left: `${100 * (power - low) / (high - low)}%` }}>
+      {ticks.map(power => <span key={power} className="absolute top-0 w-0 whitespace-nowrap pt-2" style={{ left: `${100 * (power - low) / (high - low)}%` }}>
         <i aria-hidden className="absolute left-0 top-0 h-1 border-l border-current" />
-        <span className={`block ${power === low ? "" : power === high ? "-translate-x-full" : "-translate-x-1/2"}`}>10<sup>{power}</sup></span>
+        <span className={`block w-max ${power === low ? "" : power === high ? "-translate-x-full" : "-translate-x-1/2"}`}>10<sup>{power}</sup></span>
       </span>)}
     </div>
   </div>;
