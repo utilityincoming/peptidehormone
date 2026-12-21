@@ -1,3 +1,4 @@
+import { RelayNode } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -273,7 +274,7 @@ function TwoButtons({ n }: { n: string }) {
           Two accelerators, one brake, one pulse
         </text>
         <text x={W / 2} y={42} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.4} fontSize="10.5">
-          dashed = stimulate (+) · solid grey = inhibit (−)
+          Arrowhead = stimulate (+) · bar = inhibit (−)
         </text>
 
         {/* input arrows into the pituitary */}
@@ -289,16 +290,16 @@ function TwoButtons({ n }: { n: string }) {
         {/* GHRH accelerator (top-left) */}
         <Node x={96} y={110} r={44} name="GHRH" sub="accelerator" kind="plus" />
         <line x1={140} y1={126} x2={PIT.x - PIT.r - 4} y2={PIT.y - 20} stroke="var(--accent-blue)" strokeOpacity={0.55} strokeWidth={1.6} markerEnd="url(#ab-plus)" />
-        <text x={212} y={142} fill="var(--accent-blue)" fillOpacity={0.8} fontSize="9.5">GHRH receptor</text>
+        <RelayNode kind="receptor" x={208} y={150} label="GHRH receptor" side="above" pair="growth" />
 
         {/* Ghrelin / GHRP accelerator (bottom-left) */}
         <Node x={96} y={286} r={44} name="Ghrelin" sub="GHRP · MK-677" kind="plus" />
         <line x1={140} y1={270} x2={PIT.x - PIT.r - 4} y2={PIT.y + 20} stroke="var(--accent-blue)" strokeOpacity={0.55} strokeWidth={1.6} markerEnd="url(#ab-plus)" />
-        <text x={214} y={258} fill="var(--accent-blue)" fillOpacity={0.8} fontSize="9.5">GHS-R1a</text>
+        <RelayNode kind="receptor" x={208} y={242} label="GHS-R1a" side="below" pair="growth" />
 
-        {/* Somatostatin brake (top, dashed) */}
+        {/* Somatostatin brake (top) */}
         <Node x={330} y={66} r={38} name="SST" sub="brake" kind="minus" />
-        <line x1={330} y1={104} x2={330} y2={PIT.y - PIT.r - 4} stroke="var(--color-ink)" strokeOpacity={0.3} strokeWidth={1.5} strokeDasharray="4 3" markerEnd="url(#ab-minus)" />
+        <line x1={330} y1={104} x2={330} y2={PIT.y - PIT.r - 4} stroke="var(--color-ink)" strokeOpacity={0.3} strokeWidth={1.5} markerEnd="url(#ab-minus)" />
 
         {/* Pituitary somatotroph */}
         <Node x={PIT.x} y={PIT.y} r={PIT.r} name="Somatotroph" sub="pituitary" kind="gland" />
@@ -312,8 +313,8 @@ function TwoButtons({ n }: { n: string }) {
         <text x={(PLOT.x0 + PLOT.x1) / 2} y={PLOT.top - 6} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.6} fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">GH pulses</text>
         <text x={PLOT.x1} y={PLOT.base + 15} textAnchor="end" fill="var(--color-ink)" fillOpacity={0.4} fontSize="9.5">time →</text>
 
-        {/* IGF-1 feedback arc (liver → back up, inhibitory, dashed) */}
-        <path d={`M ${(PLOT.x0 + PLOT.x1) / 2} ${PLOT.base + 34} C 360 364, 150 360, 110 158`} fill="none" stroke="var(--color-ink)" strokeOpacity={0.28} strokeWidth={1.4} strokeDasharray="4 3" markerEnd="url(#ab-minus)" />
+        {/* IGF-1 feedback arc (liver → back up, inhibitory) */}
+        <path d={`M ${(PLOT.x0 + PLOT.x1) / 2} ${PLOT.base + 34} C 360 364, 150 360, 110 158`} fill="none" stroke="var(--color-ink)" strokeOpacity={0.28} strokeWidth={1.4} markerEnd="url(#ab-minus)" />
         <text x={360} y={360} textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.5} fontSize="10">liver IGF-1 feedback (−) — the loop self-limits</text>
       </EssayDiagram>
     </EssayPlate>

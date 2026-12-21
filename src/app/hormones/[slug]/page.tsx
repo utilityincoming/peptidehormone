@@ -6,7 +6,7 @@ import { sequenceFor } from "@/lib/sequences";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
-import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
+import { RetatrutidePropagation, RetatrutideRelay } from "@/components/figure/RetatrutidePropagation";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import { findDescription } from "@/components/figure/describe";
 import { inkPairForFamily } from "@/lib/figure-palette";
@@ -34,7 +34,7 @@ import { monographClaims, monographFloor } from "@/lib/hormone-evidence";
 import LiveEvidenceBlock from "@/components/LiveEvidence";
 import { QuarterlyTrial } from "@/components/QuarterlyTrials";
 import { SignalPlate } from "@/components/SignalPlate";
-import { OxytocinPropagation } from "@/components/figure/OxytocinPropagation";
+import { OxytocinPropagation, OxytocinRelay } from "@/components/figure/OxytocinPropagation";
 import { RelatedMolecules } from "@/components/RelatedMolecules";
 import { SupplierBlock } from "@/components/SupplierBlock";
 import { supplierNote } from "@/lib/supplier-notes";
@@ -243,7 +243,12 @@ export default async function HormonePage({
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
               <SignalPlate hormone={h} n={nextFigure()} />
-              {h.slug === "oxytocin" && <div className="mt-8"><OxytocinPropagation n={nextFigure()} raster /></div>}
+              {h.slug === "oxytocin" && (
+                <div className="mt-8">
+                  <OxytocinPropagation n={nextFigure()} />
+                  <OxytocinRelay n={nextFigure()} />
+                </div>
+              )}
               {figure && pathwayText && (
                 <div className="mt-8">
                   <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
@@ -260,7 +265,10 @@ export default async function HormonePage({
                 </div>
               )}
               {h.slug === "retatrutide" && (
-                <div className="mt-8"><RetatrutidePropagation n={nextFigure()} raster /></div>
+                <div className="mt-8">
+                  <RetatrutidePropagation n={nextFigure()} />
+                  <RetatrutideRelay n={nextFigure()} />
+                </div>
               )}
             </section>
 

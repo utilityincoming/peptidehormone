@@ -21,8 +21,8 @@ import { FamilyEmblem } from "@/components/FamilyEmblem";
 import { InsightCover } from "@/components/InsightCover";
 import { SignalToolArtwork, shortHalfLife } from "@/components/home";
 import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
-import { RetatrutidePropagation } from "@/components/figure/RetatrutidePropagation";
-import { OxytocinPropagation } from "@/components/figure/OxytocinPropagation";
+import { RetatrutidePropagation, RetatrutideRelay } from "@/components/figure/RetatrutidePropagation";
+import { OxytocinPropagation, OxytocinRelay } from "@/components/figure/OxytocinPropagation";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
 import { regulatoryFor, regulatoryMeta, LAST_BROAD_REVIEW, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
@@ -159,9 +159,6 @@ export default function Home() {
                 Peptide hormones carry signals. Explore the hormones, the drugs built from them, and the evidence behind each molecule.
               </p>
             </div>
-            <div className={styles.heroFigure}>
-              <RetatrutidePropagation n={nextFigure()} />
-            </div>
             <div className={styles.heroLookup}>
               <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
                 <label htmlFor="home-molecule-query" className="sr-only">
@@ -187,8 +184,50 @@ export default function Home() {
                   <Link key={h.slug} href={`/hormones/${h.slug}`}>{h.name}</Link>
                 ))}
               </nav>
+              {frontier && frontierReg && (
+                <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
+                  <p className="font-semibold">Retatrutide</p>
+                  <p>
+                    <span className="font-medium text-accent-amber">
+                      U.S. regulatory status
+                    </span>{" "}
+                    {frontierReg.basis}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                    {[
+                      { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
+                      { href: "/insights/is-there-a-glp-4", label: "There is no GLP-4" },
+                      ...(frontier.halfLifeMin
+                        ? [
+                            {
+                              href: `/tools/half-life?molecule=${frontier.slug}#catalog-result`,
+                              label: "Model retatrutide’s half-life",
+                            },
+                          ]
+                        : []),
+                    ].map((l) => (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        className="inline-flex items-center gap-1.5 font-medium text-ink/90 transition-colors hover:text-accent"
+                      >
+                        {l.label}
+                        <span aria-hidden>→</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-xs text-secondary">
+                    Regulatory status: United States, reviewed{" "}
+                    {formatAsOf(LAST_BROAD_REVIEW)}.{" "}
+                    <Link href="/methodology" className="underline underline-offset-2 hover:text-accent">How we grade evidence</Link>
+                  </p>
+                </div>
+              )}
             </div>
-
+            <div className={styles.heroFigure}>
+              <RetatrutidePropagation n={nextFigure()} />
+              <RetatrutideRelay n={nextFigure()} />
+            </div>
           </Container>
         </section>
 
@@ -198,6 +237,11 @@ export default function Home() {
             <h2 id="half-life-title" className="max-w-3xl font-display text-2xl font-semibold sm:text-3xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
             <p className="mb-5 mt-3 max-w-2xl leading-7 text-secondary">How much of one dose is left over two weeks, in a simple model. Drag across the chart or use the slider.</p>
             <HeroTimeline series={series} />
+            <p className="figure-caption">
+              Half-lives are the representative values on each linked monograph.
+              Curves show first-order elimination of one dose — a simplification
+              with no absorption phase or accumulation, and not dosing guidance.
+            </p>
             <div className="mt-6">
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-accent [&_a:hover]:underline [&_a]:underline-offset-4">
                 <Link href="/tools/compare" prefetch={false}>Compare analogs <span aria-hidden>→</span></Link>
@@ -289,8 +333,8 @@ export default function Home() {
         <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             {/* Wide screens set the intro beside the pocket close-up, then give
-                the sequence-and-relay figure the full section width. */}
-            <div className={`${styles.specimen} grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12`}>
+                the two plates below room for the sequence and relay. */}
+            <div className={`${styles.specimen} grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-12`}>
               <div>
                 <Kicker>Structure study</Kicker>
                 <h2 id="oxytocin-title" className="font-display text-2xl font-semibold sm:text-3xl">
@@ -304,9 +348,9 @@ export default function Home() {
                 </Link>
               </div>
                 <FigurePlate n={nextFigure()} id="oxytocin-pocket" label="Binding pocket" reference="PDB 7RYC" pair="neuroendocrine" className="structure-cover"
-                  caption={<>Oxytocin bound to its receptor: the hormone&rsquo;s disulfide ring sits in the pocket.</>}
+                  caption="Oxytocin’s disulfide ring in the pocket."
                   credit={<>Rendered from the deposited cryo-EM structure, <a href="https://www.rcsb.org/structure/7RYC">PDB 7RYC ↗</a>.</>}
-                  textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The sequence and the signal it starts are drawn in the next figure.</p>}>
+                  textVersion={<p>A rendering of oxytocin nestled in its receptor&rsquo;s binding pocket, with the nine-residue hormone&rsquo;s ring facing into the receptor. PDB {pocket.pdb}, {pocket.resolution.toFixed(2)} Å. Only peptide chain {pocket.peptideChain} and receptor chain {pocket.receptorChain} are shown. This close-up has no distance scale. The next two figures show the sequence and the signal it starts.</p>}>
                   <picture>
                     <source media="(prefers-color-scheme: dark)" srcSet={pocketImages.dark} sizes="(min-width: 1024px) 672px, 95vw" />
                     <source srcSet={pocketImages.light} sizes="(min-width: 1024px) 672px, 95vw" />
@@ -314,7 +358,10 @@ export default function Home() {
                   </picture>
                 </FigurePlate>
             </div>
-            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20"><OxytocinPropagation n={nextFigure()} /></div>
+            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20">
+              <OxytocinPropagation n={nextFigure()} />
+              <OxytocinRelay n={nextFigure()} />
+            </div>
           </Container>
         </section>
 
@@ -411,69 +458,6 @@ export default function Home() {
             >
               All {referenceCounts.essays} essays <span aria-hidden>→</span>
             </Link>
-          </Container>
-        </section>
-
-        <section aria-label="Featured explainer" className="bg-panel/40 border-b border-ink/[0.06] editorial-section">
-          <Container>
-            <div>
-              <div className="max-w-3xl">
-                <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                  One peptide, three receptors
-                </h2>
-                <p className="mt-3 text-base leading-7 text-secondary">
-                  Retatrutide activates the GLP-1, GIP, and glucagon receptors. <a href="#retatrutide-propagation" className="underline underline-offset-2 hover:text-accent">Figure 1</a> traces the same peptide in the pocket of each receptor, then follows the signal to cAMP.
-                </p>
-              </div>
-
-              {frontier && frontierReg && (
-                <div className="mt-4 rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
-                  <p>
-                    <span className="font-medium text-accent-amber">
-                      U.S. regulatory status
-                    </span>{" "}
-                    {frontierReg.basis}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                    {[
-                      { href: "/insights/the-triple-agonist", label: "Read the retatrutide research" },
-                      { href: "/insights/is-there-a-glp-4", label: "There is no GLP-4" },
-                      ...(frontier.halfLifeMin
-                        ? [
-                            {
-                              href: `/tools/half-life?molecule=${frontier.slug}#catalog-result`,
-                              label: "Model retatrutide’s half-life",
-                            },
-                          ]
-                        : []),
-                    ].map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        className="inline-flex items-center gap-1.5 font-medium text-ink/90 transition-colors hover:text-accent"
-                      >
-                        {l.label}
-                        <span aria-hidden>→</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <p className="figure-caption">
-                Half-lives are the representative values on each linked monograph.
-                Curves show first-order elimination of one dose — a simplification
-                with no absorption phase or accumulation, and not dosing guidance.
-                Regulatory status: United States, reviewed{" "}
-                {formatAsOf(LAST_BROAD_REVIEW)}.{" "}
-                <Link
-                  href="/methodology"
-                  className="text-ink/85 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-accent"
-                >
-                  How we grade evidence
-                </Link>
-              </p>
-            </div>
           </Container>
         </section>
 

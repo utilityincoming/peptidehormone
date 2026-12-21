@@ -36,26 +36,27 @@ export function lightness(hex: string): number {
 }
 
 // ── Evidence ramp ────────────────────────────────────────────────────────────
-// Cool to warm with at least 10 L* between steps, reversed on dark ground.
+// CIELCh (D65) hue targets 282°, 213°, 140°, 88°, 55°. Lightness starts
+// at 5 on paper and 96 on dark, with 10.5 L* per step before sRGB rounding.
 export const EVIDENCE_TIERS = ["Established", "Clinical", "Investigational", "Preclinical", "Limited"] as const;
 export type EvidenceTier = (typeof EVIDENCE_TIERS)[number];
 
 /** Swatch fills: badges' rules, glance-table rules, ramp keys. */
 export const EVIDENCE_RAMP: Record<EvidenceTier, Pair> = {
-  Established: { light: "#000934", dark: "#C5FEFF" },
-  Clinical: { light: "#002A2E", dark: "#87E4EA" },
-  Investigational: { light: "#074610", dark: "#91C67B" },
-  Preclinical: { light: "#774A00", dark: "#BF9538" },
-  Limited: { light: "#B0531C", dark: "#C3672F" },
+  Established: { light: "#00102B", dark: "#F1F3FF" },
+  Clinical: { light: "#002C31", dark: "#7EE5F5" },
+  Investigational: { light: "#19471A", dark: "#95C58F" },
+  Preclinical: { light: "#695302", dark: "#B7994C" },
+  Limited: { light: "#AA5A29", dark: "#BF6B39" },
 };
 
 /** Printed tier ink: the same hue sequence, dark enough for 4.5:1 on concrete. */
 export const EVIDENCE_INK: Record<EvidenceTier, Pair> = {
-  Established: { light: "#023353", dark: "#CAE6FE" },
-  Clinical: { light: "#024345", dark: "#9AE1E4" },
-  Investigational: { light: "#2F4E29", dark: "#ADD0A5" },
-  Preclinical: { light: "#654C11", dark: "#CEB686" },
-  Limited: { light: "#7F4E1E", dark: "#CDA37F" },
+  Established: { light: "#132C52", dark: "#E2E7FF" },
+  Clinical: { light: "#023B42", dark: "#82E9F9" },
+  Investigational: { light: "#19471A", dark: "#A8D8A2" },
+  Preclinical: { light: "#574500", dark: "#DBBB6C" },
+  Limited: { light: "#843A08", dark: "#F69A65" },
 };
 
 export const EVIDENCE_TOKEN: Record<EvidenceTier, string> = {

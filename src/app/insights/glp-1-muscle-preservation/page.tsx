@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -223,51 +224,16 @@ export default function Article() {
 
 /* ── The TGF-β brake: ligands → receptor → Smad → muscle restraint ── */
 function BrakeDiagram({ n }: { n: string }) {
-  const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
-    { label: "Myostatin · Activin A", sub: "TGF-β ligands that restrain muscle", color: "var(--accent-purple)" },
-    { label: "Activin type II receptor", sub: "ActRIIA/B on the muscle cell", color: "var(--accent-blue)" },
-    { label: "Smad2/3", sub: "the intracellular signal", color: "var(--accent-teal)" },
-    { label: "Muscle protein synthesis ↓", sub: "the brake — growth held in check", color: "var(--accent-rose)", highlight: true },
-  ];
-  const W = 520, nodeH = 62, gap = 30, x = 70, w = 380;
-  const H = nodes.length * nodeH + (nodes.length - 1) * gap + 20;
-  const yAt = (i: number) => 10 + i * (nodeH + gap);
-
   return (
     <EssayPlate n={n} family={insight.family} caption={<>Block this pathway at any level and the brake releases. Ligand-level drugs cut
         at the top; receptor-level drugs cut one step down, catching more at once.</>}>
-      <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="The myostatin and activin pathway that restrains skeletal muscle, from ligand to receptor to Smad2/3 to reduced muscle growth">
-        {nodes.slice(0, -1).map((_, i) => {
-          const y1 = yAt(i) + nodeH;
-          const y2 = yAt(i + 1);
-          return (
-            <g key={i}>
-              <line x1={W / 2} y1={y1} x2={W / 2} y2={y2 - 8} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
-              <path d={`M ${W / 2 - 5} ${y2 - 9} L ${W / 2} ${y2 - 1} L ${W / 2 + 5} ${y2 - 9}`} fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
-            </g>
-          );
-        })}
-        {nodes.map((n, i) => (
-          <g key={n.label}>
-            <rect
-              x={x}
-              y={yAt(i)}
-              width={w}
-              height={nodeH}
-              rx={14}
-              fill={n.highlight ? "color-mix(in srgb, var(--accent-rose) 12%, transparent)" : "var(--panel)"}
-              stroke={n.color}
-              strokeOpacity={n.highlight ? 0.7 : 0.35}
-              strokeWidth={n.highlight ? 2 : 1}
-            />
-            <text x={W / 2} y={yAt(i) + 26} textAnchor="middle" fill="var(--color-ink)" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-              {n.label}
-            </text>
-            <text x={W / 2} y={yAt(i) + 46} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="12">
-              {n.sub}
-            </text>
-          </g>
-        ))}
+      <EssayDiagram plated viewBox="0 0 360 222" smallestLabel={14} className="mx-auto w-full max-w-md" role="img"
+        aria-label="The myostatin and activin pathway that restrains skeletal muscle, from ligand to receptor to Smad2/3 to reduced muscle growth">
+        <RelayStep pair="growth" d="M45 36V175" />
+        <RelayNode pair="growth" x={45} y={77} kind="receptor" label="ActRIIA/B · muscle cell" />
+        <RelayNode pair="growth" x={45} y={134} kind="effector" label="Smad2/3" />
+        <text x="27" y="26" fontSize="16" fill="currentColor">Myostatin · Activin A</text>
+        <text x="27" y="199" fontSize="16" fill="currentColor">Muscle protein synthesis ↓</text>
       </EssayDiagram>
     </EssayPlate>
   );

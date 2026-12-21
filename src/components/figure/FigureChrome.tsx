@@ -45,7 +45,7 @@ export function ScaleBar({ label }: { label: string }) {
 export function FigureText({ children }: { children: ReactNode }) {
   return (
     <details className="figure-text">
-      <summary>Text version</summary>
+      <summary>Full text version</summary>
       <div className="figure-credit">{children}</div>
     </details>
   );

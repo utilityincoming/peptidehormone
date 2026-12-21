@@ -105,11 +105,11 @@ export default async function FamilyHub({
               <span className={family.accent}>{family.name}</span>
             </nav>
             <div id="family-emblem" data-kind="mark" className={`mt-6 max-w-xs ${family.accent}`}>
-              <div className="instrument-header"><Inline><span>Family emblem</span><span>Not to scale</span></Inline></div>
+              <div className="instrument-header">Family emblem</div>
               <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
               <p className="figure-caption-serif">{FAMILY_SYMMETRY[family.slug]}</p>
               <p className="figure-credit">Peptide Hormone family index · geometric mark, not a deposited structure</p>
-              <details className="figure-text"><summary>Text version</summary>
+              <details className="figure-text"><summary>Full text version</summary>
                 <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
               </details>
             </div>

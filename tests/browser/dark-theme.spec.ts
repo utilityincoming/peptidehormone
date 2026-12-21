@@ -64,9 +64,9 @@ for (const route of ROUTES) {
   });
 }
 
-test("monograph rasters switch to the dark cut", async ({ page }) => {
+test("oxytocin uses the dark receptor ink in both inline plates", async ({ page }) => {
   await page.goto("/hormones/oxytocin");
-  const img = page.locator("#oxytocin-propagation picture img");
-  await img.scrollIntoViewIfNeeded();
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/oxytocin-propagation-dark-\d+\.(avif|webp)$/);
+  for (const selector of ["#oxytocin-propagation [data-coords]", "#oxytocin-relay [data-node=receptor] path"]) {
+    await expect(page.locator(selector).first()).toHaveCSS("stroke", "rgb(97, 109, 173)");
+  }
 });

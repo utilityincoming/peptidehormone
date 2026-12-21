@@ -105,3 +105,39 @@ G002, G009 and monograph glance tables. Both scales separate adjacent stops by a
 ### 9. Accessibility verification
 
 G001, G002, G003 and the shared header and figure controls. The browser follow-up suite runs with JavaScript and styles disabled for the server markup checks. The compact home link retains its accessible name, the regulatory label uses the darker amber text token and figure disclosures have a 24px minimum target. Run the axe gate against the current sitemap without replacing historical measurements.
+
+### 10. Separate structure and relay plates
+
+This follow-up extends G001, G122 and G140 from commit `10f16dd`. The original measurements and screenshot baselines remain in place.
+
+| Home mark | Plate | Reading check |
+| --- | --- | --- |
+| Fig. 01 | Retatrutide structures | Three projections at one scale, three PDB links and resolutions, three 10 Å bars, a dot at each N-terminus |
+| Fig. 02 | Retatrutide relay | Three equal-weight Gαs branches converge on adenylyl cyclase and cAMP |
+| Fig. 03 | Oxytocin pocket | Existing close-up without a calibrated scale |
+| Fig. 04 | Oxytocin structure | The solid circle encloses the 7RYC projection. The sequence strip indexes the nine residues |
+| Fig. 05 | Oxytocin relay | Four rings show order. IP₃ and DAG share the cleavage step and lead to calcium release and PKC activation respectively |
+
+The same inline SVG components serve the monographs with page-local numbering. The coordinate files, source credits, scale references, sequence, chains, smoothing and omission statements were compared with the pre-split version. The text fixture now separates four transcripts. The original divider references were removed and the ring-spacing caveat moved to Fig. 05’s caption.
+
+Rounded trapezoids identify receptors, squares identify effectors and circles identify second messengers. Solid connectors show cited steps. Dashes on a pathway denote an unresolved step. The lighter concentric arcs in Fig. 05 are guides. Chart series retain their own line patterns.
+
+Each plate has a two-line caption limit and a closed native **Full text version** disclosure. The full rich caption remains available for long or linked captions. The scale explanation and sources accompany the transcript. Opening the disclosure dims only that frame. The retatrutide regulatory statement and three links accompany Fig. 01. The half-life model retains its assumptions next to the curves.
+
+G014–G025 retain the named family marks outside the figure registry. The no-script checks in `tests/browser/figure-seams.spec.ts` verify the emblem name and figure numbering. The plate and monograph tests also cover the split, node shapes, coordinate containment and CSS-independent rendering.
+
+### 11. Evidence ramp follow-up
+
+G002, G009 and the family tables use the same five swatch tokens for bars, grade symbols and table rules. The lightness targets start at 5 on light paper and 96 on dark paper and step by 10.5 CIE L* units. After sRGB rounding, the smallest step is 10.24. Printed grade labels use a separate high-contrast ink in the same hue order.
+
+Run `node_modules/.bin/tsx scripts/ux/tier-contrast.ts` from the repository root to regenerate [the ten swatch measurements](tier-contrast.json). The script applies the Machado severity 1.0 matrices to both colors in linear sRGB and reports any ratio below 3:1 before rounding. No stop failed. Limited had the smallest ratios in both themes, 3.89:1 on light paper under deuteranopia and 3.90:1 on dark paper under protanopia.
+
+### 12. Plate verification
+
+[Retatrutide in light](plates/retatrutide-light.png) · [Retatrutide in dark](plates/retatrutide-dark.png) · [Oxytocin in light](plates/oxytocin-light.png) · [Oxytocin in dark](plates/oxytocin-dark.png)
+
+These captures show the server-rendered plates at a 1280px viewport with JavaScript disabled. They supplement the existing audit. They do not change the visual regression baselines.
+
+The [route results](plates/routes.csv) cover 411 sitemap paths, search, the research pass page and 11 additional essays. Chromium ran axe-core 4.14.0 at 320 × 568 in the default light theme with WCAG 2.0 A/AA, 2.1 A/AA and 2.2 AA tags. All 424 routes returned HTTP 200 with zero axe violations. The scan checked 728 rendered figures for sequential numbering, a caption of at most two lines, a closed native disclosure labelled “Full text version” and any instance of deposited coordinates sharing a figure with relay nodes. No figure failed. These counts cover the initial page state.
+
+All seven checkpoints passed lint, unit tests, production build, structure and identifier checks and 18 desktop and mobile axe checks. The final unit run passed 239 tests with four integration or live checks skipped. Lint retained two existing image warnings in `src/lib/og.tsx`. The focused browser run passed 136 tests with two desktop-only cases skipped on mobile. It covered the plate, seam, monograph, dark theme, design system and UX follow-up suites. Both monographs passed with stylesheets and scripts blocked together.

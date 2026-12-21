@@ -30,11 +30,8 @@
   .heroCopy { display: block; }
   .heroCopy h1 { font-size: clamp(28px, 4vw, 44px); }
   .heroCopy p { margin-top: 1.25rem; }
-  /* The figure is taller than the copy: centre the copy and lookup against it
-     instead of leaving an empty column under the chips. */
-  .heroGrid { grid-template-rows: 1fr 1fr; }
-  .heroCopy { align-self: end; }
-  .heroLookup { align-self: start; }
+  /* Opening either transcript can grow the second row without moving the introduction. */
+  .heroGrid { grid-template-rows: auto 1fr; align-items: start; }
   .heroFigure { grid-column: 2; grid-row: 1 / span 2; }
   .heroLookup { grid-column: 1; }
 }

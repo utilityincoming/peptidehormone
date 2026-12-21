@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -279,7 +280,7 @@ function MotilinKeyFigure({ n }: { n: string }) {
         <polygon points="324,122 338,120 333,132" fill="var(--accent-amber)" />
 
         {/* the receptor */}
-        <rect x="238" y="118" width="124" height="34" rx="17" fill="var(--accent)" fillOpacity="0.12" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.5" />
+        <ReceptorFrame x={238} y={118} width={124} height={34} />
         <text x="300" y="140" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="12" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">motilin receptor</text>
 
         {/* outcome */}

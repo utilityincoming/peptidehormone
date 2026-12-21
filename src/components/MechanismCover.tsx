@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "./figure/Relay";
 const SUBJECTS: Record<string, { kind: string; label: string }> = {
   "glp-1-signaling": { kind: "signal", label: "A signal becomes a response" },
   "the-note-without-the-incretin": { kind: "binding", label: "A different receptor target" },
@@ -21,17 +22,22 @@ export function MechanismCover({ slug, className = "" }: { slug: string; classNa
           </> : subject.kind === "muscle" ? <>
             {[55, 80, 105, 130].map(y => <g key={y}><path d={`M65 ${y} Q160 ${y - 18} 255 ${y}`} />{[100, 130, 160, 190, 220].map(x => <path key={x} d={`M${x} ${y - 9} v14`} opacity="0.5" />)}</g>)}
           </> : subject.kind === "three" ? <>
-            <circle cx="160" cy="38" r="12" fill="currentColor" />
-            {[70, 160, 250].map(x => <g key={x}><path d={`M160 52 L${x} 104`} opacity="0.6" /><path d={`M${x - 20} 110 v28 q20 22 40 0 v-28`} /><circle cx={x} cy="118" r="5" /></g>)}
+            <text x="160" y="35" textAnchor="middle" stroke="none" fill="currentColor">Retatrutide</text>
+            {["GLP-1R", "GIPR", "GCGR"].map((label, i) => (
+              <g key={label}>
+                <RelayStep pair="metabolic" d={`M160 42L${60 + 100 * i} 92`} />
+                <RelayNode pair="metabolic" kind="receptor" x={60 + 100 * i} y={92} label={label} side="below" />
+              </g>
+            ))}
           </> : subject.kind === "binding" ? <>
-            <path d="M120 80 V120 Q160 160 200 120 V80" strokeWidth="5" />
-            <path d="M145 40 L160 55 L175 40" strokeWidth="6" />
-            <path d="M160 69 V108 M152 100 L160 108 L168 100" opacity="0.6" />
+            <text x="160" y="35" textAnchor="middle" stroke="none" fill="currentColor">Amylin</text>
+            <RelayStep pair="metabolic" d="M160 42V92" />
+            <RelayNode pair="metabolic" kind="receptor" x={160} y={92} label="AMYR" side="below" />
           </> : <>
-            <path d="M35 90 H95 M115 65 V110 Q135 130 155 110 V65 M155 90 H215 M235 90 H285" />
-            <circle cx="45" cy="90" r="9" fill="currentColor" />
-            <circle cx="225" cy="90" r="10" />
-            <path d="M265 70 L285 90 L265 110" />
+            <RelayStep pair="metabolic" d="M55 80H255" />
+            <RelayNode pair="metabolic" kind="receptor" x={55} y={80} label="GLP-1R" side="below" />
+            <RelayNode pair="metabolic" kind="effector" x={155} y={80} label="Gαs" side="below" />
+            <RelayNode pair="metabolic" kind="messenger" x={255} y={80} label="cAMP" side="below" />
           </>}
         </g>
       </svg>

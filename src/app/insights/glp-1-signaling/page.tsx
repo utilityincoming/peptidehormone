@@ -1,3 +1,4 @@
+import { RelayNode, RelayStep } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -244,51 +245,22 @@ export default function Article() {
 
 /* ── Signaling cascade diagram ── */
 function PathwayDiagram({ n }: { n: string }) {
-  const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
-    { label: "GLP-1 → GLP-1R", sub: "class B GPCR on the β-cell", color: "var(--accent)" },
-    { label: "Gαs → adenylyl cyclase", sub: "the receptor couples to Gs", color: "var(--accent-blue)" },
-    { label: "cAMP ↑", sub: "the second messenger", color: "var(--accent-teal)" },
-    { label: "PKA + Epac2", sub: "two cAMP effectors", color: "var(--accent-purple)" },
-    { label: "Insulin granule exocytosis ↑", sub: "potentiated — only when glucose is high", color: "var(--accent)", highlight: true },
-  ];
-  const W = 520, nodeH = 62, gap = 30, x = 70, w = 380;
-  const H = nodes.length * nodeH + (nodes.length - 1) * gap + 20;
-  const yAt = (i: number) => 10 + i * (nodeH + gap);
-
   return (
     <EssayPlate n={n} family={insight.family} caption={<>The GLP-1 cascade amplifies a calcium-dependent step the glucose signal has already triggered.</>}>
-      <EssayDiagram plated subject="GLP-1 · pancreatic β cell" smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="GLP-1 signaling cascade in the pancreatic beta cell">
-        {nodes.slice(0, -1).map((_, i) => {
-          const y1 = yAt(i) + nodeH;
-          const y2 = yAt(i + 1);
-          return (
-            <g key={i}>
-              <line x1={W / 2} y1={y1} x2={W / 2} y2={y2 - 8} stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" />
-              <path d={`M ${W / 2 - 5} ${y2 - 9} L ${W / 2} ${y2 - 1} L ${W / 2 + 5} ${y2 - 9}`} fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
-            </g>
-          );
-        })}
-        {nodes.map((n, i) => (
-          <g key={n.label}>
-            <rect
-              x={x}
-              y={yAt(i)}
-              width={w}
-              height={nodeH}
-              rx={14}
-              fill={n.highlight ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "var(--panel)"}
-              stroke={n.color}
-              strokeOpacity={n.highlight ? 0.7 : 0.35}
-              strokeWidth={n.highlight ? 2 : 1}
-            />
-            <text x={W / 2} y={yAt(i) + 26} textAnchor="middle" fill="var(--color-ink)" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-              {n.label}
-            </text>
-            <text x={W / 2} y={yAt(i) + 46} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="12">
-              {n.sub}
-            </text>
-          </g>
-        ))}
+      <EssayDiagram plated viewBox="0 0 360 346" smallestLabel={14} className="mx-auto w-full max-w-md" role="img"
+        aria-label="On a pancreatic beta cell, GLP-1 activates GLP-1R. Gαs activates adenylyl cyclase, raising cAMP. PKA and Epac2 amplify insulin granule release when glucose is high.">
+        <RelayStep pair="metabolic" d="M95 40V190L45 250V278M95 190L215 250V278" />
+        <RelayNode pair="metabolic" x={95} y={40} kind="receptor" label="GLP-1R · β cell" />
+        <RelayNode pair="metabolic" x={95} y={90} kind="effector" label="Gαs" />
+        <RelayNode pair="metabolic" x={95} y={140} kind="effector" label="Adenylyl cyclase" />
+        <RelayNode pair="metabolic" x={95} y={190} kind="messenger" label="cAMP ↑" />
+        <RelayNode pair="metabolic" x={45} y={250} kind="effector" label="PKA" />
+        <RelayNode pair="metabolic" x={215} y={250} kind="effector" label="Epac2" />
+        <g fontSize="15" fill="currentColor">
+          <text x="73" y="18">GLP-1</text>
+          <text x="26" y="301">Increased insulin granule release</text>
+          <text x="26" y="323">only when glucose is high</text>
+        </g>
       </EssayDiagram>
     </EssayPlate>
   );

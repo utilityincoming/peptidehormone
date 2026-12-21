@@ -72,11 +72,11 @@
   --motion-base: 200ms;
   --motion-slow: 320ms;
   /* Cool to warm, at least 10 L* per step. See figure-palette.ts. */
-  --evidence-established: #000934;
-  --evidence-clinical: #002A2E;
-  --evidence-investigational: #074610;
-  --evidence-preclinical: #774A00;
-  --evidence-limited: #B0531C;
+  --evidence-established: #00102B;
+  --evidence-clinical: #002C31;
+  --evidence-investigational: #19471A;
+  --evidence-preclinical: #695302;
+  --evidence-limited: #AA5A29;
   /* Figure plates: one amber ligand and one receptor ink per context. Each
      clears 3:1 against the other and against the plate inset. */
   --plate-inset-surface: #F7F3EB;
@@ -321,7 +321,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .signal-plate summary { cursor: pointer; }
 .signal-stages { display: grid; gap: .9rem; margin-block: 1rem; }
 @media (min-width: 48rem) { .signal-stages { grid-template-columns: 1fr 1fr; } }
-.signal-stages > div { padding: .8rem; border: 1px dashed var(--figure-receptor); border-radius: var(--card-radius); }
+.signal-stages > div { padding: .8rem; border: 1px solid var(--figure-receptor); border-radius: var(--card-radius); }
 .signal-stages > div:last-child { border-color: var(--figure-signal); }
 .signal-stages dt { font-weight: 650; margin-bottom: .4rem; }
 .residue-strip { display: flex; flex-wrap: wrap; gap: .22rem; padding-block: .4rem; }
@@ -607,7 +607,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   color: var(--ink); opacity: 0.8;
 }
 .glance-table .halflife-note { display: block; }
-.glance-table td.tier-rule { border-left: 3px solid currentColor; }
+.glance-table td.tier-rule { border-left: 3px solid var(--tier-swatch, currentColor); }
 .profile-section { margin-block-start: var(--section-space); }
 .profile-reading:has(input[value="wide"]:checked) { --reading-measure: var(--reading-measure-wide); }
 .profile-reading :is(.article-prose, section > p, .profile-finding, #evidence + ul, dl dd > p) {
@@ -623,7 +623,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
    the accessible grade identical to its text in the catalog and comparer. */
 .compound-tier::before {
   content: ""; display: inline-block; width: .55em; height: .55em;
-  margin-inline-end: .4em; background: currentColor; vertical-align: .08em;
+  margin-inline-end: .4em; background: var(--tier-swatch, currentColor); vertical-align: .08em;
 }
 .tier-teal::before { border-radius: 50%; }
 .tier-purple::before { transform: rotate(45deg); }
@@ -874,21 +874,21 @@ a.reference-card:focus-visible {
 }
 .compound-tier, .regulatory-pill { border-radius: 999px; }
 .tier-pill.compound-tier { letter-spacing: 0.06em; }
-/* Dark end of the brass → oxblood → concrete ramp. Lightness still rises
+/* Text uses the same cool-to-warm order as the swatches. Lightness rises
    from established to limited, and every step stays at least 4.5:1 on concrete.
    The printed grade and the silhouette carry the step when hue collapses. */
 :root {
-  --tier-established: #023353;
-  --tier-clinical: #024345;
-  --tier-investigational: #2F4E29;
-  --tier-preclinical: #654C11;
-  --tier-limited: #7F4E1E;
+  --tier-established: #132C52;
+  --tier-clinical: #023B42;
+  --tier-investigational: #19471A;
+  --tier-preclinical: #574500;
+  --tier-limited: #843A08;
 }
-.tier-teal { color: var(--tier-established); border-color: color-mix(in srgb, var(--tier-established) 20%, transparent); background: color-mix(in srgb, var(--tier-established) 8%, transparent); }
-.tier-blue { color: var(--tier-clinical); border-color: color-mix(in srgb, var(--tier-clinical) 20%, transparent); background: color-mix(in srgb, var(--tier-clinical) 8%, transparent); }
-.tier-purple { color: var(--tier-investigational); border-color: color-mix(in srgb, var(--tier-investigational) 20%, transparent); background: color-mix(in srgb, var(--tier-investigational) 8%, transparent); }
-.tier-slate { color: var(--tier-preclinical); border-color: color-mix(in srgb, var(--tier-preclinical) 20%, transparent); background: color-mix(in srgb, var(--tier-preclinical) 8%, transparent); }
-.tier-amber { color: var(--tier-limited); border-color: color-mix(in srgb, var(--tier-limited) 20%, transparent); background: color-mix(in srgb, var(--tier-limited) 8%, transparent); }
+.tier-teal { --tier-swatch: var(--evidence-established); color: var(--tier-established); border-color: color-mix(in srgb, var(--tier-established) 20%, transparent); background: color-mix(in srgb, var(--tier-established) 8%, transparent); }
+.tier-blue { --tier-swatch: var(--evidence-clinical); color: var(--tier-clinical); border-color: color-mix(in srgb, var(--tier-clinical) 20%, transparent); background: color-mix(in srgb, var(--tier-clinical) 8%, transparent); }
+.tier-purple { --tier-swatch: var(--evidence-investigational); color: var(--tier-investigational); border-color: color-mix(in srgb, var(--tier-investigational) 20%, transparent); background: color-mix(in srgb, var(--tier-investigational) 8%, transparent); }
+.tier-slate { --tier-swatch: var(--evidence-preclinical); color: var(--tier-preclinical); border-color: color-mix(in srgb, var(--tier-preclinical) 20%, transparent); background: color-mix(in srgb, var(--tier-preclinical) 8%, transparent); }
+.tier-amber { --tier-swatch: var(--evidence-limited); color: var(--tier-limited); border-color: color-mix(in srgb, var(--tier-limited) 20%, transparent); background: color-mix(in srgb, var(--tier-limited) 8%, transparent); }
 .regulatory-pill::before { content: ""; display: inline-block; vertical-align: .07em; margin-right: .45em; width: .55em; height: .55em; border: 1.5px solid currentColor; border-radius: 50%; }
 main article .article-prose { font-family: var(--font-caslon-text), Palatino, Georgia, serif; font-size: 1.09rem; line-height: 1.85; }
 .profile-reading .profile-section { padding-top: clamp(1.4rem, 3vw, 2.5rem); }
@@ -984,11 +984,11 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
     --accent-amber: #E0B76A;
     --focus-ring: #6FC3C8;
     --focus-halo: #1A1714;
-    --evidence-established: #C5FEFF;
-    --evidence-clinical: #87E4EA;
-    --evidence-investigational: #91C67B;
-    --evidence-preclinical: #BF9538;
-    --evidence-limited: #C3672F;
+    --evidence-established: #F1F3FF;
+    --evidence-clinical: #7EE5F5;
+    --evidence-investigational: #95C58F;
+    --evidence-preclinical: #B7994C;
+    --evidence-limited: #BF6B39;
     --plate-inset-surface: #1E1B18;
     --ink-ligand: #FEC06F;
     --ink-pair-metabolic: #357B7B;
@@ -1002,11 +1002,11 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
     --figure-antagonist: #E29A90;
     --figure-carbon: #CFC6B8;
     --figure-pocket: #6FC3C8;
-    --tier-established: #CAE6FE;
-    --tier-clinical: #9AE1E4;
-    --tier-investigational: #ADD0A5;
-    --tier-preclinical: #CEB686;
-    --tier-limited: #CDA37F;
+    --tier-established: #E2E7FF;
+    --tier-clinical: #82E9F9;
+    --tier-investigational: #A8D8A2;
+    --tier-preclinical: #DBBB6C;
+    --tier-limited: #F69A65;
     --sequence-decay: #E0B76A;
   }
   /* Paper highlights read as blur on a dark ground. */
@@ -1249,6 +1249,10 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate svg :not(text)[stroke="var(--oxblood)"] { stroke-dasharray: 6 3.5; }
 .figure-plate svg :not(text)[stroke="var(--accent-purple)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate svg :not(text)[stroke="var(--accent-rose)"] { stroke-dasharray: 6 2.2 1.4 2.2; }
+/* Pathway lines encode evidence independently of the series palette. */
+.figure-plate :is(svg:has([data-node], [data-receptor]), #pathway-schematic svg) :is(path, line, rect, circle):not([stroke-dasharray]) {
+  stroke-dasharray: none;
+}
 .figure-plate .action-label[data-action="antagonist"], .figure-plate .action-label[data-action="clearance"] { text-decoration: underline dashed; }
 .figure-plate-frame {
   border: var(--hairline) solid var(--card-rule);
@@ -1272,22 +1276,24 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   padding: .85rem .1rem 0;
   max-width: 68ch;
 }
+.figure-caption-line { display: flex; align-items: baseline; gap: .8rem; }
+.figure-caption-line .figure-mark { flex: none; }
+.figure-caption-line .figure-caption-serif {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.figure-plate:has(> figcaption > details[open]) > .figure-plate-frame { opacity: .65; }
+.figure-text > .figure-credit { margin-top: .8rem; overflow-wrap: anywhere; }
 .figure-plate-keys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
 .figure-plate-keys .figure-legend { gap: .3rem 1rem; color: var(--text-secondary); }
 .figure-plate-keys .figure-legend li { display: inline-flex; align-items: center; gap: .4rem; }
-.figure-plate .scale-bar { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); }
-.figure-plate .scale-basis { color: var(--text-secondary); }
+.figure-plate .scale-bar { margin-top: .6rem; color: var(--ink); }
 .figure-credit-label { font-variant-caps: all-small-caps; letter-spacing: .08em; }
 .figure-text-body { margin-top: .4rem; font-size: .85rem; line-height: 1.55; color: var(--text-secondary); }
 .figure-text-body > * + * { margin-top: .5rem; }
 
-/* Propagation arcs draw once on entry. Without motion, or without CSS, they are simply drawn. */
-@keyframes plate-arc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes plate-node-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) {
-  .plate-arc { stroke-dasharray: 1 1; animation: plate-arc-draw 700ms cubic-bezier(.3,.7,.2,1) both; animation-delay: var(--arc-delay, 0ms); }
-  .plate-node { animation: plate-node-in 260ms ease-out both; animation-delay: var(--arc-delay, 0ms); }
-}
 .propagation-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; text-align: center; }
 .propagation-panels li { display: flex; flex-direction: column; min-width: 0; }
 .propagation-receptor { font-size: .8125rem; color: var(--ink); }
@@ -1300,7 +1306,7 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .figure-plate .decay-plot { background: var(--plate-inset); }
 .figure-plate .residue-strip button { color: var(--ink); background: var(--plate-inset); }
 .figure-plate .residue-strip button[data-marked="true"] { border-color: var(--plate-ligand); box-shadow: inset 0 -3px 0 var(--plate-ligand); }
-.figure-plate .signal-stages > div { border: 1px dashed var(--plate-receptor); }
+.figure-plate .signal-stages > div { border: 1px solid var(--plate-receptor); }
 .figure-plate .signal-stages > div:last-child { border-color: var(--ink); }
 .figure-plate-inset > .compact-pathway + .wide-pathway, .figure-plate-inset > .wide-pathway { min-width: 0; }
 .propagation-panels a span { white-space: nowrap; }
@@ -1313,13 +1319,11 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 .plate-sequence li { display: grid; place-items: center; min-height: 1.6rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--plate-inset); color: var(--ink); font: 500 .8125rem var(--font-geist-mono), ui-monospace, monospace; }
 .plate-sequence li[data-cys] { border: 2px solid var(--plate-ligand); }
 .plate-sequence p { font-size: .75rem; color: var(--ink); }
-.figure-plate .scale-bar { white-space: nowrap; flex-wrap: wrap; }
-.figure-plate .scale-basis { white-space: normal; }
 @media (max-width: 40rem) {
   .figure-plate-frame { padding: .4rem; }
   .figure-plate-inset { padding: .35rem; }
   .figure-plate-header { margin-bottom: .4rem; }
-  .propagation-receptor { font-size: .75rem; line-height: 1.3; }
+  .propagation-receptor { min-height: 2.6em; font-size: .75rem; line-height: 1.3; }
   .propagation-panels a { display: flex; flex-direction: column; font-size: .6875rem; line-height: 1.4; }
 }
 
@@ -1329,3 +1333,8 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   .log-axis [data-ticks]:has(> span:nth-child(5)) { height: 3rem; }
   .log-axis [data-ticks]:has(> span:nth-child(5)) > span:nth-child(even) { padding-top: 1.65rem; }
 }
+
+.figure-plate + .figure-plate { margin-top: 2rem; }
+.figure-plate[id$="-relay"] .figure-plate-inset > svg { max-width: 30rem; margin-inline: auto; }
+#oxytocin-propagation .figure-plate-inset > svg { max-width: 25rem; margin-inline: auto; }
+#oxytocin-propagation .plate-sequence { width: fit-content; margin-inline: auto; }

@@ -32,7 +32,9 @@ for (const [route, selector] of [["/catalog", ".catalog-index table"], [family, 
 test("native alternatives and figure order without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(family);
-  expect(await page.locator("#family-emblem .instrument-header").textContent()).toBe("Family emblem Not to scale");
+  expect(await page.locator("#family-emblem .instrument-header").textContent()).toBe("Family emblem");
+  await expect(page.locator("#family-emblem svg")).toHaveAccessibleName(/emblem$/);
+  await expect(page.locator("figure#family-emblem")).toHaveCount(0);
   expect(await page.locator(".glance-table [data-cell=halflife]").allTextContents()).toContain("~minutes (biphasic clearance)");
   const summaries = await page.locator("summary:has(span.ml-2)").allTextContents();
   expect(summaries.length).toBeGreaterThan(0);
@@ -77,7 +79,7 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
   }
 });
 
-for (const route of [pair, family, "/catalog", article, "/hormones/oxytocin"]) {
+for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/insights/glp-1-signaling", "/methodology"]) {
   test(`axe scans ${route}`, async ({ page }) => {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);

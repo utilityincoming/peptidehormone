@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -233,14 +234,14 @@ function ForkFigure({ n }: { n: string }) {
         <polygon points="456,114 442,110 447,122" fill="var(--accent-amber)" />
 
         {/* left: CCK-1 gut */}
-        <rect x="70" y="116" width="160" height="38" rx="12" fill="var(--accent-teal)" fillOpacity="0.1" stroke="var(--accent-teal)" strokeOpacity="0.4" strokeWidth="1.5" />
+        <ReceptorFrame x={70} y={116} width={160} height={38} />
         <text x="150" y="134" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">CCK-1 · gut &amp; vagus</text>
         <text x="150" y="149" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">gallbladder · pancreas</text>
         <text x="150" y="182" textAnchor="middle" fill="var(--accent-teal)" fontSize="13" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">satiety — &ldquo;enough&rdquo;</text>
         <text x="150" y="200" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.4" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">agonists failed for obesity</text>
 
         {/* right: CCK-2 brain */}
-        <rect x="370" y="116" width="160" height="38" rx="12" fill="var(--accent-amber)" fillOpacity="0.1" stroke="var(--accent-amber)" strokeOpacity="0.4" strokeWidth="1.5" />
+        <ReceptorFrame x={370} y={116} width={160} height={38} />
         <text x="450" y="134" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">CCK-2 · brain</text>
         <text x="450" y="149" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">via the CCK-4 fragment</text>
         <text x="450" y="182" textAnchor="middle" fill="var(--accent-amber)" fontSize="13" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">panic — the alarm</text>

@@ -1,3 +1,4 @@
+import { ReceptorFrame } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -536,7 +537,7 @@ function ReceptorSelectivityFigure({ n: figureNumber }: { n: string }) {
         <line x1="20" y1={membraneY + 8} x2={W - 20} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         {panels.map((p) => (
           <g key={p.label}>
-            <rect x={p.cx - 18} y={membraneY - 30} width="36" height="60" rx="8" fill="var(--accent)" fillOpacity="0.14" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.5" />
+            <ReceptorFrame x={p.cx - 18} y={membraneY - 30} width={36} height={60} />
             <text x={p.cx} y={membraneY + 4} textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.8" fontSize="11" fontWeight="600" fontFamily={SANS}>CTR</text>
             {p.ramp && (
               <>

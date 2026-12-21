@@ -1,3 +1,4 @@
+import { ReceptorFrame, RelayShape } from "@/components/figure/Relay";
 import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
@@ -170,12 +171,12 @@ function TwoRoomsDiagram({ n }: { n: string }) {
         <line x1="155" y1="130" x2="155" y2="146" stroke="var(--accent-blue)" strokeOpacity="0.85" strokeWidth="2" />
         <line x1="141" y1="146" x2="169" y2="146" stroke="var(--accent-blue)" strokeOpacity="0.85" strokeWidth="2.5" />
 
-        <rect x="96" y="150" width="118" height="42" rx="10" fill="var(--surface)" stroke="var(--color-ink)" strokeOpacity="0.2" />
+        <g transform="translate(88 171)"><RelayShape kind="effector" pair="growth" /></g>
         <text x="155" y="169" textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Bax</text>
         <text x="155" y="184" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">translocation blocked</text>
 
-        {/* dashed (blocked) route to mito */}
-        <line x1="155" y1="192" x2="155" y2="212" stroke="var(--color-ink)" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="4 4" />
+        {/* Blocked route to mito */}
+        <line x1="155" y1="192" x2="155" y2="212" stroke="var(--color-ink)" strokeOpacity="0.28" strokeWidth="2" />
 
         <rect x="66" y="216" width="178" height="52" rx="14" fill="var(--surface-deep)" stroke="var(--color-ink)" strokeOpacity="0.22" strokeWidth="1.5" />
         <text x="155" y="238" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">Mitochondrion</text>
@@ -195,9 +196,9 @@ function TwoRoomsDiagram({ n }: { n: string }) {
 
         {/* proposed complex: three subunits */}
         <g>
-          <rect x="398" y="150" width="42" height="40" rx="8" fill="var(--surface)" stroke="var(--accent-blue)" strokeOpacity="0.6" strokeWidth="1.5" />
-          <rect x="444" y="150" width="42" height="40" rx="8" fill="var(--surface)" stroke="var(--accent-blue)" strokeOpacity="0.6" strokeWidth="1.5" />
-          <rect x="490" y="150" width="42" height="40" rx="8" fill="var(--surface)" stroke="var(--accent-blue)" strokeOpacity="0.6" strokeWidth="1.5" />
+          <ReceptorFrame x={398} y={150} width={42} height={40} />
+          <ReceptorFrame x={444} y={150} width={42} height={40} />
+          <ReceptorFrame x={490} y={150} width={42} height={40} />
           <text x="419" y="174" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="8.5" fontFamily="var(--font-mono, monospace)">CNTFR</text>
           <text x="465" y="174" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="8.5" fontFamily="var(--font-mono, monospace)">WSX-1</text>
           <text x="511" y="174" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.75" fontSize="8.5" fontFamily="var(--font-mono, monospace)">gp130</text>
@@ -207,7 +208,7 @@ function TwoRoomsDiagram({ n }: { n: string }) {
         <line x1="465" y1="212" x2="465" y2="228" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" />
         <path d="M 460 220 L 465 228 L 470 220" fill="none" stroke="var(--color-ink)" strokeOpacity="0.45" strokeWidth="2" />
 
-        <rect x="396" y="232" width="138" height="42" rx="10" fill="var(--surface)" stroke="var(--color-ink)" strokeOpacity="0.2" />
+        <g transform="translate(396 252)"><RelayShape kind="effector" pair="growth" /></g>
         <text x="465" y="251" textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">JAK / STAT3</text>
         <text x="465" y="266" textAnchor="middle" fill="var(--color-ink)" fillOpacity="0.5" fontSize="10.5">activated</text>
 
