@@ -112,6 +112,8 @@ test("the monograph's propagation raster reserves its final size", async ({ page
     const before = await size();
     expect(before[1]).toBeGreaterThan(0);
     release();
+    // A responsive picture may switch candidates while the intercepted request resumes.
+    await expect.poll(() => img.evaluate(el => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
     await img.evaluate((el) => (el as HTMLImageElement).decode());
     expect(await size()).toEqual(before);
     expect(await img.evaluate((el) => (el as HTMLImageElement).currentSrc)).toMatch(/retatrutide-propagation-light-(480|960|1920)\.avif$/);

@@ -45,7 +45,7 @@
 .stats > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .stats a { display: flex; flex-direction: column; gap: .15rem; height: 100%; padding: 1rem 1.1rem; transition: background-color .15s; }
 .stats a:hover { background: var(--panel); }
-.stats a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stats a:focus-visible { position: relative; z-index: 1; }
 .stats span { color: var(--text-secondary); font-size: .9rem; }
 .stats data { font: 500 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums; color: var(--ink); }
 .statArrow { position: relative; left: 0; color: var(--accent); opacity: .5; transition: left .15s, opacity .15s; }
