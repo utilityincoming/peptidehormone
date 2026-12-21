@@ -59,12 +59,13 @@ const HERO_CHIPS = ["semaglutide", "tirzepatide", "oxytocin", "bpc-157"].flatMap
 
 // At-a-glance coverage — counts driven from the data so they never drift.
 // The page is a server component, so the large HORMONES array stays server-side.
-const STATS: { n: string; label: string }[] = [
-  { n: `${referenceCounts.molecules}`, label: "molecules" },
-  { n: `${referenceCounts.families}`, label: "signaling families" },
-  { n: `${referenceCounts.essays}`, label: "essays" },
-  { n: `${referenceCounts.comparisons}`, label: "comparison pages" },
-  { n: `${referenceCounts.tools}`, label: "tools" },
+// Each total links to the index it counts.
+const STATS: { n: string; label: string; href: string }[] = [
+  { n: `${referenceCounts.molecules}`, label: "molecules", href: "/catalog" },
+  { n: `${referenceCounts.families}`, label: "signaling families", href: "/families" },
+  { n: `${referenceCounts.essays}`, label: "essays", href: "/insights" },
+  { n: `${referenceCounts.comparisons}`, label: "comparison pages", href: "/compare" },
+  { n: `${referenceCounts.tools}`, label: "tools", href: "/tools" },
 ];
 
 // The hero's lineage: native GLP-1 and the three molecules engineered from it,
@@ -317,13 +318,17 @@ export default function Home() {
 
         {/* ── At a glance ── */}
         <section className="border-y border-ink/15">
-          <Container className="py-6">
-            <h2 className="font-display text-2xl font-semibold">The catalog in numbers</h2>
+          <Container className="py-8 sm:py-10">
+            <h2 className="font-display text-2xl font-semibold sm:text-3xl">The catalog in numbers</h2>
             <ul className={styles.stats}>
               {STATS.map((s) => (
                 <li key={s.label}>
-                  <data value={s.n}>{s.n}</data>
-                  <span>{s.label}</span>
+                  <Link href={s.href} className="group">
+                    <data value={s.n}>{s.n}</data>
+                    <span>
+                      {s.label}{"\u00a0"}<span aria-hidden className={styles.statArrow}>→</span>
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
