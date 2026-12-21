@@ -1,3 +1,4 @@
+import { Inline } from "../Inline";
 import type { ReactNode } from "react";
 import { INK_PAIRS, ink, type InkPair } from "@/lib/figure-palette";
 
@@ -41,6 +42,7 @@ export function FigurePlate({
   caption,
   credit,
   textVersion,
+  requiredTerms,
   legend,
   scale,
   className = "",
@@ -59,6 +61,7 @@ export function FigurePlate({
   caption: ReactNode;
   credit: ReactNode;
   textVersion: ReactNode;
+  requiredTerms?: string[];
   legend?: LegendItem[];
   scale?: ScaleSpec;
   className?: string;
@@ -66,12 +69,12 @@ export function FigurePlate({
 }) {
   const captionId = id ? `${id}-caption` : undefined;
   return (
-    <figure id={id} className={`figure-plate ${className}`} data-ink-pair={pair} aria-describedby={captionId}>
+    <figure data-required-terms={process.env.NODE_ENV === "development" ? JSON.stringify(requiredTerms) : undefined} id={id} className={`figure-plate ${className}`} data-ink-pair={pair} aria-describedby={captionId}>
       <div className="figure-plate-frame">
         <div className="instrument-header figure-plate-header">
-          <span>{label}</span>
+          <Inline><span>{label}</span>
           {model && <span className="figure-plate-model">Model</span>}
-          {reference && <span>{reference}</span>}
+          {reference && <span>{reference}</span>}</Inline>
         </div>
         <div className="figure-plate-inset">{children}</div>
       </div>
@@ -102,7 +105,7 @@ function PlateScale({ label, px = 32, basis }: ScaleSpec) {
         <path d={`M1 7H${w + 1}M1 1.5V8.5M${w + 1} 1.5V8.5`} fill="none" stroke="currentColor" strokeWidth="1.25" />
       </svg>{" "}
       {label}
-      {basis && <span className="scale-basis">{basis}</span>}
+      {" "}{basis && <span className="scale-basis">{basis}</span>}
     </p>
   );
 }

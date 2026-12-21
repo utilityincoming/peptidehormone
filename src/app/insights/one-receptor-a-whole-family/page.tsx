@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -24,6 +25,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -81,7 +83,7 @@ export default function Article() {
                 <Em>major regulatory node</Em> where several ligands read out to one
                 pathway.
               </P>
-              <ConvergenceDiagram />
+              <ConvergenceDiagram n={nextFigure()} />
               <P>
                 Myostatin is joined there by{" "}
                 <Link href="/hormones/activin-a" className={LINK}>activin&nbsp;A</Link> -
@@ -182,7 +184,7 @@ export default function Article() {
 }
 
 /* ── The convergence hub: many ligands → one receptor → type I / Smad2/3 → muscle restraint ── */
-function ConvergenceDiagram() {
+function ConvergenceDiagram({ n }: { n: string }) {
   const W = 720, H = 330;
   const ligands = [
     { title: "Myostatin", sub: "GDF-8 · the muscle brake", color: "var(--accent-purple)" },
@@ -203,7 +205,7 @@ function ConvergenceDiagram() {
   const d1y = 74, d2y = 174;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Several ligands, one shared receptor. Block a single ligand and the rest still
+    <EssayPlate n={n} family={insight.family} caption={<>Several ligands, one shared receptor. Block a single ligand and the rest still
         signal; block the receptor and the whole family is shut out at once.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <EssayDiagram plated smallestLabel={11}

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -40,6 +41,7 @@ function Cite({ source, children }: { source: keyof typeof REF; children: React.
 }
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return <>
     <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
     <SiteHeader />
@@ -96,7 +98,7 @@ export default function Article() {
             <P>In <Cite source="bam15">Alexopoulos and colleagues&rsquo; 2020 Nature Communications study</Cite>, BAM15 reduced adiposity in mice without reducing food intake or lean mass under the tested conditions. Liver fat improved, and hyperinsulinemic-euglycemic clamp experiments supported improved insulin sensitivity in multiple tissues. Those clamp measurements are a substantive physiological result, not a marketing synonym for feeling more energetic.</P>
             <P>The same paper reported no detected increase in body temperature or adverse changes in selected blood markers under its experimental conditions. That is encouraging preclinical tolerability. It is not a demonstrated human therapeutic window, and it does not mean arbitrarily high exposure is harmless. Solubility and formulation constrained the upper-exposure experiments; transient lethargy at the upper end could not be clearly separated from the thick preparation used for administration.</P>
           </Section>
-          <MechanismFigure />
+          <MechanismFigure n={nextFigure()} />
           <MechanismTable />
           <Section title="BAM15 is not DNP. That does not make it proven safe.">
             <P>DNP, or 2,4-dinitrophenol, is the historical warning attached to uncoupling: a drug can increase energy expenditure and still have a dangerously narrow separation between desired and toxic effects. The <Cite source="bam15">BAM15 paper</Cite>{" "}explicitly addresses that drug-development problem and describes BAM15 as structurally unrelated to DNP.</P>
@@ -185,9 +187,9 @@ function MechanismTable() {
 }
 
 /* ── Two engines, two places in the cell ── */
-function MechanismFigure() {
+function MechanismFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Same slogan, different engines — and different addresses in the cell. One rewrites the instructions at the nucleus;
+    <EssayPlate n={n} family={insight.family} caption={<>Same slogan, different engines — and different addresses in the cell. One rewrites the instructions at the nucleus;
         the other loosens the energy accounting at the mitochondrial membrane. &ldquo;Mitochondrial booster&rdquo; hides the gap.</>}>
       <EssayDiagram plated smallestLabel={11}
         viewBox="0 0 600 248"

@@ -39,9 +39,9 @@ export default function CatalogPage() {
                 <p>Explore {referenceCounts.molecules} molecules across {referenceCounts.families} signaling families. Find peptides by receptor, action, and supporting evidence.</p>
               </div>
               <nav aria-label="Related indexes" className="catalog-links">
-                <Link href="/families">{referenceCounts.families} families</Link>
-                <Link href="/insights">{referenceCounts.essays} essays</Link>
-                <Link href="/compare">{referenceCounts.comparisons} comparison pages</Link>
+                <Link href="/families">{referenceCounts.families} families</Link>{" "}
+                <Link href="/insights">{referenceCounts.essays} essays</Link>{" "}
+                <Link href="/compare">{referenceCounts.comparisons} comparison pages</Link>{" "}
                 <Link href="/tools">{referenceCounts.tools} tools</Link>
               </nav>
             </header>

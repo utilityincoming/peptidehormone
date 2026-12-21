@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -83,7 +85,7 @@ export default function Article() {
               <P>Skin closed slowly over a wound in a mouse that old. In 2003, <a className={LINK} href={REF.philp}>D. Philp and colleagues</a> reported that a synthetic copy of seven amino acids from a much longer chain did about as well as the whole chain in those mice. They printed the seven letters in the abstract. LKKTETQ.</P>
               <P>Nine years later, S. Esposito and colleagues put a product labeled <Link className={LINK} href="/hormones/tb-500">TB-500</Link> through a mass spectrometer. The <a className={LINK} href={REF.esposito}>analysts identified the same seven letters</a> with a small addition at the front. Ac-LKKTETQ.</P>
               <Callout label="The first leucine">If you compare the two papers, keep the prefix. “Ac” marks an acetyl group attached to the first amino acid. <a className={LINK} href={REF.fda}>FDA reviewers checked the 2003 mouse experiment</a> for their July 2026 briefing. The mice received the fragment without that group.</Callout>
-              <FragmentFigure />
+              <FragmentFigure n={nextFigure()} />
             </Section>
 
             <Section title="A stretch of the actin-binding site">
@@ -165,9 +167,9 @@ export default function Article() {
 }
 
 /* ── Keep the active site, drop the rest of the chain ── */
-function FragmentFigure() {
+function FragmentFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The highlighted stretch starts at leucine 17. The TB-500 sample carries an acetyl group on that leucine.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>The highlighted stretch starts at leucine 17. The TB-500 sample carries an acetyl group on that leucine.</>}>
       <EssayDiagram plated
         viewBox="0 0 600 232"
         className="w-full"

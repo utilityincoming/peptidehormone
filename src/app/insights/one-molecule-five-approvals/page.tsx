@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -92,6 +93,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -136,7 +138,7 @@ export default function Article() {
                 claim about what a peptide drug does, the first question is which
                 approval the claim belongs to, and what that trial had to count.
               </P>
-              <ClaimTable />
+              <ClaimTable n={nextFigure()} />
               <p className="text-sm leading-6 text-secondary"><StatusNote of={["semaglutide", "tirzepatide", "ss-31", "retatrutide", "survodutide"]} /></p>
             </Section>
 
@@ -382,9 +384,9 @@ export default function Article() {
 /* ── Semaglutide's five approvals: one row per claim ─────────────────────────
    The point of the table is the middle columns: the same molecule, a different
    thing measured each time.                                                    */
-function ClaimTable() {
+function ClaimTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Semaglutide, United States. One molecule; five decisions, each on a different measurement.
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Semaglutide, United States. One molecule; five decisions, each on a different measurement.
         A selection: it has further approvals, including its tablet forms.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full min-w-[34rem] text-left text-[14px] leading-6">

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -46,6 +47,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -112,7 +114,7 @@ export default function Article() {
                 <Link href="/insights/the-half-that-did-nothing" className={LINK}>AOD-9604</Link>,
                 a fragment derived from growth hormone, altered fat metabolism in <a href="https://pubmed.ncbi.nlm.nih.gov/11713213/" className={LINK}>mice in Heffernan’s 2001 experiment</a>. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3130908/" className={LINK}>2011 review by R. F. Witkamp</a> reports insufficient efficacy after 24 weeks in people.
               </P>
-              <OutcomeSpectrum />
+              <OutcomeSpectrum n={nextFigure()} />
             </Section>
 
             <Section title="Each lost effect needs its own test">
@@ -162,7 +164,7 @@ export default function Article() {
 }
 
 /* ── One design, a spectrum of verdicts: did the kept clause deliver in humans? ── */
-function OutcomeSpectrum() {
+function OutcomeSpectrum({ n }: { n: string }) {
   const W = 700;
   const H = 230;
   const X0 = 70;
@@ -182,7 +184,7 @@ function OutcomeSpectrum() {
     tone === "good" ? "var(--accent-amber)" : tone === "bad" ? "var(--color-ink)" : "var(--accent-amber)";
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The same &ldquo;keep one clause&rdquo; cut spans from teriparatide, an approved drug, to
+    <EssayPlate n={n} family={insight.family} caption={<>The same &ldquo;keep one clause&rdquo; cut spans from teriparatide, an approved drug, to
         AOD-9604, whose obesity program stopped after insufficient efficacy.</>}>
       <EssayDiagram plated smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}

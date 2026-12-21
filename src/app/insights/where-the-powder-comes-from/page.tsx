@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -16,6 +17,7 @@ const insight = getInsight("where-the-powder-comes-from")!;
 export const metadata: Metadata = insightMetadata(insight, "Where Do Research Peptides Come From? The China Supply Chain — Reference Guide");
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -44,7 +46,7 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
-            <EssayPlate n="01" family={insight.family} setInText caption={<>Studio illustration of lyophilized material in a sample vial.</>}>
+            <EssayPlate n={nextFigure()} family={insight.family} setInText caption={<>Studio illustration of lyophilized material in a sample vial.</>}>
               <Image
                 src="/editorial/lab-sample-vials.webp"
                 alt="Amber and clear glass sample vials in a stainless-steel rack, with a white powder cake visible in the clear vial."

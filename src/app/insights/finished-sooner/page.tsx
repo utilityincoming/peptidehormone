@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -41,6 +42,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -89,7 +91,7 @@ export default function Article() {
             <Section title="Both placebo groups lost 3.0%">
               <P>David Lau and colleagues <a className={LINK} href={REF.phase2}>randomized 706 adults in 2019</a>. For 26 weeks they compared five cagrilintide doses with placebo and an active comparator, liraglutide. The 2021 Lancet report estimated what would happen if participants stayed on the assigned treatment through week 26. Mean loss reached 10.8% in the highest cagrilintide group. <Grade g="clinical" /></P>
               <P>Four years after that publication, the REDEFINE 1 report put 20.4% beside a familiar placebo figure. Its 68-week comparison followed assignment even if treatment stopped. Novo Nordisk funded both trials.</P>
-              <Figure />
+              <Figure n={nextFigure()} />
               <P>Subtracting 10.8 from 20.4 would credit semaglutide with every difference between the studies, including 42 extra weeks of follow-up. For the effect of adding a drug, start with the randomized arms inside <a className={LINK} href={REF.redefineRegistry}>REDEFINE 1</a>.</P>
             </Section>
 
@@ -146,7 +148,7 @@ export default function Article() {
   );
 }
 
-function Figure() {
+function Figure({ n }: { n: string }) {
   const rows = [
     ["Cagrilintide alone, 0.3–4.5 mg", "Phase 2, 26 weeks", "−6.0% to −10.8%", "GI events 41–63%; nausea 20–47%"],
     ["Liraglutide 3.0 mg", "Same trial", "−9.0%", "Active comparator"],
@@ -155,7 +157,7 @@ function Figure() {
     ["Placebo", "REDEFINE-1", "−3.0%", "GI events 39.9%"],
   ];
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Phase 2 weight figures are the trial-product estimand (Lau et al., Lancet 2021);
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Phase 2 weight figures are the trial-product estimand (Lau et al., Lancet 2021);
         the treatment-policy estimand was similar. REDEFINE-1 weight figures are the
         treatment-policy estimand (Garvey et al., NEJM 2025). The combination row is not a
         forecast for cagrilintide alone. Registries:{" "}

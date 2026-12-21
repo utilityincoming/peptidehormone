@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -109,7 +111,7 @@ export default function Article() {
                 story, and the twist is that the quieter one became by far the more useful
                 drug. The biology is a marvel; the romance is where the evidence thins.
               </P>
-              <TwinDiagram />
+              <TwinDiagram n={nextFigure()} />
             </Section>
 
             <Section title="What vasopressin actually does">
@@ -262,7 +264,7 @@ export default function Article() {
 }
 
 /* ── Two near-identical nonapeptides, two swapped residues, different receptors ── */
-function TwinDiagram() {
+function TwinDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 300;
 
@@ -294,7 +296,7 @@ function TwinDiagram() {
   };
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The only differences are positions 3 and 8. Those two residues send the two peptides to
+    <EssayPlate n={n} family={insight.family} caption={<>The only differences are positions 3 and 8. Those two residues send the two peptides to
         different receptors — and to opposite ends of physiology.</>}>
       <EssayDiagram plated smallestLabel={8.5}
         viewBox={`0 0 ${W} ${H}`}

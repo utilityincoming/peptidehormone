@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -27,6 +28,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -105,7 +107,7 @@ export default function Article() {
                 ). The defense does not know the weight came off on purpose. It just
                 knows the tank looks low, and it pushes to refill it - for years.
               </P>
-              <DefenseDiagram />
+              <DefenseDiagram n={nextFigure()} />
             </Section>
 
             <Section title="What the drug is actually doing">
@@ -128,8 +130,8 @@ export default function Article() {
                 STEP 4 and SURMOUNT-4 compared continued treatment with a switch to
                 placebo. The STEP 1 extension followed people after treatment ended.
               </P>
-              <TrajectoryChart />
-              <TrialTable />
+              <TrajectoryChart n={nextFigure()} />
+              <TrialTable n={nextFigure()} />
               <P>
                 A 2026 meta-analysis also found weight regain after treatment ended (
                 <a href={REF.regainMeta} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -187,7 +189,7 @@ export default function Article() {
 }
 
 /* ── The body's defense of its fat mass: three arms converging on regain ── */
-function DefenseDiagram() {
+function DefenseDiagram({ n }: { n: string }) {
   const arms: { label: string; sub: string; color: string }[] = [
     { label: "Ghrelin ↑", sub: "hunger climbs above baseline", color: "var(--accent-amber)" },
     { label: "Leptin · PYY ↓", sub: "fullness signals fall", color: "var(--accent-blue)" },
@@ -201,7 +203,7 @@ function DefenseDiagram() {
   const targetY = 176, targetH = 52, targetW = 300, targetX = (W - targetW) / 2;
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>A GLP-1 drug works against all three arms at once. Stop it and the three arms,
+    <EssayPlate n={n} family={insight.family} caption={<>A GLP-1 drug works against all three arms at once. Stop it and the three arms,
         which never went away, are simply unopposed again.</>}>
       <EssayDiagram plated smallestLabel={11.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="After weight loss the body defends its fat mass three ways - rising hunger, falling fullness signals, and lower energy expenditure - all pushing weight back up">
         {arms.map((a, i) => {
@@ -235,14 +237,14 @@ function DefenseDiagram() {
 }
 
 /* ── Schematic of the randomized-withdrawal pattern: keep going vs. stop ── */
-function TrajectoryChart() {
+function TrajectoryChart({ n }: { n: string }) {
   const W = 560, H = 340;
   const yFor = (pct: number) => 40 + -pct * 11.5; // 0% → 40, −20% → 270
   const x0 = 70, xR = 250, xE = 510;
   const grid = [0, -5, -10, -15, -20];
 
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Illustrative group trajectories in a randomized withdrawal trial. Individual responses vary.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Illustrative group trajectories in a randomized withdrawal trial. Individual responses vary.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Schematic weight trajectory: everyone loses weight on the drug, then at the stop point those who keep taking it hold or keep losing while those who stop regain most of it within a year">
         {/* gridlines + y labels */}
         {grid.map((g) => (
@@ -291,7 +293,7 @@ function TrajectoryChart() {
 }
 
 /* ── The withdrawal trials, with checkable results ── */
-function TrialTable() {
+function TrialTable({ n }: { n: string }) {
   const rows: { trial: React.ReactNode; drug: string; result: string }[] = [
     {
       trial: (
@@ -323,7 +325,7 @@ function TrialTable() {
   ];
 
   return (
-    <EssayPlate n="03" family={insight.family} setInText caption={<>STEP 4 and SURMOUNT-4 randomized the withdrawal decision. The STEP 1 extension was observational.</>}>
+    <EssayPlate n={n} family={insight.family} setInText caption={<>STEP 4 and SURMOUNT-4 randomized the withdrawal decision. The STEP 1 extension was observational.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">

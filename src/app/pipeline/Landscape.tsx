@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { LandscapeEngagement } from "./LandscapeEngagement";
 import { Citation } from "./Citation";
 import { Dictionary } from "./Dictionary";
@@ -26,7 +27,8 @@ function Figure({ n, kind, title, note }: {
       className={styles.chart}
       caption={<>{note}</>}
       credit={<>Counted from a ClinicalTrials.gov registry sample of trials naming a catalog drug, October 1 – December 14, 2026.</>}
-      textVersion={<p>The chart is a list: each {kind === "phases" ? "phase" : "location"} and its trial count read in order, largest first, with styles turned off.</p>}>
+      requiredTerms={rows.map(([name]) => String(name))}
+      textVersion={<p>{title}: {rows.map(([name, count]) => name + " · " + count).join(", ")}.</p>}>
       <dl className="my-5 space-y-3">
         {rows.map(([name, count]) => (
           <div className={styles.bar} key={name}>
@@ -50,6 +52,7 @@ function Figure({ n, kind, title, note }: {
 }
 
 export function Landscape() {
+  const nextFigure = figureRegistry();
   const leading = data.families["Incretins & metabolic"];
   return (
     <Container className="pb-16">
@@ -70,9 +73,9 @@ export function Landscape() {
           </dl>
         </header>
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          <Figure n="01" kind="phases" title="Trials by registered phase"
+          <Figure n={nextFigure()} kind="phases" title="Trials by registered phase"
             note="Each bar counts distinct trials. A combined Phase 2/3 study occupies its own category. The ladder above tracks molecules." />
-          <Figure n="02" kind="locations" title="Most frequent study locations"
+          <Figure n={nextFigure()} kind="locations" title="Most frequent study locations"
             note={`${data.located} trials listed sites across ${data.places} countries and territories. Each trial counts once per location, even with multiple sites there.`} />
         </div>
         <div className={styles.notes}>

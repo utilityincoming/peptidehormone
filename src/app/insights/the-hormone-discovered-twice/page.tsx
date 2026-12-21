@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -49,6 +50,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -152,7 +154,7 @@ export default function Article() {
                 </Link>
                 : a body that defends the fat it has.
               </P>
-              <LeptinCurve />
+              <LeptinCurve n={nextFigure()} />
             </Section>
 
             <Section title="Where replacing it works">
@@ -257,7 +259,7 @@ export default function Article() {
 }
 
 /* ── Leptin vs fat mass: the signal rises, the response saturates ── */
-function LeptinCurve() {
+function LeptinCurve({ n }: { n: string }) {
   const W = 700;
   const H = 320;
   const X0 = 90;
@@ -280,7 +282,7 @@ function LeptinCurve() {
   const toPts = (pts: [number, number][]) => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>In common obesity the amber line is already high — so adding more leptin pushes
+    <EssayPlate n={n} family={insight.family} caption={<>In common obesity the amber line is already high — so adding more leptin pushes
         on a response that has flattened. The gap between signal and response is leptin
         resistance.</>}>
       <EssayDiagram plated smallestLabel={9.5}

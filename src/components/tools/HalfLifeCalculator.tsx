@@ -1,5 +1,6 @@
 "use client";
 
+import { figureRegistry } from "@/lib/figure-registry";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import { NEUTRAL_PAIR } from "@/lib/figure-palette";
 import { track } from "@vercel/analytics";
@@ -72,6 +73,7 @@ export default function HalfLifeCalculator({
   initialCompound?: string;
   compounds?: CompoundPreset[];
 }) {
+  const nextFigure = figureRegistry();
   const [slug, setSlug] = useState(initialCompound ?? "");
   const selected = compounds.find(c => c.slug === slug);
   const [logTime, setLogTime] = useState(initialLogTime);
@@ -327,13 +329,15 @@ export default function HalfLifeCalculator({
       {/* Chart */}
       {chart && (
         <div id="modeled-curve" tabIndex={-1} className="scroll-mt-24">
-        <FigurePlate n="01" id="half-life-calculator" model label="Elimination" reference={logTime ? "Time · shifted log scale" : "Time · linear scale"} pair={NEUTRAL_PAIR}
+        <FigurePlate n={nextFigure()} id="half-life-calculator" model label="Elimination" reference={logTime ? "Time · shifted log scale" : "Time · linear scale"} pair={NEUTRAL_PAIR}
           caption={<>
             Eight equal doses enter at the selected interval. After the eighth, the plot follows washout for five half-lives of the slower curve.
             Each dose enters one compartment immediately and decays with a constant half-life. The vertical axis uses relative units. Clinical response and individual dosing requirements are outside this model. <a href="/tools/half-life#model-assumptions">Model equations and assumptions</a>
           </>}
           credit={<>Computed in your browser from the half-life, dose and interval you entered. A one-compartment model, not measured data.</>}
+          requiredTerms={["Time", "relative units"]}
           textVersion={<ul>
+            <li>Modeled concentration over time. Time ({UNIT_LABEL[unit]}, {logTime ? "shifted log" : "linear"} scale) and amount in relative units.</li>
             <li>Half-life: {halfLife} {UNIT_LABEL[unit]}{compare.trim() ? `; second half-life ${compare} ${UNIT_LABEL[unit]}` : ""}.</li>
             <li>Dose {dose} every {interval} {UNIT_LABEL[unit]}.</li>
             {ready && <li>Steady-state range {fmt(troughSS, 0)}–{fmt(peakSS, 0)}, reached in about {dur(timeToSteady, unit)}; accumulation {fmt(accumulation, 2)}×.</li>}

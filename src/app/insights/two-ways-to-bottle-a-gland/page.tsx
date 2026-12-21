@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -27,6 +28,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -82,7 +84,7 @@ export default function Article() {
                 single sequence. The gap between them is the real subject here &mdash; not
                 which molecule is stronger, but what it means to know what a drug <Em>is</Em>.
               </P>
-              <TwoRoutesDiagram />
+              <TwoRoutesDiagram n={nextFigure()} />
             </Section>
 
             <Section title="Thymalin: the extract that stayed a black box">
@@ -166,7 +168,7 @@ export default function Article() {
                   modified intention-to-treat analysis, the trial found no statistically
                   significant difference on that outcome.
                 </P>
-                <ThymosinSepsisFigure n="02" />
+                <ThymosinSepsisFigure n={nextFigure()} />
               </Section>
             </div>
 
@@ -221,9 +223,9 @@ export default function Article() {
 }
 
 /* ── Two routes: one thymic extract, stopped at a mixture (thymalin) vs run down to one 28-aa sequence (thymosin α1) ── */
-function TwoRoutesDiagram() {
+function TwoRoutesDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two research approaches to the thymus: a peptide mixture and a single defined peptide.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Two research approaches to the thymus: a peptide mixture and a single defined peptide.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox="0 0 560 320"
         className="mx-auto w-full max-w-lg"

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -69,6 +70,7 @@ const CEILING: { drug: string; trial: string; top: string; clock: string }[] = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -132,7 +134,7 @@ export default function Article() {
                 counts everyone randomized. Here is that ladder, each rung a published
                 primary result:
               </P>
-              <CeilingTable />
+              <CeilingTable n={nextFigure()} />
               <P>
                 The published TRIUMPH-1 numbers behind retatrutide&rsquo;s rung: 2,339
                 adults with obesity and no diabetes, 80 weeks, treatment-regimen
@@ -381,9 +383,9 @@ export default function Article() {
 }
 
 /* ── The published-ceiling ladder — primary analyses, not on-treatment figures ── */
-function CeilingTable() {
+function CeilingTable({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Published primary analyses that count everyone randomized — different trials,
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Published primary analyses that count everyone randomized — different trials,
         populations, and durations, so the ladder is context, not a ranking.
         CagriSema&rsquo;s REDEFINE-1 primary is the treatment-policy estimand (−20.4%);
         its on-treatment figure was 22.7%.</>}>

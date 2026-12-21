@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -22,6 +23,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -82,7 +84,7 @@ export default function Article() {
               <P>
                 An amylin receptor pairs a <Link href="/hormones/calcitonin" className={LINK}>calcitonin</Link> receptor with a receptor activity-modifying protein, or RAMP. Three RAMPs give three receptor combinations.
               </P>
-              <AmylinReceptor />
+              <AmylinReceptor n={nextFigure()} />
               <P>
                 That accessory is a <Term slug="ramp"><Em>RAMP</Em></Term> — a receptor activity-modifying protein.
                 On its own, the calcitonin receptor responds to calcitonin. Clamp a RAMP
@@ -219,7 +221,7 @@ export default function Article() {
 }
 
 /* ── Same core receptor, different accessory → different hormone ── */
-function AmylinReceptor() {
+function AmylinReceptor({ n }: { n: string }) {
   const W = 600, membraneY = 150;
   // Two panels: calcitonin receptor (CTR alone) vs amylin receptor (CTR + RAMP).
   const panels = [
@@ -240,7 +242,7 @@ function AmylinReceptor() {
   ];
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>One core receptor. Add a RAMP accessory and it stops listening for calcitonin and starts listening for amylin.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>One core receptor. Add a RAMP accessory and it stops listening for calcitonin and starts listening for amylin.</>}>
       <EssayDiagram plated viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone responds to calcitonin; adding a RAMP accessory protein re-tunes the same receptor to respond to amylin">
         {/* membrane */}
         <line x1="24" y1={membraneY} x2={W - 24} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />

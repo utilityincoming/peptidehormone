@@ -1,3 +1,4 @@
+import { Inline } from "@/components/Inline";
 import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -229,7 +230,7 @@ export default async function ComparePairPage({
                   >
                     <span className="font-display text-base font-semibold leading-snug transition-colors group-hover:text-accent">
                       {d.title}
-                    </span>
+                    </span>{" "}
                     <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wide text-ink/40">
                       {d.readingMinutes} min read
                     </p>
@@ -256,9 +257,9 @@ export default async function ComparePairPage({
                     <li key={text} className="text-ink/75">
                       {text}
                       <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                        {sources.map(source => (
+                        <Inline>{sources.map(source => (
                           <a className="text-accent underline" key={source.url} href={source.url}>{source.label}</a>
-                        ))}
+                        ))}</Inline>
                       </div>
                     </li>
                   ))}

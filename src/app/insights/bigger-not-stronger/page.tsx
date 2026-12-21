@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -50,6 +51,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -124,7 +126,7 @@ export default function Article() {
                 functional benefit or a cure for FSHD; the MRI change was a surrogate,
                 not a disease-modifying outcome.
               </P>
-              <SizeVsFunction />
+              <SizeVsFunction n={nextFigure()} />
               <P>
                 MRI answered the question about muscle volume in the ACE-083 trial. A person with FSHD also needs to know whether a larger muscle makes a daily task easier.
               </P>
@@ -170,7 +172,7 @@ export default function Article() {
                 that the muscle programs had treated as side effects, and it produced two
                 approved drugs.
               </P>
-              <PlatformFates />
+              <PlatformFates n={nextFigure()} />
               <P>
                 Trapping this family of signals nudges red-blood-cell production, so a
                 close relative of ACE-031 became{" "}
@@ -240,7 +242,7 @@ export default function Article() {
                 lands on a system able to use it. Same pathway that failed as ACE-083;
                 this time pointed at a muscle that could answer.
               </P>
-              <FunctionScorecard />
+              <FunctionScorecard n={nextFigure()} />
               <P>
                 The regulatory path has been its own small drama, and worth stating
                 plainly rather than dressing up: the FDA issued a complete response letter
@@ -315,7 +317,7 @@ export default function Article() {
 }
 
 /* ── ACE-083 in FSHD: muscle volume moved, function didn't ── */
-function SizeVsFunction() {
+function SizeVsFunction({ n }: { n: string }) {
   const W = 520, H = 300;
   const baseY = 232, top = 44, zeroX = 144, maxW = 310;
   // Two measures, drawn from the same zero baseline.
@@ -326,7 +328,7 @@ function SizeVsFunction() {
   const rowY = (i: number) => top + 30 + i * 96;
   const barH = 46;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The drug hit its primary endpoint — a large, significant gain in muscle volume —
+    <EssayPlate n={n} family={insight.family} caption={<>The drug hit its primary endpoint — a large, significant gain in muscle volume —
         and missed the functional secondary endpoints. Same molecule, two answers.</>}>
       <EssayDiagram plated smallestLabel={10.5} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="ACE-083 in facioscapulohumeral dystrophy produced a large, significant increase in muscle volume on MRI but no significant improvement in functional tests.">
         <text x={zeroX} y={top} fill="var(--color-ink)" fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -369,7 +371,7 @@ function SizeVsFunction() {
 }
 
 /* ── One trap platform, four fates: the muscle ones failed, the others were approved ── */
-function PlatformFates() {
+function PlatformFates({ n }: { n: string }) {
   const rows: { code: string; where: string; fate: string; won: boolean }[] = [
     { code: "Sotatercept", where: "Pulmonary arterial hypertension", fate: "Approved 2024", won: true },
     { code: "Luspatercept", where: "Anemia indications", fate: "β-thalassemia 2019 · MDS 2020", won: true },
@@ -382,7 +384,7 @@ function PlatformFates() {
   const cy = H / 2;
   const yAt = (i: number) => padY + i * (rowH + gap);
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>One platform, four molecules. The two aimed at muscle were pulled; the two aimed
+    <EssayPlate n={n} family={insight.family} caption={<>One platform, four molecules. The two aimed at muscle were pulled; the two aimed
         at what looked like side effects — blood and the lung — reached the market.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-lg" role="img" aria-label="Acceleron's ligand-trap platform yielded four molecules: sotatercept and luspatercept were approved for non-muscle diseases, while the muscle programs ACE-031 and ACE-083 were halted.">
         {/* hub */}
@@ -419,14 +421,14 @@ function PlatformFates() {
 }
 
 /* ── Size vs. function, scored across the pivotal readouts ── */
-function FunctionScorecard() {
+function FunctionScorecard({ n }: { n: string }) {
   const rows: { drug: string; setting: string; size: string; fn: string; won: boolean }[] = [
     { drug: "ACE-083", setting: "FSHD (phase 2)", size: "+12% muscle volume", fn: "No significant gain", won: false },
     { drug: "ACE-031", setting: "Duchenne (phase 2)", size: "↑ lean mass trend", fn: "Halted for safety", won: false },
     { drug: "Apitegromab", setting: "SMA (phase 3, on SMN therapy)", size: "Muscle preserved", fn: "Motor score improved", won: true },
   ];
   return (
-    <EssayPlate n="03" family={insight.family} setInText caption={<>The first two moved size and not function. Apitegromab moved function — added on
+    <EssayPlate n={n} family={insight.family} setInText caption={<>The first two moved size and not function. Apitegromab moved function — added on
         top of therapy that had already repaired the nerve-to-muscle connection.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">

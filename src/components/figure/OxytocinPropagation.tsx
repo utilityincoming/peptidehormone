@@ -97,8 +97,8 @@ function OxytocinRaster({ alt }: { alt: string }) {
   );
 }
 
-export function OxytocinPropagation({ n = "02", id = "oxytocin-propagation", raster = false }: {
-  n?: string; id?: string;
+export function OxytocinPropagation({ n, id = "oxytocin-propagation", raster = false }: {
+  n: string; id?: string;
   /** Serve the prebuilt raster instead of inline SVG, to keep monograph HTML small. */
   raster?: boolean;
 }) {
@@ -135,6 +135,7 @@ export function OxytocinPropagation({ n = "02", id = "oxytocin-propagation", ras
           <a href="https://www.nature.com/articles/s41467-022-31325-0">Waltenspühl et al., Nat Commun 2022</a>
         </>
       }
+      requiredTerms={[data.sequence, data.pdb, "Gq"]}
       textVersion={
         <>
           <p>

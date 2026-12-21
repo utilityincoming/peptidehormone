@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -167,7 +169,7 @@ export default function Article() {
                 It makes them <Em>unaudited</Em>, which is a different and more honest word
                 than either &ldquo;proven&rdquo; or &ldquo;debunked.&rdquo;
               </P>
-              <AuditDiagram />
+              <AuditDiagram n={nextFigure()} />
             </Section>
 
             <Section title="How to hold it">
@@ -222,7 +224,7 @@ export default function Article() {
 }
 
 /* ── Claim size vs independent audit — where epitalon sits ── */
-function AuditDiagram() {
+function AuditDiagram({ n }: { n: string }) {
   const W = 700;
   const H = 300;
   const X0 = 96;
@@ -242,7 +244,7 @@ function AuditDiagram() {
   ];
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Epitalon&rsquo;s problem isn&rsquo;t the size of its claim — it&rsquo;s that the
+    <EssayPlate n={n} family={insight.family} caption={<>Epitalon&rsquo;s problem isn&rsquo;t the size of its claim — it&rsquo;s that the
         claim lives in the corner where little of it has been checked by anyone outside the
         group that made it.</>}>
       <EssayDiagram plated smallestLabel={9.5}

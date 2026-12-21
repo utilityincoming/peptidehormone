@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { findDescription } from "./describe";
+import { figureTranscript, findDescription } from "./describe";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { FigurePlate } from "./FigurePlate";
 
@@ -20,11 +20,11 @@ export function EssayPlate({ n, id, family, caption, children, textVersion, setI
   children: ReactNode;
   /** Defaults to the diagram's aria-label. */
   textVersion?: ReactNode;
-  /** A table or text layout is its own text version: say so instead of describing it. */
+  /** Generate a transcript from the table or text layout. */
   setInText?: boolean;
 }) {
   const description = textVersion ?? (setInText
-    ? "This figure is set as text, not drawn: its contents above read in order with styles turned off, and a screen reader reads them as they stand."
+    ? figureTranscript(children).trim()
     : findDescription(children));
   if (!description) throw new Error(`Essay figure ${n} has no text version: give its diagram an aria-label or pass textVersion.`);
   return (
@@ -39,7 +39,7 @@ export function EssayPlate({ n, id, family, caption, children, textVersion, setI
       credit={setInText
         ? <>Compiled for this essay from the studies it links in the text.</>
         : <>Drawn for this essay from the studies it links in the text. A schematic, not deposited data.</>}
-      textVersion={typeof description === "string" ? <p>{description}</p> : description}
+      textVersion={typeof description === "string" ? <p className="whitespace-pre-line">{description}</p> : description}
     >
       {children}
     </FigurePlate>

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -59,6 +60,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -113,7 +115,7 @@ export default function Article() {
                 reason the result is read as a verdict on amylin rather than on a blend.
                 The trials come after, with their caveats intact.
               </P>
-              <Phase2Figure />
+              <Phase2Figure n={nextFigure()} />
               <P>
                 Every claim is tagged by where it comes from: a public registry or
                 regulatory record, human trial data, or animal and cell work. The tags grade{" "}
@@ -133,7 +135,7 @@ export default function Article() {
                 listens to amylin; undressed, it listens to calcitonin, the thyroid hormone
                 that tells osteoclasts to stop resorbing bone. <Grade g="reference" />
               </P>
-              <ReceptorSelectivityFigure />
+              <ReceptorSelectivityFigure n={nextFigure()} />
               <P>
                 That is the design problem in one sentence. A peptide shaped like amylin
                 will fit the dressed receptor, but the undressed one is built from the same
@@ -180,7 +182,7 @@ export default function Article() {
                 ). Four things in that name are not in native amylin, and together they are
                 the drug. <Grade g="reference" />
               </P>
-              <ChainEditsFigure />
+              <ChainEditsFigure n={nextFigure()} />
               <Bullets
                 items={[
                   [
@@ -234,7 +236,7 @@ export default function Article() {
                 </a>
                 ). <Grade g="clinical" />
               </P>
-              <HalfLifeLadder />
+              <HalfLifeLadder n={nextFigure()} />
               <P>
                 Assume a two-week half-life, fixed weekly dosing and first-order elimination. Five half-lives give ten weeks, or about 97% of the eventual steady-state level at the same point in the dosing cycle. That calculation describes a model. During dose escalation the input changes at each step. <Grade g="reference" />
               </P>
@@ -321,7 +323,7 @@ export default function Article() {
                 </a>
                 ). <Grade g="clinical" />
               </P>
-              <EloraTzpFigure />
+              <EloraTzpFigure n={nextFigure()} />
               <Bullets
                 items={[
                   [
@@ -481,7 +483,7 @@ const SANS = "var(--font-space-grotesk), sans-serif";
    The efficacy-estimand means from the Lancet paper, placebo first. The
    figure's point is the dose–response and the size of the top bar relative
    to a GLP-1 receptor that is not in the molecule.                          */
-function Phase2Figure() {
+function Phase2Figure({ n: figureNumber }: { n: string }) {
   const arms: [string, number][] = [
     ["Placebo", 0.4],
     ["1 mg", 9],
@@ -493,7 +495,7 @@ function Phase2Figure() {
   ];
   const W = 600, H = 250, left = 92, top = 24, rowH = 28, maxPct = 22, barW = W - left - 70;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Eloralintide phase 2, efficacy estimand. The two 20% bars are the number the field noticed.</>}>
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>Eloralintide phase 2, efficacy estimand. The two 20% bars are the number the field noticed.</>}>
       <EssayDiagram plated viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent body-weight change at 48 weeks in the eloralintide phase 2 trial: placebo −0.4%, 1 mg −9%, 3 mg −12%, 3 to 9 mg escalation −16%, 6 mg −18%, 6 to 9 mg escalation −20%, 9 mg −20%">
         {arms.map(([label, pct], i) => {
           const y = top + i * rowH;
@@ -519,7 +521,7 @@ function Phase2Figure() {
    One core receptor (CTR) shown bare and clamped to RAMP1/2/3. The bars
    under each give the drug's relative potency from the discovery paper:
    AMY1 is the target, CTR and AMY3 are ~12× and ~11× weaker.               */
-function ReceptorSelectivityFigure() {
+function ReceptorSelectivityFigure({ n: figureNumber }: { n: string }) {
   const W = 600, membraneY = 118;
   const panels = [
     { cx: 90, label: "CTR alone", sub: "calcitonin receptor", ramp: null as string | null, rel: 1 / 12, hue: "var(--accent-blue)" },
@@ -528,7 +530,7 @@ function ReceptorSelectivityFigure() {
     { cx: 516, label: "AMY3", sub: "CTR + RAMP3", ramp: "RAMP3", rel: 1 / 11, hue: "var(--accent-teal)" },
   ];
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>One receptor protein, three accessory hats. Eloralintide was tuned to the first hat.</>}>
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>One receptor protein, three accessory hats. Eloralintide was tuned to the first hat.</>}>
       <EssayDiagram plated smallestLabel={9} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="The calcitonin receptor alone, and clamped to RAMP1, RAMP2 or RAMP3 to form the amylin-1, amylin-2 and amylin-3 receptors. Eloralintide is about twelve times more potent at the amylin-1 receptor than at the bare calcitonin receptor and about eleven times more potent than at the amylin-3 receptor; the amylin-2 figure was not reported.">
         <line x1="20" y1={membraneY} x2={W - 20} y2={membraneY} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
         <line x1="20" y1={membraneY + 8} x2={W - 20} y2={membraneY + 8} stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="1.5" />
@@ -566,12 +568,12 @@ function ReceptorSelectivityFigure() {
    Schematic, not a sequence map: beads for residues, the N-terminal loop
    drawn closed, and the three chemical interventions called out where the
    registry record and the discovery paper place them.                       */
-function ChainEditsFigure() {
+function ChainEditsFigure({ n: figureNumber }: { n: string }) {
   const W = 600, y = 120, x0 = 40, step = 14, n = 37;
   const beads = Array.from({ length: n }, (_, i) => ({ i: i + 1, x: x0 + i * step }));
   const bx = (i: number) => x0 + (i - 1) * step;
   return (
-    <EssayPlate n="03" family={insight.family} caption={<>Amylin&rsquo;s chain with the drug&rsquo;s four edits. Methyl positions are schematic; the ring, the tail and the terminus are as the registry record reads.</>}>
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>Amylin&rsquo;s chain with the drug&rsquo;s four edits. Methyl positions are schematic; the ring, the tail and the terminus are as the registry record reads.</>}>
       <EssayDiagram plated smallestLabel={9} viewBox={`0 0 ${W} 250`} className="w-full" role="img" aria-label="Schematic of eloralintide's 37-residue chain: a closed loop between residues 2 and 7 held by a methylene-thioacetal bridge instead of a disulfide, backbone-methylated residues in the middle of the chain, a C20 fatty-diacid tail on a lysine at position 26 via two gamma-glutamate spacers, and an amidated tyrosine at the C-terminus">
         {/* backbone */}
         <line x1={bx(1)} y1={y} x2={bx(n)} y2={y} stroke="var(--color-ink)" strokeOpacity="0.2" strokeWidth="2" />
@@ -614,7 +616,7 @@ function ChainEditsFigure() {
 
 /* ── Half-life ladder: the amylin axis from minutes to a fortnight ────────
    Log scale, so native amylin and eloralintide fit on one rail.             */
-function HalfLifeLadder() {
+function HalfLifeLadder({ n: figureNumber }: { n: string }) {
   const rungs: [string, number, string][] = [
     ["Native amylin", 13, "~13 min"],
     ["Pramlintide", 48, "~48 min"],
@@ -625,7 +627,7 @@ function HalfLifeLadder() {
   const lo = Math.log10(5), hi = Math.log10(60 * 24 * 20);
   const X = (min: number) => left + ((Math.log10(min) - lo) / (hi - lo)) * (W - left - right);
   return (
-    <EssayPlate n="04" family={insight.family} caption={<>The amylin axis on a log scale. Three prolines bought nothing in time; one fatty acid bought a week; the full rebuild bought two.</>}>
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>The amylin axis on a log scale. Three prolines bought nothing in time; one fatty acid bought a week; the full rebuild bought two.</>}>
       <EssayDiagram plated viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Circulating half-life of the amylin axis on a logarithmic scale: native amylin about 13 minutes, pramlintide about 48 minutes, cagrilintide about 7 days, eloralintide about 14 days">
         <line x1={left} y1={railY} x2={W - right} y2={railY} stroke="var(--color-ink)" strokeOpacity="0.15" strokeWidth="2" />
         {[["10 min", 10], ["1 h", 60], ["1 day", 1440], ["1 week", 10080]].map(([l, m]) => (
@@ -655,7 +657,7 @@ function HalfLifeLadder() {
    Four bars from the press release: tirzepatide alone, eloralintide alone
    at the dose used in the top combination, and the combination. Placebo
    for scale.                                                                */
-function EloraTzpFigure() {
+function EloraTzpFigure({ n: figureNumber }: { n: string }) {
   const arms: [string, number, string][] = [
     ["Placebo", 3.0, "var(--color-ink)"],
     ["Eloralintide 9 mg", 11.1, "var(--accent)"],
@@ -665,7 +667,7 @@ function EloraTzpFigure() {
   ];
   const W = 600, H = 210, left = 150, top = 22, rowH = 30, maxPct = 26, barW = W - left - 80;
   return (
-    <EssayPlate n="05" family={insight.family} caption={<>Lilly reported these week 48 estimates for a trial of 367 participants with obesity and type 2 diabetes. The combination arms used separate injections.</>}>
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>Lilly reported these week 48 estimates for a trial of 367 participants with obesity and type 2 diabetes. The combination arms used separate injections.</>}>
       <EssayDiagram plated viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Mean percent weight change at 48 weeks in the EloraTZP phase 2b trial in obesity with type 2 diabetes: placebo −3.0%, eloralintide 9 mg −11.1%, tirzepatide 15 mg −14.8%, eloralintide 6 mg plus tirzepatide 10 mg −19.9%, eloralintide 9 mg plus tirzepatide 15 mg −23.3%">
         {arms.map(([label, pct, hue], i) => {
           const y = top + i * rowH, w = (pct / maxPct) * barW, placebo = i === 0;

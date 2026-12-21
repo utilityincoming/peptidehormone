@@ -102,9 +102,12 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
 
       {/* Add / picker */}
       <div className="flex flex-wrap items-center gap-3">
+        <span id="selection-count" role="status" className="text-xs text-muted">
+          {selected.length} of {MAX} selected
+        </span>{" "}
         <label className="grid w-full min-w-0 gap-1 text-sm text-secondary sm:flex sm:w-auto sm:items-center sm:gap-2">
-          Add molecule
-          <select data-compare-picker
+          Add molecule{" "}
+          <select data-compare-picker aria-describedby="selection-count"
             value=""
             onChange={(e) => add(e.target.value)}
             disabled={slugs.length >= MAX}
@@ -121,9 +124,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
             ))}
           </select>
         </label>
-        <span className="text-xs text-muted">
-          {selected.length} of {MAX} selected
-        </span>
+
       </div>
 
       </div>
@@ -137,7 +138,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides }: { initialSl
             : "Pick a lineage above, or add two molecules to compare."}
         </div>
       ) : (
-        <CompareTable hormones={selected} onRemove={remove} />
+        <CompareTable article={pairGuide ? `/compare/${[...pairGuide].sort().join("-vs-")}` : null} hormones={selected} onRemove={remove} />
       )}
 
       <ShareableToolControls

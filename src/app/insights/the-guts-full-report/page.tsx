@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -59,6 +60,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -155,7 +157,7 @@ export default function Article() {
                 rather than its satiety signal, and it is the reason an empty gut is
                 not a quiet one.
               </P>
-              <ReportTimeline />
+              <ReportTimeline n={nextFigure()} />
             </Section>
 
             <Section title="The same cell, two messages">
@@ -376,7 +378,7 @@ export default function Article() {
 }
 
 /* ── The enteroendocrine report, sequenced against one meal ── */
-function ReportTimeline() {
+function ReportTimeline({ n }: { n: string }) {
   const W = 660;
   const H = 320;
   const plotL = 150;
@@ -411,7 +413,7 @@ function ReportTimeline() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The gut&rsquo;s peptides are sequenced against the meal: CCK and secretin at the
+    <EssayPlate n={n} family={insight.family} caption={<>The gut&rsquo;s peptides are sequenced against the meal: CCK and secretin at the
         start, GLP-1 and PYY together from the distal L-cells, motilin between meals. The
         drugs of the incretin era amplify one line of this report.</>}>
       <EssayDiagram plated smallestLabel={11}

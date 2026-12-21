@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -150,7 +152,7 @@ export default function Article() {
                 Read correctly, almost nothing happened yet — and the difference is the whole
                 point.
               </P>
-              <RegulatoryTimeline />
+              <RegulatoryTimeline n={nextFigure()} />
             </Section>
 
             <Section title="What a vote is, and isn't">
@@ -248,7 +250,7 @@ export default function Article() {
 }
 
 /* ── Two regulatory tracks diverging through 2024–2027 ── */
-function RegulatoryTimeline() {
+function RegulatoryTimeline({ n }: { n: string }) {
   const W = 700;
   const H = 300;
   const X0 = 60;
@@ -291,7 +293,7 @@ function RegulatoryTimeline() {
   };
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>One lane closing, one cracking open, in the same year. The hollow dot is the step that
+    <EssayPlate n={n} family={insight.family} caption={<>One lane closing, one cracking open, in the same year. The hollow dot is the step that
         has not happened yet — a recommendation still waiting on a rule.</>}>
       <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}

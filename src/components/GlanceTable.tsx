@@ -1,5 +1,6 @@
 "use client";
 
+import { Inline } from "./Inline";
 import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -38,7 +39,7 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
         <thead>
           <tr className="bg-panel text-xs uppercase tracking-wide text-muted">
             <Th disabled={rows.length < 2} onClick={() => setSort("name")} active={sort === "name"}>Molecule</Th>
-            <th data-cell="receptor" className="p-4 font-medium">Receptor</th>
+            <th scope="col" data-cell="receptor" className="p-4 font-medium">Receptor</th>
             <Th disabled={rows.length < 2} onClick={() => setSort("evidence")} active={sort === "evidence"}>Evidence</Th>
             <Th align="right" disabled={rows.length < 2} onClick={() => setSort("mw")} active={sort === "mw"}>MW</Th>
             <Th disabled={rows.length < 2} onClick={() => setSort("halflife")} active={sort === "halflife"}>Half-life</Th>
@@ -51,7 +52,7 @@ export function GlanceTable({ rows }: { rows: GlanceRow[] }) {
               <td data-cell="name" className="p-4 align-top">
                 <Link href={`/hormones/${row.slug}`} className="tap font-medium text-ink hover:text-accent">
                   {row.name}
-                </Link>
+                </Link>{" "}
                 {row.abbr && <span className="ml-2 font-mono text-xs text-ink/40">{row.abbr}</span>}
               </td>
               <td data-cell="receptor" data-label="Receptor" className="max-w-xs p-4 align-top leading-6 text-ink/65">{row.receptor}</td>
@@ -86,16 +87,16 @@ function HalfLife({ value }: { value?: string }) {
   const main = (split?.[1] ?? value).trim();
   const note = split?.[2]?.trim();
   return (
-    <>
+    <Inline>
       <span className="numeral">{main}</span>
       {note && <span className="halflife-note">{note}</span>}
-    </>
+    </Inline>
   );
 }
 
 function Th({ children, onClick, active, disabled, align }: { disabled?: boolean; children: string; onClick: () => void; active: boolean; align?: "right" }) {
   return (
-    <th aria-sort={active ? "ascending" : undefined} className={`p-4 font-medium ${align === "right" ? "text-right" : ""}`}>
+    <th scope="col" aria-sort={active ? "ascending" : undefined} className={`p-4 font-medium ${align === "right" ? "text-right" : ""}`}>
       <button
         type="button"
         disabled={disabled}

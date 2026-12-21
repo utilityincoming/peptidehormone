@@ -63,8 +63,8 @@ function PropagationRaster({ alt }: { alt: string }) {
   );
 }
 
-export function RetatrutidePropagation({ n = "01", id = "retatrutide-propagation", raster = false }: {
-  n?: string; id?: string;
+export function RetatrutidePropagation({ n, id = "retatrutide-propagation", raster = false }: {
+  n: string; id?: string;
   /** Serve the prebuilt raster instead of inline SVG, to keep monograph HTML small. */
   raster?: boolean;
 }) {
@@ -103,6 +103,7 @@ export function RetatrutidePropagation({ n = "01", id = "retatrutide-propagation
           <a href="https://pubmed.ncbi.nlm.nih.gov/35985340/">Cell Metab 2022, PMID 35985340</a>
         </>
       }
+      requiredTerms={structures.flatMap(s => [s.receptor, s.id])}
       textVersion={
         <>
           <p>

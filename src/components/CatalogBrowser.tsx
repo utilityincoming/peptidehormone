@@ -131,9 +131,9 @@ export default function CatalogBrowser() {
                   key === "evidence" || key === "receptor" ? (
                     <th key={key} scope="col">{key === "evidence" ? "Evidence" : "Receptor"}</th>
                   ) : (
-                    <th key={key} scope="col">
+                    <th key={key} scope="col" aria-sort={sort === key ? "ascending" : undefined}>
                       <button type="button" aria-pressed={sort === key} onClick={() => setSort(key)} disabled={results.length < 2}>
-                        {SORT_LABEL[key]}
+                        <span className="sr-only">{key === "name" ? "Molecule " : key === "mw" ? "Molecular weight " : key === "halflife" ? "Half-life " : ""}</span>{SORT_LABEL[key]}
                       </button>
                     </th>
                   ),

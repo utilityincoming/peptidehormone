@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -18,6 +19,7 @@ export const metadata: Metadata = insightMetadata(insight, "Calorie Restriction,
 const PAPER = "https://doi.org/10.1038/s41586-026-10940-7";
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -136,7 +138,7 @@ export default function Article() {
                 down. If the slowdown were the cause of the benefit, the arm without
                 the slowdown should have had no benefit. It had at least as much.
               </P>
-              <LifespanVsMetabolism />
+              <LifespanVsMetabolism n={nextFigure()} />
               <P>
                 That is a ninety-year-old assumption taking a direct hit. The
                 rate-of-living story has been wobbling for two decades anyway – naked
@@ -218,7 +220,7 @@ export default function Article() {
                 strong paper, but the things it did not do are exactly the things a
                 lifespan claim needs.
               </P>
-              <Ledger />
+              <Ledger n={nextFigure()} />
               <P>
                 The single-sex point is not a formality. Sex differences in mouse
                 lifespan interventions are the rule, not the exception: rapamycin
@@ -358,13 +360,13 @@ function Panel({ x, title, data, note }: { x: number; title: string; data: Recor
   );
 }
 
-function LifespanVsMetabolism() {
+function LifespanVsMetabolism({ n }: { n: string }) {
   // Schematic: directions and rough magnitudes as reported, not digitised data.
   const W = 560, H = 250;
   const lifespan = { ctrl: 0.55, cr: 0.67, sema: 0.68 };
   const metab = { ctrl: 0.7, cr: 0.5, sema: 0.69 };
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Schematic of the paper&rsquo;s reported directions, not digitised data. Same
+    <EssayPlate n={n} family={insight.family} caption={<>Schematic of the paper&rsquo;s reported directions, not digitised data. Same
         dividend on the left; only one arm turned the engine down on the right.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label="Two bar panels: calorie restriction and late-life semaglutide both extend median lifespan by a similar margin, but only calorie restriction lowers metabolic rate; semaglutide holds it near control">
         <Panel x={30} title="Median lifespan" data={lifespan} note="both arms ≈ +12% over control" />
@@ -381,7 +383,7 @@ function LifespanVsMetabolism() {
 }
 
 /* ── What a lifespan claim needs vs what this paper has ── */
-function Ledger() {
+function Ledger({ n }: { n: string }) {
   const rows: { need: string; has: string; ok: "yes" | "partial" | "no" }[] = [
     { need: "Late-life start", has: "20 months, matching the rapamycin precedent", ok: "yes" },
     { need: "Survival to natural death", has: "Lifelong cohort, median +~100 days", ok: "yes" },
@@ -394,7 +396,7 @@ function Ledger() {
   const mark = { yes: "✓", partial: "~", no: "✗" } as const;
   const tone = { yes: "text-accent", partial: "text-ink/60", no: "text-ink/40" } as const;
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>The left-hand column is the NIA Interventions Testing Program&rsquo;s
+    <EssayPlate n={n} family={insight.family} setInText caption={<>The left-hand column is the NIA Interventions Testing Program&rsquo;s
         standard, which is the bar the field uses for a mouse lifespan result.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>

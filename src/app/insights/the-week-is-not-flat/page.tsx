@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -41,6 +42,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -79,7 +81,7 @@ export default function Article() {
                 week has a high end and a low end. Appetite returning on day six is what the
                 low end feels like.
               </P>
-              <WeeklyCurveFigure />
+              <WeeklyCurveFigure n={nextFigure()} />
               <P>
                 That return gets misread in both directions. As failure: the drug wore off,
                 so it is not strong enough. As a cue to add more before the week is over. The
@@ -266,9 +268,9 @@ function Grade({ g }: { g: keyof typeof GRADES }) {
 }
 
 /* ── One dosing interval: the level falls by about half across the week ── */
-function WeeklyCurveFigure() {
+function WeeklyCurveFigure({ n }: { n: string }) {
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>A ~1-week half-life (159–195&nbsp;h) means about half the dose is gone by the next injection. The week has a high end
+    <EssayPlate n={n} family={insight.family} caption={<>A ~1-week half-life (159–195&nbsp;h) means about half the dose is gone by the next injection. The week has a high end
         and a low end; appetite on day six is the curve on its way down, not the drug wearing off.</>}>
       <EssayDiagram plated
         viewBox="0 0 600 250"

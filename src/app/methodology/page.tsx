@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { readFileSync } from "node:fs";
 import { fundingStatement } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
@@ -59,6 +60,7 @@ const TYPES: [string, string][] = [
 ];
 
 export default function Methodology() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={methodologyLd()} />
@@ -153,7 +155,7 @@ export default function Methodology() {
                 <Em>strength of the evidence</Em>, not how interesting or promising the
                 molecule is.
               </P>
-              <EvidenceLadder n="01" />
+              <EvidenceLadder n={nextFigure()} />
             </Section>
 
             <Section title="Tiering the claim, not the compound">
@@ -169,7 +171,7 @@ export default function Methodology() {
                 promising it is. A well-replicated rodent study is still <Em>preclinical</Em>.
                 Raising an evidence grade requires a source.
               </P>
-              <ClaimTierStandard n="02" />
+              <ClaimTierStandard n={nextFigure()} />
             </Section>
 
             <Section kicker="Lot verification" title="Reading lab reports">
@@ -297,7 +299,8 @@ function EvidenceLadder({ n }: { n: string }) {
     <FigurePlate n={n} id="evidence-ladder" label="Evidence ladder" reference="Five tiers, strongest first" pair={NEUTRAL_PAIR}
       caption={<>The badge grades the weight of the evidence, not how promising the molecule is.</>}
       credit={<>This site&rsquo;s evidence standard, defined on this page.</>}
-      textVersion={<p>The ladder is a list: each tier&rsquo;s name and definition read in order, strongest first, with styles turned off.</p>}>
+      requiredTerms={TIERS.map(t => t.name)}
+      textVersion={<ol>{TIERS.map(t => <li key={t.name}>{t.name}: {t.body}</li>)}</ol>}>
       <ol className="divide-y divide-ink/[0.06]">
         {TIERS.map((tier, i) => (
           <li key={tier.name} className="flex gap-4 p-5">
@@ -367,9 +370,13 @@ function ClaimTierStandard({ n }: { n: string }) {
         the per-claim tiers, so a page is only as strong as its weakest load-bearing claim. The catalog&rsquo;s single
         badge is that floor, surfaced up front.</>}
       credit={<>This site&rsquo;s claim standard, defined on this page; the records shown are made up for the example.</>}
-      textVersion={<p>Six provenance tiers, strongest first, each with its badge, name and definition, then two badges of the
-        same tier showing a current and a stale date, then the computed page-level floor for three example claims. All of
-        it reads as text with styles turned off.</p>}>
+      requiredTerms={TIER_ORDER.map(t => TIER_META[t].label)}
+      textVersion={<>
+        <ol>{TIER_ORDER.map(t => <li key={t}>{TIER_META[t].label}: {CLAIM_TIER_GLOSS[t]}</li>)}</ol>
+        <p>Freshness: {TIER_META.third_party.label}, current (2026-06-01) and stale (2024-01-01).</p>
+        <p>Page-level rollup: {DEMO_CLAIMS.map(c => c.field + " · " + TIER_META[c.tier].label).join(", ")}.</p>
+        <EvidenceFloor claims={DEMO_CLAIMS} />
+      </>}>
       <div className="space-y-6">
       {/* Legend — the six provenance tiers, strongest first */}
       <ul className="space-y-3">

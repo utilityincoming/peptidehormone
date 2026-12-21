@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -44,6 +45,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -128,7 +130,7 @@ export default function Article() {
                 on the muscle cell, which activate the intracellular Smad2/3 pathway to
                 hold muscle growth in check.
               </P>
-              <BrakeDiagram />
+              <BrakeDiagram n={nextFigure()} />
               <P>
                 The proof that this brake is real, and releasable, is dramatic: animals
                 and rare humans born without functional myostatin develop pronounced
@@ -168,7 +170,7 @@ export default function Article() {
               <P>
                 Three phase 2 programs asked how fat and lean mass changed during treatment. Two links below describe trial designs. The third leads to published results.
               </P>
-              <TrialTable />
+              <TrialTable n={nextFigure()} />
               <P>
                 For each comparison, look for the absolute change in both arms, the scan method and the assessment week. A percentage of lean tissue preserved depends on how much the comparison group lost.
               </P>
@@ -220,7 +222,7 @@ export default function Article() {
 }
 
 /* ── The TGF-β brake: ligands → receptor → Smad → muscle restraint ── */
-function BrakeDiagram() {
+function BrakeDiagram({ n }: { n: string }) {
   const nodes: { label: string; sub: string; color: string; highlight?: boolean }[] = [
     { label: "Myostatin · Activin A", sub: "TGF-β ligands that restrain muscle", color: "var(--accent-purple)" },
     { label: "Activin type II receptor", sub: "ActRIIA/B on the muscle cell", color: "var(--accent-blue)" },
@@ -232,7 +234,7 @@ function BrakeDiagram() {
   const yAt = (i: number) => 10 + i * (nodeH + gap);
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Block this pathway at any level and the brake releases. Ligand-level drugs cut
+    <EssayPlate n={n} family={insight.family} caption={<>Block this pathway at any level and the brake releases. Ligand-level drugs cut
         at the top; receptor-level drugs cut one step down, catching more at once.</>}>
       <EssayDiagram plated smallestLabel={12} viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label="The myostatin and activin pathway that restrains skeletal muscle, from ligand to receptor to Smad2/3 to reduced muscle growth">
         {nodes.slice(0, -1).map((_, i) => {
@@ -272,7 +274,7 @@ function BrakeDiagram() {
 }
 
 /* ── Evidence-graded comparison of the three phase-2 programs ── */
-function TrialTable() {
+function TrialTable({ n }: { n: string }) {
   const rows: { drug: string; sponsor: string; target: string; trial: React.ReactNode; result: string }[] = [
     {
       drug: "Apitegromab",
@@ -310,7 +312,7 @@ function TrialTable() {
   ];
 
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>The first two rows describe registered comparisons. BELIEVE reports body composition. A scan alone leaves walking speed and strength unresolved.</>}>
+    <EssayPlate n={n} family={insight.family} setInText caption={<>The first two rows describe registered comparisons. BELIEVE reports body composition. A scan alone leaves walking speed and strength unresolved.</>}>
       <div className="overflow-x-auto" tabIndex={0} role="region">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">

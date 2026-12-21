@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -68,6 +69,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -168,7 +170,7 @@ export default function Article() {
                 changes both the strength of the signal and how fast the receptor
                 disappears from the cell surface.
               </P>
-              <IsoformLadder />
+              <IsoformLadder n={nextFigure()} />
             </Section>
 
             <Section title="The same receptor has a second ligand">
@@ -218,7 +220,7 @@ export default function Article() {
                 Apelin asks for more stroke volume while it reduces the resistance
                 downstream.
               </P>
-              <BeatAndPressure />
+              <BeatAndPressure n={nextFigure()} />
               <P>
                 That effect survived the situations where a vasodilator often quits.
                 During sodium depletion, and during a co-infusion of angiotensin II,
@@ -305,7 +307,7 @@ export default function Article() {
                 </a>
                 ). For apelin that residue is the phenylalanine the receptor needs.
               </P>
-              <Ace2Clip />
+              <Ace2Clip n={nextFigure()} />
               <P>
                 The practical consequence is the short half-life. Commercial blood
                 tests have a second problem on top of the speed: many ELISAs do not
@@ -452,14 +454,14 @@ export default function Article() {
 }
 
 /** Precursor cut into lengths that differ in potency and receptor residence. */
-function IsoformLadder() {
+function IsoformLadder({ n }: { n: string }) {
   const forms = [
     { y: 78, name: "Apelin-36", note: "Weaker Gi signal · holds β-arrestin · internalizes APJ", hot: false },
     { y: 148, name: "Apelin-17", note: "Intermediate length · active at the same receptor", hot: false },
     { y: 218, name: "[Pyr1]apelin-13", note: "Dominant in blood and heart · strongest quick signal", hot: true },
   ];
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The cut is at the C-terminus. Shorter is more potent at the immediate G-protein
+    <EssayPlate n={n} family={insight.family} caption={<>The cut is at the C-terminus. Shorter is more potent at the immediate G-protein
         signal. Apelin-36 stays on the receptor long enough to pull it inside. The
         pyroglutamate cap is what lets the 13-residue form persist in blood.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox="0 0 720 300" className="mx-auto w-full max-w-2xl" role="img" aria-label="Preproapelin, 77 amino acids, is cut at its C-terminus into apelin-36, apelin-17, and pyroglutamyl apelin-13. The 13-residue form is highlighted as the one that dominates in blood and gives the strongest immediate signal. Apelin-36 is labeled as the form that internalizes the receptor.">
@@ -484,9 +486,9 @@ function IsoformLadder() {
 }
 
 /** Output up, pressure down — the infusion result drawn as two arrows from one peptide. */
-function BeatAndPressure() {
+function BeatAndPressure({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>The infusion result in volunteers and in heart failure: more output against
+    <EssayPlate n={n} family={insight.family} caption={<>The infusion result in volunteers and in heart failure: more output against
         less resistance. Most inotropes tighten the circuit they ask the heart to push against.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox="0 0 720 250" className="mx-auto w-full max-w-2xl" role="img" aria-label="Pyroglutamyl apelin-13 binds the apelin receptor and splits into two effects: cardiac output rises, shown with an upward arrow, and blood pressure and vascular resistance fall, shown with a downward arrow.">
         <text x="360" y="26" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
@@ -511,10 +513,10 @@ function BeatAndPressure() {
 }
 
 /** ACE2 removes the C-terminal phenylalanine that the receptor needs. */
-function Ace2Clip() {
+function Ace2Clip({ n }: { n: string }) {
   const letters = ["Pyr", "R", "P", "R", "L", "S", "H", "K", "G", "P", "M", "P", "F"];
   return (
-    <EssayPlate n="03" family={insight.family} caption={<>Same enzyme, same single-residue clip as angiotensin II. The amber residue is
+    <EssayPlate n={n} family={insight.family} caption={<>Same enzyme, same single-residue clip as angiotensin II. The amber residue is
         the one the receptor needs, which is why the native peptide has to be infused.</>}>
       <EssayDiagram plated viewBox="0 0 720 168" className="mx-auto w-full max-w-2xl" role="img" aria-label="The thirteen residues of pyroglutamyl apelin-13 in a row. ACE2 is shown cutting between the final proline and the C-terminal phenylalanine. The phenylalanine is marked inactive once removed.">
         <text x="360" y="22" textAnchor="middle" fill="var(--color-ink)" fillOpacity={0.55} fontSize="13" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">

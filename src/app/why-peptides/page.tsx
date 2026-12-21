@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { NO_AFFILIATE } from "@/lib/trust";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -25,6 +26,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function WhyPeptides() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd
@@ -68,7 +70,7 @@ export default function WhyPeptides() {
                 taken apart within minutes of being made, on purpose, so the next
                 instruction can mean something different from the last.
               </P>
-              <SignalLadder />
+              <SignalLadder n={nextFigure()} />
             </Section>
 
             <Section kicker="Drug development" title="Then medicine learned the grammar">
@@ -186,7 +188,7 @@ function headlineDuration(halfLife: string): string {
   return halfLife.split(" (")[0].trim();
 }
 
-function SignalLadder() {
+function SignalLadder({ n }: { n: string }) {
   const rows = LADDER.map((row) => {
     const h = getHormone(row.slug);
     return { ...row, halfLife: h?.halfLife, minutes: h?.halfLifeMin };
@@ -198,7 +200,7 @@ function SignalLadder() {
   const maxLog = Math.max(...rows.map((r) => Math.log10(r.minutes)));
 
   return (
-    <FigurePlate n="01" id="signal-ladder" label="One signal, three ways to say it" reference="Log scale" pair={NEUTRAL_PAIR}
+    <FigurePlate n={n} id="signal-ladder" label="One signal, three ways to say it" reference="Log scale" pair={NEUTRAL_PAIR}
       caption={<>
         Circulating half-life on a logarithmic scale, read from the catalog. On a linear
         axis the native peptide would be a fraction of a pixel beside semaglutide — which
@@ -210,7 +212,8 @@ function SignalLadder() {
         answer to a different clock entirely.
       </>}
       credit={<>Half-lives from each molecule&rsquo;s catalog entry, which cites its source.</>}
-      textVersion={<ul>{rows.map((r) => <li key={r.slug}>{r.label}: {r.halfLife}. {r.sub}</li>)}</ul>}>
+      requiredTerms={["Half-life", ...rows.map(r => r.label)]}
+      textVersion={<><p>Half-life on a logarithmic scale.</p><ul>{rows.map((r) => <li key={r.slug}>{r.label}: {r.halfLife}. {r.sub}</li>)}</ul></>}>
       <ul className="space-y-4">
         {rows.map((r, i) => (
           <li key={r.slug}>

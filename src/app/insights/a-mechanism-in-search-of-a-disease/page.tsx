@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -45,6 +46,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -137,7 +139,7 @@ export default function Article() {
                 program. The pattern was the same each time: a broad-spectrum mitochondrial
                 fixer that did not, in a rigorous trial, fix the broad indication.
               </P>
-              <IndicationFigure />
+              <IndicationFigure n={nextFigure()} />
             </Section>
 
             <Section title="The disease shaped like the drug">
@@ -241,14 +243,14 @@ export default function Article() {
 }
 
 /* ── One mechanism, many doors, one fit ── */
-function IndicationFigure() {
+function IndicationFigure({ n }: { n: string }) {
   const rows: { label: string; sub: string; verdict: "miss" | "fit" }[] = [
     { label: "Primary mitochondrial myopathy", sub: "MMPOWER-3 · phase 3", verdict: "miss" },
     { label: "Dry AMD / geographic atrophy", sub: "ReCLAIM-2 · phase 2", verdict: "miss" },
     { label: "Barth syndrome", sub: "a cardiolipin (TAZ) defect", verdict: "fit" },
   ];
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>A broad mitochondrial mechanism that missed its two big controlled trials, and found its foothold in the one disease
+    <EssayPlate n={n} family={insight.family} setInText caption={<>A broad mitochondrial mechanism that missed its two big controlled trials, and found its foothold in the one disease
         whose molecular defect is cardiolipin itself — the lipid the drug stabilizes.</>}>
       <div className="text-center font-mono text-[11px] uppercase tracking-wide text-ink/45">
         One mechanism: stabilize cardiolipin

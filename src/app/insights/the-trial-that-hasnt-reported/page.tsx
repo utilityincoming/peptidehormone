@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -57,6 +58,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -97,7 +99,7 @@ export default function Article() {
             </Section>
             <Section title="Three reports share a first author">
               <P>E. Lee appears first on all three papers. Follow the question from one paper to the next and the outcome changes twice.</P>
-              <HumanRecordFigure />
+              <HumanRecordFigure n={nextFigure()} />
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm leading-6">
                   <caption className="pb-3 text-left font-semibold">What the three uncontrolled reports measured</caption>
@@ -227,7 +229,7 @@ function GradeLegend() {
    square each, beside the 120 the first controlled trial will enrol. The point
    of the figure is the proportion, and the absence of any placebo square in
    the published set.                                                           */
-function HumanRecordFigure() {
+function HumanRecordFigure({ n }: { n: string }) {
   const cell = 11, gap = 3, step = cell + gap;
   const rows = (n: number, cols: number) => Math.ceil(n / cols);
   const grid = (n: number, cols: number, x: number, y: number, fill: string, stroke: string, dashed = false) =>
@@ -250,7 +252,7 @@ function HumanRecordFigure() {
   const trialRows = rows(60, 10);
   const trialH = trialRows * step;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Each square on the left represents one enrollment across three reports. The right shows planned enrollment in the hamstring trial.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Each square on the left represents one enrollment across three reports. The right shows planned enrollment in the hamstring trial.</>}>
       <EssayDiagram plated
         viewBox={`0 0 560 ${y0 + Math.max(rows(16, 8) * step + 24 + rows(12, 8) * step + 24 + step, trialH * 2 + 40) + 30}`}
         className="mx-auto w-full max-w-lg"

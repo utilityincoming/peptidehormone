@@ -1,3 +1,4 @@
+import { Inline } from "../Inline";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { Kicker } from "@/components/Kicker";
@@ -44,7 +45,8 @@ export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: strin
       credit={single.pkSources?.length
         ? <>{single.pkSources.map((r, i) => <span key={r.url}>{i ? " · " : ""}<a href={r.url}>{r.label}</a></span>)}</>
         : <>Catalog half-life for {single.name}: {single.halfLife}.</>}
-      textVersion={<p>Modeled fraction of {single.name} remaining after a single dose, with a half-life of {single.halfLife}: {remaining}. The model assumes instantaneous input and constant elimination.</p>}>
+      requiredTerms={["Time", "remaining", single.name]}
+    textVersion={<p>Single-dose elimination. Time ({time.unit}) and percentage remaining. Modeled fraction of {single.name} remaining after a single dose, with a half-life of {single.halfLife}: {remaining}. The model assumes instantaneous input and constant elimination.</p>}>
     <h3 className="font-display text-lg font-semibold">Single-dose elimination</h3>
     <p className="figure-note mb-4">{single.halfLife} · modeled fraction remaining on linear axes</p>
     <ProfileWashout minutes={single.halfLifeMin} unit={time.unit}>{plot}</ProfileWashout>
@@ -56,7 +58,9 @@ export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: strin
       ? <>Single-dose washout for {hormones.map((h) => h.name).join(" and ")}, each curve from its catalog half-life under a first-order model.</>
       : <>Neither molecule has a single half-life estimate suitable for a curve, so none is drawn.</>}
     credit={<>Catalog half-lives, with the pharmacokinetic sources linked under each molecule.</>}
+    requiredTerms={[...hormones.map(h => h.name), ...(end ? ["Time", "remaining"] : [])]}
     textVersion={<>
+      {end > 0 && <p>Single-dose washout. Time ({time.unit}) and percentage remaining.</p>}
       {hormones.map((h) => <p key={h.slug}>{h.name}: {h.halfLifeMin ? `half-life ${h.halfLife}; ${remaining}.` : `no curve. ${halfLifeNote(h) ?? ""}`}</p>)}
       {modeled.length > 0 && <p>Each curve assumes instantaneous input and a constant fraction eliminated per unit time, with no ongoing release from an implant or depot.</p>}
     </>}>
@@ -76,18 +80,18 @@ export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: strin
           {(!h.halfLifeMin || h.pkNote) && (
             <p className="figure-note mt-1">{!h.halfLifeMin && <strong>No curve. </strong>}{halfLifeNote(h)}</p>
           )}
-          {h.pkSources?.map(record => (
+          <Inline>{h.pkSources?.map(record => (
             <a key={record.url} className="mt-1 mr-3 inline-block text-accent underline" href={record.url}>
               {record.label}
             </a>
-          ))}
+          ))}</Inline>
         </li>
       ))}
     </ul>
     {end > 0 && <div className="grid grid-cols-[auto_1fr] gap-2 text-xs text-secondary">
       <div className="flex flex-col justify-between text-right"><span>100%</span><span>50%</span><span>0%</span></div>
       {plot}
-      <div className="col-start-2 flex justify-between"><span>0</span><span>Elapsed time</span><span>{time.value} {time.unit}</span></div>
+      <div className="col-start-2 flex justify-between"><span>0</span>{" "}<span>Elapsed time</span>{" "}<span>{time.value} {time.unit}</span></div>
     </div>}
   </FigurePlate>;
 }

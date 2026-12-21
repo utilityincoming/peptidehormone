@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -49,6 +50,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -91,7 +93,7 @@ export default function Article() {
                 right first question about any peptide on this site is not what it does, but how
                 it is heard.
               </P>
-              <ReceptorClasses />
+              <ReceptorClasses n={nextFigure()} />
             </Section>
 
             <Section title="The default: a G-protein-coupled receptor">
@@ -277,7 +279,7 @@ export default function Article() {
 }
 
 /* ── The four receptor classes almost the entire catalog collapses into ── */
-function ReceptorClasses() {
+function ReceptorClasses({ n: figureNumber }: { n: string }) {
   const W = 720;
   const H = 300;
   const cols = [
@@ -323,7 +325,7 @@ function ReceptorClasses() {
   const memY = top + 70; // membrane line within each card
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The hormone&rsquo;s name tells you its job; the receptor class tells you its speed, how it
+    <EssayPlate n={figureNumber} family={insight.family} caption={<>The hormone&rsquo;s name tells you its job; the receptor class tells you its speed, how it
         breaks, and whether it can be drugged.</>}>
       <EssayDiagram plated smallestLabel={7.5}
         viewBox={`0 0 ${W} ${H}`}

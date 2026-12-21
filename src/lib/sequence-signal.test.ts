@@ -22,11 +22,11 @@ test("oxytocin plate declares chemical identity, coordinate provenance and conce
 test("homepage leads with the propagation plate and retains the sourced structure figures", () => {
   const home = read("src/app/page.tsx");
   const hero = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── At a glance'));
-  assert.match(hero, /<OxytocinPropagation n="03" \/>/);
+  assert.match(hero, /<OxytocinPropagation n=\{nextFigure\(\)\} \/>/);
   assert.match(home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families')), /<HeroTimeline series=\{series\}/);
   assert.ok(existsSync("src/components/figure/RetatrutidePropagation.tsx"));
   const top = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families'));
-  assert.match(top.slice(0, top.indexOf("<HeroTimeline")), /<RetatrutidePropagation \/>/);
+  assert.match(top.slice(0, top.indexOf("<HeroTimeline")), /<RetatrutidePropagation n=\{nextFigure\(\)\} \/>/);
   assert.doesNotMatch(top.slice(0, top.indexOf("<HeroTimeline")), /oxytocin-pocket/);
   assert.match(home, /frontierReg\.basis/);
 });

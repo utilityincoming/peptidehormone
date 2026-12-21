@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -37,6 +38,7 @@ const FAQS = [
 export const metadata: Metadata = insightMetadata(insight, "What Is Survodutide? The GLP-1/Glucagon Agonist for the Liver");
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -88,7 +90,7 @@ export default function Article() {
                 receptor instead. The molecule is a wager that of the two receptors
                 you might add to GLP-1, glucagon is the one that earns its seat.
               </P>
-              <ArmSwapFigure />
+              <ArmSwapFigure n={nextFigure()} />
               <P>
                 That choice is odd on its face. Glucagon is insulin&rsquo;s opposite
                 number — the hormone that <Em>raises</Em> blood glucose. Putting a
@@ -245,7 +247,7 @@ export default function Article() {
 }
 
 /* ── The one swapped arm: GLP-1 kept, GIP dropped, glucagon added ── */
-function ArmSwapFigure() {
+function ArmSwapFigure({ n }: { n: string }) {
   const rows: { molecule: string; slug?: string; glp1: boolean; gip: "on" | "off" | null; gcgr: boolean; note: string }[] = [
     { molecule: "Semaglutide", slug: "semaglutide", glp1: true, gip: null, gcgr: false, note: "one note" },
     { molecule: "Tirzepatide", slug: "tirzepatide", glp1: true, gip: "on", gcgr: false, note: "GLP-1 + GIP" },
@@ -260,7 +262,7 @@ function ArmSwapFigure() {
     />
   );
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Survodutide keeps GLP-1 and adds glucagon (amber) where tirzepatide adds
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Survodutide keeps GLP-1 and adds glucagon (amber) where tirzepatide adds
         GIP — the swapped arm, not a bigger count, is the whole idea.</>}>
       <table className="w-full text-left text-[14px]">
         <thead>

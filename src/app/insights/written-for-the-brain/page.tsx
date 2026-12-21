@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -46,6 +47,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -105,7 +107,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <DerivationFigure />
+            <DerivationFigure n={nextFigure()} />
 
             <Section title="The mechanism that has animal support">
               <P>
@@ -196,7 +198,7 @@ export default function Article() {
 }
 
 /* ── Same play, two parents: keep the brain clause, drop the rest ── */
-function DerivationFigure() {
+function DerivationFigure({ n }: { n: string }) {
   const Row = ({
     y, parent, parentSub, frag, keep, drop, tone,
   }: { y: number; parent: string; parentSub: string; frag: string; keep: string; drop: string; tone: string }) => (
@@ -218,7 +220,7 @@ function DerivationFigure() {
     </>
   );
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The same fragment-engineering play on two parents: keep the one clause that reaches the brain, armor it against
+    <EssayPlate n={n} family={insight.family} caption={<>The same fragment-engineering play on two parents: keep the one clause that reaches the brain, armor it against
         peptidases, drop the rest. The cut is the believable half; what the kept clause does in a person still needs the trial.</>}>
       <EssayDiagram plated smallestLabel={9.5}
         viewBox="0 0 600 196"

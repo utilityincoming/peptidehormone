@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -25,6 +26,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -67,7 +69,7 @@ export default function Article() {
               <P>
                 In α-MSH, the <Term slug="melanocortin">melanocortin</Term> recognition motif is <Em>His-Phe-Arg-Trp</Em>. Count from the other end and you find <Link href="/hormones/kpv" className={LINK}>KPV</Link>, Lys-Pro-Val.
               </P>
-              <SequenceDiagram />
+              <SequenceDiagram n={nextFigure()} />
               <P>
                 A sequence gives you the position of the fragment. To measure activity, investigators exposed cells to KPV and recorded the response.
               </P>
@@ -91,7 +93,7 @@ export default function Article() {
               <P>
                 The <a href={REF.pept1} className={LINK}>same investigators</a> also studied two mouse models of colitis, induced with DSS or TNBS. They reported lower expression of inflammatory cytokines after oral KPV.
               </P>
-              <TransportDiagram />
+              <TransportDiagram n={nextFigure()} />
               <P>
                 The <Link href="/insights/getting-the-molecule-in" className={LINK}>delivery question</Link> changes with the intended target. Exposure of intestinal cells tells you little about blood concentrations.
               </P>
@@ -130,7 +132,7 @@ export default function Article() {
 }
 
 /* ── One sentence, read two ways: the receptor pharmacophore (6–9) vs the KPV tail (11–13) ── */
-function SequenceDiagram() {
+function SequenceDiagram({ n }: { n: string }) {
   const residues = [
     "Ser", "Tyr", "Ser", "Met", "Glu", "His", "Phe", "Arg", "Trp", "Gly", "Lys", "Pro", "Val",
   ];
@@ -138,7 +140,7 @@ function SequenceDiagram() {
     i >= 5 && i <= 8 ? "core" : i >= 10 ? "kpv" : "context"; // 0-indexed: 5–8 = His-Phe-Arg-Trp, 10–12 = Lys-Pro-Val
   const x = (i: number) => 14 + i * 44;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The central sequence occupies residues 6–9. The fragment tested separately starts at residue 11.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>The central sequence occupies residues 6–9. The fragment tested separately starts at residue 11.</>}>
       <EssayDiagram plated
         viewBox="0 0 600 156"
         className="mx-auto w-full max-w-lg"
@@ -180,9 +182,9 @@ function SequenceDiagram() {
 }
 
 /* ── Gut delivery: PepT1 (induced in inflammation) carries KPV in, where it blocks NF-κB from within ── */
-function TransportDiagram() {
+function TransportDiagram({ n }: { n: string }) {
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Dalmasso and colleagues measured peptide uptake, inflammatory signaling and cytokine secretion in cell cultures.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>Dalmasso and colleagues measured peptide uptake, inflammatory signaling and cytokine secretion in cell cultures.</>}>
       <EssayDiagram plated
         viewBox="0 0 520 372"
         className="mx-auto w-full max-w-md"

@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -22,6 +23,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -113,7 +115,7 @@ export default function Article() {
                 — it&rsquo;s several new axes opening at once, some of them pulling in
                 directions the &ldquo;more agonism&rdquo; story would call backwards.
               </P>
-              <AxesOfAdvance />
+              <AxesOfAdvance n={nextFigure()} />
               <P>
                 Four moves, none of which is &ldquo;the same thing, stronger.&rdquo; Take
                 them one at a time.
@@ -252,7 +254,7 @@ export default function Article() {
 }
 
 /* ── The frontier fans out: four axes of advance from GLP-1 today ── */
-function AxesOfAdvance() {
+function AxesOfAdvance({ n }: { n: string }) {
   const cx = 300, cy = 175;
   const axes = [
     { label: "More axes", ex: "+ Amylin", x: 96, y: 66, color: "var(--accent-teal)", anchor: "start" as const },
@@ -273,7 +275,7 @@ function AxesOfAdvance() {
   };
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The next step isn&rsquo;t a higher number on one axis — it&rsquo;s four different axes at once.</>}>
+    <EssayPlate n={n} family={insight.family} caption={<>The next step isn&rsquo;t a higher number on one axis — it&rsquo;s four different axes at once.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox="0 0 600 350" className="w-full" role="img" aria-label="Four axes of advance branching out from GLP-1: adding new hormone axes like amylin, GIP antagonism, oral or monthly delivery, and muscle-sparing outcomes">
         {axes.map((a) => {
           const r = along(a.x, a.y, 44, 12); // start past the center node, stop before the dot

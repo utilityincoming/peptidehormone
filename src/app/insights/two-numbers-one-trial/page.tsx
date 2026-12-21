@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -60,6 +61,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -187,7 +189,7 @@ export default function Article() {
                 Here are both figures for the top dose of four pivotal obesity trials.
                 In every row the two marks describe the same people.
               </P>
-              <GapChart />
+              <GapChart n={nextFigure()} />
               <P>
                 Two things are worth reading off the chart. First, the gap is not a
                 constant: it runs from under two points to over three. It grows with the
@@ -338,7 +340,7 @@ export default function Article() {
    the bar between them is the gap the article is about. Colours validated as a
    two-slot categorical pair on the site surface; shape differs as well, so the
    pair never rests on colour alone.                                            */
-function GapChart() {
+function GapChart({ n }: { n: string }) {
   const POLICY = "#34566A";
   const EFFICACY = "#2F6B52";
   const W = 620;
@@ -355,7 +357,7 @@ function GapChart() {
   const mono = "var(--font-geist-mono), monospace";
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Mean % body-weight loss at the top dose, both analyses of the same participants.
+    <EssayPlate n={n} family={insight.family} caption={<>Mean % body-weight loss at the top dose, both analyses of the same participants.
         Different trials, populations and durations: read each row&rsquo;s gap, not the order
         of the rows.</>}>
       <EssayDiagram plated

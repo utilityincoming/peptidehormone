@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -47,6 +48,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -102,7 +104,7 @@ export default function Article() {
                 Everything else in this piece is that principle playing out in a different
                 gland.
               </P>
-              <TimeReader />
+              <TimeReader n={nextFigure()} />
             </Section>
 
             <Section title="The clocks">
@@ -250,7 +252,7 @@ export default function Article() {
 }
 
 /* ── Why a receptor reads time: pulses recover and respond; a plateau desensitizes ── */
-function TimeReader() {
+function TimeReader({ n }: { n: string }) {
   const W = 700;
   const H = 300;
   const PL = 150;
@@ -305,7 +307,7 @@ function TimeReader() {
   );
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>The gaps are the signal. Spaced pulses let the receptor recover and answer each beat; a
+    <EssayPlate n={n} family={insight.family} caption={<>The gaps are the signal. Spaced pulses let the receptor recover and answer each beat; a
         continuous level erases the pattern and the receptor goes quiet — the shared mechanism
         under every pulsatile axis.</>}>
       <EssayDiagram plated

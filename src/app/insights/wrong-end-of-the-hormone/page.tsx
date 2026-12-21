@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -20,6 +21,7 @@ const RECONNECT = "https://doi.org/10.1097/AOG.0000000000003500";
 const LABEL = "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf";
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -79,7 +81,7 @@ export default function Article() {
                 The second message sits at the far end. Residues eleven to thirteen,
                 Lys-Pro-Val, form KPV. You can check the sequence directly. None of the four central residues appears in that fragment. Sequence alone supplies neither a binding measurement nor an outcome in people.
               </P>
-              <SequenceMap />
+              <SequenceMap n={nextFigure()} />
               <P>
                 The <Link href="/insights/the-last-three-words" className={LINK}>KPV experiments</Link> ask about inflammation. The clinical trials below tested a different molecule.
               </P>
@@ -115,7 +117,7 @@ export default function Article() {
                 bremelanotide 1.75&nbsp;mg or placebo, self-injected on demand at least 45 minutes
                 before anticipated sex, for 24 weeks.
               </P>
-              <Numbers />
+              <Numbers n={nextFigure()} />
               <P>
                 Both co-primary endpoints were met, and both are small. On the desire domain of the
                 Female Sexual Function Index, which runs from 1.2 to 6, the drug arm improved by
@@ -147,7 +149,7 @@ export default function Article() {
               <P>
                 The <a href="https://pubmed.ncbi.nlm.nih.gov/18061177/" className={LINK}>KPV experiments</a> measured inflammatory signaling in cells and colitis in mice. Neither experiment measured sexual function. A missing endpoint leaves the question unanswered.
               </P>
-              <Ledger />
+              <Ledger n={nextFigure()} />
               <P>
                 Family descriptions group pigmentation, appetite and sexual function together. To check any one of those claims, find the molecule in the methods section and the outcome in the results.
               </P>
@@ -225,14 +227,14 @@ function CrossLink({ href, label }: { href: string; label: string }) {
 /* ── α-MSH: the receptor message in the middle, the anti-inflammatory tail at the end ── */
 const RESIDUES = ["Ser", "Tyr", "Ser", "Met", "Glu", "His", "Phe", "Arg", "Trp", "Gly", "Lys", "Pro", "Val"];
 
-function SequenceMap() {
+function SequenceMap({ n }: { n: string }) {
   const W = 620, H = 230;
   const boxW = 40, gap = 4, x0 = 26, y0 = 78, boxH = 44;
   const xAt = (i: number) => x0 + i * (boxW + gap);
   const isCore = (i: number) => i >= 5 && i <= 8;
   const isTail = (i: number) => i >= 10;
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Two fragments of one hormone, cut from opposite ends. Bremelanotide is a cyclised,
+    <EssayPlate n={n} family={insight.family} caption={<>Two fragments of one hormone, cut from opposite ends. Bremelanotide is a cyclised,
         seven-residue version of the middle; KPV is the last three residues on the right.</>}>
       <EssayDiagram plated smallestLabel={9}
         viewBox={`0 0 ${W} ${H}`}
@@ -282,7 +284,7 @@ function SequenceMap() {
 }
 
 /* ── RECONNECT, pooled, as reported ── */
-function Numbers() {
+function Numbers({ n }: { n: string }) {
   const rows: { measure: string; drug: string; placebo: string; note: string }[] = [
     { measure: "FSFI desire domain (1.2–6), change", drug: "≈ +0.3 to +0.4", placebo: "≈ +0.1 to +0.2", note: "co-primary · met" },
     { measure: "Distress about low desire (0–4), change", drug: "≈ −0.7", placebo: "≈ −0.4", note: "co-primary · met" },
@@ -293,7 +295,7 @@ function Numbers() {
     { measure: "Discontinued for adverse events", drug: "≈ 18%", placebo: "≈ 2%", note: "" },
   ];
   return (
-    <EssayPlate n="02" family={insight.family} setInText caption={<>Rounded from the pooled phase-3 publication and the FDA label; the two trials differed
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Rounded from the pooled phase-3 publication and the FDA label; the two trials differed
         slightly and are given here as ranges. Every efficacy row is a questionnaire score.</>}>
       <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="RECONNECT trial outcomes">
         <table className="w-full text-left text-sm">
@@ -322,7 +324,7 @@ function Numbers() {
 }
 
 /* ── What an HSDD claim needs vs what each molecule has ── */
-function Ledger() {
+function Ledger({ n }: { n: string }) {
   const rows: { need: string; brem: string; kpv: string }[] = [
     { need: "Contains the melanocortin pharmacophore", brem: "Yes — cyclised His-D-Phe-Arg-Trp core", kpv: "No — residues 11–13 only" },
     { need: "Receptor data", brem: "Multiple melanocortin receptors in the label", kpv: "Outside the label" },
@@ -331,7 +333,7 @@ function Ledger() {
     { need: "Measured outcomes", brem: "Desire and distress scores", kpv: "Inflammatory signals in cell and mouse studies" },
   ];
   return (
-    <EssayPlate n="03" family={insight.family} setInText caption={<>Same parent hormone, opposite ends, no overlap on any row that matters for desire.</>}>
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Same parent hormone, opposite ends, no overlap on any row that matters for desire.</>}>
       <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Evidence comparison">
         <table className="w-full text-left text-sm">
         <thead>

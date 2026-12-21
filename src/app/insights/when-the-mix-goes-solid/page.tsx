@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import { EssayDiagram } from "@/components/EssayDiagram";
@@ -51,6 +52,7 @@ const FAQS = [
 ];
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family), FAQS)} />
@@ -129,7 +131,7 @@ export default function Article() {
                   ["Hydrophobic patches finish the job", "Charge gets the chains close. Sticky side chains — and any sequence that can donate a strand to a β-sheet — lock them there. That second step is why some crashes redissolve if you change pH immediately and others never do: the electrostatic complex is reversible in principle; the hydrogen-bonded fibril often is not."],
                 ]}
               />
-              <ChargeWindow />
+              <ChargeWindow n={nextFigure()} />
               <P>
                 The window in that figure is why “both of them dissolve in bacteriostatic
                 water” is not a compatibility test. Water is not a pH. The acidic
@@ -195,7 +197,7 @@ export default function Article() {
                 nanometers across. A deamidated side chain is a dalton-scale edit. The
                 vial can look perfect while the hormone is already a different molecule.
               </P>
-              <TwoClocks />
+              <TwoClocks n={nextFigure()} />
               <P>
                 Read the figure as two failure modes with different biologic meanings.
               </P>
@@ -279,7 +281,7 @@ export default function Article() {
                 move is hard when a chemist does it on purpose and checks the clause
                 in a trial. Done by a bad pH in a vial, nobody checks.
               </P>
-              <ReceptorReadout />
+              <ReceptorReadout n={nextFigure()} />
             </Section>
 
             <Section title="What the body does with the wreckage">
@@ -380,7 +382,7 @@ export default function Article() {
   );
 }
 
-function ChargeWindow() {
+function ChargeWindow({ n }: { n: string }) {
   // Qualitative charge curves, not measured data. Acidic peptide pI ~4.5,
   // basic peptide pI ~10. Opposite-sign window sits between them.
   const W = 680;
@@ -396,7 +398,7 @@ function ChargeWindow() {
     ys.map((y, i) => `${phToX(phs[i])},${base - y * 52}`).join(" ");
 
   return (
-    <EssayPlate n="01" family={insight.family} caption={<>Schematic, not a measured titration. Between the two isoelectric points the
+    <EssayPlate n={n} family={insight.family} caption={<>Schematic, not a measured titration. Between the two isoelectric points the
         peptides attract. At each pI, that peptide’s own repulsion is gone and its
         solubility is usually worst.</>}>
       <EssayDiagram plated smallestLabel={11} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Net charge versus pH for an acidic peptide and a basic peptide. Between their isoelectric points they carry opposite signs, which is the window where they can crash out together.">
@@ -427,7 +429,7 @@ function ChargeWindow() {
   );
 }
 
-function TwoClocks() {
+function TwoClocks({ n }: { n: string }) {
   const rows: { t: string; title: string; lines: string[]; tone: string }[] = [
     {
       t: "seconds",
@@ -449,7 +451,7 @@ function TwoClocks() {
     },
   ];
   return (
-    <EssayPlate n="02" family={insight.family} caption={<>Physical failure scatters light. Chemical failure does not. Both change the
+    <EssayPlate n={n} family={insight.family} caption={<>Physical failure scatters light. Chemical failure does not. Both change the
         dose the receptor can respond to. Times are order-of-magnitude, and they
         shorten as concentration, temperature, and a bad pH go up.</>}>
       <EssayDiagram plated smallestLabel={12} viewBox="0 0 680 340" className="w-full" role="img" aria-label="Two clocks after an incompatible mix: charge-driven precipitation in seconds, fibril gels over minutes to hours, and invisible chemical edits over hours to days.">
@@ -477,7 +479,7 @@ function TwoClocks() {
   );
 }
 
-function ReceptorReadout() {
+function ReceptorReadout({ n }: { n: string }) {
   const cols = [
     { h: "Intact monomer", s: "The surface the receptor was built for. Full agonist: the second messenger fires.", c: "var(--accent-teal)" },
     { h: "isoAsp or sulfoxide", s: "Same nominal mass, wrong spacing or a bulkier side chain. Weaker binding, partial agonism, or a new epitope.", c: "var(--accent-amber)" },
@@ -485,7 +487,7 @@ function ReceptorReadout() {
     { h: "Aggregate", s: "Not a ligand. Missing dose, undesigned depot, and a repetitive particle the immune system is better at seeing.", c: "var(--accent-rose)" },
   ];
   return (
-    <EssayPlate n="03" family={insight.family} setInText caption={<>Four species one blend can hand the body. Only the first is the molecule
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Four species one blend can hand the body. Only the first is the molecule
         the label, the protocol, or the receptor pharmacology was about.</>}>
       <div className="grid gap-3 sm:grid-cols-2">
         {cols.map((col) => (

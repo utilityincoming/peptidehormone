@@ -1,3 +1,4 @@
+import { figureRegistry } from "@/lib/figure-registry";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -24,6 +25,7 @@ const REF = {
 } as const;
 
 export default function Article() {
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd data={insightLd(insight, getFamily(insight.family))} />
@@ -88,7 +90,7 @@ export default function Article() {
                 that piece is about how to <Em>grade</Em> evidence; this one is about the
                 mechanisms that keep the evidence from ever arriving.
               </P>
-              <FailureModeFigure />
+              <FailureModeFigure n={nextFigure()} />
             </Section>
 
             <Section title="1. Homeostasis compensates">
@@ -200,7 +202,7 @@ export default function Article() {
 }
 
 /* ── Four recurring reasons a good hormone makes a bad drug ── */
-function FailureModeFigure() {
+function FailureModeFigure({ n }: { n: string }) {
   const rows: { n: string; mode: string; example: string }[] = [
     { n: "1", mode: "Homeostasis compensates", example: "CCK satiety — the next meal adjusts" },
     { n: "2", mode: "Continuous exposure desensitizes", example: "leptin resistance; continuous vs. pulsed" },
@@ -208,7 +210,7 @@ function FailureModeFigure() {
     { n: "4", mode: "A real mechanism, wrong disease", example: "elamipretide: failed broad, fit Barth" },
   ];
   return (
-    <EssayPlate n="01" family={insight.family} setInText caption={<>Four recurring ways a physiologically real hormone resists becoming a drug — a taxonomy of the gap between knowing how
+    <EssayPlate n={n} family={insight.family} setInText caption={<>Four recurring ways a physiologically real hormone resists becoming a drug — a taxonomy of the gap between knowing how
         a signal works and being able to use it.</>}>
       <div className="text-center font-mono text-[11px] uppercase tracking-wide text-ink/45">
         Vivid biology → uncooperative pharmacology
