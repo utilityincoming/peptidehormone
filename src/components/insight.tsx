@@ -70,7 +70,17 @@ export function Em({ children }: { children: ReactNode }) {
   return <strong className="font-semibold text-ink">{children}</strong>;
 }
 
-export function Callout({ label = "Key insight", children }: { label?: string; children: ReactNode }) {
+export function Callout({ label = "Key insight", children, noteId }: {
+  label?: string; children: ReactNode; noteId?: string;
+}) {
+  if (noteId) {
+    return (
+      <aside aria-labelledby={noteId} className="my-8 rounded-[var(--card-radius)] border border-ink/25 bg-surface p-5 sm:p-6">
+        <h3 id={noteId} className="font-display text-xl font-semibold">{label}</h3>
+        {children}
+      </aside>
+    );
+  }
   return (
     <div className="rounded-2xl border-l-2 border-accent bg-accent/[0.06] p-5">
       <div className="mb-1 font-mono text-[11px] uppercase tracking-wide text-accent">{label}</div>
