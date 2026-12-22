@@ -38,6 +38,16 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "bacteriostatic-water-the-water-that-came-back",
+    published: "2026-12-22",
+    draftTopic: "Bacteriostatic Water for Injection is a prescription diluent preserved with benzyl alcohol. Its label, supply status and quality records determine which claims can be supported.",
+    summary: "Hospira bacteriostatic water is orderable in limited supply. We weigh price against value and list the lot documentation worth requesting before buying.",
+    title: "The water that came back",
+    dek: "The Hospira vial is back on order for licensed buyers. It costs more than the marketplace did, and the paperwork behind it explains the difference.",
+    family: "growth-repair",
+    readingMinutes: 6,
+  },
+  {
     slug: "the-four-letter-peptide",
     published: "2026-11-29",
     summary: "Epitalon’s developers counted how often human fibroblasts divided in a dish. Nobody measured a lifespan in that experiment.",
