@@ -35,7 +35,7 @@ export function CagrilintideViewer() {
           description: "Gu et al. resolved residues 1–31 in a separate AMY1 experiment (9UWQ, 3.10 Å). Six terminal residues lack coordinates." }] : []),
       ]}>
         <picture>
-          <source srcSet={`${path}-complex-480.webp 480w, ${path}-complex-960.webp 960w, ${path}-complex-1440.webp 1440w`}
+          <source srcSet={`${path}-complex-480.webp 480w, ${path}-complex-720.webp 720w, ${path}-complex-960.webp 960w, ${path}-complex-1440.webp 1440w`}
             sizes="(max-width: 767px) 90vw, (max-width: 1300px) 40vw, 500px" />
           <Image src={`${path}-complex-960.webp`} width={960} height={800} alt={alt} unoptimized loading="eager" />
         </picture>
