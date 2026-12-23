@@ -215,7 +215,7 @@ export function compareFaq(a: Hormone, b: Hormone): { q: string; a: string }[] {
 export function compareMetaTitle(a: Hormone, b: Hormone): string {
   if (comparisonEditorial(a.slug, b.slug)) return `${label(a)} vs ${label(b)}: Evidence & Safety`;
   if (compareHref(a.slug, b.slug) === "/compare/glp-1-vs-insulin") {
-    return "GLP-1 vs Insulin: How They Regulate Blood Sugar";
+    return "GLP-1 vs Insulin: How Each Regulates Blood Glucose";
   }
   const left = aliasesFor(a.slug)[0] ? `${a.name} (${aliasesFor(a.slug)[0]})` : label(a);
   const right = aliasesFor(b.slug)[0] ? `${b.name} (${aliasesFor(b.slug)[0]})` : label(b);
