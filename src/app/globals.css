@@ -829,11 +829,10 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   color: var(--text-secondary); background: var(--surface-raised); border: 1px solid #91A6AE;
   font: 400 .975rem/1.3 var(--font-interface);
 }
-.masthead-search input { flex: 1; width: 0; min-width: 0; outline: 0; color: var(--ink); font-size: 1rem; }
+/* The input fills the field, so its own focus ring surrounds the whole control. */
+.masthead-search input { position: absolute; inset: -1px; padding: 0 3rem; border-radius: inherit; color: var(--ink); font-size: 1rem; }
 .masthead-search input::placeholder { color: var(--text-muted); }
-.masthead-search:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.masthead-search input:focus-visible { box-shadow: none; }
-.masthead-search button { display: grid; place-items: center; min-width: 1.6rem; min-height: 2.3rem; }
+.masthead-search button { position: relative; z-index: 1; display: grid; place-items: center; min-width: 1.6rem; min-height: 2.3rem; }
 .site-masthead kbd { border-radius: 3px; padding: .14rem .38rem; border: 1px solid var(--rule); margin-left: auto; font: .78rem var(--font-identifier); }
 .site-masthead [data-search-trigger] span { white-space: nowrap; }
 .site-masthead [data-search-trigger]:hover { border-color: var(--accent); }
@@ -849,7 +848,9 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   .site-masthead [data-search-trigger] { border: 0; width: 2.6rem; padding: 0; color: var(--ink); }
   .site-masthead [data-search-trigger] span, .site-masthead kbd { display: none; }
   .masthead-search:not(:focus-within) { border: 0; padding: 0; width: 2.6rem; justify-content: center; color: var(--ink); }
-  .masthead-search:not(:focus-within) input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .masthead-search:not(:focus-within) input { padding: 0; opacity: 0; cursor: pointer; }
+  .masthead-search:not(:focus-within) button { z-index: auto; }
+  .masthead-search:focus-within input { padding-right: .75rem; }
   .masthead-search:focus-within { position: absolute; inset-inline: var(--page-gutter) calc(var(--page-gutter) + 2.5rem); width: auto; z-index: 1; }
   .site-masthead:has(.masthead-search:focus-within) .brand-lockup { opacity: 0; }
 }
