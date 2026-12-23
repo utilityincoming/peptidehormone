@@ -109,6 +109,29 @@ test("the homepage has one search, and the shortcuts reach it", async ({ page })
   await expect(lookup).toBeFocused();
 });
 
+test("the homepage lookup shows its own focus ring around the field", async ({ page }) => {
+  await page.goto("/");
+  const field = page.getByRole("search", { name: "Molecule lookup" });
+  const submit = field.getByRole("button", { name: "Search" });
+  const lookup = field.getByRole("searchbox", { name: "Find a molecule" });
+  await submit.focus();
+  await page.keyboard.press("Tab");
+  await expect(lookup).toBeFocused();
+  await expect(lookup).toHaveCSS("outline-style", "solid");
+  await expect(lookup).toHaveCSS("opacity", "1");
+  const [outer, inner] = [await field.boundingBox(), await lookup.boundingBox()];
+  expect(inner!.width).toBeGreaterThanOrEqual(outer!.width);
+  expect(inner!.height).toBeGreaterThanOrEqual(outer!.height);
+  await page.keyboard.press("Shift+Tab");
+  await expect(submit).toBeFocused();
+  await expect(submit).toHaveCSS("outline-style", "solid");
+  await expect(lookup).toHaveCSS("outline-style", "none");
+  await lookup.click();
+  await page.keyboard.type("oxytocin");
+  await submit.click();
+  await expect(page).toHaveURL(/\/search\?q=oxytocin$/);
+});
+
 test("homepage chips go straight to molecule profiles", async ({ page }) => {
   await page.goto("/");
   const chips = page.getByRole("navigation", { name: "Popular molecules" }).getByRole("link");
