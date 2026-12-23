@@ -15,7 +15,7 @@ type GuideProps = { ctaLabel: string } & (
 export function VendorCard(props: GuideProps) {
   const { slot, ctaLabel } = props;
   const link = {
-    href: `https://www.bacteriostaticwater.com/?utm_source=peptidehormone&utm_medium=referral&utm_campaign=bac-water-came-back&utm_content=${slot}`,
+    href: "https://www.bacteriostaticwater.com/",
     rel: "noopener noreferrer",
     "data-link-slot": slot,
     "data-outbound": "bacteriostaticwater",

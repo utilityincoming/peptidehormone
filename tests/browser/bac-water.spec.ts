@@ -25,7 +25,7 @@ test("the article keeps four unpaid guide links and the two buying paths", async
   await expect(links).toHaveCount(4);
   for (const slot of ["inline", "card", "clinic", "sticky"]) {
     const link = links.and(page.locator(`[data-link-slot="${slot}"]`));
-    await expect(link).toHaveAttribute("href", `https://www.bacteriostaticwater.com/?utm_source=peptidehormone&utm_medium=referral&utm_campaign=bac-water-came-back&utm_content=${slot}`);
+    await expect(link).toHaveAttribute("href", "https://www.bacteriostaticwater.com/");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(await link.getAttribute("target")).toBe(slot === "sticky" ? "_blank" : null);
     if (slot === "card" || slot === "clinic") expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
