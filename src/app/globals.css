@@ -1132,7 +1132,9 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   }
 }
 .catalog-index .receptor-more { display: inline-block; margin-inline-start: .5em; }
-.catalog-index .receptor-more summary { width: fit-content; scroll-margin-block: .5rem; }
+.catalog-index .receptor-more summary { width: fit-content; }
+/* Clear the sticky site header above and leave room for the focus ring below. */
+.catalog-index :is(a, button, summary) { scroll-margin-block: 5.5rem .5rem; }
 .catalog-index .receptor-more[open] { display: block; margin-inline-start: 0; }
 .catalog-index .receptor-more ul { white-space: normal; padding-block: .25rem; }
 .catalog-index button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

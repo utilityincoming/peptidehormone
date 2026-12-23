@@ -105,3 +105,29 @@ test("a receptor list opened by keyboard near the fold keeps its control in view
     await expect(more).toBeInViewport({ ratio: 1 });
   }
 });
+
+test("catalog keyboard focus is in view at once, even while the page is scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/catalog");
+  const frame = page.locator(".catalog-index");
+  // Hydration attaches the focus handler, which moves a hidden control into view.
+  await expect(async () => {
+    expect(await frame.evaluate(el => {
+      const button = el.querySelector("button")!;
+      button.blur();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      button.focus();
+      return button.getBoundingClientRect().bottom <= innerHeight;
+    })).toBe(true);
+  }).toPass();
+  const visible = await frame.evaluate(el => [...el.querySelectorAll<HTMLElement>("button, tr:nth-child(-n+3) :is(a, summary)")].map(control => {
+    (document.activeElement as HTMLElement).blur();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    el.scrollIntoView({ block: "center" });
+    control.focus();
+    const rect = control.getBoundingClientRect();
+    return control.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+  }));
+  expect(visible.length).toBeGreaterThan(7);
+  expect(visible).not.toContain(false);
+});
