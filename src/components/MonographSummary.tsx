@@ -19,7 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {(h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
+          {(h.slug === "semaglutide" || h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && (h.slug === "oxytocin" || h.slug === "tirzepatide");
+  const indication = regulatory?.status === "approved" && (h.slug === "oxytocin" || h.slug === "semaglutide" || h.slug === "tirzepatide");
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -51,6 +51,9 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
           {indication && h.slug === "oxytocin" && <> {h.availability}</>}
+          {indication && h.slug === "semaglutide" && (
+            <> Ozempic and Rybelsus treat type 2 diabetes. Wegovy is approved for chronic weight management in eligible patients.</>
+          )}
           {indication && h.slug === "tirzepatide" && (
             <> Mounjaro treats type 2 diabetes. Zepbound is approved for chronic weight management in eligible patients
               and for moderate to severe obstructive sleep apnea in adults with obesity.</>
@@ -58,6 +61,11 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "semaglutide" && <>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}{h.lead}</p>
+        <p><a href="#evidence" className={styles.investigation}>Clinical evidence</a>{" "}
+          STEP 1 measured weight change. SELECT tracked cardiovascular events.</p>
+      </>}
       {(h.slug === "retatrutide" || h.slug === "tirzepatide") && <p><a href="#evidence" className={styles.investigation}>Clinical evidence</a>{" "}{h.lead}</p>}
       {indication && h.slug === "oxytocin" && <p><a href="#evidence" className={styles.investigation}>Investigational use</a>{" "}{h.lead}</p>}
     </div>
@@ -70,6 +78,10 @@ const claimHeadings = new Map([
   ["oxytocin", new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],
+  ])],
+  ["semaglutide", new Map([
+    ["33567185", "STEP 1 · weight change"],
+    ["37952131", "SELECT · cardiovascular events"],
   ])],
   ["tirzepatide", new Map([
     ["30473097", "Drug development"],

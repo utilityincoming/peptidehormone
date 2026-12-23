@@ -1,14 +1,18 @@
 import { expect, test } from "@playwright/test";
 import retatrutide from "../../src/lib/structures/retatrutide-receptors.json";
+import semaglutide from "../../src/lib/structures/semaglutide-receptors.json";
 import tirzepatide from "../../src/lib/structures/tirzepatide-receptors.json";
 
 for (const { name, structures, fullWidth, doi } of [
+  { name: "Semaglutide", structures: semaglutide.structures, fullWidth: 960, doi: "10.1016/j.celrep.2021.109374" },
   { name: "Retatrutide", structures: retatrutide.structures, fullWidth: 720, doi: "10.1038/s41421-024-00700-0" },
   { name: "Tirzepatide", structures: tirzepatide.structures, fullWidth: 960, doi: "10.1073/pnas.2116506119" },
 ]) {
   const slug = name.toLowerCase();
   const path = `/hormones/${slug}`;
-  const plateId = `#${slug}-complexes`;
+  const single = slug === "semaglutide";
+  const plateId = single ? "#semaglutide-complex" : `#${slug}-complexes`;
+  const labelFor = (short: string) => single ? `Enlarge ${short} semaglutide complex` : `Enlarge ${short} structure`;
 
   test(`${name} opens receptor-specific coordinate views and restores keyboard focus`, async ({ page }) => {
     const images: string[] = [];
@@ -27,11 +31,11 @@ for (const { name, structures, fullWidth, doi } of [
     expect(Math.min(...heights)).toBeGreaterThan(100);
 
     for (const { short, id, peptideResiduesModelled } of structures) {
-      const trigger = plate.getByRole("link", { name: `Enlarge ${short} structure` });
+      const trigger = plate.getByRole("link", { name: labelFor(short) });
       await trigger.press("Enter");
       const dialog = page.getByRole("dialog", { name: `${name} and ${short} · ${id}` });
       await expect(dialog).toBeVisible();
-      await expect(dialog).toContainText(`residues 1–${peptideResiduesModelled}`);
+      await expect(dialog).toContainText(single ? "residues 7–36" : `residues 1–${peptideResiduesModelled}`);
       for (const label of ["Complex", "Pocket", "Peptide"]) {
         const button = dialog.getByRole("button", { name: label, exact: true });
         await button.press("Enter");
@@ -55,13 +59,20 @@ for (const { name, structures, fullWidth, doi } of [
     for (const { id, short, resolution, peptideResiduesModelled } of structures) {
       const link = plate.getByRole("link", { name: `PDB ${id}` });
       await expect(link).toHaveAttribute("href", `https://www.rcsb.org/structure/${id}`);
-      const record = transcript.getByRole("listitem").filter({ hasText: short });
-      await expect(record).toContainText(`PDB ${id}, ${resolution.toFixed(2)} Å`);
-      await expect(record).toContainText(`residues 1–${peptideResiduesModelled}`);
-      const full = plate.getByRole("link", { name: `Enlarge ${short} structure` });
+      if (single) {
+        await expect(plate).toContainText("Cryo-EM · 2.50 Å");
+        await expect(transcript).toContainText("residues 7–36 in GLP-1 numbering");
+        await expect(transcript).toContainText("part of the linker attached to Lys26");
+        await expect(transcript).toContainText("lacks the terminal Gly37 and the C18 fatty diacid");
+      } else {
+        const record = transcript.getByRole("listitem").filter({ hasText: short });
+        await expect(record).toContainText(`PDB ${id}, ${resolution.toFixed(2)} Å`);
+        await expect(record).toContainText(`residues 1–${peptideResiduesModelled}`);
+      }
+      const full = plate.getByRole("link", { name: labelFor(short) });
       await expect(full).toHaveAttribute("href", `/artwork/${slug}/${id.toLowerCase()}-complex-${fullWidth}.webp`);
     }
-    await expect(transcript).toContainText("39 residues");
+    await expect(transcript).toContainText(single ? "31 residues" : "39 residues");
     await expect(plate.locator(".figure-credit a")).toHaveAttribute("href", `https://doi.org/${doi}`);
     await page.close();
   });
@@ -98,4 +109,18 @@ test("tirzepatide distinguishes product uses, human islets and clinical comparis
   ]) {
     await expect(claims.filter({ hasText: heading }).locator("a")).toHaveAttribute("href", new RegExp(source));
   }
+});
+
+test("semaglutide separates approved uses, human half-life and trial endpoints", async ({ page }) => {
+  await page.goto("/hormones/semaglutide");
+  const header = page.locator("#overview");
+  await expect(header.locator('a[href="#regulatory"]')).toHaveText("FDA-approved uses");
+  await expect(header).toContainText(/Ozempic and Rybelsus treat type 2 diabetes.*Wegovy.*weight management/);
+  await expect(header.locator('a[href="#pharmacokinetics"]')).toHaveText("Half-life");
+  await expect(header).toContainText("cannot tell you how long appetite suppression lasts");
+  await expect(header.locator('a[href="#evidence"]')).toHaveText("Clinical evidence");
+  await expect(header.getByText("View sequence")).toHaveAttribute("href", "#mechanism");
+  const claims = page.locator("#evidence ~ ul li");
+  await expect(claims.filter({ hasText: "STEP 1 · weight change" }).locator("a")).toHaveAttribute("href", /33567185/);
+  await expect(claims.filter({ hasText: "SELECT · cardiovascular events" }).locator("a")).toHaveAttribute("href", /37952131/);
 });

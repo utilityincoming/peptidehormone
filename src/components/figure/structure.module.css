@@ -111,3 +111,21 @@
 .thumbnail:hover span { color: var(--mineral); text-decoration: underline; text-underline-offset: .2em; }
 .comparison :global(.figure-text-body) li { margin-block: .6rem; }
 .comparison :global(.figure-credit) { overflow-wrap: anywhere; }
+
+.structure .accession { text-decoration: underline; text-underline-offset: .22em; padding-block: .3rem; }
+
+/* Anchor the two leader lines to the 7KI0 projection at every size. */
+.annotated .thumbnail { position: relative; display: block; aspect-ratio: 600 / 480; margin-top: .65rem; }
+.annotated .thumbnail img { width: 53.333333%; }
+.annotated .thumbnail svg:first-of-type {
+  position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--text-muted); stroke-width: 1.2;
+}
+.annotated circle { fill: var(--ink); stroke: white; stroke-width: 1.5; }
+.annotated .thumbnail span { position: absolute; transform: translateY(-50%); }
+.annotated span:first-of-type { right: 80%; top: 59.79%; }
+.annotated span:last-of-type { left: 70%; top: 24.17%; }
+.annotated .thumbnail svg:last-of-type {
+  position: absolute; bottom: 3%; right: 0; width: 2.5rem; height: 2.5rem;
+  padding: .65rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface-raised);
+}
+.annotated .thumbnail:hover svg:last-of-type { border-color: var(--mineral); }

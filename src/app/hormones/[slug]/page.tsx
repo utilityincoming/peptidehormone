@@ -4,6 +4,7 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
+import { SemaglutideStructure } from "@/components/figure/SemaglutideStructure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
 import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
 import styles from "@/components/monograph.module.css";
@@ -72,6 +73,12 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
+const illustratedSynopses = new Map([
+  ["semaglutide", "A long-acting peptide that activates the GLP‑1 receptor."],
+  ["tirzepatide", "A single peptide that activates both the GLP‑1 and GIP receptors."],
+  ["retatrutide", "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."],
+]);
+
 export default async function HormonePage({
   params,
 }: {
@@ -86,13 +93,9 @@ export default async function HormonePage({
   const related = hormonesByFamily(h.family).filter((x) => x.slug !== h.slug);
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
-  const incretin = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
-  const illustrated = h.slug === "oxytocin" || incretin !== null;
-  const synopsis = incretin === "tirzepatide"
-    ? "A single peptide that activates both the GLP‑1 and GIP receptors."
-    : incretin === "retatrutide"
-      ? "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."
-      : illustrated ? h.summary : h.lead;
+  const comparison = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
+  const illustrated = h.slug === "oxytocin" || h.slug === "semaglutide" || comparison !== null;
+  const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
@@ -162,10 +165,11 @@ export default async function HormonePage({
                 <p className={styles.synopsis}>{synopsis}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
-              {incretin && <IncretinStructure slug={incretin} n={nextFigure()} />}
+              {h.slug === "semaglutide" && <SemaglutideStructure n={nextFigure()} />}
+              {comparison && <IncretinStructure slug={comparison} n={nextFigure()} />}
               <div className={styles.context}>
                 <EvidenceSummary hormone={h} />
-                {h.slug !== "tirzepatide" && aliasesFor(h.slug).length > 0 && (
+                {h.slug !== "tirzepatide" && h.slug !== "semaglutide" && aliasesFor(h.slug).length > 0 && (
                   <p className="mt-3 text-sm text-secondary">
                     {h.slug === "retatrutide"
                       ? <>“{aliasesFor(h.slug).join(", ")}” is an unofficial nickname.</>

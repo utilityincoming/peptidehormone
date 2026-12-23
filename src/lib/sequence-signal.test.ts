@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import semaglutide from "./structures/semaglutide-receptors.json";
 import tirzepatide from "./structures/tirzepatide-receptors.json";
 
 const read = (path: string) => readFileSync(path, "utf8");
@@ -45,18 +46,33 @@ test("the opening complex matches the oxytocin story and retains both coordinate
   }
 });
 
+function oneLetterSequence(sequence: string[]) {
+  const codes: Record<string, string> = {
+    HIS: "H", ARG: "R", TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
+    ILE: "I", LEU: "L", LYS: "K", ALA: "A", GLN: "Q", VAL: "V", TRP: "W", PRO: "P",
+  };
+  return sequence.map(code => codes[code]).join("");
+}
+
+test("7KI0 uses GLP-1 numbering and omits the terminal Gly37 of semaglutide", () => {
+  const { structures, peptideSequence } = semaglutide;
+  assert.equal(structures.length, 1);
+  const [entry] = structures;
+  assert.deepEqual([entry.short, entry.id, entry.resolution], ["GLP-1R", "7KI0", 2.5]);
+  assert.deepEqual([entry.peptideStart, entry.peptideResiduesModelled], [7, 30]);
+  assert.equal(oneLetterSequence(peptideSequence), sequenceFor("semaglutide")?.residues);
+  assert.equal(peptideSequence[26 - entry.peptideStart], "LYS");
+  assert.equal(peptideSequence[entry.peptideResiduesModelled], "GLY");
+});
+
 test("the tirzepatide models cover the deposited portions of the catalog sequence", () => {
   const residues = sequenceFor("tirzepatide")?.residues;
   assert.equal(residues?.length, 39);
-  const codes: Record<string, string> = {
-    TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
-    ILE: "I", LEU: "L", LYS: "K", ALA: "A", GLN: "Q", VAL: "V", TRP: "W", PRO: "P",
-  };
   const { structures, peptideSequence } = tirzepatide;
   assert.deepEqual(structures.map(s => [s.short, s.id, s.resolution, s.peptideResiduesModelled]), [
     ["GLP-1R", "7RGP", 2.90, 31],
     ["GIPR", "7RBT", 3.08, 32],
   ]);
   assert.equal(peptideSequence.length, 32);
-  assert.equal(peptideSequence.map(code => codes[code]).join(""), residues?.slice(0, 32));
+  assert.equal(oneLetterSequence(peptideSequence), residues?.slice(0, 32));
 });
