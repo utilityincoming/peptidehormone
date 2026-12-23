@@ -15,7 +15,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("insulins-forgotten-twin")!;
 
-export const metadata: Metadata = insightMetadata(insight, "What is Amylin? Insulin's Twin Hormone and the Amylin Analogs — Reference Guide");
+export const metadata: Metadata = insightMetadata(insight, "What Is Amylin? How It Works Alongside Insulin After Meals");
 
 // External primary sources — named inline so each claim stays checkable.
 const REF = {

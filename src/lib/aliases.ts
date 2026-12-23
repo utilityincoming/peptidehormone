@@ -93,7 +93,7 @@ const profileSnippets: Partial<Record<string, { title?: string; description: str
     description: "Brenipatide is an investigational peptide that activates GIP and GLP-1 receptors. Phase 3 trials study alcohol use disorder and major depressive disorder.",
   },
   oxytocin: {
-    title: "Oxytocin and Its Role in Labor and Milk Release",
+    title: "How Oxytocin Stimulates Contractions and Milk Release",
     description: "Oxytocin is a peptide hormone made of nine amino acids. It stimulates uterine contractions during labor and milk ejection during breastfeeding.",
   },
   calcitonin: {
