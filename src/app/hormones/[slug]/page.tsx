@@ -4,7 +4,10 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
+import { AxisStructure, hasAxisStructure } from "@/components/figure/AxisStructure";
+import { AxisPathway } from "@/components/figure/AxisPathway";
 import { AnalogMap } from "@/components/figure/AnalogMap";
+import { EndocrineStructure, hasEndocrineStructure } from "@/components/figure/EndocrineStructure";
 import { CagrilintideStructure } from "@/components/figure/CagrilintideStructure";
 import { EloralintideMap } from "@/components/figure/EloralintideMap";
 import { MetabolicStructure } from "@/components/figure/MetabolicStructure";
@@ -77,7 +80,37 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
+const approvedProducts = new Map([
+  ["pth", "Teriparatide"], ["calcitonin", "Salmon calcitonin"],
+  ["cck", "Sincalide"], ["secretin", "Synthetic human secretin"],
+  ["leptin", "Metreleptin (Myalept)"], ["growth-hormone", "Somatropin"], ["igf-1", "Mecasermin"],
+  ["acth", "Repository corticotropin"],
+]);
+
 const illustratedSynopses = new Map([
+  ["pth", "A hormone released by the parathyroid glands when blood calcium falls. It helps restore calcium levels through its effects on bone and the kidneys."],
+  ["pthrp", "A protein that helps shape growing cartilage. Its first few amino acids resemble those of parathyroid hormone, and both activate the same receptor."],
+  ["calcitonin", "A hormone from thyroid C cells that slows the breakdown of bone by osteoclasts."],
+  ["cck", "A gut hormone that makes the gallbladder contract and stimulates the pancreas to release digestive enzymes."],
+  ["secretin", "A hormone released when acid enters the small intestine. It signals the pancreas to release bicarbonate, which helps neutralize the acid."],
+  ["motilin", "A gut hormone that helps coordinate waves of stomach and small intestinal contractions between meals."],
+  ["apelin", "A peptide signal that acts on the heart and blood vessels through the apelin receptor, also called APJ."],
+  ["elabela", "A second peptide that binds the apelin receptor. Studies in zebrafish linked Elabela to early heart development."],
+  ["growth-hormone", "A pituitary hormone that regulates growth and the use of fat and glucose for energy."],
+  ["igf-1", "A growth signal that carries many of the effects of growth hormone to tissues throughout the body."],
+  ["igf-2", "A growth factor that helps regulate development before birth."],
+  ["ghrh", "A signal from the hypothalamus that prompts the pituitary to make and release growth hormone."],
+  ["myostatin", "A protein that limits skeletal muscle growth."],
+  ["follistatin", "A binding protein that limits how much activin and myostatin can reach their receptors."],
+  ["activin-a", "A signaling protein made of two identical chains that helps regulate reproduction and muscle growth."],
+  ["crh", "A hypothalamic hormone that starts the pituitary response to stress."],
+  ["acth", "A pituitary hormone that stimulates the adrenal cortex to produce cortisol."],
+  ["alpha-msh", "A peptide that acts on melanocortin receptors involved in pigmentation and appetite."],
+  ["ghrelin", "A hormone from the stomach that stimulates hunger and growth hormone release."],
+  ["pyy", "An intestinal hormone that helps signal fullness after a meal."],
+  ["leptin", "Fat cells release leptin to signal how much energy the body has stored."],
+  ["somatostatin", "A hormone that slows the release of growth hormone, insulin and glucagon."],
+  ["vasopressin", "A hormone that helps the kidneys conserve water and can narrow blood vessels."],
   ["amylin", "A pancreatic hormone that slows gastric emptying and helps signal fullness after a meal."],
   ["amycretin", "One peptide that activates both GLP-1 and amylin receptors."],
   ["brenipatide", "A long-acting peptide that activates the GIP and GLP-1 receptors."],
@@ -107,7 +140,9 @@ export default async function HormonePage({
   const map = h.slug === "pramlintide" || h.slug === "amycretin" || h.slug === "brenipatide" || h.slug === "survodutide" ? h.slug : null;
   const metabolic = h.slug === "amylin" || h.slug === "eloralintide" || h.slug === "insulin" || h.slug === "liraglutide" ? h.slug : null;
   const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
-  const illustrated = h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
+  const endocrine = hasEndocrineStructure(h.slug) ? h.slug : null;
+  const axis = hasAxisStructure(h.slug) ? h.slug : null;
+  const illustrated = axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -179,6 +214,8 @@ export default async function HormonePage({
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
               {h.slug === "cagrilintide" && <CagrilintideStructure n={nextFigure()} />}
+              {axis && <AxisStructure slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
+              {endocrine && <EndocrineStructure slug={endocrine} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {map && <AnalogMap slug={map} n={nextFigure()} />}
               {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
               {single && <SingleReceptorStructure slug={single} n={nextFigure()} />}
@@ -266,6 +303,7 @@ export default async function HormonePage({
                   <OxytocinRelay n={nextFigure()} />
                 </div>
               )}
+              {axis && <div className="mt-8"><AxisPathway slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
               {figure && pathwayText && (
                 <div className="mt-8">
                   <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
@@ -351,6 +389,10 @@ export default async function HormonePage({
                       <div className="mt-1 font-display text-2xl font-semibold text-ink">
                         <MolecularWeight mass={h.mw} approximate={h.mwApprox} />
                       </div>
+                      {h.slug === "pyy" && (
+                        <p className="figure-note mt-2">Calculated for the amidated 34-residue form, PYY(3–36),
+                          from <a href="https://www.uniprot.org/uniprotkb/P10082/entry">UniProt P10082</a> residues 31–64.</p>
+                      )}
                       {claimByField["molecular_weight"] && (
                         <div className="mt-2.5">
                           <TierBadge
@@ -485,7 +527,9 @@ export default async function HormonePage({
                       US status · {statusLabel}
                     </span>
                     <span className="text-sm leading-6 text-ink/70">
-                      {h.abbr ?? h.name} is {regMeta.clause}.
+                      {h.slug === "crh"
+                        ? "The FDA approved ovine corticorelin (Acthrel) as a diagnostic. The manufacturer discontinued it."
+                        : <>{approvedProducts.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
                     </span>
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">

@@ -176,6 +176,57 @@ Searches by compound name, development identifiers and sequence returned no veri
 - **Survodutide** marks Ac4c2, Lys24 and the terminal Ala29 amide using the USAN statement of 28 February 2024.
 - **Brenipatide** distinguishes D-Tyr1, the two Aib residues, the two α-methylated residues and Lys17 using the USAN statement of 28 May 2025.
 
+## Appetite and pituitary hormones
+
+Each [receptor figure](../../src/components/figure/EndocrineStructure.tsx) links the deposited coordinates, primary paper and three full-size images in its text version. The SSTR2 views in 7T10 and 7T11 use the same camera rule. The two receptors on each of the somatostatin and octreotide pages are examples. Neither comparison measures potency.
+
+| Monograph | Human receptor and PDB record | Coordinate scope |
+| --- | --- | --- |
+| Ghrelin | GHS-R1a [7F9Y](https://www.rcsb.org/structure/7F9Y) | Chain C positions 0–14 correspond to residues 1–15. The Ser3 octanoyl group is OCA 101. |
+| Peptide YY | Y2 [7YON](https://www.rcsb.org/structure/7YON) | Chain L covers 3–7 and 17–36. The deposited Arg9→Gly variant falls inside the gap. The catalog shows native amidated PYY(3–36) from [P10082](https://www.uniprot.org/uniprotkb/P10082/entry), residues 31–64, with calculated average mass 4,148.6 Da (C184H288N56O54). |
+| Leptin | LEPR [8AVF](https://www.rcsb.org/structure/8AVF) | Chains A, C and E cover mature leptin. B, D and F are receptor constructs with a trimeric GCN4 zipper. Interpret the closed 3:3 model at 6.45 Å as an assembly view. |
+| Somatostatin-14 | SSTR2 [7T10](https://www.rcsb.org/structure/7T10) and SSTR4 [7XMS](https://www.rcsb.org/structure/7XMS) | Chain P covers 1–14 in 7T10. Chain L starts at Cys3 in 7XMS. |
+| Octreotide | SSTR2 [7T11](https://www.rcsb.org/structure/7T11) and SSTR5 [8X8N](https://www.rcsb.org/structure/8X8N) | Both include D-Phe1 and D-Trp4. 7T11 models threoninol as THO at position 8. 8X8N uses THR there. |
+| Vasopressin | V2 [7DW9](https://www.rcsb.org/structure/7DW9) | Chain C covers residues 1–9. NH2 10 represents the terminal amide. |
+
+Run `python -B scripts/render-endocrine.py` with the PyMOL environment above. For an offline run on one peptide, use e.g. `python -B scripts/render-endocrine.py /path/to/mmcif somatostatin` with uppercase PDB filenames. [Shared rendering code](../../scripts/render_structures.py) checks the file digest, citation, resolution and modeled receptor counts. The endocrine renderer verifies individual modeled residues and special bonds before drawing. Check the rendered views after any change in a deposition, especially missing coordinates and nonstandard termini.
+
+## Growth, muscle and stress pathways
+
+The [structure viewer](../../src/components/figure/AxisStructure.tsx) uses 12 deposited models for ten monographs. The [pathway explorer](../../src/components/figure/AxisPathway.tsx) connects GH release, feedback and IGF signaling, compares muscle ligands with their binding partners, and separates cortisol feedback from tissue-specific POMC processing. Its arrows summarize physiology. The crystal and cryo-EM views show only the experimental models. All alternative images, links and pathway explanations remain in the text versions.
+
+| Monograph | Model | Interpretation |
+| --- | --- | --- |
+| Growth hormone | [3HHR](https://www.rcsb.org/structure/3HHR) | One human hormone with two receptor ectodomains. Chain A covers 1–147 and 154–190. The deposited sequence ends before Phe191. |
+| IGF-1 | [5U8Q](https://www.rcsb.org/structure/5U8Q) | The second copy of A and B comes from biological assembly operation 2, (−x, −y, z). Only 48 of 70 IGF-1 positions have coordinates. |
+| IGF-2 | [6VWG](https://www.rcsb.org/structure/6VWG) and [6VWI](https://www.rcsb.org/structure/6VWI) | Open and closed IGF-1R head reconstructions from one study. The same camera rule uses receptor landmarks in both. Chain I covers 5–32 and 37–62. |
+| GHRH | [7CZ5](https://www.rcsb.org/structure/7CZ5) | Positions 1–28 of the 44-residue human hormone. |
+| Myostatin and follistatin | [3HH2](https://www.rcsb.org/structure/3HH2) | Mature mouse myostatin matches the human 109-residue sequence. Human follistatin-288 binds the dimer. |
+| Activin A and follistatin | [2P6A](https://www.rcsb.org/structure/2P6A) | Human activin A bound to human follistatin-315. The isolated follistatin view shows chain C. |
+| Activin A | [1S4Y](https://www.rcsb.org/structure/1S4Y) | Human activin A paired with mouse ActRIIB ectodomains. |
+| CRH | [6P9X](https://www.rcsb.org/structure/6P9X) | Human CRH residues 2–34 bound to CRHR1. |
+| ACTH | [8GY7](https://www.rcsb.org/structure/8GY7) | ACTH residues 1–18 at MC2R. The purple chain is MRAP1. |
+| α-MSH | [7F4D](https://www.rcsb.org/structure/7F4D) and [8W8W](https://www.rcsb.org/structure/8W8W) | MC1R includes residues 2–13 and MC3R includes 1–13. The MC3R credit links to the deposition because the record lacks a published primary citation. |
+
+Run `python -B scripts/render-axes.py` in the rendering environment described above. For one local record, use e.g. `python -B scripts/render-axes.py /path/to/mmcif 3HH2`. The [manifest](../../src/lib/structures/axes.json) records source hashes, methods, resolution, references, chain counts and modeled intervals. The renderer checks every selected ligand residue against its mature sequence, uses alternate location A where applicable, and leaves gaps unfilled. The two follistatin entries share complex and side images with their ligand pages. Review the alternate locations, crystallographic operations and species again before accepting revised coordinates.
+
+## Calcium, digestion and the apelin receptor
+
+Eight more monographs use 11 cryo-EM structures. Together the six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
+
+| Monograph | PDB record | What the figure shows |
+| --- | --- | --- |
+| PTH | [8FLQ](https://www.rcsb.org/structure/8FLQ) | PTH(1–34) bound to PTH1R. Chain P covers residues 1–32. The native hormone contains 84 residues. |
+| PTHrP | [8FLR](https://www.rcsb.org/structure/8FLR) | PTHrP(1–36) at PTH1R. Chain P covers 1–32. The sequence panel shows PTHrP(1–34). |
+| Calcitonin | [7TYO](https://www.rcsb.org/structure/7TYO) and [7TYH](https://www.rcsb.org/structure/7TYH) | Human calcitonin at CTR and at AMY2 (CTR with RAMP2). Chain P includes the disulfide between Cys1 and Cys7 and the amide on Pro32. |
+| CCK | [7MBX](https://www.rcsb.org/structure/7MBX) and [7MBY](https://www.rcsb.org/structure/7MBY) | Sulfated CCK-8 at CCK1R with Gs or an engineered Gq chimera. The purple chain shows only the alpha subunit. Both peptides include sulfated Tyr2 and amidated Phe8. |
+| Secretin | [6WI9](https://www.rcsb.org/structure/6WI9) | All 27 residues at the secretin receptor. Interpret the overall pose at 4.30 Å. |
+| Motilin | [8IBV](https://www.rcsb.org/structure/8IBV) | Chain C covers 1–19. Residues 20–22 are unresolved. |
+| Apelin | [8XZG](https://www.rcsb.org/structure/8XZG) | Chain L contains all 13 residues of pyroglutamyl apelin-13 bound to APJ. |
+| Elabela | [7W0O](https://www.rcsb.org/structure/7W0O) and [7W0N](https://www.rcsb.org/structure/7W0N) | APJ monomer and dimer with one ELA-32 per receptor, each resolved from Leu18 to Pro32. Both show a single Gi alpha subunit. The dimer close-up follows peptide D and receptor R. |
+
+Use the same `render-axes.py` command as above. The renderer also checks the modified residue codes TYS and PCA and verifies the modeled sulfate, amide, pyroglutamate and disulfide bonds. Verify both ELA-32 chains in the dimer when reviewing a new deposition.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

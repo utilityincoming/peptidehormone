@@ -1,0 +1,41 @@
+{
+  "sequence": "AGCKNFFWKTFTSC",
+  "structures": [
+    {
+      "id": "7T10",
+      "receptor": "SSTR2",
+      "title": "CryoEM structure of somatostatin receptor 2 in complex with somatostatin-14 and Gi3",
+      "sourceSha256": "b0e31f4ebe908bdb19a84082eba42238571cb5a31e1eb364fd51c4d22f82ab0b",
+      "year": 2022,
+      "doi": "10.1038/s41594-022-00727-5",
+      "pmid": 35210615,
+      "resolution": 2.5,
+      "receptorChains": {"R": 287},
+      "peptideChains": ["P"],
+      "firstPosition": 1,
+      "modeledRanges": [[1, 14]],
+      "credit": "Robertson et al., Nature Structural & Molecular Biology",
+      "complex": "Somatostatin-14 folds into the binding pocket of human SSTR2. Chain P includes all 14 residues.",
+      "detail": "The turn around Trp8 and Lys9 points into the receptor. Octreotide presents a related turn at the same receptor.",
+      "isolated": "A disulfide bond joins Cys3 and Cys14. The first two residues, Ala1 and Gly2, lie outside the ring."
+    },
+    {
+      "id": "7XMS",
+      "receptor": "SSTR4",
+      "title": "CryoEM structure of somatostatin receptor 4 (SSTR4) in complex with Gi1 and its endogeneous ligand SST-14",
+      "sourceSha256": "01b2fd72f4ae20fb3e72c2e4c5cfdaeb66bbf4b2260446ffebf12b6896c73505",
+      "year": 2022,
+      "doi": "10.1038/s41422-022-00679-x",
+      "pmid": 35739238,
+      "resolution": 2.9,
+      "receptorChains": {"R": 276},
+      "peptideChains": ["L"],
+      "firstPosition": 1,
+      "modeledRanges": [[3, 14]],
+      "credit": "Zhao et al., Cell Research",
+      "complex": "Human SSTR4 binds the same 14-residue hormone. This model resolves 12 residues of chain L.",
+      "detail": "The ring dips between the receptor helices. The receptor surface around the peptide differs from SSTR2.",
+      "isolated": "The coordinates begin at Cys3 and end at Cys14, the two residues that close the ring. Ala1 and Gly2 lack coordinates."
+    }
+  ]
+}

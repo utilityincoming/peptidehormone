@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { type ReactNode, useRef, useState } from "react";
+import { controlStates } from "@/lib/interaction-states";
+import { FigureSwitcher } from "./FigureSwitcher";
 import styles from "./structure.module.css";
 
 type View = { title?: string; label: string; alt: string; image: string; description: string };
@@ -32,21 +34,20 @@ export function StructureViewer({ title, views, children, label = "Enlarge struc
           <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
         </svg>
       </a>
-      <dialog ref={dialog} className={styles.viewer} aria-label={selected?.title ?? title} onClose={() => select(null)}>
+      <dialog data-structure-viewer ref={dialog} className={styles.viewer} aria-label={selected?.title ?? title} onClose={() => select(null)}>
         <div className={styles.toolbar}>
           <strong>{selected?.title ?? title}</strong>
           <form method="dialog"><button aria-label="Close structure viewer">×</button></form>
         </div>
         {selected && <>
           <Image width={1440} height={1440} unoptimized src={selected.image} alt={selected.alt} loading="eager" />
-          <div className={styles.options} role="group" aria-label="Structure views">
-            {views.map((view, i) => (
-              <button key={view.image} type="button" aria-pressed={index === i} onClick={() => select(i)}>{view.label}</button>
-            ))}
-          </div>
+          <FigureSwitcher inDialog label="Structure views" options={views.map(view => view.label)}
+            selected={index ?? 0} select={select} />
           <p aria-live="polite">{selected.description}</p>
         </>}
       </dialog>
     </>
   );
 }
+
+StructureViewer.states = controlStates("[data-structure-viewer] [data-figure-switcher] button", "[data-structure-viewer]:not([open])");

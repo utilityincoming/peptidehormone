@@ -3,6 +3,13 @@ import { expect, test, type Page } from "@playwright/test";
 // Plated routes so far. Rollout adds routes here until every figure is plated.
 const ROUTES = [
   "/", "/hormones/retatrutide", "/hormones/tirzepatide", "/hormones/oxytocin",
+  "/hormones/pth", "/hormones/pthrp", "/hormones/calcitonin", "/hormones/cck",
+  "/hormones/secretin", "/hormones/motilin", "/hormones/apelin", "/hormones/elabela",
+  "/hormones/growth-hormone", "/hormones/ghrh", "/hormones/igf-1", "/hormones/igf-2",
+  "/hormones/activin-a", "/hormones/follistatin", "/hormones/myostatin",
+  "/hormones/crh", "/hormones/acth", "/hormones/alpha-msh",
+  "/hormones/ghrelin", "/hormones/pyy", "/hormones/leptin",
+  "/hormones/somatostatin", "/hormones/octreotide", "/hormones/vasopressin",
   "/hormones/cagrilintide", "/hormones/amylin", "/hormones/pramlintide",
   "/hormones/amycretin", "/hormones/survodutide", "/hormones/brenipatide",
   "/hormones/eloralintide", "/hormones/liraglutide", "/hormones/exenatide", "/hormones/insulin",

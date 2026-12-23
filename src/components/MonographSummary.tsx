@@ -15,14 +15,14 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
   return (
     <dl className={styles.facts} aria-label="Molecular properties">
       <div>
-        <dt>Sequence</dt>
+        <dt>{h.slug === "pthrp" ? "Fragment sequence" : "Sequence"}</dt>
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
           {illustrated && h.slug !== "oxytocin" && !!count && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
-      <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
+      <div><dt>{h.slug === "pthrp" ? "Full protein mass" : "Molecular mass"}</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
       {h.halfLife && <div><dt>Half-life</dt><dd>{h.halfLife}</dd></div>}
       {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
     </dl>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,20 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "pth" && <> Teriparatide treats osteoporosis in people at high risk of fracture. Palopegteriparatide treats hypoparathyroidism in adults.</>}
+          {indication && h.slug === "calcitonin" && <> Injectable salmon calcitonin has uses including symptomatic Paget disease of bone. The figure shows human calcitonin.</>}
+          {indication && h.slug === "cck" && <> Sincalide (Kinevac) stimulates gallbladder contraction or pancreatic secretion during diagnostic tests.</>}
+          {indication && h.slug === "secretin" && <> Synthetic human secretin (ChiRhoStim) helps clinicians assess pancreatic function and test for gastrinoma.</>}
+          {indication && h.slug === "growth-hormone" && <> Somatropin treats growth hormone deficiency in children and adults. Other indications vary by product.</>}
+          {indication && h.slug === "igf-1" && <> Mecasermin (Increlex) treats growth failure in children aged two years and older with severe primary IGF-1 deficiency.</>}
+          {indication && h.slug === "acth" && <> Cosyntropin tests adrenal function. Repository corticotropin has therapeutic uses including infantile spasms.</>}
+          {indication && h.slug === "crh" && <> The FDA approved ovine corticorelin (Acthrel) for diagnostic testing in Cushing’s syndrome. The product was discontinued.</>}
+          {indication && h.slug === "leptin" && <> Metreleptin (Myalept) supplements diet to treat complications of leptin deficiency
+            in congenital or acquired generalized lipodystrophy.</>}
+          {indication && h.slug === "vasopressin" && <> Vasostrict raises blood pressure in adults with vasodilatory shock
+            who remain hypotensive despite fluids and catecholamines.</>}
+          {indication && h.slug === "octreotide" && <> Sandostatin Injection treats acromegaly in selected patients
+            and controls specific symptoms of metastatic carcinoid tumors and VIPomas.</>}
           {h.slug === "gip" && <> {h.lead}</>}
           {indication && h.slug === "glucagon" && <> Glucagon products such as Baqsimi and Gvoke treat severe hypoglycemia.</>}
           {h.slug === "glp-1" && <> FDA approvals apply to medicines such as semaglutide that activate the GLP-1 receptor.</>}
@@ -71,6 +85,60 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "growth-hormone" && <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
+        Nine adults received the same daily amount of GH continuously or in pulses. The two patterns had different effects on IGF-1 and fat breakdown.</p>}
+      {h.slug === "pth" && <p><a href="#evidence" className={styles.investigation}>Calcium response</a>{" "}{h.lead}</p>}
+      {h.slug === "pthrp" && <p><a href="#axis-pathway" className={styles.investigation}>Blood calcium</a>{" "}
+        Some tumors release enough PTHrP to raise blood calcium. Abaloparatide is a drug modeled on the amino end of PTHrP.</p>}
+      {h.slug === "calcitonin" && <p><a href="#evidence" className={styles.investigation}>Cell studies</a>{" "}
+        Researchers studied how calcitonin changes the activity of osteoclasts isolated from rats.</p>}
+      {h.slug === "cck" && <p><a href="#axis-pathway" className={styles.investigation}>Meal response</a>{" "}{h.lead}</p>}
+      {h.slug === "secretin" && <p><a href="#evidence" className={styles.investigation}>Discovery</a>{" "}{h.lead} Their experiments used dogs.</p>}
+      {h.slug === "motilin" && <p><a href="#axis-pathway" className={styles.investigation}>Fasting</a>{" "}{h.lead}</p>}
+      {h.slug === "apelin" && <p><a href="#evidence" className={styles.investigation}>Human studies</a>{" "}{h.lead} These brief infusions cannot establish long-term benefit.</p>}
+      {h.slug === "elabela" && <p><a href="#evidence" className={styles.investigation}>Discovery</a>{" "}{h.lead} Two teams identified a peptide made from it.</p>}
+      {h.slug === "igf-1" && <p><a href="#axis-pathway" className={styles.investigation}>GH response</a>{" "}{h.lead}</p>}
+      {h.slug === "igf-2" && <>
+        <p><a href="#mechanism" className={styles.investigation}>Receptor roles</a>{" "}
+          IGF-1R transmits growth signals. IGF-2R helps remove IGF-2 from circulation.</p>
+        <p><a href="#evidence" className={styles.investigation}>Gene expression</a>{" "}{h.lead}</p>
+      </>}
+      {h.slug === "ghrh" && <p><a href="#axis-pathway" className={styles.investigation}>Pituitary control</a>{" "}{h.lead}</p>}
+      {h.slug === "myostatin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Mouse study</a>{" "}{h.lead}</p>
+        <p><a href="#axis-pathway" className={styles.investigation}>Follistatin</a>{" "}
+          This binding protein can keep myostatin from reaching its receptors.</p>
+      </>}
+      {h.slug === "follistatin" && <p><a href="#axis-pathway" className={styles.investigation}>Isoforms</a>{" "}
+        The sequence shows follistatin-315. The myostatin complex contains the shorter follistatin-288.</p>}
+      {h.slug === "activin-a" && <p><a href="#axis-pathway" className={styles.investigation}>Shared receptors</a>{" "}{h.lead}</p>}
+      {h.slug === "crh" && <p><a href="#axis-pathway" className={styles.investigation}>Cortisol feedback</a>{" "}
+        Rising cortisol slows the release of both CRH and ACTH.</p>}
+      {h.slug === "acth" && <p><a href="#axis-pathway" className={styles.investigation}>Shared precursor</a>{" "}
+        Cells can process the protein POMC into ACTH or, with further processing, α-MSH.</p>}
+      {h.slug === "alpha-msh" && <p><a href="#evidence" className={styles.investigation}>Cell studies</a>{" "}{h.lead}</p>}
+      {h.slug === "ghrelin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}{h.lead}</p>
+        <p><a href="#mechanism" className={styles.investigation}>Active form</a>{" "}
+          A fatty acid attached to the third residue enables ghrelin to activate GHS-R1a.</p>
+      </>}
+      {h.slug === "pyy" && <>
+        <p><a href="#evidence" className={styles.investigation}>After meals</a>{" "}{h.lead}</p>
+        <p><a href="#mechanism" className={styles.investigation}>PYY(3–36)</a>{" "}
+          The enzyme DPP-4 removes the first two residues of PYY(1–36). The remaining 34-residue peptide activates Y2 receptors.</p>
+      </>}
+      {h.slug === "leptin" && <p><a href="#evidence" className={styles.investigation}>Fasting in mice</a>{" "}
+        Researchers studied how falling leptin levels contribute to hormonal changes during fasting.</p>}
+      {h.slug === "somatostatin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
+          In eight postmenopausal volunteers, growth hormone release rebounded after a somatostatin infusion ended.</p>
+        <p><Link href="/hormones/octreotide" className={styles.investigation}>Octreotide</Link>{" "}
+          This longer-acting analog retains a smaller disulfide ring.</p>
+      </>}
+      {h.slug === "octreotide" && <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+        The immediate-release injection has a half-life of 1.7–1.9 hours. Four weeks is the dosing interval for the long-acting depot.</p>}
+      {h.slug === "vasopressin" && <p><a href="#evidence" className={styles.investigation}>Receptor roles</a>{" "}
+        V2 receptors promote water retention in the kidneys. V1a receptors mediate contraction of vascular smooth muscle.</p>}
       {h.slug === "cagrilintide" && <>
         <p><a href="#evidence" className={styles.investigation}>Cagrilintide alone</a>{" "}
           At 26 weeks in phase 2, mean weight loss ranged from 6.0% to 10.8% across doses, versus 3.0% with placebo.</p>
@@ -157,6 +225,30 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["pth", new Map([["8954021", "Calcium control · seven volunteers"], ["11346808", "PTH(1–34) and fractures · clinical trial"]])],
+  ["pthrp", new Map([["35953108", "High blood calcium in cancer · review"]])],
+  ["calcitonin", new Map([["12632184", "Rat osteoclasts in culture"], ["10519914", "Calcium regulation · review"]])],
+  ["cck", new Map([["17940422", "Digestive responses · review"]])],
+  ["secretin", new Map([["16992627", "Pancreatic secretion in dogs"], ["38221598", "Bicarbonate secretion · review"]])],
+  ["motilin", new Map([["34153172", "Gut contractions during fasting · review"]])],
+  ["apelin", new Map([["9792798", "Isolation of apelin"], ["20385929", "Cardiovascular effects · human infusions"], ["43035494", "Water balance · human study"]])],
+  ["elabela", new Map([["24316148", "Heart development in zebrafish"], ["24407481", "Early development in zebrafish"]])],
+  ["growth-hormone", new Map([["19470622", "Continuous and pulsatile GH · human study"]])],
+  ["igf-1", new Map([["39930003", "Insulin and IGF receptors · review"]])],
+  ["igf-2", new Map([["IGF2 regulation review", "Gene expression in fetal liver · review"]])],
+  ["ghrh", new Map([["2874984", "Pituitary GH release · review"]])],
+  ["myostatin", new Map([["9139826", "Muscle growth in mice"]])],
+  ["follistatin", new Map([["9785474", "Activin binding · review"]])],
+  ["activin-a", new Map([["34520530", "Shared receptors · review"]])],
+  ["crh", new Map([["29719288", "Cortisol feedback · review"]])],
+  ["acth", new Map([["27547198", "Adrenal MC2R · review"]])],
+  ["alpha-msh", new Map([["15498881", "Hair follicle melanocytes"], ["9523335", "Skin melanocytes in culture"]])],
+  ["ghrelin", new Map([["10604470", "Discovery in rat stomach"], ["11739476", "Food intake · human crossover study"]])],
+  ["pyy", new Map([["12167864", "Meal response and human infusion study"]])],
+  ["leptin", new Map([["8717038", "Fasting response in mice"]])],
+  ["somatostatin", new Map([["14715838", "Growth hormone rebound · human study"], ["39116368", "Receptor subtypes · review"]])],
+  ["octreotide", new Map([["35210615", "SSTR2 structure"], ["38885377", "SSTR5 structure and activation"]])],
+  ["vasopressin", new Map([["11091117", "Renal and vascular receptors · review"]])],
   ["oxytocin", new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],

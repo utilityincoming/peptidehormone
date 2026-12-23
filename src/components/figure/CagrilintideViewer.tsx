@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import plate from "@/lib/structures/cagrilintide.json";
 import { StructureViewer } from "./StructureViewer";
+import { FigureSwitcher } from "./FigureSwitcher";
 import styles from "./structure.module.css";
 
 export function CagrilintideViewer() {
@@ -14,11 +15,8 @@ export function CagrilintideViewer() {
   const alt = `Amber cagrilintide binds the teal calcitonin receptor${ramp ? ` beside purple ${ramp}` : ""}.`;
   return (
     <div className={styles.molecule}>
-      <div role="group" aria-label="Receptor complex" className={styles.switcher}>
-        {plate.structures.map((s, index) => (
-          <button key={s.id} type="button" aria-pressed={index === current} onClick={() => select(index)}>{s.short}</button>
-        ))}
-      </div>
+      <FigureSwitcher label="Receptor complex" options={plate.structures.map(item => item.short)}
+        selected={current} select={select} />
       <div className={styles.record} aria-live="polite">
         <span>{ramp ? `CTR + ${ramp}` : "CTR alone"}</span>
         <a className={styles.accession} href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>

@@ -1,0 +1,23 @@
+{
+  "sequence": "GSSFLSPEHQRVQQRKESKKPPAKLQPR",
+  "structures": [
+    {
+      "id": "7F9Y",
+      "receptor": "GHS-R1a",
+      "title": "ghrelin-bound ghrelin receptor in complex with Gq",
+      "sourceSha256": "d4f5635334a05cf66dee2565228ef309af4e81279c136156c6280b24e0caf9bf",
+      "year": 2021,
+      "doi": "10.1038/s41467-021-25364-2",
+      "pmid": 34417468,
+      "resolution": 2.9,
+      "receptorChains": {"R": 285},
+      "peptideChains": ["C"],
+      "firstPosition": 0,
+      "modeledRanges": [[0, 14]],
+      "credit": "Wang et al., Nature Communications",
+      "complex": "Ghrelin enters the human growth hormone secretagogue receptor (GHS-R1a). The model covers the first 15 of 28 residues.",
+      "detail": "The purple eight-carbon chain on Ser3 extends into a second pocket beside the peptide backbone.",
+      "isolated": "Chain C uses positions 0–14 for mature residues 1–15. The octanoyl group attaches to Ser3, numbered 2 here. Residues 16–28 lack coordinates."
+    }
+  ]
+}

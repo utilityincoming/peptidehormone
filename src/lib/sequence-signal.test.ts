@@ -2,6 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import { getHormone } from "./hormones";
+import ghrelin from "./structures/ghrelin.json";
+import leptin from "./structures/leptin.json";
+import octreotide from "./structures/octreotide.json";
+import pyy from "./structures/pyy.json";
+import somatostatin from "./structures/somatostatin.json";
+import vasopressin from "./structures/vasopressin.json";
+import axes from "./structures/axes.json";
 import amylin from "./structures/amylin.json";
 import cagrilintide from "./structures/cagrilintide.json";
 import exenatide from "./structures/exenatide-receptors.json";
@@ -147,5 +155,70 @@ test("analog maps identify the catalog substitutions, linker and lipid sites", (
     assert.equal(seq.residues?.[lysine - 1], "K");
     assert.equal(seq.marks.find(m => m.kind === "acylation")?.at, lysine);
     assert.deepEqual([...seq.residues!.matchAll(/X/g)].map(match => match.index + 1), modified);
+  }
+});
+
+test("endocrine plates use the catalog form and ship all views of each deposited complex", () => {
+  for (const [slug, plate] of Object.entries({ ghrelin, leptin, octreotide, pyy, somatostatin, vasopressin })) {
+    assert.equal(plate.sequence, sequenceFor(slug)?.residues);
+    for (const s of plate.structures) {
+      assert.match(s.sourceSha256, /^[a-f0-9]{64}$/);
+      assert.match(s.doi, /^10\./);
+      const views = slug === "leptin" ? ["top", "hormone"] : ["pocket", "peptide"];
+      for (const asset of ["complex-480", "complex-960", "complex-1440", ...views.map(v => v + "-1440")]) {
+        const path = `public/artwork/${slug}/${s.id.toLowerCase()}-${asset}.webp`;
+        assert.ok(existsSync(path), path);
+      }
+    }
+  }
+  assert.deepEqual(ghrelin.structures[0].modeledRanges, [[0, 14]]);
+  assert.equal(ghrelin.sequence[2], "S");
+  assert.deepEqual(leptin.structures[0].peptideChains, ["A", "C", "E"]);
+  assert.deepEqual(leptin.structures[0].modeledRanges, [[22, 167]]);
+  assert.deepEqual(somatostatin.structures.map(s => s.modeledRanges), [[[1, 14]], [[3, 14]]]);
+  assert.equal(octreotide.sequence, "XCFXKTCX");
+  assert.equal(vasopressin.sequence, "CYFQNCPRG");
+});
+
+test("7YON differs from native PYY only at position 9, outside both modeled segments", () => {
+  const [{ firstPosition, depositedSequence, modeledRanges }] = pyy.structures;
+  assert.equal(firstPosition, 3);
+  // Average mass of the native C-terminal amide, C184H288N56O54.
+  const mass = 184 * 12.0107 + 288 * 1.00794 + 56 * 14.0067 + 54 * 15.9994;
+  assert.equal(getHormone("pyy")?.mw, Number(mass.toFixed(1)));
+  assert.deepEqual(modeledRanges, [[3, 7], [17, 36]]);
+  assert.equal(depositedSequence, pyy.sequence.replace("PRED", "PGED"));
+  assert.equal(depositedSequence[9 - firstPosition], "G");
+  for (const [a, b] of modeledRanges) {
+    assert.equal(depositedSequence.slice(a - firstPosition, b + 1 - firstPosition),
+      pyy.sequence.slice(a - firstPosition, b + 1 - firstPosition));
+  }
+});
+
+test("endocrine pathway structures track their catalog forms and coordinate limits", () => {
+  for (const [slug, residues] of Object.entries(axes.sequences)) {
+    assert.equal(sequenceFor(slug)?.residues, residues, slug);
+  }
+  assert.deepEqual(axes.entries["8FLQ"].modeled, { P: "1-32" });
+  assert.deepEqual(axes.entries["8FLR"].modeled, axes.entries["8FLQ"].modeled);
+  assert.deepEqual(axes.entries["7TYH"].receptorChains, { R: 369, E: 97 });
+  assert.deepEqual(axes.entries["7MBX"].modeled, axes.entries["7MBY"].modeled);
+  assert.deepEqual(axes.entries["8IBV"].modeled, { C: "1-19" });
+  assert.deepEqual(axes.entries["7W0O"].modeled, { D: "18-32" });
+  assert.deepEqual(axes.entries["7W0N"].modeled, { D: "18-32", E: "18-32" });
+  assert.equal(axes.sequences.acth.slice(0, 13), axes.sequences["alpha-msh"]);
+  assert.deepEqual(axes.entries["6VWG"].modeled, axes.entries["6VWI"].modeled);
+  assert.equal(axes.entries["3HHR"].modeled.A, "1-147,154-190");
+  assert.deepEqual(axes.entries["8GY7"].receptorChains, { R: 274, P: 51 });
+  for (const [id, entry] of Object.entries(axes.entries)) {
+    assert.equal(entry.id, id);
+    assert.match(entry.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.match(entry.citation, /^https:\/\/(doi.org|pubmed.ncbi.nlm.nih.gov)\//);
+    const extra = "R" in entry.receptorChains ? ["pocket", "peptide"] : ["side", "hormone"];
+    if (id === "3HH2" || id === "2P6A") extra.push("follistatin");
+    for (const asset of ["complex-480", "complex-960", "complex-1440", ...extra.map(v => v + "-1440")]) {
+      const file = `public/artwork/axes/${id.toLowerCase()}-${asset}.webp`;
+      assert.ok(existsSync(file), file);
+    }
   }
 });

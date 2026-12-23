@@ -126,7 +126,7 @@ export const SEQUENCES: PeptideSequence[] = [
     source: "UniProt P61278, somatostatin-14",
     marks: [
       ...termini(14, "Cyclic C-terminus."),
-      { at: [3, 14], kind: "disulfide", label: "Cys3–Cys14", detail: "The disulfide that closes the 14-residue ring." },
+      { at: [3, 14], kind: "disulfide", label: "Cys3–Cys14", detail: "The disulfide closes a 12-residue ring. Ala1 and Gly2 lie outside it." },
     ],
   },
   {
@@ -377,7 +377,7 @@ export const SEQUENCES: PeptideSequence[] = [
     residues: "IKPEAPREDASPEELNRYYASLRHYLNLVTRQRY",
     source: "UniProt P10082, peptide YY(3–36) — the DPP-4-truncated active form",
     marks: [
-      ...termini(34, "C-terminal tyrosine amide (Tyr34)."),
+      ...termini(34, "C-terminal tyrosine amide (Tyr36 in full-length PYY, position 34 of this chain)."),
     ],
   },
   {

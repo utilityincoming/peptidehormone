@@ -1321,7 +1321,6 @@ const BASE: Entry[] = [
       "How does PYY3-36 reduce appetite via the Y2 receptor?",
       "How do PYY and GLP-1 work together after a meal?",
     ],
-    mw: 4311,
     mwApprox: true,
   },
   {
@@ -3076,7 +3075,8 @@ const PROPS: Record<string, Pick<Hormone, "mw" | "mwApprox" | "halfLife" | "half
   vasopressin: { mw: 1084.2, halfLife: "~15–30 min", halfLifeMin: 20 },
   crh: { mw: 4757.5, halfLife: "~minutes (biphasic clearance)", halfLifeMin: 30 },
   trh: { mw: 362.4, halfLife: "~2–5 min", halfLifeMin: 4 },
-  pyy: { mw: 4309.7, mwApprox: true, halfLife: "~minutes", halfLifeMin: 8 },
+  // Human PYY(3–36), UniProt P10082 residues 31–64, amidated. C184H288N56O54.
+  pyy: { mw: 4148.6, mwApprox: true, halfLife: "~minutes", halfLifeMin: 8 },
   cck: { mw: 1143.3, mwApprox: true, halfLife: "~1–2.5 min", halfLifeMin: 2 },
   secretin: { mw: 3039.5, halfLife: "~4 min", halfLifeMin: 4 },
   motilin: { mw: 2698.1, halfLife: "~4–5 min", halfLifeMin: 5 },

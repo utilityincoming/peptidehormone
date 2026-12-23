@@ -1,0 +1,23 @@
+{
+  "sequence": "CYFQNCPRG",
+  "structures": [
+    {
+      "id": "7DW9",
+      "receptor": "V2",
+      "title": "Cryo-EM structure of human V2 vasopressin receptor in complex with an Gs protein",
+      "sourceSha256": "5a4a30203bd2abf1c069658368358d5dcacc72f9f55ea5c3fa617580a6093270",
+      "year": 2021,
+      "doi": "10.1038/s41422-021-00480-2",
+      "pmid": 33742150,
+      "resolution": 2.6,
+      "receptorChains": {"R": 278},
+      "peptideChains": ["C"],
+      "firstPosition": 1,
+      "modeledRanges": [[1, 9]],
+      "credit": "Zhou et al., Cell Research",
+      "complex": "Arginine vasopressin binds the human V2 receptor, which helps the kidney conserve water. This view shows the renal receptor subtype.",
+      "detail": "The six-residue ring lies inside V2. The short tail extends toward the outer surface of the receptor.",
+      "isolated": "Chain C includes all nine residues and the terminal amide on Gly9. Cys1 and Cys6 close the ring. Phe3 and Arg8 distinguish vasopressin from oxytocin."
+    }
+  ]
+}
