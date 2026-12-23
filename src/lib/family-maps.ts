@@ -16,7 +16,7 @@ export const FAMILY_MAPS = {
   "incretins-metabolic": {
     title: "Receptor network", caption: "One peptide can reach several receptors.",
     lead: "GLP-1 and GIP carry news of a meal from the gut to the pancreas. Some drugs combine their signals in one molecule. Others add glucagon activity or block GIP signaling.",
-    receptors: ["GLP1R", "GIPR", "GCGR", "AMY1", "CALCR", "INSR", "AMY3", "AMY2"],
+    receptors: ["GLP1R", "GIPR", "GCGR", "AMY1", "CALCR", "INSR", "AMY3", "AMY2", "AMY"],
     views: [
       ["Native", "glp-1", "GLP-1, GIP and glucagon each activate their own receptor in this comparison. Glucagon acts on the liver to raise blood glucose."],
       ["Single", "semaglutide", "Semaglutide activates GLP-1R. Its longer duration changes how long the signal lasts."],
@@ -30,7 +30,7 @@ export const FAMILY_MAPS = {
   "growth-repair": {
     title: "Growth hormone axis", caption: "Feedback shapes growth hormone pulses.",
     lead: "Growth hormone rises in pulses. Signals from the brain and stomach help set the timing. IGF-1 feeds back from the liver and other tissues to limit further release.",
-    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5", "GHSR", "GHR", "SSTR1", "SSTR3", "SSTR4", "IGF2R"],
+    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5", "GHSR", "GHR", "SSTR1", "SSTR3", "SSTR4", "IGF2R", "INSR_A"],
     views: [
       ["Release", "ghrh", "The hypothalamus releases GHRH. It stimulates the anterior pituitary to secrete GH, which promotes IGF-1 production in the liver and other tissues."],
       ["Ghrelin", "ghrelin", "Ghrelin from the stomach can increase growth hormone release through GHS-R1a. GHRH uses a different receptor."],
@@ -103,7 +103,7 @@ export const FAMILY_MAPS = {
   adipokines: {
     title: "Signals from fat cells", caption: "Leptin and adiponectin reach different tissues.",
     lead: "Fat cells release leptin and adiponectin into the blood. Follow leptin to the brain and adiponectin to the liver and skeletal muscle.",
-    receptors: ["LEPR", "ADIPOR1", "ADIPOR2"],
+    receptors: ["LEPR", "ADIPOR1", "ADIPOR2", "CDH13"],
     views: [
       ["Brain", "leptin", "Leptin reaches the hypothalamus, where its receptor helps regulate appetite. A fall in circulating leptin during fasting signals a decline in available energy."],
       ["Muscle", "adiponectin", "In muscle cell experiments, adiponectin activated AMPK and increased glucose uptake and fatty acid oxidation. AdipoR1 is abundant in skeletal muscle."],
@@ -114,7 +114,7 @@ export const FAMILY_MAPS = {
   "muscle-tgfb": {
     title: "Ligand access", caption: "Follistatin covers the receptor-binding surfaces.",
     lead: "Myostatin limits muscle growth. Activin A uses some of the same receptors. A soluble protein called follistatin can capture either signal before it reaches the cell.",
-    receptors: ["ACVR2B"],
+    receptors: ["ACVR2B", "ACVR2A"],
     views: [
       ["Myostatin", "myostatin", "Mature myostatin forms a dimer. Binding to a type II receptor such as ActRIIB helps recruit a type I receptor. The resulting signal limits muscle growth."],
       ["Activin A", "activin-a", "Activin A can bind ActRIIA or ActRIIB. The type II receptor activates a type I partner, which passes the signal to SMAD2 and SMAD3 inside the cell."],
@@ -139,7 +139,7 @@ export const FAMILY_MAPS = {
   repair: {
     title: "Evidence by study", caption: "The experiment sets the limit of each conclusion.",
     lead: "A chemical reaction, a cell experiment and a clinical trial answer different questions. Explore what researchers measured for four peptides in this group.",
-    receptors: [],
+    receptors: ["IRR", "VSIG4", "IL22RA2"],
     views: [
       ["Glutathione", "glutathione", "Glutathione helps cells manage oxidation. The enzyme glutathione reductase converts oxidized glutathione back to its reduced form. This reaction alone says little about tissue healing."],
       ["TB-500", "tb-500", "In a cell migration experiment, a five-residue breakdown product increased migration. The tested seven-residue fragment did not show the same effect. The study did not measure healing in people."],
@@ -151,7 +151,7 @@ export const FAMILY_MAPS = {
   mitochondrial: {
     title: "Mitochondrial DNA", caption: "Two short sequences overlap different ribosomal RNA genes.",
     lead: "The sequences for MOTS-c and humanin map to mitochondrial DNA. Researchers have studied their effects in cells and animals and measured endogenous peptides in people.",
-    receptors: [],
+    receptors: ["HN_COMPLEX"],
     views: [
       ["MOTS-c", "mots-c", "The 12S ribosomal RNA gene contains the sequence for the 16-residue peptide MOTS-c. Researchers linked it to AMPK activity in cells and studied insulin sensitivity in mice."],
       ["Humanin", "humanin", "The 24-residue form of humanin maps to the 16S ribosomal RNA gene. In neuronal cell models, researchers implicated a receptor complex containing CNTFRα, WSX-1 and gp130."],

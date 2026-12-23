@@ -6,6 +6,8 @@ import { atlasPath, type AtlasId } from "@/lib/atlas";
 import { controlStates } from "@/lib/interaction-states";
 import styles from "./atlas.module.css";
 
+const displayName = (id: AtlasId) => id === "INSR_A" ? "IR-A" : id === "HN_COMPLEX" ? "Humanin" : id;
+
 export type ComparisonRow = { id: AtlasId; signal: string; text: string; measurement?: string };
 
 export function ReceptorComparison({ current, title, rows, source, credit }: {
@@ -22,7 +24,7 @@ export function ReceptorComparison({ current, title, rows, source, credit }: {
       {rows.map(({ id, signal, measurement }) => {
         const value = measurement?.match(/^IC50 >?([\d.]+) nM$/)?.[1];
         return <button type="button" disabled={rows.length === 1} key={id} aria-pressed={active.id === id} onClick={() => select(id)}>
-          <strong>{id}</strong><span>{measurement ?? signal}</span>
+          <strong>{displayName(id)}</strong><span>{measurement ?? signal}</span>
           {value && <span aria-hidden="true" className={styles.track}>
             <span style={{ width: 100 * (1 + Math.log10(Number(value))) / 3 + "%" }} />
             {measurement?.includes(">") && <b>→</b>}
@@ -31,11 +33,14 @@ export function ReceptorComparison({ current, title, rows, source, credit }: {
       })}
     </div>
     <p aria-live="polite" className={styles.comparisonText}><strong>{active.signal}. </strong>{active.text}</p>
-    <noscript><ul>{rows.map(row => <li key={row.id}>{row.id} · {row.measurement ?? row.signal}. {row.text}</li>)}</ul></noscript>
+    <noscript><ul>{rows.map(row => <li key={row.id}>{displayName(row.id)} · {row.measurement ?? row.signal}. {row.text}</li>)}</ul></noscript>
     <nav aria-label={title}>{rows.filter(row => row.id !== current).map(({ id }) =>
-      <Link key={id} href={atlasPath(id)}>{id}</Link>)}</nav>
+      <Link key={id} href={atlasPath(id)}>{displayName(id)}</Link>)}</nav>
     <a href={source}>{credit}</a>
     {rows.some(row => row.id === "AMY1") && <> · <Link href="/hormones/eloralintide">Eloralintide evidence</Link></>}
+    {rows.some(row => row.id === "IRR") && <> · <a href="https://pubmed.ncbi.nlm.nih.gov/32345869/">Mouse graft study</a></>}
+    {rows.some(row => row.id === "CDH13") && <> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5427265/">T-cadherin binding</a></>}
+    {rows.some(row => row.id === "INSR_A") && <> · <a href="https://pubmed.ncbi.nlm.nih.gov/24389353/">IR-A signaling</a></>}
     {rows.some(row => row.id === "MC5R") && <> · <a href="https://pubmed.ncbi.nlm.nih.gov/9413988/">Mouse gland study</a></>}
   </section>;
 }

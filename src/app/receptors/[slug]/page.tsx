@@ -10,8 +10,7 @@ import { getFamily } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
 import { figureRegistry } from "@/lib/figure-registry";
 import { pageMetadata } from "@/lib/meta";
-import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
-import { ACTION_LABELS } from "@/lib/receptor-actions";
+import { atlasEvidence } from "@/lib/atlas-evidence";
 import styles from "@/components/atlas/atlas.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,10 +32,12 @@ export default async function ReceptorPage({ params }: Props) {
   const family = getFamily(entry.family)!;
   const path = atlasPath(entry.id);
   const ligands = HORMONES.flatMap(h => {
-    const source = sourceForAction(h, entry.id);
-    return source ? [{ h, source, action: documentedAction(h, entry.id) } as const] : [];
+    const source = atlasEvidence(h, entry.id);
+    return source ? [{ h, source, action: source.action } as const] : [];
   });
   const next = figureRegistry();
+  const binding = ligands.some(l => l.action === "binding");
+  const proposed = entry.id === "IRR" || entry.id === "HN_COMPLEX";
   const includesInactive = ligands.some(l => l.action === "inactive");
 
   return <>
@@ -79,13 +80,13 @@ export default async function ReceptorPage({ params }: Props) {
       <Container className={styles.body}>
         <ReceptorPathway entry={entry} n={next()} />
         <section id="ligands">
-          <h2>{includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
-          <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>
+          <h2>{binding ? "Measured binding" : proposed ? "Evidence for the proposed complex" : includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
+          {binding ? <p>Binding alone cannot establish receptor activation.</p> : proposed ? <p>The proposed mechanism depends on the experimental model.</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
           <ul className={styles.ligands}>
             {ligands.map(({ h, source, action }) => <li key={h.slug}>
               <div>
                 <Link href={`/hormones/${h.slug}`}>{h.name}</Link>
-                <span className="action-label" data-action={action}>{ACTION_LABELS[action]}</span>
+                <span className="action-label" data-action={action}>{source.label}</span>
               </div>
               <p>{source.finding}</p>
               <a href={source.url}>{source.title}</a>

@@ -48,3 +48,37 @@ export function ReceptorDiagram({ cyclase, stages }: {
     <p className={styles.note} aria-live="polite">{stages[selected][1]}</p>
   </div>;
 }
+
+export function ProposedComplex({ humanin, stages }: {
+  humanin: boolean; stages: readonly (readonly [string, string])[];
+}) {
+  const [selected, select] = useState(0);
+  const chains = humanin ? ["CNTFRα", "WSX-1", "gp130"] : ["EPOR", "CD131"];
+  const ink = (stage: number) => selected === stage ? "var(--plate-ligand)" : "var(--plate-receptor-text)";
+  return <div className={styles.binding}>
+    <FigureSwitcher label="Proposed components" options={stages.map(([label]) => label)} selected={selected} select={select} />
+    <svg viewBox="0 0 380 234" className={styles.membrane} role="img"
+      aria-label={humanin ? "Proposed surface complex with lipid-anchored CNTFRα beside membrane-spanning WSX-1 and gp130" :
+        "Proposed pairing of EPOR and CD131 across a cell membrane"}>
+      <rect y="126" width="380" height="34" rx="5" fill="var(--plate-receptor-text)" opacity=".13"/>
+      <g fontSize="15" fill="currentColor" textAnchor="middle">
+        <text x="190" y="23">{humanin ? "Humanin" : "Cibinetide"}</text>
+        <path d="M158 42 q8 -19 16 0 t16 0 t16 0 t16 0" stroke={ink(0)} strokeWidth="6" strokeLinecap="round" fill="none"/>
+        {chains.map((chain, i) => {
+          const tether = humanin && i === 0;
+          return <g key={chain} transform={`translate(${190 + (i - (chains.length - 1) / 2) * 104} 0)`}>
+            <text y="78">{chain}</text>
+            <g fill={ink(1)}>
+              <rect x="-20" y="88" width="40" height="31" rx="13"/>
+              {tether ? <path d="M-3 116h6v9l7 14H4l-4-9-4 9h-6l7-14Z"/> :
+                <rect x="-6" y="115" width="12" height="62" rx="6"/>}
+            </g>
+            {!tether && <circle cy="183" r="9" fill={ink(2)}/>}
+          </g>;
+        })}
+        <text x="190" y="220">Inside the cell</text>
+      </g>
+    </svg>
+    <p className={styles.note} aria-live="polite">{stages[selected][1]}</p>
+  </div>;
+}

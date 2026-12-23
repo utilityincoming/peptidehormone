@@ -3,7 +3,7 @@ import { ATLAS, atlasPath } from "../../src/lib/atlas";
 import { MODELS } from "../../src/lib/atlas-structures";
 import { FAMILY_MAPS } from "../../src/lib/family-maps";
 import { HORMONES } from "../../src/lib/hormones";
-import { sourceForAction } from "../../src/lib/receptor-sources";
+import { atlasEvidence } from "../../src/lib/atlas-evidence";
 
 async function fits(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -81,11 +81,11 @@ for (const { id, family } of ATLAS) {
       await expect(groups.getByRole("button")).toHaveCount(5);
       await expect(groups.getByRole("button", { name: /SSTR4/ })).toContainText("IC50 >100 nM");
     }
-    if (id === "MC3R") await expect(groups.getByRole("button")).toHaveCount(5);
+    if (id === "MC3R" || id === "AMY2" || id === "AMY") await expect(groups.getByRole("button")).toHaveCount(5);
     if (id === "MC2R") await expect(groups).toHaveCount(2);
-    if (id === "NPY2R" || id === "AMY2" || id === "AVPR1B") await expect(groups.getByRole("button")).toHaveCount(4);
+    if (id === "NPY2R" || id === "AVPR1B") await expect(groups.getByRole("button")).toHaveCount(4);
     for (const group of await groups.all()) {
-      await expect(group.locator('button[aria-pressed=true] strong')).toHaveText(id);
+      await expect(group.locator('button[aria-pressed=true] strong')).toHaveText(id === "INSR_A" ? "IR-A" : id === "HN_COMPLEX" ? "Humanin" : id);
       const texts = new Set<string>();
       const buttons = await group.getByRole("button").all();
       for (const button of buttons) {
@@ -96,7 +96,13 @@ for (const { id, family } of ATLAS) {
       expect(texts.size).toBe(buttons.length);
       await expect(group.locator('nav a')).toHaveCount(buttons.length - 1);
     }
-    const expected = HORMONES.filter(h => sourceForAction(h, id)).map(h => "/hormones/" + h.slug);
+    if (id === "CDH13" || id === "VSIG4" || id === "IL22RA2") {
+      await expect(page.locator("#ligands .action-label")).toHaveText("Binding only");
+      await expect(plate).toContainText(id === "IL22RA2" ? "IL-22" : "Isolated domain");
+    }
+    if (id === "IRR" || id === "HN_COMPLEX") await expect(plate).toContainText("Proposed complex");
+    if (id === "CDH13") await expect(plate).toContainText("20 conformers");
+    const expected = HORMONES.filter(h => atlasEvidence(h, id)).map(h => "/hormones/" + h.slug);
     await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);
     const links = page.locator('#ligands a[href^="/hormones"]');
     expect(await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).toEqual(expected);

@@ -1,4 +1,4 @@
-import { ReceptorDiagram } from "./ReceptorDiagram";
+import { ReceptorDiagram, ProposedComplex } from "./ReceptorDiagram";
 import { Fragment } from "react";
 import { type AtlasEntry, type AtlasId, atlasImage } from "@/lib/atlas";
 import { MODELS } from "@/lib/atlas-structures";
@@ -8,6 +8,12 @@ import { BindingViewer } from "./BindingViewer";
 import styles from "./atlas.module.css";
 
 const captions: Partial<Record<AtlasId, string>> = {
+  AMY: "Cagrilintide at three amylin receptor subtypes.",
+  INSR_A: "IGF-2 at two levels of receptor occupancy.",
+  ACVR2A: "A single ActRIIA contact with activin A.",
+  CDH13: "The first repeat of human T-cadherin.",
+  VSIG4: "The extracellular domain of CRIg.",
+  IL22RA2: "IL-22 bound to its soluble decoy.",
   AMY1: "Cagrilintide with and without RAMP1.",
   OXTR: "Oxytocin in the receptor pocket.",
   GHRHR: "The amino end of GHRH enters the receptor.",
@@ -52,6 +58,24 @@ const captions: Partial<Record<AtlasId, string>> = {
 };
 
 export function BindingPlate({ entry, n }: { entry: AtlasEntry; n: string }) {
+  if (entry.id === "HN_COMPLEX" || entry.id === "IRR") {
+    const humanin = entry.id === "HN_COMPLEX";
+    const stages = humanin ? [
+      ["Humanin", "Researchers tested how humanin protected cultured neuronal cells from injury."],
+      ["Partners", "A lipid anchors CNTFRα outside the cell. WSX-1 and gp130 cross the membrane and can carry a signal inside."],
+      ["Response", "Reducing individual components weakened the response. The drawing leaves the binding site and number of copies open."],
+    ] as const : [
+      ["Cibinetide", "Researchers designed cibinetide from part of erythropoietin and studied its effects on transplanted islets in mice."],
+      ["Partners", "The hypothesis pairs the erythropoietin receptor (EPOR) with the common beta chain CD131. The geometry and number of copies remain open."],
+      ["Response", "A change in graft function can reveal a biological effect. It cannot by itself identify the receptor that carried the signal."],
+    ] as const;
+    return <FigurePlate id="receptor-structures" n={n} pair={inkPairForFamily(entry.family)} className={styles.plate}
+      label="Proposed complex" reference="Schematic" caption={humanin ? "Three candidate components at the cell surface." : "Two receptor chains in the repair hypothesis."}
+      credit={<a href={`https://pubmed.ncbi.nlm.nih.gov/${humanin ? "19386761" : "32345869"}/`}>{humanin ? "Neuronal cell study" : "Mouse graft study"}</a>}
+      textVersion={<ol>{stages.map(([label, text]) => <li key={label}><strong>{label}. </strong>{text}</li>)}</ol>}>
+      <ProposedComplex humanin={humanin} stages={stages} />
+    </FigurePlate>;
+  }
   if (entry.id === "AVPR1B" || entry.id === "NPR2") {
     const cyclase = entry.id === "NPR2";
     const stages = cyclase ? [
@@ -71,20 +95,21 @@ export function BindingPlate({ entry, n }: { entry: AtlasEntry; n: string }) {
     </FigurePlate>;
   }
   const models = MODELS[entry.id];
+  const domain = entry.id === "CDH13" || entry.id === "VSIG4";
   const studies = [...new Set(models.map(m => m.study))];
   return <FigurePlate id="receptor-structures" n={n} pair={inkPairForFamily(entry.family)} className={styles.plate}
-    label={[...new Set(models.map(m => m.method))].join(" · ")} reference={entry.id.startsWith("ADIPOR") ? "Receptor structure" : models.length === 1 ? "Bound complex" : `${models.length} complexes`}
+    label={[...new Set(models.map(m => m.method))].join(" · ")} reference={domain ? "Isolated domain" : entry.id.startsWith("ADIPOR") ? "Receptor structure" : models.length === 1 ? "Bound complex" : `${models.length} complexes`}
     caption={captions[entry.id] ?? `Peptides bound to ${entry.symbol}.`}
     requiredTerms={models.map(m => m.id)}
     credit={studies.map((url, i) => <Fragment key={url}>{i > 0 && " · "}<a href={url}>{url.startsWith("https://pubmed.") ? (url.includes("37524700") ? "MC5R study" : "de Vos et al. (1992)") : url.replace("https://doi.org/", "")}</a></Fragment>)}
     textVersion={<>
-      <p>{entry.id === "CCK1R" ? "Amber marks CCK-8, teal the receptor and purple the G protein partner." : models[0].colors} The first view shows the complex. The links below open the other views of the same experiment.</p>
-      {entry.id === "NPR3" ? <p>Each crystal has its own orientation and scale. Residue ranges follow mature hormone numbering.</p> : models.length > 1 && <p>Matching receptor backbone positions set the orientation. Each angle keeps a fixed scale across the structures. Independent experiments can differ in their constructs and resolution.</p>}
+      <p>{entry.id === "CCK1R" ? "Amber marks CCK-8, teal the receptor and purple the G protein partner." : models[0].colors} The links below open the other views of the same experiment.</p>
+      {entry.id === "INSR_A" || entry.id === "AMY" ? <p>Each reconstruction has its own orientation and scale.</p> : entry.id === "NPR3" ? <p>Each crystal has its own orientation and scale. Residue ranges follow mature hormone numbering.</p> : models.length > 1 && <p>Matching receptor backbone positions set the orientation. Each angle keeps a fixed scale across the structures. Independent experiments can differ in their constructs and resolution.</p>}
       {entry.id === "IGF1R" && <p>The views align the first 235 receptor positions where both sequence and coordinates match. The crystal assembly includes a second symmetry-related copy. The two cryo-EM models cover only the head. None shows the intracellular kinase.</p>}
-      <p>{entry.id.startsWith("ADIPOR") ? "These crystals contain no adiponectin." : entry.id === "ACVR2B" ? "B and D identify the activin chains." : "Numbers identify modeled residues."} {entry.id === "CCK1R" ? "Only the alpha subunit of each G protein appears here." : "The drawings omit G proteins."} These structures alone cannot establish potency or clinical benefit.</p>
+      <p>{entry.id.startsWith("ADIPOR") ? "These crystals contain no adiponectin." : entry.id === "ACVR2B" ? "B and D identify the activin chains." : ""} {entry.id === "CCK1R" ? "Only the alpha subunit of each G protein appears here." : "The drawings omit G proteins."} These structures alone cannot establish potency or clinical benefit.</p>
       <ol>{models.map(m => <li key={m.id}>
-        <strong>{m.ligand} · {m.span}</strong> · {m.method} · <a href={`https://www.rcsb.org/structure/${m.id}`}>PDB {m.id}</a> · {m.resolution.toFixed(2)} Å.
-        {" "}{m.note} <a href={atlasImage(m.id, "complex", 1440, m.folder)}>Complex</a>
+        <strong>{m.ligand} · {m.span}</strong> · {m.method} · <a href={`https://www.rcsb.org/structure/${m.id}`}>PDB {m.id}</a> · {m.scale}.
+        {" "}{m.note} <a href={atlasImage(m.id, "complex", 1440, m.folder)}>{domain ? "Domain" : "Complex"}</a>
         <ul>{m.details.map(view => <li key={view.image}><a href={view.image}>{view.label}</a>. {view.description}</li>)}</ul>
       </li>)}</ol>
     </>}>

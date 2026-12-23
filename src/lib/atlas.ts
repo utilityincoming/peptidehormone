@@ -99,14 +99,37 @@ export const ATLAS = [
     lead: "NPR-C captures natriuretic peptides at the cell surface and helps remove them from circulation. Compare how three peptide rings fit between its outer domains." },
   { id: "IGF2R", symbol: "IGF2R", name: "IGF-2 receptor", family: "growth-repair",
     lead: "IGF2R captures IGF-2 and carries it into cells for degradation. By reducing free IGF-2, this receptor limits how much reaches growth-promoting receptors." },
+  { id: "AMY", symbol: "AMY", name: "Amylin receptors", family: "incretins-metabolic",
+    lead: "A single calcitonin receptor can pair with three different partners. Switch between them to see how each accommodates cagrilintide." },
+  { id: "INSR_A", symbol: "IR-A", name: "Insulin receptor isoform A", family: "growth-repair",
+    lead: "IGF-2 can activate the shorter form of the insulin receptor. Two structures capture different numbers of growth factor molecules on the same receptor type." },
+  { id: "ACVR2A", symbol: "ACVR2A", name: "Activin receptor type IIA", family: "muscle-tgfb",
+    lead: "Activin A brings two types of receptor together. ActRIIA binds the growth factor and phosphorylates a type I partner that carries the signal onward." },
+  { id: "CDH13", symbol: "CDH13", name: "T-cadherin", family: "adipokines",
+    lead: "A lipid anchor holds T-cadherin on the outer face of the cell. It captures large assemblies of adiponectin despite lacking a tail inside the cell." },
+  { id: "HN_COMPLEX", symbol: "Humanin", name: "Proposed humanin receptor", family: "mitochondrial",
+    lead: "Which proteins help neurons respond to humanin? Cell experiments implicate three surface proteins in a protective response to this mitochondrial peptide." },
+  { id: "IRR", symbol: "IRR", name: "Innate repair receptor", family: "repair",
+    lead: "Researchers have proposed that two cytokine receptor chains work together in tissue protection. Experiments with cibinetide and clinical measurements address different parts of that hypothesis." },
+  { id: "VSIG4", symbol: "VSIG4", name: "Complement receptor CRIg", family: "repair",
+    lead: "Macrophages use CRIg to recognize particles tagged by complement. A separate experiment measured how full-length thymosin β4 binds to this protein." },
+  { id: "IL22RA2", symbol: "IL22RA2", name: "Interleukin-22 binding protein", family: "repair",
+    lead: "This soluble protein captures IL-22 before it can reach a cell surface receptor. Researchers have also measured binding to thymosin β4, with the functional consequences still open." },
 ] as const satisfies readonly { id: ReceptorId; symbol: string; name: string; family: string; lead: string }[];
 
 export type AtlasEntry = (typeof ATLAS)[number];
 export type AtlasId = AtlasEntry["id"];
 export function receptorClass(id: AtlasId) {
   switch (id) {
+    case "AMY": return "Class B1 GPCR with RAMP";
+    case "INSR_A": return "Receptor tyrosine kinase";
+    case "CDH13": return "GPI-anchored cadherin";
+    case "HN_COMPLEX": return "Proposed cytokine receptor complex";
+    case "IRR": return "Proposed cytokine receptor complex";
+    case "VSIG4": return "Complement receptor";
+    case "IL22RA2": return "Soluble cytokine binding protein";
     case "GHR": case "LEPR": return "Class I cytokine receptor";
-    case "ACVR2B": return "Receptor serine/threonine kinase";
+    case "ACVR2A": case "ACVR2B": return "Receptor serine/threonine kinase";
     case "IGF2R": return "Mannose 6-phosphate receptor";
     case "NPR3": return "Natriuretic peptide clearance receptor";
     case "ADIPOR1": case "ADIPOR2": return "Adiponectin receptor · PAQR family";

@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies 48 receptor routes, search results and sitemap entries. 46 pages share 66 distinct depositions. AVPR1B and NPR2 use interactive schematics. The CTR control (9BUB) appears on both AMY1 and CALCR. The cagrilintide complex 9BQ3 appears on both AMY2 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+The [atlas registry](../../src/lib/atlas.ts) supplies 56 receptor routes, search results and sitemap entries. The 52 structure pages share 72 distinct depositions. AVPR1B, NPR2, HN_COMPLEX and IRR use interactive schematics. The [structure list](../../src/lib/atlas-structures.ts) records each model and its detail views. The [evidence selector](../../src/lib/atlas-evidence.ts) supports 107 pairings with an action source and three with binding evidence alone. Both the receptor pages and hormone profiles use this selector for reciprocal links.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |
@@ -365,6 +365,21 @@ The [target manifest](../../src/lib/structures/atlas-targets.json) records the S
 | IGF2R | 2V5P | Receptor B domains 11–13 contact IGF-2 chain C at this interface. The peptide has coordinates for positions 6–29 and 40–63. |
 
 NPR3 reuses the ANP, BNP and CNP monograph projections from 1YK0, 1YK1 and 1JDP with separate orientations and scales. The catalog uses the human NPR-C record for clearance. IGF2R also has a clearance action. A structure containing a different ligand or no peptide has a null catalog slug. The AVPR1B and NPR2 model arrays are empty. Their [membrane diagrams](../../src/components/atlas/ReceptorDiagram.tsx) highlight the ligand, receptor and intracellular machinery in sequence. They do not imply resolved atomic coordinates.
+
+### Receptor domains, occupancy and proposed complexes
+
+Run `python -B scripts/render-atlas-domains.py /path/to/cif` with the six mmCIF files named by uppercase PDB ID. Append space-separated IDs to rebuild a subset. The [manifest](../../src/lib/structures/atlas-domains.json) pins each source file by SHA-256 and records experimental metadata and chain lengths. The renderer checks each partner for contact with the selected receptor within 5 Å.
+
+| Page | Deposit | Scope |
+| --- | --- | --- |
+| AMY | 9BP3, 9BQ3, 9BTW | Reuse the cagrilintide projections for CTR paired with RAMP1, RAMP2 and RAMP3. These independent views complement the aligned CTR comparisons on AMY1 and CALCR, which share 9BUB. |
+| IR-A | 8VJB, 8VJC | Symmetric and asymmetric IGF-2 complexes have four and three modeled ligand chains respectively. Each reconstruction has its own orientation and scale. |
+| ACVR2A | 7U5P | Chain A contacts one activin A subunit B. The figure isolates this pair. |
+| CDH13 | 2V37 | Show conformer 1 of 20 for the human EC1 domain. Solution NMR has no diffraction resolution. The adiponectin measurement used a mouse fusion protein. |
+| VSIG4 | 2ICC | Isolated human CRIg domain A. |
+| IL22RA2 | 3G9V | Soluble IL-22 binding protein A with IL-22 B. |
+
+For VSIG4 and IL22RA2 the [binding study](https://pubmed.ncbi.nlm.nih.gov/41467542/) tested full-length thymosin β4. Neither structure contains this peptide. Keep those measurements separate from receptor activation and TB-500. The proposed humanin and innate repair assemblies use schematics with no inferred binding site or stoichiometry.
 
 ### Family maps
 

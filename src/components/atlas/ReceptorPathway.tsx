@@ -514,6 +514,88 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: string[
         verbs: ["binds", "routes to"], text: "The same receptor recognizes mannose 6-phosphate tags on lysosomal enzymes at other sites. It sorts these enzymes from the Golgi into carriers that deliver them to endosomes." },
     ],
   },
+  AMY: {
+    title: "What defines an amylin receptor?", caption: "Each partner gives CTR a different pharmacology.",
+    sources: [["40204768", "Three receptor structures"], ["41109426", "Eloralintide assays"], ["33727283", "Pramlintide assays"]],
+    views: [
+      { label: "Assembly", steps: [["CTR", "Core receptor"], ["AMY", "Receptor family"], ["RAMP", "Partner 1, 2 or 3"]],
+        verbs: ["joins", "joins"], inward: true, text: "AMY names a family. The number in AMY1, AMY2 or AMY3 identifies which receptor activity-modifying protein pairs with CTR." },
+      { label: "Signaling", steps: [["Cagrilintide", "Analog", "cagrilintide"], ["AMY", "Gs coupling"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "Cagrilintide can activate all three pairs. Through Gs, the receptor stimulates adenylyl cyclase to produce cyclic AMP." },
+      { label: "Selectivity", steps: [["Eloralintide", "Analog", "eloralintide"], ["AMY1", "CTR + RAMP1"], ["cAMP", "Cell assay"]],
+        verbs: ["activates", "raises"], text: "Eloralintide required a lower concentration at AMY1 than at CTR alone for a half-maximal response. This comparison comes from a cell assay. The images above show cagrilintide." },
+    ],
+  },
+  INSR_A: {
+    title: "How IGF-2 reaches an insulin receptor", caption: "Alternative splicing changes the extracellular receptor.",
+    sources: [["24389353", "IGF-2 signaling"], ["10.1038/s41467-024-46990-6", "IGF-2 occupancy"]],
+    views: [
+      { label: "Splicing", steps: [["INSR", "Gene"], ["Exon 11", "Skipped"], ["IR-A", "Short isoform"]],
+        verbs: ["splicing", "yields"], text: "When a cell skips exon 11 in the insulin receptor transcript, the resulting protein lacks twelve amino acids present in IR-B. This changes how the receptor recognizes IGF-2." },
+      { label: "Signaling", steps: [["IGF-2", "Growth factor", "igf-2"], ["IR-A", "Cell surface"], ["Kinase", "Inside cell"]],
+        verbs: ["binds", "activates"], text: "IGF-2 can stimulate tyrosine phosphorylation of IR-A. Counting the occupied sites in a reconstruction cannot tell us how strong that signal was in a cell." },
+    ],
+  },
+  ACVR2A: {
+    title: "How activin recruits a kinase partner", caption: "Two receptor types pass the signal into the cell.",
+    sources: [["P27037", "ActRIIA"], ["10.1016/j.jbc.2022.102076", "Activin recognition"], ["34520530", "Activin signaling"]],
+    views: [
+      { label: "Recruitment", steps: [["Activin A", "Dimer", "activin-a"], ["ActRIIA", "Type II"], ["ALK4", "Type I"]],
+        verbs: ["binds", "recruits"], text: "Activin A binds the extracellular domain of a type II receptor. The resulting complex recruits a type I receptor such as ALK4." },
+      { label: "Phosphorylation", steps: [["ActRIIA", "Kinase"], ["ALK4", "Kinase"], ["SMAD2/3", "Effectors"]],
+        verbs: ["activates", "modifies"], text: "ActRIIA phosphorylates ALK4. Activated ALK4 phosphorylates SMAD2 and SMAD3, which can join SMAD4 and regulate transcription in the nucleus." },
+    ],
+  },
+  CDH13: {
+    title: "Where adiponectin accumulates", caption: "A surface anchor and a binding assay answer different questions.",
+    sources: [["https://pmc.ncbi.nlm.nih.gov/articles/PMC5427265/", "Adiponectin binding"], ["P55290", "Human T-cadherin"]],
+    views: [
+      { label: "Surface", steps: [["Adiponectin", "Multimers", "adiponectin"], ["T-cadherin", "Outer surface"], ["GPI", "Lipid anchor"]],
+        verbs: ["binds", "tethers"], inward: true, text: "A glycosylphosphatidylinositol (GPI) anchor holds T-cadherin in the membrane. Larger forms of adiponectin can accumulate at that surface without a receptor tail extending into the cell." },
+      { label: "Assay", steps: [["Multimers", "Adiponectin"], ["CDH13–Fc", "Mouse protein"], ["Apparent Kd", "1.0 nM"]],
+        verbs: ["bind", "yields"], text: "The assay used purified multimeric adiponectin and mouse T-cadherin fused to Fc. The authors counted adiponectin in trimer equivalents. Several contacts can contribute to the apparent affinity." },
+    ],
+  },
+  HN_COMPLEX: {
+    title: "Testing a candidate humanin receptor", caption: "Two experiments test which proteins respond to humanin.",
+    sources: [["19386761", "Cell experiments"]],
+    views: [
+      { label: "Loss of function", steps: [["Humanin", "Peptide", "humanin"], ["F11 cells", "Knockdown"], ["Protection", "Weaker"]],
+        verbs: ["tested in", "show"], text: "Researchers reduced expression of individual candidate components in neuronal cells. The loss of protection implicated the proteins in the response to humanin." },
+      { label: "Reconstitution", steps: [["Humanin", "Peptide", "humanin"], ["Subunits", "Three proteins"], ["Complex", "In vitro"]],
+        verbs: ["added to", "assemble"], text: "In a separate binding assay, humanin promoted association of CNTFRα, WSX-1 and gp130. The experiment leaves open how much this complex contributes to protection in people." },
+    ],
+  },
+  IRR: {
+    title: "What did cibinetide studies measure?", caption: "A mouse graft and a human nerve study use different endpoints.",
+    sources: [["32345869", "Islet grafts"], ["28475703", "Sarcoidosis trial"]],
+    views: [
+      { label: "Mouse grafts", steps: [["Cibinetide", "ARA-290", "ara-290"], ["Islet graft", "Mouse"], ["Function", "Graft outcome"]],
+        verbs: ["tested in", "assess"], text: "The investigators studied pancreatic islet transplantation in mice. They proposed a role for EPOR and CD131, but graft function alone cannot demonstrate direct binding." },
+      { label: "Human trial", steps: [["Cibinetide", "Study drug", "ara-290"], ["Sarcoidosis", "Trial"], ["Cornea", "Nerve fibers"]],
+        verbs: ["tested in", "measured"], text: "A trial in people with sarcoidosis found a change in corneal nerve fiber area at one dose. The pain results were inconclusive. Neither endpoint identifies a receptor." },
+    ],
+  },
+  VSIG4: {
+    title: "What does CRIg recognize?", caption: "Complement recognition and peptide binding come from different experiments.",
+    sources: [["Q9Y279", "CRIg function"], ["41467542", "Thymosin β4 binding"]],
+    views: [
+      { label: "Complement", steps: [["C3b", "Particle tag"], ["CRIg", "Macrophage"], ["Uptake", "Particle"]],
+        verbs: ["binds", "supports"], text: "Complement fragments such as C3b coat particles. CRIg on macrophages recognizes those tags and helps the cells engulf the particles." },
+      { label: "Thymosin β4", steps: [["Thymosin β4", "Full length", "thymosin-beta-4"], ["VSIG4", "Immobilized"], ["Kd", "3.56 µM"]],
+        verbs: ["binds", "yields"], text: "Surface plasmon resonance detected binding to immobilized VSIG4. The experiment leaves open whether thymosin β4 changes complement recognition or uptake." },
+    ],
+  },
+  IL22RA2: {
+    title: "How a soluble receptor intercepts IL-22", caption: "A decoy can change how much cytokine reaches a cell.",
+    sources: [["Q969J5", "IL-22 binding protein"], ["41467542", "Thymosin β4 binding"]],
+    views: [
+      { label: "Cytokine", steps: [["IL-22", "Cytokine"], ["IL-22BP", "Soluble decoy"], ["Free IL-22", "Less available"]],
+        verbs: ["binds", "reduces"], text: "IL-22 binding protein captures IL-22 outside the cell. Bound cytokine is less available to activate IL-22 receptors on epithelial cells." },
+      { label: "Thymosin β4", steps: [["Thymosin β4", "Full length", "thymosin-beta-4"], ["IL-22BP", "Immobilized"], ["Kd", "9.69 µM"]],
+        verbs: ["binds", "yields"], text: "A separate assay measured binding of full-length thymosin β4. Whether it competes with IL-22 remains open. The assay gives no affinity for the shorter TB-500 fragment." },
+    ],
+  },
 };
 
 export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) {
@@ -571,6 +653,7 @@ function Comparisons({ current }: { current: AtlasId }) {
       { id: "CALCR", signal: "CTR alone", text: "CTR binds calcitonin without a partner. The CTR page pairs the same ligands with and without RAMP2 while keeping the receptor frame fixed." },
       { id: "AMY1", signal: "CTR + RAMP1", text: "Eloralintide activated AMY1 more potently than CTR alone in cell assays. Its monograph separates those data from the structural examples here." },
       { id: "AMY2", signal: "CTR + RAMP2", text: "The AMY2 structure shows RAMP2 beside CTR. Both human calcitonin and cagrilintide have been captured with this pair." },
+      { id: "AMY", signal: "Family overview", text: "AMY groups the three CTR and RAMP pairs. A family-level result can leave the specific partner unresolved." },
       { id: "AMY3", signal: "CTR + RAMP3", text: "The same core receptor pairs with RAMP3. Cagrilintide binds all four assemblies. Their structures alone cannot rank their contributions to appetite." },
     ] },
     { title: "Where vasopressin and oxytocin act", source: "https://pubmed.ncbi.nlm.nih.gov/11091117/", credit: "Vasopressin receptors", rows: [
@@ -579,8 +662,9 @@ function Comparisons({ current }: { current: AtlasId }) {
       { id: "AVPR2", signal: "V2 · Kidney", text: "In collecting ducts, cyclic AMP helps move aquaporin-2 to the urine-facing membrane, conserving water." },
       { id: "OXTR", signal: "OXTR · Uterus", text: "Oxytocin activates its own receptor on uterine smooth muscle. A calcium rise supports contraction." },
     ] },
-    { title: "Adiponectin in muscle and liver", source: "https://pubmed.ncbi.nlm.nih.gov/12802337/", credit: "Adiponectin receptor biology", rows: [
+    { title: "Three adiponectin binding proteins", source: "https://pubmed.ncbi.nlm.nih.gov/12802337/", credit: "Adiponectin receptor biology", rows: [
       { id: "ADIPOR1", signal: "Muscle · AMPK", text: "AdipoR1 is abundant in skeletal muscle. AMPK activation helps increase fuel use. Both receptor types can occur in the same tissue." },
+      { id: "CDH13", signal: "Surface capture", text: "T-cadherin concentrates multimeric adiponectin at the membrane. Its lipid anchor leaves no intracellular tail." },
       { id: "ADIPOR2", signal: "Liver · PPARα", text: "AdipoR2 supports lipid metabolism in the liver. PPARα regulates the expression of fatty acid oxidation enzymes." },
     ] },
     { title: "Which receptors make cyclic GMP?", source: "https://pubmed.ncbi.nlm.nih.gov/33530911/", credit: "Natriuretic peptide physiology", rows: [
@@ -596,9 +680,22 @@ function Comparisons({ current }: { current: AtlasId }) {
       { id: "CCK1R", signal: "Sulfated CCK", text: "CCK1R strongly favors sulfated CCK. Gallbladder smooth muscle uses this signal to help release bile." },
       { id: "CCK2R", signal: "CCK and gastrin", text: "CCK2R recognizes the shared carboxyl end of CCK and gastrin and depends less on sulfation." },
     ] },
-    { title: "Two destinations for IGF-2", source: "https://www.uniprot.org/uniprotkb/P11717/entry", credit: "IGF2R function", rows: [
+    { title: "Three destinations for IGF-2", source: "https://www.uniprot.org/uniprotkb/P11717/entry", credit: "IGF2R function", rows: [
       { id: "IGF1R", signal: "Kinase signaling", text: "IGF-2 can activate IGF1R and initiate a growth signal through its intracellular tyrosine kinase." },
+      { id: "INSR_A", signal: "IR-A signaling", text: "IGF-2 can also activate the short isoform of the insulin receptor, another receptor tyrosine kinase." },
       { id: "IGF2R", signal: "Capture and sorting", text: "IGF2R lacks that kinase. It can remove IGF-2 from the extracellular space and sort lysosomal enzymes." },
+    ] },
+    { title: "Two type II activin receptors", source: "https://doi.org/10.1016/j.jbc.2022.102076", credit: "Activin recognition", rows: [
+      { id: "ACVR2A", signal: "ActRIIA", text: "The human structure here isolates a contact between one activin A chain and the extracellular domain of ActRIIA." },
+      { id: "ACVR2B", signal: "ActRIIB", text: "The ActRIIB structure pairs mouse receptor domains with human activin A. Species and construct differences complicate direct comparisons." },
+    ] },
+    { title: "Evidence for proposed complexes", source: "https://pubmed.ncbi.nlm.nih.gov/19386761/", credit: "Humanin cell study", rows: [
+      { id: "HN_COMPLEX", signal: "Humanin", text: "Researchers altered receptor components in cultured cells to test which proteins contributed to humanin responses." },
+      { id: "IRR", signal: "Cibinetide", text: "The mouse study measured graft outcomes. Direct evidence of the proposed receptor arrangement would require a separate experiment." },
+    ] },
+    { title: "Full-length thymosin β4 in one binding study", source: "https://pubmed.ncbi.nlm.nih.gov/41467542/", credit: "Surface plasmon resonance · Fig. 9g", rows: [
+      { id: "VSIG4", signal: "Kd 3.56 µM", text: "The lower dissociation constant indicates tighter binding to VSIG4 under these assay conditions. It cannot predict a cellular response." },
+      { id: "IL22RA2", signal: "Kd 9.69 µM", text: "The soluble decoy bound the same peptide with lower affinity in this assay. The measurement leaves the binding site unresolved." },
     ] },
     { title: "Five melanocortin receptors", source: "https://pubmed.ncbi.nlm.nih.gov/21208604/", credit: "POMC processing and physiology", rows: [
       { id: "MC1R", signal: "Skin · α-MSH", text: "Melanocytes use MC1R to regulate pigment production. The signal can act locally within skin." },

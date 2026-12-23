@@ -1,0 +1,90 @@
+{
+  "8VJB": {
+    "id": "8VJB",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Cryo-EM structure of short form insulin receptor (IR-A) with four IGF2 bound, symmetric conformation.",
+    "resolution": 3.6,
+    "sourceSha256": "157159d7da0d229ea1fb6ecbc294e861fbb310fdef8d129406b9eb89a86e6953",
+    "citation": "https://doi.org/10.1038/s41467-024-46990-6",
+    "receptorChains": {
+      "A": 816,
+      "B": 816
+    },
+    "partnerChains": {
+      "C": 42,
+      "D": 54,
+      "E": 42,
+      "F": 54
+    }
+  },
+  "8VJC": {
+    "id": "8VJC",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Cryo-EM structure of short form insulin receptor (IR-A) with three IGF2 bound, asymmetric conformation.",
+    "resolution": 3.8,
+    "sourceSha256": "024716955b6fbd266e95bdab52b7c473f7a2d80fd674bb4a27003127cf45023c",
+    "citation": "https://doi.org/10.1038/s41467-024-46990-6",
+    "receptorChains": {
+      "A": 787,
+      "B": 802
+    },
+    "partnerChains": {
+      "C": 42,
+      "D": 54,
+      "E": 41
+    }
+  },
+  "7U5P": {
+    "id": "7U5P",
+    "method": "X-RAY DIFFRACTION",
+    "title": "CRYSTAL STRUCTURE OF THE ACTIVIN RECEPTOR TYPE-2A LIGAND BINDING DOMAIN IN COMPLEX WITH ACTIVIN-A",
+    "resolution": 3.14,
+    "sourceSha256": "5ffa0843572da4b92535dc1699053533454b3c348c8e9921ae57130df3e6946e",
+    "citation": "https://doi.org/10.1016/j.jbc.2022.102076",
+    "receptorChains": {
+      "A": 94
+    },
+    "partnerChains": {
+      "B": 112
+    }
+  },
+  "2V37": {
+    "id": "2V37",
+    "method": "SOLUTION NMR",
+    "title": "Solution structure of the N-terminal extracellular domain of human T- cadherin",
+    "resolution": null,
+    "sourceSha256": "7818881c5070c9eb61cd0aec4a09102b822501f62c5e98eaea9483f0df2b808f",
+    "citation": "https://doi.org/10.1074/jbc.M708335200",
+    "receptorChains": {
+      "A": 105
+    },
+    "partnerChains": {},
+    "models": 20
+  },
+  "2ICC": {
+    "id": "2ICC",
+    "method": "X-RAY DIFFRACTION",
+    "title": "Extracellular Domain of CRIg",
+    "resolution": 1.2,
+    "sourceSha256": "412e989943446bda0e14bd8a45ef829e2071701ee432164e255a8c26c764fc7a",
+    "citation": "https://doi.org/10.1038/nature05263",
+    "receptorChains": {
+      "A": 119
+    },
+    "partnerChains": {}
+  },
+  "3G9V": {
+    "id": "3G9V",
+    "method": "X-RAY DIFFRACTION",
+    "title": "Crystal structure of a soluble decoy receptor IL-22BP bound to interleukin-22",
+    "resolution": 2.756,
+    "sourceSha256": "545a5abdba31e836b0da678f61f7d99d28d08dda604a52dcb06b0d5e1b5beaa7",
+    "citation": "https://doi.org/10.1016/j.febslet.2009.03.006",
+    "receptorChains": {
+      "A": 173
+    },
+    "partnerChains": {
+      "B": 134
+    }
+  }
+}

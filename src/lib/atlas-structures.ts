@@ -9,6 +9,7 @@ import glucagon from "./structures/glucagon-receptors.json";
 import cagrilintide from "./structures/cagrilintide.json";
 import somatostatin from "./structures/somatostatin.json";
 import octreotide from "./structures/octreotide.json";
+import domains from "./structures/atlas-domains.json";
 import targets from "./structures/atlas-targets.json";
 import { entries } from "./structures/axes.json";
 import oxytocin from "./structures/oxytocin-signal.json";
@@ -18,9 +19,9 @@ import insulin from "./structures/insulin.json";
 import leptin from "./structures/leptin.json";
 import vasopressin from "./structures/vasopressin.json";
 
-const experiments = { ...entries, ...targets };
+const experiments = { ...entries, ...targets, ...domains };
 
-type Source = { id: string; resolution: number; doi: string };
+type Source = { id: string; resolution: number | null; doi: string };
 const sources: Source[] = [
   ...[glp, sema, exenatide, tirzepatide, retatrutide, gip, glucagon, cagrilintide,
     somatostatin, octreotide, ghrelin, leptin, vasopressin, pyy].flatMap(file => file.structures as Source[]),
@@ -41,6 +42,55 @@ type Display = {
 };
 
 const displays: Partial<Record<string, Display>> = {
+  "2V37": {
+    folder: "atlas", colors: "Teal marks the isolated receptor domain.",
+    details: [
+      { label: "Side", file: "side", description: "The side view follows the folded first cadherin repeat." },
+      { label: "Top", file: "top", description: "The end view shows the width of EC1. The remaining repeats and lipid anchor lie outside this fragment." },
+    ],
+  },
+  "2ICC": {
+    folder: "atlas", colors: "Teal marks the isolated receptor domain.",
+    details: [
+      { label: "Side", file: "side", description: "The side view shows the two faces of the immunoglobulin fold." },
+      { label: "Top", file: "top", description: "Looking along the domain reveals the packing of its beta sheets." },
+    ],
+  },
+  "3G9V": {
+    folder: "atlas",
+    details: [
+      { label: "Side", file: "side", description: "The side view separates the two domains of the soluble binding protein." },
+      { label: "Top", file: "top", description: "The end view shows how IL-22 sits against both domains. The crystal contains no thymosin β4." },
+    ],
+  },
+  "7U5P": {
+    folder: "atlas",
+    details: [
+      { label: "Side", file: "side", description: "The side view shows the contact between receptor chain A and activin chain B." },
+      { label: "Top", file: "top", description: "Looking down on this isolated pair reveals just one receptor contact from the crystal." },
+    ],
+  },
+  "8VJB": {
+    folder: "atlas",
+    details: [
+      { label: "Side", file: "side", description: "The two halves of the receptor adopt a similar arrangement." },
+      { label: "Top", file: "top", description: "The top view separates the four copies of IGF-2 around the receptor." },
+    ],
+  },
+  "8VJC": {
+    folder: "atlas",
+    details: [
+      { label: "Side", file: "side", description: "The two halves of the receptor adopt different positions." },
+      { label: "Top", file: "top", description: "Three IGF-2 chains occupy the asymmetric assembly." },
+    ],
+  },
+  "9BP3": {
+    folder: "cagrilintide", receptor: "CTR",
+    details: [
+      { label: "Side", file: "side", description: "The side view separates RAMP1 from the main receptor and shows the path of the peptide." },
+      { label: "Peptide", file: "peptide", description: "All 37 positions have coordinates. These positions describe the peptide backbone, independent of the attached lipid." },
+    ],
+  },
   "9BTW": {
     folder: "cagrilintide", receptor: "CTR", accessory: "RAMP3",
     details: [
@@ -288,7 +338,9 @@ const displays: Partial<Record<string, Display>> = {
 function model(id: string, slug: string | null, ligand: string, span: string, note: string, label = ligand, aligned = false) {
   const record = sources.find(row => row.id === id);
   if (!record) throw new Error(`Missing atlas coordinates for ${id}`);
-  const method = experiments[id as keyof typeof experiments]?.method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
+  const experiment = experiments[id as keyof typeof experiments];
+  const method = experiment?.method === "SOLUTION NMR" ? "Solution NMR" :
+    experiment?.method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
   const ramp = id === "9BP3" ? "RAMP1" : id === "7TYH" || id === "9BQ3" ? "RAMP2" : undefined;
   const display = aligned ? undefined : displays[id];
   const accessory = ramp ?? display?.accessory ?? (id === "7MBX" ? "Gαs" : id === "7MBY" ? "Gα chimera" : undefined);
@@ -306,6 +358,7 @@ function model(id: string, slug: string | null, ligand: string, span: string, no
     (accessory ? ` Purple marks ${accessory}.` : ""));
   const study = record.doi.startsWith("https://") ? record.doi : "https://doi.org/" + record.doi;
   return { id, slug, ligand, label, span, note, method, accessory, colors, study, details,
+    scale: record.resolution === null ? `${"models" in experiment ? experiment.models : 1} conformers` : record.resolution.toFixed(id === "3G9V" ? 3 : 2) + " Å",
     resolution: record.resolution, folder: display?.folder, receptor: display?.receptor };
 }
 export type AtlasModel = ReturnType<typeof model>;
@@ -313,6 +366,21 @@ const cagrilintideAtCTR = model("9BUB", "cagrilintide", "Cagrilintide", "1–37"
   "This separate experiment captured cagrilintide in the bypass conformation at the calcitonin receptor alone.", "CTR alone");
 
 export const MODELS: Record<AtlasId, AtlasModel[]> = {
+  AMY: [
+    model("9BP3", "cagrilintide", "Cagrilintide", "1–37", "RAMP1 pairs with the calcitonin receptor (CTR) to form AMY1. Purple marks the partner in all three views.", "RAMP1"),
+    model("9BQ3", "cagrilintide", "Cagrilintide", "1–37", "RAMP2 pairs with CTR to form AMY2. The same peptide occupies the central pocket.", "RAMP2"),
+    model("9BTW", "cagrilintide", "Cagrilintide", "1–37", "RAMP3 pairs with CTR to form AMY3. All three structures trace the same 37 peptide positions.", "RAMP3"),
+  ],
+  INSR_A: [
+    model("8VJB", "igf-2", "IGF-2", "4 copies", "Four IGF-2 molecules occupy a symmetric receptor assembly. Only parts of each growth factor have visible coordinates.", "Four IGF-2"),
+    model("8VJC", "igf-2", "IGF-2", "3 copies", "Three IGF-2 molecules occupy an asymmetric assembly. The two reconstructions show different populations in the sample.", "Three IGF-2"),
+  ],
+  ACVR2A: [model("7U5P", "activin-a", "Activin A", "Chain B", "One extracellular ActRIIA domain contacts one activin A subunit. This pair from the crystal omits the rest of the signaling assembly.")],
+  CDH13: [model("2V37", null, "EC1", "1–105", "The first of 20 solution NMR models shows the first extracellular repeat of human T-cadherin alone. Adiponectin is absent.")],
+  VSIG4: [model("2ICC", null, "CRIg domain", "0–118", "Chain A shows the extracellular domain of human VSIG4 alone. This crystal contains no thymosin β4.")],
+  IL22RA2: [model("3G9V", null, "IL-22", "Chain B", "The soluble binding protein wraps around the cytokine IL-22. This experiment did not include thymosin β4.")],
+  HN_COMPLEX: [],
+  IRR: [],
   GLP1R: [
     model("6X18", "glp-1", "GLP-1", "7–36", "The model includes all 30 residues of GLP-1(7–36) amide. His7 sits deep in the receptor."),
     model("7KI0", "semaglutide", "Semaglutide", "7–36", "The model ends at Arg36 in GLP-1 numbering. The ribbon shows the peptide backbone and omits the lipid attachment."),
@@ -330,7 +398,7 @@ export const MODELS: Record<AtlasId, AtlasModel[]> = {
     model("8YW5", "retatrutide", "Retatrutide", "1–30", "The model shows the first 30 residues of retatrutide in the glucagon receptor. The fatty acid chain is outside this view."),
   ],
   AMY1: [
-    model("9BP3", "cagrilintide", "Cagrilintide", "1–37", "RAMP1 sits beside the calcitonin receptor. All 37 peptide residues have coordinates.", "AMY1 · CTR + RAMP1"),
+    model("9BP3", "cagrilintide", "Cagrilintide", "1–37", "RAMP1 sits beside the calcitonin receptor. All 37 peptide residues have coordinates.", "AMY1 · CTR + RAMP1", true),
     cagrilintideAtCTR,
   ],
   SSTR2: [
