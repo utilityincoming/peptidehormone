@@ -143,10 +143,10 @@ export default function Article() {
                 Bitcoin’s genesis block is from January 2009. The underground growth hormone trade is older than that by two decades, and its payment history is a list of things that got shut down.
               </P>
               <P>
-                Consider what actually preceded the wallets. In December 2005 the DEA closed a 21-month investigation called <Ref to="gearGrinder">Operation Gear Grinder</Ref> against eight Mexican manufacturers selling veterinary-labelled steroids and growth hormone across the border. Twenty-three people were charged, and the agency said 82 percent of the steroids it seized and analysed in the United States had been made in Mexico, most of them by the eight targets. The Mexican pharmacy era ended in a single morning.
+                Consider what actually preceded the wallets. In December 2005 the DEA closed a 21-month investigation called <Ref to="gearGrinder">Operation Gear Grinder</Ref> against eight Mexican manufacturers selling veterinary-labelled steroids across the border. The agency said 82 percent of the steroids it seized and analysed in the United States had been made in Mexico, most of them by the eight targets. The Mexican pharmacy era ended in a single morning.
               </P>
               <P>
-                Buyers moved to Chinese raw powder and home brewing. In September 2007 the DEA answered that with <Ref to="rawDeal">Operation Raw Deal</Ref>: 124 arrests, 56 labs, 11.4 million dosage units and 242 kilograms of Chinese-origin powder, with 37 Chinese factories named as the upstream source. The agency had learned to read the supply chain, which meant the supply chain had to become harder to read.
+                Buyers moved to Chinese raw powder and home brewing. In September 2007 the DEA answered that with <Ref to="rawDeal">Operation Raw Deal</Ref>: 124 arrests, 56 labs, 11.4 million dosage units and 242 kilograms of Chinese-origin powder, with an FBI official tracing the upstream supply to approximately 30 laboratories in China. The agency had learned to read the supply chain, which meant the supply chain had to become harder to read.
               </P>
               <P>
                 The payment rail was already collapsing underneath it. A federal grand jury indicted e-gold that April. Its founders pleaded guilty to unlicensed money transmission in 2008 and the service wound down. Liberty Reserve, Costa Rica-based, absorbed the volume e-gold left behind, and in May 2013 the United States <Ref to="libertyReserve">indicted it over roughly $6 billion</Ref>.
@@ -177,7 +177,7 @@ export default function Article() {
                 The penalties are not the ones people assume. The alert cites Section 303(e)(1) of the Food, Drug and Cosmetic Act, under which distributing HGH for bodybuilding or anti-aging carries up to five years, and ten where the recipient is a minor.
               </P>
               <P>
-                Eleven days later, on 15 April 2026, twelve peptides came off Category 2 of the do-not-compound list, BPC-157 and TB-500 among them. Two categories, moving in opposite directions, in the same fortnight: peptides getting slightly more legal, growth hormone getting harder to land.
+                Eight days later, on 15 April 2026, the FDA gave notice that twelve peptides would come off Category 2 of the do-not-compound list, BPC-157 and TB-500 among them. Two categories, two outcomes, in the same fortnight: the peptides moved off a list, and growth hormone stayed where it was.
               </P>
               <P>
                 So the market that needed a rail was never the pharmacy shelf. It was high-value, cold-chain, prescription-gated and legally ambiguous at once — four properties that together read to a card processor as “decline.”
@@ -187,7 +187,7 @@ export default function Article() {
             <Section title="The card side has a number">
               <P>That reading is not a vibe. It is a threshold.</P>
               <P>
-                Visa’s acquirer monitoring program <Ref to="chargebacks">tightened its US dispute threshold to 1.5 percent</Ref> of settled transactions on 1 April 2026, measured on fraud plus disputes, with a floor of 1,500 combined events per month. Published merchant-processing guidance puts the average nutraceutical chargeback rate at 1.5 to 3 percent, which is to say above the line before a seller has done anything wrong. A merchant that crosses it pays higher rolling reserves, then loses the account.
+                Visa’s acquirer monitoring program <Ref to="chargebacks">tightened its US dispute threshold to 1.5 percent</Ref> of settled transactions on 1 April 2026, measured on fraud plus disputes, with a floor of 1,500 combined events per month. The same merchant-processing guidance traces supplement disputes mostly to forgotten subscriptions, unclear trials, unrecognised descriptors and products that did not work. Processors usually act before Visa does, and one published set of nutraceutical terms asks for a rate under 2 percent just to approve the account.
               </P>
               <P>
                 Add a product that is not an approved drug and a customer who may not recognise a charge from a Chinese storefront and the arithmetic stops working. A rail that cannot decline a transaction has an obvious appeal.
@@ -202,7 +202,7 @@ export default function Article() {
                 That is the volume story. The asset story points away from the slogan. When Chainalysis isolated vendors averaging deposits of $1,000 or more, the mix flipped to a stablecoin majority. Above the retail tier the wholesale orders are denominated in dollars on a chain rather than in an asset that can move 15 percent between invoice and settlement.
               </P>
               <P>
-                <Ref to="fortune">Fortune’s reporter</Ref> did not use bitcoin either. Quoted $49 for a vial plus $60 for overnight shipping, she offered USDC. The vendor had also suggested Alipay. Bitcoin is now the retail and sentimental rail — the one an influencer’s bio links to — while the money that actually funds the supply chain sits in tether and USDC.
+                <Ref to="fortune">Fortune’s reporter</Ref> did not use bitcoin either. Quoted $49 for the product plus $60 for overnight shipping, the reporter paid in USDC. The vendor had also suggested Alipay. Bitcoin is now the retail and sentimental rail — the one an influencer’s bio links to — while the wholesale orders lean on stablecoins.
               </P>
             </Section>
 
@@ -211,7 +211,7 @@ export default function Article() {
                 The provenance finding is the strangest part of the 2026 data. Some of the Chinese manufacturers behind these storefronts were, until recently, selling fentanyl and amphetamine precursors to trafficking networks. Chainalysis traced Shanghai Sigma Audley to over $1 million in bitcoin in a single year, $130,000 of it directly from darknet vendors, plus $3.59 million in stablecoins with exposure to a cartel-linked laundering operation. In early 2025 the company began posting on Reddit, steroidsourcetalk.cc and looksmax.org under the same +86 contact number it had used for precursors. It was selling growth hormone and retatrutide by mid-year and had shut down by September. Bigreat Technology ran the mirror-image play, spinning up a Zhengzhou alter ego called DEPU for peptides while its precursor business kept supplying Russian darknet markets.
               </P>
               <P>
-                The pivot is arithmetic. A precursor supplier sells to a cartel that captures the retail margin. A peptide supplier sells to a teenager with a phone and captures it himself, at lower legal risk. Raw Deal named 37 Chinese factories; the descendants of those factories now have WhatsApp.
+                The pivot is arithmetic. A precursor supplier sells to a cartel that captures the retail margin. A peptide supplier sells to a teenager with a phone and captures it himself, at lower legal risk. In 2007 the FBI counted approximately 30 laboratories in China; the suppliers of 2026 have WhatsApp.
               </P>
             </Section>
 
@@ -220,7 +220,7 @@ export default function Article() {
                 In a GLP-1 community forum this year, a hyped batch of 30mg retatrutide went out from a supplier the community trusted, with a clean certificate of analysis for mass and purity. A buyer submitted a vial independently for sterility. The batch failed.
               </P>
               <P>
-                The certificate was not forged. It answered the question it was asked. Mass and purity are HPLC questions, and an HPLC method will tell you the peptide is the right mass and 99 percent pure while saying nothing about whether anything is living in the water you will reconstitute it with. Sterility needs a different assay. Vendors post the cheap certificate because it is the one buyers have learned to ask for.
+                The certificate was not forged. It answered the question it was asked. Mass is a mass spectrometry question and purity is an HPLC question. Together they will tell you the peptide is the right mass and 99 percent pure while saying nothing about whether anything is living in the water you will reconstitute it with. Sterility needs a different assay. Vendors post the cheap certificate because it is the one buyers have learned to ask for.
               </P>
               <P>
                 Janoshik, the Czech laboratory that functions as the de facto referee for this market, has received over $12 million in crypto since 2023. Its monthly inflows grew more than sixfold, from about $187,000 to $502,000. Per-buyer testing spend fell an estimated 88 percent, to $8. The laboratory is busier than ever and the average buyer verifies less.
@@ -230,7 +230,7 @@ export default function Article() {
 
             <Section title="The uncertainty worth naming">
               <P>
-                Attribution is the soft spot. Chainalysis identifies wallets heuristically, and the per-buyer testing figure is an estimate built from those attributions rather than a counted total. A vendor who has moved to a new wallet cluster reads as a decline in testing rather than a change of address. The direction is corroborated by the people in the market, who watched suppliers announce HGH withdrawals through 2026, but the magnitude is a modelled number and should be read as one.
+                Attribution is the soft spot. Chainalysis identifies wallets heuristically, and the per-buyer testing figure is an estimate built from those attributions rather than a counted total. A vendor who has moved to a new wallet cluster reads as a decline in testing rather than a change of address. The magnitude is a modelled number and should be read as one.
               </P>
             </Section>
 
