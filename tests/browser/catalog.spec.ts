@@ -78,3 +78,30 @@ for (const width of [320, 390, 768, 1440]) {
     }
   });
 }
+
+test("a receptor list opened by keyboard near the fold keeps its control in view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/catalog");
+  const frame = page.locator(".catalog-index");
+  const more = frame.locator(".receptor-more summary").first();
+  const name = frame.locator("tbody tr").filter({ has: page.locator(".receptor-more") }).first().getByRole("link");
+  // Let hydration attach the focus handlers.
+  await expect(async () => {
+    await more.evaluate(el => { el.blur(); el.closest("details")!.open = false; });
+    await name.focus();
+    await page.keyboard.press("Tab");
+    await expect(more.locator("..")).toHaveAttribute("open", "", { timeout: 250 });
+  }).toPass();
+  for (const gap of [0, 4, 8, 12, 16]) {
+    await more.evaluate((el, gap) => {
+      el.blur();
+      el.closest("details")!.open = false;
+      window.scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + gap, behavior: "instant" });
+      el.closest("tr")!.querySelector("a")!.focus({ preventScroll: true });
+    }, gap);
+    await page.keyboard.press("Tab");
+    await expect(more).toBeFocused();
+    await expect(more.locator("..")).toHaveAttribute("open", "");
+    await expect(more).toBeInViewport({ ratio: 1 });
+  }
+});

@@ -232,7 +232,10 @@ export default function CatalogBrowser() {
                         <details className="receptor-more">
                           <summary onFocus={event => {
                             const details = event.currentTarget.closest("details");
-                            if (details && event.currentTarget.matches(":focus-visible")) details.open = true;
+                            if (!details || details.open || !event.currentTarget.matches(":focus-visible")) return;
+                            details.open = true;
+                            // Opening moves the summary to its own line, which can leave it below the fold.
+                            event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
                           }}>+{extra} more</summary>
                           <ul>
                             {targets.slice(2).map((id) => (
