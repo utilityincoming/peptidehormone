@@ -10,9 +10,13 @@ import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, siteLd } from "@/lib/jsonld";
 
+// Next only scales Times New Roman and Arial, which Linux and Android lack.
+// The fallbacks named here are defined at the top of globals.css.
 const sans = Source_Sans_3({
   variable: "--font-interface",
   subsets: ["latin"],
+  adjustFontFallback: false,
+  fallback: ["Interface Arial", "Interface Roboto"],
 });
 
 const mono = IBM_Plex_Mono({
@@ -20,6 +24,9 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   preload: false,
+  // Every one of these is 0.6em per character, like IBM Plex Mono.
+  adjustFontFallback: false,
+  fallback: ["Courier New", "Liberation Mono", "Droid Sans Mono", "monospace"],
 });
 
 const serif = Source_Serif_4({
@@ -28,6 +35,8 @@ const serif = Source_Serif_4({
   weight: "400",
   preload: false,
   subsets: ["latin"],
+  adjustFontFallback: false,
+  fallback: ["Editorial Times", "Editorial Noto"],
 });
 
 // Static optical size 60 for the masthead and large titles. This avoids
@@ -38,7 +47,8 @@ const display = localFont({
     { path: "../assets/fonts/source-serif-4-display-500.woff2", weight: "500", style: "normal" },
     { path: "../assets/fonts/source-serif-4-display-400-italic.woff2", weight: "400", style: "italic" },
   ],
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: false,
+  fallback: ["Headline Times", "Headline Noto"],
 });
 
 export const metadata: Metadata = {

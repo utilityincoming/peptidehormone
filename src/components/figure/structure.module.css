@@ -47,6 +47,11 @@
 .structure :global(.figure-caption-serif) { font: italic 400 clamp(.88rem, 2.65cqw, 1rem)/1.4 var(--font-serif); }
 .structure summary { font: 400 .8125rem/1.5 var(--font-interface); }
 .structure details[open] { flex-basis: 100%; }
+/* Beside a short caption the text version only just fits on some phones, so a
+   font swap could move the page. Give each its own line at every phone width. */
+@container (max-width: 28rem) {
+  .structure :global(.figure-text) { flex-basis: 100%; }
+}
 .structure :global(.figure-credit) a { text-decoration: underline; }
 .expand {
   position: absolute; bottom: 4%; right: 0; border: 1px solid var(--rule);

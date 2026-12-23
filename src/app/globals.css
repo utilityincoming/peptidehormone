@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Stand-ins shown until the web fonts arrive. Each is scaled so text wraps at
+   the same words before and after the swap. local() needs an exact font name:
+   Times New Roman and Arial cover Apple and Windows, Liberation covers Linux,
+   Noto Serif and Roboto cover Android. size-adjust is the measured width of the
+   web font over the local font on this site's own text. The upright headline
+   values are the ones that keep page titles on the same number of lines. */
+@font-face { font-family: "Editorial Times"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 117.24%; ascent-override: 88.37%; descent-override: 28.57%; line-gap-override: 0%; }
+@font-face { font-family: "Editorial Times"; src: local("Times New Roman Italic"), local("Liberation Serif Italic"); font-style: italic; size-adjust: 107.4%; ascent-override: 96.46%; descent-override: 31.19%; line-gap-override: 0%; }
+@font-face { font-family: "Editorial Noto"; src: local("Noto Serif"), local("NotoSerif"); size-adjust: 99.31%; ascent-override: 104.32%; descent-override: 33.73%; line-gap-override: 0%; }
+@font-face { font-family: "Editorial Noto"; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); font-style: italic; size-adjust: 93.77%; ascent-override: 110.48%; descent-override: 35.73%; line-gap-override: 0%; }
+@font-face { font-family: "Headline Times"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 101%; ascent-override: 102.57%; descent-override: 33.17%; line-gap-override: 0%; }
+@font-face { font-family: "Headline Times"; src: local("Times New Roman Italic"), local("Liberation Serif Italic"); font-style: italic; size-adjust: 93.98%; ascent-override: 110.24%; descent-override: 35.65%; line-gap-override: 0%; }
+@font-face { font-family: "Headline Noto"; src: local("Noto Serif"), local("NotoSerif"); size-adjust: 86%; ascent-override: 120.47%; descent-override: 38.95%; line-gap-override: 0%; }
+@font-face { font-family: "Headline Noto"; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); font-style: italic; size-adjust: 82.16%; ascent-override: 126.10%; descent-override: 40.77%; line-gap-override: 0%; }
+@font-face { font-family: "Interface Arial"; src: local("Arial"), local("Liberation Sans"); font-weight: 100 500; size-adjust: 93.18%; ascent-override: 109.89%; descent-override: 42.93%; line-gap-override: 0%; }
+@font-face { font-family: "Interface Arial"; src: local("Arial Bold"), local("Liberation Sans Bold"); font-weight: 600 900; size-adjust: 89.31%; ascent-override: 114.66%; descent-override: 44.79%; line-gap-override: 0%; }
+@font-face { font-family: "Interface Roboto"; src: local("Roboto"), local("Roboto-Regular"); font-weight: 100 500; size-adjust: 93.44%; ascent-override: 109.59%; descent-override: 42.81%; line-gap-override: 0%; }
+@font-face { font-family: "Interface Roboto"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 600 900; size-adjust: 94.54%; ascent-override: 108.31%; descent-override: 42.31%; line-gap-override: 0%; }
+
 /* Molecular Sciences Review. Keep the aliases used by the older SVG plates
    and essay layouts while giving the shared reading surfaces their own inks. */
 :root {
