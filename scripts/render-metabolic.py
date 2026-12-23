@@ -1,4 +1,4 @@
-"""Render the AMY1 target, liraglutide in solution and the insulin receptor.
+"""Render metabolic receptor complexes and NMR ensembles.
 Usage: python -B scripts/render-metabolic.py [mmCIF directory] [slug]
 """
 from hashlib import sha256
@@ -100,8 +100,63 @@ def liraglutide(record, save):
     save("ensemble")
 
 
-def render(slug, draw, temp):
-    record = json.loads(Path(f"src/lib/structures/{slug}.json").read_text())
+def amylin(record, save):
+    if cmd.count_states() != record["models"] or cmd.get_fastastr("chain A").splitlines()[1] != record["sequence"]:
+        raise ValueError("Unexpected human amylin ensemble")
+    cmd.show("cartoon", "chain A")
+    cmd.color("amber_ink", "chain A")
+    cmd.show("sticks", "resi 2+7 and name CA+CB+SG")
+    cmd.color("teal_ink", "resi 2+7 and name CB+SG")
+    cmd.set("stick_radius", .35)
+    right = center("resi 28-37") - center("resi 1-8")
+    top = center("resi 14-21") - center("all")
+    camera("all", top, right)
+    save("monomer")
+    cmd.hide("cartoon")
+    cmd.show("sticks", "resi 1-8 and name N+CA+C+O")
+    cmd.set("stick_radius", .21)
+    camera("resi 1-8", top, right, 1.26)
+    save("ring")
+    cmd.intra_fit("chain A and name CA", 1)
+    cmd.hide("everything")
+    cmd.show("ribbon", "chain A")
+    cmd.set("ribbon_radius", .09)
+    cmd.set("all_states", 1)
+    cmd.set("ribbon_sampling", 10)
+    camera("chain A", top, right, 1.45)
+    save("ensemble")
+
+
+def cagrilintide(record, save):
+    chain = record["peptideChain"]
+    count = record["peptideResiduesModelled"]
+    peptide = "chain " + chain
+    cmd.remove(f"not chain R+E+{chain} or not polymer.protein")
+    atoms = cmd.get_model(peptide + " and name CA").atom
+    if ([a.resi for a in atoms] != [str(i + 1) for i in range(count)]
+            or cmd.get_fastastr(peptide).splitlines()[1][:count] != record["sequence"][:count]):
+        raise ValueError(f"Unexpected cagrilintide chain in {record['id']}")
+    cmd.show("cartoon")
+    cmd.color("teal_ink", "chain R")
+    cmd.color("plum_ink", "chain E")
+    cmd.color("amber_ink", peptide)
+    top = center("chain R and resi 45-125") - center("chain R and resi 390-409")
+    right = center("chain R and resi 160-178") - center("chain R and resi 280-300")
+    camera("all", top, right + .65 * np.cross(unit(top), right))
+    if count < len(record["sequence"]):
+        save("alternate")
+        return
+    save("complex")
+    camera("all", top, np.cross(top, right))
+    save("side")
+    cmd.remove("not " + peptide)
+    cmd.show("sticks")
+    cmd.set("stick_radius", .17)
+    camera("all", top, right)
+    save("peptide")
+
+
+def render(slug, draw, temp, record):
     pdb = record["id"]
     filename = pdb + ".cif"
     if len(sys.argv) > 1:
@@ -112,7 +167,7 @@ def render(slug, draw, temp):
     if sha256(raw).hexdigest() != record["sourceSha256"]:
         raise ValueError(f"Review updated entry {pdb}")
     text = raw.decode()
-    if slug == "liraglutide":
+    if "models" in record:
         if "SOLUTION NMR" not in text or record["title"] not in text:
             raise ValueError("Unexpected NMR entry")
     else:
@@ -151,6 +206,12 @@ def render(slug, draw, temp):
 
 
 with TemporaryDirectory() as temp:
-    for slug, draw in [("eloralintide", amylin_target), ("liraglutide", liraglutide), ("insulin", insulin)]:
+    for slug, draw in [("eloralintide", amylin_target), ("liraglutide", liraglutide), ("insulin", insulin),
+                       ("amylin", amylin), ("cagrilintide", cagrilintide)]:
         if len(sys.argv) < 3 or sys.argv[2] == slug:
-            render(slug, draw, Path(temp))
+            plate = json.loads(Path(f"src/lib/structures/{slug}.json").read_text())
+            if slug == "cagrilintide":
+                for entry in [*plate["structures"], plate["alternate"]]:
+                    render(slug, draw, Path(temp), dict(entry, sequence=plate["sequence"]))
+            else:
+                render(slug, draw, Path(temp), plate)

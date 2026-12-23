@@ -1,4 +1,5 @@
 import Image from "next/image";
+import amylin from "@/lib/structures/amylin.json";
 import amy1 from "@/lib/structures/eloralintide.json";
 import insulin from "@/lib/structures/insulin.json";
 import liraglutide from "@/lib/structures/liraglutide.json";
@@ -7,6 +8,24 @@ import { StructureViewer } from "./StructureViewer";
 import styles from "./structure.module.css";
 
 const plates = {
+  amylin: {
+    entry: amylin, title: "Human amylin in micelles", source: "Nanga et al., Biochim Biophys Acta (2011)",
+    caption: "Human amylin in detergent micelles.",
+    terms: ["Cys2", "Cys7", "20 models"],
+    key: ["Amylin", "Disulfide"],
+    transcript: <p>The researchers used solution NMR to study human amylin in sodium dodecyl sulfate (SDS)
+      micelles at pH 7.3. Chain A contains all 37 residues. A disulfide joins Cys2 to Cys7.
+      The first two views show model 1. The ensemble overlays all 20 models using the alpha carbons.
+      The sample contained no receptor, and the structure describes the peptide in this specific environment.</p>,
+    views: [
+      ["Monomer", "An amber amylin ribbon bends between two helices, with a teal bridge near one end.",
+        "One model of human amylin in detergent micelles. The experiment used a membrane mimic at pH 7.3."],
+      ["Ring", "A teal bridge closes a loop in the first eight residues of amylin.",
+        "The disulfide between Cys2 and Cys7 closes the ring near the start of the chain. This view shows residues 1–8."],
+      ["Ensemble", "Twenty aligned backbone traces with the largest spread near the ends.",
+        "These 20 models fit the NMR observations. Each trace represents the same 37-residue peptide."],
+    ],
+  },
   eloralintide: {
     entry: amy1, title: "AMY1 receptor only", source: "Cao et al., Science (2022)",
     caption: "AMY1 receptor only. No eloralintide.",

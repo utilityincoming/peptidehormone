@@ -1,0 +1,84 @@
+{
+  "sequence": "KCNTATCATQRLAEFLRHSSNNFGPILPPTNVGSNTP",
+  "structures": [
+    {
+      "id": "9BP3",
+      "title": "Human Amylin1 Receptor in complex with Gs and cagrilintide",
+      "sourceSha256": "47aed35e00928fcd13a1c8c371bd2c26f6f16b0552fbaaee47230b778b3a6caa",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-58680-y",
+      "pmid": 40204768,
+      "short": "AMY1",
+      "resolution": 2.2,
+      "receptorChains": {
+        "R": 369,
+        "E": 114
+      },
+      "peptideChain": "P",
+      "peptideResiduesModelled": 37
+    },
+    {
+      "id": "9BQ3",
+      "title": "Human Amylin2 Receptor in Complex with Gs and Cagrilintide",
+      "sourceSha256": "9714da364ab953eafd7f450423f72396f9dd768e89e7c9dd0255c7d331874a95",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-58680-y",
+      "pmid": 40204768,
+      "short": "AMY2",
+      "resolution": 2.8,
+      "receptorChains": {
+        "R": 361,
+        "E": 111
+      },
+      "peptideChain": "P",
+      "peptideResiduesModelled": 37
+    },
+    {
+      "id": "9BTW",
+      "title": "Human Amylin3 Receptor in complex with Gs and cagrilintide",
+      "sourceSha256": "4adda9eae348e10d6c8afd10fb22111ca189078072554248ab3fd50629816c65",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-58680-y",
+      "pmid": 40204768,
+      "short": "AMY3",
+      "resolution": 3.0,
+      "receptorChains": {
+        "R": 369,
+        "E": 114
+      },
+      "peptideChain": "P",
+      "peptideResiduesModelled": 37
+    },
+    {
+      "id": "9BUB",
+      "title": "Human calcitonin Receptor in complex with Gs and cagrilintide in the bypass conformation",
+      "sourceSha256": "30348f06d1656e8f42c971aa34427876289dc468e5977b4823409692a70dba6e",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-58680-y",
+      "pmid": 40204768,
+      "short": "CTR",
+      "resolution": 2.3,
+      "receptorChains": {
+        "R": 368
+      },
+      "peptideChain": "P",
+      "peptideResiduesModelled": 37
+    }
+  ],
+  "alternate": {
+    "id": "9UWQ",
+    "title": "A combined Cryo_EM structure of Cagrilintide-AMY1R-Gs complex",
+    "sourceSha256": "fb34767d84050965f75a1f1a05adde4d1933eb54db29eaa800f054530aaba0b1",
+    "year": 2026,
+    "doi": "10.1038/s41401-025-01635-2",
+    "pmid": 40847076,
+    "short": "AMY1",
+    "resolution": 3.1,
+    "receptorChains": {
+      "R": 369,
+      "E": 112
+    },
+    "peptideChain": "D",
+    "peptideResiduesModelled": 31
+  }
+}

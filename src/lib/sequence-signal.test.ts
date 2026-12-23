@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import amylin from "./structures/amylin.json";
+import cagrilintide from "./structures/cagrilintide.json";
 import exenatide from "./structures/exenatide-receptors.json";
 import insulin from "./structures/insulin.json";
 import liraglutide from "./structures/liraglutide.json";
@@ -119,4 +121,31 @@ test("the eloralintide schematic marks the correct residues", () => {
   assert.equal(residues.length, 37);
   assert.equal([2, 7, 26, 37].map(position => residues[position - 1]).join(""), "CCKY");
   assert.deepEqual([...residues.matchAll(/X/g)].map(match => match.index + 1), [1, 11, 15, 22]);
+});
+
+test("human amylin and cagrilintide plates use the catalog forms and deposited chain boundaries", () => {
+  assert.equal(amylin.sequence, sequenceFor("amylin")?.residues);
+  assert.equal(amylin.models, 20);
+  assert.equal(cagrilintide.sequence, sequenceFor("cagrilintide")?.residues);
+  assert.deepEqual(cagrilintide.structures.map(s => [s.short, s.id, s.peptideChain, s.peptideResiduesModelled]), [
+    ["AMY1", "9BP3", "P", 37], ["AMY2", "9BQ3", "P", 37], ["AMY3", "9BTW", "P", 37], ["CTR", "9BUB", "P", 37],
+  ]);
+  const other = cagrilintide.alternate;
+  assert.deepEqual([other.id, other.peptideChain, other.peptideResiduesModelled], ["9UWQ", "D", 31]);
+});
+
+test("analog maps identify the catalog substitutions, linker and lipid sites", () => {
+  const analog = sequenceFor("pramlintide")!.residues!;
+  const changed = [...amylin.sequence].flatMap((letter, i) => letter === analog[i] ? [] : [letter + (i + 1) + analog[i]]);
+  assert.deepEqual(changed, ["A25P", "S28P", "S29P"]);
+  assert.equal(sequenceFor("amycretin")!.residues!.slice(30, 35), "KGGGG");
+  for (const [slug, length, lysine, modified] of [
+    ["amycretin", 68, 31, [2]], ["survodutide", 29, 24, [2]], ["brenipatide", 39, 17, [2, 13, 20, 25]],
+  ] as const) {
+    const seq = sequenceFor(slug)!;
+    assert.equal(seq.residues?.length, length);
+    assert.equal(seq.residues?.[lysine - 1], "K");
+    assert.equal(seq.marks.find(m => m.kind === "acylation")?.at, lysine);
+    assert.deepEqual([...seq.residues!.matchAll(/X/g)].map(match => match.index + 1), modified);
+  }
 });

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type ReactNode, useRef, useState } from "react";
 import styles from "./structure.module.css";
 
-type View = { label: string; alt: string; image: string; description: string };
+type View = { title?: string; label: string; alt: string; image: string; description: string };
 
 /** Only mount the selected high-resolution plate after opening. The trigger
  * remains a direct link to the full image without JavaScript. */
@@ -32,9 +32,9 @@ export function StructureViewer({ title, views, children, label = "Enlarge struc
           <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
         </svg>
       </a>
-      <dialog ref={dialog} className={styles.viewer} aria-label={title} onClose={() => select(null)}>
+      <dialog ref={dialog} className={styles.viewer} aria-label={selected?.title ?? title} onClose={() => select(null)}>
         <div className={styles.toolbar}>
-          <strong>{title}</strong>
+          <strong>{selected?.title ?? title}</strong>
           <form method="dialog"><button aria-label="Close structure viewer">×</button></form>
         </div>
         {selected && <>

@@ -150,6 +150,32 @@ A search by eloralintide, LY3841136, LY-3841136 and peptide sequence found no ma
 
 Use the native hormone renderer above for exendin-4. Run `python -B scripts/render-metabolic.py` for 7TYF, 9YT1 and 6SOF. Pass a directory containing the uppercase mmCIF files to render offline, optionally followed by one slug. The renderer checks the source digests against the [structure records](../../src/lib/structures), verifies modeled protein counts for the receptor plates and checks both lipid linkages in 9YT1. The pages ship responsive WebP previews and load the selected full-size view on demand.
 
+## Amylin and cagrilintide
+
+The amylin page uses human amylin in SDS micelles at pH 7.3 ([2L86](https://www.rcsb.org/structure/2L86), [Nanga et al.](https://doi.org/10.1016/j.bbamem.2011.06.012)). Model 1 shows the 37-residue peptide and its Cys2–Cys7 ring. The third view overlays 20 NMR models after fitting their Cα atoms. No receptor was present.
+
+The [cagrilintide viewer](../../src/components/figure/CagrilintideViewer.tsx) switches among four primary structures from [Cao et al.](https://doi.org/10.1038/s41467-025-58680-y). Each contains all 37 residues in chain P. Chain R is the human calcitonin receptor (CTR). Where present, chain E identifies the receptor activity-modifying protein. The illustrations omit the lipid attachment, G protein and stabilizing antibody. Receptor selection changes the coordinates, legend, accession and resolution together.
+
+| Receptor | Cryo-EM record | Modeled receptor residues |
+| --- | --- | --- |
+| AMY1 | [9BP3](https://www.rcsb.org/structure/9BP3) · 2.20 Å | CTR 369, RAMP1 114 |
+| AMY2 | [9BQ3](https://www.rcsb.org/structure/9BQ3) · 2.80 Å | CTR 361, RAMP2 111 |
+| AMY3 | [9BTW](https://www.rcsb.org/structure/9BTW) · 3.00 Å | CTR 369, RAMP3 114 |
+| CTR alone | [9BUB](https://www.rcsb.org/structure/9BUB) · 2.30 Å | CTR 368, bypass conformation |
+
+The AMY1 dialog also includes [9UWQ](https://www.rcsb.org/structure/9UWQ) from [Gu et al.](https://doi.org/10.1038/s41401-025-01635-2). The independent model resolves cagrilintide residues 1–31 in chain D. The rendering ends at that boundary. The text alternative provides direct links to all five records and full images.
+
+To reproduce these figures, use the metabolic renderer above with the slug `amylin` or `cagrilintide`. Place the corresponding uppercase `.cif` files in the input directory. The [metadata](../../src/lib/structures/cagrilintide.json) pins the file digests, author chains and coordinate counts. The sequence checks compare the modeled positions with the catalog.
+
+## Analog sequence maps
+
+Searches by compound name, development identifiers and sequence returned no verified intact matching complexes for these four peptides. The San45 and San385 structures contain pramlintide analogs. Short GLP-1 matches cannot describe the complete amycretin chain. The [maps](../../src/components/figure/AnalogMap.tsx) therefore show positions along the [catalog sequences](../../src/lib/sequences.ts). The turns only arrange the rows for reading.
+
+- **Pramlintide** compares residues 23–31 of human amylin and pramlintide. The [Symlin label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff) identifies the substitutions at 25, 28 and 29, approved use and boxed warning.
+- **Amycretin** highlights residues 1–31, the four-glycine linker and residues 36–68. The WHO lists the molecule as zenagamtide in Proposed INN List 133, p. 707.
+- **Survodutide** marks Ac4c2, Lys24 and the terminal Ala29 amide using the USAN statement of 28 February 2024.
+- **Brenipatide** distinguishes D-Tyr1, the two Aib residues, the two α-methylated residues and Lys17 using the USAN statement of 28 May 2025.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

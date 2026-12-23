@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const [slug, id, method, views, terms] of [
+  ["amylin", "2L86", "Solution NMR", ["Monomer", "Ring", "Ensemble"], ["micelles", "Cys2", "Cys7", "20 models", "no receptor"]],
   ["eloralintide", "7TYF", "Cryo-EM · 2.20 Å", ["Receptor", "Side", "RAMP1"], ["rat amylin", "chain R", "chain E", "no binding pose for eloralintide"]],
   ["liraglutide", "9YT1", "Solution NMR", ["Monomer", "Lipid", "Ensemble"], ["20 models", "Lys26", "C16", "No receptor"]],
   ["insulin", "6SOF", "Cryo-EM · 4.30 Å", ["Complex", "Top", "Chains"], ["ectodomain", "four insulin molecules", "21 residues", "30"]],
