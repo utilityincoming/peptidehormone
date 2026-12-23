@@ -3,7 +3,7 @@ import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
-import { RetatrutideStructure } from "@/components/figure/RetatrutideStructure";
+import { IncretinStructure } from "@/components/figure/IncretinStructure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
 import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
 import styles from "@/components/monograph.module.css";
@@ -86,7 +86,13 @@ export default async function HormonePage({
   const related = hormonesByFamily(h.family).filter((x) => x.slug !== h.slug);
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
-  const illustrated = h.slug === "oxytocin" || h.slug === "retatrutide";
+  const incretin = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
+  const illustrated = h.slug === "oxytocin" || incretin !== null;
+  const synopsis = incretin === "tirzepatide"
+    ? "A single peptide that activates both the GLP‑1 and GIP receptors."
+    : incretin === "retatrutide"
+      ? "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."
+      : illustrated ? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
@@ -153,17 +159,13 @@ export default async function HormonePage({
               <div className={styles.heading}>
                 <p className={styles.type}>Molecular monograph · {typeLabel}</p>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
-                <p className={styles.synopsis}>
-                  {h.slug === "retatrutide"
-                    ? "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."
-                    : illustrated ? h.summary : h.lead}
-                </p>
+                <p className={styles.synopsis}>{synopsis}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
-              {h.slug === "retatrutide" && <RetatrutideStructure n={nextFigure()} />}
+              {incretin && <IncretinStructure slug={incretin} n={nextFigure()} />}
               <div className={styles.context}>
                 <EvidenceSummary hormone={h} />
-                {aliasesFor(h.slug).length > 0 && (
+                {h.slug !== "tirzepatide" && aliasesFor(h.slug).length > 0 && (
                   <p className="mt-3 text-sm text-secondary">
                     {h.slug === "retatrutide"
                       ? <>“{aliasesFor(h.slug).join(", ")}” is an unofficial nickname.</>
