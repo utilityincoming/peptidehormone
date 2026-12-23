@@ -10,6 +10,8 @@
 .title span, .title em { display: block; }
 .title em { color: var(--mineral); font-weight: 400; letter-spacing: -.04em; }
 .deck { margin-top: 1.5rem; max-width: 43ch; font-size: clamp(1.125rem, 1.52vw, 1.34rem); line-height: 1.52; color: var(--text-secondary); }
+.deck a { color: var(--mineral); text-decoration: underline; text-underline-offset: .18em; }
+.deck a:hover { color: var(--ink); }
 .actions, .actions a { display: flex; align-items: center; }
 .actions { margin-top: 2rem; flex-wrap: wrap; gap: .65rem 1.85rem; }
 .actions a { gap: .7rem; font-weight: 600; font-size: 1.0625rem; min-height: 3.1rem; }

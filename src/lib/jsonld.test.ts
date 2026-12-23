@@ -40,7 +40,7 @@ it("links each essay, primer and tool to the page carrying its breadcrumb", () =
   const example = { path: "/example", name: "Example", description: "Example page" };
   for (const data of [
     ...INSIGHTS.map(post => insightLd(post, getFamily(post.family))),
-    primerLd({ ...example, topic: { name: "Example", sameAs: [] }, faqs: [] }),
+    primerLd({ ...example, datePublished: "2026-10-17", dateModified: "2026-12-23", topic: { name: "Example", sameAs: [] }, faqs: [] }),
     toolLd(example),
   ]) {
     const nodes = graphOf(data);

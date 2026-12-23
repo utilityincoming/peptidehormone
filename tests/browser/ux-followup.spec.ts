@@ -8,8 +8,12 @@ test("the heading, covers, emblems and plate alternatives ship without client Ja
   try {
     await page.route("**/*.css*", route => route.abort());
     await page.goto("/");
-    await expect(page.locator("h1")).toHaveText(["Nine amino acids can make a uterus contract."]);
-    await expect(page.locator("h1 + p")).toContainText("Peptide hormones carry signals");
+    await expect(page.locator("h1")).toHaveText(["Peptide hormones and their functions"]);
+    await expect(page.locator("h1 + p")).toContainText("Peptide hormones are chains of amino acids");
+    for (const path of ["/what-is-a-peptide-hormone", "/glossary", "/hormones/insulin",
+      "/hormones/glucagon", "/hormones/glp-1", "/compare/glp-1-vs-insulin"]) {
+      await expect(page.locator(`#main section[aria-labelledby="atlas-title"] a[href="${path}"]`)).toBeVisible();
+    }
     await expect(page.locator("main svg.family-emblem title")).toHaveCount(FAMILIES.length);
     await expect(page.locator(".insight-cover")).toHaveCount(homeReading().length);
     await expect(page.locator("figure:not(.figure-plate)")).toHaveCount(0);

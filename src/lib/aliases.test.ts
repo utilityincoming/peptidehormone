@@ -36,10 +36,10 @@ describe("hormoneMetaTitle", () => {
     assert.match(title, /Rybelsus/);
   });
 
-  it("keeps the existing name (abbr) title when there are no aliases", () => {
+  it("pairs the full GLP-1 name and abbreviation with its function", () => {
     const h = getHormone("glp-1");
     assert.ok(h);
-    assert.equal(hormoneMetaTitle(h), "Glucagon-like peptide-1 (GLP-1)");
+    assert.equal(hormoneMetaTitle(h), "Glucagon-like peptide-1 (GLP-1) and Insulin Release");
   });
 
   it("puts GLP-3 in the title for retatrutide", () => {

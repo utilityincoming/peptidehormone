@@ -10,7 +10,7 @@ export default async function Image() {
   return new ImageResponse(
     ogImage({
       eyebrow: "The primer",
-      title: "What a peptide hormone actually is",
+      title: "What is a peptide hormone?",
       subtitle:
         "A short chain of amino acids that one cell releases to signal another — how they are made, how they work, and the families they fall into.",
       accent: "#34566A",
