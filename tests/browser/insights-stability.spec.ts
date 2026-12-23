@@ -20,3 +20,16 @@ test("Insights search stays put while the webfonts load", async ({ page }, info)
     release();
   }
 });
+
+test("the Insights figure connects the native GLP-1 sequence to its deposited model", async ({ page }) => {
+  await page.goto("/insights");
+  const plate = page.locator("#glp-sequence");
+  await expect(plate.locator("div[aria-hidden] > div")).toHaveText("HAEGTFTSDVSSYLEGQAAKEFIAWLVKGR");
+  await expect(plate.locator("img")).toHaveCount(2);
+  await expect.poll(() => plate.locator("img").evaluateAll(images =>
+    images.every(image => image instanceof HTMLImageElement && image.naturalWidth > 0)
+  )).toBe(true);
+  await plate.getByText("Full text version").click();
+  await expect(plate.locator(".figure-text-body")).toContainText("6X18");
+  await expect(plate.locator(".figure-credit a[href$='/6X18']")).toBeVisible();
+});

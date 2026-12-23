@@ -1,3 +1,6 @@
+import { SequencePlate } from "./SequencePlate";
+import { figureRegistry } from "@/lib/figure-registry";
+import styles from "./insights.module.css";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
@@ -19,6 +22,7 @@ export const metadata: Metadata = pageMetadata({
 export default async function InsightsIndex() {
   // Render shared filters on the first request as well as after hydration.
   await connection();
+  const nextFigure = figureRegistry();
   return (
     <>
       <JsonLd
@@ -36,9 +40,9 @@ export default async function InsightsIndex() {
       />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <section className="border-b border-ink/[0.06]" aria-labelledby="insights-title">
-          <Container className="page-intro @container max-md:[font-family:system-ui,sans-serif]">
-            <div>
+        <section className={`${styles.hero} border-b border-ink/[0.06]`} aria-labelledby="insights-title">
+          <Container className={`${styles.layout} max-md:[font-family:system-ui,sans-serif]`}>
+            <div className="@container">
               <h1 id="insights-title" className="page-title">
                 Insights
               </h1>
@@ -46,14 +50,15 @@ export default async function InsightsIndex() {
               <p className="page-summary min-h-[3lh] @[321px]:min-h-[2lh] @[635px]:min-h-0">
                 Research essays on peptide hormones, their receptors, and how they signal.
               </p>
+              <p className={styles.stats}>
+                <span>{referenceCounts.essays} essays listed · {INSIGHTS.length - INDEX_ESSAYS.length} more under “Also on”</span>
+                <Link href="/families">{referenceCounts.families} signaling families</Link>
+                <Link href="/catalog">{referenceCounts.molecules} molecules</Link>
+                <Link href="/compare">{referenceCounts.comparisons} comparison pages</Link>
+                <Link href="/tools">{referenceCounts.tools} tools</Link>
+              </p>
             </div>
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
-              <span>{referenceCounts.essays} essays listed · {INSIGHTS.length - INDEX_ESSAYS.length} more under “Also on”</span>
-              <span>{referenceCounts.families} signaling families</span>
-              <Link href="/catalog" className="underline underline-offset-2">{referenceCounts.molecules} catalog molecules</Link>
-              <Link href="/compare" className="underline underline-offset-2">{referenceCounts.comparisons} comparison pages</Link>
-              <Link href="/tools" className="underline underline-offset-2">{referenceCounts.tools} tools</Link>
-            </p>
+            <SequencePlate n={nextFigure()} />
           </Container>
         </section>
 
