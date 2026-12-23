@@ -19,6 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
+          {h.slug === "retatrutide" && seq?.residues && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -50,9 +51,39 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
           {indication && <> {h.availability}</>}
+          {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "retatrutide" && <p><a href="#evidence" className={styles.investigation}>Clinical evidence</a>{" "}{h.lead}</p>}
       {indication && <p><a href="#evidence" className={styles.investigation}>Investigational use</a>{" "}{h.lead}</p>}
     </div>
   );
+}
+
+// Identify studies by their source records so headings follow the relevant claim
+// if editors change the order of facts.
+const claimHeadings = new Map([
+  ["oxytocin", new Map([
+    ["38462255", "Obstetric use"],
+    ["34644471", "Intranasal oxytocin · investigational"],
+  ])],
+  ["retatrutide", new Map([
+    ["35985340", "Preclinical studies"],
+    ["37366315", "Obesity · phase 2"],
+    ["42814954", "Obesity · TRIUMPH-1"],
+    ["38858523", "Liver fat · phase 2 substudy"],
+    ["42810372", "Type 2 diabetes and knee pain · separate trials"],
+    ["NCT06260722", "TRANSCEND-T2D-2 · sponsor report"],
+  ])],
+]);
+
+export function ClaimHeading({ slug, sources }: { slug: string; sources: Hormone["factSources"][number] }) {
+  const headings = claimHeadings.get(slug);
+  if (!headings) return null;
+  for (const { url } of sources) {
+    const id = url.match(/^https:\/\/(?:pubmed\.ncbi\.nlm\.nih\.gov\/|clinicaltrials\.gov\/study\/)(\w+)/)?.[1];
+    const heading = id && headings.get(id);
+    if (heading) return <strong>{heading}</strong>;
+  }
+  return null;
 }

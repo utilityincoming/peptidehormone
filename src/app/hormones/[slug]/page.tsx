@@ -3,8 +3,9 @@ import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
+import { RetatrutideStructure } from "@/components/figure/RetatrutideStructure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
-import { EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
+import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
 import styles from "@/components/monograph.module.css";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
@@ -85,7 +86,7 @@ export default async function HormonePage({
   const related = hormonesByFamily(h.family).filter((x) => x.slug !== h.slug);
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
-  const illustrated = h.slug === "oxytocin";
+  const illustrated = h.slug === "oxytocin" || h.slug === "retatrutide";
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
@@ -148,16 +149,25 @@ export default async function HormonePage({
               <span aria-hidden>/</span>
               <span className="text-ink/70">{h.abbr ?? h.name}</span>
             </nav>
-            <div className={styles.intro} data-illustrated={illustrated || undefined}>
-              <div>
+            <div className={styles.intro} data-illustrated={illustrated ? h.slug : undefined}>
+              <div className={styles.heading}>
                 <p className={styles.type}>Molecular monograph · {typeLabel}</p>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
-                <p className={styles.synopsis}>{illustrated ? h.summary : h.lead}</p>
+                <p className={styles.synopsis}>
+                  {h.slug === "retatrutide"
+                    ? "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."
+                    : illustrated ? h.summary : h.lead}
+                </p>
                 <EditorCredit specialty={family?.name ?? h.class} />
+              </div>
+              {h.slug === "retatrutide" && <RetatrutideStructure n={nextFigure()} />}
+              <div className={styles.context}>
                 <EvidenceSummary hormone={h} />
                 {aliasesFor(h.slug).length > 0 && (
                   <p className="mt-3 text-sm text-secondary">
-                    Also known as {aliasesFor(h.slug).join(", ")}.
+                    {h.slug === "retatrutide"
+                      ? <>“{aliasesFor(h.slug).join(", ")}” is an unofficial nickname.</>
+                      : <>Also known as {aliasesFor(h.slug).join(", ")}.</>}
                   </p>
                 )}
                 {h.slug === "thymosin-alpha-1" && <ThymosinVialGuide />}
@@ -194,7 +204,8 @@ export default async function HormonePage({
                   </Link>
                 )}
               </div>
-              {illustrated ? <OxytocinStructure n={nextFigure()} /> : <MolecularFacts hormone={h} />}
+              {h.slug === "oxytocin" && <OxytocinStructure n={nextFigure()} />}
+              {!illustrated && <MolecularFacts hormone={h} />}
             </div>
           </Container>
           {illustrated && <div className={styles.band}><Container><MolecularFacts hormone={h} /></Container></div>}
@@ -422,8 +433,7 @@ export default async function HormonePage({
                 {h.facts.map((f, i) => (
                   <li key={i} className="flex gap-3">
                     <span>
-                      {illustrated && h.factSources[i].some(({ url }) => url.includes("38462255")) && <strong>Obstetric use</strong>}
-                      {illustrated && h.factSources[i].some(({ url }) => url.includes("34644471")) && <strong>Intranasal oxytocin · investigational</strong>}
+                      <ClaimHeading slug={h.slug} sources={h.factSources[i]} />
                       {f}
                       {h.factSources[i].map(({ label, url }) => (
                         <a key={url} className="ml-2 text-sm text-accent underline underline-offset-4" href={url}>{label}</a>

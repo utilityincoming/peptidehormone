@@ -1,27 +1,33 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import styles from "./structure.module.css";
 
 type View = { label: string; alt: string; image: string; description: string };
 
 /** Only mount the selected high-resolution plate after opening. The trigger
  * remains a direct link to the full image without JavaScript. */
-export function StructureViewer({ title, views }: { title: string; views: [View, ...View[]] }) {
+export function StructureViewer({ title, views, children, label = "Enlarge structure" }: {
+  title: string;
+  views: [View, ...View[]];
+  children?: ReactNode;
+  label?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, select] = useState<number | null>(null);
   const selected = index === null ? null : views[index];
 
   return (
     <>
-      <a href={views[0].image} className={styles.expand} aria-label="Enlarge structure" title="Enlarge structure"
+      <a href={views[0].image} className={children ? styles.thumbnail : styles.expand} aria-label={label} title={label}
         onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.current?.showModal) return;
           event.preventDefault();
           select(0);
           dialog.current.showModal();
         }}>
+        {children}
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
         </svg>
