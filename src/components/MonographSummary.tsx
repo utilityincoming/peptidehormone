@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,10 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "growth-hormone" && <> Somatropin treats growth hormone deficiency in children and adults. Other indications vary by product.</>}
+          {indication && h.slug === "igf-1" && <> Mecasermin (Increlex) treats growth failure in children aged two years and older with severe primary IGF-1 deficiency.</>}
+          {indication && h.slug === "acth" && <> Cosyntropin tests adrenal function. Repository corticotropin has therapeutic uses including infantile spasms.</>}
+          {indication && h.slug === "crh" && <> The FDA approved ovine corticorelin (Acthrel) for diagnostic testing in Cushing’s syndrome. The product was discontinued.</>}
           {indication && h.slug === "leptin" && <> Metreleptin (Myalept) supplements diet to treat complications of leptin deficiency
             in congenital or acquired generalized lipodystrophy.</>}
           {indication && h.slug === "vasopressin" && <> Vasostrict raises blood pressure in adults with vasodilatory shock
@@ -77,6 +81,28 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "growth-hormone" && <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
+        Nine adults received the same daily amount of GH continuously or in pulses. The two patterns had different effects on IGF-1 and fat breakdown.</p>}
+      {h.slug === "igf-1" && <p><a href="#axis-pathway" className={styles.investigation}>GH response</a>{" "}{h.lead}</p>}
+      {h.slug === "igf-2" && <>
+        <p><a href="#mechanism" className={styles.investigation}>Receptor roles</a>{" "}
+          IGF-1R transmits growth signals. IGF-2R helps remove IGF-2 from circulation.</p>
+        <p><a href="#evidence" className={styles.investigation}>Gene expression</a>{" "}{h.lead}</p>
+      </>}
+      {h.slug === "ghrh" && <p><a href="#axis-pathway" className={styles.investigation}>Pituitary control</a>{" "}{h.lead}</p>}
+      {h.slug === "myostatin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Mouse study</a>{" "}{h.lead}</p>
+        <p><a href="#axis-pathway" className={styles.investigation}>Follistatin</a>{" "}
+          This binding protein can keep myostatin from reaching its receptors.</p>
+      </>}
+      {h.slug === "follistatin" && <p><a href="#axis-pathway" className={styles.investigation}>Isoforms</a>{" "}
+        The sequence shows follistatin-315. The myostatin complex contains the shorter follistatin-288.</p>}
+      {h.slug === "activin-a" && <p><a href="#axis-pathway" className={styles.investigation}>Shared receptors</a>{" "}{h.lead}</p>}
+      {h.slug === "crh" && <p><a href="#axis-pathway" className={styles.investigation}>Cortisol feedback</a>{" "}
+        Rising cortisol slows the release of both CRH and ACTH.</p>}
+      {h.slug === "acth" && <p><a href="#axis-pathway" className={styles.investigation}>Shared precursor</a>{" "}
+        Cells can process the protein POMC into ACTH or, with further processing, α-MSH.</p>}
+      {h.slug === "alpha-msh" && <p><a href="#evidence" className={styles.investigation}>Cell studies</a>{" "}{h.lead}</p>}
       {h.slug === "ghrelin" && <>
         <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}{h.lead}</p>
         <p><a href="#mechanism" className={styles.investigation}>Active form</a>{" "}
@@ -185,6 +211,16 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["growth-hormone", new Map([["19470622", "Continuous and pulsatile GH · human study"]])],
+  ["igf-1", new Map([["39930003", "Insulin and IGF receptors · review"]])],
+  ["igf-2", new Map([["IGF2 regulation review", "Gene expression in fetal liver · review"]])],
+  ["ghrh", new Map([["2874984", "Pituitary GH release · review"]])],
+  ["myostatin", new Map([["9139826", "Muscle growth in mice"]])],
+  ["follistatin", new Map([["9785474", "Activin binding · review"]])],
+  ["activin-a", new Map([["34520530", "Shared receptors · review"]])],
+  ["crh", new Map([["29719288", "Cortisol feedback · review"]])],
+  ["acth", new Map([["27547198", "Adrenal MC2R · review"]])],
+  ["alpha-msh", new Map([["15498881", "Hair follicle melanocytes"], ["9523335", "Skin melanocytes in culture"]])],
   ["ghrelin", new Map([["10604470", "Discovery in rat stomach"], ["11739476", "Food intake · human crossover study"]])],
   ["pyy", new Map([["12167864", "Meal response and human infusion study"]])],
   ["leptin", new Map([["8717038", "Fasting response in mice"]])],

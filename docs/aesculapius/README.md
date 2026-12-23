@@ -191,6 +191,25 @@ Each [receptor figure](../../src/components/figure/EndocrineStructure.tsx) links
 
 Run `python -B scripts/render-endocrine.py` with the PyMOL environment above. For an offline run on one peptide, use e.g. `python -B scripts/render-endocrine.py /path/to/mmcif somatostatin` with uppercase PDB filenames. [Shared rendering code](../../scripts/render_structures.py) checks the file digest, citation, resolution and modeled receptor counts. The endocrine renderer verifies individual modeled residues and special bonds before drawing. Check the rendered views after any change in a deposition, especially missing coordinates and nonstandard termini.
 
+## Growth, muscle and stress pathways
+
+The [structure viewer](../../src/components/figure/AxisStructure.tsx) uses 12 deposited models for ten monographs. The [pathway explorer](../../src/components/figure/AxisPathway.tsx) connects GH release, feedback and IGF signaling, compares muscle ligands with their binding partners, and separates cortisol feedback from tissue-specific POMC processing. Its arrows summarize physiology. The crystal and cryo-EM views show only the experimental models. All alternative images, links and pathway explanations remain in the text versions.
+
+| Monograph | Model | Interpretation |
+| --- | --- | --- |
+| Growth hormone | [3HHR](https://www.rcsb.org/structure/3HHR) | One human hormone with two receptor ectodomains. Chain A covers 1–147 and 154–190. The deposited sequence ends before Phe191. |
+| IGF-1 | [5U8Q](https://www.rcsb.org/structure/5U8Q) | The second copy of A and B comes from biological assembly operation 2, (−x, −y, z). Only 48 of 70 IGF-1 positions have coordinates. |
+| IGF-2 | [6VWG](https://www.rcsb.org/structure/6VWG) and [6VWI](https://www.rcsb.org/structure/6VWI) | Open and closed IGF-1R head reconstructions from one study. The same camera rule uses receptor landmarks in both. Chain I covers 5–32 and 37–62. |
+| GHRH | [7CZ5](https://www.rcsb.org/structure/7CZ5) | Positions 1–28 of the 44-residue human hormone. |
+| Myostatin and follistatin | [3HH2](https://www.rcsb.org/structure/3HH2) | Mature mouse myostatin matches the human 109-residue sequence. Human follistatin-288 binds the dimer. |
+| Activin A and follistatin | [2P6A](https://www.rcsb.org/structure/2P6A) | Human activin A bound to human follistatin-315. The isolated follistatin view shows chain C. |
+| Activin A | [1S4Y](https://www.rcsb.org/structure/1S4Y) | Human activin A paired with mouse ActRIIB ectodomains. |
+| CRH | [6P9X](https://www.rcsb.org/structure/6P9X) | Human CRH residues 2–34 bound to CRHR1. |
+| ACTH | [8GY7](https://www.rcsb.org/structure/8GY7) | ACTH residues 1–18 at MC2R. The purple chain is MRAP1. |
+| α-MSH | [7F4D](https://www.rcsb.org/structure/7F4D) and [8W8W](https://www.rcsb.org/structure/8W8W) | MC1R includes residues 2–13 and MC3R includes 1–13. The MC3R credit links to the deposition because the record lacks a published primary citation. |
+
+Run `python -B scripts/render-axes.py` in the rendering environment described above. For one local record, use e.g. `python -B scripts/render-axes.py /path/to/mmcif 3HH2`. The [manifest](../../src/lib/structures/axes.json) records source hashes, methods, resolution, references, chain counts and modeled intervals. The renderer checks every selected ligand residue against its mature sequence, uses alternate location A where applicable, and leaves gaps unfilled. The two follistatin entries share complex and side images with their ligand pages. Review the alternate locations, crystallographic operations and species again before accepting revised coordinates.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

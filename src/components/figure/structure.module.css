@@ -154,7 +154,7 @@
 }
 @media (scripting: none) { .switcher { display: none; } }
 .record {
-  display: flex; gap: 1em; align-items: baseline; margin-top: .5rem;
+  display: flex; flex-wrap: wrap; gap: 0 1em; align-items: baseline; margin-top: .5rem;
   font: 400 clamp(.73rem, 2.6cqw, .9rem)/1.45 var(--font-identifier);
 }
 .record span:first-child { margin-right: auto; }

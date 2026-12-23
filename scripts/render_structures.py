@@ -1,6 +1,7 @@
 """Shared PyMOL camera, source validation and WebP output for receptor plates."""
 from hashlib import sha256
 from pathlib import Path
+import re
 import subprocess
 import sys
 from urllib.request import urlopen
@@ -38,7 +39,18 @@ def render(slug, draw, temp, record):
     text = raw.decode()
     if "depositedSequence" in record and record["depositedSequence"] not in text.split():
         raise ValueError(f"Unexpected deposited sequence in {pdb}")
-    if "models" in record:
+    if "method" in record:
+        # X-ray deposits and cryo-EM entries use different resolution fields.
+        tag = "_refine.ls_d_res_high" if record["method"] == "X-RAY DIFFRACTION" else "_em_3d_reconstruction.resolution"
+        resolution = re.search(rf"^{re.escape(tag)}\s+([0-9.]+)", text, re.MULTILINE)
+        if (not resolution or float(resolution[1]) != record["resolution"]
+                or record["title"] not in text or record["method"] not in text
+                or not re.search(rf"^_entry.id\s+{pdb}\s", text, re.MULTILINE)):
+            raise ValueError(f"Unexpected metadata for {pdb}")
+        citation = record["citation"].removeprefix("https://doi.org/").removeprefix("https://pubmed.ncbi.nlm.nih.gov/").rstrip("/")
+        if not citation.startswith("10.2210/pdb") and citation not in text:
+            raise ValueError(f"Unexpected citation for {pdb}")
+    elif "models" in record:
         if "SOLUTION NMR" not in text or record["title"] not in text:
             raise ValueError("Unexpected NMR entry")
     else:

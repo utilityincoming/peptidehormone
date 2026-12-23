@@ -4,6 +4,8 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
+import { AxisStructure, hasAxisStructure } from "@/components/figure/AxisStructure";
+import { AxisPathway } from "@/components/figure/AxisPathway";
 import { AnalogMap } from "@/components/figure/AnalogMap";
 import { EndocrineStructure, hasEndocrineStructure } from "@/components/figure/EndocrineStructure";
 import { CagrilintideStructure } from "@/components/figure/CagrilintideStructure";
@@ -78,7 +80,22 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
+const approvedProducts = new Map([
+  ["leptin", "Metreleptin (Myalept)"], ["growth-hormone", "Somatropin"], ["igf-1", "Mecasermin"],
+  ["acth", "Repository corticotropin"],
+]);
+
 const illustratedSynopses = new Map([
+  ["growth-hormone", "A pituitary hormone that regulates growth and the use of fat and glucose for energy."],
+  ["igf-1", "A growth signal that carries many of the effects of growth hormone to tissues throughout the body."],
+  ["igf-2", "A growth factor that helps regulate development before birth."],
+  ["ghrh", "A signal from the hypothalamus that prompts the pituitary to make and release growth hormone."],
+  ["myostatin", "A protein that limits skeletal muscle growth."],
+  ["follistatin", "A binding protein that limits how much activin and myostatin can reach their receptors."],
+  ["activin-a", "A signaling protein made of two identical chains that helps regulate reproduction and muscle growth."],
+  ["crh", "A hypothalamic hormone that starts the pituitary response to stress."],
+  ["acth", "A pituitary hormone that stimulates the adrenal cortex to produce cortisol."],
+  ["alpha-msh", "A peptide that acts on melanocortin receptors involved in pigmentation and appetite."],
   ["ghrelin", "A hormone from the stomach that stimulates hunger and growth hormone release."],
   ["pyy", "An intestinal hormone that helps signal fullness after a meal."],
   ["leptin", "Fat cells release leptin to signal how much energy the body has stored."],
@@ -114,7 +131,8 @@ export default async function HormonePage({
   const metabolic = h.slug === "amylin" || h.slug === "eloralintide" || h.slug === "insulin" || h.slug === "liraglutide" ? h.slug : null;
   const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
   const endocrine = hasEndocrineStructure(h.slug) ? h.slug : null;
-  const illustrated = endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
+  const axis = hasAxisStructure(h.slug) ? h.slug : null;
+  const illustrated = axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -186,6 +204,7 @@ export default async function HormonePage({
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
               {h.slug === "cagrilintide" && <CagrilintideStructure n={nextFigure()} />}
+              {axis && <AxisStructure slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {endocrine && <EndocrineStructure slug={endocrine} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {map && <AnalogMap slug={map} n={nextFigure()} />}
               {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
@@ -274,6 +293,7 @@ export default async function HormonePage({
                   <OxytocinRelay n={nextFigure()} />
                 </div>
               )}
+              {axis && <div className="mt-8"><AxisPathway slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
               {figure && pathwayText && (
                 <div className="mt-8">
                   <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
@@ -497,7 +517,9 @@ export default async function HormonePage({
                       US status · {statusLabel}
                     </span>
                     <span className="text-sm leading-6 text-ink/70">
-                      {h.slug === "leptin" ? "Metreleptin (Myalept)" : h.abbr ?? h.name} is {regMeta.clause}.
+                      {h.slug === "crh"
+                        ? "The FDA approved ovine corticorelin (Acthrel) as a diagnostic. The manufacturer discontinued it."
+                        : <>{approvedProducts.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
                     </span>
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">

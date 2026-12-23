@@ -9,6 +9,7 @@ import octreotide from "./structures/octreotide.json";
 import pyy from "./structures/pyy.json";
 import somatostatin from "./structures/somatostatin.json";
 import vasopressin from "./structures/vasopressin.json";
+import axes from "./structures/axes.json";
 import amylin from "./structures/amylin.json";
 import cagrilintide from "./structures/cagrilintide.json";
 import exenatide from "./structures/exenatide-receptors.json";
@@ -191,5 +192,26 @@ test("7YON differs from native PYY only at position 9, outside both modeled segm
   for (const [a, b] of modeledRanges) {
     assert.equal(depositedSequence.slice(a - firstPosition, b + 1 - firstPosition),
       pyy.sequence.slice(a - firstPosition, b + 1 - firstPosition));
+  }
+});
+
+test("growth, muscle and stress structures track their catalog forms and coordinate limits", () => {
+  for (const [slug, residues] of Object.entries(axes.sequences)) {
+    assert.equal(sequenceFor(slug)?.residues, residues, slug);
+  }
+  assert.equal(axes.sequences.acth.slice(0, 13), axes.sequences["alpha-msh"]);
+  assert.deepEqual(axes.entries["6VWG"].modeled, axes.entries["6VWI"].modeled);
+  assert.equal(axes.entries["3HHR"].modeled.A, "1-147,154-190");
+  assert.deepEqual(axes.entries["8GY7"].receptorChains, { R: 274, P: 51 });
+  for (const [id, entry] of Object.entries(axes.entries)) {
+    assert.equal(entry.id, id);
+    assert.match(entry.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.match(entry.citation, /^https:\/\/(doi.org|pubmed.ncbi.nlm.nih.gov)\//);
+    const extra = "R" in entry.receptorChains ? ["pocket", "peptide"] : ["side", "hormone"];
+    if (id === "3HH2" || id === "2P6A") extra.push("follistatin");
+    for (const asset of ["complex-480", "complex-960", "complex-1440", ...extra.map(v => v + "-1440")]) {
+      const file = `public/artwork/axes/${id.toLowerCase()}-${asset}.webp`;
+      assert.ok(existsSync(file), file);
+    }
   }
 });
