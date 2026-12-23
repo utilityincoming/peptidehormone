@@ -82,14 +82,14 @@
   .ligand { left: auto; right: 0; }
 }
 
-/* Keep the three receptors side by side at the same magnification. */
+/* Keep the receptors side by side at the same magnification. */
 .structure.comparison :global(.figure-plate-header) {
   position: static; flex-direction: row; align-items: center; gap: .5rem;
   padding-bottom: .6rem; border-bottom: 1px solid var(--rule);
 }
 .key { display: inline-flex; align-items: center; gap: .42rem; }
 .key::before { content: ""; width: .65rem; height: .65rem; background: var(--ink-ligand); border-radius: 50%; }
-.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 1rem; }
+.panels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-block: 1rem; }
 .panel { text-align: center; color: var(--text-secondary); font: 400 clamp(.7rem, 2.6cqw, .875rem)/1.5 var(--font-identifier); }
 .panel .viewer img { height: min(61dvh, 106vw); }
 .panel + .panel { border-left: 1px solid var(--rule); }
@@ -97,6 +97,8 @@
   display: block; width: fit-content; margin: .15rem auto 0; padding: .24rem;
   color: var(--mineral); text-decoration: underline; text-underline-offset: .2em;
 }
+.panel:has(.residues) > a:not(.thumbnail) { display: inline-block; margin-right: .35rem; }
+.residues { display: block; font: 500 clamp(.8rem, 2.8cqw, 1rem)/1.5 var(--font-interface); }
 .thumbnail {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   gap: .55rem .35rem; color: var(--ink);

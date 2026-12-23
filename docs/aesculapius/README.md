@@ -54,7 +54,7 @@ Pass a local copy of `7RYC.pdb` as the renderer’s first argument for offline r
 
 ## Retatrutide receptor comparison
 
-[The structural study](https://doi.org/10.1038/s41421-024-00700-0) reports three separate complexes. The [monograph plate](../../src/components/figure/RetatrutideStructure.tsx) uses the same [verified entries](../../src/lib/structures/retatrutide-receptors.json) as the Cα traces. The mature analog has 39 residues. The shorter ribbon in the GIPR panel reflects the extent of the deposited model.
+[The structural study](https://doi.org/10.1038/s41421-024-00700-0) reports three separate complexes. The [monograph plate](../../src/components/figure/IncretinStructure.tsx) uses the same [verified entries](../../src/lib/structures/retatrutide-receptors.json) as the Cα traces. The mature analog has 39 residues. The shorter ribbon in the GIPR panel reflects the extent of the deposited model.
 
 | Target | RCSB entry | Resolution | Receptor chain R | Retatrutide chain P |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Use the Python environment described above. For offline rendering pass the direc
 
 ```sh
 npm run check:structure
-python scripts/render-retatrutide.py
+python -B scripts/render-retatrutide.py
 git diff --exit-code -- public/artwork/retatrutide
 ```
 
@@ -74,7 +74,28 @@ The [renderer](../../scripts/render-retatrutide.py) checks each mmCIF digest, re
 
 The complex and pocket views use different tilts. The peptide view enlarges the isolated bound fragment in the complex orientation. No missing segments or lipid groups are reconstructed. The G protein and nanobody are excluded. Differences in ribbon shading convey depth. Consult the clinical evidence section for what the trials can establish about receptor contributions.
 
-The three thumbnails link directly to full-size images. With JavaScript enabled, the shared dialog offers complex, pocket and peptide views on demand. Run `npm run test:browser -- tests/browser/retatrutide-structure.spec.ts` against a local production build to check the source links, image loading, focus return and evidence labels.
+The three thumbnails link directly to full-size images. With JavaScript enabled, the shared dialog offers complex, pocket and peptide views on demand. Run `npm run test:browser -- tests/browser/incretin-structure.spec.ts` against a local production build to check the source links, image loading, focus return and evidence labels.
+
+## Tirzepatide receptor comparison
+
+[Sun and colleagues](https://doi.org/10.1073/pnas.2116506119) deposited both cryo-EM complexes. The [source records](../../src/lib/structures/tirzepatide-receptors.json) identify tirzepatide in chain P of each entry. The catalog sequence has 39 residues, including Aib at positions 2 and 13. Only the modeled residues appear in the images. Neither model resolves the full C-terminal tail or the lipid attachment.
+
+| Target | RCSB entry | Resolution | Receptor chain R | Tirzepatide chain P |
+| --- | --- | --- | --- | --- |
+| GLP-1R | [7RGP](https://www.rcsb.org/structure/7RGP) | 2.90 Å | 378 residues | 1–31 |
+| GIPR | [7RBT](https://www.rcsb.org/structure/7RBT) | 3.08 Å | 378 residues | 1–32 |
+
+The [tirzepatide script](../../scripts/render-tirzepatide.py) checks the accession, title, method, resolution and DOI in each mmCIF. The [shared renderer](../../scripts/render_incretins.py) verifies the file digests and chain selections and uses the same alignment as for retatrutide. The two complex views use a common scale and a 14° roll, which the isolated peptide views retain. Both pocket views use the same tilt and magnification.
+
+Run from the repository root. For offline use, pass the directory containing `7RGP.cif` and `7RBT.cif` as the script’s first argument.
+
+```sh
+python -B scripts/render-tirzepatide.py
+git diff --exit-code -- public/artwork/tirzepatide
+npm run test:browser -- tests/browser/incretin-structure.spec.ts
+```
+
+The two structures show binding. The evidence section distinguishes experiments in isolated human islets from the placebo and semaglutide comparisons. SURMOUNT-5 did not isolate the GIP receptor’s contribution to weight loss.
 
 ## Extension order
 

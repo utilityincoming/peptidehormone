@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { sequenceFor } from "./sequences";
+import tirzepatide from "./structures/tirzepatide-receptors.json";
 
 const read = (path: string) => readFileSync(path, "utf8");
 test("oxytocin plate declares chemical identity, coordinate provenance and conceptual limits", () => {
@@ -41,4 +43,20 @@ test("the opening complex matches the oxytocin story and retains both coordinate
   for (const view of ["complex-480", "complex-960", "complex-1440", "pocket-1440", "ligand-1440"]) {
     assert.ok(existsSync(`public/artwork/7ryc/${view}.webp`));
   }
+});
+
+test("the tirzepatide models cover the deposited portions of the catalog sequence", () => {
+  const residues = sequenceFor("tirzepatide")?.residues;
+  assert.equal(residues?.length, 39);
+  const codes: Record<string, string> = {
+    TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
+    ILE: "I", LEU: "L", LYS: "K", ALA: "A", GLN: "Q", VAL: "V", TRP: "W", PRO: "P",
+  };
+  const { structures, peptideSequence } = tirzepatide;
+  assert.deepEqual(structures.map(s => [s.short, s.id, s.resolution, s.peptideResiduesModelled]), [
+    ["GLP-1R", "7RGP", 2.90, 31],
+    ["GIPR", "7RBT", 3.08, 32],
+  ]);
+  assert.equal(peptideSequence.length, 32);
+  assert.equal(peptideSequence.map(code => codes[code]).join(""), residues?.slice(0, 32));
 });

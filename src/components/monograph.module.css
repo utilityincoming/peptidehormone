@@ -43,6 +43,7 @@
 .band { background: var(--mist); border-top: 1px solid var(--rule); }
 .band .facts { grid-template-columns: 1.28fr 1fr .8fr 1.7fr; padding: 1.6rem 0; gap: 0; border: 0; }
 .band .facts div + div { border: 0; border-left: 1px solid var(--rule); padding: 0 1.2rem 0 2rem; }
+.band .facts dd { text-wrap: balance; }
 .band .facts div:last-child dd { font: 500 1.07rem/1.4 var(--font-interface); }
 .navigation { border-block: 1px solid var(--rule); background: var(--surface-raised); }
 .navigation > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1rem, 2.5vw, 2.35rem); }
@@ -100,4 +101,4 @@
   .body { padding-block: 1.75rem 3rem; }
 }
 
-.intro[data-illustrated="retatrutide"] :global(.profile-compare) { margin-top: 1rem; }
+.intro:is([data-illustrated="retatrutide"], [data-illustrated="tirzepatide"]) :global(.profile-compare) { margin-top: 1rem; }
