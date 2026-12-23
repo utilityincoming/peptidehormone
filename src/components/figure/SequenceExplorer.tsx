@@ -21,11 +21,12 @@ function Bead({ x, y, active, letter }: { x: number; y: number; active: boolean;
 }
 
 function Chain({ residues, sites }: { residues: string; sites: number[] }) {
-  const rows = Math.ceil(residues.length / 10);
+  const columns = Math.min(residues.length, 10);
+  const rows = Math.ceil(residues.length / columns);
   const points = Array.from(residues, (letter, i) => {
     const row = Math.floor(i / 10);
     const col = row % 2 ? 9 - i % 10 : i % 10;
-    return { letter, x: 30 + col * 38, y: 25 + row * 58 };
+    return { letter, x: 30 + (10 - columns) * 19 + col * 38, y: 25 + row * 58 };
   });
   const path = points.map(({ x, y }, i) => {
     if (!i) return `M${x} ${y}`;
@@ -72,20 +73,71 @@ function Alignment({ native, residues, sites }: { native: string; residues: stri
   );
 }
 
-export function SequenceExplorer({ residues, native, features }: {
+export type Comparison = {
+  reference: string;
+  name: string;
+  parent: string;
+  // Parent position = analog position + offset, only within the shared span.
+  offset: number;
+  first: number;
+  last: number;
+};
+
+function AlignedWindow({ comparison, residues, start, sites }: {
+  comparison: Comparison; residues: string; start: number; sites: number[];
+}) {
+  const { parent, reference, name, offset, first, last } = comparison;
+  const positions = Array.from({ length: 10 }, (_, i) => start + i);
+  return (
+    <svg viewBox="0 0 402 264" aria-hidden="true" textAnchor="middle" fill={text}>
+      {[true, false].map(upper => {
+        const label = upper ? parent : name;
+        const sequence = upper ? reference : residues;
+        const at = (i: number) => upper ? i + offset : i;
+        const present = (i: number) => upper ? i >= first && i <= last : i > 0 && i <= residues.length;
+        const window = positions.filter(present).map(at);
+        return (
+          <g key={label} transform={`translate(0 ${upper ? 0 : 136})`}>
+            <text x="8" y="20" fontSize="18" fontWeight="600" textAnchor="start">{label}</text>
+            <text x="394" y="20" fontSize="16" textAnchor="end">{sequence.length} residues</text>
+            <rect x="8" y="34" width="386" height="7" rx="3" fill={line} opacity=".22" />
+            {window.length > 0 && <rect x={8 + 386 * (window[0] - 1) / sequence.length} y="32"
+              width={386 * window.length / sequence.length} height="11" rx="3" fill={line} />}
+            {positions.map((pos, col) => {
+              const x = 25 + col * 39;
+              if (!present(pos)) return <path key={pos} d={`M${x - 7} 76h14`} stroke={line} strokeWidth="2" opacity=".5" />;
+              const active = sites.includes(pos);
+              return (
+                <g key={pos}>
+                  {col > 0 && present(pos - 1) && <path d={`M${x - 24} 76h9`} stroke={line} strokeWidth="2" />}
+                  <Bead x={x} y={76} letter={sequence[at(pos) - 1]} active={active} />
+                  <text x={x} y="114" fontSize="16" fontWeight={active ? 700 : 400}>{at(pos)}</text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function SequenceExplorer({ residues, native, comparison, features }: {
   residues: string;
   native?: string;
-  features: { label: string; sites: number[]; detail: string }[];
+  comparison?: Comparison;
+  features: { label: string; start?: number; sites: number[]; detail: string }[];
 }) {
   const [index, select] = useState(0);
   if (!features.length || !residues) return <p data-figure-empty>No sequence features available.</p>;
-  const { sites, detail } = features[index];
+  const { sites, detail, start = 1 } = features[index];
   return (
     <div className={styles.explorer}>
       <FigureSwitcher label="Highlight sequence features" options={features.map(item => item.label)}
         selected={index} select={select} />
-      {native
-        ? <Alignment residues={residues} native={native} sites={sites} />
+      {comparison
+        ? <AlignedWindow comparison={comparison} residues={residues} start={start} sites={sites} />
+        : native ? <Alignment residues={residues} native={native} sites={sites} />
         : <Chain residues={residues} sites={sites} />}
       <p aria-live="polite">{detail}</p>
     </div>

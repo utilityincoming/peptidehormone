@@ -81,6 +81,9 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
 });
 
 for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide",
+  "/hormones/tesamorelin", "/hormones/sermorelin", "/hormones/cjc-1295", "/hormones/ipamorelin",
+  "/hormones/igf-1-lr3", "/hormones/aod-9604", "/hormones/leuprolide", "/hormones/goserelin",
+  "/hormones/cetrorelix", "/hormones/thymosin-beta-4", "/hormones/tb-500", "/hormones/bpc-157",
   "/hormones/pt-141", "/hormones/lanreotide", "/hormones/pasireotide", "/hormones/trh",
   "/hormones/kisspeptin", "/hormones/gnrh", "/hormones/fsh", "/hormones/lh", "/hormones/hcg",
   "/hormones/anp", "/hormones/bnp", "/hormones/cnp",

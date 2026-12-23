@@ -5,6 +5,10 @@ import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
 import { AxisStructure, hasAxisStructure } from "@/components/figure/AxisStructure";
+import { AnalogStructures } from "@/components/figure/AnalogStructures";
+import { PeptideComparison } from "@/components/figure/PeptideComparison";
+import { EvidenceTimeline } from "@/components/figure/EvidenceTimeline";
+import { hasRelatedProfile } from "@/lib/peptide-comparisons";
 import { AxisPathway } from "@/components/figure/AxisPathway";
 import { AnalogMap } from "@/components/figure/AnalogMap";
 import { EndocrineStructure, hasEndocrineStructure } from "@/components/figure/EndocrineStructure";
@@ -91,6 +95,18 @@ const productNames = new Map([
 ]);
 
 const illustratedSynopses = new Map([
+  ["tesamorelin", "Tesamorelin preserves all 44 amino acids of growth hormone-releasing hormone (GHRH). A change at one end helps protect it from breakdown."],
+  ["sermorelin", "The first 29 amino acids of GHRH are enough to trigger growth hormone release from the pituitary. Sermorelin reproduces that segment."],
+  ["cjc-1295", "CJC-1295 with DAC binds to albumin in the blood. That attachment prolongs its effect on growth hormone release."],
+  ["ipamorelin", "Ipamorelin is a five-residue peptide that stimulates growth hormone release through the same receptor as ghrelin."],
+  ["igf-1-lr3", "A 13-residue extension and one substitution change how tightly this research analog binds to proteins that carry IGF-1."],
+  ["aod-9604", "AOD-9604 combines a tyrosine with the last 15 amino acids of human growth hormone. Researchers tested the fragment for effects on fat metabolism."],
+  ["leuprolide", "Leuprolide activates the GnRH receptor. The pituitary releases more hormones at first, then releases less as stimulation continues."],
+  ["goserelin", "An implant releases goserelin over weeks. Sustained activation of the GnRH receptor gradually reduces sex hormone production."],
+  ["cetrorelix", "Cetrorelix blocks the GnRH receptor in the pituitary. Luteinizing hormone (LH) falls without the initial surge that GnRH agonists can cause."],
+  ["thymosin-beta-4", "Thymosin β4 binds individual actin molecules. It helps control how much actin is available to build the filaments that give cells shape."],
+  ["tb-500", "Researchers identified the seven-residue fragment Ac-LKKTETQ in a sample sold as TB-500. Its sequence comes from the middle of thymosin β4."],
+  ["bpc-157", "BPC-157 is a synthetic peptide of 15 amino acids studied in models of tissue injury. Its receptor remains unknown."],
   ["pt-141", "A cyclic drug derived from α-MSH. It activates several melanocortin receptors, including MC4R."],
   ["lanreotide", "A long-acting somatostatin analog that reduces the release of growth hormone and several gut hormones."],
   ["pasireotide", "A somatostatin analog that binds four receptor subtypes. In the pituitary, it can reduce the release of ACTH and growth hormone."],
@@ -157,7 +173,8 @@ export default async function HormonePage({
   const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
   const endocrine = hasEndocrineStructure(h.slug) ? h.slug : null;
   const axis = hasAxisStructure(h.slug) ? h.slug : null;
-  const illustrated = axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
+  const analog = hasRelatedProfile(h.slug) ? h.slug : null;
+  const illustrated = analog !== null || axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -230,6 +247,9 @@ export default async function HormonePage({
               </div>
               {h.slug === "cagrilintide" && <CagrilintideStructure n={nextFigure()} />}
               {axis && <AxisStructure slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
+              {analog && (analog === "leuprolide" || analog === "thymosin-beta-4"
+                ? <AnalogStructures slug={analog} pair={inkPairForFamily(h.family)} n={nextFigure()} />
+                : <PeptideComparison slug={analog} pair={inkPairForFamily(h.family)} n={nextFigure()} />)}
               {endocrine && <EndocrineStructure slug={endocrine} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {map && <AnalogMap slug={map} n={nextFigure()} />}
               {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
@@ -319,6 +339,7 @@ export default async function HormonePage({
                 </div>
               )}
               {axis && <div className="mt-8"><AxisPathway slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
+              {analog && analog !== "bpc-157" && <div className="mt-8"><AxisPathway slug={analog} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
               {figure && pathwayText && (
                 <div className="mt-8">
                   <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
@@ -487,7 +508,8 @@ export default async function HormonePage({
 
             <RelatedMolecules items={neighbors} reasons={neighborReasons[h.slug]} />
 
-            {h.slug === "bpc-157" && <BpcHumanEvidence />}
+            {h.slug === "bpc-157" && <BpcHumanEvidence n={nextFigure()} pair={inkPairForFamily(h.family)} />}
+            {h.slug === "aod-9604" && <div className="mt-12"><EvidenceTimeline slug={h.slug} n={nextFigure()} pair={inkPairForFamily(h.family)} /></div>}
 
             {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
               <section className="profile-section">

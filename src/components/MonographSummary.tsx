@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["tesamorelin", "leuprolide", "goserelin", "cetrorelix", "pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,11 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "tesamorelin" && <> Egrifta reduces excess abdominal fat in adults with HIV-associated lipodystrophy. Its label excludes weight management.</>}
+          {indication && h.slug === "leuprolide" && <> Some leuprolide products treat advanced prostate cancer. Indications vary by formulation.</>}
+          {indication && h.slug === "goserelin" && <> Zoladex has indications including prostate cancer, advanced breast cancer and endometriosis.</>}
+          {indication && h.slug === "cetrorelix" && <> Cetrotide prevents a premature LH surge during controlled ovarian stimulation.</>}
+          {h.slug === "sermorelin" && <> The FDA withdrew both Geref approvals in 2009. In 2013 the agency ruled out safety or effectiveness concerns as the reason for discontinuation.</>}
           {indication && h.slug === "pt-141" && <> Vyleesi treats acquired, generalized hypoactive sexual desire disorder in premenopausal women.</>}
           {indication && h.slug === "lanreotide" && <> Somatuline Depot treats acromegaly, certain advanced neuroendocrine tumors and carcinoid syndrome.</>}
           {indication && h.slug === "pasireotide" && <> Signifor treats Cushing disease. The long-acting formulation also treats acromegaly.</>}
@@ -95,6 +100,22 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "tesamorelin" && <p><a href="#evidence" className={styles.investigation}>Randomized trial</a>{" "}{h.lead}</p>}
+      {h.slug === "sermorelin" && <p><a href="#evidence" className={styles.investigation}>Diagnostic testing</a>{" "}{h.lead}</p>}
+      {h.slug === "cjc-1295" && <p><a href="#evidence" className={styles.investigation}>Healthy volunteers</a>{" "}{h.lead}</p>}
+      {h.slug === "ipamorelin" && <p><a href="#evidence" className={styles.investigation}>Human studies</a>{" "}{h.lead}</p>}
+      {h.slug === "igf-1-lr3" && <p><a href="#evidence" className={styles.investigation}>Cell study</a>{" "}{h.lead}</p>}
+      {h.slug === "aod-9604" && <p><a href="#aod-9604-timeline" className={styles.investigation}>Study timeline</a>{" "}{h.lead}</p>}
+      {h.slug === "leuprolide" && <p><a href="#axis-pathway" className={styles.investigation}>Depot release</a>{" "}{h.lead}</p>}
+      {h.slug === "goserelin" && <p><a href="#evidence" className={styles.investigation}>Implant duration</a>{" "}
+        The 3.6 mg implant releases drug over 28 days. The elimination half-life measured with a solution describes a separate process.</p>}
+      {h.slug === "cetrorelix" && <p><a href="#axis-pathway" className={styles.investigation}>Receptor blockade</a>{" "}
+        Compare cetrorelix with two agonists that act on the same receptor, leuprolide and goserelin.</p>}
+      {h.slug === "thymosin-beta-4" && <p><a href="#evidence" className={styles.investigation}>Actin binding</a>{" "}
+        In laboratory experiments, one thymosin β4 molecule bound one actin molecule. The wound repair study used mice.</p>}
+      {h.slug === "tb-500" && <p><a href="#axis-pathway" className={styles.investigation}>Cell migration</a>{" "}
+        In a fibroblast study, only the shorter breakdown product Ac-LKKTE significantly increased cell migration.</p>}
+      {h.slug === "bpc-157" && <p><a href="#human-evidence" className={styles.investigation}>Human evidence</a>{" "}{h.lead}</p>}
       {h.slug === "growth-hormone" && <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
         Nine adults received the same daily amount of GH continuously or in pulses. The two patterns had different effects on IGF-1 and fat breakdown.</p>}
       {h.slug === "pt-141" && <p><a href="#evidence" className={styles.investigation}>Mechanism</a>{" "}
@@ -251,6 +272,17 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["tesamorelin", new Map([["18057338", "Visceral fat · randomized trial"], ["Egrifta WR §§1–2, 11", "Limits of use · prescribing information"]])],
+  ["sermorelin", new Map([["18031173", "Pituitary response · review"], ["Diagnostic Geref", "Geref approvals"], ["Federal Register determination", "Discontinuation · FDA determination"]])],
+  ["cjc-1295", new Map([["15817669", "Albumin binding in rats"], ["16352683", "Hormone concentrations · human study"], ["17018654", "GH pulses · human study"]])],
+  ["ipamorelin", new Map([["9849822", "Hormone selectivity in animals"], ["25331030", "Bowel recovery · phase 2 trial"], ["10496658", "GH response in healthy men"]])],
+  ["igf-1-lr3", new Map([["19633297", "Receptor activation in cultured cells"]])],
+  ["aod-9604", new Map([["11673763", "Fat oxidation in mice"], ["Secondary account", "Enrollment · review"], ["FDA review of the filing, pp. 21–22", "Weight loss · randomized trial"]])],
+  ["leuprolide", new Map([["1794035", "Initial hormone response in men"]])],
+  ["goserelin", new Map([["Zoladex §§2 and 12", "Release from the implant"], ["Solution pharmacokinetics", "Elimination after injection of a solution"]])],
+  ["thymosin-beta-4", new Map([["1627561", "Actin binding in vitro"], ["12581423", "Skin repair in mice"]])],
+  ["tb-500", new Map([["22962027", "Sample identification"], ["12581423", "Unacetylated fragment in mice"], ["38382158", "Breakdown products · cell study"]])],
+  ["bpc-157", new Map([["42794771", "Rodent studies · review"], ["34324435", "Knee pain · case series"], ["39325560", "Two small pilot studies"], ["NCT07437547", "Hamstring injury · trial registration"]])],
   ["pt-141", new Map([["Vyleesi §12.1", "Receptor activity · prescribing information"]])],
   ["lanreotide", new Map([["Somatuline Depot §12.3", "Release from the depot"], ["Somatuline Depot §12.1", "Binding affinity"]])],
   ["pasireotide", new Map([["Signifor §12.1", "Receptor binding"], ["Signifor §14", "Cushing disease · clinical study"]])],

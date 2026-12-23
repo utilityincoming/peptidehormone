@@ -18,12 +18,16 @@ export type Complex = {
   views: ComponentProps<typeof StructureViewer>["views"];
 };
 
+export type Solution = Omit<Complex, "resolution"> & { models: number };
+
 export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Receptor complex" }: {
-  name: string; complexes: Complex[]; lipid?: boolean; switchLabel?: string;
+  name: string; complexes: (Complex | Solution)[]; lipid?: boolean; switchLabel?: string;
 }) {
   const [current, select] = useState(0);
   if (!complexes.length) return <p data-figure-empty>No receptor structures available.</p>;
-  const { id, title, receptor, resolution, views, preview, ligand = name, label = receptor, accessory } = complexes[current];
+  const record = complexes[current];
+  const { id, title, receptor, views, preview, ligand = name, label = receptor, accessory } = record;
+  const solution = "models" in record;
   return (
     <div className={styles.molecule}>
       {complexes.length > 1 && (
@@ -31,12 +35,12 @@ export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Recepto
           selected={current} select={select} />
       )}
       <div className={styles.record} aria-live="polite">
-        <span>{label === receptor ? receptor : `${receptor} · ${label}`}</span>
+        <span>{solution ? name : label === receptor ? receptor : `${receptor} · ${label}`}</span>
         <a className={styles.accession} href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>
-        <span>{resolution.toFixed(2)} Å</span>
+        <span>{solution ? `${record.models} models` : `${record.resolution.toFixed(2)} Å`}</span>
       </div>
       <StructureViewer key={id} title={`${title ?? `${ligand} and ${receptor}`} · ${id}`}
-        label={`Enlarge ${label} ${views[0].label.toLowerCase()}`} views={views}>
+        label={`Enlarge ${solution ? name : label} ${views[0].label.toLowerCase()}`} views={views}>
         <picture>
           <source srcSet={`${preview}-480.webp 480w, ${preview}-960.webp 960w, ${preview}-1440.webp 1440w`}
             sizes="(max-width: 767px) 90vw, (max-width: 1300px) 40vw, 500px" />

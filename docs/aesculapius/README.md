@@ -248,6 +248,23 @@ These 12 profiles use 15 more deposits. The [pathway explorer](../../src/compone
 
 The `modeled` intervals in the [manifest](../../src/lib/structures/axes.json) use author numbering. The renderer checks sequence offsets, modified residues, ring closures and receptor-chain lengths before generating any image. The human alpha and beta reference sequences and the separate bovine LH beta sequence are in `subunits`. Each chemistry or camera change requires review of the complex, close-up or side view, and isolated peptide or subunit view.
 
+## Peptide analogs and tissue repair
+
+The [comparison maps](../../src/lib/peptide-comparisons.ts) read the catalog sequences directly. Positions in each window use the analog as the reference. Add the offset within the specified interval to recover parent positions. Dashes mark gaps or positions outside the comparison. Chemical modifications can leave the one-letter code unchanged.
+
+| Profiles | What the figures show |
+| --- | --- |
+| Tesamorelin, sermorelin, CJC-1295 | Compare the terminal group, truncation and albumin-binding modification with human GHRH. The CJC-1295 map covers the 30-residue DAC form. |
+| Ipamorelin | The five-residue map identifies each X. The pathway distinguishes the ghrelin receptor from the GHRH receptor. |
+| IGF-1 LR3, AOD-9604 | IGF-1 Glu3 aligns to LR3 Arg16. GH residues 177–191 align to AOD-9604 residues 2–16. The AOD-9604 timeline separates animal and human outcomes. |
+| Leuprolide | [1YY2](https://www.rcsb.org/structure/1YY2) contains 21 solution NMR models of the free peptide. The overlay fits all nine alpha carbons to model 1. NEH 10 is the terminal cap. |
+| Goserelin, cetrorelix | Compare both sequences with GnRH. The shared pathway covers pulses, agonists, the goserelin implant and competitive antagonism. |
+| Thymosin β4 | [4PL7](https://www.rcsb.org/structure/4PL7) shows residues 5–40 fused to yeast actin. [4PL8](https://www.rcsb.org/structure/4PL8) shows residues 4–25 of a hybrid bound to rabbit actin. The second view omits a separate segment contacting another actin molecule. |
+| TB-500 | The map aligns Ac-LKKTETQ to thymosin β4 residues 17–23. Both crystal structures show that motif inside a larger construct. Neither structure establishes how isolated TB-500 binds. |
+| BPC-157 | The 15-residue map makes no receptor assignment. The human evidence timeline distinguishes three uncontrolled reports from a trial registration. |
+
+Run `python -B scripts/render-analogs.py` in the rendering environment above. For a single record, pass a directory of mmCIF files and its uppercase accession, for example `python -B scripts/render-analogs.py /path/to/mmcif 4PL7`. The [manifest](../../src/lib/structures/analogs.json) records source hashes, author chain identifiers and modeled sequence intervals. The renderer verifies the NMR model count, modified residues, actin partners and sequence offsets before exporting WebP views.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

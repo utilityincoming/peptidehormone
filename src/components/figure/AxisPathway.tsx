@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { analogGroups, analogInitial, type AnalogPathSlug } from "./AnalogPathways";
 import type { InkPair } from "@/lib/figure-palette";
 import type { AxisSlug } from "./AxisStructure";
 import { FigurePlate } from "./FigurePlate";
@@ -210,6 +211,7 @@ const natriuretic: Route[] = [
   },
 ];
 const groups = {
+  ...analogGroups,
   melanocortin: { title: "Melanocortins", caption: "A drug and a hormone share MC4R.", routes: melanocortin,
     sources: [["34433901", "MC4R binding"], ["21208604", "POMC processing"]] },
   analogs: { title: "Somatostatin analogs", caption: "Receptor binding and hormone release.", routes: analogs,
@@ -233,7 +235,8 @@ const groups = {
   stress: { title: "Stress and melanocortins", caption: "ACTH links two pathways.", routes: stress,
     sources: [["29719288", "Adrenal feedback"], ["21208604", "POMC processing"]] },
 };
-const initial: Record<AxisSlug, [keyof typeof groups, number]> = {
+const initial: Record<AxisSlug | AnalogPathSlug, [keyof typeof groups, number]> = {
+  ...analogInitial,
   "pt-141": ["melanocortin", 0], lanreotide: ["analogs", 0], pasireotide: ["analogs", 1], trh: ["thyroid", 0],
   kisspeptin: ["reproductive", 0], gnrh: ["reproductive", 0], fsh: ["reproductive", 1],
   lh: ["reproductive", 1], hcg: ["reproductive", 2],
@@ -246,7 +249,7 @@ const initial: Record<AxisSlug, [keyof typeof groups, number]> = {
   crh: ["stress", 0], acth: ["stress", 0], "alpha-msh": ["stress", 1],
 };
 
-export function AxisPathway({ slug, pair, n }: { slug: AxisSlug; pair: InkPair; n: string }) {
+export function AxisPathway({ slug, pair, n }: { slug: AxisSlug | AnalogPathSlug; pair: InkPair; n: string }) {
   const [group, index] = initial[slug];
   const { title, caption, routes, sources } = groups[group];
   const related = new Map(routes.flatMap(route => route.steps.flatMap(([name, , target]) =>
@@ -254,7 +257,7 @@ export function AxisPathway({ slug, pair, n }: { slug: AxisSlug; pair: InkPair; 
   return (
     <FigurePlate id="axis-pathway" label={title} reference="Schematic" pair={pair} n={n} caption={caption}
       credit={sources.map(([pmid, label], i) => (
-        <span key={pmid}>{i > 0 && " · "}<a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>{label}</a></span>
+        <span key={pmid}>{i > 0 && " · "}<a href={pmid.startsWith("https://") ? pmid : `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>{label}</a></span>
       ))}
       textVersion={<>
         {routes.map(route => <p key={route.label}><strong>{route.label}.</strong> {route.text}</p>)}

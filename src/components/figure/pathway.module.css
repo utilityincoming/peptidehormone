@@ -33,3 +33,7 @@
   .connector span { position: absolute; left: calc(50% - 1rem); width: 2rem; transform: rotate(90deg); }
   .connector[data-reverse=true] span { transform: rotate(-90deg); }
 }
+@container (width < 20rem) {
+  .pathway [data-figure-switcher]:has(button:nth-child(4)) { flex-wrap: wrap; }
+  .pathway [data-figure-switcher]:has(button:nth-child(4)) button { flex-basis: 50%; }
+}
