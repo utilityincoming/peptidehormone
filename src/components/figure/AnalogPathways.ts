@@ -106,10 +106,11 @@ export const analogGroups = {
     sources: [["25313062", "Actin binding"], ["22962027", "Sample analysis"], ["38382158", "Cell migration"]] },
 };
 
-export type AnalogPathSlug = Exclude<RelatedSlug, "bpc-157">;
-export const analogInitial: Record<AnalogPathSlug, [keyof typeof analogGroups, number]> = {
+export const analogInitial = {
   tesamorelin: ["growthAnalogs", 0], sermorelin: ["growthAnalogs", 0], "cjc-1295": ["growthAnalogs", 1],
   ipamorelin: ["secretagogues", 0], "igf-1-lr3": ["derivatives", 0], "aod-9604": ["derivatives", 1],
   leuprolide: ["gnrhDrugs", 1], goserelin: ["gnrhDrugs", 2], cetrorelix: ["gnrhDrugs", 3],
   "thymosin-beta-4": ["thymosin", 0], "tb-500": ["thymosin", 0],
-};
+} satisfies Partial<Record<RelatedSlug, [keyof typeof analogGroups, number]>>;
+
+export type AnalogPathSlug = keyof typeof analogInitial;

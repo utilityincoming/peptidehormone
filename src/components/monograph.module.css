@@ -108,6 +108,9 @@
 }
 
 .intro:is(
+  [data-illustrated="maridebart-cafraglutide"], [data-illustrated="dsip"], [data-illustrated="mgf"],
+  [data-illustrated="thymosin-alpha-1"], [data-illustrated="ss-31"], [data-illustrated="ara-290"],
+  [data-illustrated="glutathione"], [data-illustrated="adiponectin"],
   [data-illustrated="igf-1-lr3"], [data-illustrated="thymosin-beta-4"],
   [data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"],
   [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"],

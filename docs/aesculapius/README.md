@@ -265,6 +265,23 @@ The [comparison maps](../../src/lib/peptide-comparisons.ts) read the catalog seq
 
 Run `python -B scripts/render-analogs.py` in the rendering environment above. For a single record, pass a directory of mmCIF files and its uppercase accession, for example `python -B scripts/render-analogs.py /path/to/mmcif 4PL7`. The [manifest](../../src/lib/structures/analogs.json) records source hashes, author chain identifiers and modeled sequence intervals. The renderer verifies the NMR model count, modified residues, actin partners and sequence offsets before exporting WebP views.
 
+## Molecular states, peptide fragments and study timelines
+
+Every catalog entry now opens with a figure. The [browser contracts](../../tests/browser/figure-plate.spec.ts) use the catalog itself to check each opening figure, its numbering and its accessible text. Select a representation that answers a question the source can support. The four structure viewers below distinguish the molecule in the experiment from other forms that share a name.
+
+| Profile | Deposited records and limits |
+| --- | --- |
+| Adiponectin | [6U66](https://www.rcsb.org/structure/6U66) shows a human trimer. The renderer uses the common span of chains A, B and C, precursor positions 109–244. The comparison of larger assemblies is schematic. |
+| Humanin | [1Y32](https://www.rcsb.org/structure/1Y32) and [2GD3](https://www.rcsb.org/structure/2GD3) each contain 14 solution NMR models in 30% TFE. Teal identifies Ser14 or Gly14. [7WVX](https://www.rcsb.org/structure/7WVX) shows the formylated ligand, chain L residues 1–15, at FPR2 chain R. The pocket view restricts the ligand to residues 1–6 and shows receptor residues within 4 Å of the first four. |
+| Thymosin α1 | [2L9I](https://www.rcsb.org/structure/2L9I) contains an average structure and 20 conformers in 40% TFE. [2MNQ](https://www.rcsb.org/structure/2MNQ) contains 20 models in SDS. Chain A starts with an acetyl group numbered 1 and 0 respectively. Both peptides have 28 residues. The TESTS figure retains the corrected mortality estimate. |
+| Glutathione | [1GRA](https://www.rcsb.org/structure/1GRA) connects GSH 481 to GSH 482. In [1GRE](https://www.rcsb.org/structure/1GRE), GSH 481 connects to reductase Cys58. The bond views isolate those components and the enzyme view locates them on one chain. The redox diagram separately explains reduced GSH, GSSG and regeneration. |
+
+Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment as above. To regenerate one deposit from local coordinates, run `python -B scripts/render-peptide-states.py /path/to/mmcif 7WVX`. The [manifest](../../src/lib/structures/peptide-states.json) includes mmCIF hashes, paper DOIs, modeled sequences and model counts or resolutions. The NMR overlays align each ensemble separately to its first model on alpha carbons. The side and ensemble images use independent framing.
+
+- [Molecular diagrams](../../src/components/figure/MolecularDiagram.tsx) explain MariTide’s two peptide arms, cardiolipin in the inner mitochondrial membrane, the copper donor groups in GHK and the glutathione redox cycle. Shapes and distances are schematic.
+- [Sequence maps](../../src/lib/peptide-comparisons.ts) show MOTS-c, Epitalon, the MGF E-peptide, cibinetide and DSIP. Aligned windows relate KPV to α-MSH, Semax to ACTH and Selank to Semax. The Selank comparison highlights a shared tail and explains the different parent peptides.
+- [Study timelines](../../src/components/figure/EvidenceTimeline.tsx) link the underlying reports for elamipretide, GHK-Cu, Epitalon, cibinetide and DSIP. Each stop names its endpoint. The DSIP timeline distinguishes an antibody signal in plasma from identification of the synthetic nonapeptide. The porcine protein in 1DIP is a different molecule.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

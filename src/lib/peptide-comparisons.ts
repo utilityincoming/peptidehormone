@@ -14,6 +14,81 @@ const ghrh = { slug: "ghrh", parent: "GHRH", offset: 0, first: 1, last: 44 };
 const gnrh = { slug: "gnrh", parent: "GnRH", offset: 0, first: 1, last: 10 };
 
 const maps = {
+  "mots-c": {
+    name: "MOTS-c", caption: "A 16-residue mitochondrial peptide.",
+    credit: "Lee et al. (2015)", source: "https://pubmed.ncbi.nlm.nih.gov/25738459/",
+    features: [
+      { label: "Origin", sites: [1, 2, 3, 4], detail: "The mitochondrial DNA sequence for MOTS-c lies within the gene for 12S ribosomal RNA. Its first four amino acids read Met–Arg–Trp–Gln." },
+      { label: "Aromatic", sites: [3, 8, 10, 11], detail: "Tryptophan (W), tyrosine (Y) and phenylalanine (F) contain aromatic rings. Follow the turn from Phe10 to Tyr11." },
+      { label: "Tail", sites: [13, 14, 15, 16], detail: "The last four residues are Arg–Lys–Leu–Arg. The three basic side chains carry positive charge near physiological pH." },
+    ],
+  },
+  epitalon: {
+    name: "Epitalon", caption: "Four letters identify synthetic Epitalon.",
+    credit: "ChEBI 230091", source: "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:230091",
+    features: [
+      { label: "AEDG", sites: [1, 2, 3, 4], detail: "AEDG stands for alanine, glutamate, aspartate and glycine. The same four letters appear in papers using the spelling Epithalon." },
+      { label: "Center", sites: [2, 3], detail: "Glutamate and aspartate have acidic side chains. The glutamate side chain contains one more carbon than the aspartate side chain." },
+      { label: "Ends", sites: [1, 4], detail: "Alanine starts the chain and glycine ends it. The composition of the pineal extract Epithalamin cannot be described by this single sequence." },
+    ],
+  },
+  kpv: {
+    name: "KPV", caption: "The final three residues of α-MSH.",
+    against: { slug: "alpha-msh", parent: "α-MSH", offset: 10, first: -6, last: 3 },
+    credit: "UniProt P01189 · α-MSH", source: "https://www.uniprot.org/uniprotkb/P01189/entry",
+    features: [
+      { label: "11–13", start: -6, sites: [1, 2, 3], detail: "Lysine, proline and valine occupy positions 11–13 in α-MSH. The isolated fragment starts its own numbering at Lys1." },
+      { label: "Lys1", start: -6, sites: [1], detail: "Lysine has a free amino end in the isolated peptide. In α-MSH it follows Gly10." },
+      { label: "Val3", start: -6, sites: [3], detail: "The final letter V is shared. The KPV form shown here ends in a free carboxyl group. Mature α-MSH ends in an amide." },
+    ],
+  },
+  mgf: {
+    name: "MGF E-peptide", caption: "The 24-residue end of IGF-1Ec.",
+    credit: "UniProt P05019 · isoform 4", source: "https://www.uniprot.org/uniprotkb/P05019/entry",
+    features: [
+      { label: "E-domain", sites: [1, 2, 3, 4], detail: "The map starts at Tyr1 of the isolated E-peptide. The IGF-1Ec precursor also contains the 70-residue sequence of mature IGF-1, outside this view." },
+      { label: "Arg pair", sites: [14, 15], detail: "Two arginines sit side by side at positions 14 and 15. These numbers count from the beginning of the 24-residue fragment." },
+      { label: "End", sites: [20, 21, 22, 23, 24], detail: "Phe–Glu–Glu–Arg–Lys ends the sequence. The map shows the isolated peptide without a polyethylene glycol attachment." },
+    ],
+  },
+  "ara-290": {
+    name: "Cibinetide", caption: "A peptide based on one face of a helix.",
+    credit: "PubChem CID 91810664", source: "https://pubchem.ncbi.nlm.nih.gov/compound/91810664",
+    features: [
+      { label: "pGlu1", sites: [1], detail: "Q marks the glutamine that forms a ring at the amino end. The mature first residue is pyroglutamate." },
+      { label: "Helix B", sites: [2, 3, 4, 5, 6, 7, 8], detail: "The designers selected residues exposed on the surface of erythropoietin’s B helix. Their order here follows the surface of the folded protein." },
+      { label: "Ser pair", sites: [10, 11], detail: "Two serines finish the chain. The line turns down between them to keep the positions legible. It does not indicate a fold." },
+    ],
+  },
+  semax: {
+    name: "Semax", caption: "Four ACTH residues and a new tail.",
+    against: { slug: "acth", parent: "ACTH", offset: 3, first: -2, last: 4 },
+    credit: "PubChem CID 122178", source: "https://pubchem.ncbi.nlm.nih.gov/compound/122178",
+    features: [
+      { label: "ACTH", start: -2, sites: [1, 2, 3, 4], detail: "Met–Glu–His–Phe begins Semax. These four residues occupy positions 4–7 of ACTH. The comparison stops at Phe7 of the 39-residue hormone." },
+      { label: "Junction", start: -2, sites: [4, 5], detail: "Proline follows Phe4 in Semax. In intact ACTH, the next residue after Phe7 is arginine." },
+      { label: "PGP", start: -2, sites: [5, 6, 7], detail: "The added Pro–Gly–Pro sequence also ends Selank. The two peptides have different first halves." },
+    ],
+  },
+  selank: {
+    name: "Selank", caption: "Two different starts and a shared tail.",
+    against: { slug: "semax", parent: "Semax", offset: 0, first: 1, last: 7 },
+    credit: "PubChem CID 11765600 · Selank", source: "https://pubchem.ncbi.nlm.nih.gov/compound/11765600",
+    features: [
+      { label: "Tuftsin", sites: [1, 2, 3, 4], detail: "Selank begins with the tuftsin sequence Thr–Lys–Pro–Arg. Semax begins with a segment of ACTH." },
+      { label: "Arg4", sites: [4], detail: "The final residue of tuftsin, arginine, sits in the middle of Selank. In Semax the same position contains phenylalanine." },
+      { label: "PGP", sites: [5, 6, 7], detail: "Pro–Gly–Pro extends the tuftsin sequence. The shared tail alone cannot establish a common receptor or clinical effect." },
+    ],
+  },
+  dsip: {
+    name: "DSIP", caption: "The nine residues of synthetic DSIP.",
+    credit: "PubChem CID 68816", source: "https://pubchem.ncbi.nlm.nih.gov/compound/68816",
+    features: [
+      { label: "Trp1", sites: [1], detail: "W stands for tryptophan. This sequence identifies synthetic delta sleep-inducing peptide. Researchers have also detected material that reacts with antibodies to DSIP." },
+      { label: "Glycine", sites: [3, 4, 8], detail: "Three of the nine residues are glycines. Two sit together near the beginning of the chain, and one precedes the final glutamate." },
+      { label: "Acidic", sites: [5, 9], detail: "Aspartate at position 5 and glutamate at position 9 have acidic side chains. The sequence alone cannot explain an effect on sleep." },
+    ],
+  },
   tesamorelin: {
     name: "Tesamorelin", caption: "A new group on the first residue.", against: ghrh,
     credit: "Egrifta WR, section 11", source: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",

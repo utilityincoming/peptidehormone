@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["tesamorelin", "leuprolide", "goserelin", "cetrorelix", "pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["ss-31", "tesamorelin", "leuprolide", "goserelin", "cetrorelix", "pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,7 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "ss-31" && <> {h.lead}</>}
           {indication && h.slug === "tesamorelin" && <> Egrifta reduces excess abdominal fat in adults with HIV-associated lipodystrophy. Its label excludes weight management.</>}
           {indication && h.slug === "leuprolide" && <> Some leuprolide products treat advanced prostate cancer. Indications vary by formulation.</>}
           {indication && h.slug === "goserelin" && <> Zoladex has indications including prostate cancer, advanced breast cancer and endometriosis.</>}
@@ -96,10 +97,29 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           {indication && h.slug === "pramlintide" && <> Symlin supplements mealtime insulin in type 1 or type 2 diabetes
             when optimal insulin therapy alone falls short of glucose goals.</>}
           {h.slug === "amylin" && <> {h.lead}</>}
-          {["eloralintide", "retatrutide", "cagrilintide", "amycretin", "survodutide", "brenipatide"].includes(h.slug)
+          {["maridebart-cafraglutide", "ara-290", "eloralintide", "retatrutide", "cagrilintide", "amycretin", "survodutide", "brenipatide"].includes(h.slug)
             && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "maridebart-cafraglutide" && <p><a href="#evidence" className={styles.investigation}>Phase 2 trial</a>{" "}
+        In the obesity cohort, mean weight loss at 52 weeks ranged from 12.3% to 16.2% across active groups, compared with 2.5% on placebo.</p>}
+      {h.slug === "adiponectin" && <p><a href="#axis-pathway" className={styles.investigation}>Muscle cells</a>{" "}
+        In laboratory experiments, adiponectin stimulated glucose uptake and fatty acid oxidation.</p>}
+      {h.slug === "mots-c" && <p><a href="#evidence" className={styles.investigation}>Exercise studies</a>{" "}{h.lead}</p>}
+      {h.slug === "humanin" && <p><a href="#evidence" className={styles.investigation}>Metabolic studies</a>{" "}{h.lead}</p>}
+      {h.slug === "ss-31" && <p><a href="#ss-31-timeline" className={styles.investigation}>Clinical evidence</a>{" "}
+        The FDA used knee extensor strength as an intermediate endpoint. Continued approval may depend on confirmation of clinical benefit.</p>}
+      {h.slug === "ghk-cu" && <p><a href="#ghk-cu-timeline" className={styles.investigation}>Cell study</a>{" "}{h.lead}</p>}
+      {h.slug === "glutathione" && <p><a href="#glutathione-diagram" className={styles.investigation}>Redox cycle</a>{" "}
+        Glutathione reductase splits a disulfide bond and restores two molecules of reduced glutathione.</p>}
+      {h.slug === "epitalon" && <p><a href="#epitalon-timeline" className={styles.investigation}>Cell culture</a>{" "}{h.lead}</p>}
+      {h.slug === "thymosin-alpha-1" && <p><a href="#thymosin-trials" className={styles.investigation}>Phase 3 trial</a>{" "}{h.lead}</p>}
+      {h.slug === "kpv" && <p><a href="#evidence" className={styles.investigation}>Preclinical evidence</a>{" "}{h.lead}</p>}
+      {h.slug === "mgf" && <p><a href="#axis-pathway" className={styles.investigation}>Receptor assay</a>{" "}{h.lead}</p>}
+      {h.slug === "ara-290" && <p><a href="#ara-290-timeline" className={styles.investigation}>Phase 2b trial</a>{" "}{h.lead}</p>}
+      {h.slug === "semax" && <p><a href="#evidence" className={styles.investigation}>Animal study</a>{" "}{h.lead}</p>}
+      {h.slug === "selank" && <p><a href="#evidence" className={styles.investigation}>Animal study</a>{" "}{h.lead}</p>}
+      {h.slug === "dsip" && <p><a href="#dsip-timeline" className={styles.investigation}>Human studies</a>{" "}{h.lead}</p>}
       {h.slug === "tesamorelin" && <p><a href="#evidence" className={styles.investigation}>Randomized trial</a>{" "}{h.lead}</p>}
       {h.slug === "sermorelin" && <p><a href="#evidence" className={styles.investigation}>Diagnostic testing</a>{" "}{h.lead}</p>}
       {h.slug === "cjc-1295" && <p><a href="#evidence" className={styles.investigation}>Healthy volunteers</a>{" "}{h.lead}</p>}
@@ -272,6 +292,21 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["maridebart-cafraglutide", new Map([["38316982", "Intact conjugate"], ["40549887", "Weight change · phase 2 trial"], ["NCT06858839", "Phase 3 registration"]])],
+  ["adiponectin", new Map([["22925674", "Circulating levels · observational study"]])],
+  ["mots-c", new Map([["Mouse performance experiments, Fig. 2", "Running performance in mice"], ["33473109", "Cycling study in humans"], ["25738459", "Insulin sensitivity in mice"], ["NCT07505745", "Prediabetes trial registration"]])],
+  ["humanin", new Map([["Original cell screen", "Cell survival screen"], ["19386761", "Proposed receptor complex"], ["Rat interventions and human measurements, Figs. 7–8", "Rat studies and human blood samples"]])],
+  ["ss-31", new Map([["FDA approval letter", "Accelerated approval"], ["39940712", "Membrane interaction"], ["Forzinity §§1 and 14", "Clinical endpoint · prescribing information"]])],
+  ["ghk-cu", new Map([["11045606", "Copper controls in cell culture"], ["39963574", "Skin penetration · review"], ["29986520", "Gene expression · review"]])],
+  ["glutathione", new Map([["22995213", "Glutathione synthesis"], ["18796312", "Redox chemistry"]])],
+  ["epitalon", new Map([["12937682", "Telomerase in cultured cells"], ["40141333", "Peptide identity · review"]])],
+  ["thymosin-alpha-1", new Map([["39814420", "Sepsis mortality · TESTS trial"]])],
+  ["kpv", new Map([["18061177", "Intestinal inflammation · preclinical study"]])],
+  ["mgf", new Map([["26991004", "Receptor activation in vitro"]])],
+  ["ara-290", new Map([["32345869", "Transplant study in mice"], ["28475703", "Sarcoidosis trial"]])],
+  ["semax", new Map([["16635254", "BDNF in rat brain tissue"]])],
+  ["selank", new Map([["26924987", "Gene expression in rats"]])],
+  ["dsip", new Map([["16539679", "Sleep physiology · review"], ["6895671", "Antibody assay in human plasma"]])],
   ["tesamorelin", new Map([["18057338", "Visceral fat · randomized trial"], ["Egrifta WR §§1–2, 11", "Limits of use · prescribing information"]])],
   ["sermorelin", new Map([["18031173", "Pituitary response · review"], ["Diagnostic Geref", "Geref approvals"], ["Federal Register determination", "Discontinuation · FDA determination"]])],
   ["cjc-1295", new Map([["15817669", "Albumin binding in rats"], ["16352683", "Hormone concentrations · human study"], ["17018654", "GH pulses · human study"]])],

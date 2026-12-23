@@ -9,6 +9,7 @@ import styles from "./structure.module.css";
 export type Complex = {
   id: string;
   title?: string;
+  recordLabel?: string;
   preview: string;
   receptor: string;
   ligand?: string;
@@ -35,12 +36,12 @@ export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Recepto
           selected={current} select={select} />
       )}
       <div className={styles.record} aria-live="polite">
-        <span>{solution ? name : label === receptor ? receptor : `${receptor} · ${label}`}</span>
+        <span>{record.recordLabel ?? (solution ? name : label === receptor ? receptor : `${receptor} · ${label}`)}</span>
         <a className={styles.accession} href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>
         <span>{solution ? `${record.models} models` : `${record.resolution.toFixed(2)} Å`}</span>
       </div>
       <StructureViewer key={id} title={`${title ?? `${ligand} and ${receptor}`} · ${id}`}
-        label={`Enlarge ${solution ? name : label} ${views[0].label.toLowerCase()}`} views={views}>
+        label={`Enlarge ${record.label ?? (solution ? name : label)} ${views[0].label.toLowerCase()}`} views={views}>
         <picture>
           <source srcSet={`${preview}-480.webp 480w, ${preview}-960.webp 960w, ${preview}-1440.webp 1440w`}
             sizes="(max-width: 767px) 90vw, (max-width: 1300px) 40vw, 500px" />
