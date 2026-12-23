@@ -52,10 +52,34 @@ npm run check:structure
 
 Pass a local copy of `7RYC.pdb` as the renderer’s first argument for offline rendering. The script writes responsive WebP files through the existing Sharp dependency. The overview and pocket use different orthographic viewpoints. The isolated peptide uses the pocket orientation at a higher magnification. Ribbon thickness, atom radii, light and camera depth are illustrative. These images show a single bound state and omit the stabilizing partners. For scale use the 10 Å bar on the original coordinate trace. For signal propagation use the separate schematic.
 
+## Retatrutide receptor comparison
+
+[The structural study](https://doi.org/10.1038/s41421-024-00700-0) reports three separate complexes. The [monograph plate](../../src/components/figure/RetatrutideStructure.tsx) uses the same [verified entries](../../src/lib/structures/retatrutide-receptors.json) as the Cα traces. The mature analog has 39 residues. The shorter ribbon in the GIPR panel reflects the extent of the deposited model.
+
+| Target | RCSB entry | Resolution | Receptor chain R | Retatrutide chain P |
+| --- | --- | --- | --- | --- |
+| GLP-1R | [8YW3](https://www.rcsb.org/structure/8YW3) | 2.68 Å | 384 residues | 1–30 |
+| GIPR | [8YW4](https://www.rcsb.org/structure/8YW4) | 3.26 Å | 293 residues | 1–27 |
+| GCGR | [8YW5](https://www.rcsb.org/structure/8YW5) | 2.84 Å | 379 residues | 1–30 |
+
+Use the Python environment described above. For offline rendering pass the directory containing the three uppercase accession filenames with a `.cif` extension as the renderer’s first argument.
+
+```sh
+npm run check:structure
+python scripts/render-retatrutide.py
+git diff --exit-code -- public/artwork/retatrutide
+```
+
+The [renderer](../../scripts/render-retatrutide.py) checks each mmCIF digest, receptor count, peptide numbering and residue identities. It centers the comparison on the Cα centroid of the first 27 residues common to all three peptide chains. The axis connects the centroids of positions 1–10 and 18–27. The receptor centroid fixes rotation around that axis. Each view uses a fixed orthographic projection and magnification across receptors.
+
+The complex and pocket views use different tilts. The peptide view enlarges the isolated bound fragment in the complex orientation. No missing segments or lipid groups are reconstructed. The G protein and nanobody are excluded. Differences in ribbon shading convey depth. Consult the clinical evidence section for what the trials can establish about receptor contributions.
+
+The three thumbnails link directly to full-size images. With JavaScript enabled, the shared dialog offers complex, pocket and peptide views on demand. Run `npm run test:browser -- tests/browser/retatrutide-structure.spec.ts` against a local production build to check the source links, image loading, focus return and evidence labels.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.
-2. Extend the structural plates to verified receptor families. Start with the three deposited retatrutide complexes already represented in the atlas. Keep a fixed orientation and scale across panels, and document any unresolved residues.
+2. Extend the structural plates to verified receptor families. Use the retatrutide comparison as a reference for multi-target ligands. Keep a fixed orientation and scale across panels, and document any unresolved residues.
 3. Bring the compact reading layout to family and comparison hubs. Test long names, unknown properties, the eight-molecule matrix, keyboard scrolling and narrow printouts.
 4. Review essay art and tool plots individually. Maintain authored context, unit labels, text equivalents and accessible chart controls. Measure field performance and search behavior only after a separately approved rollout outside the authority experiment.
 
