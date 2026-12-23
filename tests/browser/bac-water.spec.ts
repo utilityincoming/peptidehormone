@@ -2,6 +2,23 @@ import { expect, test } from "@playwright/test";
 
 const route = "/insights/bacteriostatic-water-the-water-that-came-back";
 
+test("the opening tray and the 2019 recall illustration load in their sections", async ({ page }) => {
+  await page.goto(route);
+  const hero = page.locator("article > figure:first-child");
+  const recall = page.locator("article section").filter({
+    has: page.getByRole("heading", { name: "What the lot number tells you" }),
+  }).locator("figure");
+  await expect(hero.getByRole("img")).toHaveAccessibleName(/red-capped vial/);
+  await expect(recall.getByRole("img")).toHaveAccessibleName(/LOT W20308/);
+  await expect(recall.locator("figcaption")).toContainText("September 2019");
+  for (const figure of [hero, recall]) {
+    await expect(figure.locator("figcaption")).toContainText("AI-generated illustration");
+    const image = figure.getByRole("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
 test("the article keeps four unpaid guide links and the two buying paths", async ({ page }) => {
   await page.goto(route);
   const links = page.locator('a[data-outbound="bacteriostaticwater"]');
