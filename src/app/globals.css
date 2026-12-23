@@ -645,9 +645,10 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   .profile-structures > div { display: flex; }
 }
 
-/* Family glance table: below 40rem each row becomes a card; the header row
-   becomes a set of sort chips. Table semantics are kept for assistive tech. */
-@media (max-width: 40rem) {
+/* The table can occupy a reading column or the full page. Keep its native
+   table semantics and adapt the sorting controls to the available space. */
+#family-glance .figure-plate-inset { container: glance / inline-size; }
+@container glance (max-width: 43rem) {
   [data-glance-table]:has(.glance-table) { overflow-x: visible; }
   .glance-table, .glance-table tbody { display: block; }
   .glance-table thead tr {

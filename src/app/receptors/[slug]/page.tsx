@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Container, SiteFooter, SiteHeader } from "@/components/site";
+import { BindingPlate } from "@/components/atlas/BindingPlate";
+import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
+import { JsonLd } from "@/components/JsonLd";
+import { ATLAS, atlasEntry, atlasPath } from "@/lib/atlas";
+import { collectionLd } from "@/lib/jsonld";
+import { getFamily } from "@/lib/families";
+import { HORMONES } from "@/lib/hormones";
+import { figureRegistry } from "@/lib/figure-registry";
+import { pageMetadata } from "@/lib/meta";
+import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
+import { ACTION_LABELS } from "@/lib/receptor-actions";
+import styles from "@/components/atlas/atlas.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return ATLAS.map(({ id }) => ({ slug: id.toLowerCase() }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const entry = atlasEntry((await params).slug);
+  if (!entry) notFound();
+  const path = atlasPath(entry.id);
+  return pageMetadata({ path, title: `${entry.name} (${entry.symbol})`, description: entry.lead, image: path + "/opengraph-image" });
+}
+
+export default async function ReceptorPage({ params }: Props) {
+  const entry = atlasEntry((await params).slug);
+  if (!entry) notFound();
+  const family = getFamily(entry.family)!;
+  const path = atlasPath(entry.id);
+  const ligands = HORMONES.flatMap(h => {
+    const source = sourceForAction(h, entry.id);
+    return source ? [{ h, source, action: documentedAction(h, entry.id) } as const] : [];
+  });
+  const next = figureRegistry();
+  const group = entry.id === "SSTR2" || entry.id === "OXTR" ? "A" : "B1";
+
+  return <>
+    <JsonLd data={collectionLd({
+      name: entry.name, description: entry.lead, path,
+      items: ligands.map(({ h }) => ({ name: h.name, path: `/hormones/${h.slug}` })),
+      crumbs: [{ name: "Home", path: "/" }, { name: "Families", path: "/families" },
+        { name: family.name, path: `/families/${entry.family}` }, { name: entry.name, path }],
+    })} />
+    <SiteHeader />
+    <main id="main" tabIndex={-1} className={styles.page}>
+      <section className={styles.hero}>
+        <Container>
+          <nav aria-label="Breadcrumb" className={styles.crumbs}>
+            <Link href="/families">Families</Link><span aria-hidden>/</span>
+            <Link href={`/families/${family.slug}`}>{family.name}</Link><span aria-hidden>/</span>{entry.symbol}
+          </nav>
+          <div className={styles.spread}>
+            <div className={styles.heading}>
+              <p className={styles.kicker}>Receptor atlas · {entry.symbol}</p>
+              <h1>{entry.name}</h1>
+              <p className={styles.lead}>{entry.lead}</p>
+            </div>
+            <BindingPlate n={next()} entry={entry} />
+            <div className={styles.context}>
+              <p>{entry.id === "AMY1" ? "Class B1 GPCR with RAMP1" : `Class ${group} G protein-coupled receptor`}</p>
+              <nav aria-label="On this page">
+                <a href="#signaling">Signaling</a>
+                <a href="#ligands">{ligands.length} {ligands.length === 1 ? "ligand" : "ligands"}</a>
+                <Link href={`/families/${entry.family}`}>Family map</Link>
+              </nav>
+            </div>
+          </div>
+        </Container>
+      </section>
+      <nav className={styles.strip} aria-label="Receptor atlas">
+        <Container>{ATLAS.map(r => <Link key={r.id} href={atlasPath(r.id)}
+          aria-current={r.id === entry.id ? "page" : undefined}>{r.symbol}</Link>)}</Container>
+      </nav>
+      <Container className={styles.body}>
+        <ReceptorPathway entry={entry} n={next()} />
+        <section id="ligands">
+          <h2>Ligands in the catalog</h2>
+          <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>
+          <ul className={styles.ligands}>
+            {ligands.map(({ h, source, action }) => <li key={h.slug}>
+              <div>
+                <Link href={`/hormones/${h.slug}`}>{h.name}</Link>
+                <span className="action-label" data-action={action}>{ACTION_LABELS[action]}</span>
+              </div>
+              <p>{source.finding}</p>
+              <a href={source.url}>{source.title}</a>
+            </li>)}
+          </ul>
+        </section>
+      </Container>
+    </main>
+    <SiteFooter agent={false} />
+  </>;
+}

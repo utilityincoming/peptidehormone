@@ -1,9 +1,12 @@
+import Link from "next/link";
+import { ATLAS, atlasPath } from "@/lib/atlas";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 
 export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
   const targets = comparedReceptors([hormone.receptorActions]);
+  const atlas = ATLAS.filter(({ id }) => sourceForAction(hormone, id));
   return (
     <>
     <section className="profile-actions" aria-labelledby="receptor-actions">
@@ -33,6 +36,10 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
         </div>
       )}
     </section>
+    {atlas.length > 0 && <nav aria-label="Receptor atlas" className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+      <span className="font-medium">Receptor atlas</span>
+      {atlas.map(({ id, symbol }) => <Link key={id} className="text-accent underline underline-offset-4" href={atlasPath(id)}>{symbol}</Link>)}
+    </nav>}
     </>
   );
 }

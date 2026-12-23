@@ -291,7 +291,7 @@ const fstViews = {
   "3HH2": "Chain C shows 278 of 288 residues of human follistatin-288. This shorter isoform lacks the long acidic tail of follistatin-315.",
 };
 
-function complexFor(id: Entry, slug: AxisSlug): Complex {
+export function complexFor(id: Entry, slug: AxisSlug): Complex {
   const entry = entries[id];
   const { resolution, receptorChains } = entry;
   const geometry = "geometry" in entry ? entry.geometry : undefined;

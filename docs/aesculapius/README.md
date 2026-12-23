@@ -282,6 +282,28 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 - [Sequence maps](../../src/lib/peptide-comparisons.ts) show MOTS-c, Epitalon, the MGF E-peptide, cibinetide and DSIP. Aligned windows relate KPV to α-MSH, Semax to ACTH and Selank to Semax. The Selank comparison highlights a shared tail and explains the different parent peptides.
 - [Study timelines](../../src/components/figure/EvidenceTimeline.tsx) link the underlying reports for elamipretide, GHK-Cu, Epitalon, cibinetide and DSIP. Each stop names its endpoint. The DSIP timeline distinguishes an antibody signal in plasma from identification of the synthetic nonapeptide. The porcine protein in 1DIP is a different molecule.
 
+## Receptor atlas and family maps
+
+The [atlas registry](../../src/lib/atlas.ts) supplies the six routes, search results and sitemap. The [structure list](../../src/lib/atlas-structures.ts) records the visible residue span of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+
+| Receptor | Depositions in display order | Shared receptor positions |
+| --- | --- | ---: |
+| GLP-1R | 6X18, 7KI0, 7LLL, 7RGP, 8YW3 | 245 |
+| GIPR | 7DTY, 7RBT, 8YW4 | 259 |
+| GCGR | 6LMK, 8YW5 | 271 |
+| AMY1 and the CTR control | 9BP3, 9BUB | 251 |
+| SSTR2 | 7T10, 7T11, 7XAV | 242 |
+| OXTR | 7RYC | 251 |
+
+Run `python -B scripts/render-atlas.py` from the repository root in the PyMOL environment described above. To render one group from local RCSB mmCIF files, run `python -B scripts/render-atlas.py /path/to/cifs glp1r`. Regenerate the whole receptor group when any entry changes.
+
+The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure sets the frame. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The models omit the signaling machinery.
+
+- Both AMY1 comparison panels show cagrilintide. The CTR control comes from its own deposit. Eloralintide appears in the linked functional study.
+- The GIPR antagonist example comes from the AMG 133 assays. 8YW4 lacks coordinates for much of the extracellular domain.
+- The SSTR2 lanreotide model covers positions 2–7. The pasireotide binding comparison uses five IC50 values from one assay.
+- The [six family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

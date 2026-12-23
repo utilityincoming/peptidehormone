@@ -6,6 +6,7 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyEmblem } from "@/components/FamilyEmblem";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
+import { ATLAS, atlasPath } from "@/lib/atlas";
 import { FAMILIES } from "@/lib/families";
 import { hormonesByFamily } from "@/lib/hormones";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -87,6 +88,16 @@ export default function FamiliesPage() {
               );
             })}
           </div>
+        </Container>
+        <Container className="border-t border-ink/10 py-10">
+          <nav id="receptors" aria-label="Receptor atlas">
+            <h2 className="font-display text-2xl">Receptor atlas</h2>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              {ATLAS.map(r => <li key={r.id}>
+                <Link href={atlasPath(r.id)} className="text-accent underline underline-offset-4">{r.name} ({r.symbol})</Link>
+              </li>)}
+            </ul>
+          </nav>
         </Container>
       </main>
       <SiteFooter />
