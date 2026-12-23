@@ -1,3 +1,4 @@
+import { HORMONES } from "../../src/lib/hormones";
 import { expect, test } from "@playwright/test";
 import { join } from "node:path";
 
@@ -80,18 +81,8 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
   }
 });
 
-for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide",
-  "/hormones/pth", "/hormones/pthrp", "/hormones/calcitonin", "/hormones/cck",
-  "/hormones/secretin", "/hormones/motilin", "/hormones/apelin", "/hormones/elabela",
-  "/hormones/growth-hormone", "/hormones/ghrh", "/hormones/igf-1", "/hormones/igf-2",
-  "/hormones/activin-a", "/hormones/follistatin", "/hormones/myostatin",
-  "/hormones/crh", "/hormones/acth", "/hormones/alpha-msh",
-  "/hormones/ghrelin", "/hormones/pyy", "/hormones/leptin",
-  "/hormones/somatostatin", "/hormones/octreotide", "/hormones/vasopressin",
-  "/hormones/cagrilintide", "/hormones/amylin", "/hormones/pramlintide",
-  "/hormones/amycretin", "/hormones/survodutide", "/hormones/brenipatide",
-  "/hormones/eloralintide", "/hormones/liraglutide", "/hormones/exenatide", "/hormones/insulin",
-  "/hormones/gip", "/hormones/glucagon", "/hormones/glp-1", "/hormones/semaglutide", "/insights/glp-1-signaling", "/methodology"]) {
+for (const route of ["/", pair, family, "/catalog", article,
+  ...HORMONES.map(h => "/hormones/" + h.slug), "/insights/glp-1-signaling", "/methodology"]) {
   test(`axe scans ${route}`, async ({ page }) => {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);

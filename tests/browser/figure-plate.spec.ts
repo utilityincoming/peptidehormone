@@ -1,19 +1,8 @@
+import { HORMONES } from "../../src/lib/hormones";
 import { expect, test, type Page } from "@playwright/test";
 
-// Plated routes so far. Rollout adds routes here until every figure is plated.
 const ROUTES = [
-  "/", "/hormones/retatrutide", "/hormones/tirzepatide", "/hormones/oxytocin",
-  "/hormones/pth", "/hormones/pthrp", "/hormones/calcitonin", "/hormones/cck",
-  "/hormones/secretin", "/hormones/motilin", "/hormones/apelin", "/hormones/elabela",
-  "/hormones/growth-hormone", "/hormones/ghrh", "/hormones/igf-1", "/hormones/igf-2",
-  "/hormones/activin-a", "/hormones/follistatin", "/hormones/myostatin",
-  "/hormones/crh", "/hormones/acth", "/hormones/alpha-msh",
-  "/hormones/ghrelin", "/hormones/pyy", "/hormones/leptin",
-  "/hormones/somatostatin", "/hormones/octreotide", "/hormones/vasopressin",
-  "/hormones/cagrilintide", "/hormones/amylin", "/hormones/pramlintide",
-  "/hormones/amycretin", "/hormones/survodutide", "/hormones/brenipatide",
-  "/hormones/eloralintide", "/hormones/liraglutide", "/hormones/exenatide", "/hormones/insulin",
-  "/hormones/gip", "/hormones/glucagon", "/hormones/glp-1", "/hormones/semaglutide", "/hormones/thymosin-alpha-1",
+  "/", ...HORMONES.map(h => "/hormones/" + h.slug),
   "/tools/half-life", "/tools/compare?ids=oxytocin,vasopressin", "/tools/compare?ids=semaglutide,tirzepatide", "/compare/semaglutide-vs-tirzepatide", "/methodology", "/pipeline",
   "/families/neuropeptides", "/why-peptides", "/what-is-a-peptide-hormone",
 ];
@@ -63,6 +52,9 @@ async function siteInksIn(plate: import("@playwright/test").Locator) {
 for (const route of ROUTES) {
   test(`${route}: every plate carries a mark, caption, source and text version`, async ({ page }) => {
     await page.goto(route);
+    if (route.startsWith("/hormones/")) {
+      await expect(page.locator("#overview figure.figure-plate .figure-mark")).toHaveText("Fig. 01");
+    }
     const plates = page.locator("figure.figure-plate");
     expect(await plates.count()).toBeGreaterThan(0);
     // Zero figures outside the plate primitive, numbered in reading order.

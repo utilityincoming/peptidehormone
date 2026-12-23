@@ -1,0 +1,91 @@
+{
+  "6U66": {
+    "id": "6U66",
+    "slug": "adiponectin",
+    "title": "Structure of the trimeric globular domain of Adiponectin",
+    "sourceSha256": "112db34bd39b9e3d667e859e0c90fa7223bcc243f4ffbca976c0d8054ba652f2",
+    "citation": "https://doi.org/10.1074/jbc.RA119.010970",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 0.99,
+    "sequence": "YVYRSAFSVGLETYVTIPNMPIRFTKIFYNQQNHYDGSTGKFHCNIPGLYYFAYHITVYMKDVKVSLFKKDKAMLFTYDQYQENNVDQASGSVLLHLEVGDQVWLQVYGEGERNGLYADNDNDSTFTGFLLYHDTN"
+  },
+  "1Y32": {
+    "id": "1Y32",
+    "slug": "humanin",
+    "title": "NMR structure of humanin in 30% TFE solution",
+    "sourceSha256": "5e2bfd731d7da4462154eb5f3d6ba9e980ad983bd6bd26104acfe28c4016882e",
+    "citation": "https://doi.org/10.1016/j.bbrc.2005.01.100",
+    "models": 14,
+    "representative": 1,
+    "sequence": "MAPRGFSCLLLLTSEIDLPVKRRA"
+  },
+  "2GD3": {
+    "id": "2GD3",
+    "slug": "humanin",
+    "title": "NMR structure of S14G-humanin in 30% TFE solution",
+    "sourceSha256": "baba119dd8f50ff94670845d5de7809ff0e613f5e120396f40f85cf076439a1d",
+    "citation": "https://doi.org/10.1016/j.bbrc.2006.08.087",
+    "models": 14,
+    "representative": 1,
+    "sequence": "MAPRGFSCLLLLTGEIDLPVKRRA"
+  },
+  "7WVX": {
+    "id": "7WVX",
+    "slug": "humanin",
+    "title": "Cryo-EM structure of the human formyl peptide receptor 2 in complex with fhumanin and Gi2",
+    "sourceSha256": "1a71953125af79739df8717d7238d500d5f3b09634fdb6394fff69108d3e3092",
+    "citation": "https://doi.org/10.1038/s41467-022-29361-x",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 2.8,
+    "sequence": "MAPRGFSCLLLLTSE",
+    "receptorChains": {
+      "R": 299
+    }
+  },
+  "2L9I": {
+    "id": "2L9I",
+    "slug": "thymosin-alpha-1",
+    "title": "NMR structure of thymosin alpha-1",
+    "sourceSha256": "dc701749f0c7d2aff0cb0fa28ed36a3b92f164cdda6da533080e137e7d4a8c98",
+    "citation": "https://doi.org/10.1016/j.bbrc.2011.11.041",
+    "models": 21,
+    "representative": 1,
+    "sequence": "SDAAVDTSSEITTKDLKEKKEVVEEAEN"
+  },
+  "2MNQ": {
+    "id": "2MNQ",
+    "slug": "thymosin-alpha-1",
+    "title": "1H, 13C, and 15N Chemical Shift Assignments for Thymosin alpha 1",
+    "sourceSha256": "6e653eabebbc971be557d5d25f57cca52f1702ae84d26cf3de35fa115024e427",
+    "citation": "https://doi.org/10.1517/14712598.2015.1009034",
+    "models": 20,
+    "representative": 1,
+    "sequence": "SDAAVDTSSEITTKDLKEKKEVVEEAEN"
+  },
+  "1GRA": {
+    "id": "1GRA",
+    "slug": "glutathione",
+    "title": "SUBSTRATE BINDING AND CATALYSIS BY GLUTATHIONE REDUCTASE AS DERIVED FROM REFINED ENZYME: SUBSTRATE CRYSTAL STRUCTURES AT 2 ANGSTROMS RESOLUTION",
+    "sourceSha256": "ce44f5cfa486108cc3e142d8d4f59b9a320f316c3d516d0c7efab3996c90dde3",
+    "citation": "https://doi.org/10.1016/0022-2836(89)90298-2",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.0,
+    "sequence": "ECG",
+    "receptorChains": {
+      "A": 461
+    }
+  },
+  "1GRE": {
+    "id": "1GRE",
+    "slug": "glutathione",
+    "title": "SUBSTRATE BINDING AND CATALYSIS BY GLUTATHIONE REDUCTASE AS DERIVED FROM REFINED ENZYME: SUBSTRATE CRYSTAL STRUCTURES AT 2 ANGSTROMS RESOLUTION",
+    "sourceSha256": "33cc5214ca6972bd62c67a0a5eee39ce0534d70e28f0734325ebdc89fa046911",
+    "citation": "https://doi.org/10.1016/0022-2836(89)90298-2",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.0,
+    "sequence": "ECG",
+    "receptorChains": {
+      "A": 461
+    }
+  }
+}

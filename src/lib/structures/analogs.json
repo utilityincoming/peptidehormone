@@ -1,0 +1,42 @@
+{
+  "1YY2": {
+    "id": "1YY2",
+    "slug": "leuprolide",
+    "title": "NMR Conformational Analysis of LHRH and its analogues",
+    "sourceSha256": "a40b0b26bd5f412c6bed38555037eb8ebc74a61f33dd08dcb27e8228a1dd9ba3",
+    "sequence": "QHWSYXLRP",
+    "models": 21,
+    "representative": 1,
+    "citation": "https://doi.org/10.2210/pdb1YY2/pdb"
+  },
+  "4PL7": {
+    "id": "4PL7",
+    "slug": "thymosin-beta-4",
+    "title": "Structure of Komagataella pastoris actin-thymosin beta4 hybrid",
+    "sourceSha256": "54a8285d266cb0f7518644fb9a0be077a752ff58e11dca3bf47ff1db0a5dedb8",
+    "sequence": "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.3,
+    "citation": "https://doi.org/10.1073/pnas.1412271111",
+    "chain": "A",
+    "start": 394,
+    "first": 5,
+    "last": 40,
+    "actinCount": 346
+  },
+  "4PL8": {
+    "id": "4PL8",
+    "slug": "thymosin-beta-4",
+    "title": "Structure of rabbit skeletal muscle actin in complex with a hybrid peptide comprising thymosin beta4 and the lysine-rich region of Cordon-Bleu",
+    "sourceSha256": "a33314c5c9bfb63d4cbd2628b3a4469e413070f4c5f12ce0e329b0eeed806bfc",
+    "sequence": "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.0,
+    "citation": "https://doi.org/10.1073/pnas.1412271111",
+    "chain": "H",
+    "start": 34,
+    "first": 4,
+    "last": 25,
+    "actinCount": 357
+  }
+}

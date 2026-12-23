@@ -10,6 +10,8 @@ import pyy from "./structures/pyy.json";
 import somatostatin from "./structures/somatostatin.json";
 import vasopressin from "./structures/vasopressin.json";
 import axes from "./structures/axes.json";
+import analogs from "./structures/analogs.json";
+import { comparisonFor } from "./peptide-comparisons";
 import amylin from "./structures/amylin.json";
 import cagrilintide from "./structures/cagrilintide.json";
 import exenatide from "./structures/exenatide-receptors.json";
@@ -199,6 +201,17 @@ test("endocrine pathway structures track their catalog forms and coordinate limi
   for (const [slug, residues] of Object.entries(axes.sequences)) {
     assert.equal(sequenceFor(slug)?.residues, residues, slug);
   }
+  for (const slug of ["fsh", "lh", "hcg"]) {
+    assert.equal(sequenceFor(slug)?.chains?.[0].residues, axes.subunits.alpha);
+  }
+  assert.equal(sequenceFor("fsh")?.chains?.[1].residues, axes.subunits.fshBeta);
+  assert.equal(sequenceFor("hcg")?.chains?.[1].residues, axes.subunits.hcgBeta);
+  assert.notEqual(sequenceFor("lh")?.chains?.[1].residues, axes.subunits.bovineLHbeta);
+  assert.equal(axes.subunits.bovineLHbeta.length, 118);
+  assert.deepEqual(axes.entries["6P57"].receptorChains, {});
+  assert.deepEqual(axes.entries["8ZJD"].modeled, { L: "211-220" });
+  assert.deepEqual(axes.entries["7XAV"].modeled, { F: "2-7" });
+  assert.equal(axes.sequences.bnp.slice(8, 29), "GCFGRKMDRISSSSGLGCKVL");
   assert.deepEqual(axes.entries["8FLQ"].modeled, { P: "1-32" });
   assert.deepEqual(axes.entries["8FLR"].modeled, axes.entries["8FLQ"].modeled);
   assert.deepEqual(axes.entries["7TYH"].receptorChains, { R: 369, E: 97 });
@@ -214,11 +227,67 @@ test("endocrine pathway structures track their catalog forms and coordinate limi
     assert.equal(entry.id, id);
     assert.match(entry.sourceSha256, /^[a-f0-9]{64}$/);
     assert.match(entry.citation, /^https:\/\/(doi.org|pubmed.ncbi.nlm.nih.gov)\//);
-    const extra = "R" in entry.receptorChains ? ["pocket", "peptide"] : ["side", "hormone"];
+    const geometry = "geometry" in entry ? entry.geometry : "R" in entry.receptorChains ? "bundle" : "protein";
+    const extra = geometry === "bundle" ? ["pocket", "peptide"]
+      : geometry === "ring" ? ["site", "peptide"]
+      : geometry === "subunit" ? ["side", "bridges"] : ["side", "hormone"];
     if (id === "3HH2" || id === "2P6A") extra.push("follistatin");
     for (const asset of ["complex-480", "complex-960", "complex-1440", ...extra.map(v => v + "-1440")]) {
       const file = `public/artwork/axes/${id.toLowerCase()}-${asset}.webp`;
       assert.ok(existsSync(file), file);
     }
+  }
+});
+
+test("analog maps retain parent numbering, truncations and substitutions", () => {
+  const pairs = [
+    ["tesamorelin", 44, 1, 44, []],
+    ["sermorelin", 29, 1, 44, []],
+    ["cjc-1295", 30, 1, 29, [8, 15, 27]], // D-Ala2 has the same letter as L-Ala2
+    ["igf-1-lr3", 83, 1, 70, [16]],
+    ["aod-9604", 16, 177, 191, []],
+    ["goserelin", 10, 1, 10, [6, 10]],
+    ["cetrorelix", 10, 1, 10, [1, 2, 3, 6, 10]],
+    ["tb-500", 7, 16, 25, []], // one flanking residue before the fragment, two after
+  ] as const;
+  for (const [slug, length, start, end, changes] of pairs) {
+    const { comparison, residues, features } = comparisonFor(slug);
+    assert.ok(comparison);
+    const { reference, first, last, offset } = comparison;
+    assert.equal(residues.length, length);
+    assert.deepEqual([first + offset, last + offset], [start, end]);
+    assert.ok(start >= 1 && end <= reference.length);
+    const differences = Array.from(residues, (_, i) => i + 1).filter(i =>
+      i >= first && i <= last && residues[i - 1] !== reference[i + offset - 1]);
+    assert.deepEqual(differences, changes, slug);
+    for (const feature of features) {
+      const left = feature.start ?? 1;
+      for (const i of feature.sites) {
+        assert.ok(i >= left && i < left + 10 && i <= Math.max(length, last), slug);
+      }
+    }
+  }
+  assert.equal(comparisonFor("ipamorelin").residues, "XHXXK");
+  assert.equal(comparisonFor("bpc-157").residues, "GEPPPGKPADDAGLV");
+  assert.equal(comparisonFor("cjc-1295").residues.at(-1), "K");
+  assert.equal(comparisonFor("igf-1-lr3").residues[15], "R");
+  assert.equal(comparisonFor("aod-9604").residues[0], "Y");
+});
+
+test("the solution ensemble and actin constructs preserve their deposited identities and views", () => {
+  const nmr = analogs["1YY2"];
+  assert.deepEqual([nmr.models, nmr.representative], [21, 1]);
+  for (const record of Object.values(analogs)) {
+    const base = "public/artwork/analogs/" + record.id.toLowerCase() + "-";
+    assert.equal(record.sequence, sequenceFor(record.slug)?.residues);
+    assert.match(record.sourceSha256, /^[a-f0-9]{64}$/);
+    const solution = "models" in record;
+    if (!solution) {
+      assert.ok(record.first <= 17 && record.last >= 23);
+      assert.equal(record.sequence.slice(16, 23), comparisonFor("tb-500").residues);
+    }
+    const [main, ...details] = solution ? ["monomer", "side", "ensemble"] : ["complex", "site", "peptide"];
+    for (const size of [480, 960, 1440]) assert.ok(existsSync(base + main + "-" + size + ".webp"));
+    for (const view of details) assert.ok(existsSync(base + view + "-1440.webp"));
   }
 });

@@ -156,6 +156,96 @@ const scenes: Record<Entry, Scene> = {
     detail: "This close-up isolates peptide D and receptor R. The other peptide, chain E, binds receptor Q. The two reconstructions show possible arrangements under experimental conditions.",
     isolated: "The view follows chain D. Both peptides have coordinates for residues 18–32 only. Neither model shows the entire ELA-32 sequence.",
   },
+  "7F55": {
+    ligand: "PT-141", partner: "MC4R",
+    complex: "Bremelanotide binds human MC4R. This view shows the receptor and the peptide. It omits the G protein and calcium ion present in the experiment.",
+    detail: "The pocket surrounds His3, D-Phe4, Arg5 and Trp6. The corresponding sequence in α-MSH contains L-phenylalanine.",
+    isolated: "Chain L includes all seven positions. A lactam joins Asp2 to Lys7. The drawing connects the deposited atoms at this bond and leaves the unresolved N-terminal acetyl group out.",
+  },
+  "7XAV": {
+    ligand: "Lanreotide", partner: "SSTR2",
+    complex: "Human somatostatin receptor 2 binds the ring of lanreotide. Only the six residues within the ring have coordinates here.",
+    detail: "D-Trp4 and Lys5 sit within the receptor pocket. The model captures one bound shape. It cannot measure how long a depot injection releases the drug.",
+    isolated: "Chain F covers residues 2–7. The Cys2–Cys7 disulfide closes the ring. The first and last residues of the eight-residue drug are unresolved.",
+  },
+  "8XIP": {
+    ligand: "Pasireotide", partner: "SSTR1",
+    complex: "A cyclic peptide binds human SSTR1. Switch receptors to compare the same region in SSTR3 and SSTR5.",
+    detail: "The receptor surrounds the D-tryptophan and lysine side chains. These structures show binding poses. Measuring affinity requires a separate experiment.",
+    isolated: "Chain E includes six residues joined head to tail. The structure starts numbering at phenylglycine. The sequence panel starts one position earlier at modified hydroxyproline.",
+  },
+  "8XIR": {
+    ligand: "Pasireotide", partner: "SSTR3",
+    complex: "The SSTR3 structure comes from the same study as SSTR1. The views use corresponding receptor helices to orient the two models.",
+    detail: "Look along the receptor helices to see where the peptide ring sits. D-tryptophan is position 2 in the structure and position 3 in the sequence panel.",
+    isolated: "Chain F models all six positions, including modified tyrosine and hydroxyproline. A backbone bond between positions 6 and 1 closes the ring.",
+  },
+  "8ZCJ": {
+    ligand: "Pasireotide", partner: "SSTR5",
+    complex: "An independent study captured pasireotide at SSTR5. The teal chain shows the receptor portion of an engineered construct.",
+    detail: "The drug enters the same region of the receptor as in the other two views. Differences in the models include how the researchers represented the side chains.",
+    isolated: "Chain A covers the six positions of the ring. This entry uses simpler residue models for tyrosine and hydroxyproline. The sequence panel describes the drug’s full modifications.",
+  },
+  "7WKD": {
+    ligand: "TRH", partner: "TRHR",
+    complex: "Three amino acids fit inside the human TRH receptor. The hypothalamus releases TRH to signal to cells in the anterior pituitary.",
+    detail: "Looking down into the receptor reveals how deeply this small peptide sits between the helices. The central histidine lies between two modified ends.",
+    isolated: "Chain C includes pyroglutamate, histidine and prolinamide. The model shows both the ring at the amino end and the amide at the other end.",
+  },
+  "8ZJD": {
+    ligand: "KP-10", partner: "KISS1R",
+    complex: "Kisspeptin-10 binds the human kisspeptin receptor. This short peptide shares its sequence with the last ten residues of kisspeptin-54.",
+    detail: "The Arg-Phe end of kisspeptin-10 reaches into the receptor. The longer form of kisspeptin extends beyond the sequence shown here.",
+    isolated: "Chain L positions 211–220 correspond to Tyr1 through Phe10 of KP-10. Only a nitrogen atom follows Phe10 in the coordinates.",
+  },
+  "9U4W": {
+    ligand: "GnRH", partner: "Pig GnRHR",
+    complex: "Mammalian GnRH binds the porcine GnRH receptor. The peptide matches human GnRH-I. The receptor in this experiment comes from a pig.",
+    detail: "The peptide bends within the pocket. A single structure cannot show how the pituitary responds to repeated pulses or to continuous exposure.",
+    isolated: "Chain F covers all ten residues. The first residue is pyroglutamate and the terminal glycine carries an amide.",
+  },
+  "4AY9": {
+    ligand: "FSH α", partner: "FSHR", accessory: "FSH β",
+    complex: "Two FSH subunits bind the extracellular part of the human FSH receptor. The image follows chains A and B with receptor X, one of three sets in the crystal.",
+    detail: "The curved receptor surface supports both hormone chains. Receptor positions 296–330 lack coordinates. These views omit sugars.",
+    isolated: "The α chain covers residues 5–92, with Leu17 where the human reference sequence has Phe17. The β chain covers 1–107 of 111 residues.",
+  },
+  "6P57": {
+    ligand: "LH β", partner: "Disulfides",
+    complex: "This crystal contains the bovine LH beta subunit. The human sequence below includes both alpha and beta chains. This experiment contains neither an alpha chain nor a receptor.",
+    detail: "A second angle shows loops of the beta chain around a central core. Six disulfide bonds connect parts of the chain that are far apart in sequence.",
+    isolated: "Chain B covers 118 bovine residues. Teal sticks mark the six disulfides, including the bond joining Cys26 to Cys110. The thin line traces the protein backbone.",
+  },
+  "7FII": {
+    ligand: "hCG α", partner: "LHCGR", accessory: "hCG β",
+    complex: "The two subunits of human chorionic gonadotropin sit on the outer domain of LHCGR. LH also activates this receptor.",
+    detail: "The side view separates the hormone-binding domain from the membrane-spanning helices. The image omits the G protein and sugars.",
+    isolated: "The α chain (X) covers residues 5–92. The β chain (Y) covers 2–111. Its long tail, positions 112–145 of the mature chain, has no coordinates here.",
+  },
+  "9BCQ": {
+    ligand: "ANP", partner: "NPR-A",
+    complex: "Atrial natriuretic peptide sits between two copies of the extracellular domain of NPR-A, also called GC-A. The intracellular enzyme domain lies outside this model.",
+    detail: "The two receptor chains meet around the peptide ring. Comparing this view with NPR-C shows how a related receptor recognizes an ANP fragment.",
+    isolated: "Chain C covers residues 4–27 of ANP-28. A disulfide between Cys7 and Cys23 closes the ring. The first three residues and Tyr28 are unresolved.",
+  },
+  "1YK0": {
+    ligand: "ANP fragment", partner: "NPR-C",
+    complex: "The clearance receptor NPR-C binds an ANP fragment between two extracellular receptor chains. The fragment is shorter than the peptide used in the NPR-A experiment.",
+    detail: "The ring lies at the interface between receptor chains A and B. NPR-C helps remove natriuretic peptides from circulation.",
+    isolated: "Chain E spans residues 6–26 of ANP. This 21-residue fragment retains the Cys7–Cys23 bond.",
+  },
+  "1YK1": {
+    ligand: "BNP fragment", partner: "NPR-C",
+    complex: "A BNP fragment binds the extracellular domains of the clearance receptor NPR-C. BNP stimulates cGMP production through a different receptor, NPR-A.",
+    detail: "Two NPR-C chains surround the peptide ring. The ANP and CNP structures show the same receptor with different peptides.",
+    isolated: "Chain E positions 6–26 align with residues 9–29 of human BNP-32. The 21 modeled residues include the Cys10–Cys26 bond. NT-proBNP comes from a different part of the precursor.",
+  },
+  "1JDP": {
+    ligand: "CNP", partner: "NPR-C",
+    complex: "CNP-22 binds the clearance receptor NPR-C. Its effects on growth plate cartilage involve a different receptor, NPR-B.",
+    detail: "The two extracellular domains of NPR-C cradle the ring of CNP. Compare this site with the ANP and BNP fragments at NPR-C.",
+    isolated: "Chain H covers residues 5–22 of CNP-22. Cys6 and Cys22 close the ring. The first four residues have no coordinates in this model.",
+  },
 };
 
 const profiles = {
@@ -177,6 +267,18 @@ const profiles = {
   motilin: { name: "Motilin", caption: "Motilin residues 1–19 in the receptor.", ids: ["8IBV"] },
   apelin: { name: "Apelin", caption: "A modified form of apelin-13 in APJ.", ids: ["8XZG"] },
   elabela: { name: "Elabela", caption: "Elabela in APJ monomers and dimers.", ids: ["7W0O", "7W0N"] },
+  "pt-141": { name: "PT-141", caption: "The ring of bremelanotide in MC4R.", ids: ["7F55"] },
+  lanreotide: { name: "Lanreotide", caption: "Six residues form the ring in SSTR2.", ids: ["7XAV"] },
+  pasireotide: { name: "Pasireotide", caption: "One cyclic peptide at three receptors.", ids: ["8XIP", "8XIR", "8ZCJ"] },
+  trh: { name: "TRH", caption: "Three residues in the TRH receptor.", ids: ["7WKD"] },
+  kisspeptin: { name: "Kisspeptin", caption: "Kisspeptin-10 in the human receptor.", ids: ["8ZJD"] },
+  gnrh: { name: "GnRH", caption: "Mammalian GnRH in the pig receptor.", ids: ["9U4W"] },
+  fsh: { name: "FSH", caption: "Two subunits on the FSH receptor.", ids: ["4AY9"] },
+  lh: { name: "Bovine LH β", caption: "Six disulfides stabilize the beta chain.", ids: ["6P57"] },
+  hcg: { name: "hCG", caption: "hCG binds the same receptor as LH.", ids: ["7FII"] },
+  anp: { name: "ANP", caption: "ANP at two different receptor sites.", ids: ["9BCQ", "1YK0"] },
+  bnp: { name: "BNP", caption: "A BNP fragment at the clearance receptor.", ids: ["1YK1"] },
+  cnp: { name: "CNP", caption: "The ring of CNP between two NPR-C chains.", ids: ["1JDP"] },
 } as const satisfies Record<string, { name: string; caption: string; ids: readonly Entry[] }>;
 
 export type AxisSlug = keyof typeof profiles;
@@ -190,22 +292,42 @@ const fstViews = {
 };
 
 function complexFor(id: Entry, slug: AxisSlug): Complex {
-  const { resolution, receptorChains } = entries[id];
+  const entry = entries[id];
+  const { resolution, receptorChains } = entry;
+  const geometry = "geometry" in entry ? entry.geometry : undefined;
   const { ligand, partner, complex, detail, isolated, label = partner, accessory } = scenes[id];
-  const pocket = "R" in receptorChains;
+  const pocket = geometry ? geometry === "bundle" : "R" in receptorChains;
+  const ring = geometry === "ring";
+  const site = pocket ? "Pocket" : ring ? "Site" : "Side";
   const fst = slug === "follistatin" && (id === "2P6A" || id === "3HH2");
   const path = `/artwork/axes/${id.toLowerCase()}`;
+  if (geometry === "subunit") {
+    return {
+      id, resolution, receptor: partner, ligand, label: "Bovine LH β", preview: `${path}-complex`,
+      title: "Bovine LH beta subunit", views: [
+        { label: "Subunit", image: `${path}-complex-1440.webp`, description: complex,
+          alt: "The isolated bovine LH beta chain in amber with disulfide bonds in teal." },
+        { label: "Side", image: `${path}-side-1440.webp`, description: detail,
+          alt: "A second angle on the loops of bovine LH beta." },
+        { label: "Bridges", image: `${path}-bridges-1440.webp`, description: isolated,
+          alt: "Six disulfide bridges connect distant parts of the bovine LH beta chain." },
+      ],
+    };
+  }
+  const dual = geometry === "glycoprotein";
+  const finalView = fst ? "Follistatin" : pocket || ring ? "Peptide" : "Hormone";
   return {
     id, resolution, receptor: partner, ligand, label, preview: `${path}-complex`,
-    accessory,
+    accessory, title: dual ? `${profiles[slug].name} and ${partner}` : undefined,
     views: [
       { label: "Complex", image: `${path}-complex-1440.webp`, description: complex,
         alt: `${ligand} in amber bound to ${partner} in teal.${accessory ? ` ${accessory} appears in purple.` : ""}` },
-      { label: pocket ? "Pocket" : "Side", image: `${path}-${pocket ? "pocket" : "side"}-1440.webp`, description: detail,
-        alt: pocket ? `${ligand} between the helices of ${partner}.` : `A second angle on the ${ligand} and ${partner} complex.` },
-      { label: fst ? "Follistatin" : pocket ? "Peptide" : "Hormone",
-        image: `${path}-${fst ? "follistatin" : pocket ? "peptide" : "hormone"}-1440.webp`,
-        description: fst ? fstViews[id] : isolated, alt: `${fst ? partner : ligand} alone in its bound shape.` },
+      { label: site, image: `${path}-${site.toLowerCase()}-1440.webp`, description: detail,
+        alt: ring ? `${ligand} at the interface between two ${partner} chains.`
+          : pocket ? `${ligand} between the helices of ${partner}.` : `A second angle on the ${ligand} and ${partner} complex.` },
+      { label: finalView,
+        image: `${path}-${finalView.toLowerCase()}-1440.webp`,
+        description: fst ? fstViews[id] : isolated, alt: dual ? `Alpha and beta chains of ${profiles[slug].name} without the receptor.` : `${fst ? partner : ligand} alone in its bound shape.` },
     ],
   };
 }
@@ -213,21 +335,26 @@ function complexFor(id: Entry, slug: AxisSlug): Complex {
 export function AxisStructure({ slug, pair, n }: { slug: AxisSlug; pair: InkPair; n: string }) {
   const { name, caption, ids } = profiles[slug];
   const complexes = ids.map(id => complexFor(id, slug));
-  const first = entries[ids[0]];
-  const method = first.method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
+  const methodFor = (id: Entry) => entries[id].method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
+  const method = [...new Set(ids.map(methodFor))].join(" + ");
+  const reference = slug === "lh" ? "Isolated chain" : slug === "igf-2" ? "2 states"
+    : ids.length > 1 ? `${ids.length} complexes` : "Bound complex";
+  const key = slug === "lh" ? "Amber marks the bovine beta chain and teal marks disulfide bridges."
+    : slug === "fsh" || slug === "hcg" ? "Amber marks the alpha chain, purple the beta chain and teal the receptor."
+    : "Amber marks the ligand and teal marks its binding partner.";
   const sources = Array.from(new Map(ids.map(id => [entries[id].citation, entries[id]])).values());
   return (
     <FigurePlate n={n} id={`${slug}-structure`} pair={pair} className={`${styles.structure} ${styles.comparison}`}
-      label={`${method} · ${name}`} reference={ids.length === 1 ? "Bound complex" : slug === "igf-2" ? "2 states" : "2 complexes"}
+      label={`${method} · ${name}`} reference={reference}
       caption={caption} requiredTerms={[...ids]}
       credit={sources.map(({ citation, credit, year }, index) => (
         <Fragment key={citation}>{index > 0 && " · "}<a href={citation}>{credit} ({year})</a></Fragment>
       ))}
       textVersion={<>
-        <p>Amber marks the hormone and teal marks its binding partner. These views show selected protein chains only.</p>
-        {complexes.map(({ id, label, resolution, views }) => (
+        <p>{key} These views show selected chains only.</p>
+        {complexes.map(({ id, label, resolution, views }, index) => (
           <div key={id}>
-            <strong>{label}</strong>{" · "}<a href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>, {resolution.toFixed(2)} Å.
+            <strong>{label}</strong>{" · "}{methodFor(ids[index])}{" · "}<a href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>, {resolution.toFixed(2)} Å.
             <ul>{views.map(view => (
               <li key={view.image}><a href={view.image}>{label} · {view.label}</a>. {view.description}</li>
             ))}</ul>

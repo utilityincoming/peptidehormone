@@ -1,5 +1,5 @@
 .monograph { background: var(--surface-raised); }
-.monograph :is(section, h2)[id] { scroll-margin-top: 6.5rem; }
+.monograph :is(section, h2, figure)[id] { scroll-margin-top: 6.5rem; }
 .overview { padding-top: clamp(1rem, 2.3vw, 2rem); background: var(--surface); }
 .overview nav a { color: var(--mineral); }
 .overview nav svg { color: currentColor; }
@@ -74,7 +74,7 @@
 .claims a { font: 500 .96rem/1.45 var(--font-interface); }
 @media (min-width: 64rem) and (min-height: 38rem) {
   .navigation { position: sticky; top: 5rem; z-index: 10; }
-  .monograph :is(section, h2)[id], .monograph :is(a, button, summary, input, select) { scroll-margin-top: 9.75rem; }
+  .monograph :is(section, h2, figure)[id], .monograph :is(a, button, summary, input, select) { scroll-margin-top: 9.75rem; }
 }
 @media (max-width: 63.99rem) {
   .intro { column-gap: 1.8rem; grid-template-columns: 1.3fr 1fr; }
@@ -107,13 +107,21 @@
   .intro[data-illustrated="gip"] h1 { font-size: clamp(1.9rem, 9.45vw, 3.25rem); }
 }
 
-.intro:is([data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
+.intro:is(
+  [data-illustrated="maridebart-cafraglutide"], [data-illustrated="dsip"], [data-illustrated="mgf"],
+  [data-illustrated="thymosin-alpha-1"], [data-illustrated="ss-31"], [data-illustrated="ara-290"],
+  [data-illustrated="glutathione"], [data-illustrated="adiponectin"],
+  [data-illustrated="igf-1-lr3"], [data-illustrated="thymosin-beta-4"],
+  [data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"],
+  [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"],
+  [data-illustrated="pt-141"], [data-illustrated="trh"], [data-illustrated="gnrh"],
+  [data-illustrated="lh"], [data-illustrated="fsh"], [data-illustrated="hcg"],
+  [data-illustrated="anp"], [data-illustrated="bnp"], [data-illustrated="cnp"]
+) h1 {
   font-size: clamp(1.75rem, 4.1vw, 3.75rem);
   & small { font-size: max(.8rem, .36em); }
   overflow-wrap: anywhere;
-}
-@media (max-width: 47.99rem) {
-  .intro:is([data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
+  @media (max-width: 47.99rem) {
     font-size: clamp(1.75rem, 8.65vw, 3.25rem);
   }
 }

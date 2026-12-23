@@ -5,7 +5,13 @@ import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
 import { AxisStructure, hasAxisStructure } from "@/components/figure/AxisStructure";
-import { AxisPathway } from "@/components/figure/AxisPathway";
+import { AnalogStructures } from "@/components/figure/AnalogStructures";
+import { PeptideComparison } from "@/components/figure/PeptideComparison";
+import { hasPeptideStates, PeptideStates } from "@/components/figure/PeptideStates";
+import { hasMolecularDiagram, MolecularDiagram } from "@/components/figure/MolecularDiagram";
+import { hasEvidenceTimeline, EvidenceTimeline } from "@/components/figure/EvidenceTimeline";
+import { hasRelatedProfile } from "@/lib/peptide-comparisons";
+import { AxisPathway, hasAxisPathway } from "@/components/figure/AxisPathway";
 import { AnalogMap } from "@/components/figure/AnalogMap";
 import { EndocrineStructure, hasEndocrineStructure } from "@/components/figure/EndocrineStructure";
 import { CagrilintideStructure } from "@/components/figure/CagrilintideStructure";
@@ -80,7 +86,10 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
-const approvedProducts = new Map([
+const productNames = new Map([
+  ["pt-141", "Bremelanotide (Vyleesi)"], ["fsh", "Follitropin alfa"], ["hcg", "Choriogonadotropin alfa"],
+  ["trh", "Protirelin (Thyrel TRH)"], ["gnrh", "Gonadorelin (Factrel)"],
+  ["lh", "Lutropin alfa (Luveris)"], ["bnp", "Nesiritide (Natrecor)"],
   ["pth", "Teriparatide"], ["calcitonin", "Salmon calcitonin"],
   ["cck", "Sincalide"], ["secretin", "Synthetic human secretin"],
   ["leptin", "Metreleptin (Myalept)"], ["growth-hormone", "Somatropin"], ["igf-1", "Mecasermin"],
@@ -88,6 +97,45 @@ const approvedProducts = new Map([
 ]);
 
 const illustratedSynopses = new Map([
+  ["maridebart-cafraglutide", "MariTide joins two GLP-1 analogs to an antibody. The peptides activate the GLP-1 receptor and the antibody blocks the GIP receptor."],
+  ["adiponectin", "Fat cells release adiponectin in clusters. Three chains form the smallest cluster, a trimer. Larger assemblies circulate alongside it."],
+  ["mots-c", "MOTS-c comes from a short stretch of mitochondrial DNA. Researchers study how muscle responds to exercise and how cells use fuel."],
+  ["humanin", "Humanin is a mitochondrial peptide first studied for its effects on neuronal survival. Changing even one residue creates a different experimental molecule."],
+  ["ss-31", "Elamipretide binds cardiolipin, a lipid in the inner membrane of mitochondria. This membrane folds into ridges that support energy production."],
+  ["ghk-cu", "The three amino acids in GHK are glycine, histidine and lysine. The peptide can hold a copper ion through three nitrogen atoms."],
+  ["glutathione", "Glutathione helps cells manage oxidation. Its central cysteine can form a sulfur bond with another molecule of glutathione."],
+  ["epitalon", "Epitalon is a synthetic four-residue peptide. Researchers have studied how it affects telomeres, the protective ends of chromosomes."],
+  ["thymosin-alpha-1", "Thymosin α1 is a 28-residue peptide involved in immune signaling. Its synthetic form is called thymalfasin."],
+  ["kpv", "KPV takes its name from the final three amino acids of α-MSH. Researchers studied how a transporter moves the fragment into intestinal cells."],
+  ["mgf", "The term MGF can mean a form of the IGF-1 precursor or a short peptide from its end. The distinction changes how scientists interpret receptor experiments."],
+  ["ara-290", "Cibinetide mimics a surface of erythropoietin. Researchers designed the peptide to study tissue protection separately from red blood cell production."],
+  ["semax", "Semax joins four amino acids from the pituitary hormone ACTH to a three-residue tail. Researchers have studied its effects in rat brain tissue."],
+  ["selank", "Selank extends a naturally occurring peptide called tuftsin. Its final three amino acids also appear at the end of Semax."],
+  ["dsip", "DSIP takes its name from early experiments on slow waves in the sleeping brain. Its role in human sleep remains uncertain."],
+  ["tesamorelin", "Tesamorelin preserves all 44 amino acids of growth hormone-releasing hormone (GHRH). A change at one end helps protect it from breakdown."],
+  ["sermorelin", "The first 29 amino acids of GHRH are enough to trigger growth hormone release from the pituitary. Sermorelin reproduces that segment."],
+  ["cjc-1295", "CJC-1295 with DAC binds to albumin in the blood. That attachment prolongs its effect on growth hormone release."],
+  ["ipamorelin", "Ipamorelin is a five-residue peptide that stimulates growth hormone release through the same receptor as ghrelin."],
+  ["igf-1-lr3", "A 13-residue extension and one substitution change how tightly this research analog binds to proteins that carry IGF-1."],
+  ["aod-9604", "AOD-9604 combines a tyrosine with the last 15 amino acids of human growth hormone. Researchers tested the fragment for effects on fat metabolism."],
+  ["leuprolide", "Leuprolide activates the GnRH receptor. The pituitary releases more hormones at first, then releases less as stimulation continues."],
+  ["goserelin", "An implant releases goserelin over weeks. Sustained activation of the GnRH receptor gradually reduces sex hormone production."],
+  ["cetrorelix", "Cetrorelix blocks the GnRH receptor in the pituitary. Luteinizing hormone (LH) falls without the initial surge that GnRH agonists can cause."],
+  ["thymosin-beta-4", "Thymosin β4 binds individual actin molecules. It helps control how much actin is available to build the filaments that give cells shape."],
+  ["tb-500", "Researchers identified the seven-residue fragment Ac-LKKTETQ in a sample sold as TB-500. Its sequence comes from the middle of thymosin β4."],
+  ["bpc-157", "BPC-157 is a synthetic peptide of 15 amino acids studied in models of tissue injury. Its receptor remains unknown."],
+  ["pt-141", "A cyclic drug derived from α-MSH. It activates several melanocortin receptors, including MC4R."],
+  ["lanreotide", "A long-acting somatostatin analog that reduces the release of growth hormone and several gut hormones."],
+  ["pasireotide", "A somatostatin analog that binds four receptor subtypes. In the pituitary, it can reduce the release of ACTH and growth hormone."],
+  ["trh", "A three-residue hormone that carries a signal from the hypothalamus to the pituitary, where it stimulates the release of TSH and prolactin."],
+  ["kisspeptin", "A family of peptides that stimulate neurons to release GnRH, helping regulate puberty and fertility."],
+  ["gnrh", "A hormone released in pulses by the hypothalamus. It signals the pituitary to release LH and FSH."],
+  ["fsh", "A pituitary hormone that supports ovarian follicle growth and sperm production."],
+  ["lh", "A pituitary hormone that triggers ovulation in the ovary and stimulates testosterone production in the testes."],
+  ["hcg", "A placental hormone that helps sustain progesterone production in early pregnancy by activating the LH receptor."],
+  ["anp", "A hormone released when the heart’s upper chambers stretch. It helps the kidneys excrete sodium and water."],
+  ["bnp", "A hormone released by heart muscle in response to strain. It helps blood vessels relax and the kidneys excrete sodium."],
+  ["cnp", "A short-range signal that acts on growth plate cartilage and helps bones lengthen."],
   ["pth", "A hormone released by the parathyroid glands when blood calcium falls. It helps restore calcium levels through its effects on bone and the kidneys."],
   ["pthrp", "A protein that helps shape growing cartilage. Its first few amino acids resemble those of parathyroid hormone, and both activate the same receptor."],
   ["calcitonin", "A hormone from thyroid C cells that slows the breakdown of bone by osteoclasts."],
@@ -142,7 +190,10 @@ export default async function HormonePage({
   const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
   const endocrine = hasEndocrineStructure(h.slug) ? h.slug : null;
   const axis = hasAxisStructure(h.slug) ? h.slug : null;
-  const illustrated = axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
+  const analog = hasRelatedProfile(h.slug) ? h.slug : null;
+  const state = hasPeptideStates(h.slug) ? h.slug : null;
+  const diagram = !state && hasMolecularDiagram(h.slug) ? h.slug : null;
+  const illustrated = state !== null || diagram !== null || analog !== null || axis !== null || endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -214,7 +265,12 @@ export default async function HormonePage({
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
               {h.slug === "cagrilintide" && <CagrilintideStructure n={nextFigure()} />}
+              {state && <PeptideStates slug={state} n={nextFigure()} pair={inkPairForFamily(h.family)} />}
+              {diagram && <MolecularDiagram slug={diagram} n={nextFigure()} pair={inkPairForFamily(h.family)} />}
               {axis && <AxisStructure slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
+              {analog && (analog === "leuprolide" || analog === "thymosin-beta-4"
+                ? <AnalogStructures slug={analog} pair={inkPairForFamily(h.family)} n={nextFigure()} />
+                : <PeptideComparison slug={analog} pair={inkPairForFamily(h.family)} n={nextFigure()} />)}
               {endocrine && <EndocrineStructure slug={endocrine} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {map && <AnalogMap slug={map} n={nextFigure()} />}
               {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
@@ -303,7 +359,8 @@ export default async function HormonePage({
                   <OxytocinRelay n={nextFigure()} />
                 </div>
               )}
-              {axis && <div className="mt-8"><AxisPathway slug={axis} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
+              {hasAxisPathway(h.slug) && <div className="mt-8"><AxisPathway slug={h.slug} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
+              {h.slug === "glutathione" && <div className="mt-8"><MolecularDiagram slug={h.slug} pair={inkPairForFamily(h.family)} n={nextFigure()} /></div>}
               {figure && pathwayText && (
                 <div className="mt-8">
                   <FigurePlate n={nextFigure()} id="pathway-schematic" label={h.name} reference="Pathway schematic"
@@ -472,7 +529,8 @@ export default async function HormonePage({
 
             <RelatedMolecules items={neighbors} reasons={neighborReasons[h.slug]} />
 
-            {h.slug === "bpc-157" && <BpcHumanEvidence />}
+            {h.slug === "bpc-157" && <BpcHumanEvidence n={nextFigure()} pair={inkPairForFamily(h.family)} />}
+            {h.slug !== "bpc-157" && hasEvidenceTimeline(h.slug) && <div className="mt-12"><EvidenceTimeline slug={h.slug} n={nextFigure()} pair={inkPairForFamily(h.family)} /></div>}
 
             {(Boolean(h.narrative?.length) || (note && h.slug !== "bpc-157")) && (
               <section className="profile-section">
@@ -529,7 +587,7 @@ export default async function HormonePage({
                     <span className="text-sm leading-6 text-ink/70">
                       {h.slug === "crh"
                         ? "The FDA approved ovine corticorelin (Acthrel) as a diagnostic. The manufacturer discontinued it."
-                        : <>{approvedProducts.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
+                        : <>{productNames.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
                     </span>
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">

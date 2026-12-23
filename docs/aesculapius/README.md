@@ -212,7 +212,7 @@ Run `python -B scripts/render-axes.py` in the rendering environment described ab
 
 ## Calcium, digestion and the apelin receptor
 
-Eight more monographs use 11 cryo-EM structures. Together the six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
+Eight more monographs use 11 cryo-EM structures. Together the first six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
 
 | Monograph | PDB record | What the figure shows |
 | --- | --- | --- |
@@ -226,6 +226,61 @@ Eight more monographs use 11 cryo-EM structures. Together the six pathway groups
 | Elabela | [7W0O](https://www.rcsb.org/structure/7W0O) and [7W0N](https://www.rcsb.org/structure/7W0N) | APJ monomer and dimer with one ELA-32 per receptor, each resolved from Leu18 to Pro32. Both show a single Gi alpha subunit. The dimer close-up follows peptide D and receptor R. |
 
 Use the same `render-axes.py` command as above. The renderer also checks the modified residue codes TYS and PCA and verifies the modeled sulfate, amide, pyroglutamate and disulfide bonds. Verify both ELA-32 chains in the dimer when reviewing a new deposition.
+
+## Melanocortins, somatostatin analogs, thyroid, reproduction and natriuretic peptides
+
+These 12 profiles use 15 more deposits. The [pathway explorer](../../src/components/figure/AxisPathway.tsx) separates measured receptor binding from endocrine feedback and clinical endpoints. The [coordinate checks and cameras](../../scripts/render_signals.py) run through the same `render-axes.py` entry point. For example, `python -B scripts/render-axes.py /path/to/mmcif 8XIR` generates the SSTR3 images from `8XIR.cif`.
+
+| Profile | Experimental model | Scope of the figure |
+| --- | --- | --- |
+| Bremelanotide | [7F55](https://www.rcsb.org/structure/7F55) | MC4R and peptide L. The drawing joins Asp2 CG and Lys7 NZ to show the known lactam after checking their separation (1.25 Å). The input lacks an explicit bond record for this pair and has no N-terminal acetyl coordinates. The images omit calcium and Gs. |
+| Lanreotide | [7XAV](https://www.rcsb.org/structure/7XAV) | SSTR2 with peptide F positions 2–7. Only the disulfide ring has coordinates. |
+| Pasireotide | [8XIP](https://www.rcsb.org/structure/8XIP), [8XIR](https://www.rcsb.org/structure/8XIR), [8ZCJ](https://www.rcsb.org/structure/8ZCJ) | SSTR1, SSTR3 and SSTR5. Align the view using TM3 and TM7. The files number the ring from phenylglycine. The SSTR5 entry uses TYR, PHA and HYP at positions 4–6. Each model retains the deposited side chains. |
+| TRH | [7WKD](https://www.rcsb.org/structure/7WKD) | Human TRHR and tripeptide C, including PCA1 and LPD3. |
+| Kisspeptin | [8ZJD](https://www.rcsb.org/structure/8ZJD) | KISS1R and KP-10. Chain L positions 211–220 match the ten catalog residues. A single nitrogen follows Phe220. |
+| GnRH | [9U4W](https://www.rcsb.org/structure/9U4W) | Mammalian GnRH-I with the porcine receptor. Chain F includes pyroglutamate and a terminal amide. |
+| FSH | [4AY9](https://www.rcsb.org/structure/4AY9) | One crystal copy, chains A and B with ectodomain X. A covers 5–92 with Leu17 in place of reference Phe17. B covers 1–107. X lacks residues 296–330. |
+| LH | [6P57](https://www.rcsb.org/structure/6P57) | Isolated bovine beta chain B, residues 1–118, with six verified disulfides. No receptor or alpha chain. The sequence panel retains both human chains. |
+| hCG | [7FII](https://www.rcsb.org/structure/7FII) | LHCGR with alpha chain X (5–92) and beta chain Y (2–111). The beta tail remains unresolved. |
+| ANP | [9BCQ](https://www.rcsb.org/structure/9BCQ), [1YK0](https://www.rcsb.org/structure/1YK0) | NPR-A ectodomain with ANP residues 4–27 by cryo-EM and NPR-C with fragment 6–26 by crystallography. |
+| BNP | [1YK1](https://www.rcsb.org/structure/1YK1) | NPR-C with chain E positions 6–26. The sequence matches human BNP-32 positions 9–29. |
+| CNP | [1JDP](https://www.rcsb.org/structure/1JDP) | NPR-C with CNP-22 residues 5–22. The separate schematic covers NPR-B signaling in cartilage. |
+
+The `modeled` intervals in the [manifest](../../src/lib/structures/axes.json) use author numbering. The renderer checks sequence offsets, modified residues, ring closures and receptor-chain lengths before generating any image. The human alpha and beta reference sequences and the separate bovine LH beta sequence are in `subunits`. Each chemistry or camera change requires review of the complex, close-up or side view, and isolated peptide or subunit view.
+
+## Peptide analogs and tissue repair
+
+The [comparison maps](../../src/lib/peptide-comparisons.ts) read the catalog sequences directly. Positions in each window use the analog as the reference. Add the offset within the specified interval to recover parent positions. Dashes mark gaps or positions outside the comparison. Chemical modifications can leave the one-letter code unchanged.
+
+| Profiles | What the figures show |
+| --- | --- |
+| Tesamorelin, sermorelin, CJC-1295 | Compare the terminal group, truncation and albumin-binding modification with human GHRH. The CJC-1295 map covers the 30-residue DAC form. |
+| Ipamorelin | The five-residue map identifies each X. The pathway distinguishes the ghrelin receptor from the GHRH receptor. |
+| IGF-1 LR3, AOD-9604 | IGF-1 Glu3 aligns to LR3 Arg16. GH residues 177–191 align to AOD-9604 residues 2–16. The AOD-9604 timeline separates animal and human outcomes. |
+| Leuprolide | [1YY2](https://www.rcsb.org/structure/1YY2) contains 21 solution NMR models of the free peptide. The overlay fits all nine alpha carbons to model 1. NEH 10 is the terminal cap. |
+| Goserelin, cetrorelix | Compare both sequences with GnRH. The shared pathway covers pulses, agonists, the goserelin implant and competitive antagonism. |
+| Thymosin β4 | [4PL7](https://www.rcsb.org/structure/4PL7) shows residues 5–40 fused to yeast actin. [4PL8](https://www.rcsb.org/structure/4PL8) shows residues 4–25 of a hybrid bound to rabbit actin. The second view omits a separate segment contacting another actin molecule. |
+| TB-500 | The map aligns Ac-LKKTETQ to thymosin β4 residues 17–23. Both crystal structures show that motif inside a larger construct. Neither structure establishes how isolated TB-500 binds. |
+| BPC-157 | The 15-residue map makes no receptor assignment. The human evidence timeline distinguishes three uncontrolled reports from a trial registration. |
+
+Run `python -B scripts/render-analogs.py` in the rendering environment above. For a single record, pass a directory of mmCIF files and its uppercase accession, for example `python -B scripts/render-analogs.py /path/to/mmcif 4PL7`. The [manifest](../../src/lib/structures/analogs.json) records source hashes, author chain identifiers and modeled sequence intervals. The renderer verifies the NMR model count, modified residues, actin partners and sequence offsets before exporting WebP views.
+
+## Molecular states, peptide fragments and study timelines
+
+Every catalog entry now opens with a figure. The [browser contracts](../../tests/browser/figure-plate.spec.ts) use the catalog itself to check each opening figure, its numbering and its accessible text. Select a representation that answers a question the source can support. The four structure viewers below distinguish the molecule in the experiment from other forms that share a name.
+
+| Profile | Deposited records and limits |
+| --- | --- |
+| Adiponectin | [6U66](https://www.rcsb.org/structure/6U66) shows a human trimer. The renderer uses the common span of chains A, B and C, precursor positions 109–244. The comparison of larger assemblies is schematic. |
+| Humanin | [1Y32](https://www.rcsb.org/structure/1Y32) and [2GD3](https://www.rcsb.org/structure/2GD3) each contain 14 solution NMR models in 30% TFE. Teal identifies Ser14 or Gly14. [7WVX](https://www.rcsb.org/structure/7WVX) shows the formylated ligand, chain L residues 1–15, at FPR2 chain R. The pocket view restricts the ligand to residues 1–6 and shows receptor residues within 4 Å of the first four. |
+| Thymosin α1 | [2L9I](https://www.rcsb.org/structure/2L9I) contains an average structure and 20 conformers in 40% TFE. [2MNQ](https://www.rcsb.org/structure/2MNQ) contains 20 models in SDS. Chain A starts with an acetyl group numbered 1 and 0 respectively. Both peptides have 28 residues. The TESTS figure retains the corrected mortality estimate. |
+| Glutathione | [1GRA](https://www.rcsb.org/structure/1GRA) connects GSH 481 to GSH 482. In [1GRE](https://www.rcsb.org/structure/1GRE), GSH 481 connects to reductase Cys58. The bond views isolate those components and the enzyme view locates them on one chain. The redox diagram separately explains reduced GSH, GSSG and regeneration. |
+
+Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment as above. To regenerate one deposit from local coordinates, run `python -B scripts/render-peptide-states.py /path/to/mmcif 7WVX`. The [manifest](../../src/lib/structures/peptide-states.json) includes mmCIF hashes, paper DOIs, modeled sequences and model counts or resolutions. The NMR overlays align each ensemble separately to its first model on alpha carbons. The side and ensemble images use independent framing.
+
+- [Molecular diagrams](../../src/components/figure/MolecularDiagram.tsx) explain MariTide’s two peptide arms, cardiolipin in the inner mitochondrial membrane, the copper donor groups in GHK and the glutathione redox cycle. Shapes and distances are schematic.
+- [Sequence maps](../../src/lib/peptide-comparisons.ts) show MOTS-c, Epitalon, the MGF E-peptide, cibinetide and DSIP. Aligned windows relate KPV to α-MSH, Semax to ACTH and Selank to Semax. The Selank comparison highlights a shared tail and explains the different parent peptides.
+- [Study timelines](../../src/components/figure/EvidenceTimeline.tsx) link the underlying reports for elamipretide, GHK-Cu, Epitalon, cibinetide and DSIP. Each stop names its endpoint. The DSIP timeline distinguishes an antibody signal in plasma from identification of the synthetic nonapeptide. The porcine protein in 1DIP is a different molecule.
 
 ## Extension order
 
