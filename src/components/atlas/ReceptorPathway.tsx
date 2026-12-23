@@ -1,3 +1,4 @@
+import { ReceptorComparison, type ComparisonRow } from "./ReceptorComparison";
 import { analogGroups } from "../figure/AnalogPathways";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -273,6 +274,126 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: string[
         verbs: ["makes", "promotes"], text: "The intracellular part of NPR-A converts GTP to cyclic GMP. In the kidney, this signal helps increase sodium excretion. Water follows sodium, helping reduce circulating volume." },
     ],
   },
+  NPY2R: {
+    title: "From a meal to a Y2 signal", caption: "Processing changes which receptors respond to PYY.",
+    sources: [["P49146", "Y2"], ["12167864", "Food intake"], ["36525977", "PYY binding"]],
+    views: [
+      { label: "Processing", steps: [["PYY(1–36)", "Gut L cell", "pyy"], ["DPP-4", "Enzyme"], ["PYY(3–36)", "Shorter form", "pyy"]],
+        verbs: ["meets", "produces"], text: "After a meal, intestinal L cells release PYY. The enzyme DPP-4 removes two amino acids from its beginning. The shorter form preferentially activates Y2 receptors." },
+      { label: "At a neuron", steps: [["PYY(3–36)", "Gut signal", "pyy"], ["Y2", "Gi coupling"], ["Cyclase", "Adenylyl cyclase"]],
+        verbs: ["activates", "inhibits"], text: "Y2 can reduce cyclic AMP production through Gi. On nerve terminals, Y2 signaling can limit transmitter release. The effect on feeding depends on which neurons receive the signal." },
+    ],
+  },
+  MC3R: {
+    title: "How the brain senses energy availability", caption: "Melanocortin signals in the hypothalamus.",
+    sources: [["P41968", "MC3R"], ["10.1038/s41586-021-04088-9", "Growth and puberty"]],
+    views: [
+      { label: "Signal", steps: [["α-MSH", "POMC peptide", "alpha-msh"], ["MC3R", "Neuron"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "Processing of POMC yields α-MSH. In a cell that expresses MC3R, the peptide can activate Gs and increase cyclic AMP production." },
+      { label: "Development", steps: [["Energy stores", "Nutrient cues"], ["MC3R", "Brain circuits"], ["Growth", "Development"]],
+        verbs: ["influence", "helps time"], text: "Human genetic studies link reduced MC3R function to later puberty and shorter stature. These observations help connect nutritional signals to the timing of development." },
+    ],
+  },
+  MC1R: {
+    title: "How melanocytes make pigment", caption: "A local signal from neighboring skin cells.",
+    sources: [["Q01726", "MC1R"], ["21208604", "POMC processing"], ["10.1038/s41422-021-00557-y", "Ligand recognition"]],
+    views: [
+      { label: "Skin", steps: [["UV exposure", "Skin"], ["α-MSH", "Keratinocyte", "alpha-msh"], ["MC1R", "Melanocyte"]],
+        verbs: ["promotes", "activates"], text: "Ultraviolet exposure can increase production of POMC-derived peptides in skin. α-MSH travels a short distance to melanocytes, where it activates MC1R." },
+      { label: "Pigment", steps: [["MC1R", "Gs coupling"], ["cAMP", "Messenger"], ["Eumelanin", "Dark pigment"]],
+        verbs: ["raises", "favors"], text: "Cyclic AMP helps turn on genes for pigment synthesis. Stronger MC1R signaling tends to favor brown-black eumelanin over red-yellow pheomelanin." },
+    ],
+  },
+  MC2R: {
+    title: "How the adrenal gland responds to ACTH", caption: "An accessory protein and a steroid response.",
+    sources: [["Q01718", "MC2R"], ["10.1038/s41422-022-00751-6", "MRAP1"], ["32060528", "Cortisol secretion"]],
+    views: [
+      { label: "Assembly", steps: [["MRAP1", "Partner"], ["MC2R", "Adrenal cell"], ["ACTH", "Pituitary", "acth"]],
+        verbs: ["supports", "activates"], inward: true, text: "MRAP1 helps MC2R reach the cell surface and recognize ACTH. The accessory protein contacts the receptor and the hormone in the structure above." },
+      { label: "Cortisol", steps: [["MC2R", "Adrenal cortex"], ["cAMP", "Messenger"], ["Cortisol", "Steroid"]],
+        verbs: ["raises", "promotes"], text: "Cyclic AMP activates protein kinase A. In adrenal cells this helps deliver cholesterol to mitochondria, where the first step in steroid synthesis takes place." },
+    ],
+  },
+  CRHR1: {
+    title: "How the pituitary relays a stress signal", caption: "CRH reaches corticotrophs through portal blood.",
+    sources: [["P34998", "CRHR1"], ["3292914", "CRH"], ["29719288", "Stress axis"]],
+    views: [
+      { label: "Delivery", steps: [["CRH", "Hypothalamus", "crh"], ["Portal blood", "Vessels"], ["CRHR1", "Pituitary"]],
+        verbs: ["enters", "delivers to"], text: "Hypothalamic nerve endings release CRH into a small vascular network. Portal vessels carry it directly to ACTH-producing cells in the anterior pituitary." },
+      { label: "Secretion", steps: [["CRHR1", "Corticotroph"], ["cAMP", "Messenger"], ["ACTH", "Blood", "acth"]],
+        verbs: ["raises", "promotes"], text: "CRHR1 activates Gs and increases cyclic AMP. Downstream calcium signals help ACTH-containing vesicles fuse with the cell membrane and release the hormone." },
+    ],
+  },
+  KISS1R: {
+    title: "How a pulse reaches the pituitary", caption: "Kisspeptin acts upstream of GnRH.",
+    sources: [["Q969F8", "KISS1R"], ["35837314", "Reproductive control"], ["17940457", "GnRH physiology"]],
+    views: [
+      { label: "Brain", steps: [["Kisspeptin", "Neuron", "kisspeptin"], ["KISS1R", "GnRH neuron"], ["GnRH", "Portal blood", "gnrh"]],
+        verbs: ["activates", "promotes"], text: "Kisspeptin excites GnRH neurons through KISS1R and Gq signaling. Their nerve endings release GnRH into the blood vessels that supply the pituitary." },
+      { label: "Pituitary", steps: [["LH", "Gonadotropin", "lh"], ["GnRH", "Pulses", "gnrh"], ["FSH", "Gonadotropin", "fsh"]],
+        verbs: ["promotes", "promotes"], outward: true, text: "Pituitary cells detect pulses through the GnRH receptor. The pattern of pulses helps regulate the release of LH and FSH, which act on the gonads." },
+    ],
+  },
+  TRHR: {
+    title: "How the pituitary controls the thyroid", caption: "A tripeptide initiates a feedback loop.",
+    sources: [["P34981", "TRHR"], ["6798440", "TRH physiology"]],
+    views: [
+      { label: "Pituitary", steps: [["TRH", "Hypothalamus", "trh"], ["TRHR", "Thyrotroph"], ["TSH", "Pituitary"]],
+        verbs: ["activates", "promotes"], text: "TRH activates Gq and phospholipase C in pituitary thyrotrophs. A rise in intracellular calcium helps release thyroid-stimulating hormone, or TSH." },
+      { label: "Feedback", steps: [["TSH", "Pituitary"], ["Thyroid", "Gland"], ["T4 and T3", "Blood"]],
+        verbs: ["stimulates", "secretes"], text: "TSH stimulates thyroid hormone production. Rising thyroid hormone levels feed back at the pituitary and hypothalamus to reduce TSH and TRH output." },
+    ],
+  },
+  SSTR1: {
+    title: "How SSTR1 slows a cell signal", caption: "Two ligands can activate the same inhibitory receptor.",
+    sources: [["P30872", "SSTR1"], ["39116368", "Somatostatin physiology"], ["10.1073/pnas.2400298121", "Pasireotide"]],
+    views: [
+      { label: "Hormone", steps: [["SST-14", "Somatostatin", "somatostatin"], ["SSTR1", "Gi coupling"], ["Cyclase", "Adenylyl cyclase"]],
+        verbs: ["activates", "inhibits"], text: "Somatostatin activates SSTR1. In cells that use cyclic AMP to promote secretion, inhibiting adenylyl cyclase can reduce that drive." },
+      { label: "Analog", steps: [["SSTR1", "Subtype 1"], ["Pasireotide", "Analog", "pasireotide"], ["SSTR3", "Subtype 3"]],
+        verbs: ["binds", "binds"], outward: true, text: "A six-residue ring can fit both pockets. In the same competition assay, SSTR1 required a higher pasireotide concentration than SSTR3 to displace half the tracer." },
+    ],
+  },
+  SSTR3: {
+    title: "Where a neuron receives somatostatin", caption: "Location and signaling at SSTR3.",
+    sources: [["P32745", "SSTR3"], ["39116368", "Receptor biology"], ["10.1073/pnas.2400298121", "Pasireotide binding"]],
+    views: [
+      { label: "Cilium", steps: [["SST-14", "Local signal", "somatostatin"], ["SSTR3", "Ciliary membrane"], ["Gi", "G protein"]],
+        verbs: ["binds", "activates"], text: "A primary cilium has a specialized membrane that extends from the cell. Concentrating receptors there lets a neuron detect signals in the space around that projection." },
+      { label: "Inhibition", steps: [["Pasireotide", "Analog", "pasireotide"], ["SSTR3", "Gi coupling"], ["Cyclase", "Adenylyl cyclase"]],
+        verbs: ["activates", "inhibits"], text: "SSTR3 can inhibit cyclic AMP production through Gi. Measuring the binding of pasireotide to isolated receptor preparations cannot establish how much cyclic AMP changes in a cilium." },
+    ],
+  },
+  SSTR4: {
+    title: "How neurons respond to somatostatin", caption: "The same endogenous peptide binds two subtypes.",
+    sources: [["P31391", "SSTR4"], ["39116368", "Somatostatin receptors"], ["35210615", "SSTR2 structure"]],
+    views: [
+      { label: "Signal", steps: [["SST-14", "Somatostatin", "somatostatin"], ["SSTR4", "Neuron"], ["Gi", "G protein"]],
+        verbs: ["activates", "engages"], text: "In neurons expressing SSTR4, somatostatin can activate inhibitory G proteins. These proteins regulate cyclic AMP production and can alter neuronal excitability." },
+      { label: "Ring", steps: [["SSTR2", "14 visible"], ["SST-14", "One hormone", "somatostatin"], ["SSTR4", "12 visible"]],
+        verbs: ["binds", "binds"], outward: true, text: "Both structures contain the same hormone. All 14 residues have coordinates at SSTR2. The SSTR4 model begins at Cys3, leaving the first two residues unresolved." },
+    ],
+  },
+  SCTR: {
+    title: "How the intestine neutralizes acid", caption: "Secretin connects two parts of the digestive tract.",
+    sources: [["P47872", "SCTR"], ["38221598", "Bicarbonate balance"]],
+    views: [
+      { label: "Acid sensing", steps: [["Acid", "Duodenum"], ["S cells", "Gut lining"], ["Secretin", "Blood", "secretin"]],
+        verbs: ["stimulates", "release"], text: "As stomach contents enter the duodenum, the pH falls. S cells in the lining respond by releasing secretin into the bloodstream." },
+      { label: "Pancreas", steps: [["SCTR", "Duct cell"], ["cAMP", "Messenger"], ["Bicarbonate", "Duct fluid"]],
+        verbs: ["raises", "mobilizes"], text: "Secretin activates Gs and increases cyclic AMP in pancreatic duct cells. Ion transport through channels and exchangers produces bicarbonate-rich fluid that neutralizes acid in the duodenum." },
+    ],
+  },
+  MLNR: {
+    title: "What moves through an empty stomach", caption: "Motilin and the fasting motor cycle.",
+    sources: [["11779105", "MLNR activation"], ["34153172", "Fasting physiology"], ["10.1126/sciadv.ade9020", "Receptor coupling"]],
+    views: [
+      { label: "Fasting", steps: [["Motilin", "Small intestine", "motilin"], ["MLNR", "Stomach"], ["Contractions", "Phase III"]],
+        verbs: ["activates", "promotes"], text: "Between meals, peaks in blood motilin coincide with strong contractions that begin in the stomach during phase III of the migrating motor complex. Eating interrupts this fasting pattern." },
+      { label: "Muscle", steps: [["MLNR", "Gq coupling"], ["Calcium", "Cell interior"], ["Contraction", "Smooth muscle"]],
+        verbs: ["raises", "promotes"], text: "MLNR can activate phospholipase C through Gq. Calcium released from internal stores helps smooth muscle contract. Enteric nerves also contribute to the coordinated wave." },
+    ],
+  },
 };
 
 export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) {
@@ -289,7 +410,7 @@ export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) 
       <PathwayExplorer routes={views} initial={0} slug={entry.id} />
     </FigurePlate>
     {(entry.id === "GHSR" || entry.id === "GHR") && <GrowthAxis current={entry.id} />}
-    {(entry.id === "SSTR2" || entry.id === "SSTR5") && <SubtypeBinding current={entry.id} />}
+    <Comparisons current={entry.id} />
   </section>;
 }
 
@@ -311,13 +432,38 @@ function GrowthAxis({ current }: { current: "GHSR" | "GHR" }) {
   </section>;
 }
 
-function SubtypeBinding({ current }: { current: "SSTR2" | "SSTR5" }) {
-  const data = RECEPTOR_AFFINITIES.pasireotide!;
-  return <section className={styles.subtypes}>
-    <h3>Pasireotide across five subtypes</h3>
-    <p>In one human receptor binding assay, a lower IC50 means less peptide displaced half the tracer. SSTR5 had the lowest value. These concentrations describe binding in that assay.</p>
-    <dl>{(["SSTR1", "SSTR2", "SSTR3", "SSTR4", "SSTR5"] as const).map(id =>
-      <div key={id} data-current={id === current}><dt>{id}</dt><dd>{data[id]!.value.replace("IC50 ", "")}</dd></div>)}</dl>
-    <a href={data.SSTR2!.url}>Signifor prescribing information, Table 2</a>
-  </section>;
+function Comparisons({ current }: { current: AtlasId }) {
+  const somatostatin: ComparisonRow[] = [
+    { id: "SSTR1", signal: "Subtype 1", text: "Pasireotide binds SSTR1. Its IC50 was higher here than at subtypes 2, 3 and 5." },
+    { id: "SSTR2", signal: "Subtype 2", text: "At 1.0 nM, pasireotide displaced half the tracer. The SSTR2 page also compares octreotide and lanreotide structures." },
+    { id: "SSTR3", signal: "Subtype 3", text: "The IC50 was close to that for SSTR2. These measurements cannot establish which tissues respond most strongly." },
+    { id: "SSTR4", signal: "Subtype 4", text: "The label gives only a lower bound. The structure on the SSTR4 page shows native somatostatin, and the assay measures pasireotide." },
+    { id: "SSTR5", signal: "Subtype 5", text: "SSTR5 had the lowest IC50 of the five. This measures tracer displacement in a binding experiment. Clinical effects depend on additional factors." },
+  ];
+  if (somatostatin.some(row => row.id === current)) {
+    const data = RECEPTOR_AFFINITIES.pasireotide!;
+    return <ReceptorComparison current={current} title="Pasireotide across five subtypes"
+      rows={somatostatin.map(row => ({ ...row, measurement: data[row.id]!.value }))}
+      source={data.SSTR2!.url} credit="Signifor prescribing information, Table 2" />;
+  }
+  const groups: { title: string; source: string; credit: string; rows: ComparisonRow[] }[] = [
+    { title: "Four melanocortin receptors", source: "https://pubmed.ncbi.nlm.nih.gov/21208604/", credit: "POMC processing and physiology", rows: [
+      { id: "MC1R", signal: "Skin · α-MSH", text: "Melanocytes use MC1R to regulate pigment production. The signal can act locally within skin." },
+      { id: "MC2R", signal: "Adrenal cortex · ACTH", text: "ACTH reaches adrenal cells through the blood. MC2R needs MRAP1 to respond normally and stimulate cortisol synthesis." },
+      { id: "MC3R", signal: "Brain · α-MSH", text: "MC3R helps coordinate energy availability with growth and development." },
+      { id: "MC4R", signal: "Brain · α-MSH", text: "MC4R signaling in feeding circuits helps limit food intake. Its effects depend on which neurons express the receptor." },
+    ] },
+    { title: "The stress response and its feedback loop", source: "https://pubmed.ncbi.nlm.nih.gov/32060528/", credit: "ACTH and cortisol dynamics", rows: [
+      { id: "CRHR1", signal: "Pituitary · CRH", text: "The hypothalamus releases CRH into portal blood. Pituitary CRHR1 activation stimulates ACTH release into the circulation." },
+      { id: "MC2R", signal: "Adrenal cortex · ACTH", text: "ACTH activates MC2R and promotes cortisol synthesis. Cortisol feeds back through glucocorticoid receptors to restrain CRH and ACTH release." },
+    ] },
+    { title: "Gut signals before and after eating", source: "https://pubmed.ncbi.nlm.nih.gov/34153172/", credit: "Gut signals in hunger and satiety", rows: [
+      { id: "GHSR", signal: "Before a meal · Ghrelin", text: "Ghrelin often rises before meals. It acts on brain circuits that promote hunger." },
+      { id: "CCK1R", signal: "During a meal · CCK", text: "Fat and protein stimulate CCK release. CCK1R on vagal sensory neurons helps convey fullness to the brainstem." },
+      { id: "NPY2R", signal: "After a meal · PYY", text: "Gut L cells release PYY. Its shorter form acts at Y2 receptors in circuits that regulate food intake." },
+      { id: "GLP1R", signal: "After a meal · GLP-1", text: "GLP-1 contributes to fullness and slows gastric emptying. It also amplifies glucose-dependent insulin release at the pancreas." },
+    ] },
+  ];
+  return groups.filter(group => group.rows.some(row => row.id === current)).map(group =>
+    <ReceptorComparison key={group.title} current={current} {...group} />);
 }

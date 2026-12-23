@@ -31,7 +31,7 @@ for (const { id, family } of ATLAS) {
       if (selections.length > 1) await options.nth(i).press("Enter");
       await expect(plate.locator("[aria-live]").first()).toContainText(m.span);
       await expect(plate.locator("[aria-live] a").first()).toHaveAttribute("href", "https://www.rcsb.org/structure/" + m.id);
-      await expect(plate.getByRole("link", { name: "Primary study" })).toHaveAttribute("href", m.study);
+      await expect(plate.getByRole("link", { name: id === "MC3R" ? "Deposit DOI" : "Primary study" })).toHaveAttribute("href", m.study);
       if (m.accessory) await expect(plate.locator("[aria-live]").first()).toContainText(m.accessory);
       if (id === "IGF1R") await expect(plate.locator("[aria-live]").first()).toContainText(m.method);
       const trigger = plate.getByRole("link", { name: /^Enlarge/ }).nth(1);
@@ -64,6 +64,25 @@ for (const { id, family } of ATLAS) {
       for (const other of ["GHRHR", "GHSR", "GHR", "IGF1R"] as const) {
         if (other !== id) await expect(page.locator(`#signaling a[href="${atlasPath(other)}"]`)).toBeVisible();
       }
+    }
+    const groups = page.locator("[data-atlas-comparison]");
+    if (id.startsWith("SSTR")) {
+      await expect(groups.getByRole("button")).toHaveCount(5);
+      await expect(groups.getByRole("button", { name: /SSTR4/ })).toContainText("IC50 >100 nM");
+    }
+    if (id === "MC2R") await expect(groups).toHaveCount(2);
+    if (id === "NPY2R" || id === "MC3R") await expect(groups.getByRole("button")).toHaveCount(4);
+    for (const group of await groups.all()) {
+      await expect(group.locator('button[aria-pressed=true] strong')).toHaveText(id);
+      const texts = new Set<string>();
+      const buttons = await group.getByRole("button").all();
+      for (const button of buttons) {
+        await button.press("Enter");
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        texts.add(await group.locator("[aria-live]").innerText());
+      }
+      expect(texts.size).toBe(buttons.length);
+      await expect(group.locator('nav a')).toHaveCount(buttons.length - 1);
     }
     const expected = HORMONES.filter(h => sourceForAction(h, id)).map(h => "/hormones/" + h.slug);
     await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);

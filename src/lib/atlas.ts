@@ -51,6 +51,30 @@ export const ATLAS = [
     lead: "Follicle-stimulating hormone rests on the curved outer surface of its receptor. The response depends on whether the receiving cell is in an ovary or a testis." },
   { id: "NPR1", symbol: "NPR1", name: "Natriuretic peptide receptor A", family: "cardiovascular",
     lead: "ANP and BNP carry signals from the heart. Their receptor, also called NPR-A, makes cyclic GMP inside the cell and helps the kidneys excrete sodium." },
+  { id: "NPY2R", symbol: "NPY2R", name: "Neuropeptide Y2 receptor", family: "gut-appetite",
+    lead: "A meal prompts the gut to release peptide YY. One form, PYY(3–36), activates Y2 receptors on neurons that help regulate food intake." },
+  { id: "MC3R", symbol: "MC3R", name: "Melanocortin 3 receptor", family: "melanocortins",
+    lead: "MC3R helps the brain coordinate feeding with energy needs. The same hormone also reaches receptors in skin, where it controls pigment production." },
+  { id: "MC1R", symbol: "MC1R", name: "Melanocortin 1 receptor", family: "melanocortins",
+    lead: "Skin cells release α-MSH in response to ultraviolet light. MC1R on nearby melanocytes helps determine which pigments they make." },
+  { id: "MC2R", symbol: "MC2R", name: "Melanocortin 2 receptor", family: "melanocortins",
+    lead: "Adrenal cells use MC2R and its partner MRAP1 to recognize ACTH. Together they connect a pituitary signal to cortisol production." },
+  { id: "CRHR1", symbol: "CRHR1", name: "CRH receptor 1", family: "neuropeptides",
+    lead: "The hypothalamus sends corticotropin-releasing hormone to the pituitary. CRHR1 receives that signal and helps set the timing of ACTH release." },
+  { id: "KISS1R", symbol: "KISS1R", name: "Kisspeptin receptor", family: "reproductive-gonadal",
+    lead: "Kisspeptin activates KISS1R on neurons that release GnRH. This connection helps initiate puberty and sustain reproductive hormone pulses." },
+  { id: "TRHR", symbol: "TRHR", name: "TRH receptor", family: "neuropeptides",
+    lead: "Just three amino acids carry a signal from the hypothalamus to the pituitary. TRH binding starts a sequence that regulates thyroid hormone production." },
+  { id: "SSTR1", symbol: "SSTR1", name: "Somatostatin receptor 1", family: "growth-repair",
+    lead: "Somatostatin can slow secretion through five receptor subtypes. At SSTR1, the cyclic drug pasireotide occupies a pocket between the receptor helices." },
+  { id: "SSTR3", symbol: "SSTR3", name: "Somatostatin receptor 3", family: "growth-repair",
+    lead: "Some neurons concentrate SSTR3 on a tiny projection called a primary cilium. Its location helps determine where a cell can detect somatostatin." },
+  { id: "SSTR4", symbol: "SSTR4", name: "Somatostatin receptor 4", family: "growth-repair",
+    lead: "The two cysteines of somatostatin close a ring. At SSTR4, this ring carries the part of the hormone that reaches deep into the receptor." },
+  { id: "SCTR", symbol: "SCTR", name: "Secretin receptor", family: "gut-appetite",
+    lead: "When stomach acid enters the small intestine, secretin signals the pancreatic ducts to release bicarbonate. This helps neutralize the acid." },
+  { id: "MLNR", symbol: "MLNR", name: "Motilin receptor", family: "gut-appetite",
+    lead: "Between meals, waves of contractions sweep through the stomach and small intestine. Motilin helps time the strongest phase of this cycle." },
 ] as const satisfies readonly { id: ReceptorId; symbol: string; name: string; family: string; lead: string }[];
 
 export type AtlasEntry = (typeof ATLAS)[number];
@@ -62,10 +86,12 @@ export function receptorClass(id: AtlasId) {
     case "NPR1": return "Receptor guanylyl cyclase";
     case "INSR": case "IGF1R": return "Receptor tyrosine kinase";
     case "AMY1": return "Class B1 GPCR with RAMP1";
+    case "NPY2R": case "MC1R": case "MC2R": case "MC3R": case "KISS1R": case "TRHR":
+    case "SSTR1": case "SSTR3": case "SSTR4": case "MLNR":
     case "GHSR": case "MC4R": case "AVPR2": case "CCK1R": case "LHCGR": case "FSHR":
     case "SSTR2": case "SSTR5": case "OXTR": case "GNRHR": case "APLNR":
       return "Class A G protein-coupled receptor";
-    case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR": case "PTH1R":
+    case "SCTR": case "CRHR1": case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR": case "PTH1R":
       return "Class B1 G protein-coupled receptor";
   }
 }

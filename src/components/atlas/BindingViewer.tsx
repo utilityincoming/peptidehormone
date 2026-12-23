@@ -59,7 +59,7 @@ export function BindingViewer({ entry, models }: { entry: AtlasEntry; models: At
       <div className={styles.provenance}>
         <a href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>
         <span>{entry.id === "IGF1R" && model.method + " · "}{resolution.toFixed(2)} Å</span>
-        <a href={model.study}>Primary study</a>
+        <a href={model.study}>{model.study.includes("/10.2210/") ? "Deposit DOI" : "Primary study"}</a>
       </div>
     </div>
   </div>;

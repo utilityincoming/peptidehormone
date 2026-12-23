@@ -11,6 +11,7 @@ import somatostatin from "./structures/somatostatin.json";
 import octreotide from "./structures/octreotide.json";
 import { entries } from "./structures/axes.json";
 import oxytocin from "./structures/oxytocin-signal.json";
+import pyy from "./structures/pyy.json";
 import ghrelin from "./structures/ghrelin.json";
 import insulin from "./structures/insulin.json";
 import leptin from "./structures/leptin.json";
@@ -19,7 +20,7 @@ import vasopressin from "./structures/vasopressin.json";
 type Source = { id: string; resolution: number; doi: string };
 const sources: Source[] = [
   ...[glp, sema, exenatide, tirzepatide, retatrutide, gip, glucagon, cagrilintide,
-    somatostatin, octreotide, ghrelin, leptin, vasopressin].flatMap(file => file.structures as Source[]),
+    somatostatin, octreotide, ghrelin, leptin, vasopressin, pyy].flatMap(file => file.structures as Source[]),
   insulin,
   ...Object.values(entries).map(({ id, resolution, citation }) => ({
     id, resolution, doi: citation.replace("https://doi.org/", ""),
@@ -37,6 +38,90 @@ type Display = {
 };
 
 const displays: Partial<Record<string, Display>> = {
+  "7YON": {
+    folder: "pyy",
+    details: [
+      { label: "Pocket", file: "pocket", description: "Amidated Tyr36 reaches into the receptor pocket." },
+      { label: "Peptide", file: "peptide", description: "The gap separates residues 3–7 from the longer segment at 17–36. The numbers follow full-length PYY." },
+    ],
+  },
+  "8W8W": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The conserved His6, Phe7, Arg8 and Trp9 region enters the pocket." },
+      { label: "Peptide", file: "peptide", description: "The model includes both ends of α-MSH. The related MC1R structure starts at residue 2." },
+    ],
+  },
+  "7F4D": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The middle of α-MSH bends into the pocket between receptor helices." },
+      { label: "Peptide", file: "peptide", description: "The visible chain starts at Tyr2 and extends to Val13. The missing serine lies at the amino end." },
+    ],
+  },
+  "8GY7": {
+    folder: "axes", accessory: "MRAP1",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The amino end of ACTH reaches into MC2R. MRAP1 contacts the peptide near the entrance." },
+      { label: "Peptide", file: "peptide", description: "ACTH shares its first 13 amino acid positions with α-MSH. This model extends five positions beyond that region." },
+    ],
+  },
+  "6P9X": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The amino end of the peptide enters the bundle of membrane-spanning helices." },
+      { label: "Peptide", file: "peptide", description: "The visible stretch forms a long helix. The full human hormone contains 41 residues." },
+    ],
+  },
+  "8ZJD": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The amidated end of KP-10 points into the receptor bundle." },
+      { label: "Peptide", file: "peptide", description: "Chain L positions 211–220 correspond to KP-10 residues 1–10. The final phenylalanine carries an amide." },
+    ],
+  },
+  "7WKD": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The compact ligand sits between the membrane-spanning helices." },
+      { label: "Peptide", file: "peptide", description: "Pyroglutamate, histidine and proline amide form the mature hormone. Both ends have chemical modifications." },
+    ],
+  },
+  "8XIP": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The receptor wraps around one face of the cyclic peptide." },
+      { label: "Peptide", file: "peptide", description: "The deposit numbers the ring from phenylglycine. Closing the ring constrains the peptide backbone." },
+    ],
+  },
+  "8XIR": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The cyclic peptide sits between the outer ends of the receptor helices." },
+      { label: "Peptide", file: "peptide", description: "The ring begins at phenylglycine in the deposited numbering. The SSTR1 model uses the same convention." },
+    ],
+  },
+  "7XMS": {
+    folder: "somatostatin",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The loop between the two cysteines dips into the helical bundle." },
+      { label: "Peptide", file: "peptide", description: "A disulfide joins Cys3 to Cys14. These are the first and last positions visible in the model." },
+    ],
+  },
+  "6WI9": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The amino end of secretin enters the receptor bundle." },
+      { label: "Peptide", file: "peptide", description: "The peptide forms a long helix that extends toward the extracellular domain." },
+    ],
+  },
+  "8IBV": {
+    folder: "axes",
+    details: [
+      { label: "Pocket", file: "pocket", description: "The amino end sits deep in the pocket while the rest of the peptide extends toward the surface." },
+      { label: "Peptide", file: "peptide", description: "Chain C covers positions 1–19. The tail at positions 20–22 remains unresolved." },
+    ],
+  },
   "7F9Y": {
     folder: "ghrelin", accessory: "Octanoyl",
     details: [
@@ -194,6 +279,42 @@ export const MODELS: Record<AtlasId, AtlasModel[]> = {
     model("8XZG", "apelin", "[Pyr¹]apelin-13", "1–13", "The first residue is pyroglutamate. All 13 positions have coordinates in this human APJ complex.", "Apelin-13"),
     model("7W0O", "elabela", "ELA-32", "18–32", "The monomer has one bound Elabela molecule. The last 15 residues of the 32-residue peptide have coordinates.", "ELA · single"),
     model("7W0N", "elabela", "ELA-32", "18–32", "The dimer has one Elabela molecule per receptor. The close-up follows peptide D at receptor R. Both peptides resolve the same 15 positions.", "ELA · pair"),
+  ],
+  NPY2R: [
+    model("7YON", "pyy", "PYY(3–36) variant", "3–7, 17–36", "An engineered human Y2 receptor binds a PYY variant. Positions 8–16 lack coordinates, including the substitution of glycine for arginine at position 9."),
+  ],
+  MC3R: [
+    model("8W8W", "alpha-msh", "α-MSH", "1–13", "The model includes the entire α-MSH chain. The receptor surrounds the middle of the peptide while its ends sit nearer the surface."),
+  ],
+  MC1R: [
+    model("7F4D", "alpha-msh", "α-MSH", "2–13", "The model resolves 12 of the 13 amino acids in α-MSH. The first serine lacks coordinates."),
+  ],
+  MC2R: [
+    model("8GY7", "acth", "ACTH", "1–18", "Purple marks MRAP1 beside the receptor. The structure resolves the first 18 residues of the 39-residue hormone."),
+  ],
+  CRHR1: [
+    model("6P9X", "crh", "CRH", "2–34", "The structure resolves residues 2–34 of human CRH. The first residue and the final seven lack coordinates."),
+  ],
+  KISS1R: [
+    model("8ZJD", "kisspeptin", "KP-10", "1–10", "The model shows KP-10, a short active form of kisspeptin. All ten residues fit within the receptor opening."),
+  ],
+  TRHR: [
+    model("7WKD", "trh", "TRH", "1–3", "All three residues of TRH sit inside the receptor pocket. The hormone has a ring at each end and a histidine in the middle."),
+  ],
+  SSTR1: [
+    model("8XIP", "pasireotide", "Pasireotide", "1–6", "The model shows all six residues of pasireotide. Compare its measured binding across the five subtypes below."),
+  ],
+  SSTR3: [
+    model("8XIR", "pasireotide", "Pasireotide", "1–6", "All six residues of the drug have coordinates. The purified complex shows how the peptide fits in SSTR3. It cannot show where a neuron places its receptors."),
+  ],
+  SSTR4: [
+    model("7XMS", "somatostatin", "SST-14", "3–14", "The model resolves 12 of the 14 hormone residues. The first two amino acids lie outside the ring and lack coordinates."),
+  ],
+  SCTR: [
+    model("6WI9", "secretin", "Secretin", "1–27", "The reconstruction covers all 27 residues. At 4.30 Å resolution, the overall peptide position is clearer than the orientations of individual side chains."),
+  ],
+  MLNR: [
+    model("8IBV", "motilin", "Motilin", "1–19", "The model resolves the first 19 of motilin’s 22 residues. Its final three residues lack coordinates."),
   ],
   GHSR: [
     model("7F9Y", "ghrelin", "Ghrelin", "1–15", "The model resolves the first 15 of ghrelin’s 28 residues. The octanoyl chain reaches into a second pocket alongside the peptide."),

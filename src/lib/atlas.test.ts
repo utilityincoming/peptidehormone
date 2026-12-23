@@ -37,7 +37,7 @@ test("family map stops link to their own family and cite external sources", () =
   }
 });
 
-test("43 distinct depositions have multiple views, preview sizes and corresponding catalog records", () => {
+test("55 distinct depositions have multiple views, preview sizes and corresponding catalog records", () => {
   const ids = new Set<string>();
   const shared = new Set<string>();
   for (const { id } of ATLAS) {
@@ -62,7 +62,7 @@ test("43 distinct depositions have multiple views, preview sizes and correspondi
       }
     }
   }
-  assert.equal(ids.size, 43);
+  assert.equal(ids.size, 55);
   assert.deepEqual([...shared], ["9BUB"]); // CTR control on AMY1 and CALCR
   assert.deepEqual(MODELS.AMY1.map(m => m.slug), ["cagrilintide", "cagrilintide"]);
   assert.deepEqual(MODELS.GIPR.map(m => m.span), ["1–30", "1–32", "1–27"]);
@@ -70,7 +70,7 @@ test("43 distinct depositions have multiple views, preview sizes and correspondi
 });
 
 test("the second atlas series identifies the receptor, method and scope of the experiment", () => {
-  assert.equal(ATLAS.length, 24);
+  assert.equal(ATLAS.length, 36);
   assert.equal(receptorClass("IGF1R"), "Receptor tyrosine kinase");
   assert.deepEqual(MODELS.IGF1R.map(m => m.method), ["X-ray", "Cryo-EM", "Cryo-EM"]);
   assert.deepEqual(MODELS.IGF1R.slice(1).map(m => m.span), ["5–32, 37–62", "5–32, 37–62"]);
@@ -97,4 +97,19 @@ test("the third series distinguishes details of one model from aligned experimen
   assert.deepEqual(MODELS.PTH1R.map(m => m.span), ["1–32", "1–32"]);
   assert.deepEqual(MODELS.CCK1R.map(m => m.accessory), ["Gαs", "Gα chimera"]);
   assert.equal(receptorClass("NPR1"), "Receptor guanylyl cyclase");
+});
+
+test("the fourth series preserves experimental boundaries and 17 sourced actions", () => {
+  const entries = ["NPY2R", "MC3R", "MC1R", "MC2R", "CRHR1", "KISS1R", "TRHR", "SSTR1", "SSTR3", "SSTR4", "SCTR", "MLNR"] as const;
+  assert.equal(entries.flatMap(id => HORMONES.filter(h => sourceForAction(h, id))).length, 17);
+  assert.deepEqual(entries.map(id => MODELS[id][0].id), [
+    "7YON", "8W8W", "7F4D", "8GY7", "6P9X", "8ZJD", "7WKD", "8XIP", "8XIR", "7XMS", "6WI9", "8IBV",
+  ]);
+  assert.equal(MODELS.MC2R[0].accessory, "MRAP1");
+  assert.match(MODELS.MC3R[0].study, /10\.2210\/pdb8W8W\/pdb/);
+  assert.equal(MODELS.NPY2R[0].span, "3–7, 17–36");
+  assert.equal(MODELS.SSTR4[0].slug, "somatostatin");
+  assert.equal(documentedAction(getHormone("pasireotide")!, "SSTR4"), "unknown");
+  assert.equal(receptorClass("CRHR1"), receptorClass("SCTR"));
+  assert.equal(receptorClass("TRHR"), receptorClass("MLNR"));
 });

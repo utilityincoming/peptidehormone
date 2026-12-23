@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies 24 receptor routes, search results and sitemap entries. These pages share 43 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+The [atlas registry](../../src/lib/atlas.ts) supplies 36 receptor routes, search results and sitemap entries. These pages share 55 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |
@@ -319,7 +319,7 @@ The script verifies each source digest, entry, method, citation, resolution, rec
 
 ### Single-experiment views
 
-Ten pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
+Twenty-two pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
 
 | Receptor | PDB | What the views show |
 | --- | --- | --- |
@@ -333,6 +333,19 @@ Ten pages reuse [monograph projections](../../public/artwork) from the same depo
 | LHCGR | 7FII | hCG with α and β subunits in separate colors. The β tail lacks coordinates. |
 | FSHR | 4AY9 | One FSH complex from the crystal. The α chain has Leu at reference Phe17. |
 | NPR1 | 9BCQ | ANP residues 4–27 between extracellular receptor domains. |
+| NPY2R | 7YON | PYY(3–36) variant at engineered Y2. The Arg9 to Gly substitution lies in the gap at positions 8–16. |
+| MC3R | 8W8W | α-MSH residues 1–13. The manifest cites the deposition DOI. |
+| MC1R | 7F4D | α-MSH residues 2–13. The first serine lacks coordinates. |
+| MC2R | 8GY7 | ACTH residues 1–18 with MRAP1 in purple. |
+| CRHR1 | 6P9X | Human CRH residues 2–34. |
+| KISS1R | 8ZJD | The ten KP-10 positions correspond to chain L residues 211–220. |
+| TRHR | 7WKD | All three residues including the modified termini. |
+| SSTR1 and SSTR3 | 8XIP and 8XIR | Cyclic pasireotide at each subtype, with phenylglycine numbered first. |
+| SSTR4 | 7XMS | The endogenous SST-14 ring from Cys3 to Cys14. |
+| SCTR | 6WI9 | All 27 secretin residues at 4.30 Å. |
+| MLNR | 8IBV | Motilin positions 1–19 of 22. |
+
+The [receptor comparisons](../../src/components/atlas/ReceptorComparison.tsx) connect four melanocortin subtypes, two stages of the stress axis and four gut signals. Each somatostatin receptor also displays the five pasireotide IC50 values from Signifor Table 2. Bar lengths use a common logarithmic scale. The SSTR4 arrow marks a lower bound above 100 nM. The SSTR4 structure and catalog entry refer to native somatostatin. The binding assay alone supplies no claim of pasireotide agonism at SSTR4. Text alternatives retain the values, descriptions and receptor links without JavaScript.
 
 Regenerate the underlying projections with `render-axes.py`, `render-endocrine.py` and `render-metabolic.py` as described above. Run `python -B scripts/render-atlas-focus.py /path/to/cifs` to add the six atlas detail images. Append any of `7F9Y 3HHR 6SOF 8AVF` to select deposits. The renderer checks the octanoyl linkage and isolates the beginning of ghrelin. It holds the camera fixed when switching receptor or insulin chain highlights and uses gray for partners outside the selection.
 

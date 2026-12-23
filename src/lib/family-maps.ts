@@ -30,7 +30,7 @@ export const FAMILY_MAPS = {
   "growth-repair": {
     title: "Growth hormone axis", caption: "Feedback shapes growth hormone pulses.",
     lead: "Growth hormone rises in pulses. Signals from the brain and stomach help set the timing. IGF-1 feeds back from the liver and other tissues to limit further release.",
-    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5", "GHSR", "GHR"],
+    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5", "GHSR", "GHR", "SSTR1", "SSTR3", "SSTR4"],
     views: [
       ["Release", "ghrh", "The hypothalamus releases GHRH. It stimulates the anterior pituitary to secrete GH, which promotes IGF-1 production in the liver and other tissues."],
       ["Ghrelin", "ghrelin", "Ghrelin from the stomach can increase growth hormone release through GHS-R1a. GHRH uses a different receptor."],
@@ -42,7 +42,7 @@ export const FAMILY_MAPS = {
   "reproductive-gonadal": {
     title: "Reproductive axis", caption: "The timing of GnRH changes the response.",
     lead: "The hypothalamus sends short pulses of GnRH to the pituitary. Repeated pulses, sustained stimulation and receptor blockade produce different patterns of LH and FSH release.",
-    receptors: ["GNRHR", "LHCGR", "FSHR"],
+    receptors: ["GNRHR", "LHCGR", "FSHR", "KISS1R"],
     views: [
       ["Pulses", "gnrh", "Pulses of GnRH stimulate the pituitary to release LH and FSH. Both hormones act on the ovaries or testes. The trace illustrates timing without specifying a pulse interval."],
       ["Sustained", "leuprolide", "Continuous exposure to a GnRH agonist such as leuprolide initially raises LH and FSH. As the pituitary becomes less responsive, both fall."],
@@ -54,7 +54,7 @@ export const FAMILY_MAPS = {
   neuropeptides: {
     title: "Sequence and tissue", caption: "Two positions distinguish nine residues.",
     lead: "Oxytocin and vasopressin differ at just two positions. Follow their signals to the uterus, breast, kidney and blood vessels.",
-    receptors: ["OXTR", "AVPR2"],
+    receptors: ["OXTR", "AVPR2", "CRHR1", "TRHR"],
     views: [
       ["Sequence", "oxytocin", "Oxytocin has Ile3 and Leu8 where vasopressin has Phe3 and Arg8. Both peptides have a Cys1–Cys6 disulfide ring and an amidated tail."],
       ["Oxytocin", "oxytocin", "Oxytocin activates OXTR. Increased calcium in contractile cells supports uterine contractions and milk ejection."],
@@ -66,7 +66,7 @@ export const FAMILY_MAPS = {
   melanocortins: {
     title: "POMC processing", caption: "A precursor gives rise to distinct signals.",
     lead: "Cells cut the same precursor, POMC, into different peptides. ACTH and α-MSH share a stretch of sequence. Which cells respond depends on the receptors they carry.",
-    receptors: ["MC4R"],
+    receptors: ["MC4R", "MC3R", "MC1R", "MC2R"],
     views: [
       ["α-MSH", "alpha-msh", "Further processing of ACTH in some tissues yields α-MSH from its first 13 residues. α-MSH activates MC1R, MC3R, MC4R and MC5R."],
       ["ACTH", "acth", "Pituitary cells cleave POMC to release ACTH. The highlighted adrenal pathway uses MC2R with the accessory protein MRAP1 to stimulate cortisol production."],
@@ -91,7 +91,7 @@ export const FAMILY_MAPS = {
   "gut-appetite": {
     title: "Gut hormone release", caption: "Where a meal triggers a signal and where fasting takes over.",
     lead: "As food moves through the gut, different cells release signals for digestion and fullness. Between meals, motilin helps coordinate a wave of contractions.",
-    receptors: ["CCK1R", "GHSR"],
+    receptors: ["CCK1R", "GHSR", "NPY2R", "SCTR", "MLNR"],
     views: [
       ["CCK", "cck", "Fat and protein stimulate I cells in the upper small intestine. Cholecystokinin prompts the gallbladder to contract and the pancreas to release digestive enzymes."],
       ["Secretin", "secretin", "Acid from the stomach reaches S cells in the duodenum. Secretin signals the pancreatic ducts to release bicarbonate, which helps neutralize the acid."],

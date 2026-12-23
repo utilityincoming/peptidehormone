@@ -161,3 +161,22 @@
   .family .strip > div { gap: 0 1.25rem; }
   .family .strip a:first-child:not(:only-child) { flex-basis: 100%; text-align: left; padding-bottom: 0; }
 }
+
+.choices { display: grid; gap: .6rem; margin-block: 1rem; }
+.choices button {
+  display: grid; grid-template-columns: 5rem 1fr; gap: .4rem;
+  align-items: center; text-align: left; color: var(--ink); padding: .75rem;
+  border: 1px solid var(--rule); cursor: pointer; font: 450 .96rem/1.5 var(--font-interface);
+}
+.choices button strong { font: 550 .9rem var(--font-identifier); }
+.choices button:hover, .choices button[aria-pressed=true] { border-color: var(--mineral); }
+.choices button[aria-pressed=true] { background: var(--mist); box-shadow: inset 4px 0 var(--mineral); }
+.track { grid-column: 1 / -1; height: .4rem; background: var(--rule); position: relative; margin-right: 1rem; }
+.track span { height: 100%; display: block; background: var(--mineral); }
+.track b { position: absolute; left: 100%; top: 50%; transform: translateY(-53%); }
+.subtypes nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-block: .7rem; }
+.subtypes nav a { padding-block: .5rem; }
+.comparisonText { border-left: 2px solid var(--mineral); padding-left: .85rem; }
+@media (scripting: none) {
+  .choices, .comparisonText { display: none; }
+}
