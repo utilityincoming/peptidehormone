@@ -11,7 +11,7 @@ import { FigurePlate } from "./FigurePlate";
    the words a screen reader hears and the words a reader can expand are the
    same words. A diagram without one fails the build. */
 
-export function EssayPlate({ n, id, family, caption, children, textVersion, setInText = false }: {
+export function EssayPlate({ n, id, family, caption, children, textVersion, setInText = false, credit }: {
   n: string;
   id?: string;
   /** The essay's family slug; picks the plate's ink pair. */
@@ -22,6 +22,8 @@ export function EssayPlate({ n, id, family, caption, children, textVersion, setI
   textVersion?: ReactNode;
   /** Generate a transcript from the table or text layout. */
   setInText?: boolean;
+  /** Replaces the default credit when the essay draws on sources other than studies. */
+  credit?: ReactNode;
 }) {
   const description = textVersion ?? (setInText
     ? figureTranscript(children).trim()
@@ -36,9 +38,9 @@ export function EssayPlate({ n, id, family, caption, children, textVersion, setI
       pair={inkPairForFamily(family)}
       caption={caption}
       label={setInText ? "Editorial table" : "Editorial diagram"}
-      credit={setInText
+      credit={credit ?? (setInText
         ? <>Compiled for this essay from the studies it links in the text.</>
-        : <>Drawn for this essay from the studies it links in the text. A schematic, not deposited data.</>}
+        : <>Drawn for this essay from the studies it links in the text. A schematic, not deposited data.</>)}
       textVersion={typeof description === "string" ? <p className="whitespace-pre-line">{description}</p> : description}
     >
       {children}
