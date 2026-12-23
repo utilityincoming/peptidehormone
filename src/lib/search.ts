@@ -5,6 +5,7 @@
 // client command palette (SearchDialog) and the server-rendered /search page,
 // so results are identical whether or not JavaScript runs.
 
+import { ATLAS, atlasPath } from "./atlas";
 import { SEARCH_KIND, type ResultType } from "./search-types";
 import { TOOLS } from "@/lib/tools";
 import { HORMONES } from "@/lib/hormones";
@@ -14,7 +15,7 @@ import { ALL_TERMS } from "@/lib/glossary";
 import { catalogNames, normalizeName, type NameMatch } from "./catalog-search";
 import { aliasesFor } from "@/lib/aliases";
 
-export type SearchKind = "Hormone" | "Insight" | "Family" | "Term" | "Tool";
+export type SearchKind = "Hormone" | "Insight" | "Family" | "Term" | "Tool" | "Receptor";
 
 export interface SearchRecord {
   /** Stable id — unique across the whole index. */
@@ -108,6 +109,14 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
       href: `/insights/${i.slug}`,
       keywords: keywords.toLowerCase(),
       weight: 4,
+    });
+  }
+
+  for (const entry of ATLAS) {
+    records.push({
+      id: `receptor:${entry.id}`, kind: "Receptor",
+      title: `${entry.name} (${entry.symbol})`, subtitle: truncate(entry.lead),
+      href: atlasPath(entry.id), keywords: `receptor atlas ${entry.id.toLowerCase()}`, weight: 4,
     });
   }
 

@@ -41,7 +41,9 @@ test("native alternatives and figure order without JavaScript", async ({ browser
   expect(summaries.length).toBeGreaterThan(0);
   for (const label of summaries) expect(label).toMatch(/\S \d+ essays?(?: \S|$)/);
   await expect(page.locator("#family-emblem .figure-mark")).toHaveCount(0);
-  await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01"]);
+  await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02", "Fig. 03"]);
+  await expect(page.locator("#family-map .figure-mark")).toHaveText("Fig. 01");
+  await expect(page.locator("#family-glance .figure-mark")).toHaveText("Fig. 03");
   await page.goto(pair);
   await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02"]);
   const matrix = page.locator("#molecular-comparison");

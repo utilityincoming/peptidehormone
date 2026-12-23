@@ -24,10 +24,10 @@ export function hasEndocrineStructure(slug: string): slug is Slug {
   return Object.hasOwn(plates, slug);
 }
 
-export function EndocrineStructure({ slug, pair, n }: { slug: Slug; pair: InkPair; n: string }) {
-  const { name, structures, caption } = plates[slug];
+export function endocrineComplexes(slug: Slug) {
+  const { name, structures } = plates[slug];
   const assembly = slug === "leptin";
-  const complexes = structures.map(({ id, receptor, resolution, complex, detail, isolated }): Complex => {
+  return structures.map(({ id, receptor, resolution, complex, detail, isolated }): Complex => {
     const path = `/artwork/${slug}/${id.toLowerCase()}`;
     return {
       id, receptor, resolution, preview: `${path}-complex`,
@@ -43,6 +43,12 @@ export function EndocrineStructure({ slug, pair, n }: { slug: Slug; pair: InkPai
       ],
     };
   });
+}
+
+export function EndocrineStructure({ slug, pair, n }: { slug: Slug; pair: InkPair; n: string }) {
+  const { name, structures, caption } = plates[slug];
+  const assembly = slug === "leptin";
+  const complexes = endocrineComplexes(slug);
 
   return (
     <FigurePlate n={n} id={`${slug}-structure`} pair={pair} className={`${styles.structure} ${styles.comparison}`}

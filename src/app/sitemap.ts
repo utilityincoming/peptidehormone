@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { primerDates } from "@/lib/primer";
 import { TOOLS } from "@/lib/tools";
+import { ATLAS, atlasPath } from "@/lib/atlas";
 import { FAMILIES } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
 import { INDEX_ESSAYS } from "@/lib/insights";
@@ -39,6 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...FAMILIES.map((f) => ({
       url: `${BASE}/families/${f.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...ATLAS.map(({ id }) => ({
+      url: BASE + atlasPath(id),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

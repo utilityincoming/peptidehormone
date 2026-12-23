@@ -1,0 +1,93 @@
+{
+  "8INR": {
+    "id": "8INR",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Cryo-EM structure of the alpha-MSH-bound human melanocortin receptor 5 (MC5R)-Gs complex",
+    "resolution": 2.73,
+    "sourceSha256": "50fc0d24ed4d1951b16589d5186f4ed336149db91b1d535a018f55e1cceb178f",
+    "citation": "https://pubmed.ncbi.nlm.nih.gov/37524700/",
+    "receptorChains": {
+      "R": 271
+    },
+    "partner": "L",
+    "partnerAlphaCarbons": 13
+  },
+  "9UWI": {
+    "id": "9UWI",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Cryo-EM structure of human V1aR bound with atosiban at a resolution of 2.8 angstrom",
+    "resolution": 2.8,
+    "sourceSha256": "7320f4587f77af26c390a85a95846c0014c52ddf7cd1e2b835a56edfc8764c2f",
+    "citation": "https://doi.org/10.1038/s41467-026-68331-5",
+    "receptorChains": {
+      "A": 269
+    },
+    "partner": "C",
+    "partnerAlphaCarbons": 9
+  },
+  "6PB1": {
+    "id": "6PB1",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Cryo-EM structure of Urocortin 1-bound Corticotropin-releasing factor 2 receptor in complex with Gs protein and Nb35",
+    "resolution": 2.8,
+    "sourceSha256": "abaf60082eb105cd6f50035557ab34f3e50073fa5a8da3e368677bc6f94240d4",
+    "citation": "https://doi.org/10.1016/j.molcel.2020.01.013",
+    "receptorChains": {
+      "P": 281
+    },
+    "partner": "U",
+    "partnerAlphaCarbons": 40
+  },
+  "8IA7": {
+    "id": "8IA7",
+    "method": "ELECTRON MICROSCOPY",
+    "title": "Structural insights into human brain gut peptide cholecystokinin receptors",
+    "resolution": 3.1,
+    "sourceSha256": "25f351fc4fed8ea3d0ee4885bd759a6c6a3ca56bbc9915418f150f944a25cf3e",
+    "citation": "https://doi.org/10.1038/s41421-022-00420-3",
+    "receptorChains": {
+      "R": 276
+    },
+    "partner": "L",
+    "partnerAlphaCarbons": 8
+  },
+  "5LXG": {
+    "id": "5LXG",
+    "method": "X-RAY DIFFRACTION",
+    "title": "Revised crystal structure of the human adiponectin receptor 1 in an open conformation",
+    "resolution": 2.73,
+    "sourceSha256": "f3468ad95a0374e709fb544f38a11ba37e8da0a876d2a14c90e111a570849a2e",
+    "citation": "https://doi.org/10.1038/nature21714",
+    "receptorChains": {
+      "A": 282
+    },
+    "partner": null,
+    "partnerAlphaCarbons": 0
+  },
+  "5LWY": {
+    "id": "5LWY",
+    "method": "X-RAY DIFFRACTION",
+    "title": "Revised crystal structure of the human adiponectin receptor 2 in complex with a C18 free fatty acid",
+    "resolution": 2.4,
+    "sourceSha256": "3b6131f6af13233b5507a519a2983851738eed20b450ff51a8e2fcbed6f19ed7",
+    "citation": "https://doi.org/10.1038/nature21714",
+    "receptorChains": {
+      "A": 287
+    },
+    "partner": null,
+    "partnerAlphaCarbons": 0
+  },
+  "2V5P": {
+    "id": "2V5P",
+    "method": "X-RAY DIFFRACTION",
+    "title": "COMPLEX STRUCTURE OF HUMAN IGF2R DOMAINS 11-13 BOUND TO IGF-II",
+    "resolution": 4.1,
+    "sourceSha256": "4446675448db40b3ad7ebf3303f01c04c97d2ea13aa9fbbcac65dcd5f2e26546",
+    "citation": "https://doi.org/10.1038/SJ.EMBOJ.7601938",
+    "receptorChains": {
+      "B": 466
+    },
+    "partner": "C",
+    "partnerAlphaCarbons": 48
+  }
+}

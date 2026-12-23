@@ -667,7 +667,7 @@ const BASE: Entry[] = [
     class: "Long-acting amylin analog (acylated peptide)",
     source: "Synthetic; engineered long-acting amylin analog",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
-    receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
+    receptorActions: { AMY: "agonist", AMY1: "agonist", AMY2: "agonist", AMY3: "agonist", CALCR: "agonist" },
     mechanism:
       "Cagrilintide activates amylin receptors, which pair the calcitonin receptor with an accessory protein. It also activates the calcitonin receptor alone. Researchers have studied its effects on body weight with and without semaglutide.",
     facts: [
@@ -1739,7 +1739,7 @@ const BASE: Entry[] = [
     class: "Natriuretic peptide (28 aa, ring-structured)",
     source: "Atrial cardiomyocytes",
     receptor: "Natriuretic peptide receptor A (NPR-A, a guanylyl cyclase)",
-    receptorActions: { NPR1: "agonist" },
+    receptorActions: { NPR1: "agonist", NPR3: "clearance" },
     mechanism:
       "As the atria fill, their walls stretch and atrial muscle cells release ANP. In the kidney, ANP promotes the excretion of sodium and water, reducing circulating blood volume.",
     facts: [
@@ -1771,7 +1771,7 @@ const BASE: Entry[] = [
     class: "Natriuretic peptide (32 aa)",
     source: "Ventricular cardiomyocytes",
     receptor: "Natriuretic peptide receptor A (NPR-A)",
-    receptorActions: { NPR1: "agonist" },
+    receptorActions: { NPR1: "agonist", NPR3: "clearance" },
     mechanism:
       "Ventricular wall stress stimulates BNP release. BNP activates NPR-A, a receptor that produces cyclic GMP. Signaling through this pathway promotes sodium excretion in the kidney and relaxes vascular smooth muscle.",
     facts: [
@@ -1803,7 +1803,7 @@ const BASE: Entry[] = [
     class: "Natriuretic peptide (22 aa, CNP-22)",
     source: "Vascular endothelium, CNS, and growth plate",
     receptor: "Natriuretic peptide receptor B (NPR-B)",
-    receptorActions: { NPR2: "agonist" },
+    receptorActions: { NPR2: "agonist", NPR3: "clearance" },
     mechanism:
       "CNP activates NPR-B on cartilage cells in the growth plate. The receptor generates cyclic GMP, which helps regulate the proliferation and enlargement of cartilage cells as long bones grow.",
     facts: [

@@ -100,6 +100,8 @@ const profiles = {
   },
 } satisfies Record<string, { name: string; label: string; reference: string; caption: string; complexes: (Complex | Solution)[] }>;
 
+export const adiponectinTrimer = profiles.adiponectin.complexes[0];
+
 export type StateSlug = keyof typeof profiles;
 export function hasPeptideStates(slug: string): slug is StateSlug {
   return Object.hasOwn(profiles, slug);

@@ -2,7 +2,7 @@
 // A receptor complex is one target. Its subunits are not separate agonist claims.
 export const RECEPTORS = {
   GLP1R: "GLP-1 receptor", GIPR: "GIP receptor", GCGR: "Glucagon receptor",
-  AMY: "Amylin receptors (calcitonin receptor–RAMP complexes)", AMY1: "AMY1 receptor", AMY3: "AMY3 receptor (CTR–RAMP3)",
+  AMY: "Amylin receptors (calcitonin receptor–RAMP complexes)", AMY1: "AMY1 receptor", AMY2: "AMY2 receptor (CTR–RAMP2)", AMY3: "AMY3 receptor (CTR–RAMP3)",
   CALCR: "Calcitonin receptor",
   INSR: "Insulin receptor", INSR_A: "Insulin receptor isoform A", GHR: "Growth hormone receptor",
   IGF1R: "IGF-1 receptor", IGF2R: "IGF-2 / M6P receptor", GHRHR: "GHRH receptor",

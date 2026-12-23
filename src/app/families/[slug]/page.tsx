@@ -1,3 +1,6 @@
+import { FamilyHero, FamilyStructures } from "@/components/atlas/FamilyAtlas";
+import { hasFamilyMap } from "@/lib/family-maps";
+import styles from "@/components/atlas/atlas.module.css";
 import { Inline } from "@/components/Inline";
 import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
@@ -64,8 +67,7 @@ export default async function FamilyHub({
 }) {
   const { slug } = await params;
   const family = getFamily(slug);
-  if (!family) notFound();
-
+  if (!family || !hasFamilyMap(slug)) notFound();
   const others = FAMILIES.filter((f) => f.slug !== family.slug);
   const nextFigure = figureRegistry();
   const famHormones = hormonesByFamily(family.slug);
@@ -90,97 +92,98 @@ export default async function FamilyHub({
     else readingGroups.set(key, [essay]);
   }
 
+  const emblem = (
+    <div id="family-emblem" data-kind="mark" className={`mt-6 max-w-xs ${family.accent}`}>
+      <div className="instrument-header">Family emblem</div>
+      <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
+      <p className="figure-caption-serif">{FAMILY_SYMMETRY[family.slug]}</p>
+      <p className="figure-credit">Peptide Hormone family index · geometric mark, not a deposited structure</p>
+      <details className="figure-text"><summary>Full text version</summary>
+        <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
+      </details>
+    </div>
+  );
+  const hero = <FamilyHero slug={slug} n={nextFigure()} count={famHormones.length} />;
+  const structures = (
+    <section id="family-structures" className={styles.structures}>
+      <Kicker>Structural views</Kicker>
+      <h2>{slug === "repair" ? "Glutathione reductase" : slug === "mitochondrial" ? "Humanin structures"
+        : slug === "muscle-tgfb" ? "Binding partners" : slug === "adipokines" ? "Adipokine structures" : "Receptor structures"}</h2>
+      <FamilyStructures slug={slug} n={nextFigure()} />
+    </section>
+  );
+  const overview = (
+    <section>
+      <Kicker>Family profile</Kicker>
+      <h2 className="font-display text-2xl font-semibold">Overview</h2>
+      <div className="mt-5 space-y-4">
+        {family.overview.map((p, i) => (
+          <p key={i} className="text-[15px] leading-7 text-ink/70">{p}</p>
+        ))}
+        {family.slug === "incretins-metabolic" && (
+          <p className="text-[15px] leading-7 text-ink/70">
+            In the <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 trial sample</Link>,
+            51 of 60 studies listed at least one member of this family. The trial comparing
+            MariTide with semaglutide counts once even though both drugs belong here.
+          </p>
+        )}
+        {family.slug === "neuropeptides" && (
+          <p className="text-[15px] leading-7 text-ink/70">
+            All five neuropeptide studies in the{" "}
+            <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry sample</Link>{" "}
+            listed oxytocin. Two were new registrations and three were updates to
+            trials marked terminated.
+          </p>
+        )}
+      </div>
+    </section>
+  );
+  const glance = (
+    <section className="mt-12">
+      <Kicker>Catalog data</Kicker>
+      <h2 className="font-display text-2xl font-semibold">At a glance</h2>
+      <p className="mt-3 mb-5 text-sm leading-6 text-ink/55">
+        Sort the family by name, evidence, mass, or half-life. The table stays on this page.
+      </p>
+      <FigurePlate n={nextFigure()} id="family-glance" label={family.name} pair={inkPairForFamily(family.slug)}
+        caption="At a glance" credit="Peptide Hormone catalog"
+        requiredTerms={["receptor", "Evidence", "MW", "Half-life", ...famHormones.map(h => h.name)]}
+        textVersion={<ul>{famHormones.map(h => <li key={h.slug}>{h.name}: receptor {h.receptor}. Evidence: {h.evidence ?? "Established"}. MW: {h.mw ? `${h.mwApprox ? "≈" : "~"}${h.mw} Da` : "—"}. Half-life: {h.halfLife ?? "—"}.</li>)}</ul>}>
+        <GlanceTable
+          rows={famHormones.map((h) => ({
+            slug: h.slug,
+            name: h.name,
+            abbr: h.abbr,
+            receptor: h.receptor,
+            evidence: h.evidence ?? "Established",
+            evidenceClass: compoundTierClasses(h.evidence ?? "Established"),
+            mw: h.mw,
+            mwApprox: h.mwApprox,
+            halfLife: h.halfLife,
+            halfLifeMin: h.halfLifeMin,
+          }))}
+        />
+      </FigurePlate>
+    </section>
+  );
+
   return (
     <>
       <JsonLd data={familyLd(family, famHormones)} />
       <SiteHeader />
 
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        {/* ── Hub hero ── */}
-        <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="relative py-16 md:py-20">
-            <nav aria-label="Breadcrumb" className="crumbs flex items-center gap-2 text-sm text-ink/45">
-              <Link href="/families" className="hover:text-ink">Families</Link>
-              <span aria-hidden>/</span>
-              <span className={family.accent}>{family.name}</span>
-            </nav>
-            <div id="family-emblem" data-kind="mark" className={`mt-6 max-w-xs ${family.accent}`}>
-              <div className="instrument-header">Family emblem</div>
-              <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
-              <p className="figure-caption-serif">{FAMILY_SYMMETRY[family.slug]}</p>
-              <p className="figure-credit">Peptide Hormone family index · geometric mark, not a deposited structure</p>
-              <details className="figure-text"><summary>Full text version</summary>
-                <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
-              </details>
-            </div>
-            <h1 className={`mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl ${family.accent}`}>
-              {family.name}
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
-              {family.tagline}
-            </p>
-            <p className="mt-5 font-mono text-xs uppercase tracking-wide text-ink/40">
-              {family.examples}
-            </p>
-          </Container>
-        </section>
+      <main id="main" tabIndex={-1} className={styles.family}>
+        {hero}
+        <Container className={styles.orientation}>
+          {overview}
+          {structures}
+          {glance}
+        </Container>
 
         <Container className="grid gap-16 py-16 md:grid-cols-[1.6fr_1fr] md:py-20">
           {/* ── Main column ── */}
           <div className="min-w-0">
-            <section>
-              <Kicker>Family profile</Kicker>
-              <h2 className="font-display text-2xl font-semibold">Overview</h2>
-              <div className="mt-5 space-y-4">
-                {family.overview.map((p, i) => (
-                  <p key={i} className="text-[15px] leading-7 text-ink/70">{p}</p>
-                ))}
-                {family.slug === "incretins-metabolic" && (
-                  <p className="text-[15px] leading-7 text-ink/70">
-                    In the <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 trial sample</Link>,
-                    51 of 60 studies listed at least one member of this family. The trial comparing
-                    MariTide with semaglutide counts once even though both drugs belong here.
-                  </p>
-                )}
-                {family.slug === "neuropeptides" && (
-                  <p className="text-[15px] leading-7 text-ink/70">
-                    All five neuropeptide studies in the{" "}
-                    <Link href="/pipeline#q4-2026" className={LINK}>Q4 2026 registry sample</Link>{" "}
-                    listed oxytocin. Two were new registrations and three were updates to
-                    trials marked terminated.
-                  </p>
-                )}
-              </div>
-            </section>
-
-            <section className="mt-12">
-              <Kicker>Catalog data</Kicker>
-              <h2 className="font-display text-2xl font-semibold">At a glance</h2>
-              <p className="mt-3 mb-5 text-sm leading-6 text-ink/55">
-                Sort the family by name, evidence, mass, or half-life. The table stays on this page.
-              </p>
-              <FigurePlate n={nextFigure()} id="family-glance" label={family.name} pair={inkPairForFamily(family.slug)}
-                caption="At a glance" credit="Peptide Hormone catalog"
-                requiredTerms={["receptor", "Evidence", "MW", "Half-life", ...famHormones.map(h => h.name)]}
-                textVersion={<ul>{famHormones.map(h => <li key={h.slug}>{h.name}: receptor {h.receptor}. Evidence: {h.evidence ?? "Established"}. MW: {h.mw ? `${h.mwApprox ? "≈" : "~"}${h.mw} Da` : "—"}. Half-life: {h.halfLife ?? "—"}.</li>)}</ul>}>
-                <GlanceTable
-                  rows={famHormones.map((h) => ({
-                    slug: h.slug,
-                    name: h.name,
-                    abbr: h.abbr,
-                    receptor: h.receptor,
-                    evidence: h.evidence ?? "Established",
-                    evidenceClass: compoundTierClasses(h.evidence ?? "Established"),
-                    mw: h.mw,
-                    mwApprox: h.mwApprox,
-                    halfLife: h.halfLife,
-                    halfLifeMin: h.halfLifeMin,
-                  }))}
-                />
-              </FigurePlate>
-            </section>
-
-            <section className="mt-12">
+            <section id="signals" className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Key signals</h2>
               <div className="mt-5 overflow-hidden reference-card">
                 {family.signals.map((s, i) => {
@@ -348,6 +351,7 @@ export default async function FamilyHub({
               </ul>
             </div>
 
+            {emblem}
           </aside>
         </Container>
         <Container className="border-t border-ink/10 pb-8">
@@ -364,7 +368,7 @@ function SidebarAction({ href, children }: { href: string; children: React.React
   return (
     <Link
       href={href}
-      className="group flex items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3 py-2.5 transition-colors hover:border-accent"
+      className="group flex items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3 py-2.5 hover:border-accent"
     >
       <span className="grid min-w-0 flex-1">
         <span className="font-semibold leading-5 text-ink group-hover:text-accent">{children}</span>

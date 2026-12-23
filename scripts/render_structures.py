@@ -39,7 +39,12 @@ def render(slug, draw, temp, record):
     text = raw.decode()
     if "depositedSequence" in record and record["depositedSequence"] not in text.split():
         raise ValueError(f"Unexpected deposited sequence in {pdb}")
-    if "method" in record:
+    if record.get("method") == "SOLUTION NMR":
+        if ("SOLUTION NMR" not in text or record["title"] not in text
+                or record["citation"].removeprefix("https://doi.org/") not in text
+                or not re.search(rf"^_entry.id\s+{pdb}\s", text, re.MULTILINE)):
+            raise ValueError("Unexpected NMR metadata")
+    elif "method" in record:
         # X-ray deposits and cryo-EM entries use different resolution fields.
         tag = "_refine.ls_d_res_high" if record["method"] == "X-RAY DIFFRACTION" else "_em_3d_reconstruction.resolution"
         resolution = re.search(rf"^{re.escape(tag)}\s+([0-9.]+)", text, re.MULTILINE)

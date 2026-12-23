@@ -1,9 +1,13 @@
+import Link from "next/link";
+import { ATLAS, atlasPath } from "@/lib/atlas";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
+import { atlasEvidence } from "@/lib/atlas-evidence";
 import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 
 export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
   const targets = comparedReceptors([hormone.receptorActions]);
+  const atlas = ATLAS.filter(({ id }) => atlasEvidence(hormone, id));
   return (
     <>
     <section className="profile-actions" aria-labelledby="receptor-actions">
@@ -27,12 +31,16 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
       ) : (
         <div className="profile-empty">
           <span className="action-label" data-action="unknown">Unknown</span>
-          <p>{hormone.receptorActions === "indirect"
+          <p>{hormone.slug === "thymosin-beta-4" ? "Full-length thymosin β4 sequesters actin. The atlas links cover separate binding measurements that cannot establish receptor activation." : hormone.receptorActions === "indirect"
             ? "The catalog describes a receptor-independent mechanism and has no documented direct receptor pairing."
             : "The catalog has no documented direct receptor action for this peptide."}</p>
         </div>
       )}
     </section>
+    {atlas.length > 0 && <nav aria-label="Receptor atlas" className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+      <span className="font-medium">Receptor atlas</span>
+      {atlas.map(({ id, symbol }) => <Link key={id} className="text-accent underline underline-offset-4" href={atlasPath(id)}>{symbol}</Link>)}
+    </nav>}
     </>
   );
 }

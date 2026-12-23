@@ -1,0 +1,187 @@
+import { expect, test, type Page } from "@playwright/test";
+import { ATLAS, atlasPath } from "../../src/lib/atlas";
+import { MODELS } from "../../src/lib/atlas-structures";
+import { FAMILY_MAPS } from "../../src/lib/family-maps";
+import { HORMONES } from "../../src/lib/hormones";
+import { atlasEvidence } from "../../src/lib/atlas-evidence";
+
+async function fits(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  for (const figure of await page.locator("figure").all()) {
+    expect(await figure.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  }
+}
+
+for (const { id, family } of ATLAS) {
+  test(`${id} switches structure views, restores focus and links the evidence`, async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto(atlasPath(id));
+    await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02"]);
+    await expect(page.locator('nav[aria-label="Breadcrumb"] a').last()).toHaveAttribute("href", "/families/" + family);
+    const nav = page.getByRole("navigation", { name: "Receptor atlas" });
+    await expect(nav.getByRole("link")).toHaveCount(ATLAS.length);
+    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", atlasPath(id));
+    const plate = page.locator("#receptor-structures");
+    const models = MODELS[id];
+    const options = plate.locator("[data-figure-switcher] button");
+    const inspect = models.length === 1 && !!models[0].folder;
+    const selections = inspect ? models[0].details.map(() => models[0]) : models;
+    if (!models.length) {
+      await expect(options).toHaveCount(3);
+      await expect(plate.getByRole("img")).toBeVisible();
+      const descriptions = new Set<string>();
+      for (const option of await options.all()) {
+        await option.press("Enter");
+        await expect(option).toHaveAttribute("aria-pressed", "true");
+        descriptions.add(await plate.locator("[aria-live]").innerText());
+      }
+      expect(descriptions.size).toBe(3);
+      await fits(page);
+    } else await expect(options).toHaveCount(selections.length > 1 ? selections.length : 0);
+    for (const [i, m] of selections.entries()) {
+      if (selections.length > 1) await options.nth(i).press("Enter");
+      await expect(plate.locator("[aria-live]").first()).toContainText(m.span);
+      await expect(plate.locator("[aria-live] a").first()).toHaveAttribute("href", "https://www.rcsb.org/structure/" + m.id);
+      await expect(plate.getByRole("link", { name: id === "MC3R" ? "Deposit DOI" : "Primary study" })).toHaveAttribute("href", m.study);
+      if (m.accessory) await expect(plate.locator("[aria-live]").first()).toContainText(m.accessory);
+      if (id === "IGF1R") await expect(plate.locator("[aria-live]").first()).toContainText(m.method);
+      const trigger = plate.getByRole("link", { name: /^Enlarge/ }).nth(1);
+      await trigger.press("Enter");
+      const dialog = page.getByRole("dialog", { name: new RegExp(m.id) });
+      await expect(dialog.getByRole("img")).toHaveAttribute("src", m.details[inspect ? i : 0].image);
+      for (const button of await dialog.getByRole("group").getByRole("button").all()) {
+        await button.press("Enter");
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        await dialog.getByRole("img").evaluate((img: HTMLImageElement) => img.decode());
+      }
+      await page.keyboard.press("Escape");
+      await expect(trigger).toBeFocused();
+      await fits(page);
+    }
+    const flow = page.locator("#signal-pathway");
+    const paths = await flow.locator("[data-figure-switcher] button").all();
+    const readings = new Set();
+    for (const choice of paths) {
+      await choice.press("Enter");
+      await expect(choice).toHaveAttribute("aria-pressed", "true");
+      for (const href of await flow.locator('a[href^="/hormones/"]').evaluateAll(links => links.map(a => a.getAttribute("href")))) {
+        expect(HORMONES.some(h => "/hormones/" + h.slug === href), href ?? id).toBe(true);
+      }
+      readings.add(await flow.locator("[aria-live]").innerText());
+    }
+    expect(readings.size).toEqual(paths.length);
+    expect(paths.length).toBeGreaterThan(1);
+    if (id === "GHR" || id === "GHSR") {
+      for (const other of ["GHRHR", "GHSR", "GHR", "IGF1R"] as const) {
+        if (other !== id) await expect(page.locator(`#signaling a[href="${atlasPath(other)}"]`)).toBeVisible();
+      }
+    }
+    const groups = page.locator("[data-atlas-comparison]");
+    if (id.startsWith("SSTR")) {
+      await expect(groups.getByRole("button")).toHaveCount(5);
+      await expect(groups.getByRole("button", { name: /SSTR4/ })).toContainText("IC50 >100 nM");
+    }
+    if (id === "MC3R" || id === "AMY2" || id === "AMY") await expect(groups.getByRole("button")).toHaveCount(5);
+    if (id === "MC2R") await expect(groups).toHaveCount(2);
+    if (id === "NPY2R" || id === "AVPR1B") await expect(groups.getByRole("button")).toHaveCount(4);
+    for (const group of await groups.all()) {
+      await expect(group.locator('button[aria-pressed=true] strong')).toHaveText(id === "INSR_A" ? "IR-A" : id === "HN_COMPLEX" ? "Humanin" : id);
+      const texts = new Set<string>();
+      const buttons = await group.getByRole("button").all();
+      for (const button of buttons) {
+        await button.press("Enter");
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        texts.add(await group.locator("[aria-live]").innerText());
+      }
+      expect(texts.size).toBe(buttons.length);
+      await expect(group.locator('nav a')).toHaveCount(buttons.length - 1);
+    }
+    if (id === "CDH13" || id === "VSIG4" || id === "IL22RA2") {
+      await expect(page.locator("#ligands .action-label")).toHaveText("Binding only");
+      await expect(plate).toContainText(id === "IL22RA2" ? "IL-22" : "Isolated domain");
+    }
+    if (id === "IRR" || id === "HN_COMPLEX") await expect(plate).toContainText("Proposed complex");
+    if (id === "CDH13") await expect(plate).toContainText("20 conformers");
+    const expected = HORMONES.filter(h => atlasEvidence(h, id)).map(h => "/hormones/" + h.slug);
+    await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);
+    const links = page.locator('#ligands a[href^="/hormones"]');
+    expect(await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).toEqual(expected);
+    await links.first().click();
+    await expect(page.locator(`main a[href="${atlasPath(id)}"]`).first()).toBeVisible();
+  });
+}
+
+for (const [slug, map] of Object.entries(FAMILY_MAPS)) {
+  test(`${slug} connects each map state to a profile and preserves the catalog`, async ({ page }) => {
+    await page.goto("/families/" + slug);
+    await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02", "Fig. 03"]);
+    const plate = page.locator("#family-map");
+    const buttons = plate.getByRole("group").getByRole("button");
+    await expect(buttons).toHaveCount(map.views.length);
+    for (const [i, [label, target, text]] of map.views.entries()) {
+      const button = buttons.nth(i);
+      await expect(button).toHaveText(label);
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(plate.locator("[aria-live]")).toContainText(text);
+      const diagram = plate.locator('svg[viewBox="0 0 360 218"]');
+      await expect(diagram).toBeVisible();
+      const clipped = await diagram.evaluate(el => Array.from(el.querySelectorAll("text")).filter(t => {
+        const r = t.getBoundingClientRect(), b = el.getBoundingClientRect();
+        return r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1;
+      }).map(t => t.textContent));
+      expect(clipped, label).toEqual([]);
+      await expect(plate.locator("[aria-live] a")).toHaveAttribute("href", "/hormones/" + target);
+      await fits(page);
+    }
+    for (const id of map.receptors) await expect(page.locator(`main a[href="${atlasPath(id)}"]`)).toBeVisible();
+    const models = page.locator("#family-structures");
+    for (const choice of await models.locator("[data-figure-switcher] button").all()) {
+      await choice.press("Enter");
+      await expect(choice).toHaveAttribute("aria-pressed", "true");
+      await models.locator("picture img").evaluate((img: HTMLImageElement) => img.decode());
+    }
+    await expect(page.locator("#family-glance .glance-table")).toBeVisible();
+  });
+}
+
+test.describe("text alternatives", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+  for (const path of [...ATLAS.map(a => atlasPath(a.id)), ...Object.keys(FAMILY_MAPS).map(s => "/families/" + s)]) {
+    test(`${path} keeps all views and citations without scripts`, async ({ page }) => {
+      await page.goto(path);
+      for (const figure of await page.locator("figure").all()) {
+        await figure.locator("summary").first().click();
+        await expect(figure.locator(".figure-text-body")).toBeVisible();
+        await expect(figure.locator(".figure-credit")).toBeVisible();
+      }
+      const receptor = ATLAS.find(a => atlasPath(a.id) === path);
+      if (receptor) {
+        for (const { id, details } of MODELS[receptor.id]) {
+          await expect(page.locator(`#receptor-structures .figure-text-body a[href*="/${id.toLowerCase()}-"]`)).toHaveCount(details.length + 1);
+        }
+      } else {
+        const map = Object.entries(FAMILY_MAPS).find(([slug]) => path.endsWith(slug))![1];
+        await expect(page.locator("#family-map .figure-text-body li")).toHaveCount(map.views.length);
+      }
+      await fits(page);
+    });
+  }
+});
+
+test("family tables adapt to the reading column and keep sort controls usable", async ({ page }) => {
+  test.setTimeout(90000);
+  const widths = page.viewportSize()!.width >= 768 ? [1440, 1024] : [320, 768];
+  for (const slug of Object.keys(FAMILY_MAPS)) {
+    await page.goto("/families/" + slug);
+    const table = page.locator("#family-glance");
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      const frame = table.locator(".figure-plate-inset");
+      expect(await frame.evaluate(el => el.scrollWidth - el.clientWidth), `${slug} at ${width}px`).toBeLessThanOrEqual(1);
+      await table.locator("th button").last().press("Enter");
+      await expect(table.locator('th[aria-sort="ascending"] button')).toHaveText(/Half-life/i);
+    }
+  }
+});

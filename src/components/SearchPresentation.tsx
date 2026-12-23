@@ -8,6 +8,7 @@ const KIND_LABEL: Record<SearchKind, string> = {
   Hormone: "Molecule",
   Insight: "Article",
   Family: "Family",
+  Receptor: "Receptor",
   Term: "Glossary",
   Tool: "Page",
 };

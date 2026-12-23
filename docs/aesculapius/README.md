@@ -282,6 +282,109 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 - [Sequence maps](../../src/lib/peptide-comparisons.ts) show MOTS-c, Epitalon, the MGF E-peptide, cibinetide and DSIP. Aligned windows relate KPV to α-MSH, Semax to ACTH and Selank to Semax. The Selank comparison highlights a shared tail and explains the different parent peptides.
 - [Study timelines](../../src/components/figure/EvidenceTimeline.tsx) link the underlying reports for elamipretide, GHK-Cu, Epitalon, cibinetide and DSIP. Each stop names its endpoint. The DSIP timeline distinguishes an antibody signal in plasma from identification of the synthetic nonapeptide. The porcine protein in 1DIP is a different molecule.
 
+## Receptor atlas and family maps
+
+The [atlas registry](../../src/lib/atlas.ts) supplies 56 receptor routes, search results and sitemap entries. The 52 structure pages share 72 distinct depositions. AVPR1B, NPR2, HN_COMPLEX and IRR use interactive schematics. The [structure list](../../src/lib/atlas-structures.ts) records each model and its detail views. The [evidence selector](../../src/lib/atlas-evidence.ts) supports 107 pairings with an action source and three with binding evidence alone. Both the receptor pages and hormone profiles use this selector for reciprocal links.
+
+| Receptor | Depositions in display order | Shared receptor positions |
+| --- | --- | ---: |
+| GLP-1R | 6X18, 7KI0, 7LLL, 7RGP, 8YW3 | 245 |
+| GIPR | 7DTY, 7RBT, 8YW4 | 259 |
+| GCGR | 6LMK, 8YW5 | 271 |
+| AMY1 and the CTR control | 9BP3, 9BUB | 251 |
+| SSTR2 | 7T10, 7T11, 7XAV | 242 |
+| OXTR | 7RYC | 251 |
+| GHRHR | 7CZ5 | 259 |
+| IGF1R | 5U8Q, 6VWG, 6VWI | 219 |
+| CALCR and AMY2 | 7TYO, 7TYH, 9BUB, 9BQ3 | 251 |
+| GnRHR | 9U4W | 250 |
+| SSTR5 | 8X8N, 8ZCJ | 256 |
+| APLNR | 8XZG, 7W0O, 7W0N | 254 |
+| PTH1R | 8FLQ, 8FLR | 255 |
+| CCK1R | 7MBX, 7MBY | 265 |
+
+Run `python -B scripts/render-atlas.py` from the repository root in the PyMOL environment described above. To render one group from local RCSB mmCIF files, run `python -B scripts/render-atlas.py /path/to/cifs glp1r`. Regenerate the whole receptor group when any entry changes. The names `calcr` and `amy1` render the same five structures in a shared frame. Supply all five mmCIF files for either name.
+
+The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure in the renderer’s group sets the frame. This can differ from the order shown on the page. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the default pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The views omit G proteins except in the CCK1R comparison.
+
+- Both AMY1 comparison panels show cagrilintide. The CTR control comes from its own deposit. Eloralintide appears in the linked functional study.
+- The GIPR antagonist example comes from the AMG 133 assays. 8YW4 lacks coordinates for much of the extracellular domain.
+- The SSTR2 lanreotide model covers positions 2–7. The pasireotide binding comparison uses five IC50 values from one assay.
+- The GHRHR structure shows native GHRH residues 1–28. The signaling diagram compares the analogs separately. The GnRHR model uses a porcine receptor with mammalian GnRH-I.
+- The IGF1R alignment uses matching positions in chain A residues 1–235. Fitting the entire head would obscure domain rearrangements. The close-up centers on all modeled IGF-1 alpha carbons of chain B in the first crystal copy. The full assembly of 5U8Q includes a symmetry mate generated with operation 2. The two IGF-2 models show only the head. The kinase lies outside all three views.
+- The CALCR comparison holds the receptor frame fixed across two peptides and two assemblies. The AMY2 views add RAMP2 to CTR. Pairing a peptide with an assembly in an image makes no additional catalog claim about agonism.
+- In the SSTR5 series, the octreotide model uses THR8. The pasireotide model uses TYR4, PHA5 and HYP6. The drawings retain the deposited chemistry.
+- The APLNR reference is 7W0N. The dimer sets the horizontal axis from receptor R to Q. Chain D positions 25–32 center the close-up. Both Elabela deposits include chain A of a G protein, which the renderer verifies and omits from the atlas.
+- The PTH1R structures contain PTH(1–34) or PTHrP(1–36). Both resolve residues 1–32. CCK1R holds sulfated, amidated CCK-8 in both deposits. Purple marks the Gα subunit of Gs or the engineered Gq chimera. The alignment uses only the receptor.
+
+### Single-experiment views
+
+Twenty-four single-experiment pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
+
+| Receptor | PDB | What the views show |
+| --- | --- | --- |
+| GHSR | 7F9Y | Ghrelin residues 1–15. Mature Ser3 carries the octanoyl group and is numbered 2 in chain C. |
+| GHR | 3HHR | Two extracellular chains, B and C, in contact with one growth hormone. |
+| INSR | 6SOF | Four insulins bound to a saturated receptor ectodomain. The chain pairs identify molecules and imply no binding order. |
+| LEPR | 8AVF | A zipper stabilizes the three-to-three assembly. The 6.45 Å reconstruction supports interpreting the overall arrangement. |
+| MC4R | 7F55 | Bremelanotide with the Asp2–Lys7 lactam drawn across the deposited gap. |
+| ACVR2B | 1S4Y | Human activin A chains B and D with mouse receptor ectodomains. |
+| AVPR2 | 7DW9 | The ring and tail of vasopressin at the human V2 receptor. |
+| LHCGR | 7FII | hCG with α and β subunits in separate colors. The β tail lacks coordinates. |
+| FSHR | 4AY9 | One FSH complex from the crystal. The α chain has Leu at reference Phe17. |
+| NPR1 | 9BCQ | ANP residues 4–27 between extracellular receptor domains. |
+| NPY2R | 7YON | PYY(3–36) variant at engineered Y2. The Arg9 to Gly substitution lies in the gap at positions 8–16. |
+| MC3R | 8W8W | α-MSH residues 1–13. The manifest cites the deposition DOI. |
+| MC1R | 7F4D | α-MSH residues 2–13. The first serine lacks coordinates. |
+| MC2R | 8GY7 | ACTH residues 1–18 with MRAP1 in purple. |
+| CRHR1 | 6P9X | Human CRH residues 2–34. |
+| KISS1R | 8ZJD | The ten KP-10 positions correspond to chain L residues 211–220. |
+| TRHR | 7WKD | All three residues including the modified termini. |
+| SSTR1 and SSTR3 | 8XIP and 8XIR | Cyclic pasireotide at each subtype, with phenylglycine numbered first. |
+| SSTR4 | 7XMS | The endogenous SST-14 ring from Cys3 to Cys14. |
+| SCTR | 6WI9 | All 27 secretin residues at 4.30 Å. |
+| MLNR | 8IBV | Motilin positions 1–19 of 22. |
+| AMY2 and AMY3 | 9BQ3 and 9BTW | The cagrilintide monograph views show CTR with RAMP2 and RAMP3 respectively. The separate CALCR comparison uses the aligned projections of 9BQ3. |
+
+The [receptor comparisons](../../src/components/atlas/ReceptorComparison.tsx) connect five melanocortin subtypes, two stages of the stress axis and four gut signals. Each somatostatin receptor also displays the five pasireotide IC50 values from Signifor Table 2. Bar lengths use a common logarithmic scale. The SSTR4 arrow marks a lower bound above 100 nM. The SSTR4 structure and catalog entry refer to native somatostatin. The binding assay alone supplies no claim of pasireotide agonism at SSTR4. Text alternatives retain the values, descriptions and receptor links without JavaScript.
+
+Regenerate the underlying projections with `render-axes.py`, `render-endocrine.py` and `render-metabolic.py` as described above. Run `python -B scripts/render-atlas-focus.py /path/to/cifs` to add the six atlas detail images. Append any of `7F9Y 3HHR 6SOF 8AVF` to select deposits. The renderer checks the octanoyl linkage and isolates the beginning of ghrelin. It holds the camera fixed when switching receptor or insulin chain highlights and uses gray for partners outside the selection.
+
+### Additional receptor structures and schematics
+
+The [target manifest](../../src/lib/structures/atlas-targets.json) records the SHA-256 checksum, method, resolution, citation and chains for seven additional structures. Run `python -B scripts/render-atlas-targets.py /path/to/cifs` in the same PyMOL environment. Append one or more PDB IDs to select individual models. The [renderer](../../scripts/render-atlas-targets.py) checks chain lengths and spatial contact. It uses independent cameras for each experiment.
+
+| Page | Deposit | Interpretation |
+| --- | --- | --- |
+| MC5R | 8INR | Chain L contains α-MSH residues 1–13. Use the primary PMID 37524700 because the DOI in the file points to an unrelated paper. |
+| AVPR1A | 9UWI | Chain A with atosiban C. Vasopressin is the physiological agonist. The model shows an antagonist. |
+| CRHR2 | 6PB1 | Receptor P with urocortin 1 chain U. The linked CRH profile covers a different ligand. |
+| CCK2R | 8IA7 | Sulfated CCK-8 on chain L with the terminal amide. |
+| ADIPOR1 | 5LXG | Open receptor A with zinc. No adiponectin is present. |
+| ADIPOR2 | 5LWY | Receptor A with zinc and the deposited fatty acid OLA. The metal detail isolates nearby residues. |
+| IGF2R | 2V5P | Receptor B domains 11–13 contact IGF-2 chain C at this interface. The peptide has coordinates for positions 6–29 and 40–63. |
+
+NPR3 reuses the ANP, BNP and CNP monograph projections from 1YK0, 1YK1 and 1JDP with separate orientations and scales. The catalog uses the human NPR-C record for clearance. IGF2R also has a clearance action. A structure containing a different ligand or no peptide has a null catalog slug. The AVPR1B and NPR2 model arrays are empty. Their [membrane diagrams](../../src/components/atlas/ReceptorDiagram.tsx) highlight the ligand, receptor and intracellular machinery in sequence. They do not imply resolved atomic coordinates.
+
+### Receptor domains, occupancy and proposed complexes
+
+Run `python -B scripts/render-atlas-domains.py /path/to/cif` with the six mmCIF files named by uppercase PDB ID. Append space-separated IDs to rebuild a subset. The [manifest](../../src/lib/structures/atlas-domains.json) pins each source file by SHA-256 and records experimental metadata and chain lengths. The renderer checks each partner for contact with the selected receptor within 5 Å.
+
+| Page | Deposit | Scope |
+| --- | --- | --- |
+| AMY | 9BP3, 9BQ3, 9BTW | Reuse the cagrilintide projections for CTR paired with RAMP1, RAMP2 and RAMP3. These independent views complement the aligned CTR comparisons on AMY1 and CALCR, which share 9BUB. |
+| IR-A | 8VJB, 8VJC | Symmetric and asymmetric IGF-2 complexes have four and three modeled ligand chains respectively. Each reconstruction has its own orientation and scale. |
+| ACVR2A | 7U5P | Chain A contacts one activin A subunit B. The figure isolates this pair. |
+| CDH13 | 2V37 | Show conformer 1 of 20 for the human EC1 domain. Solution NMR has no diffraction resolution. The adiponectin measurement used a mouse fusion protein. |
+| VSIG4 | 2ICC | Isolated human CRIg domain A. |
+| IL22RA2 | 3G9V | Soluble IL-22 binding protein A with IL-22 B. |
+
+For VSIG4 and IL22RA2 the [binding study](https://pubmed.ncbi.nlm.nih.gov/41467542/) tested full-length thymosin β4. Neither structure contains this peptide. Keep those measurements separate from receptor activation and TB-500. The proposed humanin and innate repair assemblies use schematics with no inferred binding site or stoichiometry.
+
+### Family maps
+
+The [twelve family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales. The repair map pairs study designs with their endpoints. The mitochondrial map shows approximate locations of RNA genes and distinguishes endogenous measurements from intervention studies.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.
