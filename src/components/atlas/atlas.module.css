@@ -55,11 +55,11 @@
 .projection[data-angle=complex] picture {
   position: absolute; width: 105%; left: -2.5%; z-index: -1;
 }
-.projection[data-angle=pocket] picture {
+.projection[data-crop=true] picture {
   border-radius: 50%; width: 89%; overflow: hidden; border: 1px solid var(--rule);
   background: var(--mist); aspect-ratio: 1;
 }
-.projection[data-angle=pocket] img { height: 100%; object-fit: cover; }
+.projection[data-crop=true] img { height: 100%; object-fit: cover; }
 .projection > a > svg {
   position: absolute; bottom: 0; right: 3%; border: 1px solid var(--rule);
   border-radius: 50%; width: clamp(2rem, 7.5cqw, 2.7rem); height: auto;
@@ -118,7 +118,8 @@
   .lead { font-size: 1.16rem; }
   .context { margin-top: 1.1rem; }
   .context nav { gap: 0 1rem; font-size: .92rem; }
-  .page .strip > div { grid-template-columns: repeat(3, 1fr); }
+  .page .strip > div { grid-template-columns: repeat(4, 1fr); }
+  .page .strip a { font-size: .875rem; }
   .strip a { padding: .8rem .1rem; }
 }
 .family { flex: 1; background: var(--surface-raised); }

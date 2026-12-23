@@ -26,6 +26,8 @@ groups = {
     "gnrhr": (45, 325, ["9U4W"]),
     "sstr5": (50, 310, ["8X8N", "8ZCJ"]),
     "aplnr": (50, 310, ["7W0N", "7W0O", "8XZG"]),
+    "pth1r": (180, 470, ["8FLQ", "8FLR"]),
+    "cck1r": (50, 380, ["7MBX", "7MBY"]),
 }
 sources = Path("src/lib/structures")
 records = json.loads((sources / "axes.json").read_text())["entries"]
@@ -80,7 +82,14 @@ def project(group, temp):
             modeled = {chain: f"{start}-{start + length - 1}"}
         # Chain A in the ELA deposits is G alpha, outside the receptor pair.
         keep = "+".join([c for c in record["receptorChains"] if not (group == "aplnr" and c == "A")] + list(modeled))
-        cmd.remove(f'not chain {keep} or not polymer.protein or not (alt A+"") or hydro')
+        # CCK-8 has a separate amide at Phe8 and a sulfated tyrosine.
+        protein = "(polymer.protein or resn NH2)" if group == "cck1r" else "polymer.protein"
+        cmd.remove(f'not chain {keep} or not {protein} or not (alt A+"") or hydro')
+        if group == "cck1r":
+            for site in ["resn TYS and name OH+S", "(resi 8 and name C) or resn NH2"]:
+                pair = cmd.get_model(f"chain P and ({site})")
+                if len(pair.atom) != 2 or not pair.bond:
+                    raise ValueError(f"Missing {pdb} modification: {site}")
         peptide = "chain " + "+".join(modeled)
         for chain, ranges in modeled.items():
             positions = []
@@ -112,6 +121,8 @@ def project(group, temp):
         cmd.color("amber_ink", peptide)
         if pdb in ("9BP3", "7TYH", "9BQ3"):
             cmd.color("plum_ink", "chain E")
+        if group == "cck1r":
+            cmd.color("plum_ink", "chain A")
         cmd.show("sticks" if len(ligand) < 20 else "cartoon", peptide)
         cmd.set("stick_radius", .43)
         rotation, offset = poses[pdb]

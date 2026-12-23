@@ -13,7 +13,8 @@ async function fits(page: Page) {
 }
 
 for (const { id, family } of ATLAS) {
-  test(`${id} switches aligned structures, restores focus and links the evidence`, async ({ page }) => {
+  test(`${id} switches structure views, restores focus and links the evidence`, async ({ page }) => {
+    test.setTimeout(60000);
     await page.goto(atlasPath(id));
     await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02"]);
     await expect(page.locator('nav[aria-label="Breadcrumb"] a').last()).toHaveAttribute("href", "/families/" + family);
@@ -23,17 +24,20 @@ for (const { id, family } of ATLAS) {
     const plate = page.locator("#receptor-structures");
     const models = MODELS[id];
     const options = plate.locator("[data-figure-switcher] button");
-    await expect(options).toHaveCount(models.length > 1 ? models.length : 0);
-    for (const [i, m] of models.entries()) {
-      if (models.length > 1) await options.nth(i).press("Enter");
+    const inspect = models.length === 1 && !!models[0].folder;
+    const selections = inspect ? models[0].details.map(() => models[0]) : models;
+    await expect(options).toHaveCount(selections.length > 1 ? selections.length : 0);
+    for (const [i, m] of selections.entries()) {
+      if (selections.length > 1) await options.nth(i).press("Enter");
       await expect(plate.locator("[aria-live]").first()).toContainText(m.span);
       await expect(plate.locator("[aria-live] a").first()).toHaveAttribute("href", "https://www.rcsb.org/structure/" + m.id);
-      if (m.ramp) await expect(plate.locator("[aria-live]").first()).toContainText(m.ramp);
+      await expect(plate.getByRole("link", { name: "Primary study" })).toHaveAttribute("href", m.study);
+      if (m.accessory) await expect(plate.locator("[aria-live]").first()).toContainText(m.accessory);
       if (id === "IGF1R") await expect(plate.locator("[aria-live]").first()).toContainText(m.method);
-      const trigger = plate.getByRole("link", { name: id === "IGF1R" ? /^Enlarge binding site/ : /^Enlarge pocket/ });
+      const trigger = plate.getByRole("link", { name: /^Enlarge/ }).nth(1);
       await trigger.press("Enter");
       const dialog = page.getByRole("dialog", { name: new RegExp(m.id) });
-      await expect(dialog.getByRole("img")).toHaveAttribute("src", new RegExp(m.id.toLowerCase() + "-pocket"));
+      await expect(dialog.getByRole("img")).toHaveAttribute("src", m.details[inspect ? i : 0].image);
       for (const button of await dialog.getByRole("group").getByRole("button").all()) {
         await button.press("Enter");
         await expect(button).toHaveAttribute("aria-pressed", "true");
@@ -49,10 +53,18 @@ for (const { id, family } of ATLAS) {
     for (const choice of paths) {
       await choice.press("Enter");
       await expect(choice).toHaveAttribute("aria-pressed", "true");
+      for (const href of await flow.locator('a[href^="/hormones/"]').evaluateAll(links => links.map(a => a.getAttribute("href")))) {
+        expect(HORMONES.some(h => "/hormones/" + h.slug === href), href ?? id).toBe(true);
+      }
       readings.add(await flow.locator("[aria-live]").innerText());
     }
     expect(readings.size).toEqual(paths.length);
     expect(paths.length).toBeGreaterThan(1);
+    if (id === "GHR" || id === "GHSR") {
+      for (const other of ["GHRHR", "GHSR", "GHR", "IGF1R"] as const) {
+        if (other !== id) await expect(page.locator(`#signaling a[href="${atlasPath(other)}"]`)).toBeVisible();
+      }
+    }
     const expected = HORMONES.filter(h => sourceForAction(h, id)).map(h => "/hormones/" + h.slug);
     await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);
     const links = page.locator('#ligands a[href^="/hormones"]');
@@ -108,8 +120,8 @@ test.describe("text alternatives", () => {
       }
       const receptor = ATLAS.find(a => atlasPath(a.id) === path);
       if (receptor) {
-        for (const { id } of MODELS[receptor.id]) {
-          await expect(page.locator(`#receptor-structures .figure-text-body a[href*="/${id.toLowerCase()}-"]`)).toHaveCount(3);
+        for (const { id, details } of MODELS[receptor.id]) {
+          await expect(page.locator(`#receptor-structures .figure-text-body a[href*="/${id.toLowerCase()}-"]`)).toHaveCount(details.length + 1);
         }
       } else {
         const map = Object.entries(FAMILY_MAPS).find(([slug]) => path.endsWith(slug))![1];

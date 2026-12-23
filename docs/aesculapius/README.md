@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies the twelve routes, search results and sitemap. The twelve receptor pages share 29 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the visible residue span of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+The [atlas registry](../../src/lib/atlas.ts) supplies 24 receptor routes, search results and sitemap entries. These pages share 43 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |
@@ -300,10 +300,12 @@ The [atlas registry](../../src/lib/atlas.ts) supplies the twelve routes, search 
 | GnRHR | 9U4W | 250 |
 | SSTR5 | 8X8N, 8ZCJ | 256 |
 | APLNR | 8XZG, 7W0O, 7W0N | 254 |
+| PTH1R | 8FLQ, 8FLR | 255 |
+| CCK1R | 7MBX, 7MBY | 265 |
 
 Run `python -B scripts/render-atlas.py` from the repository root in the PyMOL environment described above. To render one group from local RCSB mmCIF files, run `python -B scripts/render-atlas.py /path/to/cifs glp1r`. Regenerate the whole receptor group when any entry changes. The names `calcr` and `amy1` render the same five structures in a shared frame. Supply all five mmCIF files for either name.
 
-The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure in the renderer’s group sets the frame. This can differ from the order shown on the page. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the default pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The models omit the signaling machinery.
+The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure in the renderer’s group sets the frame. This can differ from the order shown on the page. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the default pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The views omit G proteins except in the CCK1R comparison.
 
 - Both AMY1 comparison panels show cagrilintide. The CTR control comes from its own deposit. Eloralintide appears in the linked functional study.
 - The GIPR antagonist example comes from the AMG 133 assays. 8YW4 lacks coordinates for much of the extracellular domain.
@@ -313,7 +315,30 @@ The script verifies each source digest, entry, method, citation, resolution, rec
 - The CALCR comparison holds the receptor frame fixed across two peptides and two assemblies. The AMY2 views add RAMP2 to CTR. Pairing a peptide with an assembly in an image makes no additional catalog claim about agonism.
 - In the SSTR5 series, the octreotide model uses THR8. The pasireotide model uses TYR4, PHA5 and HYP6. The drawings retain the deposited chemistry.
 - The APLNR reference is 7W0N. The dimer sets the horizontal axis from receptor R to Q. Chain D positions 25–32 center the close-up. Both Elabela deposits include chain A of a G protein, which the renderer verifies and omits from the atlas.
-- The [twelve family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales. The repair map pairs study designs with their endpoints. The mitochondrial map shows approximate locations of RNA genes and distinguishes endogenous measurements from intervention studies.
+- The PTH1R structures contain PTH(1–34) or PTHrP(1–36). Both resolve residues 1–32. CCK1R holds sulfated, amidated CCK-8 in both deposits. Purple marks the Gα subunit of Gs or the engineered Gq chimera. The alignment uses only the receptor.
+
+### Single-experiment views
+
+Ten pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
+
+| Receptor | PDB | What the views show |
+| --- | --- | --- |
+| GHSR | 7F9Y | Ghrelin residues 1–15. Mature Ser3 carries the octanoyl group and is numbered 2 in chain C. |
+| GHR | 3HHR | Two extracellular chains, B and C, in contact with one growth hormone. |
+| INSR | 6SOF | Four insulins bound to a saturated receptor ectodomain. The chain pairs identify molecules and imply no binding order. |
+| LEPR | 8AVF | A zipper stabilizes the three-to-three assembly. The 6.45 Å reconstruction supports interpreting the overall arrangement. |
+| MC4R | 7F55 | Bremelanotide with the Asp2–Lys7 lactam drawn across the deposited gap. |
+| ACVR2B | 1S4Y | Human activin A chains B and D with mouse receptor ectodomains. |
+| AVPR2 | 7DW9 | The ring and tail of vasopressin at the human V2 receptor. |
+| LHCGR | 7FII | hCG with α and β subunits in separate colors. The β tail lacks coordinates. |
+| FSHR | 4AY9 | One FSH complex from the crystal. The α chain has Leu at reference Phe17. |
+| NPR1 | 9BCQ | ANP residues 4–27 between extracellular receptor domains. |
+
+Regenerate the underlying projections with `render-axes.py`, `render-endocrine.py` and `render-metabolic.py` as described above. Run `python -B scripts/render-atlas-focus.py /path/to/cifs` to add the six atlas detail images. Append any of `7F9Y 3HHR 6SOF 8AVF` to select deposits. The renderer checks the octanoyl linkage and isolates the beginning of ghrelin. It holds the camera fixed when switching receptor or insulin chain highlights and uses gray for partners outside the selection.
+
+### Family maps
+
+The [twelve family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales. The repair map pairs study designs with their endpoints. The mitochondrial map shows approximate locations of RNA genes and distinguishes endogenous measurements from intervention studies.
 
 ## Extension order
 

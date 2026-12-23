@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { type AtlasEntry, type AtlasId, type Angle, atlasImage, viewNames } from "@/lib/atlas";
+import { type AtlasEntry, type AtlasId, atlasImage } from "@/lib/atlas";
 import { MODELS } from "@/lib/atlas-structures";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { FigurePlate } from "../figure/FigurePlate";
@@ -14,25 +14,37 @@ const captions: Partial<Record<AtlasId, string>> = {
   CALCR: "Two peptides with and without RAMP2.",
   GNRHR: "Mammalian GnRH-I at the porcine receptor.",
   APLNR: "Apelin and Elabela at APJ.",
+  GHSR: "Two branches of ghrelin in one receptor.",
+  GHR: "One hormone bridges two receptor chains.",
+  INSR: "Four insulins at a saturated receptor.",
+  LEPR: "An engineered three-to-three assembly.",
+  MC4R: "Bremelanotide in the MC4R pocket.",
+  PTH1R: "Two peptide fragments at PTH1R.",
+  ACVR2B: "Human activin A at mouse ActRIIB.",
+  AVPR2: "A nine-residue hormone at V2.",
+  CCK1R: "CCK-8 and two G protein partners.",
+  LHCGR: "Two hCG subunits on one receptor.",
+  FSHR: "FSH at the receptor ectodomain.",
+  NPR1: "ANP between two receptor chains.",
 };
 
 export function BindingPlate({ entry, n }: { entry: AtlasEntry; n: string }) {
   const models = MODELS[entry.id];
-  const studies = [...new Set(models.map(m => m.doi))];
+  const studies = [...new Set(models.map(m => m.study))];
   return <FigurePlate id="receptor-structures" n={n} pair={inkPairForFamily(entry.family)} className={styles.plate}
     label={[...new Set(models.map(m => m.method))].join(" · ")} reference={models.length === 1 ? "Bound complex" : `${models.length} complexes`}
     caption={captions[entry.id] ?? `Peptides bound to ${entry.symbol}.`}
     requiredTerms={models.map(m => m.id)}
-    credit={studies.map((doi, i) => <Fragment key={doi}>{i > 0 && " · "}<a href={`https://doi.org/${doi}`}>{doi}</a></Fragment>)}
+    credit={studies.map((url, i) => <Fragment key={url}>{i > 0 && " · "}<a href={url}>{url.startsWith("https://pubmed.") ? "de Vos et al. (1992)" : url.replace("https://doi.org/", "")}</a></Fragment>)}
     textVersion={<>
-      <p>Amber marks the peptide and teal the receptor. Each pair shows the whole complex and a close-up of the binding site. The side view turns the complex a quarter turn.</p>
+      <p>{entry.id === "CCK1R" ? "Amber marks CCK-8, teal the receptor and purple the G protein partner." : models[0].colors} The first view shows the complex. The links below open the other views of the same experiment.</p>
       {models.length > 1 && <p>Matching receptor backbone positions set the orientation. Each angle keeps a fixed scale across the structures. Independent experiments can differ in their constructs and resolution.</p>}
       {entry.id === "IGF1R" && <p>The views align the first 235 receptor positions where both sequence and coordinates match. The crystal assembly includes a second symmetry-related copy. The two cryo-EM models cover only the head. None shows the intracellular kinase.</p>}
-      <p>Numbers beside the peptide identify modeled residues. The drawings omit G proteins, lipids and stabilizers. These structures alone cannot establish potency or clinical benefit.</p>
+      <p>{entry.id === "ACVR2B" ? "B and D identify the activin chains." : "Numbers identify modeled residues."} {entry.id === "CCK1R" ? "Only the alpha subunit of each G protein appears here." : "The drawings omit G proteins."} These structures alone cannot establish potency or clinical benefit.</p>
       <ol>{models.map(m => <li key={m.id}>
         <strong>{m.ligand} · {m.span}</strong> · {m.method} · <a href={`https://www.rcsb.org/structure/${m.id}`}>PDB {m.id}</a> · {m.resolution.toFixed(2)} Å.
-        {" "}{m.note} {m.ramp && `${m.ramp} appears in purple. `}
-        {(Object.keys(viewNames) as Angle[]).map(a => <Fragment key={a}> <a href={atlasImage(m.id, a)}>{entry.id === "IGF1R" && a === "pocket" ? "Binding site" : viewNames[a]}</a></Fragment>)}
+        {" "}{m.note} <a href={atlasImage(m.id, "complex", 1440, m.folder)}>Complex</a>
+        <ul>{m.details.map(view => <li key={view.image}><a href={view.image}>{view.label}</a>. {view.description}</li>)}</ul>
       </li>)}</ol>
     </>}>
     <BindingViewer entry={entry} models={models} />

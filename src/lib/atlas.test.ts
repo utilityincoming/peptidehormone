@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import sitemap from "../app/sitemap";
-import { ATLAS, atlasEntry, atlasImage, atlasPath, receptorClass, type Angle, viewNames } from "./atlas";
+import { ATLAS, atlasEntry, atlasImage, atlasPath, receptorClass } from "./atlas";
 import { MODELS } from "./atlas-structures";
 import { FAMILY_MAPS, hasFamilyMap } from "./family-maps";
 import { FAMILIES, getFamily } from "./families";
@@ -37,7 +37,7 @@ test("family map stops link to their own family and cite external sources", () =
   }
 });
 
-test("29 distinct depositions have three views, preview sizes and corresponding catalog records", () => {
+test("43 distinct depositions have multiple views, preview sizes and corresponding catalog records", () => {
   const ids = new Set<string>();
   const shared = new Set<string>();
   for (const { id } of ATLAS) {
@@ -47,18 +47,22 @@ test("29 distinct depositions have three views, preview sizes and corresponding 
     for (const model of models) {
       if (ids.has(model.id)) shared.add(model.id);
       ids.add(model.id);
-      assert.match(model.doi, /^10\.\d+\//);
+      assert.match(model.study, /^https:\/\/(?:doi\.org\/10\.\d+\/|pubmed\.ncbi\.nlm\.nih\.gov\/\d+)/);
       const hormone = getHormone(model.slug)!;
       assert.equal(documentedAction(hormone, model.id === "9BUB" ? "CALCR" : id), "agonist");
-      for (const a of Object.keys(viewNames) as Angle[]) {
-        for (const w of a === "complex" ? [480, 960, 1440] : [1440]) {
-          const file = "public" + atlasImage(model.id, a, w);
-          assert.ok(existsSync(file), file);
-        }
+      for (const w of [480, 960, 1440]) {
+        const file = "public" + atlasImage(model.id, "complex", w, model.folder);
+        assert.ok(existsSync(file), file);
+      }
+      assert.ok(model.details.length >= 2);
+      assert.equal(new Set(model.details.map(d => d.image)).size, model.details.length);
+      for (const { image, description } of model.details) {
+        assert.ok(description);
+        assert.ok(existsSync("public" + image), image);
       }
     }
   }
-  assert.equal(ids.size, 29);
+  assert.equal(ids.size, 43);
   assert.deepEqual([...shared], ["9BUB"]); // CTR control on AMY1 and CALCR
   assert.deepEqual(MODELS.AMY1.map(m => m.slug), ["cagrilintide", "cagrilintide"]);
   assert.deepEqual(MODELS.GIPR.map(m => m.span), ["1–30", "1–32", "1–27"]);
@@ -66,14 +70,31 @@ test("29 distinct depositions have three views, preview sizes and corresponding 
 });
 
 test("the second atlas series identifies the receptor, method and scope of the experiment", () => {
-  assert.equal(ATLAS.length, 12);
+  assert.equal(ATLAS.length, 24);
   assert.equal(receptorClass("IGF1R"), "Receptor tyrosine kinase");
   assert.deepEqual(MODELS.IGF1R.map(m => m.method), ["X-ray", "Cryo-EM", "Cryo-EM"]);
   assert.deepEqual(MODELS.IGF1R.slice(1).map(m => m.span), ["5–32, 37–62", "5–32, 37–62"]);
   assert.equal(documentedAction(getHormone("mgf")!, "IGF1R"), "inactive");
   assert.match(MODELS.GNRHR[0].note, /porcine/);
   assert.deepEqual(MODELS.GHRHR.map(m => m.slug), ["ghrh"]);
-  assert.deepEqual(MODELS.CALCR.map(m => m.ramp), [undefined, "RAMP2", undefined, "RAMP2"]);
+  assert.deepEqual(MODELS.CALCR.map(m => m.accessory), [undefined, "RAMP2", undefined, "RAMP2"]);
   assert.deepEqual(MODELS.APLNR.map(m => m.id), ["8XZG", "7W0O", "7W0N"]);
   assert.deepEqual(MODELS.SSTR5.map(m => m.id), ["8X8N", "8ZCJ"]);
+});
+
+test("the third series distinguishes details of one model from aligned experiments", () => {
+  const entries = ["GHSR", "GHR", "INSR", "LEPR", "MC4R", "PTH1R", "ACVR2B", "AVPR2", "CCK1R", "LHCGR", "FSHR", "NPR1"] as const;
+  assert.equal(entries.flatMap(id => HORMONES.filter(h => sourceForAction(h, id))).length, 19);
+  for (const id of entries) {
+    assert.equal(MODELS[id].length === 1, !!MODELS[id][0].folder);
+  }
+  assert.deepEqual(MODELS.GHSR[0].details.map(d => d.label), ["Pocket", "Ser3", "Peptide"]);
+  assert.deepEqual(MODELS.GHR[0].details.map(d => d.label), ["Chain B", "Chain C", "Side"]);
+  assert.deepEqual(MODELS.INSR[0].details.map(d => d.label), ["All four", "EF + GH", "IJ + KL"]);
+  assert.deepEqual(MODELS.LEPR[0].details.map(d => d.label), ["Top", "One copy", "Leptin"]);
+  assert.equal(documentedAction(getHormone("aod-9604")!, "GHR"), "inactive");
+  assert.equal(MODELS.ACVR2B[0].receptor, "Mouse ActRIIB");
+  assert.deepEqual(MODELS.PTH1R.map(m => m.span), ["1–32", "1–32"]);
+  assert.deepEqual(MODELS.CCK1R.map(m => m.accessory), ["Gαs", "Gα chimera"]);
+  assert.equal(receptorClass("NPR1"), "Receptor guanylyl cyclase");
 });

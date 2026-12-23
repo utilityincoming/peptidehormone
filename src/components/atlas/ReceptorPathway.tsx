@@ -1,6 +1,7 @@
 import { analogGroups } from "../figure/AnalogPathways";
 import { Fragment } from "react";
-import { type AtlasEntry, type AtlasId } from "@/lib/atlas";
+import Link from "next/link";
+import { atlasPath, type AtlasEntry, type AtlasId } from "@/lib/atlas";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
 import { FigurePlate } from "../figure/FigurePlate";
@@ -140,6 +141,138 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: string[
         verbs: ["binds", "binds"], inward: true, text: "In the dimer structure, each receptor binds a separate Elabela molecule. The reconstruction alone cannot tell us how often these pairs form in a blood vessel." },
     ],
   },
+  GHSR: {
+    title: "How ghrelin reaches the pituitary and brain", caption: "Two responses to acylated ghrelin.",
+    sources: [["Q92847", "GHSR"], ["10604470", "Ghrelin discovery"], ["34417468", "Acyl binding"], ["25905284", "GH physiology"], ["25331030", "Ipamorelin"], ["11739476", "Human food intake"]],
+    views: [
+      { label: "Growth hormone", steps: [["Ghrelin", "Stomach", "ghrelin"], ["GHSR", "Pituitary"], ["GH release", "Somatotroph", "growth-hormone"]],
+        verbs: ["activates", "stimulates"], text: "The octanoyl group on Ser3 helps ghrelin activate GHSR. In pituitary cells, Gq signaling raises intracellular calcium and promotes growth hormone release." },
+      { label: "Appetite", steps: [["Ghrelin", "Blood", "ghrelin"], ["GHSR", "Hypothalamus"], ["Hunger", "Brain circuits"]],
+        verbs: ["activates", "promotes"], text: "Ghrelin also acts on neurons involved in feeding. In a controlled human study, participants ate more at a buffet after a ghrelin infusion than after saline." },
+      { label: "Secretagogues", steps: [["Ghrelin", "Endogenous", "ghrelin"], ["GHSR", "Shared target"], ["Ipamorelin", "Synthetic", "ipamorelin"]],
+        verbs: ["activates", "activates"], inward: true, text: "Ipamorelin can stimulate growth hormone release through GHSR. The structure above shows how ghrelin binds. It leaves the precise position of ipamorelin in the pocket open." },
+    ],
+  },
+  GHR: {
+    title: "From a receptor pair to the nucleus", caption: "Growth hormone signaling through JAK2 and STAT5.",
+    sources: [["P10912", "GHR"], ["1549776", "Receptor pair"], ["25905284", "GH physiology"], ["11673763", "Fragment study"]],
+    views: [
+      { label: "At the membrane", steps: [["GH", "Pituitary", "growth-hormone"], ["GHR pair", "Cell surface"], ["JAK2", "Inside cell"]],
+        verbs: ["binds", "activates"], text: "Growth hormone contacts two receptor chains. A change in their arrangement activates the associated kinase JAK2 inside the cell. The crystal contains only the outer domains of the receptors." },
+      { label: "In the liver", steps: [["JAK2", "Kinase"], ["STAT5", "Transcription factor"], ["IGF-1", "Liver output", "igf-1"]],
+        verbs: ["activates", "induces"], text: "JAK2 phosphorylates STAT5. Activated STAT5 enters the nucleus and helps turn on IGF1 transcription in liver cells. Circulating IGF-1 can then act through its own receptor." },
+      { label: "GH fragment", steps: [["GH", "Parent protein", "growth-hormone"], ["AOD-9604", "Modified fragment", "aod-9604"], ["No activation", "GHR assay"]],
+        verbs: ["inspired", "showed"], text: "AOD-9604 derives from a short region of growth hormone. Researchers found no activation of the human GH receptor in their cell assay, so the full hormone complex cannot serve as a binding model for this fragment." },
+    ],
+  },
+  INSR: {
+    title: "How insulin changes glucose uptake", caption: "Receptor phosphorylation and glucose transport in muscle.",
+    sources: [["P06213", "Insulin receptor"], ["31727777", "Saturated receptor"], ["P14672", "GLUT4"], ["35066003", "Glucose metabolism"]],
+    views: [
+      { label: "Activation", steps: [["Insulin", "Beta cell", "insulin"], ["INSR", "Receptor pair"], ["IRS proteins", "Cell interior"]],
+        verbs: ["activates", "modifies"], text: "Insulin binding changes the shape of a preassembled receptor. Inside the cell, its kinase domains phosphorylate each other and then insulin receptor substrate proteins. The structure above ends outside the membrane." },
+      { label: "Glucose uptake", steps: [["PI3K", "IRS partner"], ["AKT", "Kinase"], ["GLUT4", "Cell surface"]],
+        verbs: ["signals to", "mobilizes"], text: "In muscle and fat cells, the PI3K–AKT pathway helps vesicles carrying GLUT4 fuse with the cell membrane. With more transporters at the surface, glucose enters the cell more readily." },
+      { label: "Occupancy", steps: [["E/F + G/H", "Two insulins"], ["INSR", "Saturated"], ["I/J + K/L", "Two insulins"]],
+        verbs: ["bind", "bind"], inward: true, text: "Each insulin molecule has two chains. The eight chain letters therefore represent four hormones. A saturated preparation tells us how many fit under these conditions, while the number needed for a response depends on the assay." },
+    ],
+  },
+  LEPR: {
+    title: "How the brain reads energy stores", caption: "Leptin concentration and cellular response.",
+    sources: [["P48357", "Leptin receptor"], ["36959263", "Receptor assembly"], ["8717038", "Fasting response"], ["34084149", "Leptin resistance"]],
+    views: [
+      { label: "Energy stores", steps: [["Leptin", "Fat cells", "leptin"], ["LEPR", "Hypothalamus"], ["STAT3", "Gene regulation"]],
+        verbs: ["binds", "signals to"], text: "Fat cells release leptin into the blood. The long form of its receptor activates JAK2 and STAT3 in responsive neurons, changing the expression of genes involved in appetite." },
+      { label: "Fasting", steps: [["Fasting", "Low intake"], ["Leptin", "Blood level", "leptin"], ["LEPR signal", "Brain"]],
+        verbs: ["lowers", "regulates"], text: "Leptin levels can fall during fasting before much body fat is lost. Experiments in mice linked this drop to changes in endocrine activity that conserve energy." },
+      { label: "Resistance", steps: [["High leptin", "Blood", "leptin"], ["Brain", "Target tissue"], ["Weak response", "Resistance"]],
+        verbs: ["signals to", "can show"], text: "In leptin resistance, abundant circulating hormone produces less response than expected. Transport into the brain and signaling inside neurons can both limit the response. A purified receptor assembly cannot measure either process." },
+    ],
+  },
+  MC4R: {
+    title: "How a melanocortin signal affects feeding", caption: "Two routes to the same receptor pocket.",
+    sources: [["P32245", "MC4R"], ["10.1038/s41422-021-00552-3", "Peptide recognition"]],
+    views: [
+      { label: "Appetite", steps: [["α-MSH", "POMC neurons", "alpha-msh"], ["MC4R", "Brain"], ["Satiety", "Feeding circuits"]],
+        verbs: ["activates", "promotes"], text: "Neurons process the precursor POMC to make α-MSH. When α-MSH stimulates MC4R on downstream neurons, it helps limit food intake." },
+      { label: "Cyclic peptide", steps: [["α-MSH", "Endogenous", "alpha-msh"], ["MC4R", "Shared pocket"], ["PT-141", "Bremelanotide", "pt-141"]],
+        verbs: ["activates", "activates"], inward: true, text: "Bremelanotide contains a ring that constrains its shape. Both peptides activate MC4R and can signal through Gs to raise cyclic AMP. The structure shows the cyclic drug in the pocket." },
+    ],
+  },
+  PTH1R: {
+    title: "One receptor in kidney and developing bone", caption: "Circulating PTH and local PTHrP.",
+    sources: [["Q03431", "PTH1R"], ["37148874", "Peptide structures"], ["8954021", "Calcium balance"], ["10.2215/CJN.09750913", "Kidney physiology"], ["34224692", "PTH peptides in bone"]],
+    views: [
+      { label: "Kidney", steps: [["PTH", "Parathyroid", "pth"], ["PTH1R", "Kidney tubule"], ["Calcium", "Reabsorption"]],
+        verbs: ["activates", "conserves"], text: "A drop in blood calcium promotes PTH secretion. In the kidney, PTH increases calcium reabsorption in the distal nephron and reduces phosphate reabsorption in the proximal tubule." },
+      { label: "Growth plate", steps: [["PTHrP", "Local signal", "pthrp"], ["PTH1R", "Chondrocyte"], ["Maturation", "Growth plate"]],
+        verbs: ["activates", "delays"], text: "In developing bone, nearby cells supply PTHrP. Signaling through PTH1R delays the transition of growth plate chondrocytes into enlarged, mature cells." },
+    ],
+  },
+  ACVR2B: {
+    title: "Where activin and myostatin signals meet", caption: "Receptor recruitment and ligand capture.",
+    sources: [["Q13705", "ActRIIB"], ["34520530", "Activin signaling"], ["14517293", "Myostatin"], ["9785474", "Follistatin"]],
+    views: [
+      { label: "Activin A", steps: [["Activin A", "Dimer", "activin-a"], ["ActRIIB", "Type II"], ["ALK4", "Type I"]],
+        verbs: ["binds", "activates"], text: "Activin A brings type II and type I receptors together. ActRIIB phosphorylates the type I receptor ALK4, which can then activate SMAD2 and SMAD3. The crystal shows the first binding step." },
+      { label: "Myostatin", steps: [["Myostatin", "Muscle", "myostatin"], ["ActRIIB", "Type II"], ["SMAD2/3", "Gene regulation"]],
+        verbs: ["binds", "signals to"], text: "Myostatin can use ActRIIB and a type I partner to activate SMAD2 and SMAD3 in muscle cells. This pathway helps restrain skeletal muscle growth." },
+      { label: "Follistatin", steps: [["Activin A", "Free ligand", "activin-a"], ["Follistatin", "Binding protein", "follistatin"], ["Myostatin", "Free ligand", "myostatin"]],
+        verbs: ["captures", "captures"], outward: true, text: "Follistatin binds the ligands outside the cell. By covering surfaces they use to contact receptors, it reduces the amount of ligand available to signal." },
+    ],
+  },
+  AVPR2: {
+    title: "How the collecting duct saves water", caption: "The V2 receptor controls the location of water channels.",
+    sources: [["P30518", "V2 receptor"], ["33742150", "Vasopressin binding"], ["P41181", "Aquaporin-2"], ["11091117", "Vasopressin receptors"]],
+    views: [
+      { label: "Blood side", steps: [["Vasopressin", "Blood", "vasopressin"], ["V2", "Principal cell"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "As blood becomes more concentrated, the posterior pituitary releases vasopressin. It reaches V2 receptors on the blood-facing side of collecting duct cells and raises cyclic AMP through Gs." },
+      { label: "Urine side", steps: [["cAMP", "Messenger"], ["PKA", "Kinase"], ["AQP2", "Water channel"]],
+        verbs: ["activates", "mobilizes"], text: "Protein kinase A helps move vesicles carrying aquaporin-2 to the surface facing the urine. Water can then enter the cell along an osmotic gradient and return to the circulation through other channels." },
+    ],
+  },
+  CCK1R: {
+    title: "How the gut responds to a meal", caption: "Two G protein partners for the same peptide.",
+    sources: [["P32238", "CCK1R"], ["17940422", "Digestive physiology"], ["10.1371/journal.pbio.3001295", "G protein coupling"]],
+    views: [
+      { label: "After a meal", steps: [["CCK", "Intestinal I cell", "cck"], ["CCK1R", "Gallbladder"], ["Contraction", "Bile release"]],
+        verbs: ["activates", "promotes"], text: "Fat and protein in the small intestine stimulate CCK release. CCK1R activation in gallbladder smooth muscle helps deliver bile to the intestine for fat digestion." },
+      { label: "Gq", steps: [["CCK1R", "Receptor"], ["Gq", "G protein"], ["PLCβ", "Enzyme"]],
+        verbs: ["activates", "activates"], text: "Phospholipase C produces a messenger that releases calcium from intracellular stores. Researchers used an engineered G protein to capture a model of the Gq interaction." },
+      { label: "Gs", steps: [["CCK1R", "Receptor"], ["Gs", "G protein"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "CCK1R can also couple to Gs, which stimulates adenylyl cyclase. The two structures show possible partners. How often the receptor uses each one depends on the cell and its membrane." },
+    ],
+  },
+  LHCGR: {
+    title: "How two hormones time ovarian signals", caption: "An LH surge and sustained support from hCG.",
+    sources: [["P22888", "LHCGR"], ["28424471", "LH and hCG"], ["34884539", "Follicle development"], ["35163303", "Early pregnancy"]],
+    views: [
+      { label: "Ovulation", steps: [["LH", "Pituitary", "lh"], ["LHCGR", "Mature follicle"], ["Ovulation", "Oocyte release"]],
+        verbs: ["activates", "triggers"], text: "A surge of luteinizing hormone activates LHCGR on cells of the mature follicle. The signal triggers events leading to ovulation and formation of the progesterone-producing corpus luteum." },
+      { label: "Early pregnancy", steps: [["hCG", "Trophoblast", "hcg"], ["LHCGR", "Corpus luteum"], ["Progesterone", "Ovary"]],
+        verbs: ["activates", "sustains"], text: "After implantation, trophoblast cells produce hCG. By activating LHCGR, hCG supports progesterone secretion from the corpus luteum until the placenta takes over production." },
+    ],
+  },
+  FSHR: {
+    title: "Two cell types that respond to FSH", caption: "FSH signaling in the ovary and testis.",
+    sources: [["P23945", "FSHR"], ["34884539", "FSH physiology"], ["10.1073/pnas.1206643109", "FSH recognition"]],
+    views: [
+      { label: "Ovary", steps: [["FSH", "Pituitary", "fsh"], ["FSHR", "Granulosa cell"], ["Aromatase", "Enzyme"]],
+        verbs: ["activates", "induces"], text: "In ovarian granulosa cells, FSH stimulates cyclic AMP signaling and increases aromatase expression. Aromatase converts androgens supplied by nearby theca cells into estrogens as follicles grow." },
+      { label: "Testis", steps: [["FSH", "Pituitary", "fsh"], ["FSHR", "Sertoli cell"], ["Germ cells", "Developing sperm"]],
+        verbs: ["activates", "supports"], text: "In the testis, Sertoli cells receive the FSH signal. Together with androgen signaling, FSH helps these cells provide the environment developing germ cells need." },
+    ],
+  },
+  NPR1: {
+    title: "How the heart signals sodium balance", caption: "NPR-A makes its own messenger.",
+    sources: [["P16066", "NPR-A"], ["33530911", "Natriuretic peptides"], ["15948107", "BNP and cardiac stress"]],
+    views: [
+      { label: "Heart", steps: [["ANP", "Mainly atria", "anp"], ["NPR-A", "Shared target"], ["BNP", "Heart muscle", "bnp"]],
+        verbs: ["activates", "activates"], inward: true, text: "Stretch of the atria stimulates ANP release. Ventricular stress can increase BNP production. Both hormones activate NPR-A, the receptor encoded by NPR1." },
+      { label: "Kidney", steps: [["NPR-A", "Guanylyl cyclase"], ["cGMP", "Messenger"], ["Sodium loss", "Urine"]],
+        verbs: ["makes", "promotes"], text: "The intracellular part of NPR-A converts GTP to cyclic GMP. In the kidney, this signal helps increase sodium excretion. Water follows sodium, helping reduce circulating volume." },
+    ],
+  },
 };
 
 export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) {
@@ -155,7 +288,26 @@ export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) 
       </Fragment>)}>
       <PathwayExplorer routes={views} initial={0} slug={entry.id} />
     </FigurePlate>
+    {(entry.id === "GHSR" || entry.id === "GHR") && <GrowthAxis current={entry.id} />}
     {(entry.id === "SSTR2" || entry.id === "SSTR5") && <SubtypeBinding current={entry.id} />}
+  </section>;
+}
+
+function GrowthAxis({ current }: { current: "GHSR" | "GHR" }) {
+  const signals = [
+    ["GHRHR", "GHRH", "Pituitary GH release"],
+    ["GHSR", "Ghrelin", "Pituitary GH release"],
+    ["GHR", "GH", "Liver IGF-1 production"],
+    ["IGF1R", "IGF-1", "Tissue growth"],
+  ] as const;
+  return <section className={styles.subtypes}>
+    <h3>Four receptors in the growth hormone axis</h3>
+    <p>GHRH and ghrelin act through separate receptors to stimulate GH release. GH then acts on the liver, where it promotes production of IGF-1.</p>
+    <dl>{signals.map(([id, ligand, action]) =>
+      <div key={id} data-current={id === current}>
+        <dt>{id === current ? id : <Link href={atlasPath(id)}>{id}</Link>}</dt>
+        <dd>{ligand} · {action}</dd>
+      </div>)}</dl>
   </section>;
 }
 

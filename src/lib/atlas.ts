@@ -27,17 +27,45 @@ export const ATLAS = [
     lead: "Somatostatin helps regulate hormone secretion. Two cyclic analogs, octreotide and pasireotide, fit into the same pocket of SSTR5." },
   { id: "APLNR", symbol: "APLNR", name: "Apelin receptor", family: "cardiovascular",
     lead: "Apelin and Elabela activate the same receptor, also called APJ. Researchers captured Elabela bound to a single receptor and to a receptor pair." },
+  { id: "GHSR", symbol: "GHSR", name: "Ghrelin receptor", family: "growth-repair",
+    lead: "Ghrelin carries an eight-carbon chain on its third amino acid. This small branch fits into a second pocket in the receptor, also called GHS-R1a." },
+  { id: "GHR", symbol: "GHR", name: "Growth hormone receptor", family: "growth-repair",
+    lead: "One molecule of growth hormone touches two copies of its receptor. Follow each contact from the outside of the cell to the signal that reaches the nucleus." },
+  { id: "INSR", symbol: "INSR", name: "Insulin receptor", family: "incretins-metabolic",
+    lead: "A saturated insulin receptor can hold four insulin molecules. Inspect the two pairs of binding sites, then trace the signal that helps muscle take up glucose." },
+  { id: "LEPR", symbol: "LEPR", name: "Leptin receptor", family: "adipokines",
+    lead: "Leptin carries information about energy stores from fat cells to the brain. Three copies of leptin sit around this engineered receptor assembly." },
+  { id: "MC4R", symbol: "MC4R", name: "Melanocortin 4 receptor", family: "melanocortins",
+    lead: "In the brain, α-MSH activates MC4R and helps limit food intake. The cyclic drug bremelanotide binds the same receptor." },
+  { id: "PTH1R", symbol: "PTH1R", name: "PTH type 1 receptor", family: "calcium-bone",
+    lead: "Parathyroid hormone and PTH-related protein share a receptor. Compare how the amino end of each peptide fits between its membrane-spanning helices." },
+  { id: "ACVR2B", symbol: "ACVR2B", name: "Activin receptor IIB", family: "muscle-tgfb",
+    lead: "Activin A and myostatin can both signal through ActRIIB. Follistatin can intercept either protein before it reaches the receptor." },
+  { id: "AVPR2", symbol: "AVPR2", name: "Vasopressin V2 receptor", family: "neuropeptides",
+    lead: "Vasopressin helps the kidney conserve water. V2 receptors tell collecting duct cells when to move water channels to the surface facing the urine." },
+  { id: "CCK1R", symbol: "CCK1R", name: "CCK type 1 receptor", family: "gut-appetite",
+    lead: "Cholecystokinin signals that food has reached the intestine. Compare the same eight-residue peptide bound to CCK1R with two different G protein partners." },
+  { id: "LHCGR", symbol: "LHCGR", name: "LH and hCG receptor", family: "reproductive-gonadal",
+    lead: "Pituitary LH and placental hCG activate the same receptor. Their sources and timing distinguish an ovulatory signal from the signal of early pregnancy." },
+  { id: "FSHR", symbol: "FSHR", name: "FSH receptor", family: "reproductive-gonadal",
+    lead: "Follicle-stimulating hormone rests on the curved outer surface of its receptor. The response depends on whether the receiving cell is in an ovary or a testis." },
+  { id: "NPR1", symbol: "NPR1", name: "Natriuretic peptide receptor A", family: "cardiovascular",
+    lead: "ANP and BNP carry signals from the heart. Their receptor, also called NPR-A, makes cyclic GMP inside the cell and helps the kidneys excrete sodium." },
 ] as const satisfies readonly { id: ReceptorId; symbol: string; name: string; family: string; lead: string }[];
 
 export type AtlasEntry = (typeof ATLAS)[number];
 export type AtlasId = AtlasEntry["id"];
 export function receptorClass(id: AtlasId) {
   switch (id) {
-    case "IGF1R": return "Receptor tyrosine kinase";
+    case "GHR": case "LEPR": return "Class I cytokine receptor";
+    case "ACVR2B": return "Receptor serine/threonine kinase";
+    case "NPR1": return "Receptor guanylyl cyclase";
+    case "INSR": case "IGF1R": return "Receptor tyrosine kinase";
     case "AMY1": return "Class B1 GPCR with RAMP1";
+    case "GHSR": case "MC4R": case "AVPR2": case "CCK1R": case "LHCGR": case "FSHR":
     case "SSTR2": case "SSTR5": case "OXTR": case "GNRHR": case "APLNR":
       return "Class A G protein-coupled receptor";
-    case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR":
+    case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR": case "PTH1R":
       return "Class B1 G protein-coupled receptor";
   }
 }
@@ -49,8 +77,6 @@ export function atlasEntry(slug: string) {
   return ATLAS.find(entry => entry.id.toLowerCase() === slug);
 }
 
-export const viewNames = { complex: "Complex", pocket: "Pocket", side: "Side" };
-export type Angle = keyof typeof viewNames;
-export function atlasImage(id: string, angle: Angle, width = 1440) {
-  return `/artwork/atlas/${id.toLowerCase()}-${angle}-${width}.webp`;
+export function atlasImage(id: string, view: string, width = 1440, folder = "atlas") {
+  return `/artwork/${folder}/${id.toLowerCase()}-${view}-${width}.webp`;
 }

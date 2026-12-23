@@ -16,7 +16,7 @@ export const FAMILY_MAPS = {
   "incretins-metabolic": {
     title: "Receptor network", caption: "One peptide can reach several receptors.",
     lead: "GLP-1 and GIP carry news of a meal from the gut to the pancreas. Some drugs combine their signals in one molecule. Others add glucagon activity or block GIP signaling.",
-    receptors: ["GLP1R", "GIPR", "GCGR", "AMY1", "CALCR"],
+    receptors: ["GLP1R", "GIPR", "GCGR", "AMY1", "CALCR", "INSR"],
     views: [
       ["Native", "glp-1", "GLP-1, GIP and glucagon each activate their own receptor in this comparison. Glucagon acts on the liver to raise blood glucose."],
       ["Single", "semaglutide", "Semaglutide activates GLP-1R. Its longer duration changes how long the signal lasts."],
@@ -30,7 +30,7 @@ export const FAMILY_MAPS = {
   "growth-repair": {
     title: "Growth hormone axis", caption: "Feedback shapes growth hormone pulses.",
     lead: "Growth hormone rises in pulses. Signals from the brain and stomach help set the timing. IGF-1 feeds back from the liver and other tissues to limit further release.",
-    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5"],
+    receptors: ["GHRHR", "IGF1R", "SSTR2", "SSTR5", "GHSR", "GHR"],
     views: [
       ["Release", "ghrh", "The hypothalamus releases GHRH. It stimulates the anterior pituitary to secrete GH, which promotes IGF-1 production in the liver and other tissues."],
       ["Ghrelin", "ghrelin", "Ghrelin from the stomach can increase growth hormone release through GHS-R1a. GHRH uses a different receptor."],
@@ -42,7 +42,7 @@ export const FAMILY_MAPS = {
   "reproductive-gonadal": {
     title: "Reproductive axis", caption: "The timing of GnRH changes the response.",
     lead: "The hypothalamus sends short pulses of GnRH to the pituitary. Repeated pulses, sustained stimulation and receptor blockade produce different patterns of LH and FSH release.",
-    receptors: ["GNRHR"],
+    receptors: ["GNRHR", "LHCGR", "FSHR"],
     views: [
       ["Pulses", "gnrh", "Pulses of GnRH stimulate the pituitary to release LH and FSH. Both hormones act on the ovaries or testes. The trace illustrates timing without specifying a pulse interval."],
       ["Sustained", "leuprolide", "Continuous exposure to a GnRH agonist such as leuprolide initially raises LH and FSH. As the pituitary becomes less responsive, both fall."],
@@ -54,7 +54,7 @@ export const FAMILY_MAPS = {
   neuropeptides: {
     title: "Sequence and tissue", caption: "Two positions distinguish nine residues.",
     lead: "Oxytocin and vasopressin differ at just two positions. Follow their signals to the uterus, breast, kidney and blood vessels.",
-    receptors: ["OXTR"],
+    receptors: ["OXTR", "AVPR2"],
     views: [
       ["Sequence", "oxytocin", "Oxytocin has Ile3 and Leu8 where vasopressin has Phe3 and Arg8. Both peptides have a Cys1–Cys6 disulfide ring and an amidated tail."],
       ["Oxytocin", "oxytocin", "Oxytocin activates OXTR. Increased calcium in contractile cells supports uterine contractions and milk ejection."],
@@ -66,7 +66,7 @@ export const FAMILY_MAPS = {
   melanocortins: {
     title: "POMC processing", caption: "A precursor gives rise to distinct signals.",
     lead: "Cells cut the same precursor, POMC, into different peptides. ACTH and α-MSH share a stretch of sequence. Which cells respond depends on the receptors they carry.",
-    receptors: [],
+    receptors: ["MC4R"],
     views: [
       ["α-MSH", "alpha-msh", "Further processing of ACTH in some tissues yields α-MSH from its first 13 residues. α-MSH activates MC1R, MC3R, MC4R and MC5R."],
       ["ACTH", "acth", "Pituitary cells cleave POMC to release ACTH. The highlighted adrenal pathway uses MC2R with the accessory protein MRAP1 to stimulate cortisol production."],
@@ -78,7 +78,7 @@ export const FAMILY_MAPS = {
   "calcium-bone": {
     title: "Calcium balance", caption: "Three tissues regulate blood calcium.",
     lead: "When blood calcium falls, parathyroid hormone helps the kidneys conserve calcium. It also changes how bone releases calcium and how much the intestine absorbs.",
-    receptors: ["CALCR", "AMY1"],
+    receptors: ["CALCR", "AMY1", "PTH1R"],
     views: [
       ["Kidney", "pth", "Low blood calcium stimulates parathyroid hormone (PTH) release. PTH acts through PTH1R to increase renal calcium reabsorption and promote calcitriol production."],
       ["Intestine", "pth", "Calcitriol, the active form of vitamin D made in the kidney, increases calcium absorption from the intestine. This is an indirect effect of PTH."],
@@ -91,7 +91,7 @@ export const FAMILY_MAPS = {
   "gut-appetite": {
     title: "Gut hormone release", caption: "Where a meal triggers a signal and where fasting takes over.",
     lead: "As food moves through the gut, different cells release signals for digestion and fullness. Between meals, motilin helps coordinate a wave of contractions.",
-    receptors: [],
+    receptors: ["CCK1R", "GHSR"],
     views: [
       ["CCK", "cck", "Fat and protein stimulate I cells in the upper small intestine. Cholecystokinin prompts the gallbladder to contract and the pancreas to release digestive enzymes."],
       ["Secretin", "secretin", "Acid from the stomach reaches S cells in the duodenum. Secretin signals the pancreatic ducts to release bicarbonate, which helps neutralize the acid."],
@@ -103,7 +103,7 @@ export const FAMILY_MAPS = {
   adipokines: {
     title: "Signals from fat cells", caption: "Leptin and adiponectin reach different tissues.",
     lead: "Fat cells release leptin and adiponectin into the blood. Follow leptin to the brain and adiponectin to the liver and skeletal muscle.",
-    receptors: [],
+    receptors: ["LEPR"],
     views: [
       ["Brain", "leptin", "Leptin reaches the hypothalamus, where its receptor helps regulate appetite. A fall in circulating leptin during fasting signals a decline in available energy."],
       ["Muscle", "adiponectin", "In muscle cell experiments, adiponectin activated AMPK and increased glucose uptake and fatty acid oxidation. AdipoR1 is abundant in skeletal muscle."],
@@ -114,7 +114,7 @@ export const FAMILY_MAPS = {
   "muscle-tgfb": {
     title: "Ligand access", caption: "Follistatin covers the receptor-binding surfaces.",
     lead: "Myostatin limits muscle growth. Activin A uses some of the same receptors. A soluble protein called follistatin can capture either signal before it reaches the cell.",
-    receptors: [],
+    receptors: ["ACVR2B"],
     views: [
       ["Myostatin", "myostatin", "Mature myostatin forms a dimer. Binding to a type II receptor such as ActRIIB helps recruit a type I receptor. The resulting signal limits muscle growth."],
       ["Activin A", "activin-a", "Activin A can bind ActRIIA or ActRIIB. The type II receptor activates a type I partner, which passes the signal to SMAD2 and SMAD3 inside the cell."],
@@ -126,7 +126,7 @@ export const FAMILY_MAPS = {
   cardiovascular: {
     title: "Circulating signals", caption: "Two receptor systems influence the circulation.",
     lead: "The heart releases peptides that help the kidneys excrete sodium and water. Blood vessels also produce signals that change their own tone.",
-    receptors: ["APLNR"],
+    receptors: ["APLNR", "NPR1"],
     views: [
       ["ANP", "anp", "When the atria stretch, they release ANP. It activates NPR-A, which makes cyclic GMP. In the kidney, the response promotes sodium and water excretion."],
       ["BNP", "bnp", "The heart releases more BNP during ventricular wall stress. BNP also activates NPR-A. The related blood marker NT-proBNP comes from the same precursor and lacks this receptor activity."],
