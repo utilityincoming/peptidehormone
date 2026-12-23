@@ -5,6 +5,7 @@ import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { LINK, Section, P, Em, CrossLink, AlsoOn, FaqSection } from "@/components/insight";
@@ -88,6 +89,21 @@ export default function Article() {
 
         <Container className="max-w-3xl py-14 md:py-18">
           <article className="space-y-12">
+            <figure>
+              <Image
+                src="/editorial/the-last-vial.webp"
+                alt="A single red-capped vial stands in a nearly empty cardboard tray."
+                width={1672}
+                height={941}
+                sizes="(max-width: 768px) 90vw, 692px"
+                className="h-auto w-full"
+                loading="eager"
+              />
+              <figcaption className="mt-3 text-sm leading-6 text-ink/70">
+                The last vial. <i>AI-generated illustration.</i>
+              </figcaption>
+            </figure>
+
             <Section title="Two lines on the label">
               <P>
                 Near the top of the <Ref href={REF.label}>Hospira label</Ref> are the words “Multiple-dose.” A few lines down comes a warning in capitals. <Em>NOT FOR USE IN NEONATES.</Em> One ingredient explains both.
@@ -166,6 +182,19 @@ export default function Article() {
               <P>
                 A pharmacist looking at a shelf of identical vials needed just six characters from that notice. The vials to pull were the ones marked <Em>LOT W20308</Em>.
               </P>
+              <figure className="my-8">
+                <Image
+                  src="/editorial/lot-w20308.webp"
+                  alt="Close-up of a vial label stamped LOT W20308."
+                  width={1672}
+                  height={941}
+                  sizes="(max-width: 768px) 90vw, 692px"
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-3 text-sm leading-6 text-ink/70">
+                  Hospira’s September 2019 recall covered a single lot, W20308. <i>AI-generated illustration.</i>
+                </figcaption>
+              </figure>
               <SpecBox />
               <P>
                 Even the size of the container is easy to misread. Hospira fills its 30 mL plastic vial with 30 mL of water preserved with 0.9% benzyl alcohol. Its <Ref href={REF.label}>30 mL glass vial</Ref> holds just 20 mL, with 1.1% benzyl alcohol.
