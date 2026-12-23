@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies the six routes, search results and sitemap. The [structure list](../../src/lib/atlas-structures.ts) records the visible residue span of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+The [atlas registry](../../src/lib/atlas.ts) supplies the twelve routes, search results and sitemap. The twelve receptor pages share 29 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the visible residue span of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |
@@ -294,15 +294,26 @@ The [atlas registry](../../src/lib/atlas.ts) supplies the six routes, search res
 | AMY1 and the CTR control | 9BP3, 9BUB | 251 |
 | SSTR2 | 7T10, 7T11, 7XAV | 242 |
 | OXTR | 7RYC | 251 |
+| GHRHR | 7CZ5 | 259 |
+| IGF1R | 5U8Q, 6VWG, 6VWI | 219 |
+| CALCR and AMY2 | 7TYO, 7TYH, 9BUB, 9BQ3 | 251 |
+| GnRHR | 9U4W | 250 |
+| SSTR5 | 8X8N, 8ZCJ | 256 |
+| APLNR | 8XZG, 7W0O, 7W0N | 254 |
 
-Run `python -B scripts/render-atlas.py` from the repository root in the PyMOL environment described above. To render one group from local RCSB mmCIF files, run `python -B scripts/render-atlas.py /path/to/cifs glp1r`. Regenerate the whole receptor group when any entry changes.
+Run `python -B scripts/render-atlas.py` from the repository root in the PyMOL environment described above. To render one group from local RCSB mmCIF files, run `python -B scripts/render-atlas.py /path/to/cifs glp1r`. Regenerate the whole receptor group when any entry changes. The names `calcr` and `amy1` render the same five structures in a shared frame. Supply all five mmCIF files for either name.
 
-The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure sets the frame. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The models omit the signaling machinery.
+The script verifies each source digest, entry, method, citation, resolution, receptor chain count and peptide numbering. It fits a proper rotation to receptor Cα atoms with the same author position and residue identity across a group. The first structure in the renderer’s group sets the frame. This can differ from the order shown on the page. Each projection uses one orthographic scale and center across the group. The front and side views use the combined bounds, and the default pocket uses the first ten modeled peptide positions in the reference or all positions for shorter peptides. The alignment does not measure affinity. The close-up crops the receptor. The models omit the signaling machinery.
 
 - Both AMY1 comparison panels show cagrilintide. The CTR control comes from its own deposit. Eloralintide appears in the linked functional study.
 - The GIPR antagonist example comes from the AMG 133 assays. 8YW4 lacks coordinates for much of the extracellular domain.
 - The SSTR2 lanreotide model covers positions 2–7. The pasireotide binding comparison uses five IC50 values from one assay.
-- The [six family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales.
+- The GHRHR structure shows native GHRH residues 1–28. The signaling diagram compares the analogs separately. The GnRHR model uses a porcine receptor with mammalian GnRH-I.
+- The IGF1R alignment uses matching positions in chain A residues 1–235. Fitting the entire head would obscure domain rearrangements. The close-up centers on all modeled IGF-1 alpha carbons of chain B in the first crystal copy. The full assembly of 5U8Q includes a symmetry mate generated with operation 2. The two IGF-2 models show only the head. The kinase lies outside all three views.
+- The CALCR comparison holds the receptor frame fixed across two peptides and two assemblies. The AMY2 views add RAMP2 to CTR. Pairing a peptide with an assembly in an image makes no additional catalog claim about agonism.
+- In the SSTR5 series, the octreotide model uses THR8. The pasireotide model uses TYR4, PHA5 and HYP6. The drawings retain the deposited chemistry.
+- The APLNR reference is 7W0N. The dimer sets the horizontal axis from receptor R to Q. Chain D positions 25–32 center the close-up. Both Elabela deposits include chain A of a G protein, which the renderer verifies and omits from the atlas.
+- The [twelve family maps](../../src/lib/family-maps.ts) use qualitative schematic views. Numbered figures include text alternatives, citations and direct image links for the selectable structures. The geometric emblems stay separate. Structures from different receptor systems on a family page use their own scales. The repair map pairs study designs with their endpoints. The mitochondrial map shows approximate locations of RNA genes and distinguishes endogenous measurements from intervention studies.
 
 ## Extension order
 

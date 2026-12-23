@@ -4,7 +4,7 @@ import { Container, SiteFooter, SiteHeader } from "@/components/site";
 import { BindingPlate } from "@/components/atlas/BindingPlate";
 import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
 import { JsonLd } from "@/components/JsonLd";
-import { ATLAS, atlasEntry, atlasPath } from "@/lib/atlas";
+import { ATLAS, atlasEntry, atlasPath, receptorClass } from "@/lib/atlas";
 import { collectionLd } from "@/lib/jsonld";
 import { getFamily } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
@@ -37,7 +37,7 @@ export default async function ReceptorPage({ params }: Props) {
     return source ? [{ h, source, action: documentedAction(h, entry.id) } as const] : [];
   });
   const next = figureRegistry();
-  const group = entry.id === "SSTR2" || entry.id === "OXTR" ? "A" : "B1";
+  const includesInactive = ligands.some(l => l.action === "inactive");
 
   return <>
     <JsonLd data={collectionLd({
@@ -62,10 +62,10 @@ export default async function ReceptorPage({ params }: Props) {
             </div>
             <BindingPlate n={next()} entry={entry} />
             <div className={styles.context}>
-              <p>{entry.id === "AMY1" ? "Class B1 GPCR with RAMP1" : `Class ${group} G protein-coupled receptor`}</p>
+              <p>{receptorClass(entry.id)}</p>
               <nav aria-label="On this page">
                 <a href="#signaling">Signaling</a>
-                <a href="#ligands">{ligands.length} {ligands.length === 1 ? "ligand" : "ligands"}</a>
+                <a href="#ligands">{ligands.length} {includesInactive ? "profiles" : ligands.length === 1 ? "ligand" : "ligands"}</a>
                 <Link href={`/families/${entry.family}`}>Family map</Link>
               </nav>
             </div>
@@ -79,7 +79,7 @@ export default async function ReceptorPage({ params }: Props) {
       <Container className={styles.body}>
         <ReceptorPathway entry={entry} n={next()} />
         <section id="ligands">
-          <h2>Ligands in the catalog</h2>
+          <h2>{includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
           <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>
           <ul className={styles.ligands}>
             {ligands.map(({ h, source, action }) => <li key={h.slug}>

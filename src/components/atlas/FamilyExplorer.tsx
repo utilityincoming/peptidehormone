@@ -154,6 +154,162 @@ function Calcium({ index }: { index: number }) {
   </>;
 }
 
+// The diagrams are qualitative. The paired readout and the figure's text
+// version describe the selected tissue, experiment or molecular interaction.
+function Gut({ index }: { index: number }) {
+  const [x, y, source, name, effect] = ([
+    [95, 98, "Upper intestine", "CCK", "Digestive enzymes"],
+    [80, 79, "Duodenum", "Secretin", "Bicarbonate"],
+    [147, 164, "Ileum and colon", "PYY", "Fullness"],
+    [117, 115, "Small intestine", "Motilin", "Fasting contractions"],
+  ] as const)[index];
+  return <>
+    <g fill="none" stroke={line} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M89 9v20c0 11 6 12 4 21s-6 14-15 14H65c-19 0-20 29 2 29h12m23-84v17c0 7 5 8 11 4 42-28 63 37 12 51-15 4-27-6-38-6H65c-6 0-6 8 0 8h18"/>
+      <path d="M80 88q15 0 15 13t13 14h13q17 0 17 11t-13 11H78q-11 0-11 10t11 10h49q11 0 11 10t-11 10H82q-11 0-11-8" strokeWidth="8" opacity=".17"/>
+      <path d="M80 88q15 0 15 13t13 14h13q17 0 17 11t-13 11H78q-11 0-11 10t11 10h49q11 0 11 10t-11 10H82q-11 0-11-8H51"/>
+      <path d="M44 179v-56q0-17 18-17h16l37-10h28q15 0 15 15v56q0 22-17 22h-25q-12 0-12 18" strokeWidth="13" opacity=".15"/>
+      <path d="M44 179v-56q0-17 18-17h16l37-10h28q15 0 15 15v56q0 22-17 22h-25q-12 0-12 18" strokeDasharray="6 3" strokeWidth="3"/>
+      <path d={`M${x} ${y}L180 74H201`} strokeDasharray="3 3" />
+    </g>
+    <circle cx={x} cy={y} r="7" fill={amber} stroke={paper} strokeWidth="2" />
+    <text x="266" y="40">{source}</text>
+    <Node x={266} y={74} text={name} width={125} active />
+    <Arrow d="M266 91V137" />
+    <text x="266" y="162">{effect}</text>
+  </>;
+}
+
+function Adipose({ index }: { index: number }) {
+  return <>
+    <text x="57" y="29">Fat cells</text>
+    <g stroke={line} strokeWidth="1.6" fill={paper}>
+      {[[35, 94], [74, 86], [60, 123]].map(([x, y]) => <g key={x}>
+        <circle cx={x} cy={y} r="21" />
+        <circle cx={x-2} cy={y-2} r="15" fill={line} fillOpacity=".08" />
+        <ellipse cx={x+14} cy={y+9} rx="2.3" ry="4.5" fill={line} transform={`rotate(40 ${x+14} ${y+9})`} />
+      </g>)}
+    </g>
+    <Arrow d="M92 105H121" />
+    <Node x={181} y={105} text={index ? "Adiponectin" : "Leptin"} width={115} active />
+    <Arrow d="M239 105H265" />
+    <text x="306" y="29">{["Brain", "Muscle", "Liver"][index]}</text>
+    <g transform="translate(266 64)" stroke={line} strokeWidth="2" strokeLinecap="round" fill="none">
+      {index === 0 && <>
+        <path d="M39 7C29 1 19 10 18 17 4 20-1 42 11 48c1 10 11 14 21 8 10 4 10 13 17 17h9L51 56c19 5 30-12 23-25C76 20 65 14 59 13 55 6 44 3 39 7Z"/>
+        <path d="M18 17q13-4 13 8m8-18q-5 18 11 18m10-11q6 10-1 18M9 46q6-12 18-7t14-6m13 13q12-1 14-9M30 55q8-10 17-4"/>
+        <circle cx="36" cy="49" r="4" fill={amber} stroke="none"/>
+      </>}
+      {index === 1 && <g transform="rotate(-32 42 40)">
+        {[29,41,53].map(y => <g key={y}>
+          <rect x="4" y={y-5} width="75" height="10" rx="5" />
+          {[16,27,38,49,60,71].map(x => <path key={x} d={`M${x} ${y-4}v8`} strokeWidth="1" />)}
+        </g>)}
+      </g>}
+      {index === 2 && <>
+        <path d="M6 45C6 25 25 11 43 17Q59 22 79 20C76 38 60 43 40 48Q20 51 11 64Q5 66 6 45Z"/>
+        <path d="M45 18q4 18-5 30m-9 4q7 15 13 1" />
+      </>}
+    </g>
+    <text x="180" y="178">{["Leptin receptor", "AdipoR1", "AdipoR2"][index]}</text>
+    <text className={styles.fine} x="180" y="200">{["Appetite regulation", "Glucose uptake", "Glucose production"][index]}</text>
+  </>;
+}
+
+function Muscle({ index }: { index: number }) {
+  const bound = index === 2;
+  const y = bound ? 69 : 92;
+  return <>
+    <text x="180" y="20">{["Myostatin", "Activin A", "Ligand with follistatin"][index]}</text>
+    <g stroke={line} fill="none" strokeWidth="1.4">
+      <path d="M20 132H340M20 144H340" />
+      {[136, 224].map(x => <g key={x}>
+        <path d={`M${x-13} 94q13 26 26 0m-13 13v55`} strokeWidth="5" />
+        <rect x={x-9} y="153" width="18" height="19" rx="4" fill={paper}/>
+      </g>)}
+    </g>
+    <g transform={`translate(180 ${y})`} stroke={line} strokeWidth="1.3">
+      {[-1, 1].map(sign => <g key={sign} transform={`scale(${sign} 1)`}>
+        <path d="M-5 0C2-23 60-29 54-10Q54 11 19 1L2 10Z" fill={amber} />
+        {bound && <path d="M4-25C80-54 90 19 24 16" stroke={line} strokeWidth="9" fill="none" strokeLinecap="round" />}
+      </g>)}
+    </g>
+    <text x="64" y="118" className={styles.fine}>Type II</text>
+    <text x="299" y="118" className={styles.fine}>Type I</text>
+    <path d="M87 113h44m98 0h47" stroke={line} strokeDasharray="3 3" />
+    {!bound && <Arrow d="M150 163H208"/>}
+    <text x="180" y="202">{bound ? "Receptor access blocked" : "SMAD2 and SMAD3 signaling"}</text>
+  </>;
+}
+
+function Circulation({ index }: { index: number }) {
+  const kidney = index < 2;
+  return <>
+    <text x="57" y="24">{kidney ? "Heart" : "Vessel"}</text>
+    <g fill="none" stroke={line} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      {kidney ? <>
+        <path d="M55 72Q48 41 78 47l7 11-11 6q-13-10-9 11M31 82l-5-27h13l4 17"/>
+        <path d="M53 78C16 59 5 109 40 132Q59 147 70 149C90 131 99 83 75 76Q65 71 53 78Z"/>
+        <path d="M47 83q5-20 33-14l2 11q-16-3-23 9m-11 5q19 17 22 55m-50-40q8-11 24-10" />
+        <path d={index === 0 ? "M26 92q2-17 16-9l-3 10Z" : "M59 97q15-15 21-3t-7 35Z"} fill={amber} stroke="none"/>
+      </> : <>
+        <path d="M18 80Q43 89 92 80M18 90Q43 99 92 90M18 123Q43 114 92 123M18 133Q43 124 92 133"/>
+        {[31, 55, 79].map(x => <ellipse cx={x} cy={x === 55 ? 89 : 86} rx="6" ry="3" key={x} fill={amber} stroke="none" />)}
+        <path d="M25 107H74m-8-7 8 7-8 7"/>
+      </>}
+    </g>
+    <Arrow d="M98 106H128" />
+    <Node x={179} y={106} width={96} text={["ANP", "BNP", "CNP", "Apelin"][index]} active/>
+    <Arrow d="M228 106H253" />
+    <Node x={302} y={106} width={91} text={kidney ? "NPR-A" : index === 2 ? "NPR-B" : "APJ"} />
+    <text x="302" y="24">{kidney ? "Kidney" : "Vessel wall"}</text>
+    <text x="180" y="181">{["Sodium and water excretion", "Cyclic GMP production", "Local vessel signaling", "Changes in blood flow"][index]}</text>
+  </>;
+}
+
+function Repair({ index }: { index: number }) {
+  const rows = [
+    ["Enzyme reaction", "Redox state"],
+    ["Cell experiment", "Migration"],
+    ["Case series", "Knee pain"],
+    ["Randomized trial", "Nerve fibers"],
+  ];
+  return <>
+    <text x="93" y="19">Study design</text>
+    <text x="271" y="19">Measurement</text>
+    {rows.map(([setting, outcome], i) => <g key={setting} transform={`translate(0 ${53 + i*44})`}>
+      {i === index && <rect x="6" y="-19" width="348" height="38" fill={amber} fillOpacity=".1" stroke={amber} strokeWidth="2" rx="5"/>}
+      <text x="93" y="5" fontWeight={i === index ? 700 : 450}>{setting}</text>
+      <path d="M170 0H198" stroke={line} strokeDasharray={i === index ? undefined : "3 3"} strokeWidth={i === index ? 2 : 1} />
+      <text x="271" y="5" fontWeight={i === index ? 700 : 450}>{outcome}</text>
+    </g>)}
+  </>;
+}
+
+function Mitochondrial({ index }: { index: number }) {
+  const humanin = index === 1;
+  return <>
+    <g transform="translate(82 105)">
+      <g fill="none" stroke={line}>
+        <circle r="64" strokeWidth="1.6"/>
+        <circle r="53" strokeWidth="1.6"/>
+        {Array.from({ length: 36 }, (_, i) =>
+          <path key={i} transform={`rotate(${i*10})`} d="M0-53V-64" strokeWidth=".9"/>)}
+        <path d="M15-57A59 59 0 0 1 34-48" stroke={humanin ? line : amber} strokeWidth="10" />
+        <path d="M39-44A59 59 0 0 1 57-14" stroke={humanin ? amber : line} strokeWidth="10" />
+      </g>
+      <text y="-4">mtDNA</text>
+      <text y="16" className={styles.fine}>{humanin ? "16S rRNA" : "12S rRNA"}</text>
+    </g>
+    <Arrow d={humanin ? "M144 77L186 54H205" : "M120 47L164 54H205"}/>
+    <Node x={275} y={54} text={humanin ? "Humanin" : "MOTS-c"} width={134} active />
+    <text x="275" y="95" className={styles.fine}>{humanin ? "24 residues" : "16 residues"}</text>
+    <Arrow d="M275 106V143"/>
+    <text x="275" y="168">{["Cell metabolism", "Neuronal cells", "Muscle and blood"][index]}</text>
+    <text x="90" y="200" className={styles.fine}>Approximate locations</text>
+  </>;
+}
+
 type Choice = { label: string; text: string; slug: string; name: string; targets: string[] };
 export function FamilyExplorer({ slug, views, sequences }: { slug: MapSlug; views: Choice[]; sequences: string[] }) {
   const [index, select] = useState(0);
@@ -167,6 +323,12 @@ export function FamilyExplorer({ slug, views, sequences }: { slug: MapSlug; view
       {slug === "neuropeptides" && <Neuropeptides index={index} sequences={sequences} />}
       {slug === "melanocortins" && <Melanocortins index={index} targets={view.targets} />}
       {slug === "calcium-bone" && <Calcium index={index} />}
+      {slug === "gut-appetite" && <Gut index={index} />}
+      {slug === "adipokines" && <Adipose index={index} />}
+      {slug === "muscle-tgfb" && <Muscle index={index} />}
+      {slug === "cardiovascular" && <Circulation index={index} />}
+      {slug === "repair" && <Repair index={index} />}
+      {slug === "mitochondrial" && <Mitochondrial index={index} />}
     </svg>
     <div aria-live="polite">
       <p className={styles.readout}>{view.text}</p>

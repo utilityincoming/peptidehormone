@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import sitemap from "../app/sitemap";
-import { ATLAS, atlasEntry, atlasImage, atlasPath, type Angle, viewNames } from "./atlas";
+import { ATLAS, atlasEntry, atlasImage, atlasPath, receptorClass, type Angle, viewNames } from "./atlas";
 import { MODELS } from "./atlas-structures";
 import { FAMILY_MAPS, hasFamilyMap } from "./family-maps";
-import { getFamily } from "./families";
+import { FAMILIES, getFamily } from "./families";
 import { getHormone, HORMONES } from "./hormones";
 import { documentedAction, sourceForAction } from "./receptor-sources";
 import { searchRecords } from "./search";
@@ -26,6 +26,8 @@ test("each receptor has a searchable route, a family and sourced catalog links",
 });
 
 test("family map stops link to their own family and cite external sources", () => {
+  assert.deepEqual(Object.keys(FAMILY_MAPS).sort(), FAMILIES.map(f => f.slug).sort());
+  assert.ok(HORMONES.every(h => hasFamilyMap(h.family)));
   for (const [slug, { views, sources }] of Object.entries(FAMILY_MAPS)) {
     assert.ok(getFamily(slug));
     assert.ok(views.length > 1);
@@ -35,11 +37,15 @@ test("family map stops link to their own family and cite external sources", () =
   }
 });
 
-test("16 distinct depositions have three views, preview sizes and corresponding catalog records", () => {
+test("29 distinct depositions have three views, preview sizes and corresponding catalog records", () => {
   const ids = new Set<string>();
+  const shared = new Set<string>();
   for (const { id } of ATLAS) {
-    for (const model of MODELS[id]) {
-      assert.ok(!ids.has(model.id));
+    const models = MODELS[id];
+    assert.equal(new Set(models.map(m => m.id)).size, models.length);
+    assert.equal(new Set(models.map(m => m.label)).size, models.length);
+    for (const model of models) {
+      if (ids.has(model.id)) shared.add(model.id);
       ids.add(model.id);
       assert.match(model.doi, /^10\.\d+\//);
       const hormone = getHormone(model.slug)!;
@@ -52,8 +58,22 @@ test("16 distinct depositions have three views, preview sizes and corresponding 
       }
     }
   }
-  assert.equal(ids.size, 16);
+  assert.equal(ids.size, 29);
+  assert.deepEqual([...shared], ["9BUB"]); // CTR control on AMY1 and CALCR
   assert.deepEqual(MODELS.AMY1.map(m => m.slug), ["cagrilintide", "cagrilintide"]);
   assert.deepEqual(MODELS.GIPR.map(m => m.span), ["1–30", "1–32", "1–27"]);
   assert.equal(MODELS.SSTR2.find(m => m.id === "7XAV")?.span, "2–7");
+});
+
+test("the second atlas series identifies the receptor, method and scope of the experiment", () => {
+  assert.equal(ATLAS.length, 12);
+  assert.equal(receptorClass("IGF1R"), "Receptor tyrosine kinase");
+  assert.deepEqual(MODELS.IGF1R.map(m => m.method), ["X-ray", "Cryo-EM", "Cryo-EM"]);
+  assert.deepEqual(MODELS.IGF1R.slice(1).map(m => m.span), ["5–32, 37–62", "5–32, 37–62"]);
+  assert.equal(documentedAction(getHormone("mgf")!, "IGF1R"), "inactive");
+  assert.match(MODELS.GNRHR[0].note, /porcine/);
+  assert.deepEqual(MODELS.GHRHR.map(m => m.slug), ["ghrh"]);
+  assert.deepEqual(MODELS.CALCR.map(m => m.ramp), [undefined, "RAMP2", undefined, "RAMP2"]);
+  assert.deepEqual(MODELS.APLNR.map(m => m.id), ["8XZG", "7W0O", "7W0N"]);
+  assert.deepEqual(MODELS.SSTR5.map(m => m.id), ["8X8N", "8ZCJ"]);
 });

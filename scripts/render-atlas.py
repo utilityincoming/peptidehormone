@@ -16,9 +16,16 @@ groups = {
     "glp1r": (130, 400, ["6X18", "7KI0", "7LLL", "7RGP", "8YW3"]),
     "gipr": (130, 400, ["7DTY", "7RBT", "8YW4"]),
     "gcgr": (130, 400, ["6LMK", "8YW5"]),
-    "amy1": (140, 390, ["9BP3", "9BUB"]),
+    "amy1": (140, 390, ["9BP3", "9BUB", "7TYO", "7TYH", "9BQ3"]),
     "sstr2": (50, 310, ["7T10", "7T11", "7XAV"]),
     "oxtr": (45, 325, ["7RYC"]),
+    "ghrhr": (120, 385, ["7CZ5"]),
+    # The IGF1R head rearranges between experiments. Fit only the shared
+    # N-terminal region on chain A, leaving the other domains free to move.
+    "igf1r": (1, 235, ["5U8Q", "6VWG", "6VWI"]),
+    "gnrhr": (45, 325, ["9U4W"]),
+    "sstr5": (50, 310, ["8X8N", "8ZCJ"]),
+    "aplnr": (50, 310, ["7W0N", "7W0O", "8XZG"]),
 }
 sources = Path("src/lib/structures")
 records = json.loads((sources / "axes.json").read_text())["entries"]
@@ -59,30 +66,53 @@ def project(group, temp):
     low, high, ids = groups[group]
     chains, ligands, clouds, poses = {}, {}, {}, {}
 
+    landmarks = {}
+
     def draw(record, save):
         pdb = record["id"]
         rec = next(iter(record["receptorChains"]))
-        pep = {"7XAV": "F"}.get(pdb, record.get("peptideChain", "P"))
-        keep = "+".join([*record["receptorChains"], pep])
+        if "modeled" in record:
+            modeled = record["modeled"]
+        else:
+            chain = {"7T10": "P", "7T11": "P", "8X8N": "C"}.get(pdb, record.get("peptideChain", "P"))
+            start = record.get("peptideStart", 1)
+            length = record.get("peptideResiduesModelled", {"7T10": 14, "7T11": 8, "8X8N": 8}.get(pdb))
+            modeled = {chain: f"{start}-{start + length - 1}"}
+        # Chain A in the ELA deposits is G alpha, outside the receptor pair.
+        keep = "+".join([c for c in record["receptorChains"] if not (group == "aplnr" and c == "A")] + list(modeled))
         cmd.remove(f'not chain {keep} or not polymer.protein or not (alt A+"") or hydro')
-        peptide = f"chain {pep}"
-        ligand = cmd.get_model(peptide + " and name CA").atom
-        start = 2 if pdb == "7XAV" else record.get("peptideStart", 1)
-        length = record.get("peptideResiduesModelled", {"7XAV": 6, "7T10": 14, "7T11": 8}.get(pdb))
-        if [a.resi for a in ligand] != list(map(str, range(start, start + length))):
-            raise ValueError(f"Check {pdb} peptide coverage")
+        peptide = "chain " + "+".join(modeled)
+        for chain, ranges in modeled.items():
+            positions = []
+            for span in ranges.split(","):
+                first, last = map(int, span.split("-"))
+                positions.extend(range(first, last + 1))
+            atoms = cmd.get_model(f"chain {chain} and name CA").atom
+            if [a.resi for a in atoms] != list(map(str, positions)):
+                raise ValueError(f"Check {pdb} peptide coverage on {chain}")
+        ligand = cmd.get_model(f"chain {next(iter(modeled))} and name CA").atom
+        if pdb == "5U8Q":
+            # Operation 2 generates the other half of the biological assembly.
+            cmd.create("mate", "bound")
+            cmd.alter_state(1, "mate", "(x,y)=(-x,-y)")
         if not poses:
-            atoms = cmd.get_model(f"chain {rec} and name CA and resi {low}-{high}").atom
+            atoms = cmd.get_model(f"bound and chain {rec} and name CA and resi {low}-{high}").atom
             chains[pdb] = {a.resi: (a.resn, a.coord) for a in atoms}
             ligands[pdb] = np.array([a.coord for a in ligand])
             clouds[pdb] = cmd.get_coords("all")
+            if pdb == "5U8Q":
+                feet = "chain A and resi 800-900 and name CA"
+                landmarks["base"] = cmd.get_coords(feet).mean(0)
+                landmarks["axis"] = cmd.get_coords("mate and " + feet).mean(0) - cmd.get_coords("bound and " + feet).mean(0)
+            if pdb == "7W0N":
+                landmarks["axis"] = cmd.get_coords("chain Q and name CA").mean(0) - cmd.get_coords("chain R and name CA").mean(0)
             return
         cmd.show("cartoon", f"not {peptide}")
         cmd.color("teal_ink", "all")
         cmd.color("amber_ink", peptide)
-        if pdb == "9BP3":
+        if pdb in ("9BP3", "7TYH", "9BQ3"):
             cmd.color("plum_ink", "chain E")
-        cmd.show("sticks" if length < 20 else "cartoon", peptide)
+        cmd.show("sticks" if len(ligand) < 20 else "cartoon", peptide)
         cmd.set("stick_radius", .43)
         rotation, offset = poses[pdb]
         for name, axes, center, distance in views:
@@ -110,6 +140,11 @@ def project(group, temp):
     front = np.cross(right, up)
     az = np.radians({"amy1": 105, "sstr2": 60, "oxtr": 50}.get(group, -60))
     x = right * np.cos(az) + front * np.sin(az)
+    if "base" in landmarks:
+        up = unit(ligand.mean(0) - landmarks["base"])
+    if "axis" in landmarks:
+        axis = landmarks["axis"]
+        x = unit(axis - up * np.dot(axis, up))
     z = np.cross(x, up)
     views = []
     for name, horizontal, tilt in [("complex", x, 12), ("side", z, 12), ("pocket", x, 74)]:
@@ -122,6 +157,11 @@ def project(group, temp):
         if name == "pocket":
             center = ligand[:10].mean(axis=0)
             distance = 124
+            if group == "aplnr":
+                center = ligand[-8:].mean(0)
+            if group == "igf1r":
+                center = ligand.mean(0)
+                distance = 158
         views.append((name, basis, center, distance))
     for pdb in ids:
         render("atlas", draw, temp, records[pdb])
@@ -129,4 +169,4 @@ def project(group, temp):
 
 with TemporaryDirectory() as directory:
     for name in sys.argv[2:] or groups:
-        project(name, Path(directory))
+        project("amy1" if name == "calcr" else name, Path(directory))

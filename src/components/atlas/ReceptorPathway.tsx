@@ -1,3 +1,4 @@
+import { analogGroups } from "../figure/AnalogPathways";
 import { Fragment } from "react";
 import { type AtlasEntry, type AtlasId } from "@/lib/atlas";
 import { inkPairForFamily } from "@/lib/figure-palette";
@@ -6,7 +7,7 @@ import { FigurePlate } from "../figure/FigurePlate";
 import { PathwayExplorer, type Route } from "../figure/PathwayExplorer";
 import styles from "./atlas.module.css";
 
-const routes: Record<AtlasId, { title: string; caption: string; sources: [string, string][]; views: Route[] }> = {
+const routes: Record<AtlasId, { title: string; caption: string; sources: string[][]; views: Route[] }> = {
   GLP1R: {
     title: "Glucose sets the context", caption: "The beta cell amplifies a meal signal.",
     sources: [["P43220", "GLP-1R"], ["30473097", "Dual agonism"], ["35985340", "Triple agonism"]],
@@ -77,6 +78,68 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: [string
         verbs: ["activates", "increases"], text: "Vasopressin differs from oxytocin at positions 3 and 8. Its V2 receptor signals through cyclic AMP to increase water reabsorption in the kidney." },
     ],
   },
+  GHRHR: {
+    title: "How a pulse reaches the pituitary", caption: "GHRH and three changes to its sequence.",
+    sources: [["Q02643", "GHRHR"], ["25905284", "Growth hormone physiology"], ["18031173", "Sermorelin"], ["18057338", "Tesamorelin"], ["15817669", "Albumin binding"], ["16352683", "CJC-1295"]],
+    views: [
+      { label: "Signal", steps: [["GHRH", "Hypothalamus", "ghrh"], ["GHRHR", "Pituitary"], ["GH release", "Via cAMP", "growth-hormone"]],
+        verbs: ["activates", "promotes"], text: "GHRH reaches pituitary cells through the portal circulation. The receptor activates Gs and raises cyclic AMP. This helps the cells release growth hormone." },
+      ...analogGroups.growthAnalogs.routes.slice(0, 2),
+    ],
+  },
+  IGF1R: {
+    title: "From the receptor head to the cell", caption: "Two growth factors share a receptor.",
+    sources: [["P08069", "IGF1R"], ["21524684", "IGF-2 signaling"], ["19633297", "LR3 cell study"], ["26991004", "MGF assay"]],
+    views: [
+      { label: "Binding", steps: [["IGF-1", "Growth factor", "igf-1"], ["IGF1R", "Cell surface"], ["IGF-2", "Growth factor", "igf-2"]],
+        verbs: ["activates", "activates"], inward: true, text: "Both growth factors can activate IGF1R. The two binding sites visible in the IGF-1 crystal belong to one assembly. Other experiments can capture different numbers of bound molecules." },
+      { label: "Kinase", steps: [["IGF1R", "Active kinase"], ["IRS proteins", "Adaptors"], ["PI3K", "Lipid kinase"]],
+        verbs: ["modifies", "recruit"], text: "The receptor adds phosphate groups to tyrosines on its intracellular chains and on substrates such as IRS proteins. These proteins recruit PI3K, one route to growth and survival signals." },
+      { label: "Cell assays", steps: [["LR3-IGF-1", "Analog", "igf-1-lr3"], ["IGF1R", "Receptor"], ["MGF fragment", "No activation", "mgf"]],
+        verbs: ["activates", "tested at"], inward: true, text: "LR3-IGF-1 stimulated receptor phosphorylation in cultured cells. In a separate assay, the isolated MGF E-peptide showed no activation. That result applies to the fragment alone." },
+    ],
+  },
+  CALCR: {
+    title: "How a partner changes the receptor", caption: "The same receptor chain forms three amylin receptors.",
+    sources: [["P30988", "Calcitonin receptor"], ["10519914", "Calcitonin physiology"], ["10.1126/science.abm9609", "Receptor complexes"], ["40204768", "Cagrilintide"]],
+    views: [
+      { label: "Bone", steps: [["Calcitonin", "Thyroid C cells", "calcitonin"], ["CTR", "Osteoclast"], ["Resorption", "Bone"]],
+        verbs: ["activates", "inhibits"], text: "Calcitonin binds CTR on osteoclasts and slows the breakdown of bone. The gene that encodes CTR is called CALCR." },
+      { label: "RAMPs", steps: [["RAMP1", "Partner"], ["CTR", "Shared chain"], ["RAMP2", "Partner"]],
+        verbs: ["joins", "joins"], inward: true, text: "RAMP1 pairs with CTR to form the AMY1 receptor. RAMP2 gives AMY2 and RAMP3 gives AMY3. The partner can alter how a receptor responds to a peptide." },
+      { label: "Cagrilintide", steps: [["CTR", "Alone"], ["Cagrilintide", "Analog", "cagrilintide"], ["AMY2", "CTR + RAMP2"]],
+        verbs: ["binds", "binds"], outward: true, text: "The structures show the same 37-residue peptide in two assemblies. A separate assay is needed to compare the concentrations that activate them." },
+    ],
+  },
+  GNRHR: {
+    title: "Why timing matters", caption: "Pulses, sustained stimulation and blockade at GnRHR.",
+    sources: analogGroups.gnrhDrugs.sources,
+    views: analogGroups.gnrhDrugs.routes,
+  },
+  SSTR5: {
+    title: "How SSTR5 limits secretion", caption: "SSTR5 and SSTR2 share several ligands.",
+    sources: [["P35346", "SSTR5"], ["P30874", "SSTR2"], ["38885377", "Octreotide"], ["10.1038/s41401-024-01314-8", "Pasireotide"]],
+    views: [
+      { label: "Somatostatin", steps: [["SST-14", "Somatostatin", "somatostatin"], ["SSTR5", "Pituitary cell"], ["GH release", "Growth hormone", "growth-hormone"]],
+        verbs: ["activates", "inhibits"], text: "SSTR5 couples to inhibitory G proteins. In the pituitary, signaling through somatostatin receptors helps limit growth hormone secretion." },
+      { label: "Octreotide", steps: [["SSTR2", "Subtype 2"], ["Octreotide", "Eight residues", "octreotide"], ["SSTR5", "Subtype 5"]],
+        verbs: ["activates", "activates"], outward: true, text: "Octreotide activates both receptors. The SSTR2 structure includes the terminal threoninol. The SSTR5 model substitutes threonine at the same position." },
+      { label: "Pasireotide", steps: [["SSTR2", "Subtype 2"], ["Pasireotide", "Six residues", "pasireotide"], ["SSTR5", "Subtype 5"]],
+        verbs: ["binds", "binds"], outward: true, text: "Pasireotide displaced half the tracer at a lower concentration at SSTR5 than at SSTR2 in the same assay. The values below describe binding. They cannot predict a clinical response." },
+    ],
+  },
+  APLNR: {
+    title: "Two signals in the circulation", caption: "Apelin and Elabela share APJ.",
+    sources: [["P35414", "APJ"], ["28137936", "Elabela"], ["10.1016/j.cell.2024.02.004", "Apelin binding"], ["10.1038/s41594-022-00797-5", "Receptor assemblies"]],
+    views: [
+      { label: "Ligands", steps: [["Apelin", "APLN gene", "apelin"], ["APJ", "APLNR gene"], ["Elabela", "APELA gene", "elabela"]],
+        verbs: ["activates", "activates"], inward: true, text: "Two different genes encode the precursors of apelin and Elabela. The structures show the ends of the peptides entering a shared pocket." },
+      { label: "Gi signal", steps: [["Apelin", "Ligand", "apelin"], ["APJ", "Gi coupling"], ["Cyclase", "Adenylyl cyclase"]],
+        verbs: ["activates", "inhibits"], text: "APJ can signal through Gi to inhibit adenylyl cyclase, lowering cyclic AMP. The pathway a cell uses depends in part on which signaling proteins it expresses." },
+      { label: "Receptor pair", steps: [["ELA-32", "Peptide D", "elabela"], ["APJ pair", "Two receptors"], ["ELA-32 copy", "Peptide E"]],
+        verbs: ["binds", "binds"], inward: true, text: "In the dimer structure, each receptor binds a separate Elabela molecule. The reconstruction alone cannot tell us how often these pairs form in a blood vessel." },
+    ],
+  },
 };
 
 export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) {
@@ -87,22 +150,22 @@ export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) 
       caption={caption} pair={inkPairForFamily(entry.family)}
       textVersion={<ol>{views.map(v => <li key={v.label}><strong>{v.label}. </strong>{v.text}</li>)}</ol>}
       credit={sources.map(([id, label], i) => <Fragment key={id}>{i > 0 && " · "}
-        <a href={id.startsWith("10.") ? `https://doi.org/${id}` : id.startsWith("P")
+        <a href={id.startsWith("https://") ? id : id.startsWith("10.") ? `https://doi.org/${id}` : /^[PQ]/.test(id)
           ? `https://www.uniprot.org/uniprotkb/${id}/entry#function` : `https://pubmed.ncbi.nlm.nih.gov/${id}/`}>{label}</a>
       </Fragment>)}>
       <PathwayExplorer routes={views} initial={0} slug={entry.id} />
     </FigurePlate>
-    {entry.id === "SSTR2" && <SubtypeBinding />}
+    {(entry.id === "SSTR2" || entry.id === "SSTR5") && <SubtypeBinding current={entry.id} />}
   </section>;
 }
 
-function SubtypeBinding() {
+function SubtypeBinding({ current }: { current: "SSTR2" | "SSTR5" }) {
   const data = RECEPTOR_AFFINITIES.pasireotide!;
   return <section className={styles.subtypes}>
     <h3>Pasireotide across five subtypes</h3>
     <p>In one human receptor binding assay, a lower IC50 means less peptide displaced half the tracer. SSTR5 had the lowest value. These concentrations describe binding in that assay.</p>
     <dl>{(["SSTR1", "SSTR2", "SSTR3", "SSTR4", "SSTR5"] as const).map(id =>
-      <div key={id}><dt>{id}</dt><dd>{data[id]!.value.replace("IC50 ", "")}</dd></div>)}</dl>
+      <div key={id} data-current={id === current}><dt>{id}</dt><dd>{data[id]!.value.replace("IC50 ", "")}</dd></div>)}</dl>
     <a href={data.SSTR2!.url}>Signifor prescribing information, Table 2</a>
   </section>;
 }

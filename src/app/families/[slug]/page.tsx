@@ -67,9 +67,7 @@ export default async function FamilyHub({
 }) {
   const { slug } = await params;
   const family = getFamily(slug);
-  if (!family) notFound();
-
-  const illustrated = hasFamilyMap(slug);
+  if (!family || !hasFamilyMap(slug)) notFound();
   const others = FAMILIES.filter((f) => f.slug !== family.slug);
   const nextFigure = figureRegistry();
   const famHormones = hormonesByFamily(family.slug);
@@ -105,11 +103,12 @@ export default async function FamilyHub({
       </details>
     </div>
   );
-  const hero = illustrated && <FamilyHero slug={slug} n={nextFigure()} count={famHormones.length} />;
-  const structures = illustrated && (
+  const hero = <FamilyHero slug={slug} n={nextFigure()} count={famHormones.length} />;
+  const structures = (
     <section id="family-structures" className={styles.structures}>
       <Kicker>Structural views</Kicker>
-      <h2>Receptor structures</h2>
+      <h2>{slug === "repair" ? "Glutathione reductase" : slug === "mitochondrial" ? "Humanin structures"
+        : slug === "muscle-tgfb" ? "Binding partners" : slug === "adipokines" ? "Adipokine structures" : "Receptor structures"}</h2>
       <FamilyStructures slug={slug} n={nextFigure()} />
     </section>
   );
@@ -173,42 +172,17 @@ export default async function FamilyHub({
       <JsonLd data={familyLd(family, famHormones)} />
       <SiteHeader />
 
-      <main id="main" tabIndex={-1} className={illustrated ? styles.family : "flex-1 outline-none"}>
-        {illustrated ? (
-          <>
-            {hero}
-            <Container className={styles.orientation}>
-              {overview}
-              {structures}
-              {glance}
-            </Container>
-          </>
-        ) : (
-          <section className="relative overflow-hidden border-b border-ink/[0.06]">
-            <Container className="relative py-16 md:py-20">
-              <nav aria-label="Breadcrumb" className="crumbs flex items-center gap-2 text-sm text-ink/45">
-                <Link href="/families" className="hover:text-ink">Families</Link>
-                <span aria-hidden>/</span>
-                <span className={family.accent}>{family.name}</span>
-              </nav>
-              {emblem}
-              <h1 className={`mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl ${family.accent}`}>
-                {family.name}
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
-                {family.tagline}
-              </p>
-              <p className="mt-5 font-mono text-xs uppercase tracking-wide text-ink/40">
-                {family.examples}
-              </p>
-            </Container>
-          </section>
-        )}
+      <main id="main" tabIndex={-1} className={styles.family}>
+        {hero}
+        <Container className={styles.orientation}>
+          {overview}
+          {structures}
+          {glance}
+        </Container>
 
         <Container className="grid gap-16 py-16 md:grid-cols-[1.6fr_1fr] md:py-20">
           {/* ── Main column ── */}
           <div className="min-w-0">
-            {!illustrated && <>{overview}{glance}</>}
             <section id="signals" className="mt-12">
               <h2 className="font-display text-2xl font-semibold">Key signals</h2>
               <div className="mt-5 overflow-hidden reference-card">
@@ -377,7 +351,7 @@ export default async function FamilyHub({
               </ul>
             </div>
 
-            {illustrated && emblem}
+            {emblem}
           </aside>
         </Container>
         <Container className="border-t border-ink/10 pb-8">

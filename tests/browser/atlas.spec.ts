@@ -17,6 +17,9 @@ for (const { id, family } of ATLAS) {
     await page.goto(atlasPath(id));
     await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02"]);
     await expect(page.locator('nav[aria-label="Breadcrumb"] a').last()).toHaveAttribute("href", "/families/" + family);
+    const nav = page.getByRole("navigation", { name: "Receptor atlas" });
+    await expect(nav.getByRole("link")).toHaveCount(ATLAS.length);
+    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", atlasPath(id));
     const plate = page.locator("#receptor-structures");
     const models = MODELS[id];
     const options = plate.locator("[data-figure-switcher] button");
@@ -25,7 +28,9 @@ for (const { id, family } of ATLAS) {
       if (models.length > 1) await options.nth(i).press("Enter");
       await expect(plate.locator("[aria-live]").first()).toContainText(m.span);
       await expect(plate.locator("[aria-live] a").first()).toHaveAttribute("href", "https://www.rcsb.org/structure/" + m.id);
-      const trigger = plate.getByRole("link", { name: /^Enlarge pocket/ });
+      if (m.ramp) await expect(plate.locator("[aria-live]").first()).toContainText(m.ramp);
+      if (id === "IGF1R") await expect(plate.locator("[aria-live]").first()).toContainText(m.method);
+      const trigger = plate.getByRole("link", { name: id === "IGF1R" ? /^Enlarge binding site/ : /^Enlarge pocket/ });
       await trigger.press("Enter");
       const dialog = page.getByRole("dialog", { name: new RegExp(m.id) });
       await expect(dialog.getByRole("img")).toHaveAttribute("src", new RegExp(m.id.toLowerCase() + "-pocket"));
@@ -70,6 +75,13 @@ for (const [slug, map] of Object.entries(FAMILY_MAPS)) {
       await button.press("Enter");
       await expect(button).toHaveAttribute("aria-pressed", "true");
       await expect(plate.locator("[aria-live]")).toContainText(text);
+      const diagram = plate.locator('svg[viewBox="0 0 360 218"]');
+      await expect(diagram).toBeVisible();
+      const clipped = await diagram.evaluate(el => Array.from(el.querySelectorAll("text")).filter(t => {
+        const r = t.getBoundingClientRect(), b = el.getBoundingClientRect();
+        return r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1;
+      }).map(t => t.textContent));
+      expect(clipped, label).toEqual([]);
       await expect(plate.locator("[aria-live] a")).toHaveAttribute("href", "/hormones/" + target);
       await fits(page);
     }
