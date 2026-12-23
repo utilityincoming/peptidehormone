@@ -61,9 +61,12 @@ function update(values: Record<string, string>) {
   window.dispatchEvent(new Event(changed));
 }
 
-// Native focus scrolling treats the area under the pinned name as visible.
+// The page scrolls smoothly, and each new focus cancels the scroll before it.
+// Quick tabbing could stop the page short of the focused control, so jump.
+// Native focus scrolling also treats the area under the pinned name as visible.
 function revealFocus({ currentTarget: frame, target }: FocusEvent<HTMLDivElement>) {
   if (!target.matches(":focus-visible")) return;
+  target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
   const pinned = frame.querySelector("thead th:first-child");
   if (!pinned || target.closest("td:first-child, th:first-child")) return;
   const left = pinned.getBoundingClientRect().right + 6;
@@ -232,10 +235,8 @@ export default function CatalogBrowser() {
                         <details className="receptor-more">
                           <summary onFocus={event => {
                             const details = event.currentTarget.closest("details");
-                            if (!details || details.open || !event.currentTarget.matches(":focus-visible")) return;
-                            details.open = true;
-                            // Opening moves the summary to its own line, which can leave it below the fold.
-                            event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+                            // Opening moves the summary to its own line. revealFocus runs next and keeps it in view.
+                            if (details && event.currentTarget.matches(":focus-visible")) details.open = true;
                           }}>+{extra} more</summary>
                           <ul>
                             {targets.slice(2).map((id) => (
