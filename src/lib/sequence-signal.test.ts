@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import gip from "./structures/gip-receptors.json";
+import glucagon from "./structures/glucagon-receptors.json";
 import glp1 from "./structures/glp-1-receptors.json";
 import semaglutide from "./structures/semaglutide-receptors.json";
 import tirzepatide from "./structures/tirzepatide-receptors.json";
@@ -49,7 +51,7 @@ test("the opening complex matches the oxytocin story and retains both coordinate
 
 function oneLetterSequence(sequence: string[]) {
   const codes: Record<string, string> = {
-    HIS: "H", ARG: "R", TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
+    MET: "M", ASN: "N", HIS: "H", ARG: "R", TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
     ILE: "I", LEU: "L", LYS: "K", ALA: "A", GLN: "Q", VAL: "V", TRP: "W", PRO: "P",
   };
   return sequence.map(code => codes[code]).join("");
@@ -86,4 +88,16 @@ test("6X18 covers the native GLP-1(7–36) amide sequence", () => {
   assert.deepEqual([entry.short, entry.id, entry.resolution], ["GLP-1R", "6X18", 2.1]);
   assert.deepEqual([entry.peptideStart, entry.peptideResiduesModelled], [7, 30]);
   assert.equal(glp1.peptideSequence[1], "ALA");
+});
+
+test("GIP and glucagon match the catalog and the observed chain boundaries", () => {
+  for (const [slug, plate, id, chain, length] of [
+    ["gip", gip, "7DTY", "P", 30],
+    ["glucagon", glucagon, "6LMK", "E", 29],
+  ] as const) {
+    const [entry] = plate.structures;
+    assert.equal(oneLetterSequence(plate.peptideSequence), sequenceFor(slug)?.residues);
+    assert.deepEqual([entry.id, entry.peptideChain, entry.peptideStart, entry.peptideResiduesModelled],
+      [id, chain, 1, length]);
+  }
 });

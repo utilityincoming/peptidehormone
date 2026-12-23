@@ -4,7 +4,7 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
-import { Glp1Structure } from "@/components/figure/Glp1Structure";
+import { SingleReceptorStructure } from "@/components/figure/SingleReceptorStructure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
 import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
 import styles from "@/components/monograph.module.css";
@@ -74,6 +74,7 @@ export async function generateMetadata({
 }
 
 const illustratedSynopses = new Map([
+  ["gip", "An intestinal hormone that helps pancreatic beta cells release insulin as blood glucose rises."],
   ["semaglutide", "A long-acting peptide that activates the GLP‑1 receptor."],
   ["tirzepatide", "A single peptide that activates both the GLP‑1 and GIP receptors."],
   ["retatrutide", "An investigational peptide that activates the GLP‑1, GIP and glucagon receptors."],
@@ -94,7 +95,7 @@ export default async function HormonePage({
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
   const comparison = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
-  const single = h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
+  const single = h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
   const illustrated = h.slug === "oxytocin" || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
@@ -166,7 +167,7 @@ export default async function HormonePage({
                 <p className={styles.synopsis}>{synopsis}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
-              {single && <Glp1Structure slug={single} n={nextFigure()} />}
+              {single && <SingleReceptorStructure slug={single} n={nextFigure()} />}
               {comparison && <IncretinStructure slug={comparison} n={nextFigure()} />}
               <div className={styles.context}>
                 <EvidenceSummary hormone={h} />

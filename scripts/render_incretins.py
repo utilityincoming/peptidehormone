@@ -27,7 +27,7 @@ def verify_metadata(record, cif, *, citation_loop=False):
     else:
         fields["_citation.pdbx_database_id_DOI"] = record["doi"]
     for tag, expected in fields.items():
-        field = re.search(rf"^{re.escape(tag)}[ \t]+(.+)$", cif, re.MULTILINE)
+        field = re.search(rf"^{re.escape(tag)}[ \t]+(?:\r?\n)?(.+)$", cif, re.MULTILINE)
         if not field or field.group(1).strip().strip("'") != expected:
             raise ValueError(f"{record['id']} mismatched {tag}")
 

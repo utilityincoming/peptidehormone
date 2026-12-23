@@ -19,7 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {(h.slug === "glp-1" || h.slug === "semaglutide" || h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
+          {["glp-1", "gip", "glucagon", "semaglutide", "retatrutide", "tirzepatide"].includes(h.slug) && seq?.residues && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && (h.slug === "oxytocin" || h.slug === "semaglutide" || h.slug === "tirzepatide");
+  const indication = regulatory?.status === "approved" && ["oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,8 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {h.slug === "gip" && <> {h.lead}</>}
+          {indication && h.slug === "glucagon" && <> Glucagon products such as Baqsimi and Gvoke treat severe hypoglycemia.</>}
           {h.slug === "glp-1" && <> FDA approvals apply to medicines such as semaglutide that activate the GLP-1 receptor.</>}
           {indication && h.slug === "oxytocin" && <> {h.availability}</>}
           {indication && h.slug === "semaglutide" && (
@@ -62,6 +64,17 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "gip" && <>
+        <p><a href="#evidence" className={styles.investigation}>Incretin effect</a>{" "}
+          In six volunteers, oral glucose triggered more insulin release than an infusion at matched blood glucose levels. The study could not isolate GIP’s contribution.</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          Native GIP circulates with a half-life of about 5–7 minutes.</p>
+      </>}
+      {h.slug === "glucagon" && <>
+        <p><a href="#evidence" className={styles.investigation}>Liver response</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          The circulating hormone has a half-life of about 3–6 minutes.</p>
+      </>}
       {h.slug === "glp-1" && <>
         <p><a href="#evidence" className={styles.investigation}>Insulin secretion</a>{" "}{h.lead}</p>
         <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
@@ -85,6 +98,8 @@ const claimHeadings = new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],
   ])],
+  ["gip", new Map([["3522621", "Human study · oral and intravenous glucose"]])],
+  ["glucagon", new Map([["12626323", "Hepatic glucose production · review"]])],
   ["glp-1", new Map([["17928588", "DPP-4 cleavage · physiology review"]])],
   ["semaglutide", new Map([
     ["33567185", "STEP 1 · weight change"],
