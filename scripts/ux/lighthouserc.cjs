@@ -1,6 +1,13 @@
 // Primary landing pages and the five largest monographs in the measured transfer sample in docs/ux-audit/performance.md.
 const paths = [
   "/",
+  // Introductory guides tracked in the dedicated sitemap.
+  "/what-is-a-peptide-hormone",
+  "/glossary",
+  "/hormones/insulin",
+  "/hormones/glucagon",
+  "/hormones/glp-1",
+  "/compare/glp-1-vs-insulin",
   "/insights",
   "/pipeline",
   "/hormones/oxytocin",

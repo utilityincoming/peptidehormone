@@ -1,3 +1,4 @@
+import { primerDates } from "@/lib/primer";
 import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
@@ -6,7 +7,7 @@ import Link from "next/link";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
-import { LINK, Section, P, Em, Callout, CrossLink } from "@/components/insight";
+import { LINK, Section, P, Em, CrossLink } from "@/components/insight";
 import { JsonLd } from "@/components/JsonLd";
 import { primerLd } from "@/lib/jsonld";
 import { HORMONES } from "@/lib/hormones";
@@ -34,7 +35,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do peptide hormones differ from steroid hormones?",
-    a: "Peptide hormones are chains of amino acids and are water-soluble, so they cannot cross the cell membrane and instead bind receptors on the cell surface, triggering fast second-messenger signaling. Steroid hormones are lipid-soluble, cross the membrane, and act on receptors inside the cell to change gene transcription — a slower, longer-lasting effect.",
+    a: "Peptide hormones usually bind receptors on the cell surface. Steroid hormones are made from cholesterol and often bind receptors inside the cell that regulate gene expression. Both groups also have effects on other time scales.",
   },
   {
     q: "What are some examples of peptide hormones?",
@@ -44,9 +45,10 @@ const FAQS: { q: string; a: string }[] = [
 
 export const metadata: Metadata = pageMetadata({
   path: "/what-is-a-peptide-hormone",
-  title: "What is a Peptide Hormone? Definition, Synthesis, Function & Examples",
+  title: "What Is a Peptide Hormone? Definition and Examples",
   // Snippet-length version of the visible lede, which stays as written.
   description: "Peptide hormones are amino-acid chains cells release to signal other cells. How they are made from preprohormones, what they do, and examples.",
+  article: true,
   image: "/what-is-a-peptide-hormone/opengraph-image",
 });
 
@@ -57,7 +59,8 @@ export default function WhatIsAPeptideHormone() {
       <JsonLd
         data={primerLd({
           path: "/what-is-a-peptide-hormone",
-          name: "What a peptide hormone is",
+          name: "What is a peptide hormone?",
+          ...primerDates,
           description: DESCRIPTION,
           topic: {
             name: "Peptide hormone",
@@ -77,9 +80,14 @@ export default function WhatIsAPeptideHormone() {
           <Container className="relative max-w-3xl py-16 md:py-20">
             <p className="font-mono text-xs uppercase tracking-wide text-accent">The primer</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              What a peptide hormone actually is
+              What is a peptide hormone?
             </h1>
             <p className="mt-5 text-lg leading-8 text-ink/70">{DESCRIPTION}</p>
+            <p className="mt-4 text-sm text-secondary">
+              By <Link className={LINK} href="/methodology">Peptide Hormone</Link> · Published{" "}
+              <time dateTime={primerDates.datePublished}>{primerDates.datePublished}</time> · Updated{" "}
+              <time dateTime={primerDates.dateModified}>{primerDates.dateModified}</time>
+            </p>
           </Container>
         </section>
 
@@ -125,35 +133,67 @@ export default function WhatIsAPeptideHormone() {
               <BiosynthesisFigure n={nextFigure()} />
             </Section>
 
-            <Section title="What peptide hormones do: their functions">
+            <div id="signaling" className="scroll-mt-24">
+              <Section title="How do peptide hormones work?">
+                <P>
+                  A peptide hormone usually binds to a receptor on the surface of a target cell.
+                  The receptor relays the signal inside. For example, GLP-1 binds to a{" "}
+                  <Link href="/glossary#gpcr" className={LINK}>G-protein-coupled receptor</Link>{" "}
+                  on pancreatic beta cells. The resulting rise in cyclic AMP helps those cells release
+                  insulin when blood glucose is elevated.
+                </P>
+                <P>
+                  Insulin binds to a different kind of receptor, a receptor tyrosine kinase.
+                  In muscle and fat cells, the signal moves glucose transporters to the cell surface
+                  and increases glucose uptake. See{" "}
+                  <Link className={LINK} href="/compare/glp-1-vs-insulin">GLP-1 vs insulin</Link>.
+                </P>
+                <P>
+                  The <a className={LINK} href="https://www.uniprot.org/uniprotkb/P43220/entry">human GLP-1 receptor</a>{" "}
+                  and <a className={LINK} href="https://www.uniprot.org/uniprotkb/P06213/entry">insulin receptor</a>{" "}
+                  records in UniProt describe each signaling pathway and link to the underlying studies.
+                </P>
+              </Section>
+            </div>
+
+            <Section title="Peptide vs steroid hormones">
               <P>
-                Water-solubility is the fork in the road. A peptide hormone cannot
-                slip through the fatty cell membrane, so it never goes inside the
-                cell. Instead it docks onto a receptor on the <Em>surface</Em> —
-                usually a <Link href="/glossary#gpcr" className={LINK}>G-protein-coupled
-                receptor</Link> — which relays the message inward through
-                second messengers like cAMP. The effect is fast, and it is meant to be
-                brief: most peptide hormones are taken apart within minutes, on purpose,
-                so the next instruction can differ from the last.
+                Peptide hormones are chains of amino acids. Steroid hormones such as cortisol
+                are derived from cholesterol. They cross the cell membrane and often bind to
+                intracellular receptors that regulate gene expression.
               </P>
               <P>
-                This is exactly where a steroid hormone diverges. Steroids are
-                lipid-soluble, so they cross the membrane, bind receptors{" "}
-                <Em>inside</Em> the cell, and change which genes are transcribed — a
-                slower, longer-lasting kind of instruction. Same word, &ldquo;hormone&rdquo;;
-                two entirely different mechanisms. That short half-life is also why the
-                native molecules make poor drugs, and why so much of the modern field
-                is engineering around it — the subject of{" "}
-                <Link href="/insights/peptide-half-life-engineering" className={LINK}>
-                  two minutes to seven days
-                </Link>.
+                The distinction matters when interpreting an experiment. A rapid response
+                alone does not identify the hormone class. Steroids also have rapid effects,
+                and peptide signals sometimes change gene expression. See the{" "}
+                <a className={LINK} href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones">OpenStax overview of hormone action</a>.
               </P>
-              <Callout label="The one-line version">
-                A peptide hormone is a water-soluble amino-acid chain that signals from
-                the cell surface, fast and briefly. A steroid is a lipid-soluble
-                molecule that signals from inside the cell, slow and long. Everything
-                else follows from that.
-              </Callout>
+              <P>
+                A separate question is how long a hormone circulates. Read how scientists
+                extended the half-life of GLP-1 analogs from{" "}
+                <Link href="/insights/peptide-half-life-engineering" className={LINK}>two minutes to seven days</Link>.
+              </P>
+            </Section>
+
+            <Section title="Peptide hormone examples and functions">
+              <table className="w-full text-left text-base leading-6">
+                <caption className="sr-only">Five peptide hormones and one function of each</caption>
+                <thead><tr><th scope="col" className="pr-4 pb-2">Hormone</th><th scope="col" className="pb-2">Function</th></tr></thead>
+                <tbody>
+                  {[
+                    ["insulin", "Insulin", "Increases glucose uptake in muscle and fat."],
+                    ["glucagon", "Glucagon", "Stimulates glucose release from the liver."],
+                    ["glp-1", "GLP-1", "Promotes insulin release when glucose rises."],
+                    ["growth-hormone", "Growth hormone", "Stimulates production of IGF-1 in the liver."],
+                    ["oxytocin", "Oxytocin", "Triggers milk ejection during breastfeeding."],
+                  ].map(([slug, name, role]) => (
+                    <tr key={slug} className="border-t border-ink/15">
+                      <th scope="row" className="py-3 pr-4 font-medium"><Link className={LINK} href={`/hormones/${slug}`}>{name}</Link></th>
+                      <td className="py-3">{role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </Section>
 
             <Section title="Examples of peptide hormones, by family">

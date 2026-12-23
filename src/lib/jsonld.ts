@@ -427,6 +427,8 @@ export function aboutPageLd(opts: {
  * guessed — a wrong sameAs is worse than none.
  */
 export function primerLd(opts: {
+  datePublished: string;
+  dateModified: string;
   path: string;
   name: string;
   description: string;
@@ -438,6 +440,8 @@ export function primerLd(opts: {
     "@type": "Article",
     "@id": `${url}#article`,
     headline: opts.name,
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
     description: opts.description,
     url,
     inLanguage: "en",

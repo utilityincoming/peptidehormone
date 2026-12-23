@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       // /search and /research/pass stay crawlable so their noindex tags are read.
       disallow: ["/api/"],
     },
-    sitemap: `${BASE}/sitemap.xml`,
+    sitemap: [`${BASE}/sitemap.xml`, `${BASE}/sitemap-guides.xml`],
     host: BASE,
   };
 }

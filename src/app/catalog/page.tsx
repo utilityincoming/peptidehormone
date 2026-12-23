@@ -11,7 +11,7 @@ import { HORMONES } from "@/lib/hormones";
 
 export const metadata: Metadata = pageMetadata({
   path: "/catalog",
-  title: "Catalog — every peptide hormone, one index",
+  title: "List of Peptide Hormones and Analogs by Function",
   description: `Browse and search the full catalog of ${referenceCounts.molecules} peptide hormones across ${referenceCounts.families} signaling families — by molecule, receptor, source, or class. Research-grade and independent.`,
 });
 

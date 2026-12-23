@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { primerDates } from "@/lib/primer";
 import { TOOLS } from "@/lib/tools";
 import { FAMILIES } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
@@ -31,7 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: Entry[] = [
     ...hubs.map((path) => ({
-      url: `${BASE}${path}`,
+      url: `${BASE}${path || "/"}`,
+      ...(path === "/what-is-a-peptide-hormone" ? { lastModified: primerDates.dateModified } : {}),
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.9,
     })),
