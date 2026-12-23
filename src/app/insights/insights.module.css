@@ -59,6 +59,11 @@
   .stats { margin-top: .75rem; column-gap: .8rem; font-size: .8125rem; }
   .plate { max-width: 34rem; }
 }
+/* The caption and its text version only just share a line on some phones, so a
+   font swap could move the page. Give each its own line at every phone width. */
+@container (max-width: 28rem) {
+  .plate :global(.figure-text) { flex-basis: 100%; }
+}
 @container (max-width: 24rem) {
   .sequence { font-size: 3.75cqw; letter-spacing: .25cqw; }
   .labels { font-size: .6875rem; }
