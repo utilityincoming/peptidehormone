@@ -8,7 +8,7 @@ import { GLOSSARY, ALL_TERMS, type GlossaryTerm } from "@/lib/glossary";
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary",
-  title: "Glossary",
+  title: "Peptide Hormone Glossary: Receptors and Signaling",
   description: "Peptide science in plain language: receptors, agonists, pharmacokinetics and molecule classes, each term defined and linked to its knowledge-graph record.",
 });
 

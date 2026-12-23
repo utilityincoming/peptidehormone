@@ -28,8 +28,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "Peptide Hormone — the peptide hormone catalog, graded by evidence",
-  description: "Explore how peptide hormones carry signals. Compare native hormones and their analogs, examine receptor structures, and read the studies behind each profile.",
+  title: "Peptide Hormones: Examples, Functions & Evidence Guide",
+  description: "Learn how peptide hormones regulate blood sugar, growth and appetite. Compare insulin, glucagon and GLP-1, and check the evidence behind each profile.",
 });
 
 const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
@@ -141,16 +141,19 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <Kicker>Independent scientific reference</Kicker>
               <h1 id="atlas-title" className={styles.title}>
-                Nine amino acids{" "}
-                <span>can make a</span>{" "}
-                <em>uterus contract.</em>
+                Peptide hormones{" "}
+                <span>and their</span>{" "}
+                <em>functions</em>
               </h1>
               <p className={styles.deck}>
-                Peptide hormones carry signals. Explore the hormones, the drugs built from them, and the evidence behind each molecule.
+                Peptide hormones are chains of amino acids that carry signals between cells.{" "}
+                <Link href="/hormones/insulin">Insulin</Link> lowers blood glucose.{" "}
+                <Link href="/hormones/glucagon">Glucagon</Link> raises it.{" "}
+                <Link href="/hormones/oxytocin">Oxytocin</Link> stimulates uterine contractions during labor.
               </p>
               <div className={styles.actions}>
-                <Link href="/hormones/oxytocin" className={styles.primary}>
-                  Explore oxytocin <span aria-hidden="true">→</span>
+                <Link href="/what-is-a-peptide-hormone" className={styles.primary}>
+                  What is a peptide hormone? <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/catalog" className={styles.secondary}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
@@ -159,6 +162,11 @@ export default function Home() {
                   Browse catalog
                 </Link>
               </div>
+              <nav className={styles.shortcuts} aria-label="Peptide hormone guides">
+                <Link href="/hormones/glp-1">GLP-1</Link>
+                <Link href="/compare/glp-1-vs-insulin">GLP-1 vs insulin</Link>
+                <Link href="/glossary">Glossary</Link>
+              </nav>
             </div>
             <OxytocinStructure n={nextFigure()} />
           </Container>
@@ -185,7 +193,7 @@ export default function Home() {
                 <Link href="/pipeline">Trial pipeline <span aria-hidden>→</span></Link>
                 <Link href="/catalog">Full catalog <span aria-hidden>→</span></Link>
                 <a href="#families">Hormone families <span aria-hidden>↓</span></a>
-                <Link href="/what-is-a-peptide-hormone">How peptide hormones work <span aria-hidden>→</span></Link>
+                <Link href="/what-is-a-peptide-hormone#signaling">How peptide hormones work <span aria-hidden>→</span></Link>
               </div>
             </div>
           </Container>

@@ -38,6 +38,16 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "the-rail-that-kept-dying",
+    published: "2026-12-23",
+    summary: "Crypto replaced a payment rail regulators kept killing. The rail scaled and the testing did not.",
+    title: "The rail that kept dying",
+    dek: "Every enforcement action moved the supply route, and the payment rail followed it. Growth hormone is the purest case, and the first to run out of routes.",
+    family: "growth-repair",
+    hormones: ["growth-hormone"],
+    readingMinutes: 11,
+  },
+  {
     slug: "bacteriostatic-water-the-water-that-came-back",
     published: "2026-12-22",
     draftTopic: "benzyl alcohol exposure in premature infants",
@@ -1096,6 +1106,7 @@ const standaloneEssays = new Set([
   "glp-1-muscle-preservation",
   "the-famine-without-the-slowdown",
   "when-the-mix-goes-solid",
+  "the-rail-that-kept-dying",
 ]);
 
 export function canonicalEssay(i: Insight) {

@@ -41,12 +41,14 @@ const profileSnippets: Partial<Record<string, { title?: string; description: str
     description: "GIP is the second incretin: K-cells release it after a meal to boost glucose-dependent insulin release. Its fat-tissue and brain actions differ from GLP-1.",
   },
   glucagon: {
+    title: "Glucagon and Insulin: How Glucagon Raises Blood Sugar",
     description: "Glucagon raises blood glucose during fasting by driving liver glycogenolysis and gluconeogenesis. It opposes insulin and also increases energy expenditure.",
   },
   amylin: {
     description: "Amylin is co-secreted with insulin. It slows gastric emptying, suppresses glucagon after meals and promotes satiety, shaping the post-meal glucose curve.",
   },
   "growth-hormone": {
+    title: "Growth Hormone (GH) and the Role of IGF-1",
     description: "Growth hormone (GH) is released from the pituitary in pulses set by GHRH and somatostatin. Much of its anabolic effect runs through liver-made IGF-1.",
   },
   "igf-1": {
@@ -91,6 +93,7 @@ const profileSnippets: Partial<Record<string, { title?: string; description: str
     description: "Brenipatide is an investigational peptide that activates GIP and GLP-1 receptors. Phase 3 trials study alcohol use disorder and major depressive disorder.",
   },
   oxytocin: {
+    title: "How Oxytocin Stimulates Contractions and Milk Release",
     description: "Oxytocin is a peptide hormone made of nine amino acids. It stimulates uterine contractions during labor and milk ejection during breastfeeding.",
   },
   calcitonin: {
@@ -114,6 +117,7 @@ const profileSnippets: Partial<Record<string, { title?: string; description: str
 export function hormoneMetaTitle(h: Hormone): string {
   const snippet = profileSnippets[h.slug];
   if (snippet?.title) return snippet.title;
+  if (h.slug === "glp-1") return "Glucagon-like peptide-1 (GLP-1) and Insulin Release";
   const aliases = aliasesFor(h.slug);
   if (aliases.length) return `${h.name} (${aliases.join(", ")})`;
   return h.abbr ? `${h.name} (${h.abbr})` : h.name;
