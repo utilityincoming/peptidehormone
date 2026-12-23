@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import exenatide from "./structures/exenatide-receptors.json";
+import insulin from "./structures/insulin.json";
+import liraglutide from "./structures/liraglutide.json";
 import gip from "./structures/gip-receptors.json";
 import glucagon from "./structures/glucagon-receptors.json";
 import glp1 from "./structures/glp-1-receptors.json";
@@ -90,8 +93,9 @@ test("6X18 covers the native GLP-1(7–36) amide sequence", () => {
   assert.equal(glp1.peptideSequence[1], "ALA");
 });
 
-test("GIP and glucagon match the catalog and the observed chain boundaries", () => {
+test("Exenatide, GIP and glucagon match the catalog and the observed chain boundaries", () => {
   for (const [slug, plate, id, chain, length] of [
+    ["exenatide", exenatide, "7LLL", "P", 28],
     ["gip", gip, "7DTY", "P", 30],
     ["glucagon", glucagon, "6LMK", "E", 29],
   ] as const) {
@@ -100,4 +104,19 @@ test("GIP and glucagon match the catalog and the observed chain boundaries", () 
     assert.deepEqual([entry.id, entry.peptideChain, entry.peptideStart, entry.peptideResiduesModelled],
       [id, chain, 1, length]);
   }
+});
+
+test("the NMR monomer and both insulin chains match the catalog", () => {
+  assert.equal(liraglutide.sequence, sequenceFor("liraglutide")?.residues);
+  assert.equal(liraglutide.sequence[26 - 7], "K");
+  assert.equal(liraglutide.models, 20);
+  assert.deepEqual(sequenceFor("insulin")?.chains?.map(chain => chain.residues), [insulin.aChain, insulin.bChain]);
+  assert.deepEqual(insulin.pairs, ["EF", "GH", "IJ", "KL"]);
+});
+
+test("the eloralintide schematic marks the correct residues", () => {
+  const residues = sequenceFor("eloralintide")!.residues!;
+  assert.equal(residues.length, 37);
+  assert.equal([2, 7, 26, 37].map(position => residues[position - 1]).join(""), "CCKY");
+  assert.deepEqual([...residues.matchAll(/X/g)].map(match => match.index + 1), [1, 11, 15, 22]);
 });

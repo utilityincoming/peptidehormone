@@ -132,7 +132,23 @@ The single-receptor plate also shows two native ligands that share targets with 
 | GIP | [7DTY](https://www.rcsb.org/structure/7DTY), 2.98 Å | 367 modeled residues of engineered human GIPR | P, 1–30 of 42 | [Zhao et al.](https://doi.org/10.7554/eLife.68719) |
 | Glucagon | [6LMK](https://www.rcsb.org/structure/6LMK), 3.70 Å | 395 modeled residues of human GCGR | E, 1–29 of 29 | [Qiao et al.](https://doi.org/10.1126/science.aaz5346) |
 
-The GIP ribbon ends at Lys30. Residues 31–42 have no modeled coordinates. The glucagon plate uses the Gs-bound complex. Both views omit the G protein and nanobody. Run `python -B scripts/render-native-hormones.py` from the repository root, optionally passing the directory containing `7DTY.cif` and `6LMK.cif`.
+The GIP ribbon ends at Lys30. Residues 31–42 have no modeled coordinates. The glucagon plate uses the Gs-bound complex. Both views omit the G protein and nanobody. Run `python -B scripts/render-native-hormones.py` from the repository root, optionally passing the directory containing `7DTY.cif`, `6LMK.cif` and `7LLL.cif`.
+
+## Eloralintide and AMY1
+
+[7TYF](https://www.rcsb.org/structure/7TYF) shows human AMY1 with rat amylin. The [study](https://doi.org/10.1126/science.abm9609) used cryo-EM at 2.20 Å. The receptor plate keeps the calcitonin receptor (R, 367 modeled protein Cα atoms) and RAMP1 (E, 112) in the deposited conformation. It excludes rat amylin (P), signaling proteins and lipids. The third view isolates RAMP1. Counting protein Cα atoms excludes the nine palmitate atoms named CA on chain R.
+
+A search by eloralintide, LY3841136, LY-3841136 and peptide sequence found no matching deposited eloralintide complex. Keep the receptor-only caption and the distinction in the transcript. The [sequence map](../../src/components/figure/EloralintideMap.tsx) reads the USAN-based catalog sequence and labels. Its rows represent sequence order, with no inferred binding pose. See [PubChem CID 175663130](https://pubchem.ncbi.nlm.nih.gov/compound/175663130).
+
+## Other metabolic structures
+
+| Monograph | Entry | Scope |
+| --- | --- | --- |
+| Exenatide | [7LLL](https://www.rcsb.org/structure/7LLL) · cryo-EM, 3.70 Å | Human GLP-1R (R) with exendin-4 (P). Only His1 through Asn28 of the 39 residues have coordinates. |
+| Liraglutide | [9YT1](https://www.rcsb.org/structure/9YT1) · solution NMR | Monomer in buffer. Model 1 shows the C16 group and γ-glutamate linker on chain A residue 20 (GLP-1 Lys26). The ensemble overlays all 20 backbones after fitting the Cα positions to model 1. |
+| Insulin | [6SOF](https://www.rcsb.org/structure/6SOF) · cryo-EM, 4.30 Å | Saturated human receptor ectodomain (A/B and C/D). All four insulin pairs (E/F, G/H, I/J, K/L) have the catalog A and B sequences. The chains view isolates E/F. |
+
+Use the native hormone renderer above for exendin-4. Run `python -B scripts/render-metabolic.py` for 7TYF, 9YT1 and 6SOF. Pass a directory containing the uppercase mmCIF files to render offline, optionally followed by one slug. The renderer checks the source digests against the [structure records](../../src/lib/structures), verifies modeled protein counts for the receptor plates and checks both lipid linkages in 9YT1. The pages ship responsive WebP previews and load the selected full-size view on demand.
 
 ## Extension order
 

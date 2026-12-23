@@ -4,6 +4,8 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
+import { EloralintideMap } from "@/components/figure/EloralintideMap";
+import { MetabolicStructure } from "@/components/figure/MetabolicStructure";
 import { SingleReceptorStructure } from "@/components/figure/SingleReceptorStructure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
 import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
@@ -74,6 +76,7 @@ export async function generateMetadata({
 }
 
 const illustratedSynopses = new Map([
+  ["liraglutide", "A GLP‑1 receptor agonist with a C16 fatty acid attached at Lys26."],
   ["gip", "An intestinal hormone that helps pancreatic beta cells release insulin as blood glucose rises."],
   ["semaglutide", "A long-acting peptide that activates the GLP‑1 receptor."],
   ["tirzepatide", "A single peptide that activates both the GLP‑1 and GIP receptors."],
@@ -95,8 +98,9 @@ export default async function HormonePage({
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
   const comparison = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
-  const single = h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
-  const illustrated = h.slug === "oxytocin" || single !== null || comparison !== null;
+  const metabolic = h.slug === "eloralintide" || h.slug === "insulin" || h.slug === "liraglutide" ? h.slug : null;
+  const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
+  const illustrated = h.slug === "oxytocin" || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -167,11 +171,12 @@ export default async function HormonePage({
                 <p className={styles.synopsis}>{synopsis}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
+              {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
               {single && <SingleReceptorStructure slug={single} n={nextFigure()} />}
               {comparison && <IncretinStructure slug={comparison} n={nextFigure()} />}
               <div className={styles.context}>
                 <EvidenceSummary hormone={h} />
-                {h.slug !== "tirzepatide" && h.slug !== "semaglutide" && aliasesFor(h.slug).length > 0 && (
+                {!["tirzepatide", "semaglutide", "exenatide", "liraglutide"].includes(h.slug) && aliasesFor(h.slug).length > 0 && (
                   <p className="mt-3 text-sm text-secondary">
                     {h.slug === "retatrutide"
                       ? <>“{aliasesFor(h.slug).join(", ")}” is an unofficial nickname.</>
@@ -244,6 +249,7 @@ export default async function HormonePage({
             <ProfileReceptorActions hormone={h} />
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
+              {h.slug === "eloralintide" && <EloralintideMap n={nextFigure()} />}
               <SignalPlate hormone={h} n={nextFigure()} />
               {h.slug === "oxytocin" && (
                 <div className="mt-8">

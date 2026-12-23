@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import retatrutide from "../../src/lib/structures/retatrutide-receptors.json";
+import exenatide from "../../src/lib/structures/exenatide-receptors.json";
 import gip from "../../src/lib/structures/gip-receptors.json";
 import glucagon from "../../src/lib/structures/glucagon-receptors.json";
 import glp1 from "../../src/lib/structures/glp-1-receptors.json";
@@ -7,6 +8,7 @@ import semaglutide from "../../src/lib/structures/semaglutide-receptors.json";
 import tirzepatide from "../../src/lib/structures/tirzepatide-receptors.json";
 
 for (const { name, structures, fullWidth, doi, length } of [
+  { name: "Exenatide", structures: exenatide.structures, fullWidth: 960, doi: "10.1038/s41467-021-27760-0", length: 39 },
   { name: "GIP", structures: gip.structures, fullWidth: 960, doi: "10.7554/eLife.68719", length: 42 },
   { name: "Glucagon", structures: glucagon.structures, fullWidth: 960, doi: "10.1126/science.aaz5346", length: 29 },
   { name: "GLP-1", length: 30, structures: glp1.structures, fullWidth: 960, doi: "10.1016/j.molcel.2020.09.020" },
@@ -69,6 +71,11 @@ for (const { name, structures, fullWidth, doi, length } of [
         await expect(plate).toContainText("Cryo-EM · 2.10 Å");
         await expect(transcript).toContainText("all 30 residues of GLP-1(7–36) amide, from His7 to Arg36");
         await expect(transcript).not.toContainText("Lys26");
+      } else if (slug === "exenatide") {
+        await expect(plate).toContainText("3.70 Å");
+        await expect(transcript).toContainText("synthetic exendin-4");
+        await expect(transcript).toContainText("His1 to Asn28");
+        await expect(transcript).toContainText("unresolved C-terminal residues 29–39");
       } else if (slug === "gip") {
         await expect(plate).toContainText("2.98 Å");
         await expect(transcript).toContainText("residues 1–30");

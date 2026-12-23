@@ -1,4 +1,5 @@
 import Image from "next/image";
+import exenatide from "@/lib/structures/exenatide-receptors.json";
 import gip from "@/lib/structures/gip-receptors.json";
 import glucagon from "@/lib/structures/glucagon-receptors.json";
 import nativePlate from "@/lib/structures/glp-1-receptors.json";
@@ -17,6 +18,11 @@ const plates = {
     plate: semaglutide, name: "Semaglutide", ligand: "semaglutide", author: "Zhang",
     terms: ["Lys26", "Gly37"],
     peptide: "The branch at Lys26 is part of the linker. The C18 fatty diacid and the final amino acid, Gly37, are absent from the model.",
+  },
+  exenatide: {
+    plate: exenatide, name: "Exenatide", ligand: "exendin-4", author: "Deganutti",
+    terms: ["His1", "Asn28"],
+    peptide: "The structure follows exendin-4 from His1 to Asn28. The final 11 residues are unresolved.",
   },
   gip: {
     plate: gip, name: "GIP", ligand: "GIP", author: "Zhao",
@@ -55,6 +61,8 @@ export function SingleReceptorStructure({ n, slug }: { n: string; slug: keyof ty
           <p>Chain {entry.peptideChain} contains all {count} residues of GLP-1(7–36) amide, from His7 to Arg36.
             The numbers refer to positions in GLP-1. The experiment used a synthetic peptide with the native sequence.</p>
         )}
+        {slug === "exenatide" && <p>Exenatide is synthetic exendin-4 and has 39 residues. Chain {entry.peptideChain} covers residues {range},
+          from His1 to Asn28. The model omits the unresolved C-terminal residues 29–39.</p>}
         {slug === "gip" && <p>GIP has 42 residues. Chain {entry.peptideChain} covers residues {range}, from Tyr1 to Lys30.
           The model omits the unresolved C-terminal segment (31–42). The experiment used an engineered human receptor.</p>}
         {slug === "glucagon" && <p>Chain {entry.peptideChain} contains all 29 residues of glucagon, from His1 to Thr29.
@@ -65,7 +73,7 @@ export function SingleReceptorStructure({ n, slug }: { n: string; slug: keyof ty
       </>}
     >
       <div className={styles.annotated}>
-        <StructureViewer title={`${name} and ${short} · ${id}`} label={`Enlarge ${short} ${ligand} complex`} views={[
+        <StructureViewer title={`${name} and ${short} · ${id}`} label={`Enlarge ${short} ${name.toLowerCase()} complex`} views={[
           { label: "Complex", image: `${path}-complex-960.webp`, alt,
             description: `The N-terminus of ${ligand} enters the receptor core. The model covers residues ${range}${numbering}.` },
           { label: "Pocket", image: `${path}-pocket-1200.webp`, alt: `${name} in the ${short} binding pocket, seen from above.`,

@@ -19,7 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {["glp-1", "gip", "glucagon", "semaglutide", "retatrutide", "tirzepatide"].includes(h.slug) && seq?.residues && <a href="#mechanism">View sequence</a>}
+          {["eloralintide", "insulin", "exenatide", "liraglutide", "glp-1", "gip", "glucagon", "semaglutide", "retatrutide", "tirzepatide"].includes(h.slug) && !!count && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -61,9 +61,31 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             <> Mounjaro treats type 2 diabetes. Zepbound is approved for chronic weight management in eligible patients
               and for moderate to severe obstructive sleep apnea in adults with obesity.</>
           )}
-          {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
+          {indication && h.slug === "insulin" && <> Recombinant human insulin treats diabetes.</>}
+          {indication && h.slug === "exenatide" && <> The FDA approved Byetta and Bydureon for type 2 diabetes. The manufacturer discontinued Byetta in the US.</>}
+          {indication && h.slug === "liraglutide" && <> Victoza treats type 2 diabetes. Saxenda is approved for chronic weight management in eligible patients.</>}
+          {(h.slug === "eloralintide" || h.slug === "retatrutide") && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "eloralintide" && <>
+        <p><a href="#evidence" className={styles.investigation}>Eloralintide alone</a>{" "}
+          In a 48-week phase 2 trial of 263 adults without type 2 diabetes, the efficacy analysis estimated
+          mean weight loss of about 20% with 9 mg and 0.4% with placebo.</p>
+        <p><a href="#evidence" className={styles.investigation}>With tirzepatide</a>{" "}
+          Lilly reported results from a separate trial in adults with obesity and type 2 diabetes.</p>
+      </>}
+      {h.slug === "liraglutide" && <p><a href="#evidence" className={styles.investigation}>Cardiovascular outcomes</a>{" "}{h.lead}</p>}
+      {h.slug === "insulin" && <>
+        <p><a href="#mechanism" className={styles.investigation}>Insulin secretion</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          Circulating insulin has a half-life of about 4–6 minutes. Injected preparations can act for hours.</p>
+      </>}
+      {h.slug === "exenatide" && <>
+        <p><a href="#mechanism" className={styles.investigation}>DPP-4 resistance</a>{" "}
+          Glycine at position 2 helps exenatide resist the enzyme that cleaves human GLP-1.</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          The 2.4-hour estimate applies to immediate-release exenatide.</p>
+      </>}
       {h.slug === "gip" && <>
         <p><a href="#evidence" className={styles.investigation}>Incretin effect</a>{" "}
           In six volunteers, oral glucose triggered more insulin release than an infusion at matched blood glucose levels. The study could not isolate GIP’s contribution.</p>
@@ -98,6 +120,14 @@ const claimHeadings = new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],
   ])],
+  ["eloralintide", new Map([
+    ["41109426", "Receptor selectivity · cell assays"],
+    ["41207310", "Eloralintide alone · phase 2"],
+    ["NCT06603571", "With tirzepatide · phase 2b sponsor report"],
+  ])],
+  ["insulin", new Map([["33261522", "Discovery of insulin · historical review"]])],
+  ["exenatide", new Map([["1313797", "Isolation of exendin-4"], ["12832104", "DPP-4 cleavage"]])],
+  ["liraglutide", new Map([["27295427", "LEADER · cardiovascular outcomes"], ["NCT04775082", "SCALE Kids · registry results"]])],
   ["gip", new Map([["3522621", "Human study · oral and intravenous glucose"]])],
   ["glucagon", new Map([["12626323", "Hepatic glucose production · review"]])],
   ["glp-1", new Map([["17928588", "DPP-4 cleavage · physiology review"]])],

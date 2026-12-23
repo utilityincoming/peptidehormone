@@ -1,0 +1,13 @@
+{
+  "id": "7TYF",
+  "title": "Human Amylin1 Receptor in complex with Gs and rat amylin peptide",
+  "sourceSha256": "66cd071213348dad7d81223b35662b81cdd626401430f5bb1a141279ccabb666",
+  "resolution": 2.2,
+  "year": 2022,
+  "doi": "10.1126/science.abm9609",
+  "pmid": 35324283,
+  "receptorChains": {
+    "R": 367,
+    "E": 112
+  }
+}

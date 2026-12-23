@@ -124,8 +124,17 @@
 .annotated .thumbnail span { position: absolute; transform: translateY(-50%); }
 .annotated span:first-of-type { right: 80%; top: 59.79%; }
 .annotated span:last-of-type { left: 70%; top: 24.17%; }
-.annotated .thumbnail svg:last-of-type {
+:is(.molecule, .annotated) .thumbnail svg:last-of-type {
   position: absolute; bottom: 3%; right: 0; width: 2.5rem; height: 2.5rem;
   padding: .65rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface-raised);
 }
-.annotated .thumbnail:hover svg:last-of-type { border-color: var(--mineral); }
+:is(.molecule, .annotated) .thumbnail:hover svg:last-of-type { border-color: var(--mineral); }
+
+.molecule .thumbnail { position: relative; display: block; }
+.legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem;
+  font: 500 clamp(.78rem, 2.5cqw, 1rem)/1.5 var(--font-interface);
+}
+.legend .key:first-child::before { background: #ee7817; }
+.legend .key:last-child::before, .legend[data-target=true] .key:first-child::before { background: #147983; }
+.legend[data-target=true] .key:last-child::before { background: #a064b8; }
