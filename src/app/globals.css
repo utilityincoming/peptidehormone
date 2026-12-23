@@ -1,30 +1,37 @@
 @import "tailwindcss";
 
-/* Sun-bleached campus print shop. Teal and oxblood are the only print inks.
-   Bone, concrete, and brass are ground and metal. Chartreuse is a tick, not a fill. */
+/* Molecular Sciences Review. Keep the aliases used by the older SVG plates
+   and essay layouts while giving the shared reading surfaces their own inks. */
 :root {
   color-scheme: light;
-  --bone: #F2ECE1;
-  --concrete: #D9D3C7;
-  --oxblood: #7A2B2B;
-  --brass: #A98B4E;
-  --eucalyptus: #4A6B57;
-  --chartreuse: #C8D93F;
-  --text-secondary: #3A332C;
-  --text-muted: #4E463E;
-  --ink: #14110F;
-  --slate: #14110F;
-  --surface: var(--bone);
-  --surface-deep: #E6DFD2;
-  --surface-brand: var(--concrete);
-  --brand-signal: #0F5E63;
-  --surface-raised: #F7F3EB;
-  --surface-inset: var(--concrete);
+  --porcelain: #FAFAF8;
+  --mineral: #226D72;
+  --mist: #EDF4F5;
+  --rule: #D6E0E3;
+  --ink: #14283F;
+  --slate: #526471;
+  --text-secondary: #435867;
+  --text-muted: #506370;
+  --surface: var(--porcelain);
+  --surface-raised: #FFFFFF;
+  --surface-deep: #EFF4F4;
+  --surface-brand: var(--mist);
+  --surface-inset: var(--mist);
+  --panel: var(--mist);
+  --bone: var(--porcelain);
+  --concrete: var(--mist);
+  --brass: #B7C9CB;
+  --oxblood: #75413F;
+  --eucalyptus: #416958;
+  --brand-signal: var(--mineral);
   --utility-rule: var(--eucalyptus);
-  --elevation: 1px 1px 0 rgb(20 17 15 / 10%);
-  --panel: var(--concrete);
-  --accent: #0F5E63;
-  --accent-teal: #0F5E63;
+  --elevation: 0 0 transparent;
+  --accent: var(--mineral);
+  --accent-teal: var(--mineral);
+  --font-geist-mono: var(--font-identifier);
+  --font-geist-sans: var(--font-interface);
+  --font-caslon: var(--font-headline);
+  --font-caslon-text: var(--font-editorial);
   /* Analog, antagonist, and any second series. One oxblood plate. */
   --accent-blue: var(--oxblood);
   /* A further series stays oxblood and is drawn dashed, not as a new ink. */
@@ -40,12 +47,12 @@
   --space-group: calc(var(--spacing) * 4);
   --reading-measure: 60ch;
   --reading-measure-wide: 76ch;
-  --page-width: 72rem;
+  --page-width: 82rem;
   --page-gutter: clamp(1.25rem, 5vw, 3.5rem);
-  --section-space: clamp(3.5rem, 8vw, 6.5rem);
-  --card-rule: color-mix(in srgb, var(--brass) 72%, var(--ink));
-  --focus-ring: #0F5E63;
-  --focus-halo: #F2ECE1;
+  --section-space: clamp(3rem, 5vw, 4.75rem);
+  --card-rule: var(--rule);
+  --focus-ring: #145C63;
+  --focus-halo: var(--surface);
   --card-radius: 2px;
   --figure-inset: clamp(.75rem, 2vw, 1.25rem);
   --stroke-fine: 1.5;
@@ -79,7 +86,7 @@
   --evidence-limited: #AA5A29;
   /* Figure plates: one amber ligand and one receptor ink per context. Each
      clears 3:1 against the other and against the plate inset. */
-  --plate-inset-surface: #F7F3EB;
+  --plate-inset-surface: #F4F8F8;
   --ink-ligand: #B77805;
   --ink-pair-metabolic: #033D3D;
   --ink-pair-neuroendocrine: #292F69;
@@ -94,10 +101,8 @@
   --figure-carbon: #3A332C;
   --figure-pocket: #0F5E63;
   --figure-leader: #A98B4E;
-  --font-serif: var(--font-caslon), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-serif: var(--font-editorial), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --font-space-grotesk: var(--font-caslon), Palatino, "Palatino Linotype", serif;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --frond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200' viewBox='0 0 360 200'%3E%3Cg fill='%2314110F' fill-opacity='0.12'%3E%3Cpath d='M-30 170C40 140 90 30 160 16 110 90 60 150 0 186Z'/%3E%3Cpath d='M50 210C120 160 150 40 250-10 180 80 140 160 80 214Z'/%3E%3Cpath d='M200 190C250 130 280 40 360 18 310 100 270 150 220 196Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -140,7 +145,6 @@ html {
 
 body {
   background-color: var(--background);
-  background-image: var(--grain);
   color: var(--foreground);
   line-height: 1.7;
 }
@@ -153,25 +157,24 @@ body {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
 }
 
-/* Caslon for headlines and titles. Weight stays 400 so the display face is not synthesized bold. */
+/* Let long scientific names reflow, including at high zoom. */
 h1,
 h1.font-display,
 h1.page-title {
   font-family: var(--font-caslon), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   font-size: clamp(28px, 4vw, 44px);
-  font-weight: 400;
+  font-weight: 500;
   font-synthesis: none;
-  letter-spacing: 0;
+  letter-spacing: -.025em;
   line-height: 1.12;
-  max-height: calc(1.12 * 44px * 3);
-  overflow: hidden;
-  text-shadow: 0 1px 0 rgb(247 243 235 / 75%), 1.5px 1px 0 rgb(122 43 43 / 45%);
+  overflow-wrap: anywhere;
+  font-optical-sizing: auto;
 }
 :is(h2, h3).font-display {
   font-family: var(--font-caslon), Palatino, "Palatino Linotype", serif;
-  font-weight: 400;
+  font-weight: 500;
   font-synthesis: none;
-  letter-spacing: 0;
+  letter-spacing: -.025em;
 }
 
 /* ── Signal ladder (/why-peptides) and the homepage half-life bar: bars grow
@@ -204,6 +207,7 @@ h1.page-title {
 }
 .hero-range {
   accent-color: var(--accent);
+  scroll-margin-block: 1.25rem;
   height: 2.75rem;
   cursor: ew-resize;
 }
@@ -336,7 +340,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   align-items: center; gap: calc(2 * var(--space-group)); margin-top: var(--space-group);
   padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 2px;
   background: var(--concrete); color: var(--ink);
-  background-image: var(--frond);
+
 }
 .compare-hero h1 { font-family: var(--font-caslon), Palatino, serif; }
 .matrix-heading, .sequence-heading { font-family: var(--font-caslon), Palatino, serif; font-weight: 400; }
@@ -394,14 +398,8 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 }
 
 /* Profile navigation and evidence use the same visual vocabulary as the comparer. */
-.profile-hero { grid-template-columns: minmax(0, 1fr) auto; scroll-margin-top: 6rem; }
-.profile-hero h1 { overflow-wrap: anywhere; }
-.profile-hero h1 small { display: inline-block; margin-left: .6em; font-size: .4em; letter-spacing: 0; color: var(--text-secondary); }
-.profile-hero p { max-width: 68ch; }
 .profile-compare { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: 2px; background: var(--bone); color: var(--accent); font-weight: 600; border: 1px solid var(--brass); }
 .profile-compare:hover { background: var(--surface-raised); }
-.profile-sections { display: flex; flex-wrap: wrap; gap: var(--space-inline) var(--space-group); margin-top: calc(2 * var(--space-card)); border-top: 1px solid var(--card-rule); padding-top: var(--space-card); }
-.profile-sections a { display: inline-block; padding: var(--space-inline) 0; text-decoration: underline; text-underline-offset: .25em; }
 .profile-actions { border: 1px solid var(--card-rule); border-top: 3px solid var(--accent-teal); border-radius: .55rem; background: var(--panel); padding: clamp(1rem, 2.5vw, 1.75rem); }
 .profile-actions h2 { scroll-margin-top: 6rem; }
 .profile-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-inline) var(--space-group); padding-block: var(--space-card); border-top: 1px solid var(--card-rule); }
@@ -410,9 +408,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .profile-finding { grid-column: 1 / -1; }
 .profile-finding a { color: var(--accent-teal); text-decoration: underline; text-underline-offset: .18em; }
 .profile-empty { margin-top: 1rem; }
-@media (max-width: 700px) {
-  .compare-hero.profile-hero { grid-template-columns: 1fr; }
-}
 
 .lookup-bar, .catalog-search { display: flex; align-items: center; gap: var(--space-inline); padding: .3rem; border: 1px solid var(--card-rule); border-radius: .65rem; background: var(--surface); }
 .lookup-bar input, .catalog-search input { background: transparent; border: 0; min-width: 0; }
@@ -451,7 +446,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   border-width: 0 1px 1px 0;
   transform: rotate(45deg);
 }
-.search-masthead { padding: clamp(1.5rem, 5vw, 3rem); border-radius: 2px; background: var(--concrete); color: var(--ink); background-image: var(--frond); }
+.search-masthead { padding: clamp(1.5rem, 5vw, 3rem); border-radius: 2px; background: var(--concrete); color: var(--ink); }
 .search-submit { border-radius: 2px; background: var(--accent); color: var(--bone); padding: .45rem .9rem; font-weight: 600; }
 .search-dialog-heading { margin-bottom: 1rem; background: var(--concrete); color: var(--ink); }
 .search-match { color: inherit; background: color-mix(in srgb, var(--accent-teal) 20%, transparent); border-radius: .15em; }
@@ -636,14 +631,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
   }
 }
 
-.profile-facts {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-group); padding: var(--figure-inset);
-  margin-top: var(--space-card); background: var(--panel); border-radius: var(--card-radius);
-}
-.profile-facts dt { font-size: .8125rem; color: var(--text-secondary); }
-.profile-facts dd { font-weight: 500; overflow-wrap: anywhere; }
-.profile-facts > :last-child { grid-column: 1 / -1; }
 .profile-reading > section + section { margin-block-start: var(--section-space); }
 .profile-reading .profile-section { border-top: 1px solid var(--card-rule); padding-top: var(--space-group); }
 .profile-reading .scientific-frame { margin-block-start: var(--space-group); }
@@ -654,8 +641,6 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .profile-structures p { align-self: end; }
 .profile-structures a { align-self: start; }
 @media (min-width: 40rem) {
-  .profile-facts { grid-template-columns: 1fr 1fr 2fr; }
-  .profile-facts > :last-child { grid-column: auto; }
   .profile-structures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .profile-structures > div { display: flex; }
 }
@@ -831,23 +816,56 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 .insight-card a:focus-visible::after { outline: inherit; outline-offset: inherit; border-radius: var(--card-radius); }
 
 /* The same registration marks frame the navigation, figures and editorial rails. */
-.site-masthead { background: var(--surface-raised); border-color: var(--card-rule); }
-.brand-lockup { width: fit-content; color: var(--ink); }
-.brand-lockup > span { font-family: var(--font-caslon), Palatino, serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.01em; }
-.brand-lockup > span > span { color: var(--text-secondary); font-weight: 450; }
+.site-masthead { background: var(--surface-raised); border-color: var(--rule); }
+.brand-lockup { width: fit-content; color: var(--ink); white-space: nowrap; }
+.brand-lockup > span { font: 400 clamp(1.35rem, 2.3vw, 1.95rem)/1.1 var(--font-serif); letter-spacing: -.05em; }
+.brand-lockup i { color: var(--mineral); font-weight: 400; }
+.site-masthead .page-shell { min-height: 5rem; gap: 1.5rem; }
+.site-masthead nav a { font-weight: 500; }
+.masthead-search, .site-masthead [data-search-trigger] {
+  display: flex; align-items: center; position: relative;
+  width: clamp(14.5rem, 17vw, 15rem); height: 2.65rem;
+  padding: 0 .75rem; gap: .65rem; border-radius: 5px;
+  color: var(--text-secondary); background: var(--surface-raised); border: 1px solid #91A6AE;
+  font: 400 .975rem/1.3 var(--font-interface);
+}
+.masthead-search input { flex: 1; width: 0; min-width: 0; outline: 0; color: var(--ink); font-size: 1rem; }
+.masthead-search input::placeholder { color: var(--text-muted); }
+.masthead-search:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.masthead-search input:focus-visible { box-shadow: none; }
+.masthead-search button { display: grid; place-items: center; min-width: 1.6rem; min-height: 2.3rem; }
+.site-masthead kbd { border-radius: 3px; padding: .14rem .38rem; border: 1px solid var(--rule); margin-left: auto; font: .78rem var(--font-identifier); }
+.site-masthead [data-search-trigger] span { white-space: nowrap; }
+.site-masthead [data-search-trigger]:hover { border-color: var(--accent); }
+@media (max-width: 63.99rem) {
+  .site-masthead .page-shell { min-height: 4.25rem; gap: .5rem; }
+  .site-masthead .brand-lockup { margin-right: auto; }
+  .site-masthead .brand-lockup > span { font-size: clamp(1.33rem, 6.3vw, 1.68rem); }
+  .mobile-menu-trigger { background: none; border: 0; color: var(--ink); }
+  .mobile-menu-trigger svg { width: 1.4rem; height: 1.4rem; }
+}
+@media (max-width: 39.99rem) {
+  .site-masthead .page-shell { gap: 0; }
+  .site-masthead [data-search-trigger] { border: 0; width: 2.6rem; padding: 0; color: var(--ink); }
+  .site-masthead [data-search-trigger] span, .site-masthead kbd { display: none; }
+  .masthead-search:not(:focus-within) { border: 0; padding: 0; width: 2.6rem; justify-content: center; color: var(--ink); }
+  .masthead-search:not(:focus-within) input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .masthead-search:focus-within { position: absolute; inset-inline: var(--page-gutter) calc(var(--page-gutter) + 2.5rem); width: auto; z-index: 1; }
+  .site-masthead:has(.masthead-search:focus-within) .brand-lockup { opacity: 0; }
+}
 .site-colophon { border-top: 3px solid var(--accent); }
 .manifesto-signature { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-rule); }
-.section-kicker { display: flex; align-items: center; gap: .6rem; width: fit-content; padding-bottom: .35rem; border-bottom: 1px solid var(--brass); font-family: var(--font-caslon-text), Palatino, serif; font-variant-caps: all-small-caps; font-size: .72rem; letter-spacing: .18em; line-height: 1.4; }
-.section-kicker::before, .instrument-header::before {
-  content: ""; flex: none; width: 1.125rem; height: .5rem;
-  background: repeating-linear-gradient(90deg, var(--chartreuse) 0 2px, transparent 2px 6px);
+.section-kicker {
+  display: flex; align-items: center; gap: .8rem; color: var(--mineral);
+  font: 650 .8rem/1.5 var(--font-interface); text-transform: uppercase; letter-spacing: .145em;
 }
+.section-kicker::before { content: ""; width: 2.25rem; height: 2px; background: currentColor; }
 .instrument-header {
   display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem;
   margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--brass);
-  font-family: var(--font-caslon-text), Palatino, serif;
-  font-variant-caps: all-small-caps;
-  font-size: .6875rem; line-height: 1.55;
+  font-family: var(--font-interface);
+  font-weight: 600;
+  font-size: .75rem; line-height: 1.55;
   letter-spacing: .16em; text-transform: none; color: var(--text-secondary);
 }
 .instrument-header > :last-child { margin-inline-start: auto; letter-spacing: .02em; }
@@ -864,10 +882,9 @@ main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, detai
 a.reference-card:focus-visible {
   box-shadow: inset 0 1px var(--accent), 0 0 0 6px var(--focus-halo);
 }
-.profile-facts, .catalog-controls, .matrix-scroll thead, .glance-table thead,
+.catalog-controls, .matrix-scroll thead, .glance-table thead,
 .pair-fields thead { background-color: var(--surface-inset); }
-.profile-facts { border: 1px solid var(--card-rule); }
-.profile-facts dd, .tabular-nums, [data-cell="mw"], [data-cell="halflife"], .compound-tier, .regulatory-pill {
+.tabular-nums, [data-cell="mw"], [data-cell="halflife"], .compound-tier, .regulatory-pill {
   font-family: var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums;
 }
 .compound-tier, .regulatory-pill { border-radius: 999px; }
@@ -965,29 +982,34 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bone: #1A1714;
-    --concrete: #2A2622;
+    --porcelain: #101C27;
+    --mineral: #87D4D3;
+    --rule: #384E5E;
+    --brass: #526A77;
+    --mist: #1C2C39;
+    --bone: var(--porcelain);
+    --concrete: var(--mist);
     --oxblood: #E29A90;
     --eucalyptus: #93BBA2;
-    --text-secondary: #CFC6B8;
-    --text-muted: #B5AB9C;
-    --ink: #EDE6DA;
-    --slate: #EDE6DA;
-    --surface-deep: #24201C;
+    --text-secondary: #CCD8DF;
+    --text-muted: #B4C6D0;
+    --ink: #EBF1F6;
+    --slate: #EBF1F6;
+    --surface-deep: #162430;
     --brand-signal: #6FC3C8;
-    --surface-raised: #1E1B18;
-    --elevation: 1px 1px 0 rgb(0 0 0 / 45%);
+    --surface-raised: #13222E;
+    --elevation: 0 0 transparent;
     --accent: #6FC3C8;
     --accent-teal: #6FC3C8;
     --accent-amber: #E0B76A;
     --focus-ring: #6FC3C8;
-    --focus-halo: #1A1714;
+    --focus-halo: #101C27;
     --evidence-established: #F1F3FF;
     --evidence-clinical: #7EE5F5;
     --evidence-investigational: #95C58F;
     --evidence-preclinical: #B7994C;
     --evidence-limited: #BF6B39;
-    --plate-inset-surface: #1E1B18;
+    --plate-inset-surface: #13222E;
     --ink-ligand: #FEC06F;
     --ink-pair-metabolic: #357B7B;
     --ink-pair-neuroendocrine: #616DAD;
@@ -1007,8 +1029,6 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
     --tier-limited: #F69A65;
     --sequence-decay: #E0B76A;
   }
-  /* Paper highlights read as blur on a dark ground. */
-  h1, h1.font-display, .font-display { text-shadow: none; }
   .catalog-links { border-left-color: var(--eucalyptus); }
 }
 .evidence-ramp {
@@ -1038,7 +1058,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   z-index: 1;
   height: 2.5rem;
   background: var(--concrete);
-  background-image: var(--frond);
+
   border-bottom: var(--hairline) solid var(--hairline-color);
   text-align: left;
   font-family: var(--font-caslon-text), Palatino, serif;
@@ -1076,7 +1096,7 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
   box-shadow: inset -1px 0 var(--hairline-color);
 }
 .catalog-index tbody td:first-child { z-index: 1; }
-.catalog-index thead th:first-child { z-index: 2; background: var(--concrete); background-image: var(--frond); }
+.catalog-index thead th:first-child { z-index: 2; background: var(--concrete); }
 /* On narrow screens the pinned name would fill the frame and hide evidence.
    The tier pill already carries word, glyph and color, so the ramp bar goes;
    the name takes what is left beside the pill and cuts long names (the link
@@ -1115,21 +1135,6 @@ section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .annotation-bracket { fill: none; stroke: var(--figure-leader); stroke-width: 1; }
 .ligand-stroke { stroke: var(--figure-ligand); }
 circle.ligand-stroke { fill: var(--figure-ligand); stroke: none; }
-
-/* Concrete panels carry a palm-frond shadow at 12 percent. The grain sits in
-   the paper itself. Optical fields dissolve at the edge in a halftone and
-   drift only while scrolling. Share cards nudge the misregistered plate by
-   half a pixel on hover. Reduced motion holds every field still. */
-.signal-plate,
-.catalog-controls,
-.profile-facts,
-.profile-actions,
-.figure-card,
-.figure-well,
-.heroPlate,
-.glance-table thead th {
-  background-image: var(--frond);
-}
 
 .insight-card h2,
 .catalog-name {
@@ -1284,6 +1289,8 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   overflow: hidden;
 }
 .figure-plate:has(> figcaption > details[open]) > .figure-plate-frame { opacity: .65; }
+.figure-plate-caption > .figure-credit { font: .88rem/1.5 var(--font-interface); overflow-wrap: anywhere; }
+.figure-plate-caption > .figure-credit a { color: var(--plate-receptor-text); text-decoration: underline; text-underline-offset: .18rem; }
 .figure-text > .figure-credit { margin-top: .8rem; overflow-wrap: anywhere; }
 .figure-plate-keys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
 .figure-plate-keys .figure-legend { gap: .3rem 1rem; color: var(--text-secondary); }

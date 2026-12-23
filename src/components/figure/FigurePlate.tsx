@@ -42,6 +42,7 @@ export function FigurePlate({
   secondLine,
   relay = false,
   credit,
+  creditSubject,
   textVersion,
   requiredTerms,
   legend,
@@ -63,6 +64,8 @@ export function FigurePlate({
   secondLine?: string;
   relay?: boolean;
   credit: ReactNode;
+  /** Identify the record being cited when its credit belongs beside the figure. */
+  creditSubject?: string;
   textVersion: ReactNode;
   requiredTerms?: string[];
   legend?: readonly LegendItem[];
@@ -104,6 +107,11 @@ export function FigurePlate({
             <PlateLegend items={legend} pair={pair} />
           </div>
         )}
+        {creditSubject && (
+          <p className="figure-credit">
+            <span className="figure-credit-label">{creditSubject} · Source</span>{" "}{credit}
+          </p>
+        )}
         <details className="figure-text">
           <summary>Full text version</summary>
           <div className="figure-text-body">
@@ -111,7 +119,7 @@ export function FigurePlate({
           </div>
           {extended && <p className="figure-caption-full">{caption}</p>}
           {scale && <p className="scale-bar numeral">{scale.label} {scale.basis}</p>}
-          <p className="figure-credit"><span className="figure-credit-label">Source</span> {credit}</p>
+          {!creditSubject && <p className="figure-credit"><span className="figure-credit-label">Source</span> {credit}</p>}
         </details>
       </figcaption>
     </figure>

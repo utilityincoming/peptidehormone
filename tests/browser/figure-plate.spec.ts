@@ -74,28 +74,28 @@ for (const route of ROUTES) {
   });
 }
 
-test("the hero separates three deposited panels from the relay to cAMP", async ({ page }) => {
+test("the retatrutide comparison separates three deposited panels from the relay to cAMP", async ({ page }) => {
   await page.goto("/");
-  const hero = page.locator("main section").first().locator("#retatrutide-propagation");
-  await expect(hero).toBeVisible();
-  const section = page.locator("main section").first();
+  const section = page.getByRole("region", { name: "How retatrutide engages three receptors" });
+  const plate = section.locator("#retatrutide-propagation");
+  await expect(plate).toBeVisible();
   await expect(section.getByText("U.S. regulatory status", { exact: true })).toBeVisible();
   for (const href of ["/insights/the-triple-agonist", "/insights/is-there-a-glp-4", "/tools/half-life?molecule=retatrutide#catalog-result"]) {
     await expect(section.locator(`a[href="${href}"]`)).toBeVisible();
   }
   await expect(page.getByText("One peptide, three receptors", { exact: true })).toHaveCount(0);
-  const svg = hero.locator("svg[role=img]").first();
+  const svg = plate.locator("svg[role=img]").first();
   await expect(svg.locator("[data-coords]")).toHaveCount(3);
   await expect(svg.locator("text")).toHaveText(["10 Å", "10 Å", "10 Å"]);
-  await expect(hero).not.toContainText(/cAMP|Gαs|membrane|schematic/i);
-  await expect(hero.locator(".figure-legend li")).toHaveCount(3);
-  await expect(page.locator("#retatrutide-propagation + #retatrutide-relay .figure-mark")).toHaveText("Fig. 02");
+  await expect(plate).not.toContainText(/cAMP|Gαs|membrane|schematic/i);
+  await expect(plate.locator(".figure-legend li")).toHaveCount(3);
+  await expect(page.locator("#retatrutide-propagation + #retatrutide-relay .figure-mark")).toHaveText("Fig. 03");
   await expect(page.locator("#retatrutide-relay [data-node=receptor]")).toHaveCount(3);
   await expect(page.locator("#retatrutide-relay [data-node=effector]")).toHaveCount(4);
   await expect(page.locator("#retatrutide-relay [data-node=messenger]")).toHaveText("cAMP ↑");
-  for (const id of ["8YW3", "8YW4", "8YW5"]) await expect(hero.getByRole("link", { name: new RegExp(`PDB ${id}`) })).toBeVisible();
-  await expect(hero).toContainText("10 Å");
-  await expect(hero.locator(".figure-text-body")).toContainText("fatty-acid side chain, the G protein and the stabilizing nanobody");
+  for (const id of ["8YW3", "8YW4", "8YW5"]) await expect(plate.getByRole("link", { name: new RegExp(`PDB ${id}`) })).toBeVisible();
+  await expect(plate).toContainText("10 Å");
+  await expect(plate.locator(".figure-text-body")).toContainText("fatty-acid side chain, the G protein and the stabilizing nanobody");
   await expect(page.locator("main section").first().locator('img[src*="oxytocin-pocket"]')).toHaveCount(0);
 });
 
@@ -152,13 +152,13 @@ test("the oxytocin plate bounds all coordinates and the next figure carries the 
   await page.goto("/");
   const plate = page.locator("#oxytocin-propagation");
   await expect(plate).toBeVisible();
-  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 03");
+  await expect(plate.locator(".figure-mark")).toHaveText("Fig. 04");
   await expect(plate.getByRole("list", { name: "Oxytocin amino acid sequence" }).locator("li")).toHaveCount(9);
   const svg = plate.locator("svg[role=img]");
   await expect(svg).toContainText("10 Å");
   await expect(svg).not.toContainText(/Gαq|PLCβ|schematic/);
   const relay = page.locator("#oxytocin-propagation + #oxytocin-relay");
-  await expect(relay.locator(".figure-mark")).toHaveText("Fig. 04");
+  await expect(relay.locator(".figure-mark")).toHaveText("Fig. 05");
   await expect(relay.locator("[data-ring]")).toHaveCount(4);
   await expect(relay.locator(".figure-caption-serif")).toContainText("Ring spacing shows order, not distance or time.");
   for (const step of ["Gαq", "PLCβ", "IP₃", "Ca²⁺", "DAG", "PKC"]) await expect(relay).toContainText(step);
@@ -210,12 +210,12 @@ test("every plated essay numbers its figures in reading order, each with caption
   }
 });
 
-test("the four homepage and oxytocin captions fit without truncation", async ({ page }) => {
+test("the five homepage and oxytocin captions fit without truncation", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   for (const path of ["/", "/hormones/oxytocin"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator("figure")).toHaveCount(4);
+    await expect(page.locator("figure")).toHaveCount(5);
     for (const figure of await page.locator("figure").all()) {
       const caption = figure.locator(".figure-caption-serif");
       const words = (await caption.textContent())!.trim().split(/\s+/);
@@ -227,3 +227,27 @@ test("the four homepage and oxytocin captions fit without truncation", async ({ 
     }
   }
 });
+
+for (const route of ["/", "/hormones/oxytocin"]) {
+  test(`${route} links the opening plate to the deposition and offers three keyboard-accessible views`, async ({ page }) => {
+    await page.goto(route);
+    const plate = page.locator("#oxytocin-complex");
+    await expect(plate.locator(".figure-mark")).toHaveText("Fig. 01");
+    await expect(plate.getByRole("link", { name: /PDB 7RYC/ })).toHaveAttribute("href", "https://www.rcsb.org/structure/7RYC");
+    const open = plate.getByRole("link", { name: "Enlarge structure" });
+    await expect(open).toHaveAttribute("href", "/artwork/7ryc/complex-1440.webp");
+    await open.press("Enter");
+    const dialog = page.getByRole("dialog", { name: /Oxytocin and OXTR/ });
+    await expect(dialog).toBeVisible();
+    for (const name of ["Complex", "Pocket", "Peptide"]) {
+      const button = dialog.getByRole("button", { name });
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      const image = dialog.getByRole("img");
+      await expect(image).toHaveAttribute("src", `/artwork/7ryc/${name === "Peptide" ? "ligand" : name.toLowerCase()}-1440.webp`);
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(1440);
+    }
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+  });
+}

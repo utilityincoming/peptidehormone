@@ -3,6 +3,7 @@ import mark from "@/assets/brand.json";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FAMILIES } from "@/lib/families";
+import { SearchIcon } from "./SearchPresentation";
 import SearchDialog from "@/components/SearchDialog";
 import MobileNav from "@/components/MobileNav";
 import SectionNavLink from "@/components/SectionNavLink";
@@ -19,13 +20,10 @@ export function PeptideMark({ className = "" }: { className?: string }) {
   </svg>;
 }
 
-export function Wordmark({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" aria-label="Peptide Hormone" className={`brand-lockup inline-flex items-center gap-2 ${className}`}>
-      <PeptideMark className="size-6 shrink-0" />
-      <span className={`text-[15px] font-semibold tracking-[-0.01em] ${compact ? "max-[479px]:hidden" : ""}`}>
-        Peptide Hormone
-      </span>
+    <Link href="/" aria-label="Peptide Hormone" className={`brand-lockup inline-flex items-center ${className}`}>
+      <span>Peptide <i>Hormone</i></span>
     </Link>
   );
 }
@@ -35,36 +33,39 @@ const PRIMARY_LINKS = [
   { href: "/insights", label: "Insights" },
   { href: "/pipeline", label: "Pipeline" },
   { href: "/tools", label: "Tools" },
+  { href: "/methodology", label: "Methodology" },
 ];
 
-/** `inlineSearch` names a page's own search field (the homepage lookup): the
- * header then shows no search button and its shortcuts focus that field. */
-export function SiteHeader({ inlineSearch }: { inlineSearch?: string } = {}) {
+function MoleculeLookup({ id }: { id: string }) {
   return (
-    <header className="site-masthead sticky top-0 z-20 border-b border-ink/[0.06] bg-surface">
-      <Container className="flex h-16 items-center justify-between">
-        <Wordmark compact />
-        <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
-          <nav id="primary-nav" aria-label="Site" className="hidden items-center gap-6 text-sm text-secondary lg:flex lg:gap-8">
-            {PRIMARY_LINKS.map(({ href, label }) => (
-              <SectionNavLink
-                key={href}
-                href={href}
-                className="transition-colors hover:text-ink [&[aria-current]]:text-accent [&[aria-current]]:underline [&[aria-current]]:decoration-2 [&[aria-current]]:underline-offset-8"
-              >
-                {label}
-              </SectionNavLink>
-            ))}
-          </nav>
-          {inlineSearch ? (
-            <SearchDialog inline={inlineSearch} />
-          ) : (
-            <div className="lg:border-l lg:border-ink/10 lg:pl-3">
-              <SearchDialog />
-            </div>
-          )}
-          <MobileNav primaryLinks={PRIMARY_LINKS} />
-        </div>
+    <form className="masthead-search" action="/search" method="get" role="search" aria-label="Molecule lookup">
+      <button aria-label="Search" type="submit"><SearchIcon className="size-5" /></button>
+      <input id={id} type="search" name="q" required aria-label="Find a molecule" placeholder="Search molecules" />
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  );
+}
+
+/** Inline shortcuts target the homepage lookup or the not-found page's recovery field. */
+export function SiteHeader({ inlineSearch, lookup = false }: { inlineSearch?: string; lookup?: boolean } = {}) {
+  return (
+    <header className="site-masthead sticky top-0 z-20 border-b">
+      <Container className="flex items-center justify-between">
+        <Wordmark />
+        <nav id="primary-nav" aria-label="Site" className="hidden items-center text-base lg:flex lg:gap-7 xl:gap-10">
+          {PRIMARY_LINKS.map(({ href, label }) => (
+            <SectionNavLink
+              key={href}
+              href={href}
+              className="transition-colors hover:text-accent [&[aria-current]]:text-accent [&[aria-current]]:underline [&[aria-current]]:decoration-2 [&[aria-current]]:underline-offset-8"
+            >
+              {label}
+            </SectionNavLink>
+          ))}
+        </nav>
+        {inlineSearch && lookup && <MoleculeLookup id={inlineSearch} />}
+        <SearchDialog inline={inlineSearch} />
+        <MobileNav primaryLinks={PRIMARY_LINKS} />
       </Container>
     </header>
   );

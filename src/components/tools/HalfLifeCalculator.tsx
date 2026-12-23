@@ -270,7 +270,7 @@ export default function HalfLifeCalculator({
                     setHalfLife(convert(halfLife)); setCompare(convert(compare)); setInterval(convert(interval)); setUnit(u);
                   }}
                   className={`flex-1 px-3 py-2 text-sm transition-colors ${
-                    unit === u ? "bg-accent/20 text-accent" : "bg-panel/40 text-ink/50 hover:text-ink/80"
+                    unit === u ? "bg-accent/10 text-accent font-semibold" : "bg-panel/40 text-ink/50 hover:text-ink/80"
                   }`}
                 >
                   {UNIT_LABEL[u]}

@@ -70,6 +70,7 @@ function SearchTrigger({ onClick, open, disabled }: { onClick: () => void; open:
       className="inline-flex size-10 items-center justify-center rounded-sm text-accent transition-colors hover:bg-surface-deep aria-expanded:bg-surface-deep"
     >
       <SearchIcon className="h-5 w-5 shrink-0" />
+      <span>Search the reference</span><kbd aria-hidden="true">/</kbd>
     </button>
   );
 }

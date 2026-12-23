@@ -48,6 +48,19 @@ test("printed tier ink clears 4.5:1 on surfaces and its own pill tint, ordered l
   }
 });
 
+test("printed grades and swatches retain contrast on the current reading surfaces", () => {
+  for (const [index, theme] of (["light", "dark"] as const).entries()) {
+    for (const name of ["porcelain", "surface-raised", "surface-deep", "mist", "plate-inset-surface"]) {
+      const values = [...css.matchAll(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`, "g"))];
+      const ground = values[index][1];
+      for (const tier of EVIDENCE_TIERS) {
+        assert.ok(contrast(EVIDENCE_INK[tier][theme], ground) >= 4.5, `${theme} ${tier} text on ${name}`);
+        assert.ok(contrast(EVIDENCE_RAMP[tier][theme], ground) >= 3, `${theme} ${tier} swatch on ${name}`);
+      }
+    }
+  }
+});
+
 test("all swatches clear 3:1 on their ground in both themes", () => {
   assert.match(css, /\.evidence-ramp \{[^}]*border: 1px solid color-mix\(in srgb, var\(--ink\) 72%/);
   assert.ok(contrast("#4F4A44", "#F2ECE1") >= 3); // the 72% ink hairline on bone, rounded down

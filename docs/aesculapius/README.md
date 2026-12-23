@@ -1,0 +1,62 @@
+# Molecular Sciences Review
+
+Project Aesculapius · design study for Peptide Hormone
+
+## Editorial audit
+
+The baseline is the production build of `7af3f9e` on `main`. The public homepage was checked for context. All measurements and interactions used local builds with no production keys.
+
+| Surface | Finding | Decision |
+| --- | --- | --- |
+| Homepage | The sentence about uterine contraction leads into three retatrutide structures. At 390px the next reader action, molecule search, begins 1,624px down the page. The half-life slider begins at 2,075px. | Keep the sentence and show the relevant oxytocin complex. Put lookup in the masthead. Follow the linked inventory with the interactive model and the complete retatrutide study. |
+| Monograph | On oxytocin, the first clinical finding concerns intranasal use in autism. The adjacent Established and FDA-approved labels lack indication context. Readers reach the regulatory record after six thousand pixels on desktop. | Lead with physiology, state the scope of the compound grade, and contrast the approved obstetric uses with the investigational outcome. Keep the source links, trial results and product record intact. |
+| Figures and tools | Verified projections, sequence inspection, trace boundaries, text equivalents, scale bars and keyboard models already work. The original space-filling crop conveys the pocket but hides the fold. | Add an annotated receptor ribbon along with optional pocket and isolated ligand views. Preserve the Cα and signaling plates as complementary figures. |
+| Visual hierarchy | A 15px wordmark disappears on phones. Grain, brass frames, green ticks, offset headlines and a leaf pattern compete with data. | Use a typographic masthead, white and porcelain backgrounds, an optical-size serif and fine rules. Retain the existing asset mark on icons and social cards. |
+| Discovery | Family hubs already connect to analogs, comparisons and grouped reading. Essay covers carry registry metadata. Dedicated comparison pages maintain pair canonicals. The homepage count block sits below several long sections. | Surface the registry links together, bring methodology to the main navigation and retain the original topic links. Keep comparative tables, source records and authored articles intact. |
+| Technical safeguards | Server-rendered pages, per-request CSP, structured records, route metadata, shared footnotes, color contrast checks, lazy tools and agent placement tests protect the reference. | Reuse the system. The viewer is the only new interactive client component. Neither data registries nor instrumentation change. |
+
+## Identity and implementation
+
+Source Serif 4 uses separate text and display cuts. The self-hosted display files use optical size 60 with a medium roman and a regular italic. The lighter download replaces the variable optical axis tested in the first iteration. At desktop scale the home heading caps at 74.4px. The italic clause carries the biological consequence. Source Sans 3 sets the controls, navigation and labels. IBM Plex Mono sets accession IDs, residue strings and tabular quantities. Next.js self-hosts the fonts. The historic Caslon and Geist variable names remain aliases for older templates and inline diagrams.
+
+| Role | CSS token | Light | Dark |
+| --- | --- | --- | --- |
+| Reading surface | `--porcelain` | #FAFAF8 | #101C27 |
+| Raised surface | `--surface-raised` | #FFFFFF | #13222E |
+| Text | `--ink` | #14283F | #EBF1F6 |
+| Secondary text | `--text-secondary` | #435867 | #CCD8DF |
+| Actions and section labels | `--mineral` | #226D72 | #87D4D3 |
+| Metadata band | `--mist` | #EDF4F5 | #1C2C39 |
+| Dividers | `--rule` | #D6E0E3 | #384E5E |
+| Diagram ground | `--plate-inset-surface` | #F4F8F8 | #13222E |
+
+The shell caps at 82rem including gutters of 1.25–3.5rem. Major sections use 3–4.75rem of space. The reading column retains the 60ch and 76ch controls. A narrow display stacks the structural view after the synopsis. The section navigation only sticks on sufficiently wide and tall screens. The scheme follows the reader’s system preference.
+
+- [ReferenceIndex](../../src/components/ReferenceIndex.tsx) renders the five registry counts in one navigation landmark. Each number and label shares a destination. The icons mark content types and carry no molecular assertions.
+- [MonographSummary](../../src/components/MonographSummary.tsx) separates molecular properties, overall evidence classification and US status. Oxytocin has additional indication context from the catalog. Each monograph can point to the local interpretation and source sections.
+- [OxytocinStructure](../../src/components/figure/OxytocinStructure.tsx) uses the existing numbered FigurePlate contract. An accessible description, accession, resolution, paper and full text travel with the plate. The [viewer](../../src/components/figure/StructureViewer.tsx) opens a native dialog, mounts the selected full-resolution image on demand and retains a direct image link when scripting is unavailable.
+- [Figure palette](../../src/lib/figure-palette.ts) remains the source for evidence tiers, ligand stroke, receptor inks and plate contrast. Use status labels for regulatory standing and the source-specific tier for individual claims. The new ribbon rendering uses amber for ligand identity and cool shading for depth. The graph retains its independent series strokes, labels, dashes, units and model limitations.
+
+## Reproduce the structural view
+
+[Meyerowitz and colleagues](https://www.nature.com/articles/s41594-022-00728-4) deposited [7RYC](https://www.rcsb.org/structure/7RYC), a 2.90 Å cryo-EM model. Chain O has 285 modeled receptor residues. Chain L contains the mature nine-residue ligand. The renderer checks the entire input against the SHA-256 in [the validated projection](../../src/lib/structures/oxytocin-signal.json). A changed file requires a review before regeneration.
+
+Run in a separate Python 3.12 environment from the project root after installing the application dependencies.
+
+```sh
+python -m pip install pymol-open-source==3.2.0a0.post5918 numpy==2.5.5
+python scripts/render-oxytocin.py
+node scripts/build-oxytocin-figure.mjs --check
+npm run check:structure
+```
+
+Pass a local copy of `7RYC.pdb` as the renderer’s first argument for offline rendering. The script writes responsive WebP files through the existing Sharp dependency. The overview and pocket use different orthographic viewpoints. The isolated peptide uses the pocket orientation at a higher magnification. Ribbon thickness, atom radii, light and camera depth are illustrative. These images show a single bound state and omit the stabilizing partners. For scale use the 10 Å bar on the original coordinate trace. For signal propagation use the separate schematic.
+
+## Extension order
+
+1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.
+2. Extend the structural plates to verified receptor families. Start with the three deposited retatrutide complexes already represented in the atlas. Keep a fixed orientation and scale across panels, and document any unresolved residues.
+3. Bring the compact reading layout to family and comparison hubs. Test long names, unknown properties, the eight-molecule matrix, keyboard scrolling and narrow printouts.
+4. Review essay art and tool plots individually. Maintain authored context, unit labels, text equivalents and accessible chart controls. Measure field performance and search behavior only after a separately approved rollout outside the authority experiment.
+
+[Verification notes](verification.md)

@@ -3,7 +3,9 @@ import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
-import { sequenceFor } from "@/lib/sequences";
+import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
+import { EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
+import styles from "@/components/monograph.module.css";
 import { HalfLifeOverlay } from "@/components/tools/HalfLifeOverlay";
 import { pageMetadata } from "@/lib/meta";
 import { ProfileReceptorActions } from "@/components/ProfileReceptorActions";
@@ -27,7 +29,7 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { hormoneLd } from "@/lib/jsonld";
 import { externalRefs } from "@/lib/identifiers";
-import { compoundTierClasses, regulatoryClasses, TierBadge, EvidenceFloor } from "@/components/evidence";
+import { regulatoryClasses, TierBadge, EvidenceFloor } from "@/components/evidence";
 import ResearchOutlook from "@/components/ResearchOutlook";
 import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import { hormoneFigure } from "@/components/hormone-figures";
@@ -69,11 +71,6 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
-// Another nonapeptide, shown only as a hover note on the oxytocin profile.
-// Heimann et al., PNAS 2007: https://pubmed.ncbi.nlm.nih.gov/18077343/
-const HEMOPRESSIN_NOTE =
-  "Another nonapeptide: hemopressin (PVNFKFLSH), a hemoglobin fragment, acts as an inverse agonist at the CB1 cannabinoid receptor in rodent and cell studies (Heimann et al., PNAS 2007).";
-
 export default async function HormonePage({
   params,
 }: {
@@ -88,7 +85,7 @@ export default async function HormonePage({
   const related = hormonesByFamily(h.family).filter((x) => x.slug !== h.slug);
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
-  const evidence = h.evidence ?? "Established";
+  const illustrated = h.slug === "oxytocin";
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
@@ -124,8 +121,6 @@ export default async function HormonePage({
   const bridge = note && <p className="article-prose mt-5">{note.bridge}</p>;
   const neighbors = relatedMolecules(h);
 
-  const seq = sequenceFor(h.slug);
-  const residues = seq?.residues?.length ?? seq?.chains?.reduce((sum, chain) => sum + chain.residues.length, 0);
   const identity = [
     { label: "Class", value: h.class },
     { label: "Source", value: h.source },
@@ -136,10 +131,10 @@ export default async function HormonePage({
       <JsonLd data={hormoneLd(h, family)} />
       <SiteHeader />
 
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} className={`${styles.monograph} flex-1 outline-none`}>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden border-b border-ink/[0.06]">
-          <Container className="page-intro">
+        <section id="overview" className={styles.overview}>
+          <Container>
             <nav aria-label="Breadcrumb" className="crumbs flex flex-wrap items-center gap-2 text-sm text-secondary">
               <Link href="/families" className="hover:text-ink">Families</Link>
               <span aria-hidden>/</span>
@@ -153,87 +148,74 @@ export default async function HormonePage({
               <span aria-hidden>/</span>
               <span className="text-ink/70">{h.abbr ?? h.name}</span>
             </nav>
-            <div className="compare-hero profile-hero" id="overview">
+            <div className={styles.intro} data-illustrated={illustrated || undefined}>
               <div>
+                <p className={styles.type}>Molecular monograph · {typeLabel}</p>
                 <h1>{h.name}{h.abbr && h.abbr !== h.name && <small>{h.abbr}</small>}</h1>
-                <p>{h.lead}</p>
+                <p className={styles.synopsis}>{illustrated ? h.summary : h.lead}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
-              </div>
-              {h.slug === "eloralintide" ? (
-                <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
-                  <a className="profile-compare" href="#eloralintide-evidence-watch">Read the phase 2 evidence</a>
-                  <Link className="py-2 text-sm font-semibold underline underline-offset-4" href={compareHref("amylin", h.slug)}>
-                    Compare with amylin
-                  </Link>
-                </nav>
-              ) : (
-                <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
-                  Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
-                </Link>
-              )}
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/65">
-                {typeLabel}
-              </span>{" "}
-              <span className={`rounded-full border px-3 py-1 font-medium ${compoundTierClasses(evidence)}`}>
-                Evidence · {evidence}
-              </span>{" "}
-              {regMeta && (
-                <a
-                  href="#regulatory"
-                  title={`Regulatory status (US): ${regMeta.clause}`}
-                  className={`rounded-sm border px-3 py-1 font-medium underline-offset-2 hover:underline ${regulatoryClasses(regMeta.hue)}`}
-                >
-                  US status · {statusLabel}
-                </a>
-              )}
-            </div>
-            {aliasesFor(h.slug).length > 0 && (
-              <p className="mt-3 text-sm text-secondary">
-                Also known as {aliasesFor(h.slug).join(", ")}.
-              </p>
-            )}
-            {h.slug === "thymosin-alpha-1" && <ThymosinVialGuide />}
-            {(parent || lineageSlugs.length > 1) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
-                {parent && (
-                  <span className="text-secondary">
-                    Based on{" "}
-                    <Link href={`/hormones/${parent.slug}`} className="tap text-accent underline underline-offset-2">
-                      {parent.name}
+                <EvidenceSummary hormone={h} />
+                {aliasesFor(h.slug).length > 0 && (
+                  <p className="mt-3 text-sm text-secondary">
+                    Also known as {aliasesFor(h.slug).join(", ")}.
+                  </p>
+                )}
+                {h.slug === "thymosin-alpha-1" && <ThymosinVialGuide />}
+                {(parent || lineageSlugs.length > 1) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
+                    {parent && (
+                      <span className="text-secondary">
+                        Based on{" "}
+                        <Link href={`/hormones/${parent.slug}`} className="tap text-accent underline underline-offset-2">
+                          {parent.name}
+                        </Link>
+                      </span>
+                    )}
+                    {lineageSlugs.length > 1 && (
+                      <Link
+                        href={`/tools/compare?ids=${lineageSlugs.join(",")}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/70 transition-colors hover:border-accent/50 hover:text-accent"
+                      >
+                        Compare lineage <span aria-hidden>→</span>
+                      </Link>
+                    )}
+                  </div>
+                )}
+                {h.slug === "eloralintide" ? (
+                  <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
+                    <a className="profile-compare" href="#eloralintide-evidence-watch">Read the phase 2 evidence</a>
+                    <Link className="py-2 text-sm font-semibold underline underline-offset-4" href={compareHref("amylin", h.slug)}>
+                      Compare with amylin
                     </Link>
-                  </span>
-                )}
-                {lineageSlugs.length > 1 && (
-                  <Link
-                    href={`/tools/compare?ids=${lineageSlugs.join(",")}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-panel/50 px-3 py-1 font-medium text-ink/70 transition-colors hover:border-accent/50 hover:text-accent"
-                  >
-                    Compare lineage <span aria-hidden>→</span>
+                  </nav>
+                ) : (
+                  <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
+                    Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
                   </Link>
                 )}
               </div>
-            )}
-            <nav className="profile-sections" aria-label="Profile sections">
-              <a href="#overview">Overview</a>
-              <a href="#receptor-actions">Receptor actions</a>
-              <a href="#mechanism">Sequence and mechanism</a>
-              {(h.mw || h.halfLife || h.pkNote) && <a href="#pharmacokinetics">Properties and half-life</a>}
-              <a href="#evidence">Evidence</a>
-            </nav>
-            <dl className="profile-facts">
-              <div><dt>Sequence</dt><dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>{residues ? `${residues} residues` : "Unknown"}</dd></div>
-              <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
-              {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
-            </dl>
+              {illustrated ? <OxytocinStructure n={nextFigure()} /> : <MolecularFacts hormone={h} />}
+            </div>
           </Container>
+          {illustrated && <div className={styles.band}><Container><MolecularFacts hormone={h} /></Container></div>}
         </section>
 
-        <Container className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] lg:gap-16">
+        <nav className={styles.navigation} aria-label="Profile sections">
+          <Container>
+            <a href="#overview">Overview</a>
+            <a href="#receptor-actions">Receptor actions</a>
+            <a href="#mechanism">Sequence and mechanism</a>
+            {(h.mw || h.halfLife || h.pkNote) && <a href="#pharmacokinetics">Properties and half-life</a>}
+            <a href="#evidence">Evidence</a>
+            {regMeta && <a href="#regulatory">US status</a>}
+            {references.length > 0 && <a href="#literature">Literature</a>}
+          </Container>
+        </nav>
+
+        <Container className={styles.body}>
           {/* ── Main column ── */}
           <div className="profile-reading min-w-0">
-            <fieldset aria-label="Reading width" className="reading-width mb-6 hidden sm:block">
+            <fieldset aria-label="Reading width" className="reading-width hidden sm:block">
               <legend className="reading-width-label">Reading width</legend>
               <div className="mt-1 flex gap-4 text-sm">
                 <label><input type="radio" name="reading-width" value="standard" defaultChecked /> Standard</label>
@@ -435,11 +417,13 @@ export default async function HormonePage({
 
             <section className="profile-section">
               <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>
-              <ul className="mt-5 space-y-3">
+              <p className="mt-3 text-sm text-secondary">Evidence varies by claim and indication. <Link href="/methodology" className="text-accent underline underline-offset-4">How we grade evidence</Link></p>
+              <ul className={styles.claims}>
                 {h.facts.map((f, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] leading-7 text-ink/70">
-                    <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current ${accent}`} aria-hidden />
+                  <li key={i} className="flex gap-3">
                     <span>
+                      {illustrated && h.factSources[i].some(({ url }) => url.includes("38462255")) && <strong>Obstetric use</strong>}
+                      {illustrated && h.factSources[i].some(({ url }) => url.includes("34644471")) && <strong>Intranasal oxytocin · investigational</strong>}
                       {f}
                       {h.factSources[i].map(({ label, url }) => (
                         <a key={url} className="ml-2 text-sm text-accent underline underline-offset-4" href={url}>{label}</a>
@@ -558,7 +542,7 @@ export default async function HormonePage({
 
             {references.length > 0 && (
               <section className="profile-section">
-                <h2 className="font-display text-2xl font-semibold">Selected literature</h2>
+                <h2 id="literature" className="font-display text-2xl font-semibold">Selected literature</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/55">
                   {readingNotes[h.slug] ?? "Selected publications indexed in PubMed. Open a record to check the source and its citations."}
                 </p>
