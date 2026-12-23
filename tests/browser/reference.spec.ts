@@ -13,8 +13,7 @@ async function checkSearch(page: Page, shortcut: string) {
   await expect(trigger).toBeFocused();
 }
 
-// The hero leads with the retatrutide figure (#388); the half-life model is the
-// section right after it, so it must start within the first two screens.
+// Keep the model within two screens, after the structural figure and index.
 test("the featured half-life slider follows the hero and is usable", async ({ page }) => {
   await page.goto("/");
   const slider = page.getByRole("slider").first();

@@ -23,14 +23,22 @@ test("oxytocin plate declares chemical identity, coordinate provenance and conce
   assert.ok(component.includes("Binding transitions, membrane and downstream signal relay are schematic, not deposited coordinates or"));
   assert.doesNotMatch(component, /use client|useEffect|setInterval/);
 });
-test("homepage leads with the propagation plate and retains the sourced structure figures", () => {
+test("the opening complex matches the oxytocin story and retains both coordinate and relay pairs", () => {
   const home = read("src/app/page.tsx");
-  const hero = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── At a glance'));
-  assert.match(hero, /<OxytocinPropagation n=\{nextFigure\(\)\} \/>/);
-  assert.match(home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families')), /<HeroTimeline series=\{series\}/);
+  const order = ["OxytocinStructure", "HeroTimeline", "RetatrutidePropagation", "RetatrutideRelay", "OxytocinPropagation", "OxytocinRelay"];
+  let last = -1;
+  for (const component of order) {
+    const at = home.indexOf("<" + component + " ");
+    assert.ok(at > last, component + " should appear in reading order");
+    last = at;
+  }
+  const opening = home.slice(home.indexOf('<section'), home.indexOf('</section>'));
+  assert.match(opening, /href="\/hormones\/oxytocin"/);
+  assert.match(opening, /<OxytocinStructure n=\{nextFigure\(\)\} \/>/);
+  assert.doesNotMatch(opening, /RetatrutidePropagation|oxytocin-pocket/);
   assert.ok(existsSync("src/components/figure/RetatrutidePropagation.tsx"));
-  const top = home.slice(home.indexOf('{/* ── Hero'), home.indexOf('{/* ── Families'));
-  assert.match(top.slice(0, top.indexOf("<HeroTimeline")), /<RetatrutidePropagation n=\{nextFigure\(\)\} \/>/);
-  assert.doesNotMatch(top.slice(0, top.indexOf("<HeroTimeline")), /oxytocin-pocket/);
   assert.match(home, /frontierReg\.basis/);
+  for (const view of ["complex-480", "complex-960", "complex-1440", "pocket-1440", "ligand-1440"]) {
+    assert.ok(existsSync(`public/artwork/7ryc/${view}.webp`));
+  }
 });

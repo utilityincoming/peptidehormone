@@ -19,6 +19,7 @@ export function SignalPlate({ hormone: h, n }: { hormone: Hormone; n: string }) 
         receptor it acts on and its signaling context. Rails and ticks are positional, not structural.</>
       : <>{h.name} has no single cataloged peptide chain to draw, so the plate starts at the receptor it acts on
         and its signaling context.</>}
+    creditSubject={seq ? "Sequence" : undefined}
     credit={seq ? (seq.sourceUrl ? <a href={seq.sourceUrl}>{seq.source}</a> : seq.source) : <>The receptor and mechanism sources cited in this monograph.</>}
     legend={seq ? [{ label: "Peptide chain and marked sites", role: "ligand" }] : undefined}
     textVersion={<>

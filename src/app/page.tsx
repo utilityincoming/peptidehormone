@@ -1,3 +1,5 @@
+import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
+import { ReferenceIndex } from "@/components/ReferenceIndex";
 import { ReviewDate } from "@/components/Inline";
 import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
@@ -48,23 +50,12 @@ const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
   },
 ];
 
-// Shortcuts under the hero lookup, straight to the most-read monographs. Names
+// Shortcuts to the most-read monographs. Names
 // come from the catalog, and a slug that leaves the catalog drops out.
-const HERO_CHIPS = ["semaglutide", "tirzepatide", "oxytocin", "bpc-157"].flatMap((slug) => {
+const POPULAR_MOLECULES = ["semaglutide", "tirzepatide", "oxytocin", "bpc-157"].flatMap((slug) => {
   const h = getHormone(slug);
   return h ? [{ slug, name: h.name }] : [];
 });
-
-// At-a-glance coverage — counts driven from the data so they never drift.
-// The page is a server component, so the large HORMONES array stays server-side.
-// Each total links to the index it counts.
-const STATS: { n: string; label: string; href: string }[] = [
-  { n: `${referenceCounts.molecules}`, label: "molecules", href: "/catalog" },
-  { n: `${referenceCounts.families}`, label: "signaling families", href: "/families" },
-  { n: `${referenceCounts.essays}`, label: "essays", href: "/insights" },
-  { n: `${referenceCounts.comparisons}`, label: "comparison pages", href: "/compare" },
-  { n: `${referenceCounts.tools}`, label: "tools", href: "/tools" },
-];
 
 // The hero's lineage: native GLP-1 and the three molecules engineered from it,
 // one receptor at a time. Only the presentation lives here — half-lives, the
@@ -141,28 +132,75 @@ export default function Home() {
   return (
     <>
       <JsonLd data={standalonePageLd("/", "Peptide Hormone")} />
-      <SiteHeader inlineSearch="home-molecule-query" />
+      <SiteHeader inlineSearch="home-molecule-query" lookup />
 
       <main id="main" tabIndex={-1} className={`${styles.atlas} flex-1 outline-none`}>
         {/* ── Hero ── */}
         <section className={styles.hero} aria-labelledby="atlas-title">
           <Container className={styles.heroGrid}>
             <div className={styles.heroCopy}>
+              <Kicker>Independent scientific reference</Kicker>
               <h1 id="atlas-title" className={styles.title}>
-                <strong>Nine amino acids</strong>{" "}
-                <span>can make a <strong>uterus contract.</strong></span>
+                Nine amino acids{" "}
+                <span>can make a</span>{" "}
+                <em>uterus contract.</em>
               </h1>
-              <p className="mt-4 max-w-lg leading-7 text-secondary">
+              <p className={styles.deck}>
                 Peptide hormones carry signals. Explore the hormones, the drugs built from them, and the evidence behind each molecule.
               </p>
+              <div className={styles.actions}>
+                <Link href="/hormones/oxytocin" className={styles.primary}>
+                  Explore oxytocin <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/catalog" className={styles.secondary}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 6Q8 3 2 4.5V20q6-1.5 10 1 4-2.5 10-1V4.5Q16 3 12 6v15" />
+                  </svg>
+                  Browse catalog
+                </Link>
+              </div>
             </div>
-            <div className={styles.heroFigure}>
+            <OxytocinStructure n={nextFigure()} />
+          </Container>
+        </section>
+
+        <ReferenceIndex />
+
+        <section className={styles.model} aria-labelledby="half-life-title">
+          <Container className={styles.modelGrid}>
+            <div className={styles.modelCopy}>
+              <Kicker>Interactive pharmacokinetics</Kicker>
+              <h2 id="half-life-title">Native GLP-1 lasts about two minutes. Semaglutide lasts a week.</h2>
+              <p>How much of one dose is left over two weeks? Drag across the chart or use the slider to compare four molecules.</p>
+              <Link href="/tools/compare" prefetch={false}>Compare analogs <span aria-hidden>→</span></Link>
+            </div>
+            <HeroTimeline series={series} />
+            <div className={styles.modelNotes}>
+              <p className="figure-caption">
+                Half-lives are the representative values on each linked monograph.
+                Curves show first-order elimination of one dose — a simplification
+                with no absorption phase or accumulation, and not dosing guidance.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-accent [&_a:hover]:underline [&_a]:underline-offset-4">
+                <Link href="/pipeline">Trial pipeline <span aria-hidden>→</span></Link>
+                <Link href="/catalog">Full catalog <span aria-hidden>→</span></Link>
+                <a href="#families">Hormone families <span aria-hidden>↓</span></a>
+                <Link href="/what-is-a-peptide-hormone">How peptide hormones work <span aria-hidden>→</span></Link>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section className="editorial-section border-b border-ink/10" aria-labelledby="retatrutide-title">
+          <Container>
+            <Kicker>Comparative pharmacology</Kicker>
+            <h2 id="retatrutide-title" className="font-display text-3xl sm:text-4xl">How retatrutide engages three receptors</h2>
+            <div className={styles.pair}>
               <RetatrutidePropagation n={nextFigure()} />
               <RetatrutideRelay n={nextFigure()} />
             </div>
             {frontier && frontierReg && (
-              <div className="col-span-full rounded-[4px] border border-plate-gold/40 bg-plate-gold/[0.06] p-4 text-sm leading-6 text-ink/75 sm:p-5">
-                <p className="font-semibold">Retatrutide</p>
+              <div className="mt-7 border-t border-ink/15 pt-5 text-base leading-6 text-secondary">
                 <p>
                   <span className="font-medium text-accent-amber">
                     U.S. regulatory status
@@ -198,60 +236,6 @@ export default function Home() {
                 </p>
               </div>
             )}
-            <div className={styles.heroLookup}>
-              <form action="/search" method="get" role="search" aria-label="Molecule lookup" className="max-w-lg">
-                <label htmlFor="home-molecule-query" className="sr-only">
-                  Find a molecule
-                </label>
-                <div className="lookup-bar">
-                  <input
-                    id="home-molecule-query"
-                    name="q"
-                    type="search"
-                    required
-                    placeholder="Find a molecule"
-                    className="h-12 min-w-0 flex-1 rounded border border-ink/20 bg-panel px-3 text-base placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
-                  />
-                  <button className="h-12 rounded bg-accent px-4 font-medium text-surface hover:bg-accent/90">
-                    Search
-                  </button>
-                </div>
-              </form>
-              <nav aria-label="Popular molecules" className={styles.heroChips}>
-                <span aria-hidden>Popular</span>
-                {HERO_CHIPS.map((h) => (
-                  <Link key={h.slug} href={`/hormones/${h.slug}`}>{h.name}</Link>
-                ))}
-              </nav>
-            </div>
-          </Container>
-        </section>
-
-        <section className="border-b border-ink/10" aria-labelledby="half-life-title">
-          <Container className="py-10 sm:py-14">
-            <Kicker>Half-life model</Kicker>
-            <h2 id="half-life-title" className="max-w-3xl font-display text-2xl font-semibold sm:text-3xl">Native GLP-1 lasts about two minutes; semaglutide lasts a week</h2>
-            <p className="mb-5 mt-3 max-w-2xl leading-7 text-secondary">How much of one dose is left over two weeks, in a simple model. Drag across the chart or use the slider.</p>
-            <HeroTimeline series={series} />
-            <p className="figure-caption">
-              Half-lives are the representative values on each linked monograph.
-              Curves show first-order elimination of one dose — a simplification
-              with no absorption phase or accumulation, and not dosing guidance.
-            </p>
-            <div className="mt-6">
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-accent [&_a:hover]:underline [&_a]:underline-offset-4">
-                <Link href="/tools/compare" prefetch={false}>Compare analogs <span aria-hidden>→</span></Link>
-                <Link href="/pipeline">Trial pipeline <span aria-hidden>→</span></Link>
-                <Link href="/catalog">Full catalog <span aria-hidden>→</span></Link>
-                <a href="#families">Hormone families <span aria-hidden>↓</span></a>
-              </div>
-              <p className="mt-4 text-sm text-secondary">
-                New to the subject?{" "}
-                <Link href="/what-is-a-peptide-hormone" className="underline underline-offset-2 hover:text-accent">
-                  How peptide hormones work
-                </Link>
-              </p>
-            </div>
           </Container>
         </section>
 
@@ -273,7 +257,7 @@ export default function Home() {
         </section>
 
         {/* ── Families ── */}
-        <section id="families" className={`${styles.families} border-b border-ink/[0.06] editorial-section`}>
+        <section id="families" className="border-b border-ink/[0.06] editorial-section">
           <Container>
             <div className="max-w-2xl">
               <Kicker>Browse by role</Kicker>
@@ -285,25 +269,23 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+            <nav aria-label="Popular molecules" className={styles.shortcuts}>
+              <span>Popular molecules</span>
+              {POPULAR_MOLECULES.map((h) => (
+                <Link key={h.slug} href={`/hormones/${h.slug}`}>{h.name}</Link>
+              ))}
+            </nav>
+            <div className={styles.familyList}>
               {FAMILIES.map((f) => (
                 <Link
                   key={f.slug}
                   href={`/families/${f.slug}`}
-                  className="group flex flex-col bg-surface p-6 transition-colors hover:bg-panel"
+                  className="group flex flex-col transition-colors hover:bg-panel"
                 >
                   {/* Glyph, name and arrow share one row, so the card spends
                       its height on what the family does. */}
                   <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] ${f.accent}`}
-                      style={{
-                        backgroundColor:
-                          "color-mix(in oklab, currentColor 12%, transparent)",
-                      }}
-                    >
-                      <FamilyEmblem slug={f.slug} size={24} />
-                    </span>
+                    <FamilyEmblem slug={f.slug} size={24} />
                     <h3 className={`min-w-0 flex-1 font-display text-lg font-semibold leading-snug ${f.accent}`}>
                       {f.name}
                     </h3>
@@ -328,8 +310,7 @@ export default function Home() {
 
         <section aria-labelledby="oxytocin-title" className="border-b border-ink/[0.06] editorial-section">
           <Container>
-            <div className="mx-auto max-w-3xl">
-              <div>
+            <div>
                 <Kicker>Structure study</Kicker>
                 <h2 id="oxytocin-title" className="font-display text-2xl font-semibold sm:text-3xl">
                   Oxytocin’s ring sits in its receptor’s binding pocket
@@ -340,31 +321,11 @@ export default function Home() {
                 <Link href="/hormones/oxytocin" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">
                   Explore oxytocin <span aria-hidden>→</span>
                 </Link>
-              </div>
             </div>
-            <div id="oxytocin-figure" className="mx-auto mt-10 max-w-3xl scroll-mt-20">
+            <div id="oxytocin-figure" className={styles.pair}>
               <OxytocinPropagation n={nextFigure()} />
               <OxytocinRelay n={nextFigure()} />
             </div>
-          </Container>
-        </section>
-
-        {/* ── At a glance ── */}
-        <section className="border-y border-ink/15">
-          <Container className="py-8 sm:py-10">
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">The catalog in numbers</h2>
-            <ul className={styles.stats}>
-              {STATS.map((s) => (
-                <li key={s.label}>
-                  <Link href={s.href} className="group">
-                    <data value={s.n}>{s.n}</data>
-                    <span>
-                      {s.label}{"\u00a0"}<span aria-hidden className={styles.statArrow}>→</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </Container>
         </section>
 
@@ -406,14 +367,14 @@ export default function Home() {
               </Link>
             )}
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className={styles.reading}>
               {rest.map((post) => {
                 const fam = getFamily(post.family);
                 return (
                   <Link
                     key={post.slug}
                     href={`/insights/${post.slug}`}
-                    className="group flex flex-col overflow-hidden reference-card bg-surface transition-colors hover:bg-panel"
+                    className="group flex flex-col transition-colors hover:bg-panel"
                   >
                     <h3 className="flex"><InsightCover post={post} compact /></h3>
                     <div className="flex flex-1 flex-col p-5">
@@ -475,7 +436,7 @@ export default function Home() {
             </div>
             {/* Three principles in a row under the intro, so the section reads
                 top to bottom instead of leaving a short column beside a tall one. */}
-            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 md:grid-cols-3">
+            <div className={styles.columns}>
               {PRINCIPLES.map((p) => (
                 <div key={p.title} className="bg-surface p-6">
                   <div className="flex items-center gap-3">
@@ -502,7 +463,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-px overflow-hidden reference-card bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={styles.columns}>
               {TOOLS.map((t) => (
                 <Link
                   key={t.href}

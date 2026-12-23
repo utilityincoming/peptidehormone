@@ -1,0 +1,27 @@
+.index { background: var(--mist); border-block: 1px solid var(--rule); }
+.index ul { display: grid; grid-template-columns: .95fr 1.15fr .9fr 1.25fr .75fr; padding-block: 1.75rem; }
+.index li + li { border-left: 1px solid color-mix(in srgb, var(--mineral) 21%, transparent); }
+.index a {
+  display: flex; height: 100%; align-items: center; justify-content: center;
+  gap: clamp(.75rem, 1.4vw, 1.4rem); font-size: 1rem; color: var(--text-secondary);
+}
+.index svg { color: var(--mineral); flex-shrink: 0; }
+.index data { display: block; color: var(--ink); font: 500 clamp(1.9rem, 2.55vw, 2.35rem)/1.03 var(--font-serif); font-variant-numeric: lining-nums tabular-nums; }
+.index a:hover data, .index a:hover { color: var(--mineral); }
+.index a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 63.99rem) {
+  .index svg { width: 1.65rem; }
+  .index a { gap: .6rem; font-size: .875rem; }
+}
+@media (max-width: 51rem) {
+  .index a { flex-direction: column; line-height: 1.25; text-align: center; }
+  .index data { margin-bottom: .25rem; }
+}
+@media (max-width: 39.99rem) {
+  .index ul { padding-block: .9rem; grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 1rem; }
+  .index li:nth-child(4) { grid-column: 1/3; border-left: none; }
+  .index a { font-size: .83rem; gap: .35rem; }
+  .index li:nth-child(n+4) a { flex-direction: row; }
+  .index li:nth-child(n+4) data { display: inline; font-size: 1.35rem; vertical-align: middle; }
+  .index li:nth-child(n+4) svg { width: 1.25rem; }
+}

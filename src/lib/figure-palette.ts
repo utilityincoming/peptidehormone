@@ -74,7 +74,7 @@ export const EVIDENCE_TOKEN: Record<EvidenceTier, string> = {
 // against the other two, so the ligand separates from the receptor by
 // lightness alone and survives grayscale.
 
-export const PLATE_INSET: Pair = { light: "#F7F3EB", dark: "#1E1B18" };
+export const PLATE_INSET: Pair = { light: "#F4F8F8", dark: "#13222E" };
 export const LIGAND_AMBER: Pair = { light: "#B77805", dark: "#FEC06F" };
 
 export const INK_PAIRS = {

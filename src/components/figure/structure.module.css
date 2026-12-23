@@ -1,0 +1,82 @@
+.structure {
+  position: relative;
+  width: 100%;
+  max-width: 40rem;
+  align-self: start;
+  justify-self: center;
+  container-type: inline-size;
+}
+.structure :global(.figure-plate-frame),
+.structure :global(.figure-plate-inset) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.scene { position: relative; aspect-ratio: 600 / 440; }
+.scene picture, .scene picture img, .scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene picture { overflow: hidden; }
+.scene picture img { width: 89%; height: auto; top: -10%; left: 5.5%; }
+.scene > svg { stroke: var(--text-muted); stroke-width: 1; pointer-events: none; }
+.scene circle { fill: var(--ink); stroke: white; stroke-width: 1.5; }
+.scene > span {
+  position: absolute;
+  font: 500 clamp(.78rem, 2.55cqw, 1rem)/1.3 var(--font-interface);
+  color: var(--ink);
+}
+.receptor { right: 83%; top: 20.91%; transform: translateY(-50%); }
+.ligand { left: 83%; top: 7.5%; transform: translateY(-50%); }
+.structure :global(.figure-plate-header) {
+  position: absolute; bottom: auto; top: 61cqw; left: 2%;
+  flex-direction: column; align-items: start; gap: .1rem; border: 0;
+  font: 400 clamp(.68rem, 2.12cqw, .825rem)/1.5 var(--font-identifier);
+  letter-spacing: 0; padding: 0; margin: 0; z-index: 1;
+}
+.structure :global(.figure-plate-header) a { color: var(--mineral); }
+.external { display: inline; margin-left: 3px; vertical-align: baseline; }
+.structure a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.structure :global(.figure-plate-caption) {
+  display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: baseline;
+  justify-content: space-between; max-width: none; margin-top: .5rem;
+  padding-top: .8rem; border-top: 1px solid var(--rule);
+}
+.structure :global(.figure-caption-line) { gap: .75rem; }
+.structure :global(.figure-mark) {
+  font: 500 .75rem var(--font-identifier); color: var(--mineral);
+  text-transform: uppercase; letter-spacing: .045em; border: 0;
+}
+.structure :global(.figure-caption-serif) { font: italic 400 clamp(.88rem, 2.65cqw, 1rem)/1.4 var(--font-serif); }
+.structure summary { font: 400 .8125rem/1.5 var(--font-interface); }
+.structure details[open] { flex-basis: 100%; }
+.structure :global(.figure-credit) a { text-decoration: underline; }
+.expand {
+  position: absolute; bottom: 4%; right: 0; border: 1px solid var(--rule);
+  display: grid; place-items: center; border-radius: 50%; height: 2.65rem; width: 2.65rem;
+  color: var(--ink); background: var(--surface-raised);
+}
+.expand:hover { border-color: var(--mineral); color: var(--mineral); }
+.viewer {
+  width: min(96vw, 50rem); max-height: 96dvh; margin: auto; padding: 1rem clamp(1rem, 3vw, 2rem);
+  background: var(--surface-raised); border: 1px solid var(--rule); color: var(--ink);
+}
+.viewer::backdrop { background: rgb(10 29 44 / .64); }
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer img { position: static; display: block; width: 100%; height: min(61dvh, 87vw); object-fit: contain; }
+.toolbar, .options { display: flex; align-items: center; justify-content: space-between; }
+.toolbar { border-bottom: 1px solid var(--rule); padding-bottom: .5rem; }
+.toolbar strong { font: 500 clamp(1.125rem, 3.4vw, 1.5rem)/1.3 var(--font-serif); }
+.toolbar button { font-size: 1.75rem; width: 44px; height: 44px; line-height: 1; }
+.viewer button { cursor: pointer; }
+.options { justify-content: center; }
+.options button { padding: .62rem clamp(.5rem, 2.5vw, 1.25rem); font-weight: 600; border-bottom: 2px solid var(--rule); }
+.options button[aria-pressed="true"] { border-color: var(--mineral); color: var(--mineral); }
+.viewer p { text-align: center; max-width: 55ch; margin: 1rem auto .5rem; line-height: 1.5; }
+@container (width < 450px) {
+  .structure :global(.figure-plate-header) { top: 58cqw; left: 0; }
+  .structure :global(.figure-caption-line) { gap: .5rem; }
+  .expand { width: 2.35rem; height: 2.35rem; }
+}
+@container (width < 330px) {
+  .structure :global(.figure-plate-header) { top: 58cqw; gap: 0; }
+  .external { display: none; }
+  .ligand { left: auto; right: 0; }
+}

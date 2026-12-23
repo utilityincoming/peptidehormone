@@ -2,36 +2,43 @@ import { FigureGuard } from "@/components/figure/FigureGuard";
 import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Libre_Caslon_Display, Libre_Caslon_Text } from "next/font/google";
+import localFont from "next/font/local";
+import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, siteLd } from "@/lib/jsonld";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Source_Sans_3({
+  variable: "--font-interface",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = IBM_Plex_Mono({
+  variable: "--font-identifier",
+  weight: ["400", "500"],
   subsets: ["latin"],
+  preload: false,
 });
 
-const caslonDisplay = Libre_Caslon_Display({
-  variable: "--font-caslon",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const caslonText = Libre_Caslon_Text({
-  variable: "--font-caslon-text",
-  weight: "400",
+const serif = Source_Serif_4({
+  variable: "--font-editorial",
   style: ["normal", "italic"],
+  weight: "400",
+  preload: false,
   subsets: ["latin"],
-  display: "swap",
+});
+
+// Static optical size 60 for the masthead and large titles. This avoids
+// downloading the full ranges of the weight and optical-size axes.
+const display = localFont({
+  variable: "--font-headline",
+  src: [
+    { path: "../assets/fonts/source-serif-4-display-500.woff2", weight: "500", style: "normal" },
+    { path: "../assets/fonts/source-serif-4-display-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -73,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${caslonDisplay.variable} ${caslonText.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         {/* Keyboard escape hatch past the sticky header and nav. Visually hidden
