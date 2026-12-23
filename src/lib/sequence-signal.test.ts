@@ -2,6 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import amylin from "./structures/amylin.json";
+import cagrilintide from "./structures/cagrilintide.json";
+import exenatide from "./structures/exenatide-receptors.json";
+import insulin from "./structures/insulin.json";
+import liraglutide from "./structures/liraglutide.json";
+import gip from "./structures/gip-receptors.json";
+import glucagon from "./structures/glucagon-receptors.json";
 import glp1 from "./structures/glp-1-receptors.json";
 import semaglutide from "./structures/semaglutide-receptors.json";
 import tirzepatide from "./structures/tirzepatide-receptors.json";
@@ -49,7 +56,7 @@ test("the opening complex matches the oxytocin story and retains both coordinate
 
 function oneLetterSequence(sequence: string[]) {
   const codes: Record<string, string> = {
-    HIS: "H", ARG: "R", TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
+    MET: "M", ASN: "N", HIS: "H", ARG: "R", TYR: "Y", AIB: "X", GLU: "E", GLY: "G", THR: "T", PHE: "F", SER: "S", ASP: "D",
     ILE: "I", LEU: "L", LYS: "K", ALA: "A", GLN: "Q", VAL: "V", TRP: "W", PRO: "P",
   };
   return sequence.map(code => codes[code]).join("");
@@ -86,4 +93,59 @@ test("6X18 covers the native GLP-1(7–36) amide sequence", () => {
   assert.deepEqual([entry.short, entry.id, entry.resolution], ["GLP-1R", "6X18", 2.1]);
   assert.deepEqual([entry.peptideStart, entry.peptideResiduesModelled], [7, 30]);
   assert.equal(glp1.peptideSequence[1], "ALA");
+});
+
+test("Exenatide, GIP and glucagon match the catalog and the observed chain boundaries", () => {
+  for (const [slug, plate, id, chain, length] of [
+    ["exenatide", exenatide, "7LLL", "P", 28],
+    ["gip", gip, "7DTY", "P", 30],
+    ["glucagon", glucagon, "6LMK", "E", 29],
+  ] as const) {
+    const [entry] = plate.structures;
+    assert.equal(oneLetterSequence(plate.peptideSequence), sequenceFor(slug)?.residues);
+    assert.deepEqual([entry.id, entry.peptideChain, entry.peptideStart, entry.peptideResiduesModelled],
+      [id, chain, 1, length]);
+  }
+});
+
+test("the NMR monomer and both insulin chains match the catalog", () => {
+  assert.equal(liraglutide.sequence, sequenceFor("liraglutide")?.residues);
+  assert.equal(liraglutide.sequence[26 - 7], "K");
+  assert.equal(liraglutide.models, 20);
+  assert.deepEqual(sequenceFor("insulin")?.chains?.map(chain => chain.residues), [insulin.aChain, insulin.bChain]);
+  assert.deepEqual(insulin.pairs, ["EF", "GH", "IJ", "KL"]);
+});
+
+test("the eloralintide schematic marks the correct residues", () => {
+  const residues = sequenceFor("eloralintide")!.residues!;
+  assert.equal(residues.length, 37);
+  assert.equal([2, 7, 26, 37].map(position => residues[position - 1]).join(""), "CCKY");
+  assert.deepEqual([...residues.matchAll(/X/g)].map(match => match.index + 1), [1, 11, 15, 22]);
+});
+
+test("human amylin and cagrilintide plates use the catalog forms and deposited chain boundaries", () => {
+  assert.equal(amylin.sequence, sequenceFor("amylin")?.residues);
+  assert.equal(amylin.models, 20);
+  assert.equal(cagrilintide.sequence, sequenceFor("cagrilintide")?.residues);
+  assert.deepEqual(cagrilintide.structures.map(s => [s.short, s.id, s.peptideChain, s.peptideResiduesModelled]), [
+    ["AMY1", "9BP3", "P", 37], ["AMY2", "9BQ3", "P", 37], ["AMY3", "9BTW", "P", 37], ["CTR", "9BUB", "P", 37],
+  ]);
+  const other = cagrilintide.alternate;
+  assert.deepEqual([other.id, other.peptideChain, other.peptideResiduesModelled], ["9UWQ", "D", 31]);
+});
+
+test("analog maps identify the catalog substitutions, linker and lipid sites", () => {
+  const analog = sequenceFor("pramlintide")!.residues!;
+  const changed = [...amylin.sequence].flatMap((letter, i) => letter === analog[i] ? [] : [letter + (i + 1) + analog[i]]);
+  assert.deepEqual(changed, ["A25P", "S28P", "S29P"]);
+  assert.equal(sequenceFor("amycretin")!.residues!.slice(30, 35), "KGGGG");
+  for (const [slug, length, lysine, modified] of [
+    ["amycretin", 68, 31, [2]], ["survodutide", 29, 24, [2]], ["brenipatide", 39, 17, [2, 13, 20, 25]],
+  ] as const) {
+    const seq = sequenceFor(slug)!;
+    assert.equal(seq.residues?.length, length);
+    assert.equal(seq.residues?.[lysine - 1], "K");
+    assert.equal(seq.marks.find(m => m.kind === "acylation")?.at, lysine);
+    assert.deepEqual([...seq.residues!.matchAll(/X/g)].map(match => match.index + 1), modified);
+  }
 });

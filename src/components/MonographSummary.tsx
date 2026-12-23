@@ -9,7 +9,7 @@ import styles from "./monograph.module.css";
 const HEMOPRESSIN_NOTE =
   "Another nonapeptide: hemopressin (PVNFKFLSH), a hemoglobin fragment, acts as an inverse agonist at the CB1 cannabinoid receptor in rodent and cell studies (Heimann et al., PNAS 2007).";
 
-export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
+export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: Hormone; illustrated?: boolean }) {
   const seq = sequenceFor(h.slug);
   const count = seq?.residues?.length ?? seq?.chains?.reduce((sum, chain) => sum + chain.residues.length, 0);
   return (
@@ -19,7 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {(h.slug === "glp-1" || h.slug === "semaglutide" || h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
+          {illustrated && h.slug !== "oxytocin" && !!count && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && (h.slug === "oxytocin" || h.slug === "semaglutide" || h.slug === "tirzepatide");
+  const indication = regulatory?.status === "approved" && ["pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,8 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {h.slug === "gip" && <> {h.lead}</>}
+          {indication && h.slug === "glucagon" && <> Glucagon products such as Baqsimi and Gvoke treat severe hypoglycemia.</>}
           {h.slug === "glp-1" && <> FDA approvals apply to medicines such as semaglutide that activate the GLP-1 receptor.</>}
           {indication && h.slug === "oxytocin" && <> {h.availability}</>}
           {indication && h.slug === "semaglutide" && (
@@ -59,9 +61,83 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             <> Mounjaro treats type 2 diabetes. Zepbound is approved for chronic weight management in eligible patients
               and for moderate to severe obstructive sleep apnea in adults with obesity.</>
           )}
-          {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
+          {indication && h.slug === "insulin" && <> Recombinant human insulin treats diabetes.</>}
+          {indication && h.slug === "exenatide" && <> The FDA approved Byetta and Bydureon for type 2 diabetes. The manufacturer discontinued Byetta in the US.</>}
+          {indication && h.slug === "liraglutide" && <> Victoza treats type 2 diabetes. Saxenda is approved for chronic weight management in eligible patients.</>}
+          {indication && h.slug === "pramlintide" && <> Symlin supplements mealtime insulin in type 1 or type 2 diabetes
+            when optimal insulin therapy alone falls short of glucose goals.</>}
+          {h.slug === "amylin" && <> {h.lead}</>}
+          {["eloralintide", "retatrutide", "cagrilintide", "amycretin", "survodutide", "brenipatide"].includes(h.slug)
+            && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "cagrilintide" && <>
+        <p><a href="#evidence" className={styles.investigation}>Cagrilintide alone</a>{" "}
+          At 26 weeks in phase 2, mean weight loss ranged from 6.0% to 10.8% across doses, versus 3.0% with placebo.</p>
+        <p><a href="#evidence" className={styles.investigation}>CagriSema</a>{" "}
+          In REDEFINE 1, mean weight loss at 68 weeks was 20.4% with cagrilintide plus semaglutide and 3.0% with placebo.</p>
+      </>}
+      {h.slug === "amylin" && <>
+        <p><a href="#mechanism" className={styles.investigation}>After meals</a>{" "}
+          Amylin helps limit glucagon release as food moves from the stomach into the intestine.</p>
+        <p><Link href="/hormones/pramlintide" className={styles.investigation}>Pramlintide</Link>{" "}
+          The approved analog differs from human amylin at three positions.</p>
+      </>}
+      {h.slug === "pramlintide" && <>
+        <p><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff#section-1"
+          className={styles.investigation}>Boxed warning</a>{" "}
+          Using Symlin with insulin increases the risk of severe hypoglycemia, particularly in type 1 diabetes.</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          The Symlin label reports about 48 minutes in healthy participants.</p>
+      </>}
+      {h.slug === "amycretin" && <>
+        <p><a href="#mechanism" className={styles.investigation}>Zenagamtide</a>{" "}
+          This is another name for amycretin. Four glycine residues connect its two active regions.</p>
+        <p><a href="#evidence" className={styles.investigation}>Clinical studies</a>{" "}
+          Early trials studied oral and injected forms separately. The phase 3 AMAZE records describe the study designs.</p>
+      </>}
+      {h.slug === "survodutide" && <>
+        <p><a href="#evidence" className={styles.investigation}>Obesity</a>{" "}
+          At 46 weeks, mean weight loss was 14.9% in the planned 4.8 mg group and 2.8% with placebo.</p>
+        <p><a href="#evidence" className={styles.investigation}>Liver disease</a>{" "}
+          A separate phase 2 trial found improvement in MASH without worsening fibrosis in 62% of the 4.8 mg group
+          and 14% of the placebo group at 48 weeks.</p>
+      </>}
+      {h.slug === "brenipatide" && <>
+        <p><a href="#evidence" className={styles.investigation}>Phase 3 trials</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Phase 1 findings</a>{" "}
+          The sponsor reported drug concentrations and weight change. Psychiatric outcomes remain open questions.</p>
+      </>}
+      {h.slug === "eloralintide" && <>
+        <p><a href="#evidence" className={styles.investigation}>Eloralintide alone</a>{" "}
+          In a 48-week phase 2 trial of 263 adults without type 2 diabetes, the efficacy analysis estimated
+          mean weight loss of about 20% with 9 mg and 0.4% with placebo.</p>
+        <p><a href="#evidence" className={styles.investigation}>With tirzepatide</a>{" "}
+          Lilly reported results from a separate trial in adults with obesity and type 2 diabetes.</p>
+      </>}
+      {h.slug === "liraglutide" && <p><a href="#evidence" className={styles.investigation}>Cardiovascular outcomes</a>{" "}{h.lead}</p>}
+      {h.slug === "insulin" && <>
+        <p><a href="#mechanism" className={styles.investigation}>Insulin secretion</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          Circulating insulin has a half-life of about 4–6 minutes. Injected preparations can act for hours.</p>
+      </>}
+      {h.slug === "exenatide" && <>
+        <p><a href="#mechanism" className={styles.investigation}>DPP-4 resistance</a>{" "}
+          Glycine at position 2 helps exenatide resist the enzyme that cleaves human GLP-1.</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          The 2.4-hour estimate applies to immediate-release exenatide.</p>
+      </>}
+      {h.slug === "gip" && <>
+        <p><a href="#evidence" className={styles.investigation}>Incretin effect</a>{" "}
+          In six volunteers, oral glucose triggered more insulin release than an infusion at matched blood glucose levels. The study could not isolate GIP’s contribution.</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          Native GIP circulates with a half-life of about 5–7 minutes.</p>
+      </>}
+      {h.slug === "glucagon" && <>
+        <p><a href="#evidence" className={styles.investigation}>Liver response</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          The circulating hormone has a half-life of about 3–6 minutes.</p>
+      </>}
       {h.slug === "glp-1" && <>
         <p><a href="#evidence" className={styles.investigation}>Insulin secretion</a>{" "}{h.lead}</p>
         <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
@@ -85,6 +161,35 @@ const claimHeadings = new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],
   ])],
+  ["amylin", new Map([["10.1073/pnas.84.23.8628", "Isolation from human islets"], ["26071095", "Physiology review"]])],
+  ["pramlintide", new Map([["Symlin §11", "Molecular structure"], ["Symlin §1", "US indication"]])],
+  ["cagrilintide", new Map([
+    ["40204768", "Receptor structures"],
+    ["34798060", "Cagrilintide alone · phase 2"],
+    ["40544433", "REDEFINE 1 · with semaglutide"],
+  ])],
+  ["amycretin", new Map([["40550229", "Early human studies"], ["NCT07668414", "AMAZE · phase 3 protocols"]])],
+  ["survodutide", new Map([
+    ["36356832", "Receptor activity · preclinical studies"],
+    ["38330987", "Obesity · phase 2"],
+    ["38847460", "MASH · phase 2 biopsy endpoint"],
+  ])],
+  ["brenipatide", new Map([
+    ["Goldsmith et al., poster P-175", "Phase 1 · sponsor poster"],
+    ["NCT07219966", "RENEW · alcohol use disorder"],
+    ["NCT07412756", "RENEW · major depressive disorder"],
+    ["NCT07219173", "Asthma · phase 2 protocol"],
+  ])],
+  ["eloralintide", new Map([
+    ["41109426", "Receptor selectivity · cell assays"],
+    ["41207310", "Eloralintide alone · phase 2"],
+    ["NCT06603571", "With tirzepatide · phase 2b sponsor report"],
+  ])],
+  ["insulin", new Map([["33261522", "Discovery of insulin · historical review"]])],
+  ["exenatide", new Map([["1313797", "Isolation of exendin-4"], ["12832104", "DPP-4 cleavage"]])],
+  ["liraglutide", new Map([["27295427", "LEADER · cardiovascular outcomes"], ["NCT04775082", "SCALE Kids · registry results"]])],
+  ["gip", new Map([["3522621", "Human study · oral and intravenous glucose"]])],
+  ["glucagon", new Map([["12626323", "Hepatic glucose production · review"]])],
   ["glp-1", new Map([["17928588", "DPP-4 cleavage · physiology review"]])],
   ["semaglutide", new Map([
     ["33567185", "STEP 1 · weight change"],
@@ -109,11 +214,11 @@ const claimHeadings = new Map([
 export function ClaimHeading({ slug, sources }: { slug: string; sources: Hormone["factSources"][number] }) {
   const headings = claimHeadings.get(slug);
   if (!headings) return null;
-  for (const { url } of sources) {
+  for (const { url, label } of sources) {
     const id = url.startsWith("https://doi.org/")
       ? url.slice("https://doi.org/".length)
       : url.match(/^https:\/\/(?:pubmed\.ncbi\.nlm\.nih\.gov\/|clinicaltrials\.gov\/study\/)(\w+)/)?.[1];
-    const heading = id && headings.get(id);
+    const heading = headings.get(id ?? label);
     if (heading) return <strong>{heading}</strong>;
   }
   return null;

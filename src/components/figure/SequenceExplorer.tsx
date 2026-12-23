@@ -1,0 +1,94 @@
+"use client";
+
+import { useState } from "react";
+import { ink } from "@/lib/figure-palette";
+import styles from "./structure.module.css";
+
+const line = ink("receptor", "metabolic");
+const amber = ink("ligand", "metabolic");
+const paper = ink("inset", "metabolic");
+const text = ink("ink", "metabolic");
+
+function Bead({ x, y, active, letter }: { x: number; y: number; active: boolean; letter: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`} data-selected={active}>
+      <circle r="15" fill={paper} stroke={line} strokeWidth="1.6" />
+      {active && <circle r="13" fill={amber} fillOpacity=".25" stroke={amber} strokeWidth="3" />}
+      <text y="6" fontSize="18" fontWeight="600">{letter}</text>
+    </g>
+  );
+}
+
+function Chain({ residues, sites }: { residues: string; sites: number[] }) {
+  const rows = Math.ceil(residues.length / 10);
+  const points = Array.from(residues, (letter, i) => {
+    const row = Math.floor(i / 10);
+    const col = row % 2 ? 9 - i % 10 : i % 10;
+    return { letter, x: 30 + col * 38, y: 25 + row * 58 };
+  });
+  const path = points.map(({ x, y }, i) => {
+    if (!i) return `M${x} ${y}`;
+    if (i % 10) return `H${x}`;
+    const bend = x < 100 ? -36 : 36;
+    return `c${bend} 0 ${bend} 58 0 58`;
+  }).join(" ");
+  return (
+    <svg viewBox={`0 0 402 ${rows * 58 + 7}`} aria-hidden="true" textAnchor="middle" fill={text}>
+      <path d={path} stroke={line} strokeWidth="2" fill="none" />
+      {points.map(({ x, y, letter }, i) => (
+        <g key={i}>
+          <Bead x={x} y={y} active={sites.includes(i + 1)} letter={letter} />
+          <text x={x} y={y + 31} fontSize="15">{i + 1}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Alignment({ native, residues, sites }: { native: string; residues: string; sites: number[] }) {
+  return (
+    <svg viewBox="0 0 402 218" aria-hidden="true" textAnchor="middle" fill={text}>
+      <g textAnchor="start" fontSize="16" fontWeight="600">
+        <text x="10" y="24">Human amylin</text>
+        <text x="10" y="207">Pramlintide</text>
+      </g>
+      <path d="M25 56H377M25 161H377" stroke={line} strokeWidth="2" />
+      {Array.from(native.slice(22, 31), (letter, i) => {
+        const at = i + 23;
+        const x = 25 + i * 44;
+        const active = sites.includes(at);
+        return (
+          <g key={at}>
+            <Bead x={x} y={56} active={active} letter={letter} />
+            {letter !== residues[at - 1] &&
+              <path d={`M${x} 76v16m0 29v19m-6-6 6 6 6-6`} stroke={active ? amber : line} strokeWidth="2.5" fill="none" />}
+            <text x={x} y="113" fontSize="16" fontWeight={active ? 700 : 400}>{at}</text>
+            <Bead x={x} y={161} active={active} letter={residues[at - 1]} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function SequenceExplorer({ residues, native, features }: {
+  residues: string;
+  native?: string;
+  features: { label: string; sites: number[]; detail: string }[];
+}) {
+  const [index, select] = useState(0);
+  const { sites, detail } = features[index];
+  return (
+    <div className={styles.explorer}>
+      <div role="group" aria-label="Highlight sequence features" className={styles.switcher}>
+        {features.map(({ label }, i) => (
+          <button type="button" key={label} aria-pressed={i === index} onClick={() => select(i)}>{label}</button>
+        ))}
+      </div>
+      {native
+        ? <Alignment residues={residues} native={native} sites={sites} />
+        : <Chain residues={residues} sites={sites} />}
+      <p aria-live="polite">{detail}</p>
+    </div>
+  );
+}

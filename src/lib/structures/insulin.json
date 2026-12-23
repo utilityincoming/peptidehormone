@@ -1,0 +1,23 @@
+{
+  "id": "6SOF",
+  "title": "human insulin receptor ectodomain bound by 4 insulin",
+  "sourceSha256": "fd44370e3300b2c5f82c1467887005ad8f086a51ad2a12fc95b85c7097707ec0",
+  "resolution": 4.3,
+  "year": 2020,
+  "doi": "10.1083/jcb.201907210",
+  "pmid": 31727777,
+  "receptorChains": {
+    "A": 719,
+    "B": 162,
+    "C": 719,
+    "D": 162
+  },
+  "pairs": [
+    "EF",
+    "GH",
+    "IJ",
+    "KL"
+  ],
+  "aChain": "GIVEQCCTSICSLYQLENYCN",
+  "bChain": "FVNQHLCGSHLVEALYLVCGERGFFYTPKT"
+}

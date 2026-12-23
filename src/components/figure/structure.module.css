@@ -114,7 +114,7 @@
 
 .structure .accession { text-decoration: underline; text-underline-offset: .22em; padding-block: .3rem; }
 
-/* Anchor the two leader lines to the aligned GLP-1R projections at every size. */
+/* Anchor the two leader lines to the aligned receptor projections at every size. */
 .annotated .thumbnail { position: relative; display: block; aspect-ratio: 600 / 480; margin-top: .65rem; }
 .annotated .thumbnail img { width: 53.333333%; }
 .annotated .thumbnail svg:first-of-type {
@@ -124,8 +124,55 @@
 .annotated .thumbnail span { position: absolute; transform: translateY(-50%); }
 .annotated span:first-of-type { right: 80%; top: 59.79%; }
 .annotated span:last-of-type { left: 70%; top: 24.17%; }
-.annotated .thumbnail svg:last-of-type {
+:is(.molecule, .annotated) .thumbnail svg:last-of-type {
   position: absolute; bottom: 3%; right: 0; width: 2.5rem; height: 2.5rem;
   padding: .65rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface-raised);
 }
-.annotated .thumbnail:hover svg:last-of-type { border-color: var(--mineral); }
+:is(.molecule, .annotated) .thumbnail:hover svg:last-of-type { border-color: var(--mineral); }
+
+.molecule .thumbnail { position: relative; display: block; }
+.legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem;
+  font: 500 clamp(.78rem, 2.5cqw, 1rem)/1.5 var(--font-interface);
+}
+.legend .key:first-child::before { background: #ee7817; }
+.legend .key:last-child::before, .legend[data-target=true] .key:first-child::before { background: #147983; }
+.legend[data-target=true] .key:last-child::before { background: #a064b8; }
+
+.switcher {
+  display: flex; margin-top: .8rem; border-bottom: 1px solid var(--rule);
+  font: 550 clamp(.85rem, 3cqw, 1rem)/1.4 var(--font-interface);
+}
+.switcher button {
+  flex: 1; padding: .55rem .2rem; min-height: 44px; cursor: pointer;
+  color: var(--text-secondary); border-bottom: 2px solid transparent;
+}
+.switcher button:hover { color: var(--ink); }
+.switcher button[aria-pressed="true"] {
+  color: var(--plate-receptor-text); border-bottom-color: var(--plate-receptor-text);
+  background: var(--plate-inset);
+}
+@media (scripting: none) { .switcher { display: none; } }
+.record {
+  display: flex; gap: 1em; align-items: baseline; margin-top: .5rem;
+  font: 400 clamp(.73rem, 2.6cqw, .9rem)/1.45 var(--font-identifier);
+}
+.record span:first-child { margin-right: auto; }
+.record + .thumbnail img { width: 86%; }
+.record ~ .legend .key:nth-child(2)::before { background: #147983; }
+.record ~ .legend .key:nth-child(3)::before { background: #a064b8; }
+@media (max-width: 420px) {
+  .options:has(button:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+.explorer svg {
+  max-width: 28rem;
+  display: block; width: 100%; margin: 1.15rem auto .85rem;
+  font-family: var(--font-identifier);
+}
+.explorer p {
+  border-left: 3px solid var(--plate-ligand); padding-inline: .8rem .2rem;
+  color: var(--ink); font: 400 clamp(.9rem, 3cqw, 1.08rem)/1.48 var(--font-interface);
+  min-height: 4.44em; margin-bottom: .9rem; overflow-wrap: anywhere;
+}
+.explorer [data-selected="true"] text { font-weight: 750; }

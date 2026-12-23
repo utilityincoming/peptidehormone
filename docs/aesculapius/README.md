@@ -99,7 +99,7 @@ The two structures show binding. The evidence section distinguishes experiments 
 
 ## Semaglutide and GLP-1R
 
-[Zhang and colleagues](https://doi.org/10.1016/j.celrep.2021.109374) deposited the semaglutide complex as [7KI0](https://www.rcsb.org/structure/7KI0), a 2.50 Å cryo-EM model. The companion entry 7KI1 contains taspoglutide. The [annotated plate](../../src/components/figure/Glp1Structure.tsx) labels semaglutide and the human GLP-1 receptor directly on the 7KI0 projection. The two leader lines depend on the camera settings and the 2:3 image aspect ratio.
+[Zhang and colleagues](https://doi.org/10.1016/j.celrep.2021.109374) deposited the semaglutide complex as [7KI0](https://www.rcsb.org/structure/7KI0), a 2.50 Å cryo-EM model. The companion entry 7KI1 contains taspoglutide. The [annotated plate](../../src/components/figure/SingleReceptorStructure.tsx) labels semaglutide and the human GLP-1 receptor directly on the 7KI0 projection. The two leader lines depend on the camera settings and the 2:3 image aspect ratio.
 
 Chain R has 384 modeled receptor residues. The 31-residue semaglutide sequence uses GLP-1 numbering, starting at His7. Chain P covers His7 through Arg36. The isolated peptide view includes the modeled linker fragment (WF1) attached to Lys26, the twentieth residue in the sequence. The coordinates omit Gly37 and the C18 fatty diacid. The [source record](../../src/lib/structures/semaglutide-receptors.json) retains the complete sequence for comparison with the monograph.
 
@@ -115,13 +115,66 @@ npm run test:browser -- tests/browser/incretin-structure.spec.ts
 
 [Zhang et al., Molecular Cell (2020)](https://doi.org/10.1016/j.molcel.2020.09.020) deposited [6X18](https://www.rcsb.org/structure/6X18), a 2.10 Å cryo-EM model. Chain R contains 384 modeled human receptor residues. Chain P is a synthetic copy of native GLP-1(7–36) amide. All 30 residues from His7 through Arg36 match [the catalog sequence](../../src/lib/sequences.ts). The amide assignment comes from the deposited entity description.
 
-The [source record](../../src/lib/structures/glp-1-receptors.json) identifies the peer-reviewed article in the mmCIF citation loop. The [shared plate](../../src/components/figure/Glp1Structure.tsx) uses the semaglutide camera settings. Check both label endpoints against each projection if the camera changes. Run from the repository root, optionally passing a directory containing `6X18.cif` to the renderer.
+The [source record](../../src/lib/structures/glp-1-receptors.json) identifies the peer-reviewed article in the mmCIF citation loop. The [shared plate](../../src/components/figure/SingleReceptorStructure.tsx) uses the semaglutide camera settings. Check both label endpoints against each projection if the camera changes. Run from the repository root, optionally passing a directory containing `6X18.cif` to the renderer.
 
 ```sh
 python -B scripts/render-glp-1.py
 git diff --exit-code -- public/artwork/glp-1
 npm run test:browser -- tests/browser/incretin-structure.spec.ts
 ```
+
+## GIP and glucagon
+
+The single-receptor plate also shows two native ligands that share targets with retatrutide.
+
+| Ligand | Model | Receptor chain R | Peptide coordinates | Study |
+| --- | --- | --- | --- | --- |
+| GIP | [7DTY](https://www.rcsb.org/structure/7DTY), 2.98 Å | 367 modeled residues of engineered human GIPR | P, 1–30 of 42 | [Zhao et al.](https://doi.org/10.7554/eLife.68719) |
+| Glucagon | [6LMK](https://www.rcsb.org/structure/6LMK), 3.70 Å | 395 modeled residues of human GCGR | E, 1–29 of 29 | [Qiao et al.](https://doi.org/10.1126/science.aaz5346) |
+
+The GIP ribbon ends at Lys30. Residues 31–42 have no modeled coordinates. The glucagon plate uses the Gs-bound complex. Both views omit the G protein and nanobody. Run `python -B scripts/render-native-hormones.py` from the repository root, optionally passing the directory containing `7DTY.cif`, `6LMK.cif` and `7LLL.cif`.
+
+## Eloralintide and AMY1
+
+[7TYF](https://www.rcsb.org/structure/7TYF) shows human AMY1 with rat amylin. The [study](https://doi.org/10.1126/science.abm9609) used cryo-EM at 2.20 Å. The receptor plate keeps the calcitonin receptor (R, 367 modeled protein Cα atoms) and RAMP1 (E, 112) in the deposited conformation. It excludes rat amylin (P), signaling proteins and lipids. The third view isolates RAMP1. Counting protein Cα atoms excludes the nine palmitate atoms named CA on chain R.
+
+A search by eloralintide, LY3841136, LY-3841136 and peptide sequence found no matching deposited eloralintide complex. Keep the receptor-only caption and the distinction in the transcript. The [sequence map](../../src/components/figure/EloralintideMap.tsx) reads the USAN-based catalog sequence and labels. Its rows represent sequence order, with no inferred binding pose. See [PubChem CID 175663130](https://pubchem.ncbi.nlm.nih.gov/compound/175663130).
+
+## Other metabolic structures
+
+| Monograph | Entry | Scope |
+| --- | --- | --- |
+| Exenatide | [7LLL](https://www.rcsb.org/structure/7LLL) · cryo-EM, 3.70 Å | Human GLP-1R (R) with exendin-4 (P). Only His1 through Asn28 of the 39 residues have coordinates. |
+| Liraglutide | [9YT1](https://www.rcsb.org/structure/9YT1) · solution NMR | Monomer in buffer. Model 1 shows the C16 group and γ-glutamate linker on chain A residue 20 (GLP-1 Lys26). The ensemble overlays all 20 backbones after fitting the Cα positions to model 1. |
+| Insulin | [6SOF](https://www.rcsb.org/structure/6SOF) · cryo-EM, 4.30 Å | Saturated human receptor ectodomain (A/B and C/D). All four insulin pairs (E/F, G/H, I/J, K/L) have the catalog A and B sequences. The chains view isolates E/F. |
+
+Use the native hormone renderer above for exendin-4. Run `python -B scripts/render-metabolic.py` for 7TYF, 9YT1 and 6SOF. Pass a directory containing the uppercase mmCIF files to render offline, optionally followed by one slug. The renderer checks the source digests against the [structure records](../../src/lib/structures), verifies modeled protein counts for the receptor plates and checks both lipid linkages in 9YT1. The pages ship responsive WebP previews and load the selected full-size view on demand.
+
+## Amylin and cagrilintide
+
+The amylin page uses human amylin in SDS micelles at pH 7.3 ([2L86](https://www.rcsb.org/structure/2L86), [Nanga et al.](https://doi.org/10.1016/j.bbamem.2011.06.012)). Model 1 shows the 37-residue peptide and its Cys2–Cys7 ring. The third view overlays 20 NMR models after fitting their Cα atoms. No receptor was present.
+
+The [cagrilintide viewer](../../src/components/figure/CagrilintideViewer.tsx) switches among four primary structures from [Cao et al.](https://doi.org/10.1038/s41467-025-58680-y). Each contains all 37 residues in chain P. Chain R is the human calcitonin receptor (CTR). Where present, chain E identifies the receptor activity-modifying protein. The illustrations omit the lipid attachment, G protein and stabilizing antibody. Receptor selection changes the coordinates, legend, accession and resolution together.
+
+| Receptor | Cryo-EM record | Modeled receptor residues |
+| --- | --- | --- |
+| AMY1 | [9BP3](https://www.rcsb.org/structure/9BP3) · 2.20 Å | CTR 369, RAMP1 114 |
+| AMY2 | [9BQ3](https://www.rcsb.org/structure/9BQ3) · 2.80 Å | CTR 361, RAMP2 111 |
+| AMY3 | [9BTW](https://www.rcsb.org/structure/9BTW) · 3.00 Å | CTR 369, RAMP3 114 |
+| CTR alone | [9BUB](https://www.rcsb.org/structure/9BUB) · 2.30 Å | CTR 368, bypass conformation |
+
+The AMY1 dialog also includes [9UWQ](https://www.rcsb.org/structure/9UWQ) from [Gu et al.](https://doi.org/10.1038/s41401-025-01635-2). The independent model resolves cagrilintide residues 1–31 in chain D. The rendering ends at that boundary. The text alternative provides direct links to all five records and full images.
+
+To reproduce these figures, use the metabolic renderer above with the slug `amylin` or `cagrilintide`. Place the corresponding uppercase `.cif` files in the input directory. The [metadata](../../src/lib/structures/cagrilintide.json) pins the file digests, author chains and coordinate counts. The sequence checks compare the modeled positions with the catalog.
+
+## Analog sequence maps
+
+Searches by compound name, development identifiers and sequence returned no verified intact matching complexes for these four peptides. The San45 and San385 structures contain pramlintide analogs. Short GLP-1 matches cannot describe the complete amycretin chain. The [maps](../../src/components/figure/AnalogMap.tsx) therefore show positions along the [catalog sequences](../../src/lib/sequences.ts). The turns only arrange the rows for reading.
+
+- **Pramlintide** compares residues 23–31 of human amylin and pramlintide. The [Symlin label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff) identifies the substitutions at 25, 28 and 29, approved use and boxed warning.
+- **Amycretin** highlights residues 1–31, the four-glycine linker and residues 36–68. The WHO lists the molecule as zenagamtide in Proposed INN List 133, p. 707.
+- **Survodutide** marks Ac4c2, Lys24 and the terminal Ala29 amide using the USAN statement of 28 February 2024.
+- **Brenipatide** distinguishes D-Tyr1, the two Aib residues, the two α-methylated residues and Lys17 using the USAN statement of 28 May 2025.
 
 ## Extension order
 

@@ -80,7 +80,11 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
   }
 });
 
-for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide", "/hormones/glp-1", "/hormones/semaglutide", "/insights/glp-1-signaling", "/methodology"]) {
+for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide",
+  "/hormones/cagrilintide", "/hormones/amylin", "/hormones/pramlintide",
+  "/hormones/amycretin", "/hormones/survodutide", "/hormones/brenipatide",
+  "/hormones/eloralintide", "/hormones/liraglutide", "/hormones/exenatide", "/hormones/insulin",
+  "/hormones/gip", "/hormones/glucagon", "/hormones/glp-1", "/hormones/semaglutide", "/insights/glp-1-signaling", "/methodology"]) {
   test(`axe scans ${route}`, async ({ page }) => {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
