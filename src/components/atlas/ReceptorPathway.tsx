@@ -509,7 +509,7 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: string[
     sources: [["P11717", "IGF2R"], ["10.1038/SJ.EMBOJ.7601938", "IGF-2 recognition"]],
     views: [
       { label: "Clearance", steps: [["IGF-2", "Outside cell", "igf-2"], ["IGF2R", "Domain 11"], ["Lysosome", "Degradation"]],
-        verbs: ["binds", "routes to"], text: "IGF2R carries IGF-2 into the endosomal pathway for degradation. Less free hormone remains to activate IGF1R and insulin receptor isoform A." },
+        verbs: ["binds", "routes to"], text: "IGF2R carries IGF-2 into the endosomal pathway for degradation. Less hormone remains to activate IGF1R and insulin receptor isoform A." },
       { label: "Sorting", steps: [["Enzyme", "M6P tag"], ["IGF2R", "Golgi"], ["Endosome", "Delivery"]],
         verbs: ["binds", "routes to"], text: "The same receptor recognizes mannose 6-phosphate tags on lysosomal enzymes at other sites. It sorts these enzymes from the Golgi into carriers that deliver them to endosomes." },
     ],

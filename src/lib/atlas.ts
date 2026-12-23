@@ -98,7 +98,7 @@ export const ATLAS = [
   { id: "NPR3", symbol: "NPR3", name: "Natriuretic peptide receptor C", family: "cardiovascular",
     lead: "NPR-C captures natriuretic peptides at the cell surface and helps remove them from circulation. Compare how three peptide rings fit between its outer domains." },
   { id: "IGF2R", symbol: "IGF2R", name: "IGF-2 receptor", family: "growth-repair",
-    lead: "IGF2R captures IGF-2 and carries it into cells for degradation. By reducing free IGF-2, this receptor limits how much reaches growth-promoting receptors." },
+    lead: "IGF2R captures IGF-2 and carries it into cells for degradation. By removing IGF-2, this receptor limits how much reaches growth-promoting receptors." },
   { id: "AMY", symbol: "AMY", name: "Amylin receptors", family: "incretins-metabolic",
     lead: "A single calcitonin receptor can pair with three different partners. Switch between them to see how each accommodates cagrilintide." },
   { id: "INSR_A", symbol: "IR-A", name: "Insulin receptor isoform A", family: "growth-repair",
