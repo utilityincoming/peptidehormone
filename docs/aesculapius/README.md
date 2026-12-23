@@ -99,7 +99,7 @@ The two structures show binding. The evidence section distinguishes experiments 
 
 ## Semaglutide and GLP-1R
 
-[Zhang and colleagues](https://doi.org/10.1016/j.celrep.2021.109374) deposited the semaglutide complex as [7KI0](https://www.rcsb.org/structure/7KI0), a 2.50 Å cryo-EM model. The companion entry 7KI1 contains taspoglutide. The [annotated plate](../../src/components/figure/SemaglutideStructure.tsx) labels semaglutide and the human GLP-1 receptor directly on the 7KI0 projection. The two leader lines depend on the camera settings and the 2:3 image aspect ratio.
+[Zhang and colleagues](https://doi.org/10.1016/j.celrep.2021.109374) deposited the semaglutide complex as [7KI0](https://www.rcsb.org/structure/7KI0), a 2.50 Å cryo-EM model. The companion entry 7KI1 contains taspoglutide. The [annotated plate](../../src/components/figure/Glp1Structure.tsx) labels semaglutide and the human GLP-1 receptor directly on the 7KI0 projection. The two leader lines depend on the camera settings and the 2:3 image aspect ratio.
 
 Chain R has 384 modeled receptor residues. The 31-residue semaglutide sequence uses GLP-1 numbering, starting at His7. Chain P covers His7 through Arg36. The isolated peptide view includes the modeled linker fragment (WF1) attached to Lys26, the twentieth residue in the sequence. The coordinates omit Gly37 and the C18 fatty diacid. The [source record](../../src/lib/structures/semaglutide-receptors.json) retains the complete sequence for comparison with the monograph.
 
@@ -108,6 +108,18 @@ The [renderer](../../scripts/render-semaglutide.py) checks the mmCIF digest, str
 ```sh
 python -B scripts/render-semaglutide.py
 git diff --exit-code -- public/artwork/semaglutide
+npm run test:browser -- tests/browser/incretin-structure.spec.ts
+```
+
+## Native GLP-1 and GLP-1R
+
+[Zhang et al., Molecular Cell (2020)](https://doi.org/10.1016/j.molcel.2020.09.020) deposited [6X18](https://www.rcsb.org/structure/6X18), a 2.10 Å cryo-EM model. Chain R contains 384 modeled human receptor residues. Chain P is a synthetic copy of native GLP-1(7–36) amide. All 30 residues from His7 through Arg36 match [the catalog sequence](../../src/lib/sequences.ts). The amide assignment comes from the deposited entity description.
+
+The [source record](../../src/lib/structures/glp-1-receptors.json) identifies the peer-reviewed article in the mmCIF citation loop. The [shared plate](../../src/components/figure/Glp1Structure.tsx) uses the semaglutide camera settings. Check both label endpoints against each projection if the camera changes. Run from the repository root, optionally passing a directory containing `6X18.cif` to the renderer.
+
+```sh
+python -B scripts/render-glp-1.py
+git diff --exit-code -- public/artwork/glp-1
 npm run test:browser -- tests/browser/incretin-structure.spec.ts
 ```
 

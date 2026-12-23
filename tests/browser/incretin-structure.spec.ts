@@ -1,18 +1,20 @@
 import { expect, test } from "@playwright/test";
 import retatrutide from "../../src/lib/structures/retatrutide-receptors.json";
+import glp1 from "../../src/lib/structures/glp-1-receptors.json";
 import semaglutide from "../../src/lib/structures/semaglutide-receptors.json";
 import tirzepatide from "../../src/lib/structures/tirzepatide-receptors.json";
 
 for (const { name, structures, fullWidth, doi } of [
+  { name: "GLP-1", structures: glp1.structures, fullWidth: 960, doi: "10.1016/j.molcel.2020.09.020" },
   { name: "Semaglutide", structures: semaglutide.structures, fullWidth: 960, doi: "10.1016/j.celrep.2021.109374" },
   { name: "Retatrutide", structures: retatrutide.structures, fullWidth: 720, doi: "10.1038/s41421-024-00700-0" },
   { name: "Tirzepatide", structures: tirzepatide.structures, fullWidth: 960, doi: "10.1073/pnas.2116506119" },
 ]) {
   const slug = name.toLowerCase();
   const path = `/hormones/${slug}`;
-  const single = slug === "semaglutide";
-  const plateId = single ? "#semaglutide-complex" : `#${slug}-complexes`;
-  const labelFor = (short: string) => single ? `Enlarge ${short} semaglutide complex` : `Enlarge ${short} structure`;
+  const single = structures.length === 1;
+  const plateId = single ? `#${slug}-complex` : `#${slug}-complexes`;
+  const labelFor = (short: string) => single ? `Enlarge ${short} ${slug} complex` : `Enlarge ${short} structure`;
 
   test(`${name} opens receptor-specific coordinate views and restores keyboard focus`, async ({ page }) => {
     const images: string[] = [];
@@ -59,7 +61,11 @@ for (const { name, structures, fullWidth, doi } of [
     for (const { id, short, resolution, peptideResiduesModelled } of structures) {
       const link = plate.getByRole("link", { name: `PDB ${id}` });
       await expect(link).toHaveAttribute("href", `https://www.rcsb.org/structure/${id}`);
-      if (single) {
+      if (slug === "glp-1") {
+        await expect(plate).toContainText("Cryo-EM · 2.10 Å");
+        await expect(transcript).toContainText("all 30 residues of GLP-1(7–36) amide, from His7 to Arg36");
+        await expect(transcript).not.toContainText("Lys26");
+      } else if (single) {
         await expect(plate).toContainText("Cryo-EM · 2.50 Å");
         await expect(transcript).toContainText("residues 7–36 in GLP-1 numbering");
         await expect(transcript).toContainText("part of the linker attached to Lys26");
@@ -72,7 +78,7 @@ for (const { name, structures, fullWidth, doi } of [
       const full = plate.getByRole("link", { name: labelFor(short) });
       await expect(full).toHaveAttribute("href", `/artwork/${slug}/${id.toLowerCase()}-complex-${fullWidth}.webp`);
     }
-    await expect(transcript).toContainText(single ? "31 residues" : "39 residues");
+    await expect(transcript).toContainText(slug === "glp-1" ? "30 residues" : single ? "31 residues" : "39 residues");
     await expect(plate.locator(".figure-credit a")).toHaveAttribute("href", `https://doi.org/${doi}`);
     await page.close();
   });
@@ -123,4 +129,17 @@ test("semaglutide separates approved uses, human half-life and trial endpoints",
   const claims = page.locator("#evidence ~ ul li");
   await expect(claims.filter({ hasText: "STEP 1 · weight change" }).locator("a")).toHaveAttribute("href", /33567185/);
   await expect(claims.filter({ hasText: "SELECT · cardiovascular events" }).locator("a")).toHaveAttribute("href", /37952131/);
+});
+
+test("native GLP-1 separates hormone physiology from approvals for receptor agonists", async ({ page }) => {
+  await page.goto("/hormones/glp-1");
+  const header = page.locator("#overview");
+  await expect(header.locator('a[href="#regulatory"]')).toContainText("Endogenous signal");
+  await expect(header).toContainText("FDA approvals apply to medicines");
+  await expect(header.locator('a[href="#evidence"]')).toHaveText("Insulin secretion");
+  await expect(header.locator('a[href="#pharmacokinetics"]')).toHaveText("Half-life");
+  await expect(header).toContainText("DPP-4 cleaves the peptide after Ala8");
+  await expect(header.getByText("View sequence")).toHaveAttribute("href", "#mechanism");
+  const claim = page.locator("#evidence ~ ul li").filter({ hasText: "DPP-4 cleavage · physiology review" });
+  await expect(claim.locator("a")).toHaveAttribute("href", /17928588/);
 });

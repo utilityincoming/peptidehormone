@@ -1,0 +1,53 @@
+{
+  "peptideSequence": [
+    "HIS",
+    "ALA",
+    "GLU",
+    "GLY",
+    "THR",
+    "PHE",
+    "THR",
+    "SER",
+    "ASP",
+    "VAL",
+    "SER",
+    "SER",
+    "TYR",
+    "LEU",
+    "GLU",
+    "GLY",
+    "GLN",
+    "ALA",
+    "ALA",
+    "LYS",
+    "GLU",
+    "PHE",
+    "ILE",
+    "ALA",
+    "TRP",
+    "LEU",
+    "VAL",
+    "LYS",
+    "GLY",
+    "ARG"
+  ],
+  "structures": [
+    {
+      "id": "6X18",
+      "short": "GLP-1R",
+      "receptor": "GLP-1 receptor",
+      "receptorChain": "R",
+      "peptideChain": "P",
+      "receptorResidues": 384,
+      "peptideStart": 7,
+      "peptideResiduesModelled": 30,
+      "resolution": 2.1,
+      "title": "GLP-1 peptide hormone bound to Glucagon-Like peptide-1 (GLP-1) Receptor",
+      "journal": "Molecular Cell",
+      "year": 2020,
+      "doi": "10.1016/j.molcel.2020.09.020",
+      "pmid": 33027691,
+      "sourceSha256": "cf18ce80abdffd6c791e4047da0a6fb2a80a3233561842188d9133d255b00d17"
+    }
+  ]
+}

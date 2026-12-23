@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { sequenceFor } from "./sequences";
+import glp1 from "./structures/glp-1-receptors.json";
 import semaglutide from "./structures/semaglutide-receptors.json";
 import tirzepatide from "./structures/tirzepatide-receptors.json";
 
@@ -75,4 +76,14 @@ test("the tirzepatide models cover the deposited portions of the catalog sequenc
   ]);
   assert.equal(peptideSequence.length, 32);
   assert.equal(oneLetterSequence(peptideSequence), residues?.slice(0, 32));
+});
+
+test("6X18 covers the native GLP-1(7–36) amide sequence", () => {
+  const sequence = sequenceFor("glp-1");
+  const [entry] = glp1.structures;
+  assert.equal(sequence?.form, "GLP-1(7–36) amide");
+  assert.equal(oneLetterSequence(glp1.peptideSequence), sequence?.residues);
+  assert.deepEqual([entry.short, entry.id, entry.resolution], ["GLP-1R", "6X18", 2.1]);
+  assert.deepEqual([entry.peptideStart, entry.peptideResiduesModelled], [7, 30]);
+  assert.equal(glp1.peptideSequence[1], "ALA");
 });

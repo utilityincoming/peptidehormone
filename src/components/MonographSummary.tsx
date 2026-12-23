@@ -19,7 +19,7 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {(h.slug === "semaglutide" || h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
+          {(h.slug === "glp-1" || h.slug === "semaglutide" || h.slug === "retatrutide" || h.slug === "tirzepatide") && seq?.residues && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
       <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
@@ -50,6 +50,7 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {h.slug === "glp-1" && <> FDA approvals apply to medicines such as semaglutide that activate the GLP-1 receptor.</>}
           {indication && h.slug === "oxytocin" && <> {h.availability}</>}
           {indication && h.slug === "semaglutide" && (
             <> Ozempic and Rybelsus treat type 2 diabetes. Wegovy is approved for chronic weight management in eligible patients.</>
@@ -61,6 +62,11 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           {h.slug === "retatrutide" && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "glp-1" && <>
+        <p><a href="#evidence" className={styles.investigation}>Insulin secretion</a>{" "}{h.lead}</p>
+        <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+          Intact GLP-1 has a circulating half-life of about 1–2 minutes. DPP-4 cleaves the peptide after Ala8.</p>
+      </>}
       {h.slug === "semaglutide" && <>
         <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}{h.lead}</p>
         <p><a href="#evidence" className={styles.investigation}>Clinical evidence</a>{" "}
@@ -79,6 +85,7 @@ const claimHeadings = new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],
   ])],
+  ["glp-1", new Map([["17928588", "DPP-4 cleavage · physiology review"]])],
   ["semaglutide", new Map([
     ["33567185", "STEP 1 · weight change"],
     ["37952131", "SELECT · cardiovascular events"],

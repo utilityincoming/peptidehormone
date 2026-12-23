@@ -12,15 +12,21 @@ import numpy as np
 from pymol import cmd
 
 
-def verify_metadata(record, cif):
-    # The pinned entries use single-line scalar fields for these tags.
-    for tag, expected in {
+def verify_metadata(record, cif, *, citation_loop=False):
+    fields = {
         "_entry.id": record["id"],
         "_struct.title": record["title"],
         "_exptl.method": "ELECTRON MICROSCOPY",
         "_em_3d_reconstruction.resolution": str(record["resolution"]),
-        "_citation.pdbx_database_id_DOI": record["doi"],
-    }.items():
+    }
+    if citation_loop:
+        # 6X18 lists the primary paper and a preprint in a citation loop.
+        primary = cif.split("_citation.unpublished_flag", 1)[-1].splitlines()[1:3]
+        if "primary" not in " ".join(primary).split() or record["doi"] not in " ".join(primary).split():
+            raise ValueError(f"{record['id']} mismatched primary citation")
+    else:
+        fields["_citation.pdbx_database_id_DOI"] = record["doi"]
+    for tag, expected in fields.items():
         field = re.search(rf"^{re.escape(tag)}[ \t]+(.+)$", cif, re.MULTILINE)
         if not field or field.group(1).strip().strip("'") != expected:
             raise ValueError(f"{record['id']} mismatched {tag}")

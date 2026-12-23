@@ -4,7 +4,7 @@ import { EditorCredit } from "@/components/EditorCredit";
 import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
-import { SemaglutideStructure } from "@/components/figure/SemaglutideStructure";
+import { Glp1Structure } from "@/components/figure/Glp1Structure";
 import { OxytocinStructure } from "@/components/figure/OxytocinStructure";
 import { ClaimHeading, EvidenceSummary, MolecularFacts } from "@/components/MonographSummary";
 import styles from "@/components/monograph.module.css";
@@ -94,7 +94,8 @@ export default async function HormonePage({
   const parent = h.parent ? getHormone(h.parent) : undefined;
   const typeLabel = h.type === "analog" ? "Analog" : h.type === "research" ? "Research peptide" : "Endogenous";
   const comparison = h.slug === "retatrutide" || h.slug === "tirzepatide" ? h.slug : null;
-  const illustrated = h.slug === "oxytocin" || h.slug === "semaglutide" || comparison !== null;
+  const single = h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
+  const illustrated = h.slug === "oxytocin" || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -165,7 +166,7 @@ export default async function HormonePage({
                 <p className={styles.synopsis}>{synopsis}</p>
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
-              {h.slug === "semaglutide" && <SemaglutideStructure n={nextFigure()} />}
+              {single && <Glp1Structure slug={single} n={nextFigure()} />}
               {comparison && <IncretinStructure slug={comparison} n={nextFigure()} />}
               <div className={styles.context}>
                 <EvidenceSummary hormone={h} />
