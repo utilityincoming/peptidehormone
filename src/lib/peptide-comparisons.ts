@@ -39,7 +39,7 @@ const maps = {
     features: [
       { label: "11–13", start: -6, sites: [1, 2, 3], detail: "Lysine, proline and valine occupy positions 11–13 in α-MSH. The isolated fragment starts its own numbering at Lys1." },
       { label: "Lys1", start: -6, sites: [1], detail: "Lysine has a free amino end in the isolated peptide. In α-MSH it follows Gly10." },
-      { label: "Val3", start: -6, sites: [3], detail: "The final letter V is shared. The KPV form shown here ends in a free carboxyl group. Mature α-MSH ends in an amide." },
+      { label: "Val3", start: -6, sites: [3], detail: "The final letter V is shared. The KPV form shown here ends in a carboxyl group. Mature α-MSH ends in an amide." },
     ],
   },
   mgf: {
