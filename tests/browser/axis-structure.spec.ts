@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 for (const [slug, records, terms, study, routeCount] of [
+  ["pt-141", [["MC4R", "7F55"]], ["D-Phe4", "Asp2 to Lys7", "acetyl"], "f1d0c1b5", 2],
+  ["lanreotide", [["SSTR2", "7XAV"]], ["2–7", "Cys2–Cys7", "D-Trp4"], "6e4a41fd", 3],
+  ["pasireotide", [["SSTR1", "8XIP"], ["SSTR3", "8XIR"], ["SSTR5", "8ZCJ"]], ["head to tail", "phenylglycine", "simpler residue models"], "a09a25fc", 3],
+  ["trh", [["TRHR", "7WKD"]], ["pyroglutamate", "prolinamide"], "16472189", 2],
+  ["kisspeptin", [["KISS1R", "8ZJD"]], ["211–220", "Phe10"], "14573733", 3],
+  ["gnrh", [["Pig GnRHR", "9U4W"]], ["porcine", "human GnRH-I", "ten residues"], "17940457", 3],
+  ["fsh", [["FSHR", "4AY9"]], ["Leu17", "Phe17", "1–107 of 111"], "34884539", 3],
+  ["lh", [["Bovine LH β", "6P57"]], ["bovine", "118", "Cys26 to Cys110"], "28424471", 3],
+  ["hcg", [["LHCGR", "7FII"]], ["5–92", "2–111", "112–145"], "15713727", 3],
+  ["anp", [["NPR-A", "9BCQ"], ["NPR-C", "1YK0"]], ["4–27", "6–26", "Cys7–Cys23"], "33530911", 3],
+  ["bnp", [["NPR-C", "1YK1"]], ["6–26", "9–29", "NT-proBNP"], "15948107", 3],
+  ["cnp", [["NPR-C", "1JDP"]], ["5–22", "Cys6 and Cys22", "NPR-B"], "11259675", 3],
   ["pth", [["PTH1R", "8FLQ"]], ["84 residues", "PTH(1–34)", "1–32"], "8954021", 2],
   ["pthrp", [["PTH1R", "8FLR"]], ["PTHrP(1–36)", "PTHrP(1–34)", "1–32"], "35953108", 2],
   ["calcitonin", [["CTR", "7TYO"], ["AMY2", "7TYH"]], ["Cys1–Cys7", "Pro32", "RAMP2"], "12632184", 2],
@@ -22,9 +34,12 @@ for (const [slug, records, terms, study, routeCount] of [
 ] as const) {
   const structure = `#${slug}-structure`;
   const url = `/hormones/${slug}`;
-  const pocket = ["pth", "pthrp", "calcitonin", "cck", "secretin", "motilin", "apelin", "elabela", "ghrh", "crh", "acth", "alpha-msh"].includes(slug);
-  const views = ["Complex", pocket ? "Pocket" : "Side", slug === "follistatin" ? "Follistatin" : pocket ? "Peptide" : "Hormone"];
-  const image = (id: string, view: string) => `/artwork/axes/${id.toLowerCase()}-${view.toLowerCase()}-1440.webp`;
+  const pocket = ["pt-141", "lanreotide", "pasireotide", "trh", "kisspeptin", "gnrh", "pth", "pthrp", "calcitonin", "cck", "secretin", "motilin", "apelin", "elabela", "ghrh", "crh", "acth", "alpha-msh"].includes(slug);
+  const views = slug === "lh" ? ["Subunit", "Side", "Bridges"]
+    : ["anp", "bnp", "cnp"].includes(slug) ? ["Complex", "Site", "Peptide"]
+    : pocket ? ["Complex", "Pocket", "Peptide"]
+    : ["Complex", "Side", slug === "follistatin" ? "Follistatin" : "Hormone"];
+  const image = (id: string, view: string) => `/artwork/axes/${id.toLowerCase()}-${view === "Subunit" ? "complex" : view.toLowerCase()}-1440.webp`;
 
   test(`${slug} switches structures and follows the pathway by keyboard`, async ({ page }) => {
     const files: string[] = [];
@@ -43,7 +58,7 @@ for (const [slug, records, terms, study, routeCount] of [
         await option.press("Enter");
         await expect(option).toHaveAttribute("aria-pressed", "true");
       }
-      const trigger = plate.getByRole("link", { name: `Enlarge ${label} complex` });
+      const trigger = plate.getByRole("link", { name: `Enlarge ${label} ${views[0].toLowerCase()}` });
       await expect(trigger).toHaveAttribute("href", image(id, "Complex"));
       await trigger.press("Enter");
       const dialog = plate.getByRole("dialog", { name: new RegExp(id) });
@@ -65,7 +80,12 @@ for (const [slug, records, terms, study, routeCount] of [
       await choice.press("Enter");
       await expect(choice).toHaveAttribute("aria-pressed", "true");
       descriptions.add(await pathway.locator("[aria-live]").textContent());
-      if (slug === "elabela" && await choice.textContent() === "Assemblies") {
+      const route = await choice.textContent();
+      if (route === "Thyroid axis") {
+        await expect(pathway.locator("[aria-live]")).toContainText("thyroid-stimulating hormone");
+      } else if (route === "Cartilage" && slug === "cnp") {
+        await expect(pathway.locator("[aria-live]")).toContainText("NPR-B");
+      } else if (slug === "elabela" && route === "Assemblies") {
         await expect(pathway.locator("[aria-live]")).toContainText("two peptides and one Gi");
       } else {
         await expect(pathway.locator('.figure-plate-inset a[href^="/hormones/"]').first()).toBeVisible();

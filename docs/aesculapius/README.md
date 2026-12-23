@@ -212,7 +212,7 @@ Run `python -B scripts/render-axes.py` in the rendering environment described ab
 
 ## Calcium, digestion and the apelin receptor
 
-Eight more monographs use 11 cryo-EM structures. Together the six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
+Eight more monographs use 11 cryo-EM structures. Together the first six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
 
 | Monograph | PDB record | What the figure shows |
 | --- | --- | --- |
@@ -226,6 +226,27 @@ Eight more monographs use 11 cryo-EM structures. Together the six pathway groups
 | Elabela | [7W0O](https://www.rcsb.org/structure/7W0O) and [7W0N](https://www.rcsb.org/structure/7W0N) | APJ monomer and dimer with one ELA-32 per receptor, each resolved from Leu18 to Pro32. Both show a single Gi alpha subunit. The dimer close-up follows peptide D and receptor R. |
 
 Use the same `render-axes.py` command as above. The renderer also checks the modified residue codes TYS and PCA and verifies the modeled sulfate, amide, pyroglutamate and disulfide bonds. Verify both ELA-32 chains in the dimer when reviewing a new deposition.
+
+## Melanocortins, somatostatin analogs, thyroid, reproduction and natriuretic peptides
+
+These 12 profiles use 15 more deposits. The [pathway explorer](../../src/components/figure/AxisPathway.tsx) separates measured receptor binding from endocrine feedback and clinical endpoints. The [coordinate checks and cameras](../../scripts/render_signals.py) run through the same `render-axes.py` entry point. For example, `python -B scripts/render-axes.py /path/to/mmcif 8XIR` generates the SSTR3 images from `8XIR.cif`.
+
+| Profile | Experimental model | Scope of the figure |
+| --- | --- | --- |
+| Bremelanotide | [7F55](https://www.rcsb.org/structure/7F55) | MC4R and peptide L. The drawing joins Asp2 CG and Lys7 NZ to show the known lactam after checking their separation (1.25 Å). The input lacks an explicit bond record for this pair and has no N-terminal acetyl coordinates. The images omit calcium and Gs. |
+| Lanreotide | [7XAV](https://www.rcsb.org/structure/7XAV) | SSTR2 with peptide F positions 2–7. Only the disulfide ring has coordinates. |
+| Pasireotide | [8XIP](https://www.rcsb.org/structure/8XIP), [8XIR](https://www.rcsb.org/structure/8XIR), [8ZCJ](https://www.rcsb.org/structure/8ZCJ) | SSTR1, SSTR3 and SSTR5. Align the view using TM3 and TM7. The files number the ring from phenylglycine. The SSTR5 entry uses TYR, PHA and HYP at positions 4–6. Each model retains the deposited side chains. |
+| TRH | [7WKD](https://www.rcsb.org/structure/7WKD) | Human TRHR and tripeptide C, including PCA1 and LPD3. |
+| Kisspeptin | [8ZJD](https://www.rcsb.org/structure/8ZJD) | KISS1R and KP-10. Chain L positions 211–220 match the ten catalog residues. A single nitrogen follows Phe220. |
+| GnRH | [9U4W](https://www.rcsb.org/structure/9U4W) | Mammalian GnRH-I with the porcine receptor. Chain F includes pyroglutamate and a terminal amide. |
+| FSH | [4AY9](https://www.rcsb.org/structure/4AY9) | One crystal copy, chains A and B with ectodomain X. A covers 5–92 with Leu17 in place of reference Phe17. B covers 1–107. X lacks residues 296–330. |
+| LH | [6P57](https://www.rcsb.org/structure/6P57) | Isolated bovine beta chain B, residues 1–118, with six verified disulfides. No receptor or alpha chain. The sequence panel retains both human chains. |
+| hCG | [7FII](https://www.rcsb.org/structure/7FII) | LHCGR with alpha chain X (5–92) and beta chain Y (2–111). The beta tail remains unresolved. |
+| ANP | [9BCQ](https://www.rcsb.org/structure/9BCQ), [1YK0](https://www.rcsb.org/structure/1YK0) | NPR-A ectodomain with ANP residues 4–27 by cryo-EM and NPR-C with fragment 6–26 by crystallography. |
+| BNP | [1YK1](https://www.rcsb.org/structure/1YK1) | NPR-C with chain E positions 6–26. The sequence matches human BNP-32 positions 9–29. |
+| CNP | [1JDP](https://www.rcsb.org/structure/1JDP) | NPR-C with CNP-22 residues 5–22. The separate schematic covers NPR-B signaling in cartilage. |
+
+The `modeled` intervals in the [manifest](../../src/lib/structures/axes.json) use author numbering. The renderer checks sequence offsets, modified residues, ring closures and receptor-chain lengths before generating any image. The human alpha and beta reference sequences and the separate bovine LH beta sequence are in `subunits`. Each chemistry or camera change requires review of the complex, close-up or side view, and isolated peptide or subunit view.
 
 ## Extension order
 

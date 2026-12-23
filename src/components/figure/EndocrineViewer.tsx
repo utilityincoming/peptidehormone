@@ -8,6 +8,7 @@ import styles from "./structure.module.css";
 
 export type Complex = {
   id: string;
+  title?: string;
   preview: string;
   receptor: string;
   ligand?: string;
@@ -22,7 +23,7 @@ export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Recepto
 }) {
   const [current, select] = useState(0);
   if (!complexes.length) return <p data-figure-empty>No receptor structures available.</p>;
-  const { id, receptor, resolution, views, preview, ligand = name, label = receptor, accessory } = complexes[current];
+  const { id, title, receptor, resolution, views, preview, ligand = name, label = receptor, accessory } = complexes[current];
   return (
     <div className={styles.molecule}>
       {complexes.length > 1 && (
@@ -34,7 +35,8 @@ export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Recepto
         <a className={styles.accession} href={`https://www.rcsb.org/structure/${id}`}>PDB {id}</a>
         <span>{resolution.toFixed(2)} Å</span>
       </div>
-      <StructureViewer key={id} title={`${ligand} and ${receptor} · ${id}`} label={`Enlarge ${label} complex`} views={views}>
+      <StructureViewer key={id} title={`${title ?? `${ligand} and ${receptor}`} · ${id}`}
+        label={`Enlarge ${label} ${views[0].label.toLowerCase()}`} views={views}>
         <picture>
           <source srcSet={`${preview}-480.webp 480w, ${preview}-960.webp 960w, ${preview}-1440.webp 1440w`}
             sizes="(max-width: 767px) 90vw, (max-width: 1300px) 40vw, 500px" />

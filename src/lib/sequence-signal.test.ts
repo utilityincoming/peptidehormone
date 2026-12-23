@@ -199,6 +199,17 @@ test("endocrine pathway structures track their catalog forms and coordinate limi
   for (const [slug, residues] of Object.entries(axes.sequences)) {
     assert.equal(sequenceFor(slug)?.residues, residues, slug);
   }
+  for (const slug of ["fsh", "lh", "hcg"]) {
+    assert.equal(sequenceFor(slug)?.chains?.[0].residues, axes.subunits.alpha);
+  }
+  assert.equal(sequenceFor("fsh")?.chains?.[1].residues, axes.subunits.fshBeta);
+  assert.equal(sequenceFor("hcg")?.chains?.[1].residues, axes.subunits.hcgBeta);
+  assert.notEqual(sequenceFor("lh")?.chains?.[1].residues, axes.subunits.bovineLHbeta);
+  assert.equal(axes.subunits.bovineLHbeta.length, 118);
+  assert.deepEqual(axes.entries["6P57"].receptorChains, {});
+  assert.deepEqual(axes.entries["8ZJD"].modeled, { L: "211-220" });
+  assert.deepEqual(axes.entries["7XAV"].modeled, { F: "2-7" });
+  assert.equal(axes.sequences.bnp.slice(8, 29), "GCFGRKMDRISSSSGLGCKVL");
   assert.deepEqual(axes.entries["8FLQ"].modeled, { P: "1-32" });
   assert.deepEqual(axes.entries["8FLR"].modeled, axes.entries["8FLQ"].modeled);
   assert.deepEqual(axes.entries["7TYH"].receptorChains, { R: 369, E: 97 });
@@ -214,7 +225,10 @@ test("endocrine pathway structures track their catalog forms and coordinate limi
     assert.equal(entry.id, id);
     assert.match(entry.sourceSha256, /^[a-f0-9]{64}$/);
     assert.match(entry.citation, /^https:\/\/(doi.org|pubmed.ncbi.nlm.nih.gov)\//);
-    const extra = "R" in entry.receptorChains ? ["pocket", "peptide"] : ["side", "hormone"];
+    const geometry = "geometry" in entry ? entry.geometry : "R" in entry.receptorChains ? "bundle" : "protein";
+    const extra = geometry === "bundle" ? ["pocket", "peptide"]
+      : geometry === "ring" ? ["site", "peptide"]
+      : geometry === "subunit" ? ["side", "bridges"] : ["side", "hormone"];
     if (id === "3HH2" || id === "2P6A") extra.push("follistatin");
     for (const asset of ["complex-480", "complex-960", "complex-1440", ...extra.map(v => v + "-1440")]) {
       const file = `public/artwork/axes/${id.toLowerCase()}-${asset}.webp`;

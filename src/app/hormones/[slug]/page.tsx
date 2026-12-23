@@ -80,7 +80,10 @@ export async function generateMetadata({
   return pageMetadata({ path: canonical, title, description, image: `${canonical}/opengraph-image`, article: true });
 }
 
-const approvedProducts = new Map([
+const productNames = new Map([
+  ["pt-141", "Bremelanotide (Vyleesi)"], ["fsh", "Follitropin alfa"], ["hcg", "Choriogonadotropin alfa"],
+  ["trh", "Protirelin (Thyrel TRH)"], ["gnrh", "Gonadorelin (Factrel)"],
+  ["lh", "Lutropin alfa (Luveris)"], ["bnp", "Nesiritide (Natrecor)"],
   ["pth", "Teriparatide"], ["calcitonin", "Salmon calcitonin"],
   ["cck", "Sincalide"], ["secretin", "Synthetic human secretin"],
   ["leptin", "Metreleptin (Myalept)"], ["growth-hormone", "Somatropin"], ["igf-1", "Mecasermin"],
@@ -88,6 +91,18 @@ const approvedProducts = new Map([
 ]);
 
 const illustratedSynopses = new Map([
+  ["pt-141", "A cyclic drug derived from α-MSH. It activates several melanocortin receptors, including MC4R."],
+  ["lanreotide", "A long-acting somatostatin analog that reduces the release of growth hormone and several gut hormones."],
+  ["pasireotide", "A somatostatin analog that binds four receptor subtypes. In the pituitary, it can reduce the release of ACTH and growth hormone."],
+  ["trh", "A three-residue hormone that carries a signal from the hypothalamus to the pituitary, where it stimulates the release of TSH and prolactin."],
+  ["kisspeptin", "A family of peptides that stimulate neurons to release GnRH, helping regulate puberty and fertility."],
+  ["gnrh", "A hormone released in pulses by the hypothalamus. It signals the pituitary to release LH and FSH."],
+  ["fsh", "A pituitary hormone that supports ovarian follicle growth and sperm production."],
+  ["lh", "A pituitary hormone that triggers ovulation in the ovary and stimulates testosterone production in the testes."],
+  ["hcg", "A placental hormone that helps sustain progesterone production in early pregnancy by activating the LH receptor."],
+  ["anp", "A hormone released when the heart’s upper chambers stretch. It helps the kidneys excrete sodium and water."],
+  ["bnp", "A hormone released by heart muscle in response to strain. It helps blood vessels relax and the kidneys excrete sodium."],
+  ["cnp", "A short-range signal that acts on growth plate cartilage and helps bones lengthen."],
   ["pth", "A hormone released by the parathyroid glands when blood calcium falls. It helps restore calcium levels through its effects on bone and the kidneys."],
   ["pthrp", "A protein that helps shape growing cartilage. Its first few amino acids resemble those of parathyroid hormone, and both activate the same receptor."],
   ["calcitonin", "A hormone from thyroid C cells that slows the breakdown of bone by osteoclasts."],
@@ -529,7 +544,7 @@ export default async function HormonePage({
                     <span className="text-sm leading-6 text-ink/70">
                       {h.slug === "crh"
                         ? "The FDA approved ovine corticorelin (Acthrel) as a diagnostic. The manufacturer discontinued it."
-                        : <>{approvedProducts.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
+                        : <>{productNames.get(h.slug) ?? h.abbr ?? h.name} is {regMeta.clause}.</>}
                     </span>
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">

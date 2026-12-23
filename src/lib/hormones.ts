@@ -1509,7 +1509,12 @@ const BASE: Entry[] = [
     mechanism:
       "Kisspeptin neurons act upstream of GnRH, providing the excitatory drive that gates GnRH pulse generation. Their discovery reframed how the reproductive axis is switched on at puberty and tuned across the cycle.",
     facts: [
-      "Loss-of-function in KISS1R causes failure to enter puberty — the finding that revealed the pathway.",
+      {
+        text: "Inherited changes that impair KISS1R function can prevent normal puberty. Researchers identified these variants in people with hypogonadotropic hypogonadism.",
+        sources: [
+          { label: "Seminara et al., 2003", url: "https://pubmed.ncbi.nlm.nih.gov/14573733/" },
+        ],
+      },
       "Kisspeptin is now seen as a key gatekeeper sitting above GnRH.",
       "It integrates metabolic and steroid-feedback signals into the reproductive axis.",
     ],

@@ -9,6 +9,7 @@ from pymol import cmd
 
 from render_incretins import unit
 from render_structures import camera, center, render
+from render_signals import draw_signal
 
 plates = json.loads(Path("src/lib/structures/axes.json").read_text())
 codes = dict(zip("ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR".split(),
@@ -125,6 +126,8 @@ def proteins(pdb, ligand, save):
 
 
 def draw(record, save):
+    if "geometry" in record:
+        return draw_signal(record, plates, codes, save)
     pdb = record["id"]
     chains = list(record["modeled"]) + list(record["receptorChains"])
     cmd.remove('not (alt A+"") or hydro or not (polymer.protein or resn NH2) or not chain ' + "+".join(chains))

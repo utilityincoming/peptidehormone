@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,16 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "pt-141" && <> Vyleesi treats acquired, generalized hypoactive sexual desire disorder in premenopausal women.</>}
+          {indication && h.slug === "lanreotide" && <> Somatuline Depot treats acromegaly, certain advanced neuroendocrine tumors and carcinoid syndrome.</>}
+          {indication && h.slug === "pasireotide" && <> Signifor treats Cushing disease. The long-acting formulation also treats acromegaly.</>}
+          {indication && h.slug === "fsh" && <> Follitropin alfa and beta stimulate follicle development in fertility treatment.</>}
+          {indication && h.slug === "hcg" && <> Choriogonadotropin alfa (Ovidrel) triggers final follicle maturation in fertility treatment.</>}
+          {h.slug === "trh" && <> The diagnostic product protirelin (Thyrel TRH) was discontinued in the US.</>}
+          {h.slug === "gnrh" && <> Factrel, a human diagnostic product containing gonadorelin, is no longer marketed for people in the US.</>}
+          {h.slug === "lh" && <> The FDA withdrew approval of Luveris (lutropin alfa) at the sponsor’s request in 2016.</>}
+          {h.slug === "bnp" && <> Nesiritide (Natrecor) was discontinued in the US. Clinicians still use BNP blood tests.</>}
+          {h.slug === "kisspeptin" && <> Researchers are studying kisspeptin in fertility treatment.</>}
           {indication && h.slug === "pth" && <> Teriparatide treats osteoporosis in people at high risk of fracture. Palopegteriparatide treats hypoparathyroidism in adults.</>}
           {indication && h.slug === "calcitonin" && <> Injectable salmon calcitonin has uses including symptomatic Paget disease of bone. The figure shows human calcitonin.</>}
           {indication && h.slug === "cck" && <> Sincalide (Kinevac) stimulates gallbladder contraction or pancreatic secretion during diagnostic tests.</>}
@@ -87,6 +97,22 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
       )}
       {h.slug === "growth-hormone" && <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
         Nine adults received the same daily amount of GH continuously or in pulses. The two patterns had different effects on IGF-1 and fat breakdown.</p>}
+      {h.slug === "pt-141" && <p><a href="#evidence" className={styles.investigation}>Mechanism</a>{" "}
+        The prescribing information describes receptor activation. How this leads to clinical benefit remains unknown.</p>}
+      {h.slug === "lanreotide" && <p><a href="#evidence" className={styles.investigation}>Drug release</a>{" "}{h.lead}</p>}
+      {h.slug === "pasireotide" && <p><a href="#evidence" className={styles.investigation}>Clinical evidence</a>{" "}{h.lead}</p>}
+      {h.slug === "trh" && <p><a href="#axis-pathway" className={styles.investigation}>Thyroid axis</a>{" "}
+        TSH stimulates the thyroid gland to release hormones that feed back to the brain and pituitary.</p>}
+      {h.slug === "kisspeptin" && <p><a href="#evidence" className={styles.investigation}>Human genetics</a>{" "}
+        Families with inherited changes in KISS1R helped reveal how kisspeptin signaling contributes to puberty.</p>}
+      {h.slug === "gnrh" && <p><a href="#axis-pathway" className={styles.investigation}>Pulses</a>{" "}{h.lead}</p>}
+      {h.slug === "fsh" && <p><a href="#axis-pathway" className={styles.investigation}>Target cells</a>{" "}{h.lead}</p>}
+      {h.slug === "lh" && <p><a href="#axis-pathway" className={styles.investigation}>Shared receptor</a>{" "}
+        LH and hCG both activate LHCGR. The structure shows the bovine beta subunit. The sequence shows both human chains.</p>}
+      {h.slug === "hcg" && <p><a href="#axis-pathway" className={styles.investigation}>Pregnancy</a>{" "}{h.lead}</p>}
+      {h.slug === "anp" && <p><a href="#axis-pathway" className={styles.investigation}>Release</a>{" "}{h.lead}</p>}
+      {h.slug === "bnp" && <p><a href="#evidence" className={styles.investigation}>Blood tests</a>{" "}{h.lead}</p>}
+      {h.slug === "cnp" && <p><a href="#evidence" className={styles.investigation}>Animal studies</a>{" "}{h.lead}</p>}
       {h.slug === "pth" && <p><a href="#evidence" className={styles.investigation}>Calcium response</a>{" "}{h.lead}</p>}
       {h.slug === "pthrp" && <p><a href="#axis-pathway" className={styles.investigation}>Blood calcium</a>{" "}
         Some tumors release enough PTHrP to raise blood calcium. Abaloparatide is a drug modeled on the amino end of PTHrP.</p>}
@@ -225,6 +251,18 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["pt-141", new Map([["Vyleesi §12.1", "Receptor activity · prescribing information"]])],
+  ["lanreotide", new Map([["Somatuline Depot §12.3", "Release from the depot"], ["Somatuline Depot §12.1", "Binding affinity"]])],
+  ["pasireotide", new Map([["Signifor §12.1", "Receptor binding"], ["Signifor §14", "Cushing disease · clinical study"]])],
+  ["trh", new Map([["16472189", "Structure of TRH"], ["8796337", "Pituitary responses · human study"]])],
+  ["kisspeptin", new Map([["14573733", "KISS1R and puberty · human genetics"]])],
+  ["gnrh", new Map([["17940457", "Pituitary signaling · review"]])],
+  ["fsh", new Map([["34884539", "Sertoli cells and Leydig cells"]])],
+  ["lh", new Map([["28424471", "LH and hCG · cell studies"]])],
+  ["hcg", new Map([["15713727", "Testosterone production · human study"]])],
+  ["anp", new Map([["33530911", "ANP signaling · review"]])],
+  ["bnp", new Map([["15948107", "BNP and NT-proBNP assays"]])],
+  ["cnp", new Map([["11259675", "Growth plate cartilage in mice"]])],
   ["pth", new Map([["8954021", "Calcium control · seven volunteers"], ["11346808", "PTH(1–34) and fractures · clinical trial"]])],
   ["pthrp", new Map([["35953108", "High blood calcium in cancer · review"]])],
   ["calcitonin", new Map([["12632184", "Rat osteoclasts in culture"], ["10519914", "Calcium regulation · review"]])],
