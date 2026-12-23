@@ -75,6 +75,30 @@ export const ATLAS = [
     lead: "When stomach acid enters the small intestine, secretin signals the pancreatic ducts to release bicarbonate. This helps neutralize the acid." },
   { id: "MLNR", symbol: "MLNR", name: "Motilin receptor", family: "gut-appetite",
     lead: "Between meals, waves of contractions sweep through the stomach and small intestine. Motilin helps time the strongest phase of this cycle." },
+  { id: "AMY3", symbol: "AMY3", name: "Amylin receptor 3", family: "incretins-metabolic",
+    lead: "RAMP3 pairs with the calcitonin receptor to make AMY3. Compare the way cagrilintide sits alongside this two-protein receptor with its position at AMY2." },
+  { id: "AMY2", symbol: "AMY2", name: "Amylin receptor 2", family: "incretins-metabolic",
+    lead: "Adding RAMP2 to the calcitonin receptor changes how the assembly recognizes peptides. Cagrilintide binds across its outer domain and membrane pocket." },
+  { id: "MC5R", symbol: "MC5R", name: "Melanocortin 5 receptor", family: "melanocortins",
+    lead: "MC5R responds to the same peptide that activates pigment cells and feeding circuits. In secretory glands, researchers have linked it to the release of lipids." },
+  { id: "AVPR1A", symbol: "AVPR1A", name: "Vasopressin V1a receptor", family: "neuropeptides",
+    lead: "Vasopressin activates V1a on vascular smooth muscle. A rise in calcium helps the muscle contract and narrow the vessel." },
+  { id: "AVPR1B", symbol: "AVPR1B", name: "Vasopressin V1b receptor", family: "neuropeptides",
+    lead: "Vasopressin reaches the anterior pituitary through portal blood. There it works with CRH to stimulate ACTH release during stress." },
+  { id: "CRHR2", symbol: "CRHR2", name: "CRH receptor 2", family: "neuropeptides",
+    lead: "CRHR2 recognizes several members of the corticotropin-releasing hormone family. Urocortin 1 shows how a long peptide reaches from the outer domain into the membrane." },
+  { id: "CCK2R", symbol: "CCK2R", name: "CCK type 2 receptor", family: "gut-appetite",
+    lead: "Cholecystokinin and gastrin share a short sequence at their ends. CCK2R recognizes both peptides and helps regulate acid secretion in the stomach." },
+  { id: "ADIPOR1", symbol: "ADIPOR1", name: "Adiponectin receptor 1", family: "adipokines",
+    lead: "AdipoR1 spans the membrane seven times. Its amino end faces the cell interior, reversing the orientation familiar from G protein-coupled receptors." },
+  { id: "ADIPOR2", symbol: "ADIPOR2", name: "Adiponectin receptor 2", family: "adipokines",
+    lead: "AdipoR2 contains a cavity that can accommodate a fatty acid. In the liver, adiponectin signaling helps coordinate how cells process lipids." },
+  { id: "NPR2", symbol: "NPR2", name: "Natriuretic peptide receptor B", family: "cardiovascular",
+    lead: "In the growth plate, C-type natriuretic peptide activates NPR-B. An enzyme on the inside of this receptor makes the messenger cyclic GMP." },
+  { id: "NPR3", symbol: "NPR3", name: "Natriuretic peptide receptor C", family: "cardiovascular",
+    lead: "NPR-C captures natriuretic peptides at the cell surface and helps remove them from circulation. Compare how three peptide rings fit between its outer domains." },
+  { id: "IGF2R", symbol: "IGF2R", name: "IGF-2 receptor", family: "growth-repair",
+    lead: "IGF2R captures IGF-2 and carries it into cells for degradation. By reducing free IGF-2, this receptor limits how much reaches growth-promoting receptors." },
 ] as const satisfies readonly { id: ReceptorId; symbol: string; name: string; family: string; lead: string }[];
 
 export type AtlasEntry = (typeof ATLAS)[number];
@@ -83,15 +107,21 @@ export function receptorClass(id: AtlasId) {
   switch (id) {
     case "GHR": case "LEPR": return "Class I cytokine receptor";
     case "ACVR2B": return "Receptor serine/threonine kinase";
-    case "NPR1": return "Receptor guanylyl cyclase";
+    case "IGF2R": return "Mannose 6-phosphate receptor";
+    case "NPR3": return "Natriuretic peptide clearance receptor";
+    case "ADIPOR1": case "ADIPOR2": return "Adiponectin receptor · PAQR family";
+    case "AMY2": return "Class B1 GPCR with RAMP2";
+    case "AMY3": return "Class B1 GPCR with RAMP3";
+    case "NPR2": case "NPR1": return "Receptor guanylyl cyclase";
     case "INSR": case "IGF1R": return "Receptor tyrosine kinase";
     case "AMY1": return "Class B1 GPCR with RAMP1";
     case "NPY2R": case "MC1R": case "MC2R": case "MC3R": case "KISS1R": case "TRHR":
     case "SSTR1": case "SSTR3": case "SSTR4": case "MLNR":
+    case "AVPR1A": case "AVPR1B": case "MC5R": case "CCK2R":
     case "GHSR": case "MC4R": case "AVPR2": case "CCK1R": case "LHCGR": case "FSHR":
     case "SSTR2": case "SSTR5": case "OXTR": case "GNRHR": case "APLNR":
       return "Class A G protein-coupled receptor";
-    case "SCTR": case "CRHR1": case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR": case "PTH1R":
+    case "CRHR2": case "SCTR": case "CRHR1": case "GLP1R": case "GCGR": case "GIPR": case "CALCR": case "GHRHR": case "PTH1R":
       return "Class B1 G protein-coupled receptor";
   }
 }

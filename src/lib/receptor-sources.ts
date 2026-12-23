@@ -26,6 +26,13 @@ const SIGNIFOR_BINDING = {
   finding: "Binding to human SSTR subtypes in the same assay. Values are mean IC50 in nM.",
 };
 // Attach a citation only when both the target and the reported direction match.
+const nprClearance: ReceptorSource = {
+  actions: { NPR3: "clearance" },
+  title: "UniProtKB · human NPR-C",
+  url: "https://www.uniprot.org/uniprotkb/P17342/entry#function",
+  finding: "NPR-C binds ANP, BNP and CNP and can help clear them from circulation. The binding measurements alone do not establish clearance rates.",
+};
+
 export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[] | undefined>> = {
   tirzepatide: [{
     actions: { GIPR: "agonist", GLP1R: "agonist" },
@@ -108,9 +115,9 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   "pth": [curated("PTH1R", "PTH1R", "Q03431")],
   "calcitonin": [curated("CALCR", "CALCR", "P30988")],
   "pthrp": [curated("PTH1R", "PTH1R", "Q03431")],
-  "anp": [curated("NPR1", "NPR1", "P16066")],
-  "bnp": [curated("NPR1", "NPR1", "P16066")],
-  "cnp": [curated("NPR2", "NPR2", "P20594")],
+  "anp": [curated("NPR1", "NPR1", "P16066"), nprClearance],
+  "bnp": [curated("NPR1", "NPR1", "P16066"), nprClearance],
+  "cnp": [curated("NPR2", "NPR2", "P20594"), nprClearance],
   "apelin": [curated("APLNR", "APLNR", "P35414")],
   "activin-a": [curated("ACVR2A", "ACVR2A", "P27037"), curated("ACVR2B", "ACVR2B", "Q13705")],
   humanin: [{
@@ -166,7 +173,7 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     finding: "Cell-based assays characterized functional agonism at both receptors.",
   }],
   "cagrilintide": [{
-    actions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
+    actions: { AMY: "agonist", AMY1: "agonist", AMY2: "agonist", AMY3: "agonist", CALCR: "agonist" },
     title: "Cagrilintide receptor structures",
     url: "https://pubmed.ncbi.nlm.nih.gov/40204768/",
     finding: "The study resolved active, Gs-coupled amylin receptor complexes and calcitonin receptor bound to cagrilintide.",

@@ -35,6 +35,8 @@ export function ReceptorComparison({ current, title, rows, source, credit }: {
     <nav aria-label={title}>{rows.filter(row => row.id !== current).map(({ id }) =>
       <Link key={id} href={atlasPath(id)}>{id}</Link>)}</nav>
     <a href={source}>{credit}</a>
+    {rows.some(row => row.id === "AMY1") && <> · <Link href="/hormones/eloralintide">Eloralintide evidence</Link></>}
+    {rows.some(row => row.id === "MC5R") && <> · <a href="https://pubmed.ncbi.nlm.nih.gov/9413988/">Mouse gland study</a></>}
   </section>;
 }
 

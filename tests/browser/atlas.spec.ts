@@ -26,7 +26,18 @@ for (const { id, family } of ATLAS) {
     const options = plate.locator("[data-figure-switcher] button");
     const inspect = models.length === 1 && !!models[0].folder;
     const selections = inspect ? models[0].details.map(() => models[0]) : models;
-    await expect(options).toHaveCount(selections.length > 1 ? selections.length : 0);
+    if (!models.length) {
+      await expect(options).toHaveCount(3);
+      await expect(plate.getByRole("img")).toBeVisible();
+      const descriptions = new Set<string>();
+      for (const option of await options.all()) {
+        await option.press("Enter");
+        await expect(option).toHaveAttribute("aria-pressed", "true");
+        descriptions.add(await plate.locator("[aria-live]").innerText());
+      }
+      expect(descriptions.size).toBe(3);
+      await fits(page);
+    } else await expect(options).toHaveCount(selections.length > 1 ? selections.length : 0);
     for (const [i, m] of selections.entries()) {
       if (selections.length > 1) await options.nth(i).press("Enter");
       await expect(plate.locator("[aria-live]").first()).toContainText(m.span);
@@ -70,8 +81,9 @@ for (const { id, family } of ATLAS) {
       await expect(groups.getByRole("button")).toHaveCount(5);
       await expect(groups.getByRole("button", { name: /SSTR4/ })).toContainText("IC50 >100 nM");
     }
+    if (id === "MC3R") await expect(groups.getByRole("button")).toHaveCount(5);
     if (id === "MC2R") await expect(groups).toHaveCount(2);
-    if (id === "NPY2R" || id === "MC3R") await expect(groups.getByRole("button")).toHaveCount(4);
+    if (id === "NPY2R" || id === "AMY2" || id === "AVPR1B") await expect(groups.getByRole("button")).toHaveCount(4);
     for (const group of await groups.all()) {
       await expect(group.locator('button[aria-pressed=true] strong')).toHaveText(id);
       const texts = new Set<string>();

@@ -394,6 +394,126 @@ const routes: Record<AtlasId, { title: string; caption: string; sources: string[
         verbs: ["raises", "promotes"], text: "MLNR can activate phospholipase C through Gq. Calcium released from internal stores helps smooth muscle contract. Enteric nerves also contribute to the coordinated wave." },
     ],
   },
+  AMY3: {
+    title: "What RAMP3 brings to the receptor", caption: "Two receptor components and one peptide signal.",
+    sources: [["40204768", "Cagrilintide structures"], ["34288673", "Amylin analog pharmacology"]],
+    views: [
+      { label: "Assembly", steps: [["CTR", "Core receptor"], ["AMY3", "Receptor pair"], ["RAMP3", "Partner"]],
+        verbs: ["forms", "joins"], inward: true, text: "A single membrane helix anchors RAMP3 beside the seven helices of CTR. On the outside of the cell, the two proteins form the surface that receives the peptide." },
+      { label: "Activation", steps: [["Cagrilintide", "Analog", "cagrilintide"], ["AMY3", "Gs coupling"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "Researchers captured AMY3 with cagrilintide and Gs. Activated Gs can increase cyclic AMP through adenylyl cyclase. The figure omits Gs to show the receptor pair." },
+    ],
+  },
+  AMY2: {
+    title: "How RAMP2 changes a receptor", caption: "One core receptor can pair with different partners.",
+    sources: [["40204768", "Cagrilintide"], ["10.1126/science.abm9609", "Calcitonin complexes"]],
+    views: [
+      { label: "Assembly", steps: [["CTR", "Core receptor"], ["AMY2", "Receptor pair"], ["RAMP2", "Partner"]],
+        verbs: ["forms", "joins"], inward: true, text: "CTR can reach the cell surface on its own. When it pairs with RAMP2, the assembly is called AMY2. The same RAMP can also pair with other receptor proteins." },
+      { label: "Peptides", steps: [["Calcitonin", "Thyroid", "calcitonin"], ["AMY2", "CTR + RAMP2"], ["Cagrilintide", "Analog", "cagrilintide"]],
+        verbs: ["binds", "binds"], inward: true, text: "Structures show both peptides at AMY2. On the CTR page, switch RAMP2 in and out of the view for each peptide. The images alone cannot tell us which ligand is more potent." },
+    ],
+  },
+  MC5R: {
+    title: "A melanocortin signal in secretory glands", caption: "Receptor activation and evidence from mice.",
+    sources: [["P33032", "MC5R"], ["37524700", "α-MSH binding"], ["9413988", "Mouse gland function"]],
+    views: [
+      { label: "Messenger", steps: [["α-MSH", "POMC peptide", "alpha-msh"], ["MC5R", "Gs coupling"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "MC5R recognizes the central sequence of α-MSH. Receptor activation can increase cyclic AMP, the same messenger used by several other melanocortin receptors." },
+      { label: "Glands", steps: [["MC5R", "Mouse skin"], ["Sebum", "Gland output"], ["Coat", "Water resistance"]],
+        verbs: ["supports", "protects"], text: "Mice lacking MC5R produced less sebum and had difficulty repelling water from their fur. The experiment connects this receptor to gland function in mice." },
+    ],
+  },
+  AVPR1A: {
+    title: "How vasopressin narrows a vessel", caption: "Calcium links V1a to vascular tone.",
+    sources: [["P37288", "V1a"], ["11091117", "Vasopressin receptors"], ["10.1038/s41467-026-68331-5", "Antagonists"]],
+    views: [
+      { label: "Contraction", steps: [["Vasopressin", "Blood", "vasopressin"], ["V1a", "Smooth muscle"], ["Calcium", "Cell interior"]],
+        verbs: ["activates", "raises"], text: "V1a activates phospholipase C through Gq. A messenger called IP3 releases calcium from intracellular stores. Calcium helps smooth muscle contract, narrowing the vessel." },
+      { label: "Blockade", steps: [["Atosiban", "Antagonist"], ["V1a", "Binding pocket"], ["Vasopressin", "Agonist", "vasopressin"]],
+        verbs: ["blocks", "activates"], inward: true, text: "The structure shows the antagonist atosiban occupying V1a. Its binding position helps explain competition with vasopressin. It cannot show the active vasopressin complex." },
+    ],
+  },
+  AVPR1B: {
+    title: "Two pituitary inputs to ACTH release", caption: "Vasopressin and CRH converge on corticotrophs.",
+    sources: [["P47901", "V1b"], ["11091117", "Vasopressin receptors"], ["32060528", "ACTH and cortisol"]],
+    views: [
+      { label: "Inputs", steps: [["Vasopressin", "V1b", "vasopressin"], ["ACTH", "Corticotroph", "acth"], ["CRH", "CRHR1", "crh"]],
+        verbs: ["promotes", "promotes"], inward: true, text: "Vasopressin signals through V1b and calcium. CRH signals largely through CRHR1 and cyclic AMP. In pituitary corticotrophs vasopressin can amplify the response to CRH." },
+      { label: "Output", steps: [["ACTH", "Pituitary", "acth"], ["MC2R", "Adrenal cortex"], ["Cortisol", "Blood"]],
+        verbs: ["activates", "promotes"], text: "ACTH travels from the pituitary to the adrenal cortex, where MC2R stimulates steroid synthesis. Cortisol then helps restrain signals from the hypothalamus and pituitary." },
+    ],
+  },
+  CRHR2: {
+    title: "How related stress peptides share receptors", caption: "Ligand recognition and signaling through Gs.",
+    sources: [["Q13324", "CRHR2"], ["P34998", "CRHR1"], ["10.1016/j.molcel.2020.01.013", "Urocortin recognition"]],
+    views: [
+      { label: "Recognition", steps: [["CRH", "Hormone", "crh"], ["CRHR2", "Shared receptor"], ["Urocortin 1", "Related peptide"]],
+        verbs: ["binds", "binds"], inward: true, text: "CRH can activate both CRH receptors. Urocortin 1 binds both with high affinity, while urocortins 2 and 3 preferentially activate CRHR2." },
+      { label: "Signaling", steps: [["Urocortin 1", "Ligand"], ["CRHR2", "Gs coupling"], ["cAMP", "Messenger"]],
+        verbs: ["activates", "raises"], text: "The experiment captured CRHR2 coupled to Gs. This partner stimulates adenylyl cyclase. The effect of the resulting cyclic AMP signal depends on the tissue receiving it." },
+    ],
+  },
+  CCK2R: {
+    title: "How gastrin stimulates stomach acid", caption: "Two hormones share the same ending.",
+    sources: [["P32239", "CCK2R"], ["35672283", "Peptide recognition"], ["17940422", "CCK physiology"]],
+    views: [
+      { label: "Recognition", steps: [["CCK-8", "Intestine", "cck"], ["CCK2R", "Shared target"], ["Gastrin", "Stomach"]],
+        verbs: ["activates", "activates"], inward: true, text: "Both peptides end in Gly–Trp–Met–Asp–Phe amide. CCK2R tolerates differences in tyrosine sulfation more readily than CCK1R does." },
+      { label: "Stomach", steps: [["Gastrin", "G cell"], ["Histamine", "ECL cell"], ["Acid", "Parietal cell"]],
+        verbs: ["releases", "promotes"], text: "Gastrin binds CCK2R on enterochromaffin-like cells in the stomach. These cells release histamine, which activates H2 receptors on parietal cells and increases acid secretion." },
+    ],
+  },
+  ADIPOR1: {
+    title: "How muscle responds to adiponectin", caption: "Fuel use and the receptor’s zinc site.",
+    sources: [["Q96A54", "AdipoR1"], ["12368907", "Muscle metabolism"], ["10.1038/nature21714", "Ceramidase activity"]],
+    views: [
+      { label: "Muscle", steps: [["Adiponectin", "Fat cells", "adiponectin"], ["AdipoR1", "Muscle"], ["AMPK", "Energy sensor"]],
+        verbs: ["activates", "signals to"], text: "In muscle experiments, adiponectin increased AMPK activity, glucose uptake and fatty acid oxidation. AdipoR1 is abundant in muscle, although cells can express both receptor types." },
+      { label: "Lipids", steps: [["Sphingosine", "Product"], ["Ceramide", "Substrate"], ["Fatty acid", "Product"]],
+        verbs: ["yields", "yields"], outward: true, text: "Ceramidase activity splits a ceramide into sphingosine and a fatty acid. Biochemical assays support this activity in adiponectin receptors. The zinc site gives a structural clue to the chemistry." },
+    ],
+  },
+  ADIPOR2: {
+    title: "How liver cells process fatty acids", caption: "A transcriptional response and a lipid reaction.",
+    sources: [["Q86V24", "AdipoR2"], ["12802337", "Adiponectin receptors"], ["10.1038/nature21714", "Lipid hydrolysis"]],
+    views: [
+      { label: "Liver", steps: [["Adiponectin", "Fat cells", "adiponectin"], ["AdipoR2", "Liver"], ["PPARα", "Gene regulation"]],
+        verbs: ["activates", "signals to"], text: "In experimental models, AdipoR2 supports activity of the nuclear receptor PPARα. PPARα regulates genes that help cells oxidize fatty acids." },
+      { label: "Cavity", steps: [["Ceramide", "Substrate"], ["AdipoR2", "Zinc site"], ["Fatty acid", "One product"]],
+        verbs: ["meets", "releases"], text: "Purified receptor can hydrolyze ceramide, releasing sphingosine and a free fatty acid. A fatty acid in the cavity is consistent with this reaction, but the crystal cannot trace its origin." },
+    ],
+  },
+  NPR2: {
+    title: "How a local signal supports bone growth", caption: "CNP acts on cartilage cells in the growth plate.",
+    sources: [["P20594", "NPR-B"], ["15146390", "Human growth genetics"]],
+    views: [
+      { label: "Cartilage", steps: [["CNP", "Local peptide", "cnp"], ["NPR-B", "Chondrocyte"], ["cGMP", "Messenger"]],
+        verbs: ["activates", "makes"], text: "Nearby cells supply CNP to growth plate cartilage. The receptor itself converts GTP to cyclic GMP inside chondrocytes." },
+      { label: "Growth", steps: [["cGMP", "Messenger"], ["PKG II", "Kinase"], ["Growth plate", "Cartilage"]],
+        verbs: ["activates", "regulates"], text: "Cyclic GMP activates protein kinase G II. This pathway helps cartilage cells enlarge as bones lengthen. Loss of NPR2 function can severely impair skeletal growth." },
+    ],
+  },
+  NPR3: {
+    title: "How cells remove natriuretic peptides", caption: "Binding and clearance are separate measurements.",
+    sources: [["P17342", "NPR-C"], ["10.1161/01.CIR.86.4.1081", "Binding assay"], ["10.1126/science.1062246", "CNP complex"]],
+    views: [
+      { label: "Capture", steps: [["ANP", "Atrial peptide", "anp"], ["NPR-C", "Cell surface"], ["BNP", "Heart muscle", "bnp"]],
+        verbs: ["binds", "binds"], inward: true, text: "ANP, BNP and CNP bind NPR-C. Their shared ring fits between the extracellular domains. NPR-C has a short intracellular tail and lacks the cyclase domain found in NPR-A and NPR-B." },
+      { label: "Clearance", steps: [["CNP", "Local signal", "cnp"], ["NPR-C", "Surface receptor"], ["Endosome", "Cell interior"]],
+        verbs: ["binds", "enters"], text: "The cell can internalize a bound peptide and deliver it for degradation, reducing the amount available to nearby receptors. A binding constant alone cannot predict the speed of clearance." },
+    ],
+  },
+  IGF2R: {
+    title: "How cells limit IGF-2 availability", caption: "Clearance and enzyme delivery use different binding sites.",
+    sources: [["P11717", "IGF2R"], ["10.1038/SJ.EMBOJ.7601938", "IGF-2 recognition"]],
+    views: [
+      { label: "Clearance", steps: [["IGF-2", "Outside cell", "igf-2"], ["IGF2R", "Domain 11"], ["Lysosome", "Degradation"]],
+        verbs: ["binds", "routes to"], text: "IGF2R carries IGF-2 into the endosomal pathway for degradation. Less free hormone remains to activate IGF1R and insulin receptor isoform A." },
+      { label: "Sorting", steps: [["Enzyme", "M6P tag"], ["IGF2R", "Golgi"], ["Endosome", "Delivery"]],
+        verbs: ["binds", "routes to"], text: "The same receptor recognizes mannose 6-phosphate tags on lysosomal enzymes at other sites. It sorts these enzymes from the Golgi into carriers that deliver them to endosomes." },
+    ],
+  },
 };
 
 export function ReceptorPathway({ entry, n }: { entry: AtlasEntry; n: string }) {
@@ -447,10 +567,44 @@ function Comparisons({ current }: { current: AtlasId }) {
       source={data.SSTR2!.url} credit="Signifor prescribing information, Table 2" />;
   }
   const groups: { title: string; source: string; credit: string; rows: ComparisonRow[] }[] = [
-    { title: "Four melanocortin receptors", source: "https://pubmed.ncbi.nlm.nih.gov/21208604/", credit: "POMC processing and physiology", rows: [
+    { title: "How RAMPs change the calcitonin receptor", source: "https://pubmed.ncbi.nlm.nih.gov/40204768/", credit: "Cagrilintide at four receptor assemblies", rows: [
+      { id: "CALCR", signal: "CTR alone", text: "CTR binds calcitonin without a partner. The CTR page pairs the same ligands with and without RAMP2 while keeping the receptor frame fixed." },
+      { id: "AMY1", signal: "CTR + RAMP1", text: "Eloralintide activated AMY1 more potently than CTR alone in cell assays. Its monograph separates those data from the structural examples here." },
+      { id: "AMY2", signal: "CTR + RAMP2", text: "The AMY2 structure shows RAMP2 beside CTR. Both human calcitonin and cagrilintide have been captured with this pair." },
+      { id: "AMY3", signal: "CTR + RAMP3", text: "The same core receptor pairs with RAMP3. Cagrilintide binds all four assemblies. Their structures alone cannot rank their contributions to appetite." },
+    ] },
+    { title: "Where vasopressin and oxytocin act", source: "https://pubmed.ncbi.nlm.nih.gov/11091117/", credit: "Vasopressin receptors", rows: [
+      { id: "AVPR1A", signal: "V1a · Blood vessel", text: "Vasopressin can raise calcium in vascular smooth muscle and promote contraction." },
+      { id: "AVPR1B", signal: "V1b · Pituitary", text: "In a pituitary corticotroph, vasopressin can reinforce the ACTH response to CRH." },
+      { id: "AVPR2", signal: "V2 · Kidney", text: "In collecting ducts, cyclic AMP helps move aquaporin-2 to the urine-facing membrane, conserving water." },
+      { id: "OXTR", signal: "OXTR · Uterus", text: "Oxytocin activates its own receptor on uterine smooth muscle. A calcium rise supports contraction." },
+    ] },
+    { title: "Adiponectin in muscle and liver", source: "https://pubmed.ncbi.nlm.nih.gov/12802337/", credit: "Adiponectin receptor biology", rows: [
+      { id: "ADIPOR1", signal: "Muscle · AMPK", text: "AdipoR1 is abundant in skeletal muscle. AMPK activation helps increase fuel use. Both receptor types can occur in the same tissue." },
+      { id: "ADIPOR2", signal: "Liver · PPARα", text: "AdipoR2 supports lipid metabolism in the liver. PPARα regulates the expression of fatty acid oxidation enzymes." },
+    ] },
+    { title: "Which receptors make cyclic GMP?", source: "https://pubmed.ncbi.nlm.nih.gov/33530911/", credit: "Natriuretic peptide physiology", rows: [
+      { id: "NPR1", signal: "NPR-A · ANP and BNP", text: "NPR-A makes cyclic GMP in response to cardiac peptides and promotes sodium excretion." },
+      { id: "NPR2", signal: "NPR-B · CNP", text: "NPR-B also makes cyclic GMP. Its response to local CNP supports cartilage growth." },
+      { id: "NPR3", signal: "NPR-C · Clearance", text: "NPR-C binds all three peptides. It can internalize them and lacks a guanylyl cyclase domain." },
+    ] },
+    { title: "Two receptors for CRH", source: "https://www.uniprot.org/uniprotkb/Q13324/entry", credit: "CRHR2 ligand recognition", rows: [
+      { id: "CRHR1", signal: "Pituitary · CRH", text: "CRHR1 helps corticotrophs convert a hypothalamic CRH signal into ACTH release." },
+      { id: "CRHR2", signal: "Urocortin family", text: "CRHR2 recognizes CRH and several urocortins. Its structure here contains urocortin 1." },
+    ] },
+    { title: "Which peptide ending matters?", source: "https://pubmed.ncbi.nlm.nih.gov/35672283/", credit: "CCK receptor structures", rows: [
+      { id: "CCK1R", signal: "Sulfated CCK", text: "CCK1R strongly favors sulfated CCK. Gallbladder smooth muscle uses this signal to help release bile." },
+      { id: "CCK2R", signal: "CCK and gastrin", text: "CCK2R recognizes the shared carboxyl end of CCK and gastrin and depends less on sulfation." },
+    ] },
+    { title: "Two destinations for IGF-2", source: "https://www.uniprot.org/uniprotkb/P11717/entry", credit: "IGF2R function", rows: [
+      { id: "IGF1R", signal: "Kinase signaling", text: "IGF-2 can activate IGF1R and initiate a growth signal through its intracellular tyrosine kinase." },
+      { id: "IGF2R", signal: "Capture and sorting", text: "IGF2R lacks that kinase. It can remove IGF-2 from the extracellular space and sort lysosomal enzymes." },
+    ] },
+    { title: "Five melanocortin receptors", source: "https://pubmed.ncbi.nlm.nih.gov/21208604/", credit: "POMC processing and physiology", rows: [
       { id: "MC1R", signal: "Skin · α-MSH", text: "Melanocytes use MC1R to regulate pigment production. The signal can act locally within skin." },
       { id: "MC2R", signal: "Adrenal cortex · ACTH", text: "ACTH reaches adrenal cells through the blood. MC2R needs MRAP1 to respond normally and stimulate cortisol synthesis." },
       { id: "MC3R", signal: "Brain · α-MSH", text: "MC3R helps coordinate energy availability with growth and development." },
+      { id: "MC5R", signal: "Glands · α-MSH", text: "In mice, loss of MC5R disrupts sebum production and water resistance of the coat." },
       { id: "MC4R", signal: "Brain · α-MSH", text: "MC4R signaling in feeding circuits helps limit food intake. Its effects depend on which neurons express the receptor." },
     ] },
     { title: "The stress response and its feedback loop", source: "https://pubmed.ncbi.nlm.nih.gov/32060528/", credit: "ACTH and cortisol dynamics", rows: [

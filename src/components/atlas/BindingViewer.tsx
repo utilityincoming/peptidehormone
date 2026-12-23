@@ -11,9 +11,10 @@ import styles from "./atlas.module.css";
 function Projection({ model, receptor, index }: { model: AtlasModel; receptor: string; index: number }) {
   const { id, ligand, note, folder, details, colors } = model;
   const name = `${ligand} at ${receptor}`;
+  const overview = receptor.startsWith("ADIPOR") ? "Receptor" : "Complex";
   const views = [
-    { label: "Complex", image: atlasImage(id, "complex", 1440, folder), description: note }, ...details,
-  ].map(v => ({ ...v, alt: `${v.label} view of ${name}. ${v.description}${v.label === "Complex" ? " " + colors : ""}` }));
+    { label: overview, image: atlasImage(id, "complex", 1440, folder), description: note }, ...details,
+  ].map(v => ({ ...v, alt: `${v.label} view of ${name}. ${v.description}${v.label === overview ? " " + colors : ""}` }));
   const first = views[index];
   const whole = index === 0;
   return <div className={styles.projection} data-angle={whole ? "complex" : "detail"}

@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies 36 receptor routes, search results and sitemap entries. These pages share 55 distinct depositions. The CTR control (9BUB) appears on both AMY1 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
+The [atlas registry](../../src/lib/atlas.ts) supplies 48 receptor routes, search results and sitemap entries. 46 pages share 66 distinct depositions. AVPR1B and NPR2 use interactive schematics. The CTR control (9BUB) appears on both AMY1 and CALCR. The cagrilintide complex 9BQ3 appears on both AMY2 and CALCR. The [structure list](../../src/lib/atlas-structures.ts) records the modeled residues or chains and the detail views of each peptide. A monograph and a receptor page link to each other only when the catalog has a matching action source. An unknown assessment stays out of that list.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |
@@ -319,7 +319,7 @@ The script verifies each source digest, entry, method, citation, resolution, rec
 
 ### Single-experiment views
 
-Twenty-two pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
+Twenty-four single-experiment pages reuse [monograph projections](../../public/artwork) from the same deposits. Each switch changes the detail beside the full complex. Images from separate receptor pages use independent scales.
 
 | Receptor | PDB | What the views show |
 | --- | --- | --- |
@@ -344,10 +344,27 @@ Twenty-two pages reuse [monograph projections](../../public/artwork) from the sa
 | SSTR4 | 7XMS | The endogenous SST-14 ring from Cys3 to Cys14. |
 | SCTR | 6WI9 | All 27 secretin residues at 4.30 Å. |
 | MLNR | 8IBV | Motilin positions 1–19 of 22. |
+| AMY2 and AMY3 | 9BQ3 and 9BTW | The cagrilintide monograph views show CTR with RAMP2 and RAMP3 respectively. The separate CALCR comparison uses the aligned projections of 9BQ3. |
 
-The [receptor comparisons](../../src/components/atlas/ReceptorComparison.tsx) connect four melanocortin subtypes, two stages of the stress axis and four gut signals. Each somatostatin receptor also displays the five pasireotide IC50 values from Signifor Table 2. Bar lengths use a common logarithmic scale. The SSTR4 arrow marks a lower bound above 100 nM. The SSTR4 structure and catalog entry refer to native somatostatin. The binding assay alone supplies no claim of pasireotide agonism at SSTR4. Text alternatives retain the values, descriptions and receptor links without JavaScript.
+The [receptor comparisons](../../src/components/atlas/ReceptorComparison.tsx) connect five melanocortin subtypes, two stages of the stress axis and four gut signals. Each somatostatin receptor also displays the five pasireotide IC50 values from Signifor Table 2. Bar lengths use a common logarithmic scale. The SSTR4 arrow marks a lower bound above 100 nM. The SSTR4 structure and catalog entry refer to native somatostatin. The binding assay alone supplies no claim of pasireotide agonism at SSTR4. Text alternatives retain the values, descriptions and receptor links without JavaScript.
 
 Regenerate the underlying projections with `render-axes.py`, `render-endocrine.py` and `render-metabolic.py` as described above. Run `python -B scripts/render-atlas-focus.py /path/to/cifs` to add the six atlas detail images. Append any of `7F9Y 3HHR 6SOF 8AVF` to select deposits. The renderer checks the octanoyl linkage and isolates the beginning of ghrelin. It holds the camera fixed when switching receptor or insulin chain highlights and uses gray for partners outside the selection.
+
+### Additional receptor structures and schematics
+
+The [target manifest](../../src/lib/structures/atlas-targets.json) records the SHA-256 checksum, method, resolution, citation and chains for seven additional structures. Run `python -B scripts/render-atlas-targets.py /path/to/cifs` in the same PyMOL environment. Append one or more PDB IDs to select individual models. The [renderer](../../scripts/render-atlas-targets.py) checks chain lengths and spatial contact. It uses independent cameras for each experiment.
+
+| Page | Deposit | Interpretation |
+| --- | --- | --- |
+| MC5R | 8INR | Chain L contains α-MSH residues 1–13. Use the primary PMID 37524700 because the DOI in the file points to an unrelated paper. |
+| AVPR1A | 9UWI | Chain A with atosiban C. Vasopressin is the physiological agonist. The model shows an antagonist. |
+| CRHR2 | 6PB1 | Receptor P with urocortin 1 chain U. The linked CRH profile covers a different ligand. |
+| CCK2R | 8IA7 | Sulfated CCK-8 on chain L with the terminal amide. |
+| ADIPOR1 | 5LXG | Open receptor A with zinc. No adiponectin is present. |
+| ADIPOR2 | 5LWY | Receptor A with zinc and the deposited fatty acid OLA. The metal detail isolates nearby residues. |
+| IGF2R | 2V5P | Receptor B domains 11–13 contact IGF-2 chain C at this interface. The peptide has coordinates for positions 6–29 and 40–63. |
+
+NPR3 reuses the ANP, BNP and CNP monograph projections from 1YK0, 1YK1 and 1JDP with separate orientations and scales. The catalog uses the human NPR-C record for clearance. IGF2R also has a clearance action. A structure containing a different ligand or no peptide has a null catalog slug. The AVPR1B and NPR2 model arrays are empty. Their [membrane diagrams](../../src/components/atlas/ReceptorDiagram.tsx) highlight the ligand, receptor and intracellular machinery in sequence. They do not imply resolved atomic coordinates.
 
 ### Family maps
 

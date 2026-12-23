@@ -9,6 +9,7 @@ import glucagon from "./structures/glucagon-receptors.json";
 import cagrilintide from "./structures/cagrilintide.json";
 import somatostatin from "./structures/somatostatin.json";
 import octreotide from "./structures/octreotide.json";
+import targets from "./structures/atlas-targets.json";
 import { entries } from "./structures/axes.json";
 import oxytocin from "./structures/oxytocin-signal.json";
 import pyy from "./structures/pyy.json";
@@ -17,12 +18,14 @@ import insulin from "./structures/insulin.json";
 import leptin from "./structures/leptin.json";
 import vasopressin from "./structures/vasopressin.json";
 
+const experiments = { ...entries, ...targets };
+
 type Source = { id: string; resolution: number; doi: string };
 const sources: Source[] = [
   ...[glp, sema, exenatide, tirzepatide, retatrutide, gip, glucagon, cagrilintide,
     somatostatin, octreotide, ghrelin, leptin, vasopressin, pyy].flatMap(file => file.structures as Source[]),
   insulin,
-  ...Object.values(entries).map(({ id, resolution, citation }) => ({
+  ...Object.values(experiments).map(({ id, resolution, citation }) => ({
     id, resolution, doi: citation.replace("https://doi.org/", ""),
   })),
   { id: oxytocin.pdb, resolution: oxytocin.resolution, doi: "10.1038/s41594-022-00728-4" },
@@ -38,6 +41,90 @@ type Display = {
 };
 
 const displays: Partial<Record<string, Display>> = {
+  "9BTW": {
+    folder: "cagrilintide", receptor: "CTR", accessory: "RAMP3",
+    details: [
+      { label: "Side", file: "side", description: "From the side, RAMP3 runs beside the membrane-spanning part of CTR." },
+      { label: "Peptide", file: "peptide", description: "The isolated chain follows the 37 modeled peptide positions. The drug also carries a fatty acid modification." },
+    ],
+  },
+  "9BQ3": {
+    folder: "cagrilintide", receptor: "CTR",
+    details: [
+      { label: "Side", file: "side", description: "The side view separates RAMP2 from the main receptor and shows the path of the peptide." },
+      { label: "Peptide", file: "peptide", description: "All 37 positions have coordinates. These positions describe the peptide backbone, independent of the attached lipid." },
+    ],
+  },
+  "8INR": {
+    folder: "atlas",
+    details: [
+      { label: "Binding site", file: "site", description: "The central His–Phe–Arg–Trp sequence occupies the pocket." },
+      { label: "Peptide", file: "peptide", description: "Chain L extends from Ser1 to Val13. The drawing follows the deposited atoms." },
+    ],
+  },
+  "9UWI": {
+    folder: "atlas",
+    details: [
+      { label: "Binding site", file: "site", description: "The ring of atosiban sits in the extracellular pocket of V1a." },
+      { label: "Peptide", file: "peptide", description: "Chain C uses deposit positions 10–18 for the modified peptide. The terminal amide is also shown." },
+    ],
+  },
+  "6PB1": {
+    folder: "atlas",
+    details: [
+      { label: "Binding site", file: "site", description: "The amino end descends into the receptor bundle. The other end contacts the extracellular domain." },
+      { label: "Peptide", file: "peptide", description: "Urocortin 1 forms an extended helix. Its sequence differs from that of the 41-residue hormone CRH." },
+    ],
+  },
+  "8IA7": {
+    folder: "atlas",
+    details: [
+      { label: "Binding site", file: "site", description: "The amidated end of CCK-8 sits deep in the receptor pocket." },
+      { label: "Peptide", file: "peptide", description: "The model includes sulfate on Tyr2 and an amide after Phe8." },
+    ],
+  },
+  "5LXG": {
+    folder: "atlas", colors: "Amber marks zinc and teal the receptor.",
+    details: [
+      { label: "Metal site", file: "site", description: "Sticks mark receptor residues within 3 Å of the zinc ion. The view shows the metal site inside the protein." },
+      { label: "Side", file: "side", description: "A quarter turn reveals the opening between helices in this crystal form." },
+    ],
+  },
+  "5LWY": {
+    folder: "atlas", colors: "Amber marks zinc, purple the fatty acid and teal the receptor.", accessory: "Fatty acid",
+    details: [
+      { label: "Metal site", file: "site", description: "Sticks highlight the residues within 3 Å of zinc. The fatty acid extends away from the metal site." },
+      { label: "Side", file: "side", description: "From the side, the purple carbon chain lies between the transmembrane helices." },
+    ],
+  },
+  "1YK0": {
+    folder: "axes",
+    details: [
+      { label: "Binding site", file: "site", description: "Two receptor chains form the binding site around the peptide." },
+      { label: "Peptide", file: "peptide", description: "The fragment retains the disulfide ring. Its ends differ from the complete hormone." },
+    ],
+  },
+  "1YK1": {
+    folder: "axes",
+    details: [
+      { label: "Binding site", file: "site", description: "Two receptor chains form the binding site around the peptide." },
+      { label: "Peptide", file: "peptide", description: "The fragment retains the disulfide ring. Its ends differ from the complete hormone." },
+    ],
+  },
+  "1JDP": {
+    folder: "axes",
+    details: [
+      { label: "Binding site", file: "site", description: "Two receptor chains form the binding site around the peptide." },
+      { label: "Peptide", file: "peptide", description: "The fragment retains the disulfide ring. Its ends differ from the complete hormone." },
+    ],
+  },
+  "2V5P": {
+    folder: "atlas",
+    details: [
+      { label: "Binding site", file: "site", description: "Domain 11 provides the main contact surface. At 4.10 Å the overall arrangement is clearer than individual side-chain positions." },
+      { label: "Peptide", file: "peptide", description: "The model includes two separated stretches of IGF-2. Residues 30–39 lack coordinates between them." },
+    ],
+  },
   "7YON": {
     folder: "pyy",
     details: [
@@ -198,12 +285,12 @@ const displays: Partial<Record<string, Display>> = {
   },
 };
 
-function model(id: string, slug: string, ligand: string, span: string, note: string, label = ligand) {
+function model(id: string, slug: string | null, ligand: string, span: string, note: string, label = ligand, aligned = false) {
   const record = sources.find(row => row.id === id);
   if (!record) throw new Error(`Missing atlas coordinates for ${id}`);
-  const method = entries[id as keyof typeof entries]?.method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
+  const method = experiments[id as keyof typeof experiments]?.method === "X-RAY DIFFRACTION" ? "X-ray" : "Cryo-EM";
   const ramp = id === "9BP3" ? "RAMP1" : id === "7TYH" || id === "9BQ3" ? "RAMP2" : undefined;
-  const display = displays[id];
+  const display = aligned ? undefined : displays[id];
   const accessory = ramp ?? display?.accessory ?? (id === "7MBX" ? "Gαs" : id === "7MBY" ? "Gα chimera" : undefined);
   const isHead = slug === "igf-1" || slug === "igf-2";
   const angles: Detail[] = display?.details ?? [
@@ -266,7 +353,7 @@ export const MODELS: Record<AtlasId, AtlasModel[]> = {
     model("7TYO", "calcitonin", "Calcitonin", "1–32", "Human calcitonin binds the calcitonin receptor (CTR) alone. A disulfide bond connects Cys1 and Cys7.", "Calcitonin · CTR"),
     model("7TYH", "calcitonin", "Calcitonin", "1–32", "RAMP2 associates with CTR to form the AMY2 receptor. All 32 residues of human calcitonin have coordinates here.", "Calcitonin · AMY2"),
     { ...cagrilintideAtCTR, label: "Cagrilintide · CTR" },
-    model("9BQ3", "cagrilintide", "Cagrilintide", "1–37", "Cagrilintide binds the same CTR and RAMP2 combination. Compare the path of the peptide alongside the extracellular domain.", "Cagrilintide · AMY2"),
+    model("9BQ3", "cagrilintide", "Cagrilintide", "1–37", "Cagrilintide binds the same CTR and RAMP2 combination. Compare the path of the peptide alongside the extracellular domain.", "Cagrilintide · AMY2", true),
   ],
   GNRHR: [
     model("9U4W", "gnrh", "GnRH-I", "1–10", "The study paired mammalian GnRH-I with the porcine GnRH receptor. All ten hormone residues have coordinates, including the N-terminal pyroglutamate."),
@@ -279,6 +366,40 @@ export const MODELS: Record<AtlasId, AtlasModel[]> = {
     model("8XZG", "apelin", "[Pyr¹]apelin-13", "1–13", "The first residue is pyroglutamate. All 13 positions have coordinates in this human APJ complex.", "Apelin-13"),
     model("7W0O", "elabela", "ELA-32", "18–32", "The monomer has one bound Elabela molecule. The last 15 residues of the 32-residue peptide have coordinates.", "ELA · single"),
     model("7W0N", "elabela", "ELA-32", "18–32", "The dimer has one Elabela molecule per receptor. The close-up follows peptide D at receptor R. Both peptides resolve the same 15 positions.", "ELA · pair"),
+  ],
+  AMY3: [
+    model("9BTW", "cagrilintide", "Cagrilintide", "1–37", "Purple marks RAMP3 next to the calcitonin receptor. All 37 peptide positions have coordinates in this active complex."),
+  ],
+  AMY2: [
+    model("9BQ3", "cagrilintide", "Cagrilintide", "1–37", "The purple chain is RAMP2. This structure shows cagrilintide at AMY2. The calcitonin receptor page also shows human calcitonin at this assembly."),
+  ],
+  MC5R: [
+    model("8INR", "alpha-msh", "α-MSH", "1–13", "The model resolves all 13 residues of α-MSH. The central turn enters the cavity between receptor helices."),
+  ],
+  AVPR1A: [
+    model("9UWI", null, "Atosiban", "10–18", "The structure shows atosiban, a peptide antagonist. Vasopressin is the natural agonist discussed below. This view isolates receptor A and peptide C."),
+  ],
+  AVPR1B: [],
+  CRHR2: [
+    model("6PB1", null, "Urocortin 1", "1–40", "Chain U contains all 40 residues of urocortin 1. The CRH profile below covers a different ligand for the same receptor."),
+  ],
+  CCK2R: [
+    model("8IA7", "cck", "CCK-8", "1–8", "The model contains the eight-residue form of CCK. Gastrin also activates this receptor and shares its final five amino acids."),
+  ],
+  ADIPOR1: [
+    model("5LXG", null, "Zinc", "Zn²⁺", "Amber marks a zinc ion in the open receptor. The crystal contains no bound adiponectin. Antibody fragments used for crystallization are hidden."),
+  ],
+  ADIPOR2: [
+    model("5LWY", null, "Zinc", "Zn²⁺", "Amber marks zinc and purple marks the modeled fatty acid. The structure contains no bound adiponectin. The crystal alone cannot establish where the lipid came from."),
+  ],
+  NPR2: [],
+  NPR3: [
+    model("1YK0", "anp", "ANP", "6–26", "The crystal resolves an ANP fragment spanning positions 6–26. The receptor ectodomain surrounds the peptide ring."),
+    model("1YK1", "bnp", "BNP", "9–29", "Chain E positions 6–26 correspond to positions 9–29 of human BNP-32. The numbering here follows the mature hormone."),
+    model("1JDP", "cnp", "CNP", "5–22", "This CNP-22 fragment binds the clearance receptor NPR-C. The NPR-B page shows the separate cyclic GMP pathway."),
+  ],
+  IGF2R: [
+    model("2V5P", "igf-2", "IGF-2", "6–29, 40–63", "Receptor chain B contacts IGF-2 chain C. The crystal includes only three of the receptor’s fifteen extracellular repeat domains."),
   ],
   NPY2R: [
     model("7YON", "pyy", "PYY(3–36) variant", "3–7, 17–36", "An engineered human Y2 receptor binds a PYY variant. Positions 8–16 lack coordinates, including the substitution of glycine for arginine at position 9."),
