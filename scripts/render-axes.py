@@ -1,4 +1,4 @@
-"""Render the growth, activin and stress series. Usage: python -B scripts/render-axes.py [mmCIF directory] [PDB ID]"""
+"""Render endocrine pathway structures. Usage: python -B scripts/render-axes.py [mmCIF directory] [PDB ID]"""
 import json
 from pathlib import Path
 import sys
@@ -22,21 +22,56 @@ def verify(chain, ranges, slug):
         a, b = map(int, interval.split("-"))
         positions.extend(range(a, b + 1))
     atoms = cmd.get_model(f"chain {chain} and polymer.protein and name CA").atom
-    if [(a.resi, codes.get(a.resn)) for a in atoms] != [(str(i), sequence[i-1]) for i in positions]:
+    expected = [(str(i), sequence[i-1]) for i in positions]
+    # Modified residues must match the deposited chemistry at the exact site.
+    if slug == "cck":
+        expected[1] = ("2", "TYS")
+    if slug == "apelin":
+        expected[0] = ("1", "PCA")
+    if [(a.resi, codes.get(a.resn, a.resn)) for a in atoms] != expected:
         raise ValueError(f"Check {slug} chain {chain} against deposited positions")
+
+
+def check_chemistry(slug):
+    checks = {
+        "calcitonin": ["resi 1+7 and name SG", "(resi 32 and name C) or resn NH2"],
+        "cck": ["resn TYS and name OH+S", "(resi 8 and name C) or resn NH2"],
+        "apelin": ["resn PCA and name CD+N"],
+    }
+    for selection in checks.get(slug, []):
+        pair = cmd.get_model(f"chain P+L and ({selection})")
+        if len(pair.atom) != 2 or not pair.bond:
+            raise ValueError(f"Missing {slug} bond: {selection}")
 
 
 def gpcr(pdb, peptide, save):
     cmd.show("sticks", peptide)
     cmd.set("stick_radius", .39)
     top = unit(center(peptide) - center("chain R"))
-    right = center("chain R and resi 140-155") - center("chain R and resi 200-215")
+    opposite = "225-240" if pdb == "8IBV" else "200-215"
+    right = center("chain R and resi 140-155") - center(f"chain R and resi {opposite}")
+    if pdb in ("8FLQ", "8FLR", "6WI9", "7TYO", "7TYH"):
+        # Place the extracellular domain above the transmembrane bundle.
+        top = unit(center("chain R and resi 45-100") - center("chain R and resi 300-390"))
+        right = center("chain R and resi 160-178") - center("chain R and resi 280-300")
+        if pdb == "7TYH":
+            cmd.color("plum_ink", "chain E")
+    if pdb in ("7MBX", "7MBY", "7W0O", "7W0N"):
+        cmd.color("plum_ink", "chain A")
+    if pdb in ("7W0O", "7W0N"):
+        top = unit(center("chain D") - center("chain R"))
+        if pdb == "7W0N":
+            right = center("chain Q") - center("chain R")
     if pdb == "8GY7":
         cmd.color("plum_ink", "chain P")
         right = center("chain P") - center("chain R")
     front = unit(np.cross(right, top))
     camera("all", top - .52 * front, right)
     save("complex")
+    if pdb == "7W0N":
+        # The individual pocket and ligand views follow the D/R pair.
+        cmd.remove("chain E+Q")
+        peptide = "chain D"
     cmd.set("stick_radius", .31)
     camera(peptide, -front, right, 1.5)
     save("pocket")
@@ -92,7 +127,8 @@ def proteins(pdb, ligand, save):
 def draw(record, save):
     pdb = record["id"]
     chains = list(record["modeled"]) + list(record["receptorChains"])
-    cmd.remove('not (alt A+"") or hydro or not polymer.protein or not chain ' + "+".join(chains))
+    cmd.remove('not (alt A+"") or hydro or not (polymer.protein or resn NH2) or not chain ' + "+".join(chains))
+    check_chemistry(record["ligand"])
     for chain, ranges in record["modeled"].items():
         verify(chain, ranges, record["ligand"])
     if pdb == "3HH2":

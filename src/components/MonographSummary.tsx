@@ -15,14 +15,14 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
   return (
     <dl className={styles.facts} aria-label="Molecular properties">
       <div>
-        <dt>Sequence</dt>
+        <dt>{h.slug === "pthrp" ? "Fragment sequence" : "Sequence"}</dt>
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
           {illustrated && h.slug !== "oxytocin" && !!count && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
-      <div><dt>Molecular mass</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
+      <div><dt>{h.slug === "pthrp" ? "Full protein mass" : "Molecular mass"}</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
       {h.halfLife && <div><dt>Half-life</dt><dd>{h.halfLife}</dd></div>}
       {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
     </dl>
@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,10 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "pth" && <> Teriparatide treats osteoporosis in people at high risk of fracture. Palopegteriparatide treats hypoparathyroidism in adults.</>}
+          {indication && h.slug === "calcitonin" && <> Injectable salmon calcitonin has uses including symptomatic Paget disease of bone. The figure shows human calcitonin.</>}
+          {indication && h.slug === "cck" && <> Sincalide (Kinevac) stimulates gallbladder contraction or pancreatic secretion during diagnostic tests.</>}
+          {indication && h.slug === "secretin" && <> Synthetic human secretin (ChiRhoStim) helps clinicians assess pancreatic function and test for gastrinoma.</>}
           {indication && h.slug === "growth-hormone" && <> Somatropin treats growth hormone deficiency in children and adults. Other indications vary by product.</>}
           {indication && h.slug === "igf-1" && <> Mecasermin (Increlex) treats growth failure in children aged two years and older with severe primary IGF-1 deficiency.</>}
           {indication && h.slug === "acth" && <> Cosyntropin tests adrenal function. Repository corticotropin has therapeutic uses including infantile spasms.</>}
@@ -83,6 +87,16 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
       )}
       {h.slug === "growth-hormone" && <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
         Nine adults received the same daily amount of GH continuously or in pulses. The two patterns had different effects on IGF-1 and fat breakdown.</p>}
+      {h.slug === "pth" && <p><a href="#evidence" className={styles.investigation}>Calcium response</a>{" "}{h.lead}</p>}
+      {h.slug === "pthrp" && <p><a href="#axis-pathway" className={styles.investigation}>Blood calcium</a>{" "}
+        Some tumors release enough PTHrP to raise blood calcium. Abaloparatide is a drug modeled on the amino end of PTHrP.</p>}
+      {h.slug === "calcitonin" && <p><a href="#evidence" className={styles.investigation}>Cell studies</a>{" "}
+        Researchers studied how calcitonin changes the activity of osteoclasts isolated from rats.</p>}
+      {h.slug === "cck" && <p><a href="#axis-pathway" className={styles.investigation}>Meal response</a>{" "}{h.lead}</p>}
+      {h.slug === "secretin" && <p><a href="#evidence" className={styles.investigation}>Discovery</a>{" "}{h.lead} Their experiments used dogs.</p>}
+      {h.slug === "motilin" && <p><a href="#axis-pathway" className={styles.investigation}>Fasting</a>{" "}{h.lead}</p>}
+      {h.slug === "apelin" && <p><a href="#evidence" className={styles.investigation}>Human studies</a>{" "}{h.lead} These brief infusions cannot establish long-term benefit.</p>}
+      {h.slug === "elabela" && <p><a href="#evidence" className={styles.investigation}>Discovery</a>{" "}{h.lead} Two teams identified a peptide made from it.</p>}
       {h.slug === "igf-1" && <p><a href="#axis-pathway" className={styles.investigation}>GH response</a>{" "}{h.lead}</p>}
       {h.slug === "igf-2" && <>
         <p><a href="#mechanism" className={styles.investigation}>Receptor roles</a>{" "}
@@ -211,6 +225,14 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["pth", new Map([["8954021", "Calcium control · seven volunteers"], ["11346808", "PTH(1–34) and fractures · clinical trial"]])],
+  ["pthrp", new Map([["35953108", "High blood calcium in cancer · review"]])],
+  ["calcitonin", new Map([["12632184", "Rat osteoclasts in culture"], ["10519914", "Calcium regulation · review"]])],
+  ["cck", new Map([["17940422", "Digestive responses · review"]])],
+  ["secretin", new Map([["16992627", "Pancreatic secretion in dogs"], ["38221598", "Bicarbonate secretion · review"]])],
+  ["motilin", new Map([["34153172", "Gut contractions during fasting · review"]])],
+  ["apelin", new Map([["9792798", "Isolation of apelin"], ["20385929", "Cardiovascular effects · human infusions"], ["43035494", "Water balance · human study"]])],
+  ["elabela", new Map([["24316148", "Heart development in zebrafish"], ["24407481", "Early development in zebrafish"]])],
   ["growth-hormone", new Map([["19470622", "Continuous and pulsatile GH · human study"]])],
   ["igf-1", new Map([["39930003", "Insulin and IGF receptors · review"]])],
   ["igf-2", new Map([["IGF2 regulation review", "Gene expression in fetal liver · review"]])],

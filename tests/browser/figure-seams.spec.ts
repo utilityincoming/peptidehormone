@@ -81,6 +81,8 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
 });
 
 for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide",
+  "/hormones/pth", "/hormones/pthrp", "/hormones/calcitonin", "/hormones/cck",
+  "/hormones/secretin", "/hormones/motilin", "/hormones/apelin", "/hormones/elabela",
   "/hormones/growth-hormone", "/hormones/ghrh", "/hormones/igf-1", "/hormones/igf-2",
   "/hormones/activin-a", "/hormones/follistatin", "/hormones/myostatin",
   "/hormones/crh", "/hormones/acth", "/hormones/alpha-msh",

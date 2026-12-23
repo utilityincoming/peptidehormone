@@ -107,13 +107,13 @@
   .intro[data-illustrated="gip"] h1 { font-size: clamp(1.9rem, 9.45vw, 3.25rem); }
 }
 
-.intro:is([data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
+.intro:is([data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
   font-size: clamp(1.75rem, 4.1vw, 3.75rem);
   & small { font-size: max(.8rem, .36em); }
   overflow-wrap: anywhere;
 }
 @media (max-width: 47.99rem) {
-  .intro:is([data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
+  .intro:is([data-illustrated="pth"], [data-illustrated="pthrp"], [data-illustrated="cck"], [data-illustrated="acth"], [data-illustrated="alpha-msh"], [data-illustrated="crh"], [data-illustrated="ghrh"]) h1 {
     font-size: clamp(1.75rem, 8.65vw, 3.25rem);
   }
 }

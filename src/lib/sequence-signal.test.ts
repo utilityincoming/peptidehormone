@@ -195,10 +195,17 @@ test("7YON differs from native PYY only at position 9, outside both modeled segm
   }
 });
 
-test("growth, muscle and stress structures track their catalog forms and coordinate limits", () => {
+test("endocrine pathway structures track their catalog forms and coordinate limits", () => {
   for (const [slug, residues] of Object.entries(axes.sequences)) {
     assert.equal(sequenceFor(slug)?.residues, residues, slug);
   }
+  assert.deepEqual(axes.entries["8FLQ"].modeled, { P: "1-32" });
+  assert.deepEqual(axes.entries["8FLR"].modeled, axes.entries["8FLQ"].modeled);
+  assert.deepEqual(axes.entries["7TYH"].receptorChains, { R: 369, E: 97 });
+  assert.deepEqual(axes.entries["7MBX"].modeled, axes.entries["7MBY"].modeled);
+  assert.deepEqual(axes.entries["8IBV"].modeled, { C: "1-19" });
+  assert.deepEqual(axes.entries["7W0O"].modeled, { D: "18-32" });
+  assert.deepEqual(axes.entries["7W0N"].modeled, { D: "18-32", E: "18-32" });
   assert.equal(axes.sequences.acth.slice(0, 13), axes.sequences["alpha-msh"]);
   assert.deepEqual(axes.entries["6VWG"].modeled, axes.entries["6VWI"].modeled);
   assert.equal(axes.entries["3HHR"].modeled.A, "1-147,154-190");

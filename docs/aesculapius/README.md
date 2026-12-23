@@ -210,6 +210,23 @@ The [structure viewer](../../src/components/figure/AxisStructure.tsx) uses 12 de
 
 Run `python -B scripts/render-axes.py` in the rendering environment described above. For one local record, use e.g. `python -B scripts/render-axes.py /path/to/mmcif 3HH2`. The [manifest](../../src/lib/structures/axes.json) records source hashes, methods, resolution, references, chain counts and modeled intervals. The renderer checks every selected ligand residue against its mature sequence, uses alternate location A where applicable, and leaves gaps unfilled. The two follistatin entries share complex and side images with their ligand pages. Review the alternate locations, crystallographic operations and species again before accepting revised coordinates.
 
+## Calcium, digestion and the apelin receptor
+
+Eight more monographs use 11 cryo-EM structures. Together the six pathway groups use 23 deposits for 18 monographs. The separate appetite and pituitary viewer adds eight deposits for another six monographs.
+
+| Monograph | PDB record | What the figure shows |
+| --- | --- | --- |
+| PTH | [8FLQ](https://www.rcsb.org/structure/8FLQ) | PTH(1–34) bound to PTH1R. Chain P covers residues 1–32. The native hormone contains 84 residues. |
+| PTHrP | [8FLR](https://www.rcsb.org/structure/8FLR) | PTHrP(1–36) at PTH1R. Chain P covers 1–32. The sequence panel shows PTHrP(1–34). |
+| Calcitonin | [7TYO](https://www.rcsb.org/structure/7TYO) and [7TYH](https://www.rcsb.org/structure/7TYH) | Human calcitonin at CTR and at AMY2 (CTR with RAMP2). Chain P includes the disulfide between Cys1 and Cys7 and the amide on Pro32. |
+| CCK | [7MBX](https://www.rcsb.org/structure/7MBX) and [7MBY](https://www.rcsb.org/structure/7MBY) | Sulfated CCK-8 at CCK1R with Gs or an engineered Gq chimera. The purple chain shows only the alpha subunit. Both peptides include sulfated Tyr2 and amidated Phe8. |
+| Secretin | [6WI9](https://www.rcsb.org/structure/6WI9) | All 27 residues at the secretin receptor. Interpret the overall pose at 4.30 Å. |
+| Motilin | [8IBV](https://www.rcsb.org/structure/8IBV) | Chain C covers 1–19. Residues 20–22 are unresolved. |
+| Apelin | [8XZG](https://www.rcsb.org/structure/8XZG) | Chain L contains all 13 residues of pyroglutamyl apelin-13 bound to APJ. |
+| Elabela | [7W0O](https://www.rcsb.org/structure/7W0O) and [7W0N](https://www.rcsb.org/structure/7W0N) | APJ monomer and dimer with one ELA-32 per receptor, each resolved from Leu18 to Pro32. Both show a single Gi alpha subunit. The dimer close-up follows peptide D and receptor R. |
+
+Use the same `render-axes.py` command as above. The renderer also checks the modified residue codes TYS and PCA and verifies the modeled sulfate, amide, pyroglutamate and disulfide bonds. Verify both ELA-32 chains in the dimer when reviewing a new deposition.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

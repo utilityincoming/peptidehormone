@@ -81,11 +81,21 @@ export async function generateMetadata({
 }
 
 const approvedProducts = new Map([
+  ["pth", "Teriparatide"], ["calcitonin", "Salmon calcitonin"],
+  ["cck", "Sincalide"], ["secretin", "Synthetic human secretin"],
   ["leptin", "Metreleptin (Myalept)"], ["growth-hormone", "Somatropin"], ["igf-1", "Mecasermin"],
   ["acth", "Repository corticotropin"],
 ]);
 
 const illustratedSynopses = new Map([
+  ["pth", "A hormone released by the parathyroid glands when blood calcium falls. It helps restore calcium levels through its effects on bone and the kidneys."],
+  ["pthrp", "A protein that helps shape growing cartilage. Its first few amino acids resemble those of parathyroid hormone, and both activate the same receptor."],
+  ["calcitonin", "A hormone from thyroid C cells that slows the breakdown of bone by osteoclasts."],
+  ["cck", "A gut hormone that makes the gallbladder contract and stimulates the pancreas to release digestive enzymes."],
+  ["secretin", "A hormone released when acid enters the small intestine. It signals the pancreas to release bicarbonate, which helps neutralize the acid."],
+  ["motilin", "A gut hormone that helps coordinate waves of stomach and small intestinal contractions between meals."],
+  ["apelin", "A peptide signal that acts on the heart and blood vessels through the apelin receptor, also called APJ."],
+  ["elabela", "A second peptide that binds the apelin receptor. Studies in zebrafish linked Elabela to early heart development."],
   ["growth-hormone", "A pituitary hormone that regulates growth and the use of fat and glucose for energy."],
   ["igf-1", "A growth signal that carries many of the effects of growth hormone to tissues throughout the body."],
   ["igf-2", "A growth factor that helps regulate development before birth."],
