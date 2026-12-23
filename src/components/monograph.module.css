@@ -102,3 +102,7 @@
 }
 
 .intro[data-illustrated]:not([data-illustrated="oxytocin"]) :global(.profile-compare) { margin-top: 1rem; }
+
+@media (max-width: 47.99rem) {
+  .intro[data-illustrated="gip"] h1 { font-size: clamp(1.9rem, 9.45vw, 3.25rem); }
+}

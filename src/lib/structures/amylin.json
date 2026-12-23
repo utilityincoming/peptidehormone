@@ -1,0 +1,10 @@
+{
+  "id": "2L86",
+  "title": "Solution NMR structure of human amylin in SDS micelles at pH 7.3",
+  "sourceSha256": "013b7e98daec32791549d9c81b5103682c433c9c911d3a9e0581e5bf25a5f1e1",
+  "year": 2011,
+  "doi": "10.1016/j.bbamem.2011.06.012",
+  "pmid": 21723249,
+  "models": 20,
+  "sequence": "KCNTATCATQRLANFLVHSSNNFGAILSSTNVGSNTY"
+}

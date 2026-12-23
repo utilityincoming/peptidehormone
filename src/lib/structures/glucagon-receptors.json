@@ -1,0 +1,52 @@
+{
+  "peptideSequence": [
+    "HIS",
+    "SER",
+    "GLN",
+    "GLY",
+    "THR",
+    "PHE",
+    "THR",
+    "SER",
+    "ASP",
+    "TYR",
+    "SER",
+    "LYS",
+    "TYR",
+    "LEU",
+    "ASP",
+    "SER",
+    "ARG",
+    "ARG",
+    "ALA",
+    "GLN",
+    "ASP",
+    "PHE",
+    "VAL",
+    "GLN",
+    "TRP",
+    "LEU",
+    "MET",
+    "ASN",
+    "THR"
+  ],
+  "structures": [
+    {
+      "id": "6LMK",
+      "short": "GCGR",
+      "receptor": "glucagon receptor",
+      "receptorChain": "R",
+      "peptideChain": "E",
+      "receptorResidues": 395,
+      "peptideStart": 1,
+      "peptideResiduesModelled": 29,
+      "resolution": 3.7,
+      "title": "Cryo-EM structure of the human glucagon receptor in complex with Gs",
+      "journal": "Science",
+      "year": 2020,
+      "doi": "10.1126/science.aaz5346",
+      "pmid": 32193322,
+      "sourceSha256": "4a14942cbc06701060967fa4e82a4149191f15fcd6501c17b04a7a332b4705d3"
+    }
+  ]
+}
