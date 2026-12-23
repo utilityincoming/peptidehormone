@@ -1,0 +1,26 @@
+{
+  "peptideSequence": [
+    "HIS", "AIB", "GLU", "GLY", "THR", "PHE", "THR", "SER", "ASP", "VAL",
+    "SER", "SER", "TYR", "LEU", "GLU", "GLY", "GLN", "ALA", "ALA", "LYS",
+    "GLU", "PHE", "ILE", "ALA", "TRP", "LEU", "VAL", "ARG", "GLY", "ARG", "GLY"
+  ],
+  "structures": [
+    {
+      "id": "7KI0",
+      "short": "GLP-1R",
+      "receptor": "GLP-1 receptor",
+      "receptorChain": "R",
+      "peptideChain": "P",
+      "receptorResidues": 384,
+      "peptideStart": 7,
+      "peptideResiduesModelled": 30,
+      "resolution": 2.5,
+      "title": "Semaglutide-bound Glucagon-Like Peptide-1 (GLP-1) Receptor in Complex with Gs protein",
+      "journal": "Cell Reports",
+      "year": 2021,
+      "doi": "10.1016/j.celrep.2021.109374",
+      "pmid": 34260945,
+      "sourceSha256": "6f1e1d579d51da5eed31cf7f219522c0468306fc52fcf0653b71849e3186ccc9"
+    }
+  ]
+}

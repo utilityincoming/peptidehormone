@@ -101,4 +101,4 @@
   .body { padding-block: 1.75rem 3rem; }
 }
 
-.intro:is([data-illustrated="retatrutide"], [data-illustrated="tirzepatide"]) :global(.profile-compare) { margin-top: 1rem; }
+.intro[data-illustrated]:not([data-illustrated="oxytocin"]) :global(.profile-compare) { margin-top: 1rem; }

@@ -1,7 +1,8 @@
-"""Shared orthographic renderer for multi-receptor incretin plates."""
+"""Shared orthographic renderer for incretin plates."""
 from hashlib import sha256
 from math import cos, radians, sin
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -11,20 +12,34 @@ import numpy as np
 from pymol import cmd
 
 
+def verify_metadata(record, cif):
+    # The pinned entries use single-line scalar fields for these tags.
+    for tag, expected in {
+        "_entry.id": record["id"],
+        "_struct.title": record["title"],
+        "_exptl.method": "ELECTRON MICROSCOPY",
+        "_em_3d_reconstruction.resolution": str(record["resolution"]),
+        "_citation.pdbx_database_id_DOI": record["doi"],
+    }.items():
+        field = re.search(rf"^{re.escape(tag)}[ \t]+(.+)$", cif, re.MULTILINE)
+        if not field or field.group(1).strip().strip("'") != expected:
+            raise ValueError(f"{record['id']} mismatched {tag}")
+
+
 def unit(v):
     return v / np.linalg.norm(v)
 
 
-def render_plate(slug, plate, checksums, *, complex_width=720, roll=0, verify=None):
+def render_plate(slug, plate, checksums, *, complex_width=720, roll=0, verify=None, threads=3):
     output = Path("public/artwork") / slug
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as temp:
         for record in plate["structures"]:
             render(record, Path(temp), output, plate["peptideSequence"], checksums[record["id"]],
-                   complex_width, roll, verify)
+                   complex_width, roll, verify, threads)
 
 
-def render(record, directory, output, sequence, checksum, complex_width, roll, verify):
+def render(record, directory, output, sequence, checksum, complex_width, roll, verify, threads):
     pdb = record["id"]
     filename = f"{pdb}.cif"
     if len(sys.argv) > 1:
@@ -46,16 +61,17 @@ def render(record, directory, output, sequence, checksum, complex_width, roll, v
     rec_atoms = cmd.get_model(receptor + " and name CA").atom
     pep_atoms = cmd.get_model(peptide + " and name CA").atom
     count = record["peptideResiduesModelled"]
+    start = record.get("peptideStart", 1)
     if (len(rec_atoms) != record["receptorResidues"]
             or [a.resn for a in pep_atoms] != sequence[:count]
-            or [a.resi for a in pep_atoms] != [str(i + 1) for i in range(count)]):
+            or [a.resi for a in pep_atoms] != [str(i + start) for i in range(count)]):
         raise ValueError(f"{pdb} chain selection differs from the reference plate")
     cmd.hide("everything")
     cmd.show("cartoon", f"{receptor} or {peptide}")
     cmd.set_color("amber", [1, .47, .07])
     cmd.color("amber", peptide)
     for key, value in dict(
-        max_threads=3, cartoon_sampling=24, cartoon_gap_cutoff=0, cartoon_loop_radius=.38,
+        max_threads=threads, cartoon_sampling=24, cartoon_gap_cutoff=0, cartoon_loop_radius=.38,
         cartoon_oval_width=.27, cartoon_oval_length=1.85, stick_radius=.19, orthoscopic=1,
         ray_opaque_background=0, ray_shadows=1, antialias=1, ray_trace_fog=0,
         depth_cue=0, ambient=.42, specular=.38, shininess=25, reflect=.75,
