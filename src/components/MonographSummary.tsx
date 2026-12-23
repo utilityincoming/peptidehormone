@@ -34,7 +34,7 @@ export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: H
 export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const regulatory = regulatoryFor(h.slug);
   const meta = regulatory && regulatoryMeta(regulatory.status);
-  const indication = regulatory?.status === "approved" && ["pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
+  const indication = regulatory?.status === "approved" && ["leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
       {h.evidence && (
@@ -50,6 +50,12 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>
             {indication ? "FDA-approved uses" : `US status · ${h.slug === "bpc-157" ? "Not compounding-eligible" : meta.label}`}
           </a>
+          {indication && h.slug === "leptin" && <> Metreleptin (Myalept) supplements diet to treat complications of leptin deficiency
+            in congenital or acquired generalized lipodystrophy.</>}
+          {indication && h.slug === "vasopressin" && <> Vasostrict raises blood pressure in adults with vasodilatory shock
+            who remain hypotensive despite fluids and catecholamines.</>}
+          {indication && h.slug === "octreotide" && <> Sandostatin Injection treats acromegaly in selected patients
+            and controls specific symptoms of metastatic carcinoid tumors and VIPomas.</>}
           {h.slug === "gip" && <> {h.lead}</>}
           {indication && h.slug === "glucagon" && <> Glucagon products such as Baqsimi and Gvoke treat severe hypoglycemia.</>}
           {h.slug === "glp-1" && <> FDA approvals apply to medicines such as semaglutide that activate the GLP-1 receptor.</>}
@@ -71,6 +77,28 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
             && regulatory?.status === "investigational" && <> No FDA-approved indication.</>}
         </p>
       )}
+      {h.slug === "ghrelin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}{h.lead}</p>
+        <p><a href="#mechanism" className={styles.investigation}>Active form</a>{" "}
+          A fatty acid attached to the third residue enables ghrelin to activate GHS-R1a.</p>
+      </>}
+      {h.slug === "pyy" && <>
+        <p><a href="#evidence" className={styles.investigation}>After meals</a>{" "}{h.lead}</p>
+        <p><a href="#mechanism" className={styles.investigation}>PYY(3–36)</a>{" "}
+          The enzyme DPP-4 removes the first two residues of PYY(1–36). The remaining 34-residue peptide activates Y2 receptors.</p>
+      </>}
+      {h.slug === "leptin" && <p><a href="#evidence" className={styles.investigation}>Fasting in mice</a>{" "}
+        Researchers studied how falling leptin levels contribute to hormonal changes during fasting.</p>}
+      {h.slug === "somatostatin" && <>
+        <p><a href="#evidence" className={styles.investigation}>Human study</a>{" "}
+          In eight postmenopausal volunteers, growth hormone release rebounded after a somatostatin infusion ended.</p>
+        <p><Link href="/hormones/octreotide" className={styles.investigation}>Octreotide</Link>{" "}
+          This longer-acting analog retains a smaller disulfide ring.</p>
+      </>}
+      {h.slug === "octreotide" && <p><a href="#pharmacokinetics" className={styles.investigation}>Half-life</a>{" "}
+        The immediate-release injection has a half-life of 1.7–1.9 hours. Four weeks is the dosing interval for the long-acting depot.</p>}
+      {h.slug === "vasopressin" && <p><a href="#evidence" className={styles.investigation}>Receptor roles</a>{" "}
+        V2 receptors promote water retention in the kidneys. V1a receptors mediate contraction of vascular smooth muscle.</p>}
       {h.slug === "cagrilintide" && <>
         <p><a href="#evidence" className={styles.investigation}>Cagrilintide alone</a>{" "}
           At 26 weeks in phase 2, mean weight loss ranged from 6.0% to 10.8% across doses, versus 3.0% with placebo.</p>
@@ -157,6 +185,12 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
 // Identify studies by their source records so headings follow the relevant claim
 // if editors change the order of facts.
 const claimHeadings = new Map([
+  ["ghrelin", new Map([["10604470", "Discovery in rat stomach"], ["11739476", "Food intake · human crossover study"]])],
+  ["pyy", new Map([["12167864", "Meal response and human infusion study"]])],
+  ["leptin", new Map([["8717038", "Fasting response in mice"]])],
+  ["somatostatin", new Map([["14715838", "Growth hormone rebound · human study"], ["39116368", "Receptor subtypes · review"]])],
+  ["octreotide", new Map([["35210615", "SSTR2 structure"], ["38885377", "SSTR5 structure and activation"]])],
+  ["vasopressin", new Map([["11091117", "Renal and vascular receptors · review"]])],
   ["oxytocin", new Map([
     ["38462255", "Obstetric use"],
     ["34644471", "Intranasal oxytocin · investigational"],

@@ -1,0 +1,24 @@
+{
+  "sequence": "IKPEAPREDASPEELNRYYASLRHYLNLVTRQRY",
+  "structures": [
+    {
+      "id": "7YON",
+      "receptor": "Y2",
+      "title": "Complex structure of Neuropeptide Y Y2 receptor in complex with PYY(3-36) and Gi",
+      "sourceSha256": "2a0e6269ea93bd0d574988a2b9ff5df0cb85c8a784a59fe747d36741a7370c54",
+      "year": 2023,
+      "doi": "10.1016/j.str.2022.11.010",
+      "pmid": 36525977,
+      "resolution": 2.95,
+      "receptorChains": {"R": 302},
+      "peptideChains": ["L"],
+      "firstPosition": 3,
+      "modeledRanges": [[3, 7], [17, 36]],
+      "credit": "Kang et al., Structure",
+      "complex": "The study used a PYY(3–36) variant with an engineered human Y2 receptor. Chain L contains two visible segments, residues 3–7 and 17–36.",
+      "detail": "The end of the longer segment reaches into Y2. Its last residue is amidated Tyr36, position 34 in PYY(3–36).",
+      "isolated": "The gap spans residues 8–16. The deposited sequence lists glycine in place of native arginine at position 9, inside that gap. The monograph sequence describes native PYY(3–36).",
+      "depositedSequence": "IKPEAPGEDASPEELNRYYASLRHYLNLVTRQRY"
+    }
+  ]
+}

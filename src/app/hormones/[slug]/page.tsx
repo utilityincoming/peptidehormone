@@ -5,6 +5,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { IncretinStructure } from "@/components/figure/IncretinStructure";
 import { AnalogMap } from "@/components/figure/AnalogMap";
+import { EndocrineStructure, hasEndocrineStructure } from "@/components/figure/EndocrineStructure";
 import { CagrilintideStructure } from "@/components/figure/CagrilintideStructure";
 import { EloralintideMap } from "@/components/figure/EloralintideMap";
 import { MetabolicStructure } from "@/components/figure/MetabolicStructure";
@@ -78,6 +79,11 @@ export async function generateMetadata({
 }
 
 const illustratedSynopses = new Map([
+  ["ghrelin", "A hormone from the stomach that stimulates hunger and growth hormone release."],
+  ["pyy", "An intestinal hormone that helps signal fullness after a meal."],
+  ["leptin", "Fat cells release leptin to signal how much energy the body has stored."],
+  ["somatostatin", "A hormone that slows the release of growth hormone, insulin and glucagon."],
+  ["vasopressin", "A hormone that helps the kidneys conserve water and can narrow blood vessels."],
   ["amylin", "A pancreatic hormone that slows gastric emptying and helps signal fullness after a meal."],
   ["amycretin", "One peptide that activates both GLP-1 and amylin receptors."],
   ["brenipatide", "A long-acting peptide that activates the GIP and GLP-1 receptors."],
@@ -107,7 +113,8 @@ export default async function HormonePage({
   const map = h.slug === "pramlintide" || h.slug === "amycretin" || h.slug === "brenipatide" || h.slug === "survodutide" ? h.slug : null;
   const metabolic = h.slug === "amylin" || h.slug === "eloralintide" || h.slug === "insulin" || h.slug === "liraglutide" ? h.slug : null;
   const single = h.slug === "exenatide" || h.slug === "gip" || h.slug === "glucagon" || h.slug === "glp-1" || h.slug === "semaglutide" ? h.slug : null;
-  const illustrated = h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
+  const endocrine = hasEndocrineStructure(h.slug) ? h.slug : null;
+  const illustrated = endocrine !== null || h.slug === "oxytocin" || h.slug === "cagrilintide" || map !== null || metabolic !== null || single !== null || comparison !== null;
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
@@ -179,6 +186,7 @@ export default async function HormonePage({
                 <EditorCredit specialty={family?.name ?? h.class} />
               </div>
               {h.slug === "cagrilintide" && <CagrilintideStructure n={nextFigure()} />}
+              {endocrine && <EndocrineStructure slug={endocrine} pair={inkPairForFamily(h.family)} n={nextFigure()} />}
               {map && <AnalogMap slug={map} n={nextFigure()} />}
               {metabolic && <MetabolicStructure slug={metabolic} n={nextFigure()} />}
               {single && <SingleReceptorStructure slug={single} n={nextFigure()} />}
@@ -351,6 +359,10 @@ export default async function HormonePage({
                       <div className="mt-1 font-display text-2xl font-semibold text-ink">
                         <MolecularWeight mass={h.mw} approximate={h.mwApprox} />
                       </div>
+                      {h.slug === "pyy" && (
+                        <p className="figure-note mt-2">Calculated for the amidated 34-residue form, PYY(3–36),
+                          from <a href="https://www.uniprot.org/uniprotkb/P10082/entry">UniProt P10082</a> residues 31–64.</p>
+                      )}
                       {claimByField["molecular_weight"] && (
                         <div className="mt-2.5">
                           <TierBadge
@@ -485,7 +497,7 @@ export default async function HormonePage({
                       US status · {statusLabel}
                     </span>
                     <span className="text-sm leading-6 text-ink/70">
-                      {h.abbr ?? h.name} is {regMeta.clause}.
+                      {h.slug === "leptin" ? "Metreleptin (Myalept)" : h.abbr ?? h.name} is {regMeta.clause}.
                     </span>
                   </div>
                   <dl className="mt-4 border-t border-ink/[0.06] pt-4">

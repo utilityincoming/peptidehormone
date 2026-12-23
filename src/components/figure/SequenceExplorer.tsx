@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ink } from "@/lib/figure-palette";
+import { FigureSwitcher } from "./FigureSwitcher";
 import styles from "./structure.module.css";
 
 const line = ink("receptor", "metabolic");
@@ -77,14 +78,12 @@ export function SequenceExplorer({ residues, native, features }: {
   features: { label: string; sites: number[]; detail: string }[];
 }) {
   const [index, select] = useState(0);
+  if (!features.length || !residues) return <p data-figure-empty>No sequence features available.</p>;
   const { sites, detail } = features[index];
   return (
     <div className={styles.explorer}>
-      <div role="group" aria-label="Highlight sequence features" className={styles.switcher}>
-        {features.map(({ label }, i) => (
-          <button type="button" key={label} aria-pressed={i === index} onClick={() => select(i)}>{label}</button>
-        ))}
-      </div>
+      <FigureSwitcher label="Highlight sequence features" options={features.map(item => item.label)}
+        selected={index} select={select} />
       {native
         ? <Alignment residues={residues} native={native} sites={sites} />
         : <Chain residues={residues} sites={sites} />}

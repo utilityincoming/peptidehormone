@@ -81,6 +81,8 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
 });
 
 for (const route of ["/", pair, family, "/catalog", article, "/hormones/oxytocin", "/hormones/retatrutide", "/hormones/tirzepatide",
+  "/hormones/ghrelin", "/hormones/pyy", "/hormones/leptin",
+  "/hormones/somatostatin", "/hormones/octreotide", "/hormones/vasopressin",
   "/hormones/cagrilintide", "/hormones/amylin", "/hormones/pramlintide",
   "/hormones/amycretin", "/hormones/survodutide", "/hormones/brenipatide",
   "/hormones/eloralintide", "/hormones/liraglutide", "/hormones/exenatide", "/hormones/insulin",

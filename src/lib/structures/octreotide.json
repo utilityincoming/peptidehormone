@@ -1,0 +1,41 @@
+{
+  "sequence": "XCFXKTCX",
+  "structures": [
+    {
+      "id": "7T11",
+      "receptor": "SSTR2",
+      "title": "CryoEM structure of somatostatin receptor 2 in complex with Octreotide and Gi3.",
+      "sourceSha256": "4d2c7c67e2bfc1ae8abe7724690d82fc9e68e190603d56d82b846aad1cb51d76",
+      "year": 2022,
+      "doi": "10.1038/s41594-022-00727-5",
+      "pmid": 35210615,
+      "resolution": 2.7,
+      "receptorChains": {"R": 285},
+      "peptideChains": ["P"],
+      "firstPosition": 1,
+      "modeledRanges": [[1, 8]],
+      "credit": "Robertson et al., Nature Structural & Molecular Biology",
+      "complex": "The model shows all eight residues of octreotide at human SSTR2. The same study captured somatostatin-14 at SSTR2.",
+      "detail": "D-Trp4 and Lys5 form part of the turn that enters SSTR2. The corresponding residues in somatostatin-14 are Trp8 and Lys9.",
+      "isolated": "Chain P includes D-Phe1, D-Trp4 and the terminal amino alcohol threoninol. A disulfide joins Cys2 to Cys7."
+    },
+    {
+      "id": "8X8N",
+      "receptor": "SSTR5",
+      "title": "Cryo-EM structure of the octreotide-bound Somatostatin receptor 5-Gi protein complex",
+      "sourceSha256": "f0b47f4b30152cff8d4b85dea094251aa815a8958f10cc4c806bb6ee4f85e121",
+      "year": 2024,
+      "doi": "10.1073/pnas.2321710121",
+      "pmid": 38885377,
+      "resolution": 2.9,
+      "receptorChains": {"R": 270},
+      "peptideChains": ["C"],
+      "firstPosition": 1,
+      "modeledRanges": [[1, 8]],
+      "credit": "Li et al., PNAS",
+      "complex": "A separate study captured octreotide at human SSTR5. The deposited model uses threonine at position 8.",
+      "detail": "The ring sits between the SSTR5 helices. These structures alone cannot rank the potency of octreotide at the two receptors.",
+      "isolated": "Chain C includes both D-amino acids and the Cys2–Cys7 disulfide. The record labels residue 8 as THR. The drug ends in threoninol, represented as THO in 7T11."
+    }
+  ]
+}

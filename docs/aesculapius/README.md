@@ -176,6 +176,21 @@ Searches by compound name, development identifiers and sequence returned no veri
 - **Survodutide** marks Ac4c2, Lys24 and the terminal Ala29 amide using the USAN statement of 28 February 2024.
 - **Brenipatide** distinguishes D-Tyr1, the two Aib residues, the two α-methylated residues and Lys17 using the USAN statement of 28 May 2025.
 
+## Appetite and pituitary hormones
+
+Each [receptor figure](../../src/components/figure/EndocrineStructure.tsx) links the deposited coordinates, primary paper and three full-size images in its text version. The SSTR2 views in 7T10 and 7T11 use the same camera rule. The two receptors on each of the somatostatin and octreotide pages are examples. Neither comparison measures potency.
+
+| Monograph | Human receptor and PDB record | Coordinate scope |
+| --- | --- | --- |
+| Ghrelin | GHS-R1a [7F9Y](https://www.rcsb.org/structure/7F9Y) | Chain C positions 0–14 correspond to residues 1–15. The Ser3 octanoyl group is OCA 101. |
+| Peptide YY | Y2 [7YON](https://www.rcsb.org/structure/7YON) | Chain L covers 3–7 and 17–36. The deposited Arg9→Gly variant falls inside the gap. The catalog shows native amidated PYY(3–36) from [P10082](https://www.uniprot.org/uniprotkb/P10082/entry), residues 31–64, with calculated average mass 4,148.6 Da (C184H288N56O54). |
+| Leptin | LEPR [8AVF](https://www.rcsb.org/structure/8AVF) | Chains A, C and E cover mature leptin. B, D and F are receptor constructs with a trimeric GCN4 zipper. Interpret the closed 3:3 model at 6.45 Å as an assembly view. |
+| Somatostatin-14 | SSTR2 [7T10](https://www.rcsb.org/structure/7T10) and SSTR4 [7XMS](https://www.rcsb.org/structure/7XMS) | Chain P covers 1–14 in 7T10. Chain L starts at Cys3 in 7XMS. |
+| Octreotide | SSTR2 [7T11](https://www.rcsb.org/structure/7T11) and SSTR5 [8X8N](https://www.rcsb.org/structure/8X8N) | Both include D-Phe1 and D-Trp4. 7T11 models threoninol as THO at position 8. 8X8N uses THR there. |
+| Vasopressin | V2 [7DW9](https://www.rcsb.org/structure/7DW9) | Chain C covers residues 1–9. NH2 10 represents the terminal amide. |
+
+Run `python -B scripts/render-endocrine.py` with the PyMOL environment above. For an offline run on one peptide, use e.g. `python -B scripts/render-endocrine.py /path/to/mmcif somatostatin` with uppercase PDB filenames. [Shared rendering code](../../scripts/render_structures.py) checks the file digest, citation, resolution and modeled receptor counts. The endocrine renderer verifies individual modeled residues and special bonds before drawing. Check the rendered views after any change in a deposition, especially missing coordinates and nonstandard termini.
+
 ## Extension order
 
 1. Review additional molecule summaries with a scientific editor, prioritizing records where an approved product and investigational uses coexist. Use the existing regulatory and literature records to scope each statement.

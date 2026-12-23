@@ -1,0 +1,23 @@
+{
+  "sequence": "VPIQKVQDDTKTLIKTIVTRINDISHTQSVSSKQKVTGLDFIPGLHPILTLSKMDQTLAVYQQILTSMPSRNVIQISNDLENLRDLLHVLAFSKSCHLPWASGLETLDSLGGVLEASGYSTEVVALSRLQGSLQDMLWQLDLSPGC",
+  "structures": [
+    {
+      "id": "8AVF",
+      "receptor": "LEPR",
+      "title": "Human leptin in complex with the human LEP-R ectodomain fused to a C-terminal trimeric isoleucine GCN4 zipper (closed 3:3 model)",
+      "sourceSha256": "dacc08ddecbcce79522fc8313ad557d6a8986b6dc64e48901984862b7aa693ca",
+      "year": 2023,
+      "doi": "10.1038/s41594-023-00941-9",
+      "pmid": 36959263,
+      "resolution": 6.45,
+      "receptorChains": {"B": 596, "D": 596, "F": 596},
+      "peptideChains": ["A", "C", "E"],
+      "firstPosition": 22,
+      "modeledRanges": [[22, 167]],
+      "credit": "Tsirigotaki et al., Nature Structural & Molecular Biology",
+      "complex": "Three leptin molecules bind three receptor ectodomains in this closed assembly. The construct includes an engineered trimerization domain.",
+      "detail": "Looking along the threefold axis reveals the arrangement of receptor chains B, D and F. At 6.45 Å, the model shows overall shape more clearly than individual side chains.",
+      "isolated": "Chain A is one of three copies of human leptin (A, C and E). Precursor positions 22–167 correspond to the 146 residues of mature leptin."
+    }
+  ]
+}
