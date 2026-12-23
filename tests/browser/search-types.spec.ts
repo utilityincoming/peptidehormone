@@ -101,8 +101,15 @@ test("the homepage has one search, and the shortcuts reach it", async ({ page })
   await page.goto("/");
   await expect(page.getByRole("banner").getByRole("button", { name: "Search the reference" })).toHaveCount(0);
   const lookup = page.getByRole("searchbox", { name: "Find a molecule" });
-  await page.locator("body").press("/");
+  // The shortcuts exist once the page hydrates. Wait for that, then press each once.
+  await expect(async () => {
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(lookup).toBeFocused({ timeout: 250 });
+  }).toPass({ timeout: 15_000 });
+  await lookup.blur();
+  await page.keyboard.press("/");
   await expect(lookup).toBeFocused();
+  await expect(lookup).toHaveValue("");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await lookup.blur();
   await page.keyboard.press("ControlOrMeta+k");
