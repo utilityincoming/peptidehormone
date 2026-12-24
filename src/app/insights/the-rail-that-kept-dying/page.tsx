@@ -149,10 +149,10 @@ export default function Article() {
                 Buyers moved to Chinese raw powder and home brewing. In September 2007 the DEA answered that with <Ref to="rawDeal">Operation Raw Deal</Ref>: 124 arrests, 56 labs, 11.4 million dosage units and 242 kilograms of Chinese-origin powder, with an FBI official tracing the upstream supply to approximately 30 laboratories in China. The agency had learned to read the supply chain, which meant the supply chain had to become harder to read.
               </P>
               <P>
-                The payment rail was already collapsing underneath it. A federal grand jury indicted e-gold that April. Its founders pleaded guilty to unlicensed money transmission in 2008 and the service wound down. Liberty Reserve, Costa Rica-based, absorbed the volume e-gold left behind, and in May 2013 the United States <Ref to="libertyReserve">indicted it over roughly $6 billion</Ref>.
+                The payment rail was already collapsing underneath it. A federal grand jury indicted e-gold that April. Its founders pleaded guilty to unlicensed money transmission in 2008 and the service wound down. Liberty Reserve, Costa Rica-based, became popular after that shutdown, and in May 2013 the United States <Ref to="libertyReserve">indicted it over more than $6 billion</Ref>.
               </P>
               <P>
-                The same spring, the Department of Justice disclosed <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors to pressure them off disfavoured merchant categories. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
+                The same spring, the Department of Justice disclosed <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors over consumer fraud. A House Oversight staff report in May 2014 said it forced banks to drop lawful merchants. The department denied that, and its internal ethics review reported in July 2015 that it had found no evidence of improper pressure on lawful businesses. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
               </P>
               <RailTimeline n="01" />
               <P>
