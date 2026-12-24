@@ -41,6 +41,10 @@ const SOURCES = {
     url: "https://www.dorsey.com/newsresources/publications/2014/06/operation-choke-point-recent-developments",
     title: "Dorsey & Whitney, “Operation Choke Point: Recent Developments,” June 2014",
   },
+  chokePointReview: {
+    url: "https://www.judiciary.senate.gov/download/2015-07-08-opr-letter-to-congresspdf",
+    title: "DOJ Office of Professional Responsibility, letter on Operation Choke Point, 7 July 2015",
+  },
   libertyReserve: {
     url: "https://www.reuters.com/article/technology/us-accuses-currency-exchange-of-laundering-6-billion-idUSBRE94R0KQ/",
     title: "Reuters, “US accuses currency exchange of laundering $6 billion,” May 2013",
@@ -152,7 +156,7 @@ export default function Article() {
                 The payment rail was already collapsing underneath it. A federal grand jury indicted e-gold that April. Its founders pleaded guilty to unlicensed money transmission in 2008 and the service wound down. Liberty Reserve, Costa Rica-based, became popular after that shutdown, and in May 2013 the United States <Ref to="libertyReserve">indicted it over more than $6 billion</Ref>.
               </P>
               <P>
-                The same spring, the Department of Justice disclosed <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors over consumer fraud. A House Oversight staff report in May 2014 said it forced banks to drop lawful merchants. The department denied that, and its internal ethics review reported in July 2015 that it had found no evidence of improper pressure on lawful businesses. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
+                The same spring, the Department of Justice disclosed <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors over consumer fraud. A House Oversight staff report in May 2014 said it forced banks to drop lawful merchants. The department denied that, and its <Ref to="chokePointReview">internal ethics review</Ref> reported in July 2015 that it had found no evidence of improper pressure on lawful businesses. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
               </P>
               <RailTimeline n="01" />
               <P>
