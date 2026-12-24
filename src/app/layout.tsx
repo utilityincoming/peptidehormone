@@ -10,11 +10,14 @@ import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, siteLd } from "@/lib/jsonld";
 
+// None of these is preloaded: on a slow phone they delayed the first paint, and the
+// fallbacks hold the same line breaks until the fonts arrive.
 // Next only scales Times New Roman and Arial, which Linux and Android lack.
 // The fallbacks named here are defined at the top of globals.css.
 const sans = Source_Sans_3({
   variable: "--font-interface",
   subsets: ["latin"],
+  preload: false,
   adjustFontFallback: false,
   fallback: ["Interface Arial", "Interface Roboto"],
 });
@@ -47,6 +50,7 @@ const display = localFont({
     { path: "../assets/fonts/source-serif-4-display-500.woff2", weight: "500", style: "normal" },
     { path: "../assets/fonts/source-serif-4-display-400-italic.woff2", weight: "400", style: "italic" },
   ],
+  preload: false,
   adjustFontFallback: false,
   fallback: ["Headline Times", "Headline Noto"],
 });

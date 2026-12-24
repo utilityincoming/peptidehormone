@@ -104,7 +104,7 @@ export function MetabolicStructure({ n, slug }: { n: string; slug: keyof typeof 
         <StructureViewer title={`${title} · ${entry.id}`} label={`Enlarge ${title}`}
           views={[primary, view(views[1]), view(views[2])]}>
           <picture>
-            <source srcSet={`${preview}-480.webp 480w, ${preview}-960.webp 960w, ${primary.image} 1440w`}
+            <source srcSet={`${preview}-480.webp 480w, ${preview}-720.webp 720w, ${preview}-960.webp 960w, ${primary.image} 1440w`}
               sizes="(max-width: 767px) 95vw, (max-width: 1300px) 46vw, 620px" />
             <Image src={`${preview}-960.webp`} width={960} height={800} alt={primary.alt} unoptimized loading="eager" />
           </picture>

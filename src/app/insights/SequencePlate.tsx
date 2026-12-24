@@ -38,8 +38,12 @@ export function SequencePlate({ n }: { n: string }) {
         <div className={styles.sequence}>
           {peptide.residues.match(/.{1,10}/g)?.map(line => <span key={line}>{line}</span>)}
         </div>
-        <Image className={styles.helix} src={`${path}-peptide-1200.webp`} width={1200} height={1200}
-          alt="" unoptimized loading="eager" />
+        <picture>
+          <source srcSet={`${path}-peptide-480.webp 480w, ${path}-peptide-1200.webp 1200w`}
+            sizes="(max-width: 560px) 38vw, (max-width: 896px) 209px, (max-width: 1280px) 20vw, 271px" />
+          <Image className={styles.helix} src={`${path}-peptide-1200.webp`} width={1200} height={1200}
+            alt="" unoptimized loading="eager" />
+        </picture>
         <picture>
           <source srcSet={`${path}-complex-192.webp 192w, ${path}-complex-384.webp 384w, ${path}-complex-960.webp 960w`}
             sizes="(max-width: 560px) 28vw, (max-width: 896px) 154px, (max-width: 1280px) 15vw, 196px" />

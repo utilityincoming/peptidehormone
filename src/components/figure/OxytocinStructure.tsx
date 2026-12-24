@@ -25,7 +25,7 @@ export function OxytocinStructure({ n }: { n: string }) {
     >
       <div className={styles.scene}>
         <picture>
-          <source srcSet="/artwork/7ryc/complex-480.webp 480w, /artwork/7ryc/complex-960.webp 960w, /artwork/7ryc/complex-1440.webp 1440w"
+          <source srcSet="/artwork/7ryc/complex-480.webp 480w, /artwork/7ryc/complex-720.webp 720w, /artwork/7ryc/complex-960.webp 960w, /artwork/7ryc/complex-1440.webp 1440w"
             sizes="(max-width: 767px) 85vw, (max-width: 1300px) 42vw, 560px" />
           <Image src="/artwork/7ryc/complex-960.webp" alt={alt} width={960} height={960}
             unoptimized loading="eager" fetchPriority="high" />

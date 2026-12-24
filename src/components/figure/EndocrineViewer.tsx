@@ -43,7 +43,7 @@ export function EndocrineViewer({ name, complexes, lipid, switchLabel = "Recepto
       <StructureViewer key={id} title={`${title ?? `${ligand} and ${receptor}`} · ${id}`}
         label={`Enlarge ${record.label ?? (solution ? name : label)} ${views[0].label.toLowerCase()}`} views={views}>
         <picture>
-          <source srcSet={`${preview}-480.webp 480w, ${preview}-960.webp 960w, ${preview}-1440.webp 1440w`}
+          <source srcSet={`${preview}-480.webp 480w, ${preview}-720.webp 720w, ${preview}-960.webp 960w, ${preview}-1440.webp 1440w`}
             sizes="(max-width: 767px) 90vw, (max-width: 1300px) 40vw, 500px" />
           <Image src={`${preview}-960.webp`} width={960} height={800} alt={views[0].alt} unoptimized loading="eager" />
         </picture>

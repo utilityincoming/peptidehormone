@@ -22,7 +22,7 @@ function Projection({ model, receptor, index }: { model: AtlasModel; receptor: s
     <StructureViewer title={`${name} · ${id}`} label={`Enlarge ${first.label.toLowerCase()} view of ${name}`}
       views={[first, ...views.filter((_, i) => i !== index)]}>
       <picture>
-        {whole && <source srcSet={[480, 960, 1440].map(w => `${atlasImage(id, "complex", w, folder)} ${w}w`).join(", ")}
+        {whole && <source srcSet={[480, 720, 960, 1440].map(w => `${atlasImage(id, "complex", w, folder)} ${w}w`).join(", ")}
           sizes="(max-width: 767px) 80vw, 440px" />}
         <Image unoptimized={whole} width={1440} height={1200} alt={first.alt} src={first.image}
           sizes="(max-width: 767px) 48vw, 270px" loading="eager" />
