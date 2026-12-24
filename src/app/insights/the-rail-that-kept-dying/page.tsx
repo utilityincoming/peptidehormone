@@ -38,8 +38,8 @@ const SOURCES = {
     title: "FDA Import Alert 66-71, 7 April 2026",
   },
   chokePoint: {
-    url: "https://www.dorsey.com/newsresources/publications/2014/06/operation-choke-point-recent-developments",
-    title: "Dorsey & Whitney, “Operation Choke Point: Recent Developments,” June 2014",
+    url: "https://www.justice.gov/d9/testimonies/witnesses/attachments/2014/07/17/07-17-14-civ-delery-testimony-re-operation-choke-point.201487134.pdf",
+    title: "US Department of Justice, Stuart Delery’s House testimony on Operation Choke Point, 17 July 2014",
   },
   chokePointReview: {
     url: "https://www.judiciary.senate.gov/download/2015-07-08-opr-letter-to-congresspdf",
@@ -69,7 +69,7 @@ const EVENTS: readonly (readonly [year: string, event: string])[] = [
   ["2007", "E-gold indicted"],
   ["2008", "E-gold founders plead guilty"],
   ["2013", "Liberty Reserve indicted"],
-  ["2013", "Operation Choke Point disclosed"],
+  ["2013", "Operation Choke Point subpoenas"],
   ["2013", "Silk Road seized"],
   ["2013–16", "Vendors begin listing BTC"],
   ["2017–21", "Stablecoins enter the mix"],
@@ -156,7 +156,7 @@ export default function Article() {
                 The payment rail was already collapsing underneath it. A federal grand jury indicted e-gold that April. Its founders pleaded guilty to unlicensed money transmission in 2008 and the service wound down. Liberty Reserve, Costa Rica-based, became popular after that shutdown, and in May 2013 the United States <Ref to="libertyReserve">indicted it over more than $6 billion</Ref>.
               </P>
               <P>
-                The same spring, the Department of Justice disclosed <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors over consumer fraud. A House Oversight staff report in May 2014 said it forced banks to drop lawful merchants. The department denied that, and its <Ref to="chokePointReview">internal ethics review</Ref> reported in July 2015 that it had found no evidence of improper pressure on lawful businesses. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
+                The same spring, the Department of Justice was running <Ref to="chokePoint">Operation Choke Point</Ref>, its program of subpoenaing banks and payment processors over consumer fraud. A House Oversight staff report in May 2014 said it forced banks to drop lawful merchants. The department denied that, and its <Ref to="chokePointReview">internal ethics review</Ref> reported in July 2015 that it had found no evidence of improper pressure on lawful businesses. Card networks were already risk-averse. The program gave acquirers a reason to be more so.
               </P>
               <RailTimeline n="01" />
               <P>
