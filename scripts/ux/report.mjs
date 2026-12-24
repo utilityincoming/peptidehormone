@@ -8,6 +8,9 @@ const reports = new Map();
 const budgetRoutes = new Set(
   budgets.ci.collect.url.map((url) => new URL(url).pathname),
 );
+const [lcpLimit, clsLimit] = ["largest-contentful-paint", "cumulative-layout-shift"].map(
+  (k) => budgets.ci.assert.assertions[k][1].maxNumericValue,
+);
 for (const file of existsSync(".lighthouseci")
   ? readdirSync(".lighthouseci")
   : []) {
@@ -34,7 +37,7 @@ for (const [i, r] of routes.entries()) {
       ? [0, 1].map((k) => samples.map((s) => s[k]).sort((a, b) => a - b)[1])
       : null;
   const perf = values
-    ? (values[0] > 2000 || values[1] > 0.05 ? "RED " : "GREEN ") +
+    ? (values[0] > lcpLimit || values[1] > clsLimit ? "RED " : "GREEN ") +
       values[0].toFixed(0) +
       " / " +
       values[1].toFixed(3)
