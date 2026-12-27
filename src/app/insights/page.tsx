@@ -4,13 +4,13 @@ import styles from "./insights.module.css";
 import { EvidenceUpdates } from "@/components/EvidenceUpdates";
 import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
-import { referenceCounts } from "@/lib/reference-counts";
+import { referenceCounts, relatedEssayCount } from "@/lib/reference-counts";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { INDEX_ESSAYS, INSIGHTS } from "@/lib/insights";
+import { INDEX_ESSAYS } from "@/lib/insights";
 import InsightsBrowser from "@/components/InsightsBrowser";
 
 export const metadata: Metadata = pageMetadata({
@@ -51,7 +51,7 @@ export default async function InsightsIndex() {
                 Research essays on peptide hormones, their receptors, and how they signal.
               </p>
               <p className={styles.stats}>
-                <span>{referenceCounts.essays} essays listed · {INSIGHTS.length - INDEX_ESSAYS.length} more under “Also on”</span>
+                <span>{referenceCounts.essays} essays listed · {relatedEssayCount} more under “Also on”</span>
                 <Link href="/families">{referenceCounts.families} signaling families</Link>
                 <Link href="/catalog">{referenceCounts.molecules} molecules</Link>
                 <Link href="/compare">{referenceCounts.comparisons} comparison pages</Link>

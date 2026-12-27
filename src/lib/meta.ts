@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { canonicalEssay, type Insight } from "./insights";
 
+export const SITE_TITLE = "Peptide Hormones: Examples, Functions & Evidence Guide";
+export const SITE_DESCRIPTION =
+  "Explore peptide hormone mechanisms and pharmacokinetics in an evidence-graded reference. Compare analogs and use bench calculators for reconstitution and half-life.";
+
 // The budget limits optional enrichment. Keep the authored lead and aliases intact.
 const MAX = 158;
 const ENRICH_BELOW = MAX - 20;

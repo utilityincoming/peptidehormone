@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { standalonePageLd } from "@/lib/jsonld";
 import { Kicker } from "@/components/Kicker";
 import { fundingStatement } from "@/lib/trust";
-import { pageMetadata } from "@/lib/meta";
+import { pageMetadata, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { referenceCounts } from "@/lib/reference-counts";
 import Link from "next/link";
@@ -28,8 +28,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "Peptide Hormones: Examples, Functions & Evidence Guide",
-  description: "Learn how peptide hormones regulate blood sugar, growth and appetite. Compare insulin, glucagon and GLP-1, and check the evidence behind each profile.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 });
 
 const PRINCIPLES: { icon: PrincipleName; title: string; body: string }[] = [
@@ -464,14 +464,14 @@ export default function Home() {
             <div className="max-w-2xl">
               <Kicker>Research tools</Kicker>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-                Tools that read from the catalog
+                Bench calculators and research tools
               </h2>
               <p className="mt-4 text-lg leading-8 text-secondary">
-                Model a half-life, compare a hormone with its analogs, or lay out a research timeline. Each tool takes its values from the linked profiles, so its numbers match the monographs.
+                Calculate concentration after reconstitution, model a half-life, compare analogs, or lay out a research timeline.
               </p>
             </div>
 
-            <div className={styles.columns}>
+            <div className={`${styles.columns} ${styles.toolGrid}`}>
               {TOOLS.map((t) => (
                 <Link
                   key={t.href}

@@ -195,6 +195,11 @@ export default function Article() {
                 and stability requirements.
               </P>
               <P>
+                Once you know the mass and final volume, use the{" "}
+                <Link href="/tools#concentration" className={LINK}>concentration calculator</Link>{" "}
+                to check the arithmetic in milligrams or micrograms.
+              </P>
+              <P>
                 This is where &ldquo;units&rdquo; becomes dangerous language. Marks on an
                 insulin syringe are volume graduations, not milligrams of every drug. The
                 drug mass represented by a mark depends on the final concentration and the

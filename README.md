@@ -1,6 +1,6 @@
 # Peptide Hormone
 
-[PeptideHormone.com](https://peptidehormone.com) is an independent educational reference. We grade claims, cite primary records, and keep suppliers, affiliate links and sponsorships out of the catalog.
+[PeptideHormone.com](https://peptidehormone.com) is an evidence-graded peptide hormone reference covering mechanisms, pharmacokinetics and [bench calculators](https://peptidehormone.com/tools#concentration) for reconstitution and unit conversion. We grade claims, cite primary records, and keep suppliers, affiliate links and sponsorships out of the catalog.
 
 ## Run locally
 

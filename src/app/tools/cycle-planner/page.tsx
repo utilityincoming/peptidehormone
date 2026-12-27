@@ -157,8 +157,8 @@ export default async function CyclePlannerPage({
                 source reaches it.
               </p>
               <p>
-                The <strong className="text-ink">experience level</strong> only slides a number
-                inside the reference span printed for that compound. For a stepped compound it picks
+                The <strong className="text-ink">reference range position</strong> selects a modeled value
+                within the range shown for each compound. For a stepped compound it picks
                 the nearest dose the source studied. It does not promote a dose,
                 and it does not make two compounds on the same receptor into two effects.
                 Monographs, where we have them, sit on the{" "}

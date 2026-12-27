@@ -1,3 +1,4 @@
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/meta";
 import { FigureGuard } from "@/components/figure/FigureGuard";
 import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
@@ -58,15 +59,13 @@ const display = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Peptide Hormone — the peptide hormone catalog, graded by evidence",
+    default: SITE_TITLE,
     template: "%s · Peptide Hormone",
   },
-  description:
-    "A catalog of peptide hormones with mechanisms, evidence grades, linked records and pharmacokinetic tools.",
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Peptide Hormone",
-    description:
-      "The catalog of peptide science — families, molecules, and the evidence behind them. Each entry links to its sources.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "https://peptidehormone.com",
     siteName: "Peptide Hormone",
     type: "website",

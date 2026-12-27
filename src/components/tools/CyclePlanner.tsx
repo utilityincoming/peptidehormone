@@ -34,6 +34,13 @@ import {
 import { compoundTierClasses } from "@/components/evidence";
 import type { CompoundTier } from "@/lib/evidence/compound";
 
+// Preserve the original URL and saved-plan keys.
+const rangeLabels: Record<Level, string> = {
+  beginner: "Lower end",
+  intermediate: "Midpoint",
+  advanced: "Upper end",
+};
+
 const ACCENT = "#865C27";
 
 // Best-to-weakest, so the evidence snapshot reads top-down by strength.
@@ -117,7 +124,7 @@ export default function CyclePlanner({
   const applyGoal = (g: Goal) => {
     setGoal(g.id);
     setActive(g.stack.slice(0, MAX_PEPTIDES));
-    announce(`${g.label} stack loaded: ${g.stack.length} peptides over ${weeks} weeks.`);
+    announce(`${g.label} list loaded: ${g.stack.length} peptides over ${weeks} weeks.`);
   };
 
   const addPeptide = (id: string) => {
@@ -189,7 +196,7 @@ export default function CyclePlanner({
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      showToast("Shareable link copied — the URL carries the full protocol.");
+      showToast("Shareable link copied — the URL carries the full timeline.");
     } catch {
       showToast("Couldn't copy automatically — copy the URL from your address bar.");
     }
@@ -207,13 +214,13 @@ export default function CyclePlanner({
 
   return (
     <div className="space-y-10">
-      {/* Print-only protocol header — populates the exported PDF */}
+      {/* Print-only timeline header — populates the exported PDF */}
       <div className="cp-print-only border-b border-ink/20 pb-4">
         <p className="font-[family-name:var(--font-plex-mono)] text-xs uppercase tracking-wide text-ink/50">
           List summary
         </p>
         <p className="mt-1 text-sm text-ink/80">
-          {goalMeta ? goalMeta.label : "Custom stack"} · {weeks}-week cycle · {level} level ·{" "}
+          {goalMeta ? goalMeta.label : "Custom list"} · {weeks}-week model · {rangeLabels[level]} ·{" "}
           {peptides.length} peptide{peptides.length === 1 ? "" : "s"}
         </p>
       </div>
@@ -276,7 +283,7 @@ export default function CyclePlanner({
         </div>
 
         <div>
-          <span className="mb-1.5 block text-sm font-medium text-ink/70">Experience level</span>
+          <span className="mb-1.5 block text-sm font-medium text-ink/70">Reference range position</span>
           <div className="flex overflow-hidden rounded-xl border border-ink/15">
             {LEVELS.map((lv) => (
               <button
@@ -289,11 +296,11 @@ export default function CyclePlanner({
                 }`}
                 style={level === lv ? { backgroundColor: `${ACCENT}26` } : undefined}
               >
-                {lv}
+                {rangeLabels[lv]}
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-ink/40">Sets which dose in each reference range the plan uses.</p>
+          <p className="mt-1.5 text-xs text-ink/40">For stepped schedules, the model uses the nearest studied target.</p>
         </div>
 
         <div className="flex items-end">
@@ -444,7 +451,7 @@ export default function CyclePlanner({
               <thead className="font-[family-name:var(--font-plex-mono)] text-[10px] uppercase tracking-wide text-ink/40">
                 <tr className="border-b border-ink/10">
                   <th scope="col" className="p-3 font-medium">Peptide</th>
-                  <th scope="col" className="p-3 font-medium">Reference dose</th>
+                  <th scope="col" className="p-3 font-medium">Modeled dose</th>
                   <th scope="col" className="p-3 font-medium">This plan</th>
                   <th scope="col" className="p-3 font-medium">Frequency</th>
                   <th scope="col" className="p-3 font-medium">Route</th>
@@ -565,8 +572,8 @@ export default function CyclePlanner({
                 Evidence snapshot
               </h2>
               <p className="mt-2 text-sm leading-6 text-ink/60">
-                How well-supported this {peptides.length}-compound, {weeks}-week stack is. Open any
-                compound&apos;s monograph for the underlying studies before you rely on it.
+                These grades describe the individual compounds. They do not establish the safety
+                or effectiveness of the combination. Open a monograph to check the studies.
               </p>
               <ul className="mt-4 space-y-2">
                 {evidenceBreakdown.map(({ tier, label, count }) => (
@@ -602,7 +609,7 @@ export default function CyclePlanner({
                   onClick={() => { try { window.print(); } catch { showToast("Printing isn't available here."); } }}
                   className="text-ink/55 underline decoration-ink/20 underline-offset-2 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber)]"
                 >
-                  Export protocol PDF
+                  Export timeline PDF
                 </button>
               </div>
             </div>
@@ -687,7 +694,7 @@ export default function CyclePlanner({
             />
           </div>
           <p className="mt-3 font-[family-name:var(--font-plex-mono)] text-[10px] text-ink/35">
-            Each plan keeps its own length and level. This comparison is encoded in the URL — copy
+            Each plan keeps its own length and range position. This comparison is encoded in the URL — copy
             the address to share both side by side.
           </p>
         </section>
@@ -723,7 +730,7 @@ export default function CyclePlanner({
         .cp-print-only { display: none; }
         .cp-pin { position: sticky; left: 0; z-index: 1; background: var(--surface); }
         @media print {
-          /* A clean protocol sheet: drop site chrome and interactive controls,
+          /* A clean timeline sheet: drop site chrome and interactive controls,
              keep the timeline, dosing, supply, and the load-bearing disclaimer. */
           header, footer, .cp-no-print { display: none !important; }
           .cp-print-only { display: block !important; }
@@ -761,7 +768,7 @@ function PlanColumn({
       <p className="font-[family-name:var(--font-plex-mono)] text-[10px] uppercase tracking-wide text-ink/40">{tag}</p>
       <p className="mt-1 font-display text-lg font-semibold text-ink">{goalLabel(snapshot.goal)}</p>
       <p className="font-[family-name:var(--font-plex-mono)] text-xs text-ink/50">
-        {snapshot.weeks} wk · {snapshot.level} · {summary.count} peptide{summary.count === 1 ? "" : "s"}
+        {snapshot.weeks} wk · {rangeLabels[snapshot.level]} · {summary.count} peptide{summary.count === 1 ? "" : "s"}
       </p>
 
       <div className="mt-4 flex items-end justify-between border-t border-ink/10 pt-4">

@@ -59,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...TOOLS.map((tool) => ({
+    ...TOOLS.filter((tool) => !tool.href.includes("#")).map((tool) => ({
       url: `${BASE}${tool.href}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,

@@ -239,6 +239,7 @@ export default function Article() {
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <CrossLink href="/insights/how-to-reconstitute-peptides" label="How to reconstitute peptides" />
+                <CrossLink href="/tools#concentration" label="Concentration and unit conversion calculator" />
                 <CrossLink href="/insights/how-to-read-a-peptide-coa" label="How to read a peptide COA" />
                 <CrossLink href="/insights/when-the-mix-goes-solid" label="When the mix goes solid — charge, gels, and what the receptor still reads" />
                 <CrossLink href="/insights/how-peptide-compounding-rules-work" label="Can a pharmacy compound it?" />

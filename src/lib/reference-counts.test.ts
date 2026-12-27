@@ -5,7 +5,7 @@ import { staticComparePairs } from "./compare";
 import { FAMILIES } from "./families";
 import { HORMONES } from "./hormones";
 import { INSIGHTS, canonicalEssay } from "./insights";
-import { referenceCounts } from "./reference-counts";
+import { referenceCounts, relatedEssayCount } from "./reference-counts";
 import { TOOLS } from "./tools";
 
 test("every essay page has one titled registry entry and a positive reading time", () => {
@@ -20,6 +20,7 @@ test("every essay page has one titled registry entry and a positive reading time
 });
 
 test("coverage counts each distinct reference destination once", () => {
+  assert.equal(referenceCounts.essays + relatedEssayCount, INSIGHTS.length);
   const pairs = staticComparePairs().map(([a, b]) => [a, b].sort().join("/"));
   assert.deepEqual(referenceCounts, {
     molecules: new Set(HORMONES.map((h) => h.slug)).size,
