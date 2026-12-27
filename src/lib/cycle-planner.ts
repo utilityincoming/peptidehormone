@@ -11,6 +11,20 @@ export type Evidence =
 
 export type Route = "SubQ" | "IM" | "Oral" | "Nasal";
 
+export interface EscalationStep {
+  /** First week (1-indexed) at this dose. */
+  week: number;
+  /** Dose per administration, in mcg. */
+  dose: number;
+}
+
+/** A dose schedule transcribed from one label or trial protocol. */
+export interface Escalation {
+  source: { label: string; href: string };
+  /** Published schedules, ascending by target. Each ends at its target dose. */
+  schedules: EscalationStep[][];
+}
+
 export interface Peptide {
   /** URL-safe key, also used in the `p` query param. */
   id: string;
@@ -39,6 +53,8 @@ export interface Peptide {
   /** Short-course / on-off scheduling. Absent = dosed every cycle week.
    *  `onWeeks` alone = a single course at the start; with `offWeeks` it repeats. */
   course?: { onWeeks: number; offWeeks?: number };
+  /** Published step-up schedule. Absent = one dose throughout. */
+  escalation?: Escalation;
 }
 
 // Categorical hues — teal / amber / violet / rose / blue / green.
@@ -305,6 +321,59 @@ for (const [id, meta] of Object.entries(SCHEDULE)) {
   if (PEPTIDES[id]) Object.assign(PEPTIDES[id], meta);
 }
 
+// Step a list of doses at a fixed interval: every(4, 250, 500) starts 250 mcg in
+// week 1 and 500 mcg in week 5.
+const every = (interval: number, ...doses: number[]): EscalationStep[] =>
+  doses.map((dose, i) => ({ week: 1 + i * interval, dose }));
+
+// Transcribed from the cited label or protocol, never interpolated. Labels give
+// minimum intervals; protocols let investigators hold or lower a dose.
+const ESCALATION: Record<string, Escalation> = {
+  // Table 1, weeks 1–4, 5–8, 9–12, 13–16, 17 onward.
+  semaglutide: {
+    source: { label: "Wegovy label", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" },
+    schedules: [every(4, 250, 500, 1000, 1700), every(4, 250, 500, 1000, 1700, 2400)],
+  },
+  // Section 2.1: start at 2.5 mg, then 2.5 mg increments after at least 4 weeks each.
+  tirzepatide: {
+    source: { label: "Zepbound label", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" },
+    schedules: [
+      every(4, 2500, 5000),
+      every(4, 2500, 5000, 7500, 10000),
+      every(4, 2500, 5000, 7500, 10000, 12500, 15000),
+    ],
+  },
+  // Phase 2 protocol, dose-escalation period: the arms that started at 2 mg.
+  retatrutide: {
+    source: { label: "Phase 2 protocol, NCT04881760", href: "https://clinicaltrials.gov/study/NCT04881760" },
+    schedules: [every(4, 2000, 4000), every(4, 2000, 4000, 8000), every(4, 2000, 4000, 8000, 12000)],
+  },
+  // Phase 2 protocol, table 7-2: a step every other week.
+  cagrilintide: {
+    source: { label: "Phase 2 protocol, NCT03856047", href: "https://clinicaltrials.gov/study/NCT03856047" },
+    schedules: [every(2, 600, 1200, 2400), every(2, 600, 1200, 2400, 4500)],
+  },
+  // Phase 2 protocol, table 4.1.4:1, dose groups B, C and D. Repeated doses are
+  // two-step holds in the source table.
+  survodutide: {
+    source: { label: "Phase 2 protocol, NCT04667377", href: "https://clinicaltrials.gov/study/NCT04667377" },
+    schedules: [
+      every(2, 300, 600, 900, 1200, 1200, 1800, 1800, 2400),
+      every(2, 300, 600, 900, 1200, 1200, 1800, 2400, 3000, 3600),
+      every(2, 300, 600, 900, 1200, 1800, 2400, 3300, 4200, 4800),
+    ],
+  },
+  // Phase 2 record: 1, 3 and 6 mg arms were fixed; 9 mg here is the 3/6/9 arm.
+  eloralintide: {
+    source: { label: "Phase 2 record, NCT06230523", href: "https://clinicaltrials.gov/study/NCT06230523" },
+    schedules: [every(4, 1000), every(4, 3000), every(4, 6000), every(4, 3000, 6000, 9000)],
+  },
+};
+
+for (const [id, escalation] of Object.entries(ESCALATION)) {
+  PEPTIDES[id].escalation = escalation;
+}
+
 export interface Goal {
   id: string;
   label: string;
@@ -332,13 +401,28 @@ export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 export type Level = (typeof LEVELS)[number];
 
 export const WEEKS_MIN = 4;
-export const WEEKS_MAX = 12;
+export const WEEKS_MAX = 24; // the longest cited schedule reaches its target in week 21
 export const WEEKS_DEFAULT = 6;
 export const MAX_PEPTIDES = 6;
 
+const targetOf = (steps: EscalationStep[]) => steps[steps.length - 1].dose;
+
+// The published schedule whose target is nearest the level's point in the range.
+// A tie goes to the lower target. Null when the compound is not stepped.
+export function scheduleForLevel(p: Peptide, level: Level): EscalationStep[] | null {
+  if (!p.escalation) return null;
+  const f = level === "beginner" ? 0 : level === "advanced" ? 1 : 0.5;
+  const want = p.doseLow + (p.doseHigh - p.doseLow) * f;
+  return p.escalation.schedules.reduce((best, s) =>
+    Math.abs(targetOf(s) - want) < Math.abs(targetOf(best) - want) ? s : best);
+}
+
 // Pick a single reference dose within a peptide's range, by experience level:
-// beginner → low end, intermediate → midpoint, advanced → high end.
+// beginner → low end, intermediate → midpoint, advanced → high end. A stepped
+// compound resolves to a target its source studied, not an arithmetic midpoint.
 export function doseForLevel(p: Peptide, level: Level): number {
+  const schedule = scheduleForLevel(p, level);
+  if (schedule) return targetOf(schedule);
   if (p.doseLow === p.doseHigh) return p.doseLow;
   const f = level === "beginner" ? 0 : level === "advanced" ? 1 : 0.5;
   const raw = p.doseLow + (p.doseHigh - p.doseLow) * f;
@@ -346,12 +430,32 @@ export function doseForLevel(p: Peptide, level: Level): number {
   return Math.round(raw / 25) * 25;
 }
 
+/** "250 mcg" below 1 mg, "2.4 mg" from there up. */
+export function formatDose(mcg: number): string {
+  return mcg >= 1000 ? `${formatMg(mcg)} mg` : `${mcg} mcg`;
+}
+
+/** Milligrams without a unit, to the nearest microgram. */
+export function formatMg(mcg: number): string {
+  return String(Number((mcg / 1000).toFixed(3)));
+}
+
+/** A dose range, with one unit when both ends share it. */
+export function formatRange(low: number, high: number): string {
+  if (low === high) return formatDose(low);
+  if (low >= 1000 && high >= 1000) return `${formatMg(low)}–${formatMg(high)} mg`;
+  if (low < 1000 && high < 1000) return `${low}–${high} mcg`;
+  return `${formatDose(low)}–${formatDose(high)}`;
+}
+
 export interface SupplyLine {
   peptide: Peptide;
-  dose: number; // mcg per administration
+  dose: number; // target mcg per administration
   totalMcg: number; // across the whole cycle
   vials: number;
   cost: number;
+  /** Running mcg and vials through each week, 0-indexed. */
+  cumulative: { mcg: number; vials: number }[];
 }
 
 // Which cycle weeks a peptide is actually dosed (0-indexed booleans). Continuous
@@ -365,10 +469,6 @@ export function weekFlags(p: Peptide, weeks: number): boolean[] {
   });
 }
 
-export function activeWeeks(p: Peptide, weeks: number): number {
-  return weekFlags(p, weeks).filter(Boolean).length;
-}
-
 // Short human label for a course, or null when the compound runs continuously.
 export function courseLabel(p: Peptide): string | null {
   const c = p.course;
@@ -377,12 +477,38 @@ export function courseLabel(p: Peptide): string | null {
   return `wk 1–${c.onWeeks}`;
 }
 
+// Dose per administration in each cycle week (0-indexed); 0 in an off week.
+export function weeklyDoses(p: Peptide, level: Level, weeks: number): number[] {
+  const steps = scheduleForLevel(p, level) ?? [{ week: 1, dose: doseForLevel(p, level) }];
+  return weekFlags(p, weeks).map((on, i) =>
+    on ? steps.filter((s) => s.week <= i + 1).at(-1)!.dose : 0);
+}
+
+export interface UnreachedTarget {
+  target: number;
+  /** Week the cited schedule first gives the target. */
+  week: number;
+  /** Highest dose the plan gets to before it ends. */
+  reached: number;
+}
+
+// Non-null when the plan ends before the cited schedule arrives at its target.
+export function unreachedTarget(p: Peptide, level: Level, weeks: number): UnreachedTarget | null {
+  const last = scheduleForLevel(p, level)?.at(-1);
+  if (!last || last.week <= weeks) return null;
+  return { target: last.dose, week: last.week, reached: Math.max(...weeklyDoses(p, level, weeks)) };
+}
+
 export function supplyFor(peptide: Peptide, level: Level, weeks: number): SupplyLine {
   const dose = doseForLevel(peptide, level);
-  // Count only the weeks the compound is dosed, so short courses don't over-order.
-  const totalMcg = dose * peptide.perWeek * activeWeeks(peptide, weeks);
-  const vials = Math.max(1, Math.ceil(totalMcg / 1000 / peptide.vialMg));
-  return { peptide, dose, totalMcg, vials, cost: vials * peptide.vialUsd };
+  // Sum the weeks as dosed, so short courses and step-ups don't over-order.
+  let totalMcg = 0;
+  const cumulative = weeklyDoses(peptide, level, weeks).map((weekDose) => {
+    totalMcg += weekDose * peptide.perWeek;
+    return { mcg: totalMcg, vials: Math.max(1, Math.ceil(totalMcg / 1000 / peptide.vialMg)) };
+  });
+  const vials = cumulative.at(-1)?.vials ?? 1;
+  return { peptide, dose, totalMcg, vials, cost: vials * peptide.vialUsd, cumulative };
 }
 
 export const EVIDENCE_LABEL: Record<Evidence, string> = {

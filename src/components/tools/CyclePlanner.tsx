@@ -14,7 +14,12 @@ import {
   EVIDENCE_LABEL,
   doseForLevel,
   supplyFor,
-  weekFlags,
+  weeklyDoses,
+  scheduleForLevel,
+  unreachedTarget,
+  formatDose,
+  formatMg,
+  formatRange,
   courseLabel,
   summarizePlan,
   encodePlan,
@@ -146,6 +151,11 @@ export default function CyclePlanner({
     () => peptides.map((p) => supplyFor(p, level, weeks)),
     [peptides, level, weeks],
   );
+  const unreached = peptides.flatMap((p) => {
+    const gap = unreachedTarget(p, level, weeks);
+    return gap ? [{ peptide: p, ...gap }] : [];
+  });
+  const weeksToTargets = Math.max(0, ...unreached.map((u) => u.week));
   const totalVials = supply.reduce((s, l) => s + l.vials, 0);
 
   // Evidence composition of the current stack — powers the review snapshot.
@@ -283,7 +293,7 @@ export default function CyclePlanner({
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-ink/40">Sets where in each reference range doses land.</p>
+          <p className="mt-1.5 text-xs text-ink/40">Sets which dose in each reference range the plan uses.</p>
         </div>
 
         <div className="flex items-end">
@@ -307,82 +317,78 @@ export default function CyclePlanner({
             Open a list above, or add a peptide. The line under the list says whether the clocks match.
           </div>
         ) : (
-          <div role="region" aria-label="Scrollable week timeline" tabIndex={0} className="overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-5">
-            <div className="min-w-[560px]">
-              {/* Week header */}
-              <div
-                className="grid items-center gap-x-3 pb-2"
-                style={{ gridTemplateColumns: `180px 1fr` }}
-              >
-                <span />
-                <div
-                  className="grid font-[family-name:var(--font-plex-mono)] text-[10px] uppercase tracking-wide text-ink/35"
-                  style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}
-                >
+          <div role="region" aria-label="Scrollable week timeline" tabIndex={0} className="cp-scroll overflow-x-auto rounded-2xl border border-ink/10 bg-surface">
+            <table className="cp-weeks w-full table-fixed border-collapse text-left" style={{ minWidth: `${10 + weeks * 2.75}rem` }}>
+              <caption className="p-3 text-left text-xs text-secondary">
+                Milligrams per dose in each week. A dash marks a week off.
+              </caption>
+              <thead className="font-[family-name:var(--font-plex-mono)] text-[10px] uppercase tracking-wide text-secondary">
+                <tr className="border-y border-ink/10">
+                  <th scope="col" className="cp-pin w-40 p-3 font-medium">Peptide</th>
                   {weekCols.map((w) => (
-                    <span key={w} className="text-center">W{w}</span>
+                    <th key={w} scope="col" className="px-1 py-3 text-center font-medium">
+                      <abbr title={`Week ${w}`} className="no-underline">W{w}</abbr>
+                    </th>
                   ))}
-                </div>
-              </div>
+                </tr>
+              </thead>
+              <tbody>
+                {peptides.map((p) => {
+                  const doses = weeklyDoses(p, level, weeks);
+                  return (
+                    <tr key={p.id} data-plan-row={p.id} className="border-b border-ink/[0.06] last:border-0">
+                      <th scope="row" className="cp-pin w-40 p-3 font-normal">
+                        <span className="flex items-center gap-2 text-sm text-ink/80">
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: p.hue }} />
+                          {p.name}
+                        </span>
+                        <span className="mt-1 block font-[family-name:var(--font-plex-mono)] text-[10px] leading-4 text-secondary">
+                          {p.perWeek}×/wk · {p.route} · {p.timing}{courseLabel(p) ? ` · ${courseLabel(p)}` : ""}
+                        </span>
+                      </th>
+                      {doses.map((dose, w) => (
+                        <td
+                          key={w}
+                          className="px-1 py-3 text-center font-[family-name:var(--font-plex-mono)] text-[11px] text-ink"
+                          style={dose ? {
+                            backgroundColor: `${p.hue}26`,
+                            boxShadow: dose !== doses[w - 1] ? `inset 3px 0 ${p.hue}` : undefined,
+                          } : undefined}
+                        >
+                          {dose ? formatMg(dose) : <><span aria-hidden>–</span><span className="sr-only">Off</span></>}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
 
-              {/* Rows */}
-              <div className="space-y-2.5">
-                {peptides.map((p, i) => (
-                  <div
-                    key={p.id}
-                    className="grid items-center gap-x-3"
-                    style={{ gridTemplateColumns: `180px 1fr` }}
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: p.hue }} />
-                        <span className="truncate text-sm text-ink/80">{p.name}</span>
-                      </div>
-                      <span className="ml-[18px] mt-0.5 block font-[family-name:var(--font-plex-mono)] text-[10px] text-ink/40">
-                        {p.timing}{courseLabel(p) ? ` · ${courseLabel(p)}` : ""}
-                      </span>
-                    </div>
-                    {(() => {
-                      const flags = weekFlags(p, weeks);
-                      return (
-                        <div className="relative h-8 overflow-hidden rounded-md border border-ink/[0.06]">
-                          {/* the signature scaleX grow track — one cell per week,
-                              filled only on dosed weeks so short courses read as segments */}
-                          <div
-                            className="cp-bar absolute inset-0 grid"
-                            style={{
-                              gridTemplateColumns: `repeat(${weeks}, 1fr)`,
-                              animationDelay: `${i * 70}ms`,
-                            }}
-                          >
-                            {flags.map((on, w) => {
-                              const runStart = on && (w === 0 || !flags[w - 1]);
-                              return (
-                                <span
-                                  key={w}
-                                  className="h-full border-l border-ink/[0.05] first:border-l-0"
-                                  style={
-                                    on
-                                      ? {
-                                          backgroundColor: `${p.hue}26`,
-                                          borderLeft: runStart ? `3px solid ${p.hue}` : undefined,
-                                        }
-                                      : undefined
-                                  }
-                                />
-                              );
-                            })}
-                          </div>
-                          <span className="pointer-events-none absolute inset-y-0 left-2.5 flex items-center font-[family-name:var(--font-plex-mono)] text-[11px] text-ink/75">
-                            {p.perWeek}×/wk · {p.route}
-                          </span>
-                        </div>
-                      );
-                    })()}
-                  </div>
-                ))}
-              </div>
-            </div>
+        {unreached.length > 0 && (
+          <div data-plan-unreached role="status" className="mt-4 rounded-2xl border border-accent-amber/40 bg-accent-amber/[0.06] p-5 text-sm leading-6 text-ink/80">
+            <p className="font-medium text-ink">
+              A {weeks}-week plan ends before {unreached.length === 1 ? "a target dose" : `${unreached.length} target doses`}
+            </p>
+            <ul className="mt-1 space-y-1">
+              {unreached.map((u) => (
+                <li key={u.peptide.id}>
+                  {u.peptide.name} stops at {formatDose(u.reached)}. Week {u.week} is the first at{" "}
+                  {formatDose(u.target)} ({u.peptide.escalation!.source.label}).
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => {
+                setWeeks(clampWeeks(weeksToTargets));
+                announce(`Timeline now shows ${weeksToTargets} weeks.`);
+              }}
+              className="cp-no-print mt-3 rounded-full border border-ink/25 px-4 py-1.5 text-sm text-ink transition-colors hover:border-[var(--accent-amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber)]"
+            >
+              Show {weeksToTargets} weeks
+            </button>
           </div>
         )}
 
@@ -450,6 +456,7 @@ export default function CyclePlanner({
               <tbody>
                 {peptides.map((p) => {
                   const dose = doseForLevel(p, level);
+                  const steps = scheduleForLevel(p, level);
                   return (
                     <tr key={p.id} className="border-b border-ink/[0.06] last:border-0 align-top">
                       <th scope="row" className="p-3 font-normal">
@@ -460,10 +467,23 @@ export default function CyclePlanner({
                         <span className="mt-1 block max-w-[26ch] text-xs leading-5 text-ink/45">{p.note}</span>
                         <span className="mt-1 block text-xs text-secondary">Catalog half-life · {catalogHalfLives[p.id] ?? "Unknown"}</span>
                       </th>
-                      <td className="p-3 font-[family-name:var(--font-plex-mono)] text-ink/70">
-                        {p.doseLow === p.doseHigh ? `${p.doseLow}` : `${p.doseLow}–${p.doseHigh}`} mcg
+                      <td className="whitespace-nowrap p-3 font-[family-name:var(--font-plex-mono)] text-ink/70">
+                        {formatRange(p.doseLow, p.doseHigh)}
                       </td>
-                      <td className="p-3 font-[family-name:var(--font-plex-mono)] text-[var(--accent-amber)]">{dose} mcg</td>
+                      <td className="min-w-44 p-3 font-[family-name:var(--font-plex-mono)] text-[var(--accent-amber)]">
+                        {formatDose(dose)}
+                        {steps && p.escalation && (
+                          <span className="mt-1 block max-w-[24ch] text-[11px] leading-4 text-secondary">
+                            {steps.length > 1
+                              ? `Starts at ${formatDose(steps[0].dose)}, target from week ${steps.at(-1)!.week}`
+                              : "One dose throughout"}
+                            {" · "}
+                            <a href={p.escalation.source.href} className="text-[var(--accent-amber)] underline underline-offset-2">
+                              {p.escalation.source.label}
+                            </a>
+                          </span>
+                        )}
+                      </td>
                       <td className="p-3 font-[family-name:var(--font-plex-mono)] text-ink/70">
                         {p.perWeek}×/wk
                         {courseLabel(p) && (
@@ -519,7 +539,7 @@ export default function CyclePlanner({
                     {l.peptide.name}
                   </span>
                   <span className="font-[family-name:var(--font-plex-mono)] text-ink/55">
-                    {l.vials} × {l.peptide.vialMg}mg vial
+                    {formatDose(l.totalMcg)} · {l.vials} × {l.peptide.vialMg} mg vial
                   </span>
                 </li>
               ))}
@@ -533,8 +553,8 @@ export default function CyclePlanner({
               </span>
             </div>
             <p className="mt-3 font-[family-name:var(--font-plex-mono)] text-[10px] leading-4 text-ink/35">
-              Vial counts are estimates from typical sizes; reconstitution, waste, and titration
-              change the real quantities.
+              Vial counts are estimates from typical sizes and include the steps in the timeline.
+              Reconstitution, waste and a held step change the real quantities.
             </p>
           </div>
 
@@ -586,6 +606,49 @@ export default function CyclePlanner({
                 </button>
               </div>
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Cumulative supply ── */}
+      {peptides.length > 0 && (
+        <section aria-labelledby="cumulative-h">
+          <h2 id="cumulative-h" className="mb-2 font-display text-xl font-semibold">
+            Cumulative supply
+          </h2>
+          <p className="mb-4 max-w-2xl text-sm leading-6 text-secondary">
+            Each cell is the running total through that week, then the vials it takes.
+          </p>
+          <div role="region" aria-label="Scrollable cumulative supply" tabIndex={0} className="cp-scroll overflow-x-auto rounded-2xl border border-ink/10 bg-surface">
+            <table data-plan-cumulative className="w-full border-collapse text-left text-sm">
+              <caption className="sr-only">Running dose total and vial count for each peptide by week</caption>
+              <thead className="text-xs text-secondary">
+                <tr className="border-b border-ink/10">
+                  <th scope="col" className="cp-pin p-3 font-medium">Week</th>
+                  {supply.map((l) => (
+                    <th key={l.peptide.id} scope="col" className="min-w-32 p-3 font-medium">
+                      {l.peptide.name}
+                      <span className="block font-normal">{l.peptide.vialMg} mg vial</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="font-[family-name:var(--font-plex-mono)] text-xs text-ink/75">
+                {weekCols.map((w) => (
+                  <tr key={w} className="border-b border-ink/[0.06] last:border-0">
+                    <th scope="row" className="cp-pin px-3 py-2 font-normal">{w}</th>
+                    {supply.map((l) => {
+                      const c = l.cumulative[w - 1];
+                      return (
+                        <td key={l.peptide.id} className="whitespace-nowrap px-3 py-2">
+                          {formatDose(c.mcg)} · {c.vials} {c.vials === 1 ? "vial" : "vials"}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       )}
@@ -657,18 +720,16 @@ export default function CyclePlanner({
       )}
 
       <style>{`
-        @keyframes cpGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        .cp-bar { transform-origin: left center; animation: cpGrow 620ms cubic-bezier(0.22,1,0.36,1) both; }
         .cp-print-only { display: none; }
-        @media (prefers-reduced-motion: reduce) {
-          .cp-bar { animation: none; transform: none; }
-        }
+        .cp-pin { position: sticky; left: 0; z-index: 1; background: var(--surface); }
         @media print {
           /* A clean protocol sheet: drop site chrome and interactive controls,
              keep the timeline, dosing, supply, and the load-bearing disclaimer. */
           header, footer, .cp-no-print { display: none !important; }
           .cp-print-only { display: block !important; }
-          .cp-bar { animation: none !important; transform: none !important; }
+          .cp-scroll { overflow: visible !important; }
+          .cp-weeks { min-width: 0 !important; }
+          .cp-weeks :is(th, td) { padding-inline: 1px !important; font-size: 7px !important; }
           * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
       `}</style>

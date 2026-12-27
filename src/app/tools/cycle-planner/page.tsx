@@ -101,8 +101,8 @@ export default async function CyclePlannerPage({
             These are the lists a catalog groups by the job you want. Open one and read the
             clock under it: two names on one receptor are one signal, a weekly drug is still
             present on day six, and a morning label with no published human half-life is
-            convention. Length, reference range, and a supply estimate update together.
-            The URL holds the list. Educational only — most of these compounds are
+            convention. Where a label or trial protocol raises the dose in steps, the timeline
+            shows each one. The URL holds the list. Educational only — most of these compounds are
             research-use, not approved for human use.
           </p>
 
@@ -149,8 +149,17 @@ export default async function CyclePlannerPage({
                 word on the calendar cannot invent one.
               </p>
               <p>
+                A <strong className="text-ink">stepped dose</strong> is copied from the Wegovy or
+                Zepbound label, or from a phase 2 protocol for retatrutide, cagrilintide, survodutide
+                or eloralintide. The Zepbound intervals are minimums. The trials let investigators
+                hold or lower a dose for side effects, so a printed week is the earliest one, not a
+                deadline. If a plan is too short for its target, the planner says which week the
+                source reaches it.
+              </p>
+              <p>
                 The <strong className="text-ink">experience level</strong> only slides a number
-                inside the reference span printed for that compound. It does not promote a dose,
+                inside the reference span printed for that compound. For a stepped compound it picks
+                the nearest dose the source studied. It does not promote a dose,
                 and it does not make two compounds on the same receptor into two effects.
                 Monographs, where we have them, sit on the{" "}
                 <Link href="/catalog" className="text-[var(--accent-amber)] underline decoration-[var(--accent-amber)]/40 underline-offset-2 hover:decoration-[var(--accent-amber)]">
