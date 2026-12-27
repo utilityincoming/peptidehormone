@@ -1,5 +1,4 @@
 import { FigureGuard } from "@/components/figure/FigureGuard";
-import { ExperimentVisit } from "@/components/ExperimentVisit";
 import { billingEnabled } from "@/lib/billing";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -109,8 +108,7 @@ export default function RootLayout({
         <JsonLd data={siteLd()} />
         {process.env.NODE_ENV === "development" && <FigureGuard />}
         {children}
-        <SiteAnalytics />
-        {!billingEnabled() && <ExperimentVisit />}
+        <SiteAnalytics observeVisits={!billingEnabled()} />
         <SpeedInsights />
       </body>
     </html>
