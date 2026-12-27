@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PEPTIDES, EVIDENCE_LABEL, type Evidence } from "@/lib/cycle-planner";
+import { PEPTIDES, EVIDENCE_LABEL, formatRange, type Evidence } from "@/lib/cycle-planner";
 import { compoundTierClasses } from "@/components/evidence";
 import type { CompoundTier } from "@/lib/evidence/compound";
 
@@ -39,23 +39,6 @@ const PROSE: Record<Evidence, (name: string) => string> = {
   anecdotal: (name) =>
     `A reference range reported in the community literature. ${name} has no controlled human trials, so this figure is community convention — passed between research and bodybuilding communities — not clinical evidence of what is safe or effective.`,
 };
-
-/** Display milligrams once the figure is at least 1 mg; otherwise micrograms. */
-function mgText(mcg: number): string {
-  const mg = mcg / 1000;
-  return Number.isInteger(mg) ? String(mg) : String(Number(mg.toFixed(2)));
-}
-
-function formatAmount(mcg: number): string {
-  return mcg >= 1000 ? `${mgText(mcg)} mg` : `${mcg} mcg`;
-}
-
-function formatRange(low: number, high: number): string {
-  if (low === high) return formatAmount(low);
-  if (low >= 1000 && high >= 1000) return `${mgText(low)}–${mgText(high)} mg`;
-  if (low < 1000 && high < 1000) return `${low}–${high} mcg`;
-  return `${formatAmount(low)}–${formatAmount(high)}`;
-}
 
 export function DocumentedRange({ id }: { id: string }) {
   const p = PEPTIDES[id];
