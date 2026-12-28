@@ -83,8 +83,15 @@ export default async function ReceptorPage({ params }: Props) {
         </Container>
       </section>
       <nav className={styles.strip} aria-label="Receptor atlas">
-        <Container>{ATLAS.map(r => <Link key={r.id} href={atlasPath(r.id)}
-          aria-current={r.id === entry.id ? "page" : undefined}>{r.symbol}</Link>)}</Container>
+        <Container>
+          <details className={styles.directory}>
+            <summary>Browse {ATLAS.length} receptors <span>{entry.symbol}</span></summary>
+            <div>
+              {ATLAS.map(r => <Link key={r.id} href={atlasPath(r.id)}
+                aria-current={r.id === entry.id ? "page" : undefined}>{r.symbol}</Link>)}
+            </div>
+          </details>
+        </Container>
       </nav>
       <Container className={styles.body}>
         <ReceptorPathway entry={entry} n={next()} />

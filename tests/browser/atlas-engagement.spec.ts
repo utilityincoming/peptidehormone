@@ -59,6 +59,7 @@ test("atlas events contain only the receptor ID and sanitized route", async ({ p
 test("client navigation counts the newly visible receptor once", async ({ page }) => {
   await page.goto("/receptors/sstr2");
   await expect.poll(() => events(page)).toHaveLength(1);
+  await page.locator('nav[aria-label="Receptor atlas"] summary').click();
   await page.locator('nav[aria-label="Receptor atlas"] a[href="/receptors/sstr5"]').click();
   await expect(page).toHaveURL(/\/receptors\/sstr5$/);
   await expect.poll(() => events(page)).toMatchObject([

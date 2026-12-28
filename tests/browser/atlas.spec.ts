@@ -21,8 +21,14 @@ for (const { id, family } of ATLAS) {
     await expect(page.locator(".figure-mark")).toHaveText(["Fig. 01", "Fig. 02"]);
     await expect(page.locator('nav[aria-label="Breadcrumb"] a').last()).toHaveAttribute("href", "/families/" + family);
     const nav = page.getByRole("navigation", { name: "Receptor atlas" });
+    const directory = nav.locator("summary");
+    await expect(directory).toContainText(`Browse ${ATLAS.length} receptors`);
+    await expect(nav.locator("details")).toHaveJSProperty("open", false);
+    await directory.press("Enter");
     await expect(nav.getByRole("link")).toHaveCount(ATLAS.length);
     await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", atlasPath(id));
+    await directory.press("Space");
+    await expect(nav.locator("details")).toHaveJSProperty("open", false);
     const plate = page.locator("#receptor-structures");
     const models = MODELS[id];
     const options = plate.locator("[data-figure-switcher] button");
@@ -219,6 +225,28 @@ test("family tables adapt to the reading column and keep sort controls usable", 
 
 test.describe("Server-rendered receptor atlas", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("the compact atlas directory keeps every destination usable without scripts", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/receptors/il22ra2");
+    const nav = page.getByRole("navigation", { name: "Receptor atlas" });
+    const summary = nav.locator("summary");
+    await expect(summary).toContainText("IL22RA2");
+    expect(await nav.evaluate(el => el.getBoundingClientRect().height)).toBeLessThanOrEqual(64);
+    await expect(nav.locator("a")).toHaveCount(ATLAS.length);
+    await summary.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(nav.getByRole("link").first()).toBeFocused();
+    const targets = await nav.getByRole("link").evaluateAll(links => links.map(a => ({
+      path: a.getAttribute("href"), height: a.clientHeight, fits: a.scrollWidth <= a.clientWidth + 1,
+    })));
+    expect(targets.map(t => t.path)).toEqual(ATLAS.map(r => atlasPath(r.id)));
+    expect(targets.every(t => t.height >= 44 && t.fits)).toBe(true);
+    await fits(page);
+    await nav.getByRole("link", { name: "SSTR5", exact: true }).press("Enter");
+    await expect(page).toHaveURL(/\/receptors\/sstr5$/);
+    await expect(summary).toContainText("SSTR5");
+  });
 
   test("assays and preselected comparisons work without JavaScript", async ({ page }) => {
     await page.goto("/receptors/glp1r");
