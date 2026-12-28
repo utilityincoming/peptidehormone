@@ -7,7 +7,7 @@ import { AtlasDownloads } from "@/components/atlas/AtlasDownloads";
 import { BindingPlate } from "@/components/atlas/BindingPlate";
 import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
 import { JsonLd } from "@/components/JsonLd";
-import { ATLAS, atlasEntry, atlasPath, receptorClass, receptorRowId } from "@/lib/atlas";
+import { ATLAS, atlasEntry, atlasPath, ligandRowId, receptorClass, receptorRowId } from "@/lib/atlas";
 import { receptorLd } from "@/lib/jsonld";
 import { getFamily } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
@@ -46,6 +46,9 @@ export default async function ReceptorPage({ params }: Props) {
   const next = figureRegistry();
   const binding = ligands.some(l => l.action === "binding");
   const proposed = entry.id === "IRR" || entry.id === "HN_COMPLEX";
+  const assayNote = "Check the tested form and assay before comparing values. Ki, Kd and IC50 are not interchangeable.";
+  const caveat = binding ? "Binding alone cannot establish receptor activation." :
+    proposed ? "The proposed mechanism depends on the experimental model." : null;
   const includesInactive = ligands.some(l => l.action === "inactive");
 
   return <>
@@ -91,7 +94,7 @@ export default async function ReceptorPage({ params }: Props) {
         <ReceptorPathway entry={entry} n={next()} />
         <section id="ligands">
           <h2>{binding ? "Measured binding" : proposed ? "Evidence for the proposed complex" : includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
-          {binding ? <p>Binding alone cannot establish receptor activation.</p> : proposed ? <p>The proposed mechanism depends on the experimental model.</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
+          {caveat ? <p>{caveat}</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
           {/* Native fragment navigation targets and focuses the server-rendered row. */}
           {groups.map(group => (
             <a data-atlas-compare key={group[1].slug} className={styles.compare}
@@ -103,10 +106,14 @@ export default async function ReceptorPage({ params }: Props) {
             </a>
           ))}
           {ligands.some(l => l.binding) && (
-            <div className={styles.affinityNote}>Check the tested form and assay before comparing values. Ki, Kd and IC50 are not interchangeable.</div>
+            <div className={styles.affinityNote}>{assayNote}</div>
           )}
           <ul className={styles.ligands}>
-            {ligands.map(({ h, source, action, binding, affinity }) => <li key={h.slug}>
+            {ligands.map(({ h, source, action, binding, affinity }) => <li key={h.slug} id={ligandRowId(h.slug)} tabIndex={-1}>
+              <header className={styles.landing}>
+                <a href="#main">{entry.symbol} overview ↑</a>
+                {caveat && <p>{caveat}</p>}
+              </header>
               <div>
                 <Link href={`/hormones/${h.slug}`}>{h.name}</Link>
                 <span className="action-label" data-action={action}>{source.label}</span>
@@ -117,6 +124,7 @@ export default async function ReceptorPage({ params }: Props) {
                 <details data-binding-assay className={styles.assay}>
                   <summary>Affinity · <strong>{affinity}</strong> · Assay details<span className="sr-only"> for {h.name}</span></summary>
                   <p>{binding.assay}</p>
+                  <div className={styles.landing}>{assayNote}</div>
                   {binding.url !== source.url && <a href={binding.url}>Binding assay record</a>}
                 </details>
               ) : <div className={styles.affinityNote}>Affinity · {affinity}</div>}

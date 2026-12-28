@@ -156,6 +156,10 @@ export function receptorRowId(id: AtlasId) {
 export function atlasPath(id: AtlasId) {
   return `/receptors/${id.toLowerCase()}`;
 }
+export function ligandRowId(slug: string) {
+  return `ligand-${slug}`;
+}
+
 export function atlasEntry(slug: string) {
   return ATLAS.find(entry => entry.id.toLowerCase() === slug);
 }
