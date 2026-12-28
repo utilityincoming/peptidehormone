@@ -165,7 +165,8 @@ test("distinguishes contextual mechanism evidence from a tested inactive recepto
   await page.goto("/tools/compare?ids=aod-9604,bpc-157,kpv");
   const row = page.getByRole("row", { name: /^Growth hormone receptor / });
   await expect(row.locator(".action-label")).toHaveText(["Reported inactive", "Unknown", "Unknown"]);
-  await expect(row.getByRole("link")).toHaveAttribute("href", /11673763/);
+  await expect(row.getByRole("link", { name: /Reported inactive/ })).toHaveAttribute("href", /11673763/);
+  await expect(row.getByRole("rowheader").getByRole("link")).toHaveAttribute("href", "/receptors/ghr");
   await page.locator(".receptor-panel > details > summary").click();
   await page.getByText("Mechanism evidence for KPV", { exact: true }).press("Enter");
   await expect(page.getByRole("link", { name: "PepT1-mediated uptake of KPV" })).toHaveAttribute("href", /18061177/);

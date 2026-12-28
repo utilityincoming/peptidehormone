@@ -11,10 +11,13 @@ for (const [slug, targets] of [
     await expect(actions.locator("dt")).toHaveText([...targets]);
     if (targets.length) {
       await expect(actions.locator(".action-label")).toHaveText(targets.map(() => "Activates"));
-      for (const link of await actions.getByRole("link").all()) {
+      const citations = actions.locator(".profile-finding a");
+      await expect(citations).toHaveCount(targets.length);
+      for (const link of await citations.all()) {
         await expect(link).toHaveAttribute("href", /^https:\/\//);
       }
-      await expect(actions.getByRole("link")).toHaveCount(targets.length);
+      await expect(actions.locator('dt a[href^="/receptors/"]')).toHaveText([...targets]);
+      await expect(actions.getByRole("link")).toHaveCount(2 * targets.length);
     } else {
       await expect(actions.locator(".action-label")).toHaveText("Unknown");
       await expect(actions.getByRole("link")).toHaveCount(0);
