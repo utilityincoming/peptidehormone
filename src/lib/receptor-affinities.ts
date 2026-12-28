@@ -172,9 +172,9 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "crh": {
     CRHR1: {
-      value: "pKd 7.1–9 (−log M)",
-      assay: "corticotrophin-releasing hormone · human receptor equilibrium binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=912",
+      value: "Kd 3.3 ± 0.45 nM",
+      assay: "Chen et al. (1993) measured rat/human CRF binding to the cloned human receptor in COS cells.",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC47482/",
     },
     CRHR2: {
       value: "pKd 6.5–7.4 (−log M)",
@@ -337,9 +337,9 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "kisspeptin": {
     KISS1R: {
-      value: "pKi 8.8–9.5 (−log M)",
-      assay: "kisspeptin-54 · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=1288",
+      value: "Ki 1.45 ± 0.1 nM",
+      assay: "Kisspeptin-54 competed for human KISS1R in CHO-K1 cells. Table 1 reproduces the Kotani et al. (2001) result, PMID 11457843.",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112028/#ijms-26-04890-t001",
     },
   },
   "lanreotide": {
@@ -394,9 +394,9 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "motilin": {
     MLNR: {
-      value: "pKi 8.4–8.7 (−log M)",
-      assay: "motilin · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=1458",
+      value: "Ki 3.1 nM",
+      assay: "Motilin binding to human MLNR in Li et al. (2004), PMID 15027861.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/1017940.json",
     },
   },
   "myostatin": {
@@ -408,14 +408,14 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "octreotide": {
     SSTR2: {
-      value: "pKi 8.7–9.9 (−log M)",
-      assay: "octreotide · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2055",
+      value: "IC50 0.24 nM",
+      assay: "Octreotide displacement at human SSTR2 in CHO-K1 cell membranes (95% CI 0.20–0.28 nM). Modena et al., Table 1.",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10340464/#cancers-15-03453-t001",
     },
     SSTR3: {
-      value: "pKi 7.4–8.6 (−log M)",
-      assay: "octreotide · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2055",
+      value: "IC50 3.25 nM",
+      assay: "Octreotide displacement at human SSTR3 in CHO-K1 cell membranes (95% CI 2.61–4.06 nM). Modena et al., Table 1.",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10340464/#cancers-15-03453-t001",
     },
     SSTR5: {
       value: "IC50 22 nM",
@@ -502,8 +502,8 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
     MC4R: {
       value: "Ki 0.25 nM",
-      assay: "Inhibition of 125I-NDP-αMSH binding to membranes from BHK570 cells stably expressing human MC4 receptor.",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=10408",
+      assay: "Bremelanotide displaced radiolabeled ligand at human MC4R in a two-hour assay. Conde-Frieboes et al. (2012), PMID 22335602.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/10992074.json",
     },
     MC5R: {
       value: "Ki 17 nM",
@@ -527,9 +527,9 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "pyy": {
     NPY2R: {
-      value: "pKi 9.2–9.7 (−log M)",
-      assay: "PYY-(3-36) · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=1517",
+      value: "Ki 0.51 nM",
+      assay: "Augustin et al. measured PYY(3–36) binding in membranes expressing human Y2 receptors alongside BI 1820237 (Figure 1B).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12311552/#fig1",
     },
   },
   "retatrutide": {
@@ -637,24 +637,24 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
   },
   "vasopressin": {
     OXTR: {
-      value: "pKi 7.3–9.3 (−log M)",
-      assay: "vasopressin · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2168",
+      value: "Ki 1.7 nM",
+      assay: "Vasopressin displaced ³H-AVP at human OXTR in CHO cells after 60 minutes. Corbani et al. (2011), PMID 21428295.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/6165327.json",
     },
     AVPR1A: {
-      value: "pKi 8.5–9.3 (−log M)",
-      assay: "vasopressin · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2168",
+      value: "Ki 1.1 nM",
+      assay: "Vasopressin displaced ³H-AVP at human AVPR1A in CHO cells after 60 minutes. Corbani et al. (2011), PMID 21428295.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/6165324.json",
     },
     AVPR1B: {
-      value: "pKi 9–9.5 (−log M)",
-      assay: "vasopressin · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2168",
+      value: "Ki 0.68 nM",
+      assay: "Vasopressin displaced ³H-AVP at human AVPR1B in CHO cells after 60 minutes. Corbani et al. (2011), PMID 21428295.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/6165325.json",
     },
     AVPR2: {
-      value: "pKi 7.9–9.1 (−log M)",
-      assay: "vasopressin · human receptor competitive binding across reported preparations",
-      url: "https://dev.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2168",
+      value: "Ki 1.2 nM",
+      assay: "Vasopressin displaced ³H-AVP at human AVPR2 in CHO cells after 60 minutes. Corbani et al. (2011), PMID 21428295.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/6165326.json",
     },
   },
 };
