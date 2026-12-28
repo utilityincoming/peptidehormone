@@ -1,10 +1,11 @@
-import { ATLAS, atlasPath } from "./atlas";
+import { ATLAS, atlasPath, ligandRowId, receptorRowId } from "./atlas";
 import { atlasEvidence } from "./atlas-evidence";
 import { bindingEvidence } from "./comparison-matrix";
 import { HORMONES } from "./hormones";
 import { SITE_URL } from "./jsonld";
 
-export const ATLAS_VERSION = "2026-12-28";
+export const ATLAS_DATE = "2026-12-28";
+export const ATLAS_VERSION = `${ATLAS_DATE}-r2`;
 export const ATLAS_METHOD = "/methodology#receptor-binding";
 
 // Keep bounds, tested forms and multi-value reports intact, including mixed units.
@@ -16,6 +17,8 @@ export const atlasRecords = ATLAS.flatMap(entry => HORMONES.flatMap(h => {
   const units = value.match(/pM|nM|µM|ng\/mL|−log M/g) ?? [];
   const endpoint = value.match(/^(Apparent Kd|Binding ED50|p?Ki|p?Kd|IC50)\s/)?.[1] ?? "";
   if (binding && (!endpoint || !units.length)) throw new Error(`Check binding format for ${h.slug} / ${entry.id}`);
+  const receptor = SITE_URL + atlasPath(entry.id);
+  const molecule = SITE_URL + "/hormones/" + h.slug;
   return [{
     version: ATLAS_VERSION,
     receptor_id: entry.id,
@@ -34,9 +37,11 @@ export const atlasRecords = ATLAS.flatMap(entry => HORMONES.flatMap(h => {
     units: [...new Set(units)].join(" | "),
     assay: binding?.assay ?? "",
     assay_url: binding?.url ?? "",
-    receptor_url: SITE_URL + atlasPath(entry.id),
-    molecule_url: SITE_URL + "/hormones/" + h.slug,
+    receptor_url: receptor,
+    molecule_url: molecule,
     methodology_url: SITE_URL + ATLAS_METHOD,
+    atlas_entry_url: `${receptor}#${ligandRowId(h.slug)}`,
+    monograph_entry_url: `${molecule}#${receptorRowId(entry.id)}`,
   }];
 }));
 
