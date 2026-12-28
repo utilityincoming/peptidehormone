@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useState } from "react";
 import type { PKRow } from "@/lib/pk-explorer";
 import { ShareableToolControls } from "../ShareableToolControls";
@@ -68,7 +69,7 @@ export function PKExplorer({ rows, query, version }: {
       </select></label>
     </div>
     <label className="block max-w-md text-sm">Compare selected molecules
-      <select id="pk-picker" className={field} value="" onChange={e=>change({picks:[...state.picks,e.target.value]})}>
+      <select id="pk-picker" disabled={state.picks.length === rows.length} className={field} value="" onChange={e=>change({picks:[...state.picks,e.target.value]})}>
         <option disabled value="">Add a molecule</option>
         {rows.filter(r=>!state.picks.includes(r.slug)).map(r=><option key={r.slug} value={r.slug}>{r.name}</option>)}
       </select>
@@ -79,7 +80,7 @@ export function PKExplorer({ rows, query, version }: {
       <a className="text-accent underline" download href="/data/half-lives.csv">Full CSV · {version}</a>
     </div>
     <ShareableToolControls anchor="pk" dataText={visible.map(r=>[r.name,r.value,r.basis,r.note,...r.sources.map(s=>s.url)].join(" · ")).join("\n")} />
-    <p role="status" className="my-3 font-mono text-sm">{visible.length} of {rows.length} records{!visible.length && " · Clear filters or remove a selection."}</p>
+    <p data-pk-empty={!visible.length || undefined} role="status" className="my-3 font-mono text-sm">{visible.length} of {rows.length} records{!visible.length && " · Clear filters or remove a selection."}</p>
     <div className="max-h-[32rem] overflow-auto rounded-lg border border-ink/20" tabIndex={0} role="region" aria-label="Half-life evidence">
       <table className="w-full max-md:block md:min-w-[44rem] text-left text-sm">
         <thead className="max-md:sr-only md:sticky md:top-0 bg-panel"><tr>
@@ -107,3 +108,5 @@ export function PKExplorer({ rows, query, version }: {
     </div>
   </section>;
 }
+
+PKExplorer.states = controlStates("#pk-picker", "[data-pk-empty]");
