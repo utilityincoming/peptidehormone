@@ -50,6 +50,7 @@ export const INSIGHTS: Insight[] = [
   {
     slug: "bacteriostatic-water-the-water-that-came-back",
     published: "2026-12-22",
+    updated: "2026-12-27",
     draftTopic: "benzyl alcohol exposure in premature infants",
     summary: "Why Hospira bacteriostatic water returned during a shortage, what suppliers charged and how a single lot number guided a recall.",
     title: "The water that came back",

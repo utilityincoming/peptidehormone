@@ -19,46 +19,24 @@ test("the opening tray and the 2019 recall illustration load in their sections",
   }
 });
 
-test("the article keeps four unpaid guide links and the two buying paths", async ({ page }) => {
+// Evidence may leave the site. Sellers, makers, newsletters and companion guides may not.
+const EVIDENCE_HOSTS = ["cdc.gov", "fda.gov", "nih.gov", "ashp.org"];
+
+test("the article links out only to evidence and keeps the two buying paths", async ({ page }) => {
   await page.goto(route);
-  const links = page.locator('a[data-outbound="bacteriostaticwater"]');
-  await expect(links).toHaveCount(4);
-  for (const slot of ["inline", "card", "clinic", "sticky"]) {
-    const link = links.and(page.locator(`[data-link-slot="${slot}"]`));
-    await expect(link).toHaveAttribute("href", "https://www.bacteriostaticwater.com/");
-    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    expect(await link.getAttribute("target")).toBe(slot === "sticky" ? "_blank" : null);
-    if (slot === "card" || slot === "clinic") expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-  }
+  const hrefs = await page.locator("main a[href]").evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
+  const origin = new URL(page.url()).origin;
+  const external = hrefs.map(href => new URL(href)).filter(url => url.origin !== origin);
+  expect(external.length).toBeGreaterThan(0);
+  expect(external.filter(url => url.protocol !== "https:"
+    || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual([]);
+  await expect(page.locator("#one-vial")).toBeVisible();
+  await expect(page.locator("#a-case")).toBeVisible();
   const prices = page.locator('p:has-text("Rx only") + aside:has(#licence-path) + p');
   await expect(prices).toContainText("25 Hospira 30 mL vials");
   await expect(prices).toContainText("$272.95 at Medex Supply");
   await expect(prices).toContainText("$599 at Mountainside Medical");
-  await expect(prices).toContainText("BacteriostaticWaters.us listed the same pack for $530.50");
+  await expect(prices).toContainText("A third US seller listed the same pack for $530.50");
   await expect(page.locator("aside:has(#in-spec) li")).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "Common questions" }).locator("..").locator("dt")).toHaveCount(4);
-});
-
-test("the mobile guide appears after the vial check and clears the footer", async ({ page }) => {
-  await page.goto(route);
-  const sticky = page.locator('[data-link-slot="sticky"]');
-  await expect(sticky).toBeHidden();
-  for (const width of [1440, 768, 390]) {
-    await page.setViewportSize({ width, height: 840 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const scrollPastCheck = () => page.locator("#container-check").evaluate(el =>
-      window.scrollBy(0, el.getBoundingClientRect().bottom + 5));
-    await scrollPastCheck();
-    if (width >= 768) {
-      await expect(sticky).toBeHidden();
-      continue;
-    }
-    await expect(sticky).toBeVisible();
-    await page.locator(".site-colophon").scrollIntoViewIfNeeded();
-    await expect(sticky).toBeHidden();
-    await scrollPastCheck();
-    await page.getByRole("button", { name: "Dismiss guide" }).click();
-    await page.evaluate(() => window.scrollBy(0, 100));
-    await expect(sticky).toBeHidden();
-  }
 });

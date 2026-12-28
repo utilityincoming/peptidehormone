@@ -1,6 +1,5 @@
 import { LicencePath } from "@/components/insights/LicencePath";
 import { SpecBox } from "@/components/insights/SpecBox";
-import { VendorCard } from "@/components/insights/VendorCard";
 import { insightMetadata } from "@/lib/meta";
 import { EssayAnchor, EssayClose } from "@/components/EssayAnchor";
 import type { Metadata } from "next";
@@ -26,11 +25,9 @@ const REF = {
   cdc: "https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html",
   fdaShortage: "https://www.accessdata.fda.gov/scripts/drugshortages/dsp_ActiveIngredientDetails.cfm?AI=Bacteriostatic+Water+for+Injection&st=c",
   ashp: "https://www.ashp.org/drug-shortages/current-shortages/drug-shortage-detail.aspx?id=1166",
-  pfizer: "https://www.pfizerhospitalus.com/product/00409-3977-03",
   gram: `${WARNING_LETTERS}/gram-peptides-721806-03312026`,
   nuscience: `${WARNING_LETTERS}/nuscience-peptides-llc-733652-08242026`,
   txp: `${WARNING_LETTERS}/txp-innovations-llc-dba-tex-peptides-735067-08242026`,
-  testing: "https://derekpruski.substack.com/p/bac-water-amazon-testing-march-2026",
   recall: "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/hospira-inc-issues-voluntary-nationwide-recall-one-lot-bacteriostatic-water-injection-usp-due",
   aggregation: "https://pubmed.ncbi.nlm.nih.gov/29147559/",
 } as const;
@@ -146,7 +143,7 @@ export default function Article() {
                 Online, buyers found repackaged vials and house brands sold as “reconstitution solution.” In the listings, the liquids looked much the same. The differences that mattered were hard to photograph.
               </P>
               <P>
-                According to a <Ref href={REF.testing}>March 2026 account of marketplace testing</Ref>, 9 of 11 products fell outside the testers’ limits for pH or benzyl alcohol content. One sample reportedly measured pH 8.8. Hospira’s label gives a range of 4.5 to 7.0. We haven’t independently verified the underlying laboratory reports.
+                According to a March 2026 newsletter account of marketplace testing, 9 of 11 products fell outside the testers’ limits for pH or benzyl alcohol content. One sample reportedly measured pH 8.8. Hospira’s label gives a range of 4.5 to 7.0. We haven’t independently verified the underlying laboratory reports.
               </P>
               <P>
                 A clear liquid tells you nothing about its pH. That matters because pH affects <Ref href={REF.aggregation}>how readily some peptides clump together</Ref>. A useful certificate of analysis gives the measured result and identifies the lot the lab tested.
@@ -158,7 +155,7 @@ export default function Article() {
 
             <Section title="In stock during a shortage">
               <P>
-                On 22 December 2026, <Ref href={REF.pfizer}>Pfizer listed the 30 mL vial as available</Ref> through wholesalers and distributors. That same day, the <Ref href={REF.fdaShortage}>FDA listed bacteriostatic water for injection</Ref> as “Currently in Shortage.”
+                On 22 December 2026, Pfizer listed the 30 mL vial as available through wholesalers and distributors. That same day, the <Ref href={REF.fdaShortage}>FDA listed bacteriostatic water for injection</Ref> as “Currently in Shortage.”
               </P>
               <P>
                 The FDA tracks national supply. A distributor with a tray on the shelf might still have enough to fill your order.
@@ -168,10 +165,10 @@ export default function Article() {
               </P>
               <LicencePath />
               <P>
-                For a pack of 25 Hospira 30 mL vials, the prices we found on 22 December ranged from $272.95 at Medex Supply to $599 at Mountainside Medical. BacteriostaticWaters.us listed the same pack for $530.50. Divide by 25 and the range is $10.92 to $23.96 per vial. A pharmacy may quote a different price for a single vial.
+                For a pack of 25 Hospira 30 mL vials, the prices we found on 22 December ranged from $272.95 at Medex Supply to $599 at Mountainside Medical. A third US seller listed the same pack for $530.50. Divide by 25 and the range is $10.92 to $23.96 per vial. A pharmacy may quote a different price for a single vial.
               </P>
               <P>
-                Sterile water, bacteriostatic water and bacteriostatic saline sound similar. When you <VendorCard slot="inline" ctaLabel="compare the labels" />, look for sodium chloride and benzyl alcohol. The medicine’s instructions specify which liquid to use.
+                Sterile water, bacteriostatic water and bacteriostatic saline sound similar. When you compare the labels, look for sodium chloride and benzyl alcohol. The medicine’s instructions specify which liquid to use.
               </P>
             </Section>
 
@@ -204,27 +201,17 @@ export default function Article() {
               <P>
                 Give the pharmacist the name and strength of your medicine. Ask which diluent the manufacturer specifies, whether the pharmacy can order one vial and what it will cost.
               </P>
-              <div id="container-check">
-                <P>
-                  When you collect it, check the seal and the expiration date. If the liquid is cloudy, the seal is damaged or the label is hard to read, ask the pharmacist to check it before use.
-                </P>
-              </div>
-              <VendorCard slot="card" audience="b2c"
-                heading="Reading the label"
-                body="The guides at BacteriostaticWater.com show which water and saline products contain a preservative."
-                ctaLabel="Compare diluent labels" />
+              <P>
+                When you collect it, check the seal and the expiration date. If the liquid is cloudy, the seal is damaged or the label is hard to read, ask the pharmacist to check it before use.
+              </P>
             </Section>
 
             <section aria-labelledby="a-case">
               <h2 id="a-case" className="scroll-mt-24 font-display text-2xl font-semibold sm:text-[1.7rem]">If you’re buying a case</h2>
               <div className="mt-5 space-y-4">
                 <P>
-                  <Ref href={REF.pfizer}>Pfizer packs 25 vials to a tray</Ref> and four trays to a case, for a total of 100. Confirm the quantity, ship date and trade terms in writing, and ask whether all four trays will come from the same lot. Keep a certificate for each lot with the invoice so the clinic knows which trays to check in a recall.
+                  Pfizer packs 25 vials to a tray and four trays to a case, for a total of 100. Confirm the quantity, ship date and trade terms in writing, and ask whether all four trays will come from the same lot. Keep a certificate for each lot with the invoice so the clinic knows which trays to check in a recall.
                 </P>
-                <VendorCard slot="clinic" audience="b2b"
-                  heading="Questions for the supplier"
-                  body="The checklist at BacteriostaticWater.com helps you identify which lot a lab tested and what the results cover."
-                  ctaLabel="Review the supplier checklist" />
               </div>
             </section>
 
@@ -247,7 +234,6 @@ export default function Article() {
           </article>
           <EssayClose post={insight} />
         </Container>
-        <VendorCard slot="sticky" ctaLabel="Bacteriostatic water guides →" />
       </main>
       <SiteFooter agent={false} />
     </>
