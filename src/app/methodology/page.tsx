@@ -1,3 +1,5 @@
+import { AtlasDownloads } from "@/components/atlas/AtlasDownloads";
+import { ATLAS_VERSION } from "@/lib/atlas-export";
 import { figureRegistry } from "@/lib/figure-registry";
 import { readFileSync } from "node:fs";
 import { fundingStatement } from "@/lib/trust";
@@ -157,6 +159,29 @@ export default function Methodology() {
               </P>
               <EvidenceLadder n={nextFigure()} />
             </Section>
+
+            <div id="receptor-binding" className="scroll-mt-24">
+              <Section title="Receptor binding data">
+                <P>
+                  Each row pairs one molecule with one atlas target. The measurements file preserves
+                  the reported endpoint, bounds, units and assay conditions. Check the tested form
+                  and species in the assay record before comparing values. Binding alone does not
+                  establish activation.
+                </P>
+                <P>
+                  The full file also includes receptor families, unavailable measurements and
+                  negative assays. A blank value means no verified number here. Read the binding
+                  note for the specific result, including whether an assay tested competition or
+                  activation. The evidence and assay links may point to different studies.
+                </P>
+                <P>
+                  Cite as Peptide Hormone, <Em>Receptor atlas</Em>, version {ATLAS_VERSION}.
+                  Include the file name and cite the linked source for each measurement you use.
+                  The links below serve the current version. Save a copy to reproduce your analysis.
+                </P>
+                <AtlasDownloads showMethod={false} />
+              </Section>
+            </div>
 
             <Section title="Tiering the claim, not the compound">
               <P>
