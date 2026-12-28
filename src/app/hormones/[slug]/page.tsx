@@ -446,6 +446,9 @@ export default async function HormonePage({
                       <div className="mt-1 font-display text-2xl font-semibold text-ink">
                         <MolecularWeight mass={h.mw} approximate={h.mwApprox} />
                       </div>
+                      <Link href={`/tools?compound=${h.slug}#concentration`} className="mt-2 block text-sm text-accent underline underline-offset-4">
+                        Calculate molarity with this mass
+                      </Link>
                       {h.slug === "pyy" && (
                         <p className="figure-note mt-2">Calculated for the amidated 34-residue form, PYY(3–36),
                           from <a href="https://www.uniprot.org/uniprotkb/P10082/entry">UniProt P10082</a> residues 31–64.</p>
@@ -478,6 +481,9 @@ export default async function HormonePage({
                           />
                         </div>
                       )}
+                      <Link href={`/tools/half-life?picks=${h.slug}#pk`} className="mt-2 block text-sm text-accent underline underline-offset-4">
+                        Compare half-life evidence
+                      </Link>
                       {h.halfLifeMin != null &&
                         (() => {
                           const { value, unit } = halfLifeForLink(h.halfLifeMin);

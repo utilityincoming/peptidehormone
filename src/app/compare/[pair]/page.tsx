@@ -278,7 +278,10 @@ export default async function ComparePairPage({
             >
               interactive comparison tool
             </Link>{" "}
-            to add more molecules.
+            to add more molecules.{" "}
+            <Link href={`/tools/half-life?picks=${a.slug},${b.slug}#pk`} className="text-accent underline">
+              Compare half-life evidence for this pair
+            </Link>
           </p>
         </Container>
       </main>
