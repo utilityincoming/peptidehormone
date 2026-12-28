@@ -60,7 +60,7 @@ export const pkRows = HORMONES.map(h => {
   const basis = !halfLife ? "Unavailable" : !human[slug] ? (pkSources?.length ? "Estimate with study context" : "Catalog estimate") :
     slug === "brenipatide" ? "Sponsor poster" :
     ["maridebart-cafraglutide","bnp","secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
-  return { slug, name, species, route, basis, times, value: halfLife ?? "Unavailable",
+  return { slug, name, abbr: h.abbr !== name ? h.abbr : undefined, species, route, basis, times, value: halfLife ?? "Unavailable",
     note: pkNote ?? "", sources: pkSources ?? [] };
 });
 export type PKRow = typeof pkRows[number];

@@ -10,6 +10,9 @@ test("mobile PK cards share the same filtered table and picker", async ({page}) 
   await page.locator("#pk-picker").selectOption("gip");
   await page.reload();
   await expect(region.getByRole("rowheader")).toHaveText(["Glucagon","Glucose-dependent insulinotropic polypeptide"]);
+  await expect(region.getByText("GIP", {exact:true})).toBeVisible();
+  await page.getByText("How to read the log scale").click();
+  await expect(page.getByText(/Each tick is ten times/)).toBeVisible();
   await expect(region.locator("details > summary")).toHaveText(["Study context","Study context"]);
 });
 
