@@ -12,6 +12,7 @@ import { HORMONES } from "@/lib/hormones";
 import { figureRegistry } from "@/lib/figure-registry";
 import { pageMetadata } from "@/lib/meta";
 import { atlasEvidence } from "@/lib/atlas-evidence";
+import { bindingEvidence, COMPARISON_LIMIT } from "@/lib/comparison-matrix";
 import styles from "@/components/atlas/atlas.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,8 +35,13 @@ export default async function ReceptorPage({ params }: Props) {
   const path = atlasPath(entry.id);
   const ligands = HORMONES.flatMap(h => {
     const source = atlasEvidence(h, entry.id);
-    return source ? [{ h, source, action: source.action } as const] : [];
+    return source ? [{ h, source, action: source.action, ...bindingEvidence(h, entry.id) } as const] : [];
   });
+  // Keep the first profile as a common reference across larger sets.
+  const groups = [];
+  for (let i = 1; i < ligands.length; i += COMPARISON_LIMIT - 1) {
+    groups.push([ligands[0], ...ligands.slice(i, i + COMPARISON_LIMIT - 1)].map(l => l.h));
+  }
   const next = figureRegistry();
   const binding = ligands.some(l => l.action === "binding");
   const proposed = entry.id === "IRR" || entry.id === "HN_COMPLEX";
@@ -83,14 +89,33 @@ export default async function ReceptorPage({ params }: Props) {
         <section id="ligands">
           <h2>{binding ? "Measured binding" : proposed ? "Evidence for the proposed complex" : includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
           {binding ? <p>Binding alone cannot establish receptor activation.</p> : proposed ? <p>The proposed mechanism depends on the experimental model.</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
+          {groups.map(group => (
+            <Link key={group[1].slug} className={styles.compare} prefetch={false}
+              href={`/tools/compare?ids=${group.map(h => h.slug).join(",")}`}>
+              {groups.length === 1
+                ? `Compare ${group.length} profiles at ${entry.symbol}`
+                : `Compare ${group[0].abbr ?? group[0].name} with ${group.slice(1).map(h => h.name).join(", ")}`}
+              <span aria-hidden="true"> →</span>
+            </Link>
+          ))}
+          {ligands.some(l => l.binding) && (
+            <div className={styles.affinityNote}>Check the tested form and assay before comparing values. Ki, Kd and IC50 are not interchangeable.</div>
+          )}
           <ul className={styles.ligands}>
-            {ligands.map(({ h, source, action }) => <li key={h.slug}>
+            {ligands.map(({ h, source, action, binding, affinity }) => <li key={h.slug}>
               <div>
                 <Link href={`/hormones/${h.slug}`}>{h.name}</Link>
                 <span className="action-label" data-action={action}>{source.label}</span>
               </div>
-              <p>{source.finding}</p>
+              {action !== "binding" && <p>{source.finding}</p>}
               <a href={source.url}>{source.title}</a>
+              {binding ? (
+                <details className={styles.assay}>
+                  <summary>Affinity · <strong>{affinity}</strong> · Assay details<span className="sr-only"> for {h.name}</span></summary>
+                  <p>{binding.assay}</p>
+                  {binding.url !== source.url && <a href={binding.url}>Binding assay record</a>}
+                </details>
+              ) : <div className={styles.affinityNote}>Affinity · {affinity}</div>}
             </li>)}
           </ul>
           <AskResearch source="receptor" topic={entry.symbol}

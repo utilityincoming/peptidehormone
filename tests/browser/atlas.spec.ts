@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ATLAS, atlasPath } from "../../src/lib/atlas";
+import { RECEPTOR_AFFINITIES } from "../../src/lib/receptor-affinities";
+import { COMPARISON_LIMIT } from "../../src/lib/comparison-matrix";
 import { MODELS } from "../../src/lib/atlas-structures";
 import { FAMILY_MAPS } from "../../src/lib/family-maps";
 import { HORMONES } from "../../src/lib/hormones";
@@ -102,7 +104,31 @@ for (const { id, family } of ATLAS) {
     }
     if (id === "IRR" || id === "HN_COMPLEX") await expect(plate).toContainText("Proposed complex");
     if (id === "CDH13") await expect(plate).toContainText("20 conformers");
-    const expected = HORMONES.filter(h => atlasEvidence(h, id)).map(h => "/hormones/" + h.slug);
+    const profiles = HORMONES.filter(h => atlasEvidence(h, id));
+    const expected = profiles.map(h => "/hormones/" + h.slug);
+    const comparisonGroups = await page.locator('#ligands a[href^="/tools/compare?ids="]').evaluateAll(links =>
+      links.map(a => new URL((a as HTMLAnchorElement).href).searchParams.get("ids")!.split(",")));
+    for (const group of comparisonGroups) {
+      expect(group.length).toBeGreaterThan(1);
+      expect(group.length).toBeLessThanOrEqual(COMPARISON_LIMIT);
+      expect(new Set(group).size).toBe(group.length);
+    }
+    expect([...new Set(comparisonGroups.flat())]).toEqual(profiles.length > 1 ? profiles.map(h => h.slug) : []);
+    for (const [i, h] of profiles.entries()) {
+      const row = page.locator("#ligands li").nth(i);
+      const measurement = RECEPTOR_AFFINITIES[h.slug]?.[id];
+      const source = atlasEvidence(h, id)!;
+      await expect(row.locator(":scope > a")).toHaveAttribute("href", source.url);
+      if (measurement) {
+        await expect(row.locator("summary strong")).toHaveText(measurement.value);
+        await expect(row.locator("details p")).toHaveText(measurement.assay);
+        await expect(row.locator(`a[href="${measurement.url}"]`)).toHaveCount(1);
+      } else {
+        await expect(row.locator("details")).toHaveCount(0);
+        await expect(row).toContainText(id === "AMY" ? "Affinity depends on the subtype" :
+          ("negativeAssayNote" in source && source.negativeAssayNote) || "No verified measurement");
+      }
+    }
     await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);
     const links = page.locator('#ligands a[href^="/hormones"]');
     expect(await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).toEqual(expected);
@@ -188,6 +214,19 @@ test("family tables adapt to the reading column and keep sort controls usable", 
 
 test.describe("Server-rendered receptor atlas", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("assays and preselected comparisons work without JavaScript", async ({ page }) => {
+    await page.goto("/receptors/glp1r");
+    const assay = page.locator("#ligands details").filter({ hasText: "IC50 0.38 nM" });
+    await assay.locator("summary").press("Enter");
+    await expect(assay.locator("p")).toBeVisible();
+    await fits(page);
+    const links = page.locator('#ligands a[href^="/tools/compare?ids="]');
+    await expect(links).toHaveCount(2);
+    await links.last().click();
+    await expect(page.locator("#selection-count")).toHaveText("3 of 8 selected");
+    await expect(page.locator('.matrix-values a[href="/receptors/glp1r"]')).toHaveCount(1);
+  });
 
   test("atlas links follow the evidence without JavaScript", async ({ page }) => {
     for (const slug of ["tirzepatide", "eloralintide", "adiponectin", "thymosin-beta-4", "bpc-157"]) {

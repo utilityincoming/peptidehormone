@@ -3,10 +3,17 @@ import { comparisonTargets, RECEPTOR_AFFINITIES } from "./receptor-affinities";
 import { sourceForAction } from "./receptor-sources";
 import { ACTION_LABELS, RECEPTORS, type ReceptorId } from "./receptor-actions";
 
+export const COMPARISON_LIMIT = 8;
+
 function missingAffinity(id: ReceptorId, source: ReturnType<typeof sourceForAction>) {
   if (!source) return "Unknown";
   if (id === "AMY") return "Receptor family. Affinity depends on the subtype.";
   return source.negativeAssayNote ?? "No verified measurement";
+}
+
+export function bindingEvidence(h: Hormone, id: ReceptorId, source = sourceForAction(h, id)) {
+  const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
+  return { binding, affinity: binding?.value ?? missingAffinity(id, source) };
 }
 
 export function comparisonMatrix(hormones: Hormone[], diffOnly: boolean) {
@@ -14,9 +21,7 @@ export function comparisonMatrix(hormones: Hormone[], diffOnly: boolean) {
     const cells = hormones.map(h => {
       const source = sourceForAction(h, id);
       const action = source?.actions[id] ?? "unknown";
-      const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
-      const affinity = binding?.value ?? missingAffinity(id, source);
-      return { h, action, source, binding, affinity } as const;
+      return { h, action, source, ...bindingEvidence(h, id, source) } as const;
     });
     const differs = new Set(cells.map(({ action, affinity, binding }) =>
       [action, affinity, binding?.assay].join("/"))).size > 1;
