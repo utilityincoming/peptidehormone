@@ -17,7 +17,7 @@ const paths = [
     group: "Reading the evidence",
     name: "Clinical trials",
     question: "Which result belongs to which group?",
-    followUp: { title: "Find registered trials and readouts", href: "/pipeline" },
+    followUp: { title: "Find registered trials and readouts", href: "/pipeline#phase-ladder" },
     first: "the-trial-that-hasnt-reported",
     next: [
       { slug: "finished-sooner", bridge: "A registry lists the planned groups. In REDEFINE 1, find the 302 people who received cagrilintide alone." },
@@ -28,7 +28,7 @@ const paths = [
     group: "Reading the evidence",
     name: "Peptide engineering",
     question: "Which parts of a hormone do you keep?",
-    followUp: { title: "Inspect the amycretin record", href: "/hormones/amycretin" },
+    followUp: { title: "Inspect amycretin receptor actions", href: "/hormones/amycretin#receptor-actions" },
     first: "keep-one-clause",
     next: [
       { slug: "epo-without-the-blood", bridge: "Sermorelin keeps a continuous stretch of GHRH. Cibinetide copies a patch on the folded surface of erythropoietin." },
@@ -171,7 +171,7 @@ const paths = [
     group: "Products and public records",
     name: "Batch records",
     question: "Which vial does the record cover?",
-    followUp: { title: "Check concentration and unit conversions", href: "/tools#concentration" },
+    followUp: { title: "Check what a lot report covers", href: "/available#without-a-link" },
     first: "where-the-powder-comes-from",
     next: [
       { slug: "how-to-read-a-peptide-coa", bridge: "A filling run leaves a lot number. Match it to the certificate before reading the purity result." },
@@ -182,7 +182,7 @@ const paths = [
     group: "Products and public records",
     name: "Compounding",
     question: "Which decision changes availability?",
-    followUp: { title: "Check research-use status", href: "/available" },
+    followUp: { title: "Check the lot verification standard", href: "/available#standard" },
     first: "how-peptide-compounding-rules-work",
     next: [
       { slug: "the-door-swings-both-ways", bridge: "Sections 503A and 503B set different conditions. What changes when the FDA removes a drug from its shortage list?" },

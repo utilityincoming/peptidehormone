@@ -231,7 +231,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                   inputRef.current?.focus();
                 }} />
               : <p role="status">No matches for “{q}”. Try a shorter term or a different spelling.</p>}
-            <SpellingHint result={matches?.suggestion} onFollow={close} />
+            <SpellingHint result={matches?.suggestion} />
           </div>
         ) : (
           <ul ref={listRef} className="min-h-0 divide-y divide-ink/10 overflow-y-auto overscroll-contain border-t border-ink/10">

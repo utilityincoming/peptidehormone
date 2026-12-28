@@ -105,7 +105,7 @@ MatchingSearchTypes.states = {
   disabled: '[aria-label="Filters with matches"] :is(button:disabled,[aria-disabled=true])',
 };
 
-export function SpellingHint({ result, onFollow }: { result?: SearchRecord; onFollow?: () => void }) {
+export function SpellingHint({ result }: { result?: SearchRecord }) {
   if (!result) return null;
-  return <p className="mt-3">Did you mean <Link className="font-medium text-accent underline" onClick={onFollow} href={result.href}>{result.title}</Link>?</p>;
+  return <p className="mt-3">Did you mean <a className="font-medium text-accent underline" href={result.href}>{result.title}</a>?</p>;
 }

@@ -2932,7 +2932,7 @@ const BASE: Entry[] = [
     ],
     mw: 639.8,
     halfLife: "~4 h (subcutaneous)",
-    pkNote: "Four hours remains a catalog estimate. The Forzinity label linked below describes subcutaneous exposure without reporting a terminal half-life.",
+    pkNote: "Four hours remains a catalog estimate. The Forzinity label describes subcutaneous exposure without reporting a terminal half-life.",
     halfLifeMin: 240,
   },
   {

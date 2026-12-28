@@ -113,7 +113,7 @@ export default function CompareIndex() {
                   const [pa, pb] = [pairParts(it.a), pairParts(it.b)];
                   return (
                     <li key={it.path}>
-                      <a href={it.path} className="pair-card">
+                      <Link href={it.path} prefetch={false} className="pair-card">
                         <span>
                           <span>
                             <b>{pa.name}</b>
@@ -126,7 +126,7 @@ export default function CompareIndex() {
                           </span>
                         </span>
                         <span aria-hidden="true">→</span>
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}

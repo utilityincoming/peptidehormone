@@ -59,3 +59,29 @@ test("monograph links load the right molecule and dataset citations ignore filte
     expect(await download.failure()).toBeNull();
   }
 });
+
+test("a missed spelling offers a named destination without changing the query", async ({page}) => {
+  await page.goto("/search?q=semaglutdie");
+  await expect(page.getByRole("main").getByRole("link", {name:"Semaglutide", exact:true})).toHaveAttribute("href","/hormones/semaglutide");
+  await expect(page.getByRole("searchbox")).toHaveValue("semaglutdie");
+  await page.getByRole("button",{name:"Search the reference", exact:true}).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("searchbox").fill("semaglutdie");
+  await expect(dialog.getByRole("link",{name:"Semaglutide",exact:true})).toHaveAttribute("href","/hormones/semaglutide");
+});
+
+test("correction and final reading step are usable without scripts", async ({browser, baseURL}) => {
+  const page = await browser.newPage({baseURL, javaScriptEnabled:false});
+  try {
+    await page.goto("/insights/the-half-that-did-nothing");
+    const next = page.locator("[data-path-follow-up]");
+    await expect(next).toHaveAttribute("href","/hormones/aod-9604#evidence");
+    await page.getByRole("link",{name:/Correction · Two counts/}).click();
+    await expect(page.locator("section:target")).toContainText("randomized 502");
+    await page.locator("section:target h3 a").click();
+    await next.click();
+    await expect(page.locator("#evidence:target")).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});

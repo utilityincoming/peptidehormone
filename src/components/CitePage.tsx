@@ -24,8 +24,8 @@ export function CitePage(record: CitationRecord) {
     <summary className="cursor-pointer py-2 font-medium text-accent">{record.version ? "Cite this dataset" : "Cite this page"}</summary>
     <div className="space-y-3 border-l-2 border-ink/15 pl-4">
       {record.published && !record.version && <p className="pt-3">
-        {record.url.includes("/insights/") ? "Published" : "First cataloged"} <time>{record.published}</time>
-        {record.updated && <> · Updated <time>{record.updated}</time></>}
+        {record.url.includes("/insights/") ? "Published" : "First cataloged"} <time className="whitespace-nowrap">{record.published}</time>
+        {record.updated && <> · Updated <time className="whitespace-nowrap">{record.updated}</time></>}
       </p>}
       <div className="flex flex-wrap gap-x-5">
         <button disabled={copying} type="button" className={action} onClick={()=>copy("Canonical link",record.canonical)}>Copy canonical link</button>
