@@ -17,6 +17,12 @@ function Duration({ times }: { times: number[] }) {
   </svg>;
 }
 
+function MinuteScale() {
+  return <div className="flex justify-between font-mono text-xs">
+    {["1","10","100","1k","10k","100k"].map(t=><span key={t}>{t}</span>)}
+  </div>;
+}
+
 const filters = { basis: "Evidence basis", species: "Source species", route: "Route" };
 const keys = Object.keys(filters) as (keyof typeof filters)[];
 const sorts = ["Name","Shortest first","Longest first"];
@@ -62,7 +68,7 @@ export function PKExplorer({ rows, query, version }: {
       </select></label>
     </div>
     <label className="block max-w-md text-sm">Compare selected molecules
-      <select className={field} value="" onChange={e=>change({picks:[...state.picks,e.target.value]})}>
+      <select id="pk-picker" className={field} value="" onChange={e=>change({picks:[...state.picks,e.target.value]})}>
         <option disabled value="">Add a molecule</option>
         {rows.filter(r=>!state.picks.includes(r.slug)).map(r=><option key={r.slug} value={r.slug}>{r.name}</option>)}
       </select>
@@ -75,18 +81,26 @@ export function PKExplorer({ rows, query, version }: {
     <ShareableToolControls anchor="pk" dataText={visible.map(r=>[r.name,r.value,r.basis,r.note,...r.sources.map(s=>s.url)].join(" · ")).join("\n")} />
     <p role="status" className="my-3 font-mono text-sm">{visible.length} of {rows.length} records{!visible.length && " · Clear filters or remove a selection."}</p>
     <div className="max-h-[32rem] overflow-auto rounded-lg border border-ink/20" tabIndex={0} role="region" aria-label="Half-life evidence">
-      <table className="w-full min-w-[44rem] text-left text-sm">
-        <thead className="sticky top-0 bg-panel"><tr>
+      <table className="w-full max-md:block md:min-w-[44rem] text-left text-sm">
+        <thead className="max-md:sr-only md:sticky md:top-0 bg-panel"><tr>
           <th scope="col" className="p-3">Molecule</th>
-          <th scope="col" className="w-[36%] p-3">Half-life · log minutes<div className="flex justify-between font-mono text-xs">{["1","10","100","1k","10k","100k"].map(t=><span key={t}>{t}</span>)}</div></th>
+          <th scope="col" className="w-[36%] p-3">Half-life · log minutes<MinuteScale /></th>
           <th scope="col" className="p-3">Evidence and context</th>
         </tr></thead>
-        <tbody>{visible.map(r=><tr key={r.slug} className="border-t border-ink/15 align-top">
-          <th scope="row" className="p-3"><a className="text-accent underline" href={"/hormones/"+r.slug}>{r.name}</a></th>
-          <td className="p-3">{r.value}<Duration times={r.times}/></td>
-          <td className="p-3"><strong>{r.basis}</strong> · {r.species} · {r.route}
-            {r.sources.map(s=><a className="block min-h-7 text-accent underline" href={s.url} key={s.url}>{s.label}</a>)}
-            {r.note && <details><summary className="min-h-7 cursor-pointer">Study context</summary>{r.note}</details>}
+        <tbody className="max-md:block">{visible.map(r=><tr key={r.slug} className="border-t border-ink/15 align-top max-md:grid max-md:grid-cols-1 max-md:gap-2 max-md:p-4 max-md:[overflow-wrap:anywhere]">
+          <th scope="row" className="md:p-3 max-md:font-display max-md:text-xl"><a className="text-accent underline" href={"/hormones/"+r.slug}>{r.name}</a></th>
+          <td className="md:p-3">{r.value}
+            {r.times.length > 0 && <div className="mt-2 text-xs md:hidden">Half-life · log minutes<MinuteScale /></div>}
+            <Duration times={r.times}/>
+          </td>
+          <td className="md:p-3"><strong>{r.basis}</strong> · {r.species} · {r.route}
+            {r.sources.map(s=><a className="block min-h-7 text-accent underline max-md:py-2" href={s.url} key={s.url}>{s.label}</a>)}
+            {r.note && <details><summary className="min-h-7 cursor-pointer max-md:py-2">Study context</summary>{r.note}</details>}
+            {!state.picks.length && <button type="button" className="min-h-11 font-medium text-accent underline md:hidden"
+              onClick={() => {
+                change({picks:[r.slug]});
+                document.getElementById("pk-picker")?.focus();
+              }}>Compare {r.name} with…</button>}
           </td>
         </tr>)}</tbody>
       </table>

@@ -78,3 +78,4 @@ Minor,"Supplemental /insights and 24 standalone essays",src/lib/reading-paths.ts
 Minor,"Supplemental /search and /insights",src/lib/search.ts,"Find bench tasks, PK data, sequences, molecule aliases and reading paths"
 Minor,"Supplemental monographs and comparison articles",src/app/hormones/[slug]/page.tsx,"Carry catalog masses and selected molecules into molarity and PK tools"
 Minor,"Supplemental half-life evidence",src/lib/hormones.ts,"Distinguish measured BNP from 16 contextual PK records and qualify tools FAQ"
+Minor,"Supplemental mobile PK explorer",src/components/tools/PKExplorer.tsx,"Reflow half-life rows into narrow-screen cards with a comparison shortcut"
