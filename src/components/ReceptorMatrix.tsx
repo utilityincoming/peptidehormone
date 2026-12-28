@@ -1,20 +1,27 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { Fragment, useId, useState } from "react";
+import { Fragment, useId, useState, useSyncExternalStore } from "react";
 import { MechanismEvidence } from "./MechanismEvidence";
 import type { comparisonMatrix } from "@/lib/comparison-matrix";
 import { Inline } from "./Inline";
 
 import { ComparisonScroll } from "./ComparisonScroll";
 import Link from "next/link";
-import { atlasPath } from "@/lib/atlas";
+import { atlasPath, receptorRowId } from "@/lib/atlas";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
+
+function subscribeFragment(notify: () => void) {
+  window.addEventListener("hashchange", notify);
+  return () => window.removeEventListener("hashchange", notify);
+}
 
 export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormones: Hormone[]; disabled?: boolean; matrix: ReturnType<typeof comparisonMatrix> }) {
   const [expanded, setExpanded] = useState<ReceptorId | null>(null);
   const detailId = useId();
+  // Filtering replaces the DOM node, so the browser loses its original :target.
+  const fragment = useSyncExternalStore(subscribeFragment, () => location.hash.slice(1), () => "");
   const { rows, visible } = matrix;
   return <section data-receptor-empty={!visible.length || undefined} className="receptor-panel">
     <h3 className="matrix-heading">Direct receptor actions</h3>
@@ -24,6 +31,12 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
       <p className="figure-note mt-2">This pair has no shared documented receptor action to compare. Review the individual receptor records below or choose another molecule.</p>}
     {!rows.length && <p className="figure-note mt-2">Receptor affinity · Unknown for each selected molecule.</p>}
     {rows.length > 0 && !visible.length && <p className="figure-note">No differing receptor rows.</p>}
+    {rows.filter(row => receptorRowId(row.id) === fragment && !visible.includes(row)).map(({ id }) => (
+      <p key={id} id={receptorRowId(id)} tabIndex={-1} className="filtered-receptor figure-note">
+        The differences filter hides {RECEPTORS[id]}. Clear “Show differing rows only” to see this row.{" "}
+        <Link href={atlasPath(id)} prefetch={false} className="underline">Back to the receptor atlas</Link>
+      </p>
+    ))}
     {visible.length > 0 && (
       <ComparisonScroll label="Receptor comparison" className="matrix-scroll">
         <table className="action-matrix">
@@ -34,16 +47,16 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
           </tr></thead>
           <tbody>{visible.map(({id, cells, differs}) => <Fragment key={id}>
             <tr className={`matrix-values ${differs ? "bg-accent/5" : ""}`}>
-              <th scope="row">
+              <th scope="row" id={receptorRowId(id)} tabIndex={-1}
+                data-origin={fragment === receptorRowId(id) || undefined}>
                 <button type="button" disabled={disabled} aria-expanded={expanded === id}
                   aria-controls={`${detailId}-${id}`} onClick={() => setExpanded(expanded === id ? null : id)}>
                   {RECEPTORS[id]}<i aria-hidden="true" />
                 </button>
                 {cells.some(cell => cell.source || cell.binding) && (
                   <Link href={atlasPath(id)} prefetch={false}
-                    aria-label={`Receptor atlas for ${RECEPTORS[id]}`}
                     className="inline-flex min-h-11 items-center text-xs font-medium text-accent underline underline-offset-4">
-                    Receptor atlas<span aria-hidden="true"> →</span>
+                    <span><span className="atlas-return">Back to </span>Receptor atlas<span className="sr-only"> for {RECEPTORS[id]}</span></span><span aria-hidden="true"> →</span>
                   </Link>
                 )}
               </th>

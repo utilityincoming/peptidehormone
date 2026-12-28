@@ -106,8 +106,13 @@ for (const { id, family } of ATLAS) {
     if (id === "CDH13") await expect(plate).toContainText("20 conformers");
     const profiles = HORMONES.filter(h => atlasEvidence(h, id));
     const expected = profiles.map(h => "/hormones/" + h.slug);
-    const comparisonGroups = await page.locator('#ligands a[href^="/tools/compare?ids="]').evaluateAll(links =>
-      links.map(a => new URL((a as HTMLAnchorElement).href).searchParams.get("ids")!.split(",")));
+    const comparisonLinks = await page.locator('#ligands a[href^="/tools/compare?ids="]').evaluateAll(links =>
+      links.map(a => (a as HTMLAnchorElement).href));
+    const comparisonGroups = comparisonLinks.map(href => {
+      const url = new URL(href);
+      expect(url.hash).toBe("#receptor-" + id.toLowerCase());
+      return url.searchParams.get("ids")!.split(",");
+    });
     for (const group of comparisonGroups) {
       expect(group.length).toBeGreaterThan(1);
       expect(group.length).toBeLessThanOrEqual(COMPARISON_LIMIT);
@@ -224,6 +229,7 @@ test.describe("Server-rendered receptor atlas", () => {
     const links = page.locator('#ligands a[href^="/tools/compare?ids="]');
     await expect(links).toHaveCount(2);
     await links.last().click();
+    await expect(page.locator("#receptor-glp1r:target")).toBeInViewport();
     await expect(page.locator("#selection-count")).toHaveText("3 of 8 selected");
     await expect(page.locator('.matrix-values a[href="/receptors/glp1r"]')).toHaveCount(1);
   });
@@ -261,4 +267,36 @@ test("matrix links and evidence controls work independently", async ({ page }) =
   await page.getByLabel("Show differing rows only").check();
   await expect(row).toHaveCount(0);
   await expect(page.locator('.matrix-values a[href="/receptors/amy1"]')).toHaveCount(1);
+});
+
+test("atlas comparison retains the receptor through sharing and keyboard return", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/receptors/sstr5");
+  await page.locator('#ligands a[href^="/tools/compare?"]').press("Enter");
+  const target = page.locator("th#receptor-sstr5:target");
+  await expect(target).toBeInViewport();
+  await expect(target).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(target.getByRole("button")).toBeFocused();
+  await page.getByRole("button", { name: "Copy shareable link" }).click();
+  await expect(page.getByText("Link copied.", { exact: true })).toBeVisible();
+  const shared = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(shared).hash).toBe("#receptor-sstr5");
+  expect(page.url()).toBe(shared);
+  const recipient = await context.newPage();
+  await recipient.goto(shared);
+  const sharedRow = recipient.locator("th#receptor-sstr5:target");
+  await expect(sharedRow).toBeInViewport();
+  await sharedRow.getByRole("link", { name: /Back to Receptor atlas/ }).press("Enter");
+  await expect(recipient).toHaveURL(/\/receptors\/sstr5$/);
+});
+
+test("a filtered receptor retains its fragment without overriding the filter", async ({ page }) => {
+  await page.goto("/tools/compare?ids=amylin,pramlintide#receptor-amy");
+  const filter = page.getByLabel("Show differing rows only");
+  await filter.check();
+  await expect(page.locator("#receptor-amy")).toContainText("differences filter hides");
+  await expect(page.locator("th#receptor-amy")).toHaveCount(0);
+  await filter.uncheck();
+  await expect(page.locator("th#receptor-amy[data-origin]")).toBeVisible();
 });
