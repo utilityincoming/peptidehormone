@@ -257,10 +257,10 @@ export default async function FamilyHub({
                         <ul className="divide-y divide-ink/10 border-t border-ink/10">
                           {entries.map((essay) => (
                             <li key={essay.slug}>
-                              <Link href={`/insights/${essay.slug}`} className="group grid gap-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+                              <a href={`/insights/${essay.slug}`} className="group grid gap-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
                                 <span className="font-medium group-hover:text-accent">{essay.title}</span>{" "}
                                 <span className="text-xs leading-6 tabular-nums text-muted">{essay.readingMinutes} min read</span>
-                              </Link>
+                              </a>
                             </li>
                           ))}
                         </ul>
@@ -321,7 +321,7 @@ export default async function FamilyHub({
               </ul>
               <details className="tap-details mt-5 border-t border-ink/10 pt-3 text-sm">
                 <summary className="cursor-pointer font-medium">Model a family member’s half-life</summary>
-                {famHormones.map(h => <Link key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="block py-2 text-accent hover:underline">{h.name} · {h.halfLife ?? "No single estimate"}</Link>)}
+                {famHormones.map(h => <a key={h.slug} href={`/tools?molecule=${h.slug}#half-life`} className="family-option">{h.name} · {h.halfLife ?? "No single estimate"}</a>)}
               </details>
               {comparisons.length > 0 && (
                 <details className="tap-details mt-4 border-t border-ink/10 pt-3 text-sm">
@@ -332,9 +332,9 @@ export default async function FamilyHub({
                       <ul className="mt-1 divide-y divide-ink/10">
                         {pairs.map(([a, b]) => (
                           <li key={comparePairPath(a, b)}>
-                            <Link href={compareHref(a, b)} className="block py-2 text-accent hover:underline">
+                            <a href={compareHref(a, b)} className="family-option">
                               {getHormone(a)?.name} vs {getHormone(b)?.name}
-                            </Link>
+                            </a>
                           </li>
                         ))}
                       </ul>
