@@ -16,9 +16,10 @@ export function shortHalfLife(min: number): string {
 /* ── Tool previews ──
    One small picture per tool card, each showing what the tool actually draws. */
 
-export type ToolPreviewKind = "half-life" | "compare" | "cycle";
+export type ToolPreviewKind = "concentration" | "half-life" | "compare" | "cycle";
 
 const SIGNAL_ARTWORK = {
+  concentration: { alt: "Graduated scale with ten equal intervals" },
   "half-life": {
     alt: "Abstract half-life artwork: oxblood dots growing along a fan of teal lines, like a dose building toward steady state",
   },
@@ -36,7 +37,14 @@ export function SignalToolArtwork({ kind }: { kind: ToolPreviewKind }) {
     <div className="optical-field aspect-[2/1] overflow-hidden bg-surface">
       <svg viewBox="0 0 320 160" role="img" aria-label={alt} className="h-full w-full">
         <rect width="320" height="160" fill="var(--bone)" />
-        {kind === "half-life" ? <SignalRays /> : kind === "compare" ? <SignalArcs /> : <SignalMatrix />}
+        {kind === "concentration" ? (
+          <g stroke="var(--accent-teal)" strokeWidth="3">
+            <path d="M40 100H280" />
+            {Array.from({ length: 11 }, (_, i) => (
+              <path key={i} d={`M${40 + i * 24} 100v${i % 5 ? -24 : -48}`} />
+            ))}
+          </g>
+        ) : kind === "half-life" ? <SignalRays /> : kind === "compare" ? <SignalArcs /> : <SignalMatrix />}
       </svg>
     </div>
   );
@@ -102,6 +110,9 @@ function SignalMatrix() {
 }
 
 export function ToolPreview({ kind }: { kind: ToolPreviewKind }) {
+  if (kind === "concentration") {
+    return <p className="font-mono text-sm tabular-nums">1 mg ÷ 2 mL = 500 µg/mL</p>;
+  }
   if (kind === "half-life") return <AccumulationPreview />;
   if (kind === "compare") return <AnalogPreview />;
   return <CyclePreview />;

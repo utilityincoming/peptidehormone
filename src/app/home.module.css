@@ -42,6 +42,7 @@
 .shortcuts span { color: var(--text-muted); }
 .shortcuts a { color: var(--mineral); font-weight: 600; padding-block: .5rem; }
 .familyList, .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+.toolGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .familyList a, .columns > * { border-top: 1px solid var(--rule); padding: 1.65rem 0; background: transparent; }
 .familyList :global(.family-emblem) { box-shadow: none; background: none; color: var(--mineral); flex-shrink: 0; }
 .familyList h3, .columns h3 { color: var(--ink); font-size: 1.33rem; }

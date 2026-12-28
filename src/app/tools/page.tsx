@@ -10,12 +10,13 @@ import { SignalToolArtwork, ToolPreview } from "@/components/home";
 import { collectionLd } from "@/lib/jsonld";
 import { TOOLS } from "@/lib/tools";
 
+const TITLE = "Peptide calculators for reconstitution and half-life";
 const DESCRIPTION =
-  "Model half-life, compare hormone analogs and review research timelines.";
+  "Calculate peptide concentration after reconstitution, convert mg and µg, model half-life, compare analogs and share research timelines by URL.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/tools",
-  title: "Research tools & calculators",
+  title: TITLE,
   description: DESCRIPTION,
 });
 
@@ -43,7 +44,7 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
       <JsonLd
         data={collectionLd({
           path: "/tools",
-          name: "Research tools & calculators",
+          name: TITLE,
           description: DESCRIPTION,
           items: TOOLS.map((tool) => ({ name: tool.name, path: tool.href })),
           crumbs: [
@@ -59,16 +60,17 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
           <Container className="flex flex-col gap-5 py-10 sm:py-14 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div>
               <h1 id="tools-title" className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-                Research tools &amp; calculators
+                Bench calculators and research tools
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-secondary sm:text-lg">
-                Model how peptide hormone concentrations change over time, compare
-                analogs, and explore research timelines alongside catalog data.
+                Calculate concentration after reconstitution and convert between mg and µg.
+                Use “Copy shareable link” to reopen the calculation with your inputs. Model half-life,
+                compare analogs or explore research timelines.
               </p>
             </div>
             <nav aria-label="Jump to a tool" className="flex flex-wrap gap-2 text-sm">
               <a className="reference-card bg-surface px-3 py-2 text-accent" href="#half-life">Half-life model</a>
-              <a className="reference-card bg-surface px-3 py-2 text-accent" href="#concentration">Concentration &amp; units</a>
+              <a className="reference-card bg-surface px-3 py-2 text-accent" href="#concentration">Reconstitution &amp; units</a>
               <a className="reference-card bg-surface px-3 py-2 text-accent" href="#research-tools">All research tools</a>
             </nav>
           </Container>
@@ -82,11 +84,11 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
             <Link className="mt-3 inline-block text-accent underline" href="/insights/peptide-half-life-engineering">How peptide half-lives are engineered</Link>
           </section>
           <ConcentrationCalculator query={await searchParams} />
-          <ul id="research-tools" className="grid scroll-mt-20 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ul id="research-tools" className="grid scroll-mt-20 gap-4 sm:grid-cols-2 lg:gap-5">
             {TOOLS.map((tool) => (
               <li key={tool.href} className="min-w-0">
                 <Link
-                  href={tool.href}
+                  href={tool.href.replace(/^\/tools#/, "#")}
                   className="group grid h-full min-w-0 gap-4 reference-card bg-surface p-4 transition-colors hover:border-accent/45 hover:bg-panel/40 sm:p-5 lg:flex lg:flex-col lg:items-stretch lg:gap-5"
                 >
                   <div className="min-w-0 lg:flex-1">

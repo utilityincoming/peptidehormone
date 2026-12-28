@@ -17,7 +17,8 @@ export default function ConcentrationCalculator({ query }: { query: Record<strin
     setFields(next);
     const url = new URL(window.location.href);
     for (const [name, v] of Object.entries(next)) url.searchParams.set(name, v);
-    window.history.replaceState(null, "", url);
+    url.hash = "concentration";
+    window.history.replaceState(window.history.state, "", url);
   }
   const mg = Number(fields.mass) / (fields.massUnit === "µg" ? 1000 : 1);
   const concentration = mg > 0 && Number(fields.volume) > 0 ? mg / Number(fields.volume) : NaN;
@@ -43,7 +44,7 @@ export default function ConcentrationCalculator({ query }: { query: Record<strin
     </output>
     {aliquot > Number(fields.volume) && <p className="figure-note mt-2">The target exceeds the mass in this solution.</p>}
     {(!fields.mass || !fields.volume || !fields.sample) && <p>Enter mass, volume and target mass to calculate a sample.</p>}
-    <div className="mt-4"><ShareableToolControls dataText={!(aliquot > 0 && Number.isFinite(aliquot)) ? "" : `Concentration ${format(concentration)} mg/mL. Sample volume ${format(aliquot)} mL.`} /></div>
+    <div className="mt-4"><ShareableToolControls anchor="concentration" dataText={!(aliquot > 0 && Number.isFinite(aliquot)) ? "" : `Concentration ${format(concentration)} mg/mL. Sample volume ${format(aliquot)} mL.`} /></div>
     <a href="/insights/how-to-reconstitute-peptides" className="mt-4 inline-block text-sm text-accent underline">Read the concentration and reconstitution guide</a>
   </section>;
 }

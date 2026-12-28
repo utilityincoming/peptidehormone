@@ -10,6 +10,15 @@ export const TOOLS: {
   action: string;
 }[] = [
   {
+    href: "/tools#concentration",
+    name: "Concentration & unit conversion",
+    blurb: "Calculate concentration after reconstitution from mass and final volume. Convert mg to µg and find the sample volume in mL.",
+    tag: "Lab arithmetic",
+    accent: "text-accent-teal",
+    preview: "concentration",
+    action: "Calculate concentration",
+  },
+  {
     href: "/tools/half-life",
     name: "Half-life & dosing calculator",
     blurb: "Model elimination from a half-life and dose interval, and watch repeated doses accumulate. An estimate of concentration over time — not of how long an effect lasts.",

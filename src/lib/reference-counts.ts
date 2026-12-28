@@ -1,8 +1,11 @@
 import { FAMILIES } from "./families";
 import { HORMONES } from "./hormones";
-import { INDEX_ESSAYS } from "./insights";
+import { INDEX_ESSAYS, INSIGHTS } from "./insights";
 import { uniqueComparePairs } from "./compare";
 import { TOOLS } from "./tools";
+
+// Only independently canonical essays appear in sitewide totals.
+export const relatedEssayCount = INSIGHTS.length - INDEX_ESSAYS.length;
 
 export const referenceCounts = {
   molecules: HORMONES.length,
