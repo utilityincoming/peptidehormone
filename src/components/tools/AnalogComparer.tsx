@@ -1,9 +1,8 @@
 "use client";
 
 import { controlStates } from "@/lib/interaction-states";
-import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
-import { comparisonMatrix, COMPARISON_LIMIT as MAX } from "@/lib/comparison-matrix";
-import { ACTION_LABELS, RECEPTORS } from "@/lib/receptor-actions";
+import { comparisonText } from "@/lib/comparison-export";
+import { COMPARISON_LIMIT as MAX } from "@/lib/comparison-matrix";
 import { CompareTable } from "./CompareTable";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
@@ -173,31 +172,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
 }
 
 function ShareComparison({ selected }: { selected: Hormone[] }) {
-  const { rows } = comparisonMatrix(selected, false);
-  return (
-    <ShareableToolControls
-      dataText={[
-        ...selected.map(h => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`),
-        "",
-        ["Direct receptor actions", ...selected.map(h => h.name)].join("\t"),
-        ...rows.map(({ id, cells }) =>
-          [RECEPTORS[id], ...cells.map(({ action }) => ACTION_LABELS[action])].join("\t")),
-        ["Receptor affinity", ...selected.map(h => h.name)].join("\t"),
-        ...rows.map(({ id, cells }) => [RECEPTORS[id], ...cells.map(({ binding, affinity }) =>
-          binding ? [affinity, binding.assay, binding.url].join(" · ") : affinity
-        )].join("\t")),
-        ...selected.flatMap((h, index) => rows.flatMap(({ id, cells }) => {
-          const { source, action } = cells[index];
-          return source ? [[h.name, RECEPTORS[id], ACTION_LABELS[action], source.url].join("\t")] : [];
-        })),
-        ...selected.flatMap(h => {
-          const context = MECHANISM_SOURCES[h.slug];
-          return context ? [[h.name, "Mechanism evidence", context.finding, context.url].join("\t")] : [];
-        }),
-        "Unknown = no catalog record for this field.",
-      ].join("\n")}
-    />
-  );
+  return <ShareableToolControls dataText={comparisonText(selected)} />;
 }
 
 AnalogComparer.states = controlStates("[data-compare-picker]", "[data-compare-empty]");

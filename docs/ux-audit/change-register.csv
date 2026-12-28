@@ -93,3 +93,4 @@ Minor,"Supplemental directory payload",src/app/compare/page.tsx,"Trim repeated m
 Minor,"Supplemental reading journeys",src/components/EssayAnchor.tsx,"Show itinerary progress and a specific next reference for each of 24 paths"
 Minor,"Supplemental reading position after #483",src/components/EssayAnchor.tsx,"Keep the essay count visible and show progress in the expanded itinerary. Place the comparison revision date after the pair picker. Verified all 86 affected mobile openings against #482."
 Minor,"Supplemental half-life calculator links",src/components/tools/CatalogHalfLife.tsx,"Convert catalog minutes to the requested unit on both calculator routes. Retain explicit inputs and keep large ratios within the 320px viewport."
+Minor,"S23, G194 comparison exports",src/lib/comparison-export.ts,"Preserve half-life qualifications, model availability and PK sources in copied profiles. Check selection order, filtered pairs and single-molecule copies."

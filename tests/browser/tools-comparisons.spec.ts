@@ -231,6 +231,25 @@ test("ARA-290 keeps the proposed mechanism in the profile, matrix and export", a
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("EPOR–CD131 heteroreceptor\tProposed agonist\tUnknown");
 });
 
+test("copied half-lives retain qualifications when the selected pair changes", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/tools/compare?ids=tesamorelin,bpc-157&diff=1");
+  const copy = async () => {
+    await page.getByRole("button", { name: "Copy data", exact: true }).click();
+    await expect(page.getByText("Data copied.", { exact: true })).toBeVisible();
+    return page.evaluate(() => navigator.clipboard.readText());
+  };
+  const pair = await copy();
+  expect(pair).toContain("8 min (Egrifta SV) · 11 min (Egrifta WR)\tNo curve");
+  expect(pair).toContain("Egrifta SV §12.3 · https://dailymed");
+  expect(pair).toContain("Egrifta WR §12.3 · https://www.accessdata.fda.gov");
+  expect(pair).toMatch(/BPC-157\t.*\tUnavailable\tNo curve.*No reliable human half-life/);
+  await page.getByRole("button", { name: "Remove Tesamorelin" }).click();
+  const single = await copy();
+  expect(single).toContain("No reliable human half-life");
+  expect(single).not.toContain("Egrifta");
+});
+
 test("affinity gaps agree in the filtered matrix, text version and clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/tools/compare?ids=cagrilintide,mgf,aod-9604,bpc-157&diff=1");

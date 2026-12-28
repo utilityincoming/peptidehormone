@@ -3724,6 +3724,16 @@ export const HORMONES: Hormone[] = BASE.map((h) => {
   };
 });
 
+// A published range or formulation-specific estimate need not be a model input.
+export function washoutNote(h: Hormone) {
+  if (h.halfLifeMin != null) return h.pkNote;
+  if (!h.halfLife) return h.pkNote ?? "No circulating half-life estimate is available.";
+  if (h.slug === "cjc-1295" || h.slug === "brenipatide") {
+    return [h.pkNote, "No single value was selected from the reported range."].filter(Boolean).join(" ");
+  }
+  return h.pkNote ?? "No single estimate was selected for modeling.";
+}
+
 // Keep calculator inputs in sync with the catalog. Round only display labels.
 export function halfLifeForLink(min: number, requestedUnit?: "min" | "h" | "d") {
   const unit = requestedUnit ?? (min < 90 ? "min" : min < 48 * 60 ? "h" : "d");

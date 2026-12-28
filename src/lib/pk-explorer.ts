@@ -1,4 +1,4 @@
-import { HORMONES } from "./hormones";
+import { HORMONES, type Hormone } from "./hormones";
 
 export const PK_VERSION = "2026-12-28";
 // Only map the cited product or study. Never infer route from a molecule's usual use.
@@ -85,7 +85,7 @@ const limits: Record<string,string> = {
   "ss-31": "No dedicated half-life citation",
 };
 
-export const pkRows = HORMONES.map(h => {
+export function pkRowFor(h: Hormone) {
   const { slug, name, halfLife, pkNote, pkSources } = h;
   const [species, route] = human[slug] ? ["Human", human[slug]] : other[slug] ?? ["Unspecified","Unspecified"];
   const times = bounds(slug, halfLife ?? "");
@@ -94,7 +94,9 @@ export const pkRows = HORMONES.map(h => {
     ["maridebart-cafraglutide","bnp","secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
   return { slug, name, abbr: h.abbr !== name ? h.abbr : undefined, species, route, basis, times, value: halfLife ?? "Unavailable",
     limit: limits[slug], note: pkNote ?? "", sources: pkSources ?? [] };
-});
+}
+
+export const pkRows = HORMONES.map(pkRowFor);
 export type PKRow = typeof pkRows[number];
 
 export function pkCsv() {
