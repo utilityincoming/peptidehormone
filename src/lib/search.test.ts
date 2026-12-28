@@ -1,3 +1,4 @@
+import { ATLAS, atlasPath } from "./atlas";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -96,5 +97,37 @@ describe("catalog name lookups", () => {
     assert.equal(searchRecords("CJC-1295 (no-DAC)")[0]?.matchedName?.note, "Non-DAC variant covered in this entry");
     assert.ok(searchRecords("CJC-1295").every(r => !r.matchedName));
     assert.ok(searchRecords("AP-RTA").every(r => !r.matchedName));
+  });
+});
+
+describe("receptor lookup", () => {
+  it("resolves every atlas symbol, identifier and full name", () => {
+    for (const { id, symbol, name } of ATLAS) {
+      for (const query of new Set([symbol, id, name])) {
+        const matches = searchRecords(query);
+        const position = query === "Humanin" ? 1 : 0;
+        assert.equal(matches[position]?.href, atlasPath(id), query);
+        assert.equal(matches.filter(r => r.href === atlasPath(id)).length, 1, query);
+      }
+    }
+  });
+
+  it("accepts spacing and dash variants without discarding extra words", () => {
+    for (const [query, target] of [
+      ["SSTR-2", "sstr2"], ["sstr 5", "sstr5"], ["SSTR‑5", "sstr5"],
+      ["MC-4R", "mc4r"], ["MC4-R", "mc4r"], ["igf-1r", "igf1r"],
+      ["IGF1-R", "igf1r"], ["GLP 1 R", "glp1r"], ["IR A", "insr_a"],
+    ]) {
+      assert.equal(searchRecords(query)[0]?.href, "/receptors/" + target, query);
+    }
+    assert.deepEqual(searchRecords("SSTR-2 nonexistentword"), []);
+  });
+
+  it("keeps exact molecule names first and respects result filters", () => {
+    for (const query of ["Humanin", "GLP-1", "Oxytocin", "Amylin"]) {
+      assert.equal(searchRecords(query)[0]?.href, "/hormones/" + query.toLowerCase());
+    }
+    assert.equal(searchRecords("Humanin", SEARCH_INDEX, { kind: "Receptor" })[0]?.href, atlasPath("HN_COMPLEX"));
+    assert.ok(searchRecords("GHR", SEARCH_INDEX, { kind: "Hormone" }).every(r => r.kind === "Hormone"));
   });
 });
