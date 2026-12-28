@@ -81,3 +81,4 @@ Minor,"Supplemental half-life evidence",src/lib/hormones.ts,"Distinguish measure
 Minor,"Supplemental mobile PK explorer",src/components/tools/PKExplorer.tsx,"Reflow half-life rows into narrow-screen cards with a comparison shortcut"
 Minor,"Supplemental half-life dataset",src/app/tools/half-life/page.tsx,"Publish half-life dataset schema, coverage, field definitions and release notes"
 Minor,"Supplemental citation exports",src/components/CitePage.tsx,"Offer anonymous page and dataset citations in Vancouver, APA, BibTeX and RIS"
+Minor,"Supplemental monograph quick facts",src/components/MonographSummary.tsx,"Unify monograph quick facts with evidence, status and receptor jumps"

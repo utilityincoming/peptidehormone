@@ -325,7 +325,7 @@ export default async function HormonePage({
               {!illustrated && <MolecularFacts hormone={h} />}
             </div>
           </Container>
-          {illustrated && <div className={styles.band}><Container><MolecularFacts hormone={h} illustrated /></Container></div>}
+          {illustrated && <div className={styles.band}><Container><MolecularFacts hormone={h} /></Container></div>}
         </section>
 
         <nav className={styles.navigation} aria-label="Profile sections">
