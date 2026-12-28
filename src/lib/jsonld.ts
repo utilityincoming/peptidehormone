@@ -6,6 +6,7 @@
 // reference them by @id and add only page-specific nodes (Google merges all
 // JSON-LD blocks on a page and resolves @id across them).
 
+import type { atlasDataset } from "./atlas-export";
 import { atlasPath, receptorClass, type AtlasEntry } from "./atlas";
 import type { Hormone } from "@/lib/hormones";
 import { hormoneFaq } from "@/lib/hormones";
@@ -440,6 +441,7 @@ export function aboutPageLd(opts: {
   name: string;
   crumb: string;
   description: string;
+  part?: Node;
 }): Node {
   const url = `${SITE_URL}${opts.path}`;
   const page: Node = {
@@ -461,6 +463,10 @@ export function aboutPageLd(opts: {
     ],
     `${url}#breadcrumb`,
   );
+  if (opts.part) {
+    page.hasPart = { "@id": opts.part["@id"] };
+    return graph([page, crumbs, opts.part]);
+  }
   return graph([page, crumbs]);
 }
 
@@ -605,11 +611,30 @@ export function compareLd(
   return graph(nodes);
 }
 
-export function methodologyLd(): Node {
+export function methodologyLd(atlas: typeof atlasDataset): Node {
   return aboutPageLd({
     path: "/methodology",
     name: "Methodology & standards",
     crumb: "Methodology",
+    part: {
+      "@type": "Dataset",
+      "@id": abs(atlas.path),
+      url: abs(atlas.path),
+      name: "Peptide Hormone receptor atlas",
+      description: `The atlas covers ${atlas.pairings} molecule–target pairs. The binding file contains ${atlas.measurements} records with reported measurements, units, assay conditions and source links. The full file also includes family-level targets, negative assays and unavailable measurements.`,
+      version: atlas.version,
+      dateModified: atlas.date,
+      creator: ORG_REF,
+      publisher: ORG_REF,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      distribution: atlas.files.map(({ href, name }) => ({
+        "@type": "DataDownload",
+        name,
+        contentUrl: abs(href),
+        encodingFormat: "text/csv",
+      })),
+    },
     description:
       "How Peptide Hormone checks sources, grades evidence, classifies molecules and publishes corrections.",
   });

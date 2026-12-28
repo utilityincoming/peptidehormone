@@ -45,10 +45,22 @@ export const atlasRecords = ATLAS.flatMap(entry => HORMONES.flatMap(h => {
   }];
 }));
 
+const measurements = atlasRecords.filter(r => r.binding_status === "measured");
 export const atlasDownloads = [
-  { file: "binding.csv", label: "Binding measurements", rows: atlasRecords.filter(r => r.binding_status === "measured") },
+  { file: "binding.csv", label: "Binding measurements", rows: measurements },
   { file: "evidence.csv", label: "All atlas records", rows: atlasRecords },
 ];
+
+export const atlasDataset = {
+  path: ATLAS_METHOD,
+  version: ATLAS_VERSION,
+  date: ATLAS_DATE,
+  pairings: atlasRecords.length,
+  measurements: measurements.length,
+  files: atlasDownloads.map(({ file, label, rows }) => ({
+    href: `/data/receptor-atlas/${file}`, name: `${label} (${rows.length})`,
+  })),
+};
 
 function cell(value: string) {
   // Guard spreadsheet formula prefixes, including after leading whitespace.

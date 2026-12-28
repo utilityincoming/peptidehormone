@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { ATLAS_VERSION, atlasCsv, atlasDownloads, atlasRecords } from "./atlas-export";
+import { atlasDataset, ATLAS_VERSION, atlasCsv, atlasDownloads, atlasRecords } from "./atlas-export";
 import { RECEPTOR_AFFINITIES } from "./receptor-affinities";
 
 test("exports one row per atlas pairing with the original assay, scale and citation", () => {
@@ -55,4 +55,13 @@ test("review changes and bump the export version when the snapshot changes", () 
     "2026-12-28": "9f1b12581d20d54a80b0f901b0ffcbd2ea7b1a8b2c56ca045f8e069e79e0b71e",
   };
   assert.equal(createHash("sha256").update(atlasCsv(atlasRecords)).digest("hex"), snapshots[ATLAS_VERSION]);
+});
+
+test("atlas dataset describes the current revision and both CSV populations", () => {
+  assert.equal(atlasDataset.version, ATLAS_VERSION);
+  assert.equal(atlasDataset.pairings, atlasRecords.length);
+  assert.equal(atlasDataset.measurements, atlasDownloads.find(item => item.file === "binding.csv")!.rows.length);
+  assert.deepEqual(atlasDataset.files, atlasDownloads.map(({ file, label, rows }) => ({
+    name: `${label} (${rows.length})`, href: "/data/receptor-atlas/" + file,
+  })));
 });
