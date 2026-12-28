@@ -938,3 +938,36 @@ export const SEQUENCES: PeptideSequence[] = [
 export function sequenceFor(slug: string): PeptideSequence | undefined {
   return SEQUENCES.find((s) => s.slug === slug);
 }
+
+// A register names a documented coordinate system, not a sequence-similarity guess.
+const registers = [
+  { name: "GLP-1", start: 7, forms: ["glp-1","semaglutide","liraglutide"] },
+  { name: "Amylin", start: 1, forms: ["amylin","pramlintide","cagrilintide"] },
+  { name: "Neurohypophyseal nonapeptide", start: 1, forms: ["oxytocin","vasopressin"] },
+];
+
+export function registerFor(slug: string) {
+  return registers.find(group=>group.forms.includes(slug));
+}
+
+export function sequenceDifferences(a: PeptideSequence, b: PeptideSequence) {
+  const group = registerFor(a.slug);
+  if (!group || group !== registerFor(b.slug) || !a.residues || !b.residues) return null;
+  const changes: string[] = [];
+  for (let i=0; i<Math.max(a.residues.length,b.residues.length); i++) {
+    const from = a.residues[i], to = b.residues[i];
+    if (from !== to) changes.push(`${i+group.start} · ${from ?? "absent"} → ${to ?? "absent"}`);
+  }
+  return {group,changes};
+}
+
+export function backboneFasta(seq: PeptideSequence) {
+  const chains = seq.chains ?? [{id:"",residues:seq.residues ?? ""}];
+  if (["cjc-1295","glutathione"].includes(seq.slug)) return null; // D-Ala and a nonstandard linkage
+  if (!chains.length || chains.some(c=>!/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(c.residues))) return null;
+  return chains.map(c=> {
+    const id = seq.slug + (c.id ? "_"+c.id : "");
+    const lines = c.residues.match(/.{1,60}/g)!;
+    return [`>${id} ${seq.form} | backbone only | ${seq.source}`,...lines].join("\n");
+  }).join("\n")+"\n";
+}

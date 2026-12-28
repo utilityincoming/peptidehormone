@@ -33,3 +33,29 @@ test("molarity and dilution share the stock inputs and preserve precision",async
   await expect(bench.getByRole("alert")).toBeVisible();
   await expect(bench.getByRole("button",{name:"Copy data"})).toBeDisabled();
 });
+
+test("sequence register, keyboard inspection and backbone export",async({page})=>{
+  await page.goto("/tools/compare?ids=glp-1,semaglutide#molecular-comparison");
+  const cards=page.locator(".sequence-record");
+  await expect(cards.last()).toContainText("37 · absent → G");
+  for(const card of await cards.all()) await card.locator("[data-sequence-disclosure] > summary").press("Enter");
+  const strip=cards.last().locator(".residue-strip");
+  await strip.locator("button").first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(cards.last().locator(".residue-instructions")).toContainText("Aib8");
+  await expect(cards.last().locator("a[download]")).toHaveCount(0);
+  const pending=page.waitForEvent("download");
+  await cards.first().locator("a[download]").click();
+  expect((await pending).suggestedFilename()).toBe("glp-1.fasta");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+});
+
+test("insulin cross-chain bridge is accessible at either endpoint",async({page})=>{
+  await page.goto("/hormones/insulin#mechanism");
+  const disclosure=page.locator("[data-sequence-disclosure]");
+  await disclosure.locator(":scope > summary").press("Enter");
+  for(const chain of ["A","B"]){
+    await disclosure.locator(`button[aria-label*="${chain} chain · C7 · A7–B7"]`).focus();
+    await expect(disclosure.locator(".residue-instructions")).toContainText("Disulfide linking");
+  }
+});

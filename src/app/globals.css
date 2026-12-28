@@ -1447,3 +1447,14 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   #concentration { margin: 0; padding: 0; border: none; }
   #concentration tr { break-inside: avoid; }
 }
+
+[data-sequence-disclosure] { min-width: 0; overflow-wrap: anywhere; }
+[data-sequence-disclosure] .residue-ladder { overflow-x: auto; padding: 4px; }
+[data-sequence-disclosure] .residue-strip button {
+  width: 24px; height: 44px; padding: 0; line-height: 1; font-weight: 600;
+}
+[data-sequence-disclosure] .residue-strip button:focus {
+  color: var(--surface); background: var(--ink);
+}
+[data-sequence-disclosure] .residue-brackets { max-width: none; }
+.sequence-record { min-width: 0; }
