@@ -43,7 +43,7 @@ test("the homepage half-life example carries its molecule through to the curve",
   await expect(page.locator("#modeled-curve")).toBeFocused();
   await page.reload();
   await expect(page.getByLabel("Load from catalog")).toHaveValue("retatrutide");
-  await page.getByRole("button", { name: /BPC-157/ }).click();
+  await page.getByRole("button", { name: "BPC-157", exact: true }).click();
   await expect(page.getByText(/Catalog half-life · Unknown/)).toBeVisible();
   await expect(page.getByRole("link", { name: "View the curve" })).toHaveCount(0);
 });
