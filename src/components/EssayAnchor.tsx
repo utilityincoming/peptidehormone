@@ -1,8 +1,10 @@
+import { CitePage } from "@/components/CitePage";
+import { SITE_URL } from "@/lib/jsonld";
 import { readingStepFor } from "@/lib/reading-paths";
 import { EssayDates } from "./InsightCard";
 import { AskResearch } from "@/components/AskResearch";
 import { getHormone } from "@/lib/hormones";
-import type { Insight } from "@/lib/insights";
+import { canonicalEssay, type Insight } from "@/lib/insights";
 import { getFamily } from "@/lib/families";
 import { FamilyGlyph } from "./FamilyGlyph";
 import { SequenceAnchor } from "./SequenceAnchor";
@@ -27,6 +29,8 @@ export function EssayClose({ post }: { post: Insight }) {
   const step = readingStepFor(post.slug);
   return (
     <>
+      <CitePage title={post.title} published={post.published} url={SITE_URL + "/insights/" + post.slug}
+        canonical={SITE_URL + "/insights/" + canonicalEssay(post)} />
       <AskResearch source="essay" topic={subject ? subject.name : post.title}
         question={`Which human studies support the claims in “${post.title}” about ${subject ? subject.name : post.draftTopic ?? post.summary} and what remains uncertain? Cite the sources.`} />
       {step?.end ? (

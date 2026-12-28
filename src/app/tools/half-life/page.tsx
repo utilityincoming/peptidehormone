@@ -1,3 +1,5 @@
+import { CitePage } from "@/components/CitePage";
+import { SITE_URL } from "@/lib/jsonld";
 import { PKExplorer } from "@/components/tools/PKExplorer";
 import { pkDataset, pkRows, PK_VERSION } from "@/lib/pk-explorer";
 import { AskResearch } from "@/components/AskResearch";
@@ -58,6 +60,7 @@ export default async function HalfLifePage({
             <h3 className="font-display text-xl">{pkDataset.name}</h3>
             <p>{pkDataset.description}</p>
             <p>Peptide Hormone. <cite>{pkDataset.name}</cite>. Dataset, version {PK_VERSION}. <a className="text-accent underline" href={pkDataset.path}>Half-life explorer</a>.</p>
+            <CitePage title={pkDataset.name} version={PK_VERSION} published={PK_VERSION} url={SITE_URL + pkDataset.path} canonical={SITE_URL + pkDataset.path} />
             <details>
               <summary className="cursor-pointer py-2 text-accent">CSV fields and revision history</summary>
               <dl className="space-y-3">
