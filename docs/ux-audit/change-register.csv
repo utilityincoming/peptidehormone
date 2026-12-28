@@ -67,3 +67,4 @@ Minor,"Supplemental /data/receptor-atlas/* and /methodology#receptor-binding",sr
 Minor,"Supplemental /search and /families#receptors",src/lib/search.ts,"Surface the existing receptor directory and binding downloads in quick and full search. Check exact receptor lookups, fragment navigation and the directory link to both CSVs without scripts."
 Major,"Supplemental /search?q=receptor+atlas",src/app/globals.css,"Reduce the selected count badge fill after measuring 4.46:1 text contrast. Check both themes with a populated result count."
 Minor,"Supplemental /tools/half-life#pk",src/components/tools/PKExplorer.tsx,"Separate source context and ranges from modeling presets. Check sorting, filters, share state and the full CSV."
+Minor,"Supplemental /tools#concentration",src/components/tools/ConcentrationCalculator.tsx,"Share mass, volume, precision, molecular weight and serial dilution settings. Check reload, estimated weights and invalid factors."

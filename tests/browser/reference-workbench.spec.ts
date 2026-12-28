@@ -18,3 +18,18 @@ test("half-life filters and selections survive a reload", async ({page})=>{
   expect(csv.headers()["x-robots-tag"]).toBe("noindex");
   expect((await csv.text()).trim().split("\r\n")).toHaveLength(81);
 });
+
+test("molarity and dilution share the stock inputs and preserve precision",async({page})=>{
+  await page.goto("/tools#concentration");
+  const bench=page.locator("#concentration");
+  await bench.getByLabel("Molar mass (g/mol)").fill("1000");
+  await bench.getByLabel("Significant figures").selectOption("3");
+  await expect(bench).toContainText("0.500 mM");
+  await page.reload();
+  await expect(bench.locator("tbody tr").last()).toContainText("0.0625");
+  await bench.getByLabel("Catalog molecular weight").selectOption("retatrutide");
+  await expect(bench).toContainText("Rough catalog estimate");
+  await bench.getByLabel("Dilution factor per step").fill("1");
+  await expect(bench.getByRole("alert")).toBeVisible();
+  await expect(bench.getByRole("button",{name:"Copy data"})).toBeDisabled();
+});

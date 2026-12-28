@@ -1,3 +1,4 @@
+import { HORMONES } from "@/lib/hormones";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
@@ -12,7 +13,7 @@ import { TOOLS } from "@/lib/tools";
 
 const TITLE = "Peptide calculators for reconstitution and half-life";
 const DESCRIPTION =
-  "Calculate peptide concentration after reconstitution, convert mg and µg, model half-life, compare analogs and share research timelines by URL.";
+  "Calculate concentration, molarity and serial dilutions. Convert mass to moles, model half-life, compare analogs and share research timelines.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/tools",
@@ -83,7 +84,9 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
             <CatalogHalfLife searchParams={searchParams} />
             <Link className="mt-3 inline-block text-accent underline" href="/insights/peptide-half-life-engineering">How peptide half-lives are engineered</Link>
           </section>
-          <ConcentrationCalculator query={await searchParams} />
+          <ConcentrationCalculator query={await searchParams}
+            weights={HORMONES.map(({ slug, name, mw, mwApprox }) => ({ slug, name, mw, approx: mwApprox }))
+              .sort((a,b) => a.name.localeCompare(b.name))} />
           <ul id="research-tools" className="grid scroll-mt-20 gap-4 sm:grid-cols-2 lg:gap-5">
             {TOOLS.map((tool) => (
               <li key={tool.href} className="min-w-0">

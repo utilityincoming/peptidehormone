@@ -1441,3 +1441,9 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   .figure-caption-line[data-lines] .figure-caption-serif { font-size: .8125rem; }
   .figure-caption-line[data-lines] .figure-caption-serif span { font: 400 .75rem/1.57 Arial, sans-serif; }
 }
+
+@media print {
+  body:has(#concentration) :is(header, footer, main > :not(:has(#concentration)), #concentration ~ *, #half-life, #concentration a[href^="/insights"]) { display: none; }
+  #concentration { margin: 0; padding: 0; border: none; }
+  #concentration tr { break-inside: avoid; }
+}
