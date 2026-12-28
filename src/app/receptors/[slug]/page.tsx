@@ -128,6 +128,11 @@ export default async function ReceptorPage({ params }: Props) {
                   {binding.url !== source.url && <a href={binding.url}>Binding assay record</a>}
                 </details>
               ) : <div className={styles.affinityNote}>Affinity · {affinity}</div>}
+              <span className={styles.landing}>
+                <a href={`/hormones/${h.slug}#${receptorRowId(entry.id)}`}>
+                  {entry.symbol} in the {h.name} monograph →
+                </a>
+              </span>
             </li>)}
           </ul>
           <AtlasDownloads />

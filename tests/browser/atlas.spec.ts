@@ -142,7 +142,11 @@ for (const { id, family } of ATLAS) {
       }
     }
     await expect(page.locator('#ligands li > a[href^="https://"]')).toHaveCount(expected.length);
-    const links = page.locator('#ligands a[href^="/hormones"]');
+    const shortcuts = page.locator('#ligands li a[href^="/hormones/"][href*="#receptor-"]');
+    expect(await shortcuts.evaluateAll(as => as.map(a => a.getAttribute("href"))))
+      .toEqual(expected.map(path => path + "#receptor-" + id.toLowerCase()));
+    await expect(shortcuts.first()).toBeHidden();
+    const links = page.locator('#ligands a[href^="/hormones/"]:not([href*="#"])');
     expect(await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).toEqual(expected);
     await links.first().click();
     await expect(page.locator(`.profile-actions a[href="${atlasPath(id)}#ligand-${profiles[0].slug}"]`)).toBeVisible();
@@ -245,6 +249,17 @@ for (const scripts of [true, false]) {
           await expect(row.getByText(/not interchangeable/)).toBeVisible();
         }
         await fits(page);
+        const profile = "/hormones/" + slug;
+        const shortcut = row.locator(`a[href="${profile}#receptor-${receptor}"]`);
+        await expect(shortcut).toBeVisible();
+        await shortcut.press("Enter");
+        const origin = page.locator(`.profile-actions a#receptor-${receptor}:target`);
+        await expect(origin).toBeFocused();
+        await expect(origin).toBeInViewport();
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + profile);
+        await fits(page);
+        await origin.press("Enter");
+        await expect(row).toBeFocused();
         await row.locator('a[href="#main"]').press("Enter");
         await expect(page.locator("main h1")).toBeInViewport();
       }
