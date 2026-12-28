@@ -162,6 +162,7 @@ test.describe("server-rendered essay links", () => {
     const paths = await tracks.evaluateAll(lists => lists.map(list =>
       Array.from(list.querySelectorAll("a"), a => a.pathname)));
     const continuation = page.locator('aside[aria-label="Continue reading"]');
+    const ending = page.getByRole("link", { name: "Explore reading paths" });
     for (const path of paths) {
       await page.goto(path[0]);
       for (const [i, url] of path.entries()) {
@@ -170,8 +171,13 @@ test.describe("server-rendered essay links", () => {
         await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
         if (i === path.length - 1) {
           await expect(continuation).toHaveCount(0);
+          await expect(ending).toHaveAttribute("href", "/insights#reading-path-options");
+          await ending.press("Enter");
+          await expect(page.locator("#reading-paths")).toHaveAttribute("open", "");
+          await expect(tracks.first()).toBeInViewport();
           continue;
         }
+        await expect(ending).toHaveCount(0);
         const target = INDEX_ESSAYS.find(post => "/insights/" + post.slug === path[i + 1])!;
         const link = continuation.getByRole("link");
         await expect(continuation).toContainText(`${i + 2} of ${path.length}`);
@@ -183,6 +189,20 @@ test.describe("server-rendered essay links", () => {
       }
     }
     await page.goto("/insights/glp-1-signaling");
+    await expect(ending).toHaveCount(0);
     await expect(continuation).toHaveCount(0);
   });
+});
+
+test("reading paths open from the last essay and remain closed on a plain index visit", async ({ page }) => {
+  await page.goto("/insights");
+  const chooser = page.locator("#reading-paths");
+  await expect(chooser).not.toHaveAttribute("open", "");
+  await page.goto("/insights/peptide-half-life-engineering");
+  await page.getByRole("link", { name: "Explore reading paths" }).click();
+  await expect(chooser).toHaveAttribute("open", "");
+  await expect(chooser.locator("summary")).toBeInViewport();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com/insights");
+  await chooser.locator("summary").click();
+  await expect(chooser).not.toHaveAttribute("open", "");
 });

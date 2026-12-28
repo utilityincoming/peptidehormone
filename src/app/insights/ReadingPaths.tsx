@@ -8,7 +8,8 @@ export function ReadingPaths() {
         <span className="font-display text-xl">Reading paths</span>
         <span className="text-sm text-secondary">{paths.map(path => path.name).join(" · ")}</span>
       </summary>
-      <div className={styles.tracks}>
+      {/* A fragment inside the disclosure lets the browser open it without JavaScript. */}
+      <div id="reading-path-options" tabIndex={-1} className={`${styles.tracks} scroll-mt-44`}>
         {paths.map(({ name, question, essays, minutes }) => (
           <section key={name} aria-label={name}>
             <p className="flex justify-between gap-2 font-mono text-xs text-accent">

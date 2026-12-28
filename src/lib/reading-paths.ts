@@ -42,11 +42,14 @@ export const readingPaths = paths.map(({ first, next, ...path }) => {
   return { ...path, essays, next, minutes: essays.reduce((sum, post) => sum + post.readingMinutes, 0) };
 });
 
-export function continuationFor(slug: string) {
+export function readingStepFor(slug: string) {
   for (const { name, essays, next } of readingPaths) {
     const index = essays.findIndex(post => post.slug === slug);
-    if (index >= 0 && index < next.length) {
-      return { name, post: essays[index + 1], bridge: next[index].bridge, position: index + 2, total: essays.length };
-    }
+    if (index < 0) continue;
+    if (index === essays.length - 1) return { name, end: true as const };
+    return {
+      name, end: false as const, post: essays[index + 1],
+      bridge: next[index].bridge, position: index + 2, total: essays.length,
+    };
   }
 }

@@ -72,3 +72,4 @@ Minor,"Supplemental /tools/compare and /hormones/*",src/components/SequenceDiscl
 Minor,"Supplemental /insights",src/components/InsightCard.tsx,"Shorten covers and show primary subjects, family emblems and complete summaries. Check dates, keyboard focus and clipping at 320, 768 and 1280 pixels."
 Minor,"Supplemental /insights#reading-paths",src/app/insights/ReadingPaths.tsx,"Group nine indexed essays in three ordered paths. Check reading totals, native keyboard expansion, narrow screens and exclusion from filtered results."
 Minor,"Supplemental /insights/* reading paths",src/components/EssayAnchor.tsx,"Connect adjacent essays in index order. Check native keyboard traversal, destination titles and minutes, self-canonicals, indexing and terminal essays."
+Minor,"Supplemental /insights#reading-path-options",src/components/EssayAnchor.tsx,"End each path with a link to the expanded chooser. Verify native fragment navigation, plain index defaults and canonical URLs."
