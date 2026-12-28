@@ -73,3 +73,4 @@ Minor,"Supplemental /insights",src/components/InsightCard.tsx,"Shorten covers an
 Minor,"Supplemental /insights#reading-paths",src/app/insights/ReadingPaths.tsx,"Group nine indexed essays in three ordered paths. Check reading totals, native keyboard expansion, narrow screens and exclusion from filtered results."
 Minor,"Supplemental /insights/* reading paths",src/components/EssayAnchor.tsx,"Connect adjacent essays in index order. Check native keyboard traversal, destination titles and minutes, self-canonicals, indexing and terminal essays."
 Minor,"Supplemental /insights#reading-path-options",src/components/EssayAnchor.tsx,"End each path with a link to the expanded chooser. Verify native fragment navigation, plain index defaults and canonical URLs."
+Minor,"Supplemental /insights and reading path essays",src/lib/reading-paths.ts,"Add 15 paths in topical groups. Check exclusive membership, contextual links, native disclosures, canonical URLs and keyboard returns."

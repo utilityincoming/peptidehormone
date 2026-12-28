@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readingPaths } from "../../src/lib/reading-paths";
 import { homeReading } from "../../src/lib/home-reading";
 import { getFamily } from "../../src/lib/families";
 import { INDEX_ESSAYS, INSIGHTS } from "../../src/lib/insights";
@@ -111,8 +112,13 @@ test("reading paths link to indexed essays in order without JavaScript", async (
   try {
     await page.goto("/insights");
     const paths = page.locator("#reading-paths");
-    await paths.locator("summary").press("Enter");
-    await expect(paths.locator("ol")).toHaveCount(3);
+    await paths.locator(":scope > summary").press("Enter");
+    await expect(paths.locator("ol")).toHaveCount(readingPaths.length);
+    await page.keyboard.press("Tab");
+    await expect(paths.locator("a").first()).toBeFocused();
+    for (const summary of await paths.locator("details > summary").all()) {
+      await summary.press("Enter");
+    }
     const visited = new Set<string>();
     for (const track of await paths.locator("section").all()) {
       const links = track.locator("a");
@@ -128,10 +134,8 @@ test("reading paths link to indexed essays in order without JavaScript", async (
       }
       await expect(track.locator("p")).toContainText(minutes + " min");
     }
-    expect(visited.size).toBe(9);
+    expect(visited.size).toBe(readingPaths.length * 3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.keyboard.press("Tab");
-    await expect(paths.locator("a").first()).toBeFocused();
   } finally {
     await page.close();
   }
@@ -155,39 +159,48 @@ test("reading paths leave search and family results uncluttered", async ({ page 
 test.describe("server-rendered essay links", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("reading paths continue in index order without JavaScript and stop at the last essay", async ({ page }) => {
-    await page.goto("/insights");
-    const tracks = page.locator("#reading-paths ol");
-    await expect(tracks).toHaveCount(3);
-    const paths = await tracks.evaluateAll(lists => lists.map(list =>
-      Array.from(list.querySelectorAll("a"), a => a.pathname)));
-    const continuation = page.locator('aside[aria-label="Continue reading"]');
-    const ending = page.getByRole("link", { name: "Explore reading paths" });
-    for (const path of paths) {
-      await page.goto(path[0]);
-      for (const [i, url] of path.entries()) {
-        expect(new URL(page.url()).pathname).toBe(url);
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + url);
-        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
-        if (i === path.length - 1) {
-          await expect(continuation).toHaveCount(0);
-          await expect(ending).toHaveAttribute("href", "/insights#reading-path-options");
-          await ending.press("Enter");
-          await expect(page.locator("#reading-paths")).toHaveAttribute("open", "");
-          await expect(tracks.first()).toBeInViewport();
-          continue;
+  for (const group of new Set(readingPaths.map(path => path.group))) {
+    test(`reading paths in ${group} follow index order and stop at the last essay`, async ({ page }) => {
+      await page.goto("/insights");
+      const tracks = page.locator("#reading-paths ol");
+      await expect(tracks).toHaveCount(readingPaths.length);
+      const paths = await tracks.evaluateAll(lists => lists.map(list =>
+        Array.from(list.querySelectorAll("a"), a => a.pathname)));
+      const continuation = page.locator('aside[aria-label="Continue reading"]');
+      const ending = page.getByRole("link", { name: "Explore reading paths" });
+      for (const [index, path] of paths.entries()) {
+        if (readingPaths[index].group !== group) continue;
+        expect(path).toEqual(readingPaths[index].essays.map(post => "/insights/" + post.slug));
+        await page.goto(path[0]);
+        for (const [i, url] of path.entries()) {
+          expect(new URL(page.url()).pathname).toBe(url);
+          await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + url);
+          await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+          if (i === path.length - 1) {
+            await expect(continuation).toHaveCount(0);
+            await expect(ending).toHaveAttribute("href", "/insights#reading-path-options");
+            await ending.press("Enter");
+            await expect(page.locator("#reading-paths")).toHaveAttribute("open", "");
+            await expect(tracks.first()).toBeInViewport();
+            continue;
+          }
+          await expect(ending).toHaveCount(0);
+          const target = INDEX_ESSAYS.find(post => "/insights/" + post.slug === path[i + 1])!;
+          const link = continuation.getByRole("link");
+          await expect(continuation).toContainText(`${i + 2} of ${path.length}`);
+          await expect(link).toContainText(target.title);
+          await expect(link).toContainText(target.readingMinutes + " min");
+          await expect(link).toHaveAttribute("href", path[i + 1]);
+          await link.press("Enter");
+          await page.waitForURL("**" + path[i + 1]);
         }
-        await expect(ending).toHaveCount(0);
-        const target = INDEX_ESSAYS.find(post => "/insights/" + post.slug === path[i + 1])!;
-        const link = continuation.getByRole("link");
-        await expect(continuation).toContainText(`${i + 2} of ${path.length}`);
-        await expect(link).toContainText(target.title);
-        await expect(link).toContainText(target.readingMinutes + " min");
-        await expect(link).toHaveAttribute("href", path[i + 1]);
-        await link.press("Enter");
-        await page.waitForURL("**" + path[i + 1]);
       }
-    }
+    });
+  }
+
+  test("reading paths leave standalone essays alone", async ({ page }) => {
+    const ending = page.getByRole("link", { name: "Explore reading paths" });
+    const continuation = page.locator('aside[aria-label="Continue reading"]');
     await page.goto("/insights/glp-1-signaling");
     await expect(ending).toHaveCount(0);
     await expect(continuation).toHaveCount(0);
@@ -201,8 +214,8 @@ test("reading paths open from the last essay and remain closed on a plain index 
   await page.goto("/insights/peptide-half-life-engineering");
   await page.getByRole("link", { name: "Explore reading paths" }).click();
   await expect(chooser).toHaveAttribute("open", "");
-  await expect(chooser.locator("summary")).toBeInViewport();
+  await expect(chooser.locator(":scope > summary")).toBeInViewport();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com/insights");
-  await chooser.locator("summary").click();
+  await chooser.locator(":scope > summary").click();
   await expect(chooser).not.toHaveAttribute("open", "");
 });

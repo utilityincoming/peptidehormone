@@ -90,7 +90,10 @@
   border-bottom: 2px solid var(--mineral);
   transform: rotate(45deg);
 }
-.paths[open] summary::after { transform: rotate(225deg); }
+.collection { border-top: 1px solid var(--card-rule); }
+.paths summary > :last-child { min-width: 0; }
+.paths summary::after { flex-shrink: 0; }
+.paths[open] > summary::after, .collection[open] > summary::after { transform: rotate(225deg); }
 .tracks { display: grid; gap: 1.5rem; padding-block: .5rem 1.5rem; }
 .tracks section { background: var(--panel); padding: 1rem; }
 .tracks li { border-top: 1px solid var(--card-rule); }
