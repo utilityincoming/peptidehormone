@@ -35,18 +35,21 @@ export default async function CatalogHalfLife({ searchParams }: { searchParams: 
         group: GROUP_LABEL[h.type ?? "endogenous"] ?? "Other",
       };
     });
-  const selected = compounds.find(c => c.slug === field("molecule"));
+  const selected = HORMONES.find(h => h.slug === field("molecule"));
+  const preset = selected?.halfLifeMin == null ? null : halfLifeForLink(selected.halfLifeMin, initialUnit);
+  const invalidUnit = query.unit !== undefined && !initialUnit;
+  const linkedHalfLife = preset ? String(preset.value) : selected ? "" : undefined;
   return (
     <>
-    {unit && !initialUnit && <p role="alert" className="figure-note">The linked time unit is unsupported. Select minutes, hours or days and re-enter the time values.</p>}
+    {invalidUnit && <p role="alert" className="figure-note">The linked time unit is unsupported. Select minutes, hours or days and re-enter the time values.</p>}
     <HalfLifeCalculator
-      initialHalfLife={unit && !initialUnit ? "" : t12 ?? selected?.value}
+      initialHalfLife={invalidUnit ? "" : t12 ?? linkedHalfLife}
       initialLogTime={scale === "log"}
-      initialUnit={initialUnit ?? selected?.unit}
+      initialUnit={preset?.unit ?? initialUnit}
       initialCompound={selected?.slug}
-      initialInterval={unit && !initialUnit ? "" : interval}
+      initialInterval={invalidUnit ? "" : interval}
       initialDose={dose}
-      initialCompare={unit && !initialUnit ? "" : t12b}
+      initialCompare={invalidUnit ? "" : t12b}
       compounds={compounds}
     />
     </>

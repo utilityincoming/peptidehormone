@@ -3724,12 +3724,11 @@ export const HORMONES: Hormone[] = BASE.map((h) => {
   };
 });
 
-// Convert a half-life in minutes to a value + unit for the calculator deep-link.
-export function halfLifeForLink(min: number): { value: number; unit: "min" | "h" | "d" } {
-  if (min < 90) return { value: Math.round(min * 100) / 100, unit: "min" };
-  const h = min / 60;
-  if (h < 48) return { value: Math.round(h * 10) / 10, unit: "h" };
-  return { value: Math.round((h / 24) * 10) / 10, unit: "d" };
+// Keep calculator inputs in sync with the catalog. Round only display labels.
+export function halfLifeForLink(min: number, requestedUnit?: "min" | "h" | "d") {
+  const unit = requestedUnit ?? (min < 90 ? "min" : min < 48 * 60 ? "h" : "d");
+  const minutesPerUnit = { min: 1, h: 60, d: 1440 };
+  return { value: min / minutesPerUnit[unit], unit } as const;
 }
 
 export function getHormone(slug: string): Hormone | undefined {
