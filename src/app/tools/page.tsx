@@ -35,7 +35,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Where do the receptor, half-life, and evidence-tier values come from?",
-    a: "The same catalog the hormone monographs draw on, with each figure traced to primary literature. The methodology page explains how evidence is graded and molecules are classified.",
+    a: "The monographs and tools share one catalog. The half-life explorer separates product labels, human studies, sponsor reports and estimates. A study cited for context may cover a different form, species or interval.",
   },
 ];
 

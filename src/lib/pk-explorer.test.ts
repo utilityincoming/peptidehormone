@@ -30,3 +30,15 @@ test("human study context never promotes an unmatched catalog range", () => {
   assert.equal(HORMONES.find(h => h.slug === "pt-141")?.halfLifeMin, 162);
   assert.equal(row("ss-31").basis, "Catalog estimate");
 });
+
+test("context stays distinct from direct PK measurements", () => {
+  for (const slug of ["glp-1","gip","insulin","glucagon","somatostatin","sermorelin","igf-1","cnp"]) {
+    const record = pkRows.find(r => r.slug === slug)!;
+    assert.equal(record.basis, "Estimate with study context");
+    assert.ok(record.sources.length && record.note);
+  }
+  assert.equal(pkRows.find(r => r.slug === "cnp")?.species, "Sheep");
+  assert.equal(pkRows.find(r => r.slug === "bnp")?.basis, "Human study");
+  assert.equal(pkRows.find(r => r.slug === "maridebart-cafraglutide")?.basis, "Human study");
+  assert.deepEqual(pkRows.filter(r => r.times.length && !r.sources.length).map(r => r.slug), ["ss-31"]);
+});

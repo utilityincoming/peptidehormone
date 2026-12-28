@@ -81,6 +81,8 @@ const BASE: Entry[] = [
   // ── Incretins & metabolic ──────────────────────────────────────────────
   {
     slug: "glp-1",
+    pkNote: "Idorn and colleagues measured intact and total GLP-1 in 12 dialysis patients and 12 controls. Su and colleagues cite 1–2 minutes as background. Their mouse experiment tested a ferritin construct.",
+    pkSources: [{ label: "Idorn et al. (2014)", url: "https://pubmed.ncbi.nlm.nih.gov/24712563/" }, { label: "Su et al. (2020)", url: "https://pubmed.ncbi.nlm.nih.gov/32243177/" }],
     name: "Glucagon-like peptide-1",
     abbr: "GLP-1",
     family: "incretins-metabolic",
@@ -112,6 +114,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "gip",
+    pkNote: "Vilsbøll and colleagues separated intact GIP from GIP(3–42) after an intravenous bolus. The 17.5 and 20.5 minute means belong to the metabolite. The abstract gives no intact 5–7 minute range.",
+    pkSources: [{ label: "Vilsbøll et al. (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16934887/" }],
     name: "Glucose-dependent insulinotropic polypeptide",
     abbr: "GIP",
     family: "incretins-metabolic",
@@ -141,6 +145,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "glucagon",
+    pkNote: "Laurenti and colleagues estimated 4 ± 1.1 minutes from the rise during infusion in 51 people without diabetes. The wider catalog interval is approximate.",
+    pkSources: [{ label: "Laurenti et al. (2021)", url: "https://pubmed.ncbi.nlm.nih.gov/33135460/" }],
     name: "Glucagon",
     family: "incretins-metabolic",
     summary: "The counter-regulatory hormone that raises blood glucose.",
@@ -205,6 +211,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "insulin",
+    pkNote: "Silvers and colleagues resolved three phases after intravenous radioiodinated insulin. Those tracer curves do not establish one 4–6 minute interval or the duration of injected insulin products.",
+    pkSources: [{ label: "Silvers et al. (1969)", url: "https://pubmed.ncbi.nlm.nih.gov/5796358/" }],
     name: "Insulin",
     family: "incretins-metabolic",
     summary: "A pancreatic hormone that promotes glucose uptake in muscle and fat.",
@@ -815,6 +823,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "maridebart-cafraglutide",
+    pkNote: "In the first human trial, the developing group reported means of 14–24 days across assays for intact and total AMG 133 and summarized the half-life as about 21 days. Four weeks was the dosing interval.",
+    pkSources: [{ label: "Véniant et al. (2024)", url: "https://pubmed.ncbi.nlm.nih.gov/38316982/" }],
     name: "Maridebart cafraglutide",
     abbr: "MariTide",
     family: "incretins-metabolic",
@@ -897,6 +907,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "igf-1",
+    pkNote: "Grahnén and colleagues estimated about 20 hours in healthy volunteers and six hours in growth hormone receptor deficiency after subcutaneous recombinant IGF-I. Neither estimate isolates the free and bound fractions above.",
+    pkSources: [{ label: "Grahnén et al. (1993)", url: "https://pubmed.ncbi.nlm.nih.gov/8219484/" }],
     name: "Insulin-like growth factor 1",
     abbr: "IGF-1",
     family: "growth-repair",
@@ -1018,6 +1030,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "ghrh",
+    pkNote: "Girard and colleagues distinguished distribution from elimination after intravenous GRF-44 in healthy volunteers. The harmonic means were 6.6 and 39 minutes. These are separate phases.",
+    pkSources: [{ label: "Girard et al. (1987)", url: "https://pubmed.ncbi.nlm.nih.gov/3113974/" }],
     name: "Growth-hormone-releasing hormone",
     abbr: "GHRH",
     family: "growth-repair",
@@ -1046,6 +1060,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "ghrelin",
+    pkNote: "Tong and colleagues infused acyl ghrelin in 12 healthy subjects and distinguished acyl, des-acyl and total ghrelin. The abstract does not establish 30 minutes for the acyl form.",
+    pkSources: [{ label: "Tong et al. (2013)", url: "https://pubmed.ncbi.nlm.nih.gov/23482590/" }],
     name: "Ghrelin",
     family: "growth-repair",
     summary: "A stomach-derived hormone involved in appetite and growth hormone release.",
@@ -1079,6 +1095,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "somatostatin",
+    pkNote: "Ho and colleagues measured about 1.5 minutes for plasma immunoreactivity during a study of intravenous synthetic cyclic somatostatin in volunteers. The catalog gives a wider interval.",
+    pkSources: [{ label: "Ho et al. (1986)", url: "https://pubmed.ncbi.nlm.nih.gov/2884084/" }],
     name: "Somatostatin",
     abbr: "SST",
     family: "growth-repair",
@@ -1149,6 +1167,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "acth",
+    pkNote: "A study of postoperative ACTH cites 8–15 minutes as background. The investigators tracked recovery after surgery rather than measuring the catalog interval.",
+    pkSources: [{ label: "Pimentel-Filho et al. (2001)", url: "https://pubmed.ncbi.nlm.nih.gov/11263476/" }],
     name: "Adrenocorticotropic hormone",
     abbr: "ACTH",
     family: "melanocortins",
@@ -1215,6 +1235,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "vasopressin",
+    pkNote: "Beardwell and colleagues reported a mean of 6.4 minutes during Pitressin infusion studies in healthy subjects. Their radioimmunoassay result falls below the catalog range.",
+    pkSources: [{ label: "Beardwell et al. (1975)", url: "https://pubmed.ncbi.nlm.nih.gov/1206269/" }],
     name: "Vasopressin (antidiuretic hormone)",
     abbr: "ADH",
     family: "neuropeptides",
@@ -1273,6 +1295,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "trh",
+    pkNote: "Eight men received intravenous TRH. Bassiri and Utiger reported a mean of 5.3 minutes and a slower subsequent decline.",
+    pkSources: [{ label: "Bassiri and Utiger (1973)", url: "https://pubmed.ncbi.nlm.nih.gov/4198107/" }],
     name: "Thyrotropin-releasing hormone",
     abbr: "TRH",
     family: "neuropeptides",
@@ -1335,6 +1359,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "cck",
+    pkNote: "Jebbink and colleagues measured 4.2 minutes in the saline arm after CCK-33 infusion in six volunteers. That result falls outside the catalog range and applies to this fragment.",
+    pkSources: [{ label: "Jebbink et al. (1990)", url: "https://pubmed.ncbi.nlm.nih.gov/2378793/" }],
     name: "Cholecystokinin",
     abbr: "CCK",
     family: "gut-appetite",
@@ -1394,6 +1420,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "motilin",
+    pkNote: "Mitznegg and colleagues measured a 4.56-minute disappearance half-time for endogenous motilin after suppressing secretion and 4.36 minutes after stopping an infusion of a synthetic analog. The catalog rounds these observations to a range.",
+    pkSources: [{ label: "Mitznegg et al. (1977)", url: "https://pubmed.ncbi.nlm.nih.gov/832789/" }],
     name: "Motilin",
     family: "gut-appetite",
     summary: "Paces the migrating motor complex between meals.",
@@ -1423,6 +1451,8 @@ const BASE: Entry[] = [
   // ── Reproductive & gonadal ─────────────────────────────────────────────
   {
     slug: "gnrh",
+    pkNote: "Saito and colleagues reported disappearance half-times of 4–6 minutes after intravenous LH-RH in a human plasma radioimmunoassay study. This overlaps only the upper end of the catalog range.",
+    pkSources: [{ label: "Saito et al. (1975)", url: "https://pubmed.ncbi.nlm.nih.gov/1100364/" }],
     name: "Gonadotropin-releasing hormone",
     abbr: "GnRH",
     family: "reproductive-gonadal",
@@ -1452,6 +1482,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "lh",
+    pkNote: "In eight men, Veldhuis and colleagues modeled an 87-minute single-phase disappearance time for endogenous LH. Their estimate differs from the catalog value. A secretory burst lasted much less time.",
+    pkSources: [{ label: "Veldhuis et al. (1988)", url: "https://pubmed.ncbi.nlm.nih.gov/3372689/" }],
     name: "Luteinizing hormone",
     abbr: "LH",
     family: "reproductive-gonadal",
@@ -1484,6 +1516,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "fsh",
+    pkNote: "Kjeld and colleagues resolved two phases after intravenous FSH in five men. The means were 2.9 and 50.6 hours. The short estimate misses the slower phase.",
+    pkSources: [{ label: "Kjeld et al. (1976)", url: "https://pubmed.ncbi.nlm.nih.gov/946144/" }],
     name: "Follicle-stimulating hormone",
     abbr: "FSH",
     family: "reproductive-gonadal",
@@ -1511,6 +1545,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "kisspeptin",
+    pkNote: "After intravenous kisspeptin-10, Jayasena and colleagues measured 3.8 minutes in men and 4.1 minutes in both groups of women. The longer estimate concerns a different fragment, kisspeptin-54.",
+    pkSources: [{ label: "Jayasena et al. (2011)", url: "https://pubmed.ncbi.nlm.nih.gov/21976724/" }],
     name: "Kisspeptin",
     family: "reproductive-gonadal",
     summary: "The upstream gatekeeper that gates GnRH pulse generation.",
@@ -1572,6 +1608,8 @@ const BASE: Entry[] = [
   // ── Adipokines & energy balance ─────────────────────────────────────────
   {
     slug: "leptin",
+    pkNote: "Klein and colleagues estimated a mean plasma half-life of 24.9 minutes in 14 men. The catalog interval is approximate.",
+    pkSources: [{ label: "Klein et al. (1996)", url: "https://pubmed.ncbi.nlm.nih.gov/8666153/" }],
     name: "Leptin",
     family: "adipokines",
     type: "endogenous",
@@ -1676,6 +1714,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "calcitonin",
+    pkNote: "In eight volunteers, intravenous human calcitonin showed two phases with half-lives of 10.2 and 37.8 minutes. The catalog approximates the first phase alone.",
+    pkSources: [{ label: "Antonin et al. (1992)", url: "https://pubmed.ncbi.nlm.nih.gov/1335402/" }],
     name: "Calcitonin",
     family: "calcium-bone",
     type: "endogenous",
@@ -1746,6 +1786,8 @@ const BASE: Entry[] = [
   // ── Cardiovascular & natriuretic ────────────────────────────────────────
   {
     slug: "anp",
+    pkNote: "Nakao and colleagues resolved fast and slow plasma phases after an intravenous bolus in healthy volunteers. The half-times were 1.7 and 13.3 minutes.",
+    pkSources: [{ label: "Nakao et al. (1986)", url: "https://pubmed.ncbi.nlm.nih.gov/2946587/" }],
     name: "Atrial natriuretic peptide",
     abbr: "ANP",
     family: "cardiovascular",
@@ -1778,6 +1820,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "bnp",
+    pkNote: "Richards and colleagues reported 19.5 minutes after intravenous infusion in six men with essential hypertension. The catalog rounds that value.",
+    pkSources: [{ label: "Richards et al. (1993)", url: "https://pubmed.ncbi.nlm.nih.gov/8385176/" }],
     name: "B-type natriuretic peptide",
     abbr: "BNP",
     family: "cardiovascular",
@@ -1810,6 +1854,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "cnp",
+    pkNote: "Charles and colleagues measured 1.6 minutes after a CNP-22 infusion in eight sheep. This animal result does not establish the catalog range in humans.",
+    pkSources: [{ label: "Charles et al. (1995)", url: "https://pubmed.ncbi.nlm.nih.gov/7840321/" }],
     name: "C-type natriuretic peptide",
     abbr: "CNP",
     family: "cardiovascular",
@@ -2569,6 +2615,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "sermorelin",
+    pkNote: "Esposito and colleagues cite about 10–20 minutes for circulating GRF(1–29) in humans as background to work on modified analogs. That source does not narrow the estimate to 11–12 minutes or time the pituitary GH response.",
+    pkSources: [{ label: "Esposito et al. (2003)", url: "https://pubmed.ncbi.nlm.nih.gov/14499707/" }],
     name: "Sermorelin",
     family: "growth-repair",
     type: "analog",
@@ -2608,7 +2656,6 @@ const BASE: Entry[] = [
     mwApprox: true,
     halfLife: "~11-12 min",
     halfLifeMin: 11,
-    pkNote: "The estimate describes circulating sermorelin. It gives no duration for the pituitary GH response or the effect on growth.",
   },
   {
     slug: "ipamorelin",
@@ -2885,6 +2932,7 @@ const BASE: Entry[] = [
     ],
     mw: 639.8,
     halfLife: "~4 h (subcutaneous)",
+    pkNote: "Four hours remains a catalog estimate. The Forzinity label linked below describes subcutaneous exposure without reporting a terminal half-life.",
     halfLifeMin: 240,
   },
   {

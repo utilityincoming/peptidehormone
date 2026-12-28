@@ -3,7 +3,7 @@ import { HORMONES } from "./hormones";
 export const PK_VERSION = "2026-12-28";
 // Only map the cited product or study. Never infer route from a molecule's usual use.
 const human: Record<string,string> = {
-  liraglutide: "Subcutaneous", exenatide: "Subcutaneous", "pt-141": "Subcutaneous",
+  "maridebart-cafraglutide": "Subcutaneous", bnp: "Intravenous", liraglutide: "Subcutaneous", exenatide: "Subcutaneous", "pt-141": "Subcutaneous",
   leuprolide: "Intravenous", oxytocin: "Unspecified", secretin: "Intravenous",
   semaglutide: "Subcutaneous", tirzepatide: "Subcutaneous", pramlintide: "Subcutaneous",
   retatrutide: "Subcutaneous", cagrilintide: "Subcutaneous", eloralintide: "Subcutaneous",
@@ -16,6 +16,28 @@ const other: Record<string,[string,string]> = {
   pth: ["Human","Endogenous"], hcg: ["Human","Endogenous"],
   "tb-500": ["Horse","Unspecified"], "aod-9604": ["Pig","Intravenous"],
   humanin: ["Rodent analog","Unspecified"], "mots-c": ["Human","Endogenous"],
+  "glp-1": ["Human","Infusion"],
+  "gip": ["Human","Intravenous"],
+  "insulin": ["Human","Intravenous"],
+  "glucagon": ["Human","Infusion"],
+  "somatostatin": ["Human","Intravenous"],
+  "sermorelin": ["Human","Unspecified"],
+  "igf-1": ["Human","Subcutaneous"],
+  "ghrelin": ["Human","Infusion"],
+  "acth": ["Human","Endogenous"],
+  "trh": ["Human","Intravenous"],
+  "cck": ["Human","Infusion"],
+  "lh": ["Human","Endogenous"],
+  "fsh": ["Human","Intravenous"],
+  "leptin": ["Human","Endogenous"],
+  "anp": ["Human","Intravenous"],
+  "cnp": ["Sheep","Intravenous"],
+  "motilin": ["Human","Endogenous"],
+  "ghrh": ["Human","Intravenous"],
+  "vasopressin": ["Human","Infusion"],
+  "gnrh": ["Human","Intravenous"],
+  "calcitonin": ["Human","Intravenous"],
+  "kisspeptin": ["Human","Intravenous"],
   "ss-31": ["Unspecified","Subcutaneous"],
 };
 
@@ -37,7 +59,7 @@ export const pkRows = HORMONES.map(h => {
   const times = bounds(slug, halfLife ?? "");
   const basis = !halfLife ? "Unavailable" : !human[slug] ? (pkSources?.length ? "Estimate with study context" : "Catalog estimate") :
     slug === "brenipatide" ? "Sponsor poster" :
-    ["secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
+    ["maridebart-cafraglutide","bnp","secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
   return { slug, name, species, route, basis, times, value: halfLife ?? "Unavailable",
     note: pkNote ?? "", sources: pkSources ?? [] };
 });
