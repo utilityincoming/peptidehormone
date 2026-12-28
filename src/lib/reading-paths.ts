@@ -266,3 +266,7 @@ export function readingStepFor(slug: string) {
     };
   }
 }
+
+export function pathsForFamily(family: string) {
+  return readingPaths.filter(path => path.essays.filter(post => post.family === family).length >= 2);
+}

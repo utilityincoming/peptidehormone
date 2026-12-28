@@ -1,3 +1,4 @@
+import { pathsForFamily } from "@/lib/reading-paths";
 import { FamilyHero, FamilyStructures } from "@/components/atlas/FamilyAtlas";
 import { hasFamilyMap } from "@/lib/family-maps";
 import styles from "@/components/atlas/atlas.module.css";
@@ -83,6 +84,7 @@ export default async function FamilyHub({
     else matchupGroups.set(subject, [pair]);
   }
   const analogs = famHormones.filter((x) => x.type === "analog");
+  const paths = pathsForFamily(family.slug);
   const deepDives = insightsForFamily(family.slug);
   const readingGroups = new Map<string, typeof deepDives>();
   for (const essay of deepDives) {
@@ -230,6 +232,14 @@ export default async function FamilyHub({
                   Long-form articles on how these molecules actually work — mechanism,
                   evidence, and the state of the science.
                 </p>
+                {paths.length > 0 && <aside aria-label="Related reading paths" className="mt-5 border-y border-ink/15 py-3">
+                  <h3 className="font-medium">Reading paths</h3>
+                  {paths.map(path => <a key={path.id} href={"/insights#" + path.id}
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-2 text-sm">
+                    <span className="text-accent underline">{path.name}</span>
+                    <span className="text-secondary">{path.essays.length} essays · {path.minutes} min</span>
+                  </a>)}
+                </aside>}
                 <div className="mt-6 grid items-start gap-3">
                   {Array.from(readingGroups).sort(([a], [b]) => (a === "" ? -1 : b === "" ? 1 : 0)).map(([subject, entries], index) => {
                     const molecule = getHormone(subject);

@@ -1,6 +1,6 @@
 import { CitePage } from "@/components/CitePage";
 import { SITE_URL } from "@/lib/jsonld";
-import { readingStepFor } from "@/lib/reading-paths";
+import { readingPaths, readingStepFor } from "@/lib/reading-paths";
 import { EssayDates } from "./InsightCard";
 import { AskResearch } from "@/components/AskResearch";
 import { getHormone } from "@/lib/hormones";
@@ -12,6 +12,7 @@ import { SequenceAnchor } from "./SequenceAnchor";
 export function EssayAnchor({ post }: { post: Insight }) {
   const subject = post.hormones?.[0] && getHormone(post.hormones[0]);
   const family = getFamily(post.family);
+  const path = readingPaths.find(p => p.essays.some(essay => essay.slug === post.slug));
   return (
     <>
     <div className="essay-anchor">
@@ -20,6 +21,20 @@ export function EssayAnchor({ post }: { post: Insight }) {
       {subject && <SequenceAnchor hormone={subject} />}
     </div>
     <p data-editor className="mt-3 text-sm text-secondary">{post.writer ? `By ${post.writer}` : "Peptide Hormone"} · <EssayDates post={post} /></p>
+    {path && <details data-reading-itinerary className="mt-3 max-w-prose border-y border-ink/15 text-sm">
+      <summary className="cursor-pointer py-3 text-accent">
+        {path.name} · Essay {path.essays.findIndex(essay => essay.slug === post.slug) + 1} of {path.essays.length}
+      </summary>
+      <p className="font-display text-xl">{path.question}</p>
+      <ol className="my-2 list-decimal pl-5">
+        {path.essays.map(essay => <li key={essay.slug} className="py-2">
+          {essay.slug === post.slug ? <strong aria-current="step">{essay.title}</strong> :
+            <a className="text-accent underline" href={"/insights/" + essay.slug}>{essay.title}</a>}
+          <span className="text-secondary"> · {essay.readingMinutes} min</span>
+        </li>)}
+      </ol>
+      <a href={"/insights#" + path.id} className="inline-flex min-h-11 items-center text-accent underline">View the full path · {path.minutes} min</a>
+    </details>}
     </>
   );
 }

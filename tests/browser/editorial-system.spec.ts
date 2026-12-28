@@ -74,7 +74,13 @@ for (const { slug, title, collection } of [
     expect(sitemap.split(`<loc>${url}</loc>`)).toHaveLength(2);
     for (const source of ["/insights", `/insights/${collection}`]) {
       await page.goto(source);
-      await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+      const container = source === "/insights" ? ".insight-card" : "main";
+      await expect(page.locator(`${container} a[href="${path}"]`)).toBeVisible();
+      if (source === "/insights" && readingPaths.some(p => p.essays.some(post => post.slug === slug))) {
+        const step = page.locator(`#reading-paths a[href="${path}"]`);
+        await expect(step).toHaveCount(1);
+        await expect(step).toBeHidden();
+      }
     }
   });
 }
