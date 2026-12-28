@@ -71,3 +71,13 @@ export function pkCsv() {
       r.sources.map(s => s.url).join(" | "), "https://peptidehormone.com/hormones/"+r.slug])];
   return rows.map(row => row.map(v => '"' + String(v).replaceAll('"','""') + '"').join(",")).join("\r\n")+"\r\n";
 }
+
+const plotted = pkRows.filter(row => row.times.length);
+export const pkDataset = {
+  name: "Peptide half-lives and evidence",
+  path: "/tools/half-life#pk",
+  file: "/data/half-lives.csv",
+  version: PK_VERSION,
+  description: `One record per catalog molecule, including unavailable values. Of ${pkRows.length} records, ${plotted.length} have a plotted duration and ${plotted.filter(r => r.sources.length).length} of those link a PK source. Contextual citations do not verify the exact estimate.`,
+  variables: ["Catalog half-life", "Lower endpoint in minutes", "Upper endpoint in minutes", "Evidence basis", "Source species", "Route"],
+};

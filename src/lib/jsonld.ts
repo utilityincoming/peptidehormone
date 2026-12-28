@@ -740,3 +740,16 @@ function itemList(items: { name: string; path: string }[]): Node {
     })),
   };
 }
+
+export function pkDatasetLd(dataset: typeof import("./pk-explorer").pkDataset): Node {
+  const url = SITE_URL + dataset.path;
+  return {
+    "@context": "https://schema.org", "@type": "Dataset", "@id": url, url,
+    name: dataset.name, description: dataset.description,
+    version: dataset.version, dateModified: dataset.version,
+    creator: { "@id": ORG_ID }, variableMeasured: dataset.variables,
+    distribution: {
+      "@type": "DataDownload", contentUrl: SITE_URL + dataset.file, encodingFormat: "text/csv",
+    },
+  };
+}
