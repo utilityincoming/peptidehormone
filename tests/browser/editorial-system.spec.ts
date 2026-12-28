@@ -77,3 +77,31 @@ for (const { slug, title, collection } of [
     }
   });
 }
+
+test("Insights cards show their subject, full summary and family emblem without clipping", async ({ page }) => {
+  await page.goto("/insights");
+  const cards = page.locator(".insight-card");
+  await expect(cards).toHaveCount(INDEX_ESSAYS.length);
+  const entries = await cards.evaluateAll(nodes => nodes.map(node => ({
+    url: node.querySelector("a")?.getAttribute("href"),
+    family: node.querySelector(".family-emblem")?.getAttribute("data-family"),
+    summary: node.querySelector("h2 + p")?.textContent,
+    dates: Array.from(node.querySelectorAll("time"), time => time.dateTime),
+  })));
+  for (const post of INDEX_ESSAYS) {
+    const dates = [post.published];
+    if (post.updated && post.updated > post.published) dates.push(post.updated);
+    expect(entries.find(entry => entry.url === "/insights/" + post.slug)).toMatchObject({
+      family: post.family, summary: post.summary, dates,
+    });
+  }
+  await expect(cards.filter({ hasText: "The first word" }).locator("h2")).toContainText("SECRETIN /");
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    expect(await cards.evaluateAll(nodes => nodes.filter(node => {
+      const summary = node.querySelector("h2 + p")!;
+      return node.scrollWidth > node.clientWidth + 1 || summary.scrollHeight > summary.clientHeight + 1;
+    }).map(node => node.querySelector("h2")?.textContent))).toEqual([]);
+  }
+});

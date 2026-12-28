@@ -38,7 +38,9 @@ function getFilterSnapshot() {
   return window.location.search;
 }
 
-export default function InsightsBrowser() {
+type Subjects = Record<string, string>;
+
+export default function InsightsBrowser({ subjects }: { subjects: Subjects }) {
   const routeParams = useSearchParams();
   // Read browser edits synchronously so fast typing does not wait for a router transition.
   const search = useSyncExternalStore(subscribeToFilters, getFilterSnapshot, () => routeParams.toString());
@@ -96,7 +98,7 @@ export default function InsightsBrowser() {
           {filtered.length === 0 ? (
             <EmptyState onClear={() => updateFilters({ q: "", family: "" })} />
           ) : (
-            <ArchiveGrid items={filtered} className="mt-4" />
+            <ArchiveGrid subjects={subjects} items={filtered} className="mt-4" />
           )}
         </>
       ) : (
@@ -106,7 +108,7 @@ export default function InsightsBrowser() {
             <ul className="insight-grid mt-3">
               {RECENT.map((item) => (
                 <li key={item.slug}>
-                  <InsightCard post={item} />
+                  <InsightCard post={item} subject={subjects[item.slug]} />
                 </li>
               ))}
             </ul>
@@ -116,7 +118,7 @@ export default function InsightsBrowser() {
               <SectionLabel>Featured — start here</SectionLabel>
               <div className="insight-grid mt-3">
                 {FEATURED.map((post) => (
-                  <InsightCard key={post.slug} post={post} />
+                  <InsightCard key={post.slug} post={post} subject={subjects[post.slug]} />
                 ))}
               </div>
             </section>
@@ -124,7 +126,7 @@ export default function InsightsBrowser() {
 
           <section className="mt-14">
             <SectionLabel>More deep-dives <span className="tabular-nums">· {ARCHIVE.length}</span></SectionLabel>
-            <ArchiveGrid items={ARCHIVE} className="mt-4" />
+            <ArchiveGrid subjects={subjects} items={ARCHIVE} className="mt-4" />
           </section>
         </>
       )}
@@ -146,13 +148,13 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
-function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
+function ArchiveGrid({ items, subjects, className = "" }: { items: Insight[]; subjects: Subjects; className?: string }) {
   return (
     <div
       className={`insight-grid ${className}`}
     >
       {items.map((post) => (
-        <InsightCard key={post.slug} post={post} />
+        <InsightCard key={post.slug} post={post} subject={subjects[post.slug]} />
       ))}
     </div>
   );

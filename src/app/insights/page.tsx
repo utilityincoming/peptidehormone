@@ -10,8 +10,18 @@ import { connection } from "next/server";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
+import { getHormone } from "@/lib/hormones";
 import { INDEX_ESSAYS } from "@/lib/insights";
 import InsightsBrowser from "@/components/InsightsBrowser";
+
+// Resolve labels here so the filter bundle doesn't include the monograph registry.
+const subjects = Object.fromEntries(INDEX_ESSAYS.map(post => {
+  const primary = post.hormones?.[0];
+  const molecule = primary && getHormone(primary);
+  if (!molecule) return [post.slug, "Essay"];
+  const { name, abbr } = molecule;
+  return [post.slug, name.length > 18 && abbr ? abbr : name];
+}));
 
 export const metadata: Metadata = pageMetadata({
   path: "/insights",
@@ -63,7 +73,7 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
-          <InsightsBrowser />
+          <InsightsBrowser subjects={subjects} />
           <EvidenceUpdates />
         </Container>
       </main>
