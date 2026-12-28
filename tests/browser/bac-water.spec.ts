@@ -26,7 +26,13 @@ test("the article links out only to evidence and keeps the two buying paths", as
   await page.goto(route);
   const hrefs = await page.locator("main a[href]").evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
   const origin = new URL(page.url()).origin;
-  const external = hrefs.map(href => new URL(href)).filter(url => url.origin !== origin);
+  const citations = page.locator("main [data-page-citation] a[download]");
+  await expect(citations).toHaveText(["BibTeX", "RIS"]);
+  const downloads = await citations.evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
+  expect(downloads[0]).toMatch(/^data:application\/x-bibtex;charset=utf-8,/);
+  expect(downloads[1]).toMatch(/^data:application\/x-research-info-systems;charset=utf-8,/);
+  for (const href of downloads) expect(decodeURIComponent(href)).toContain("https://peptidehormone.com" + route);
+  const external = hrefs.filter(href => !downloads.includes(href)).map(href => new URL(href)).filter(url => url.origin !== origin);
   expect(external.length).toBeGreaterThan(0);
   expect(external.filter(url => url.protocol !== "https:"
     || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual([]);

@@ -18,6 +18,8 @@ test("catalog presets, washout and solution arithmetic survive a shared URL", as
   await page.getByLabel("Solute mass", { exact: true }).fill("2");
   await page.getByLabel("Target mass unit").selectOption("mg");
   await page.getByLabel("Target mass", { exact: true }).fill("0.25");
+  await expect(page.locator("output")).toContainText("Sample volume · 0.25000 mL");
+  await page.getByLabel("Significant figures").selectOption("2");
   await expect(page.locator("output")).toContainText("Sample volume · 0.25 mL");
   await page.reload();
   await expect(page.getByLabel("Dose (relative units)")).toHaveValue("25");

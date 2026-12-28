@@ -907,7 +907,7 @@ const BASE: Entry[] = [
   },
   {
     slug: "igf-1",
-    pkNote: "Grahnén and colleagues estimated about 20 hours in healthy volunteers and six hours in growth hormone receptor deficiency after subcutaneous recombinant IGF-I. Neither estimate isolates the free and bound fractions above.",
+    pkNote: "Grahnén and colleagues estimated about 20 hours in healthy volunteers and six hours in growth hormone receptor deficiency after subcutaneous recombinant IGF-I. Neither estimate isolates the unbound and bound fractions above.",
     pkSources: [{ label: "Grahnén et al. (1993)", url: "https://pubmed.ncbi.nlm.nih.gov/8219484/" }],
     name: "Insulin-like growth factor 1",
     abbr: "IGF-1",
