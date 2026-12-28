@@ -113,6 +113,8 @@
 }
 @media (max-width: 47.99rem) {
   .spread, .body { grid-template-columns: minmax(0, 1fr); }
+  .page .spread { padding-top: 1rem; }
+  .page .context a { display: inline-flex; align-items: center; min-height: 44px; }
   .spread .plate { grid-area: auto; margin-top: 1.4rem; }
   .heading h1 { font-size: clamp(2.35rem, 10.1vw, 3.5rem); margin-block: .65rem .8rem; }
   .lead { font-size: 1.16rem; }
