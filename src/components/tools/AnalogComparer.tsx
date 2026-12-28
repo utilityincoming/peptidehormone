@@ -1,6 +1,5 @@
 "use client";
 
-import { Kicker } from "@/components/Kicker";
 import { controlStates } from "@/lib/interaction-states";
 import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
 import { comparisonTargets, RECEPTOR_AFFINITIES } from "@/lib/receptor-affinities";
@@ -10,7 +9,7 @@ import { CompareTable } from "./CompareTable";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ShareableToolControls } from "@/components/ShareableToolControls";
 import { HORMONES, getHormone, type Hormone } from "@/lib/hormones";
 // Lineage presets, derived from the data: every endogenous hormone that has at
@@ -37,6 +36,8 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
     validInitial.length > 0 ? validInitial : ["semaglutide", "tirzepatide"],
   );
 
+  const picker = useRef<HTMLSelectElement>(null);
+  const focusPicker = useRef(false);
   const selected = slugs.map((s) => getHormone(s)).filter(Boolean) as Hormone[];
 
   const pairGuide = selected.length === 2
@@ -54,6 +55,10 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
   );
 
   useEffect(() => {
+    if (focusPicker.current) {
+      picker.current?.focus();
+      focusPicker.current = false;
+    }
     const url = new URL(window.location.href);
     if (slugs.length) url.searchParams.set("ids", slugs.join(","));
     else url.searchParams.delete("ids");
@@ -69,23 +74,34 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
   const add = (slug: string) => {
     if (slug && slugs.length < MAX && !slugs.includes(slug)) select([...slugs, slug]);
   };
-  const remove = (slug: string) => select(slugs.filter((s) => s !== slug));
+  function remove(slug: string) {
+    focusPicker.current = true;
+    select(slugs.filter(s => s !== slug));
+  }
 
   return (
     <SelectedGuide value={guideHref}>
-    <div className="mt-5 space-y-8">
-      {selected.length === 2 && (
-        <section aria-label="Selected pair" className="reference-card bg-panel/40 p-4 sm:p-5">
-          <Kicker>Selected pair</Kicker>
-          <h2 className="font-display text-xl font-semibold">{selected[0].name} and {selected[1].name}</h2>
-          <dl className="my-3 grid gap-3 text-sm sm:grid-cols-2">
-            {selected.map(h => <div key={h.slug}>
-              <dt className="font-medium">{h.name} half-life</dt>
-              <dd className="text-secondary">{h.halfLife ?? h.pkNote ?? "Unknown"}</dd>
-            </div>)}
-          </dl>
+    <div id="comparison-workspace" className="mt-5 space-y-5">
+      {selected.length > 0 && (
+        <section aria-label={selected.length === 2 ? "Selected pair" : "Selected molecules"}>
+          <h2 className="sr-only">{selected.map(h => h.name).join(selected.length === 2 ? " and " : ", ")}</h2>
+          <ul className="comparison-selection">
+            {selected.map(h => (
+              <li key={h.slug}>
+                <div>
+                  <strong className="font-display text-lg font-semibold">{h.name}</strong>
+                  {selected.length === 2 && (
+                    <p className="text-sm text-secondary">Half-life · {h.halfLife ?? h.pkNote ?? "Unknown"}</p>
+                  )}
+                </div>
+                <button type="button" aria-label={`Remove ${h.name}`} onClick={() => remove(h.slug)}>
+                  <span aria-hidden="true">×</span>
+                </button>
+              </li>
+            ))}
+          </ul>
           {guideHref && <Link href={guideHref}
-            className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline sm:min-h-0"
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-accent underline sm:min-h-0"
             onClick={() => track("comparison_guide_opened")}>
             Read the evidence for this pair
           </Link>}
@@ -116,7 +132,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
         </span>{" "}
         <label className="grid w-full min-w-0 gap-1 text-sm text-secondary sm:flex sm:w-auto sm:items-center sm:gap-2">
           Add molecule{" "}
-          <select data-compare-picker aria-describedby="selection-count"
+          <select ref={picker} data-compare-picker aria-describedby="selection-count"
             value=""
             onChange={(e) => add(e.target.value)}
             disabled={slugs.length >= MAX}
@@ -133,13 +149,11 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
             ))}
           </select>
         </label>
-
       </div>
-
       </div>
-
 
       {/* Comparison table */}
+      {selected.length === 1 && <ShareComparison selected={selected} />}
       {selected.length < 2 ? (
         <div data-compare-empty className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
           {selected.length === 1
@@ -147,40 +161,45 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
             : "Pick a lineage above, or add two molecules to compare."}
         </div>
       ) : (
-        <CompareTable hormones={selected} onRemove={remove} />
+        <>
+          <CompareTable hormones={selected} toolbar={<ShareComparison selected={selected} />} />
+          <p className="text-xs leading-5 text-secondary">
+            Half-life bars use a logarithmic scale so minutes and days fit on the same axis.
+            Values describe the native or representative form.
+          </p>
+        </>
       )}
-
-      <ShareableToolControls
-        dataText={[
-          ...selected.map(h => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`),
-          "",
-          ["Direct receptor actions", ...selected.map(h => h.name)].join("\t"),
-          ...comparisonTargets(selected).map(id =>
-            [RECEPTORS[id], ...selected.map(h => ACTION_LABELS[documentedAction(h, id)])].join("\t")),
-          ["Receptor affinity", ...selected.map(h => h.name)].join("\t"),
-          ...comparisonTargets(selected).map(id => [RECEPTORS[id], ...selected.map(h => {
-            const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
-            return binding ? [binding.value, binding.assay, binding.url].join(" · ") : "Unknown";
-          })].join("\t")),
-          ...selected.flatMap(h => comparedReceptors([h.receptorActions]).flatMap(id => {
-            const source = sourceForAction(h, id);
-            return source ? [[h.name, RECEPTORS[id], ACTION_LABELS[documentedAction(h, id)], source.url].join("\t")] : [];
-          })),
-          ...selected.flatMap(h => {
-            const context = MECHANISM_SOURCES[h.slug];
-            return context ? [[h.name, "Mechanism evidence", context.finding, context.url].join("\t")] : [];
-          }),
-          "Unknown = no documented direction for this pairing in the catalog.",
-        ].join("\n")}
-      />
-      <p className="text-xs leading-5 text-ink/40">
-        Half-life bars are on a logarithmic scale across the molecules shown, so a
-        minutes-long native peptide and a once-weekly analog stay legible together.
-        Reference values for the native or representative form.
-      </p>
     </div>
     {children}
     </SelectedGuide>
+  );
+}
+
+function ShareComparison({ selected }: { selected: Hormone[] }) {
+  return (
+    <ShareableToolControls
+      dataText={[
+        ...selected.map(h => `${h.name}\t${h.receptor}\t${h.evidence ?? "Established"}\t${h.halfLife ?? ""}`),
+        "",
+        ["Direct receptor actions", ...selected.map(h => h.name)].join("\t"),
+        ...comparisonTargets(selected).map(id =>
+          [RECEPTORS[id], ...selected.map(h => ACTION_LABELS[documentedAction(h, id)])].join("\t")),
+        ["Receptor affinity", ...selected.map(h => h.name)].join("\t"),
+        ...comparisonTargets(selected).map(id => [RECEPTORS[id], ...selected.map(h => {
+          const binding = RECEPTOR_AFFINITIES[h.slug]?.[id];
+          return binding ? [binding.value, binding.assay, binding.url].join(" · ") : "Unknown";
+        })].join("\t")),
+        ...selected.flatMap(h => comparedReceptors([h.receptorActions]).flatMap(id => {
+          const source = sourceForAction(h, id);
+          return source ? [[h.name, RECEPTORS[id], ACTION_LABELS[documentedAction(h, id)], source.url].join("\t")] : [];
+        })),
+        ...selected.flatMap(h => {
+          const context = MECHANISM_SOURCES[h.slug];
+          return context ? [[h.name, "Mechanism evidence", context.finding, context.url].join("\t")] : [];
+        }),
+        "Unknown = no documented direction for this pairing in the catalog.",
+      ].join("\n")}
+    />
   );
 }
 
