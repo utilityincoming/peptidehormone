@@ -213,12 +213,22 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     ...pramlintideAssay,
     actions: { CALCR: "cellActivation" },
     finding: "At the human calcitonin receptor, Novo Nordisk researchers measured an EC50 of 70 pM for pramlintide in a luciferase assay. Table 4 reports binding separately.",
+  }, {
+    actions: { AMY1: "cellActivation" },
+    title: "Briere et al., human receptor functional activity, Table S1",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640043/#mmc1",
+    finding: "The eloralintide development group measured a cAMP response to pramlintide at human AMY1 with a geometric mean EC50 of 38.0 pM.",
   }],
   "eloralintide": [{
     actions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
     title: "Eloralintide discovery and receptor pharmacology",
     url: "https://pubmed.ncbi.nlm.nih.gov/41109426/",
     finding: "Human receptor assays showed activation at AMY1 with higher potency than at the calcitonin receptor.",
+  }, {
+    actions: { AMY3: "cellActivation" },
+    title: "Briere et al., human receptor functional activity, Table S1",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640043/#mmc1",
+    finding: "The eloralintide development group measured a cAMP response to eloralintide at human AMY3 with a geometric mean EC50 of 253.8 pM.",
   }],
   "amycretin": [{
     actions: { AMY: "agonist", GLP1R: "agonist", CALCR: "agonist" },

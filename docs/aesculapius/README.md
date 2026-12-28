@@ -284,7 +284,7 @@ Run `python -B scripts/render-peptide-states.py` with the same PyMOL environment
 
 ## Receptor atlas and family maps
 
-The [atlas registry](../../src/lib/atlas.ts) supplies 56 receptor routes, search results and sitemap entries. The 52 structure pages share 72 distinct depositions. AVPR1B, NPR2, HN_COMPLEX and IRR use interactive schematics. The [structure list](../../src/lib/atlas-structures.ts) records each model and its detail views. The [evidence selector](../../src/lib/atlas-evidence.ts) supports 112 pairings with an action source and three with binding evidence alone. Both the receptor pages and hormone profiles use this selector for reciprocal links.
+The [atlas registry](../../src/lib/atlas.ts) supplies 56 receptor routes, search results and sitemap entries. The 52 structure pages share 72 distinct depositions. AVPR1B, NPR2, HN_COMPLEX and IRR use interactive schematics. The [structure list](../../src/lib/atlas-structures.ts) records each model and its detail views. The [evidence selector](../../src/lib/atlas-evidence.ts) supports 114 pairings with an action source and three with binding evidence alone. Both the receptor pages and hormone profiles use this selector for reciprocal links.
 
 | Receptor | Depositions in display order | Shared receptor positions |
 | --- | --- | ---: |

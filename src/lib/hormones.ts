@@ -621,7 +621,7 @@ const BASE: Entry[] = [
     class: "Amylin analog (synthetic 37 aa peptide)",
     source: "Synthetic analog of human amylin",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
-    receptorActions: { AMY: "agonist", AMY3: "cellActivation", CALCR: "cellActivation" },
+    receptorActions: { AMY: "agonist", AMY3: "cellActivation", CALCR: "cellActivation", AMY1: "cellActivation" },
     mechanism:
       "Pramlintide acts at amylin receptors. The Symlin label describes slower gastric emptying, reduced post-meal glucagon secretion and increased satiety. Its approved use is alongside mealtime insulin.",
     facts: [
@@ -722,7 +722,7 @@ const BASE: Entry[] = [
     class: "Selective long-acting amylin analog (acylated 37 aa peptide)",
     source: "Synthetic; engineered amylin analog (Eli Lilly, LY3841136)",
     receptor: "Amylin receptors (calcitonin receptor + RAMP), AMY1-selective",
-    receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist", GLP1R: "unknown" },
+    receptorActions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist", GLP1R: "unknown", AMY3: "cellActivation" },
     mechanism:
       "Eloralintide is a 37-residue amylin analog. In cell assays it activated human AMY1 more strongly than the calcitonin receptor alone. Those assays leave its activity at GLP-1R unresolved.",
     facts: [
