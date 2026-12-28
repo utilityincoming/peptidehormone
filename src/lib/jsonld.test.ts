@@ -1,6 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { hormoneLd, insightLd, primerLd, standalonePageLd, toolLd } from "./jsonld";
+import { ATLAS, atlasPath } from "./atlas";
+import { atlasEvidence } from "./atlas-evidence";
+import { bindingEvidence } from "./comparison-matrix";
+import { hormoneLd, insightLd, primerLd, receptorLd, SITE_URL, standalonePageLd, toolLd } from "./jsonld";
 import { HORMONES, getHormone } from "./hormones";
 import { INSIGHTS } from "./insights";
 import { getFamily } from "./families";
@@ -80,4 +83,44 @@ it("adds Drug only for approved records", () => {
   const drug = (slug: string) => graphOf(hormoneLd(getHormone(slug)!)).some(n => n["@type"] === "Drug");
   assert.equal(drug("semaglutide"), true);
   assert.equal(drug("retatrutide"), false);
+});
+
+it("keeps receptor subjects distinct from the molecules and records listed on each page", () => {
+  const proteins = new Set<string>();
+  for (const entry of ATLAS) {
+    const family = getFamily(entry.family)!;
+    const rows = HORMONES.flatMap(h => {
+      const source = atlasEvidence(h, entry.id);
+      return source ? [{ h, source, ...bindingEvidence(h, entry.id) }] : [];
+    });
+    const url = SITE_URL + atlasPath(entry.id);
+    const [page, crumbs] = graphOf(receptorLd(entry, family, rows));
+    assert.equal(page["@type"], "CollectionPage");
+    assert.equal(page["@id"], url);
+    assert.deepEqual(page.breadcrumb, { "@id": crumbs["@id"] });
+    assert.deepEqual((crumbs.itemListElement as Node[]).map(c => c.item),
+      [SITE_URL + "/", SITE_URL + "/families", SITE_URL + "/families/" + entry.family, url]);
+    const subject = page.about as Node;
+    assert.equal(subject["@id"], url + "#receptor");
+    assert.equal(subject.name, entry.name);
+    if (["AMY", "IRR", "HN_COMPLEX"].includes(entry.id)) {
+      assert.equal(subject["@type"], "DefinedTerm");
+      assert.equal(subject.sameAs, undefined);
+    }
+    if (entry.id === "HN_COMPLEX") assert.equal(subject.alternateName, undefined);
+    const sources = new Set(rows.flatMap(({ source, binding }) =>
+      binding ? [source.url, binding.url] : [source.url]));
+    assert.deepEqual((page.citation as Node[]).map(c => c.url), [...sources]);
+    if (subject.sameAs) {
+      assert.equal(subject["@type"], "Protein");
+      const accession = (subject.identifier as Node).value;
+      assert.equal(subject.sameAs, `https://www.uniprot.org/uniprotkb/${accession}/entry`);
+      assert.ok(sources.has(subject.sameAs + "#function"));
+      proteins.add(String(accession));
+    }
+    const molecules = rows.map(({ h }) => SITE_URL + "/hormones/" + h.slug);
+    assert.deepEqual(((page.mainEntity as Node).itemListElement as Node[]).map(item => item.url), molecules);
+    assert.deepEqual((page.mentions as Node[]).map(m => m["@id"]), molecules.map(m => m + "#substance"));
+  }
+  assert.equal(proteins.size, 43);
 });

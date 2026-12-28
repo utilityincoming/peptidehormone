@@ -8,7 +8,7 @@ import { BindingPlate } from "@/components/atlas/BindingPlate";
 import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
 import { JsonLd } from "@/components/JsonLd";
 import { ATLAS, atlasEntry, atlasPath, receptorClass, receptorRowId } from "@/lib/atlas";
-import { collectionLd } from "@/lib/jsonld";
+import { receptorLd } from "@/lib/jsonld";
 import { getFamily } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
 import { figureRegistry } from "@/lib/figure-registry";
@@ -34,7 +34,6 @@ export default async function ReceptorPage({ params }: Props) {
   const entry = atlasEntry((await params).slug);
   if (!entry) notFound();
   const family = getFamily(entry.family)!;
-  const path = atlasPath(entry.id);
   const ligands = HORMONES.flatMap(h => {
     const source = atlasEvidence(h, entry.id);
     return source ? [{ h, source, action: source.action, ...bindingEvidence(h, entry.id) } as const] : [];
@@ -50,12 +49,7 @@ export default async function ReceptorPage({ params }: Props) {
   const includesInactive = ligands.some(l => l.action === "inactive");
 
   return <>
-    <JsonLd data={collectionLd({
-      name: entry.name, description: entry.lead, path,
-      items: ligands.map(({ h }) => ({ name: h.name, path: `/hormones/${h.slug}` })),
-      crumbs: [{ name: "Home", path: "/" }, { name: "Families", path: "/families" },
-        { name: family.name, path: `/families/${entry.family}` }, { name: entry.name, path }],
-    })} />
+    <JsonLd data={receptorLd(entry, family, ligands)} />
     <SiteHeader />
     <AtlasEngagement receptor={entry.id} className={styles.page}>
       <section className={styles.hero}>
