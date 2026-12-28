@@ -37,6 +37,7 @@ export interface SearchRecord {
    */
   weight: number;
   catalogNames?: { key: string; name: NameMatch }[];
+  receptorKeys?: string[];
   matchedName?: NameMatch;
 }
 
@@ -116,6 +117,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
     records.push({
       id: `receptor:${entry.id}`, kind: "Receptor",
       title: `${entry.name} (${entry.symbol})`, subtitle: truncate(entry.lead),
+      receptorKeys: [entry.symbol, entry.id, entry.name].map(normalizeName),
       href: atlasPath(entry.id), keywords: `receptor atlas ${entry.id.toLowerCase()}`, weight: 4,
     });
   }
@@ -248,7 +250,9 @@ export function searchRecords(
       });
       continue;
     }
-    const score = scoreRecord(record, tokens);
+    // Exact catalog names (including Humanin) win ties with atlas symbols.
+    // Only normalize the complete identifier or name, preserving multi-word AND search.
+    const score = record.receptorKeys?.includes(nameKey) ? 999 : scoreRecord(record, tokens);
     if (score > 0) scored.push({ record, score });
   }
 

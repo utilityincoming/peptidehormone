@@ -65,7 +65,7 @@ export function SearchTypeFilters({ selected, counts, onSelect, disabled = false
 }) {
   return <div role="group" aria-label="Result type" data-search-types-empty={counts?.all === 0 || undefined} className="search-types">
     {(Object.keys(SEARCH_TYPES) as ResultType[]).map(type => (
-      <button disabled={disabled} key={type} type="button" aria-label={SEARCH_TYPES[type]}
+      <button disabled={disabled} key={type} type="button"
         title={counts ? `${counts[type]} ${counts[type] === 1 ? "match" : "matches"}` : undefined}
         aria-pressed={selected === type} onClick={() => onSelect(type)}>
         {SEARCH_TYPES[type]}{counts && <span className="search-count" aria-hidden="true">{counts[type]}</span>}

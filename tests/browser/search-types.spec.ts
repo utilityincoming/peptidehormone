@@ -146,3 +146,18 @@ test("homepage chips go straight to molecule profiles", async ({ page }) => {
   await chips.filter({ hasText: "Oxytocin" }).click();
   await expect(page).toHaveURL(/\/hormones\/oxytocin$/);
 });
+
+test("quick search and full results agree on receptor symbols and ambiguous names", async ({ page }) => {
+  for (const [query, href] of [
+    ["SSTR-5", "/receptors/sstr5"], ["GHR", "/receptors/ghr"], ["Humanin", "/hormones/humanin"],
+  ]) {
+    await page.goto("/search?q=" + query);
+    await expect(page.locator("main li a").first()).toHaveAttribute("href", href);
+    await page.getByRole("button", { name: "Search the reference" }).click();
+    const input = page.getByRole("dialog").getByRole("searchbox");
+    await input.fill(query);
+    await expect(page.locator('dialog [data-index="0"]')).toBeVisible();
+    await input.press("Enter");
+    await expect(page).toHaveURL(href);
+  }
+});
