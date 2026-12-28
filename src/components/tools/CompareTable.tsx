@@ -56,11 +56,11 @@ function setDiffOnly(enabled: boolean) {
   const url = new URL(window.location.href);
   if (enabled) url.searchParams.set("diff", "1");
   else url.searchParams.delete("diff");
-  window.history.replaceState(null, "", url);
+  window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(diffChanged));
 }
 
-export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRemove?: (slug: string) => void }) {
+export function CompareTable({ hormones, toolbar }: { hormones: Hormone[]; toolbar?: ReactNode }) {
   const nextFigure = figureRegistry();
   const diffOnly = useSyncExternalStore(subscribe,
     () => new URLSearchParams(window.location.search).get("diff") === "1", () => false);
@@ -158,9 +158,27 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
     },
   ];
 
+  const filter = (
+    <label className={`flex min-h-11 cursor-pointer items-center gap-3 font-medium${toolbar ? "" : " my-4"}`}>
+      <input data-compare-differences disabled={hormones.length < 2} type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
+    </label>
+  );
+
   return (
     <>
-    <div className="grid grid-cols-2 gap-2 sm:gap-4">
+    {toolbar && (
+      <div className="comparison-toolbar">
+        {filter}
+        {toolbar}
+        <nav aria-label="Comparison sections">
+          <a href="#comparison-profiles">Profiles</a>
+          {hormones.length === 2 && <a href="#half-life-model">Half-life</a>}
+          <a href="#molecular-comparison">Receptors &amp; sequence</a>
+          <a href="#comparison-fields">Properties</a>
+        </nav>
+      </div>
+    )}
+    <div id={toolbar ? "comparison-profiles" : undefined} className="grid grid-cols-2 gap-2 sm:gap-4">
       {hormones.map(h => {
         const row = regulatoryFor(h.slug);
         const status = row && regulatoryMeta(row.status);
@@ -177,13 +195,11 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
       })}
     </div>
     {hormones.length === 2 && <HalfLifeOverlay hormones={hormones} n={nextFigure()} />}
-    <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 font-medium">
-      <input data-compare-differences disabled={hormones.length < 2} type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show differing rows only
-    </label>
+    {!toolbar && filter}
     {!hormones.length && <p data-compare-empty>Choose a molecule to inspect its comparison fields.</p>}
     <ComparisonInstructions />
     <MolecularComparison hormones={hormones} diffOnly={diffOnly} n={nextFigure()} />
-    <ComparisonScroll label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
+    <ComparisonScroll id={toolbar ? "comparison-fields" : undefined} label="Molecule comparison fields" className="mt-4 overflow-x-auto reference-card">
       <table className="pair-fields w-full border-separate border-spacing-0 text-left">
         <thead>
           <tr>
@@ -195,8 +211,7 @@ export function CompareTable({ hormones, onRemove }: { hormones: Hormone[]; onRe
                     {h.name}
                   </div>
                   {h.abbr && <div className="font-mono text-xs text-ink/40">{h.abbr}</div>}
-                </Link>{" "}
-                {onRemove && <button className="mt-1 inline-flex min-h-11 items-center text-xs text-secondary underline sm:mt-2 sm:min-h-0" onClick={() => onRemove(h.slug)} aria-label={`Remove ${h.name}`}>Remove</button>}
+                </Link>
               </th>
             ))}
           </tr>

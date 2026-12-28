@@ -165,3 +165,53 @@ for (const route of ["/compare/semaglutide-vs-tirzepatide", "/tools/compare?ids=
     await expect(rows).toHaveCount(count);
   });
 }
+
+test("edit a pair, inspect a section and share the filtered selection", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/tools/compare?ids=oxytocin,vasopressin&ref=guide");
+  await expect(page).toHaveTitle(/Peptide Comparison Tool/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com/tools/compare");
+  const picker = page.getByLabel("Add molecule");
+  const filter = page.getByLabel("Show differing rows only");
+  const jumps = page.getByRole("navigation", { name: "Comparison sections" });
+  const remove = page.getByRole("button", { name: "Remove Oxytocin" });
+  await expect(remove).toBeInViewport();
+  await expect(filter).toBeInViewport();
+  await filter.check();
+  await remove.click();
+  await expect(picker).toBeFocused();
+  await expect(jumps).toHaveCount(0);
+  await picker.selectOption("semaglutide");
+  await expect(filter).toBeChecked();
+  for (const id of ["comparison-profiles", "half-life-model", "molecular-comparison", "comparison-fields"]) {
+    await jumps.locator(`a[href="#${id}"]`).click();
+    await expect(page.locator("#" + id)).toBeInViewport();
+    await expect.poll(() => page.locator("#" + id).evaluate(el =>
+      el.getBoundingClientRect().top >= document.querySelector(".site-masthead")!.getBoundingClientRect().bottom,
+    )).toBe(true);
+  }
+  await page.getByRole("button", {name:"Copy shareable link", exact:true}).click();
+  await expect(page.getByText("Link copied.", {exact:true})).toBeVisible();
+  const url = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(url.searchParams.get("ids")).toBe("vasopressin,semaglutide");
+  expect(url.searchParams.get("ref")).toBe("guide");
+  expect(url.searchParams.get("diff")).toBe("1");
+  expect(url.hash).toBe("#comparison-fields");
+  await picker.selectOption("oxytocin");
+  await expect(jumps.locator('a[href="#half-life-model"]')).toHaveCount(0);
+});
+
+test("a phone keeps both column names below the masthead while scrolling properties", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/tools/compare?ids=oxytocin&ids=vasopressin");
+  const fields = page.locator("#comparison-fields");
+  await fields.locator("tbody tr").nth(4).evaluate(row => row.scrollIntoView());
+  const heading = fields.locator("thead");
+  await expect(heading).toContainText("Oxytocin");
+  await expect(heading).toContainText("Vasopressin");
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  expect(await heading.evaluate(el => Math.abs(el.getBoundingClientRect().top -
+    document.querySelector(".site-masthead")!.getBoundingClientRect().bottom))).toBeLessThan(2);
+});

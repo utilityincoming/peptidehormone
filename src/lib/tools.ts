@@ -30,7 +30,7 @@ export const TOOLS: {
   {
     href: "/tools/compare",
     name: "Analog comparison",
-    blurb: "Put a native hormone beside the analogs engineered from it — receptor, half-life, molecular weight, and evidence tier on one axis.",
+    blurb: "Compare up to eight peptide hormones and analogs by half-life, receptor action, molecular weight and evidence tier. Share a link to your selection.",
     tag: "Structure–activity",
     accent: "text-accent-teal",
     preview: "compare",

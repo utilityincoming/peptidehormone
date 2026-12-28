@@ -9,8 +9,8 @@ export function ComparisonInstructions() {
   return <span className="sr-only" id={hint}>Use Left and Right to scroll across columns, or Home and End to reach either edge.</span>;
 }
 
-export function ComparisonScroll({ label, className, children, disabled = false }: {
-  label: string; disabled?: boolean;
+export function ComparisonScroll({ id, label, className, children, disabled = false }: {
+  id?: string; label: string; disabled?: boolean;
   className: string;
   children: ReactNode;
 }) {
@@ -49,7 +49,7 @@ export function ComparisonScroll({ label, className, children, disabled = false 
 
   if (children == null) return <p data-scroll-empty>Choose comparison records to see the table.</p>;
   return <>
-    <div data-comparison-scroll role="region" data-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
+    <div id={id} data-comparison-scroll role="region" data-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0} aria-label={label} aria-describedby={hint} className={className} onKeyDown={navigate} onFocus={revealControl}>
       {children}
     </div>
     <span className="sr-only" role="status">{position}</span>

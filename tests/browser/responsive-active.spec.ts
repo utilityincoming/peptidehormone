@@ -196,23 +196,30 @@ for (const width of [320, 768, 1280, 1920]) {
         await matrix.press("Home");
         expect(await matrix.evaluate((e) => e.scrollLeft)).toBe(0);
       }
-      const controls = matrix.locator("thead :is(a, button)");
-      await expect(controls).toHaveCount(16);
-      for (const control of await controls.all()) {
-        await page.keyboard.press("Tab");
-        await expect(control).toBeFocused();
-        await expect
-          .poll(() =>
-            control.evaluate((el) => {
-              const box = el.getBoundingClientRect();
-              const hit = document.elementFromPoint(
-                box.x + box.width / 2,
-                box.y + box.height / 2,
-              );
-              return el.contains(hit);
-            }),
-          )
-          .toBe(true);
+      // Check all 16 keyboard targets at their actual tab stops. Removal
+      // buttons now precede the picker, while profile links stay in the table.
+      const links = matrix.locator("thead a");
+      const removals = page.getByRole("button", { name: /^Remove / });
+      await expect(links).toHaveCount(8);
+      await expect(removals).toHaveCount(8);
+      for (const controls of [links, removals]) {
+        if (controls === removals) await page.locator("main nav.crumbs a").focus();
+        for (const control of await controls.all()) {
+          await page.keyboard.press("Tab");
+          await expect(control).toBeFocused();
+          await expect
+            .poll(() =>
+              control.evaluate((el) => {
+                const box = el.getBoundingClientRect();
+                const hit = document.elementFromPoint(
+                  box.x + box.width / 2,
+                  box.y + box.height / 2,
+                );
+                return el.contains(hit);
+              }),
+            )
+            .toBe(true);
+        }
       }
       await page.screenshot({ path: info.outputPath("matrix.png") });
     });

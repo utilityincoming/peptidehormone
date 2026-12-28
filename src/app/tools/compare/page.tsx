@@ -24,17 +24,20 @@ const tool = TOOLS.find(t => t.href === "/tools/compare")!;
 
 export const metadata: Metadata = pageMetadata({
   path: tool.href,
-  title: tool.name,
+  title: "Peptide Comparison Tool — Half-Lives & Receptor Actions",
   description: tool.blurb,
 });
 
 export default async function ComparePage({
   searchParams,
 }: {
-  searchParams: Promise<{ ids?: string }>;
+  searchParams: Promise<{ ids?: string | string[] }>;
 }) {
   const { ids } = await searchParams;
-  const initialSlugs = ids ? ids.split(",").map((s) => s.trim()).filter(Boolean) : undefined;
+  const initialSlugs = (Array.isArray(ids) ? ids : [ids ?? ""])
+    .flatMap(value => value.split(","))
+    .map(slug => slug.trim())
+    .filter(Boolean);
 
   return (
     <>
@@ -51,10 +54,10 @@ export default async function ComparePage({
           </nav>
           <header className="mt-5 max-w-2xl">
             <h1 className="font-display text-4xl font-semibold">Analog comparison</h1>
-            <p className="mt-2 leading-6 text-secondary">Compare half-lives and receptor actions side by side. Choose a lineage or add molecules to explore a different comparison.</p>
+            <p className="mt-2 leading-6 text-secondary">Compare half-lives, receptor actions and evidence for up to eight peptides.</p>
           </header>
 
-          <AnalogComparer key={initialSlugs?.join(",") ?? "default"} initialSlugs={initialSlugs} pairGuides={uniqueComparePairs()}>
+          <AnalogComparer key={initialSlugs.join(",")} initialSlugs={initialSlugs} pairGuides={uniqueComparePairs()}>
 
           <section className="mt-16 max-w-3xl" aria-labelledby="comparison-example">
             <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
