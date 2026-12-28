@@ -5,7 +5,7 @@
 // client command palette (SearchDialog) and the server-rendered /search page,
 // so results are identical whether or not JavaScript runs.
 
-import { ATLAS, atlasPath } from "./atlas";
+import { ATLAS, ATLAS_DIRECTORY, ATLAS_METHOD, atlasPath } from "./atlas";
 import { SEARCH_KIND, type ResultType } from "./search-types";
 import { TOOLS } from "@/lib/tools";
 import { HORMONES } from "@/lib/hormones";
@@ -41,13 +41,25 @@ export interface SearchRecord {
   matchedName?: NameMatch;
 }
 
-const STATIC_PAGES: { title: string; subtitle: string; href: string }[] = [
+const STATIC_PAGES: { title: string; subtitle: string; href: string; keywords?: string }[] = [
   { title: "Catalog", subtitle: "Every molecule, filterable by family and evidence tier.", href: "/catalog" },
   { title: "Insights", subtitle: "Long-form, evidence-led deep-dives.", href: "/insights" },
   { title: "Families", subtitle: "The signaling families and every molecule in each.", href: "/families" },
   { title: "Research-use status", subtitle: "Evidence and regulatory status of research-use peptides.", href: "/available" },
   { title: "Glossary", subtitle: "Peptide-science vocabulary, defined in plain language.", href: "/glossary" },
   { title: "Why peptides", subtitle: "Signalling as language — the idea behind the reference.", href: "/why-peptides" },
+  {
+    title: "Receptor atlas",
+    subtitle: `Browse ${ATLAS.length} receptor profiles by name or symbol.`,
+    href: ATLAS_DIRECTORY,
+    keywords: "directory targets",
+  },
+  {
+    title: "Receptor binding data",
+    subtitle: "Download receptor atlas CSV files with binding measurements, assay conditions and citations.",
+    href: ATLAS_METHOD,
+    keywords: "affinity dataset downloads",
+  },
   { title: "Methodology", subtitle: "How entries are researched and evidence is graded.", href: "/methodology" },
 ];
 
@@ -166,7 +178,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
       title: p.title,
       subtitle: p.subtitle,
       href: p.href,
-      keywords: "page section",
+      keywords: p.keywords ? "page section " + p.keywords : "page section",
       weight: 1,
     });
   }

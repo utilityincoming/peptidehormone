@@ -1,4 +1,4 @@
-import { ATLAS, atlasPath, ligandRowId, receptorRowId } from "./atlas";
+import { ATLAS, ATLAS_METHOD, atlasPath, ligandRowId, receptorRowId } from "./atlas";
 import { atlasEvidence } from "./atlas-evidence";
 import { bindingEvidence } from "./comparison-matrix";
 import { HORMONES } from "./hormones";
@@ -6,7 +6,7 @@ import { SITE_URL } from "./jsonld";
 
 export const ATLAS_DATE = "2026-12-28";
 export const ATLAS_VERSION = `${ATLAS_DATE}-r2`;
-export const ATLAS_METHOD = "/methodology#receptor-binding";
+export { ATLAS_METHOD };
 
 // Keep bounds, tested forms and multi-value reports intact, including mixed units.
 export const atlasRecords = ATLAS.flatMap(entry => HORMONES.flatMap(h => {

@@ -70,3 +70,13 @@ test("oxytocin uses the dark receptor ink in both inline plates", async ({ page 
     await expect(page.locator(selector).first()).toHaveCSS("stroke", "rgb(97, 109, 173)");
   }
 });
+
+test("selected search counts keep contrast in both themes", async ({ page }) => {
+  await page.goto("/search?q=receptor+atlas");
+  await expect(page.locator('.search-masthead [aria-pressed="true"] .search-count')).toBeVisible();
+  for (const colorScheme of ["dark", "light"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.evaluate(() => document.fonts.ready);
+    expect(await contrastViolations(page), colorScheme).toEqual([]);
+  }
+});

@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { ATLAS, atlasPath, type AtlasId } from "@/lib/atlas";
+import { ATLAS, ATLAS_DIRECTORY, atlasPath, type AtlasId } from "@/lib/atlas";
 import { FAMILY_MAPS, type MapSlug } from "@/lib/family-maps";
 import { getFamily } from "@/lib/families";
 import { inkPairForFamily } from "@/lib/figure-palette";
@@ -62,7 +62,7 @@ export function FamilyHero({ slug, count, n }: { slug: MapSlug; count: number; n
     </Container>
     <nav className={styles.strip} aria-label="Receptor atlas">
       <Container>
-        <Link href="/families#receptors">Receptor atlas <span aria-hidden>→</span></Link>
+        <Link href={ATLAS_DIRECTORY}>Receptor atlas <span aria-hidden>→</span></Link>
         {ATLAS.filter(r => (receptors as AtlasId[]).includes(r.id)).map(r =>
           <Link key={r.id} href={atlasPath(r.id)}>{r.symbol}</Link>)}
       </Container>

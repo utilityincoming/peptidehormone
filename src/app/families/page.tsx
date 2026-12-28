@@ -6,7 +6,7 @@ import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import { FamilyEmblem } from "@/components/FamilyEmblem";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionLd } from "@/lib/jsonld";
-import { ATLAS, atlasPath } from "@/lib/atlas";
+import { ATLAS, ATLAS_METHOD, atlasPath } from "@/lib/atlas";
 import { FAMILIES } from "@/lib/families";
 import { hormonesByFamily } from "@/lib/hormones";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -90,8 +90,13 @@ export default function FamiliesPage() {
           </div>
         </Container>
         <Container className="border-t border-ink/10 py-10">
-          <nav id="receptors" aria-label="Receptor atlas">
-            <h2 className="font-display text-2xl">Receptor atlas</h2>
+          <nav id="receptors" aria-label="Receptor atlas" className="scroll-mt-24">
+            <div className="flex flex-wrap items-center justify-between gap-x-6">
+              <h2 className="font-display text-2xl">Receptor atlas</h2>
+              <Link href={ATLAS_METHOD} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                Binding data, CSVs and methods
+              </Link>
+            </div>
             <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {ATLAS.map(r => <li key={r.id}>
                 <Link href={atlasPath(r.id)} className="text-accent underline underline-offset-4">{r.name} ({r.symbol})</Link>

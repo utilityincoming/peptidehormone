@@ -161,3 +161,20 @@ test("quick search and full results agree on receptor symbols and ambiguous name
     await expect(page).toHaveURL(href);
   }
 });
+
+test("quick search reaches the atlas directory and dataset sections", async ({ page }) => {
+  for (const [query, path, heading] of [
+    ["receptor atlas", "/families#receptors", "Receptor atlas"],
+    ["atlas CSV", "/methodology#receptor-binding", "Receptor binding data"],
+  ]) {
+    await page.goto("/search?q=" + encodeURIComponent(query));
+    await expect(page.locator("main li a").first()).toHaveAttribute("href", path);
+    await page.getByRole("button", { name: "Search the reference" }).click();
+    const input = page.getByRole("dialog").getByRole("searchbox");
+    await input.fill(query);
+    await expect(page.locator('dialog [data-index="0"]')).toContainText(heading);
+    await input.press("Enter");
+    await expect(page).toHaveURL(path);
+    await expect(page.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
+  }
+});

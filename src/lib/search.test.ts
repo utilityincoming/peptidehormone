@@ -101,6 +101,16 @@ describe("catalog name lookups", () => {
 });
 
 describe("receptor lookup", () => {
+  it("distinguishes the directory from the downloadable evidence", () => {
+    for (const query of ["atlas", "receptor atlas", "receptor directory"]) {
+      assert.equal(searchRecords(query)[0]?.href, "/families#receptors", query);
+    }
+    for (const query of ["atlas CSV", "receptor atlas download", "binding measurements", "receptor binding data", "binding affinity"]) {
+      assert.equal(searchRecords(query)[0]?.href, "/methodology#receptor-binding", query);
+    }
+    assert.deepEqual(searchRecords("atlas CSV", SEARCH_INDEX, { kind: "Receptor" }), []);
+  });
+
   it("resolves every atlas symbol, identifier and full name", () => {
     for (const { id, symbol, name } of ATLAS) {
       for (const query of new Set([symbol, id, name])) {
