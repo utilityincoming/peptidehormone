@@ -83,3 +83,4 @@ Minor,"Supplemental half-life dataset",src/app/tools/half-life/page.tsx,"Publish
 Minor,"Supplemental citation exports",src/components/CitePage.tsx,"Offer anonymous page and dataset citations in Vancouver, APA, BibTeX and RIS"
 Minor,"Supplemental monograph quick facts",src/components/MonographSummary.tsx,"Unify monograph quick facts with evidence, status and receptor jumps"
 Minor,"Supplemental reading path itineraries",src/components/EssayAnchor.tsx,"Show path position and itinerary in essays and link majority paths from families"
+Minor,"Supplemental canonical essay links",src/lib/insights.ts,"Use indexed essays in generic rails while retaining specific editorial links"

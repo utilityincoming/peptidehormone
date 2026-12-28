@@ -56,3 +56,9 @@ test("search, structured data and share previews use the registry summary and re
     if (post.updated) assert.ok(post.updated > post.published, post.slug);
   }
 });
+
+test("generic deep dives recommend the indexed article for each subject", () => {
+  for (const slug of new Set(INSIGHTS.flatMap(post => post.hormones ?? []))) {
+    for (const post of insightsForHormone(slug)) assert.equal(canonicalEssay(post),post.slug);
+  }
+});
