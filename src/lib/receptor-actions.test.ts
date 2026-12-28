@@ -12,7 +12,7 @@ test("all catalog entries have a receptor assessment", () => {
 
 test("receptor actions preserve complexes, clearance, ligand traps, and missing evidence", () => {
   const profile = (slug: string) => getHormone(slug)!.receptorActions;
-  assert.deepEqual(comparedReceptors([profile("amylin")]), ["AMY"]);
+  assert.deepEqual(comparedReceptors([profile("amylin")]), ["AMY", "AMY3", "CALCR"]);
   assert.equal(receptorAction(profile("igf-2"), "IGF2R"), "clearance");
   assert.equal(profile("follistatin"), "indirect");
   assert.equal(receptorAction(profile("mgf"), "IGF1R"), "inactive");
@@ -69,4 +69,34 @@ test("binding records retain ligand identity, source, assay and reported scale",
     }
   }
   assert.equal(RECEPTOR_AFFINITIES["bpc-157"], undefined);
+});
+
+test("every catalog direction has a matching source, including proposed actions", async () => {
+  const { documentedAction } = await import("./receptor-sources");
+  const { atlasEvidence } = await import("./atlas-evidence");
+  for (const h of HORMONES) {
+    for (const target of comparedReceptors([h.receptorActions])) {
+      assert.equal(documentedAction(h, target), receptorAction(h.receptorActions, target), h.slug + "/" + target);
+    }
+  }
+  const ara = getHormone("ara-290")!;
+  assert.equal(documentedAction(ara, "IRR"), "proposedAgonist");
+  assert.equal(atlasEvidence(ara, "IRR")?.label, "Proposed agonist");
+});
+
+test("functional EC50 stays separate from binding and untested receptor subtypes", async () => {
+  const { documentedAction, sourceForAction } = await import("./receptor-sources");
+  const { RECEPTOR_AFFINITIES } = await import("./receptor-affinities");
+  for (const [slug, target, potency] of [
+    ["amylin", "AMY3", "0.51 nM"], ["amylin", "CALCR", "3.5 nM"],
+    ["pramlintide", "AMY3", "5 pM"], ["pramlintide", "CALCR", "70 pM"],
+    ["calcitonin", "AMY3", "6.3 nM"],
+  ] as const) {
+    const h = getHormone(slug)!;
+    assert.equal(documentedAction(h, target), "cellActivation");
+    assert.ok(sourceForAction(h, target)?.finding.includes(potency));
+    assert.equal(documentedAction(h, "AMY1"), "unknown");
+  }
+  assert.equal(RECEPTOR_AFFINITIES.amylin?.CALCR, undefined);
+  assert.equal(RECEPTOR_AFFINITIES.pramlintide?.AMY3?.value, "IC50 0.114 nM");
 });

@@ -64,11 +64,12 @@ test("compares label-reported binding independently of receptor action", async (
   await expect(row.getByRole("link", {name:"IC50 1.5 nM"})).toBeVisible();
 });
 
-test("binding-only receptor rows keep action and missing measurements independent", async ({ page }) => {
+test("cell activation, binding and missing measurements stay independent", async ({ page }) => {
   await page.goto("/tools/compare?ids=pramlintide,bpc-157");
   const matrix = page.getByRole("table", { name: "Direct receptor actions by molecule" });
   const pair = matrix.getByRole("row", { name: /^AMY3 receptor/ });
-  await expect(pair.locator(".action-label")).toHaveText(["Unknown", "Unknown"]);
+  await expect(pair.locator(".action-label")).toHaveText(["Activates in cell models", "Unknown"]);
+  await expect(pair.locator(".action-label a")).toHaveAttribute("href", /PMC11284788\/#tbl3/);
   await expect(pair.getByRole("link", {name: "IC50 0.114 nM"})).toHaveAttribute("href", /25914609/);
   await expect(pair.getByRole("cell").first()).toContainText("125I-rat amylin");
   await expect(pair.getByRole("cell").last()).toContainText("Affinity · Unknown");
@@ -214,4 +215,16 @@ test("a phone keeps both column names below the masthead while scrolling propert
   await expect(heading).toBeInViewport({ ratio: 1 });
   expect(await heading.evaluate(el => Math.abs(el.getBoundingClientRect().top -
     document.querySelector(".site-masthead")!.getBoundingClientRect().bottom))).toBeLessThan(2);
+});
+
+test("ARA-290 keeps the proposed mechanism in the profile, matrix and export", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/hormones/ara-290");
+  await expect(page.locator(".profile-actions .action-label")).toHaveText("Proposed agonist");
+  await page.goto("/tools/compare?ids=ara-290,bpc-157");
+  const matrix = page.getByRole("table", { name: "Direct receptor actions by molecule" });
+  await expect(matrix.locator(".action-label")).toHaveText(["Proposed agonist", "Unknown"]);
+  await page.getByRole("button", { name: "Copy data", exact: true }).click();
+  await expect(page.getByText("Data copied.", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("EPOR–CD131 heteroreceptor\tProposed agonist\tUnknown");
 });

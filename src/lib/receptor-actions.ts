@@ -25,6 +25,7 @@ export const RECEPTORS = {
 export type ReceptorId = keyof typeof RECEPTORS;
 export const ACTION_LABELS = {
   agonist: "Activates",
+  proposedAgonist: "Proposed agonist",
   antagonist: "Blocks",
   cellActivation: "Activates in cell models",
   clearance: "Clearance",

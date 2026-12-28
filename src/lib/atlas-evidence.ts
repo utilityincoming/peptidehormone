@@ -7,7 +7,7 @@ export function atlasEvidence(h: Hormone, id: ReceptorId) {
   const source = sourceForAction(h, id);
   if (source) {
     const action = documentedAction(h, id);
-    return { ...source, action, label: id === "IRR" ? "Proposed agonist" : ACTION_LABELS[action] };
+    return { ...source, action, label: ACTION_LABELS[action] };
   }
   if (id !== "CDH13" && id !== "VSIG4" && id !== "IL22RA2") return;
   const measurement = RECEPTOR_AFFINITIES[h.slug]?.[id];
