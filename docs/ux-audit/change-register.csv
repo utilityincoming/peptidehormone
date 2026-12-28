@@ -91,3 +91,4 @@ Minor,"Supplemental site search",src/lib/search.ts,"Label reference results, sug
 Minor,"Supplemental corrections and evidence",src/lib/corrections.ts,"Connect 13 dated corrections to their pages and disclose PK estimate limits"
 Minor,"Supplemental directory payload",src/app/compare/page.tsx,"Trim repeated markup and prefetch work on large directories"
 Minor,"Supplemental reading journeys",src/components/EssayAnchor.tsx,"Show itinerary progress and a specific next reference for each of 24 paths"
+Minor,"Supplemental reading position after #483",src/components/EssayAnchor.tsx,"Keep the essay count visible and show progress in the expanded itinerary. Place the comparison revision date after the pair picker. Verified all 86 affected mobile openings against #482."

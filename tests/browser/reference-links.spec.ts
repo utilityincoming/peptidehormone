@@ -21,7 +21,12 @@ test("reading itinerary and path destination work without scripts", async ({brow
   try {
     await page.goto("/insights/the-first-word");
     const itinerary = page.locator("[data-reading-itinerary]");
+    await expect(itinerary.locator("summary")).toContainText("Essay 1 of 3");
+    const progress = itinerary.locator("[data-path-progress]");
+    await expect(progress).toBeHidden();
     await itinerary.locator("summary").click();
+    await expect(progress).toBeVisible();
+    await expect(progress.locator("span")).toHaveCount(3);
     await expect(itinerary.locator('[aria-current="step"]')).toHaveCount(1);
     await expect(itinerary.locator("ol a")).toHaveCount(2);
     await itinerary.getByRole("link",{name:/View the full path/}).click();
