@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, SiteFooter, SiteHeader } from "@/components/site";
 import { AskResearch } from "@/components/AskResearch";
+import { AtlasDownloads } from "@/components/atlas/AtlasDownloads";
 import { BindingPlate } from "@/components/atlas/BindingPlate";
 import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
 import { JsonLd } from "@/components/JsonLd";
@@ -120,6 +121,7 @@ export default async function ReceptorPage({ params }: Props) {
               ) : <div className={styles.affinityNote}>Affinity · {affinity}</div>}
             </li>)}
           </ul>
+          <AtlasDownloads />
           <AskResearch source="receptor" topic={entry.symbol}
             question={`Which effects of ${entry.symbol} (${entry.name}) have been shown in humans, and which come only from cell or animal studies? Cite the primary studies.`} />
         </section>
