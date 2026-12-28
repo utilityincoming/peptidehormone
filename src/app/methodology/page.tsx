@@ -175,6 +175,10 @@ export default function Methodology() {
                   activation. The evidence and assay links may point to different studies.
                 </P>
                 <P>
+                  Follow <code>atlas_entry_url</code> to the molecule’s evidence in the receptor atlas.
+                  Use <code>monograph_entry_url</code> to find that receptor in the molecule’s monograph.
+                </P>
+                <P>
                   Cite as Peptide Hormone, <Em>Receptor atlas</Em>, version {ATLAS_VERSION}.
                   Include the file name and cite the linked source for each measurement you use.
                   The links below serve the current version. Save a copy to reproduce your analysis.

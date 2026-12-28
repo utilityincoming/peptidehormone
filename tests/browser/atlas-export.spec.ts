@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { ATLAS_METHOD, ATLAS_VERSION, atlasCsv, atlasDownloads } from "../../src/lib/atlas-export";
+import { ATLAS_DATE, ATLAS_METHOD, ATLAS_VERSION, atlasCsv, atlasDownloads } from "../../src/lib/atlas-export";
 
 test.use({ javaScriptEnabled: false });
 
 test("atlas CSV downloads and citation guidance work without scripts", async ({ page, request }) => {
   await page.goto("/receptors/glp1r");
+  await expect(page.locator(`time[datetime="${ATLAS_DATE}"]`).filter({ hasText: ATLAS_VERSION })).toHaveCount(1);
   for (const { file, rows } of atlasDownloads) {
     const href = "/data/receptor-atlas/" + file;
     const response = await request.get(href);
@@ -22,4 +23,22 @@ test("atlas CSV downloads and citation guidance work without scripts", async ({ 
   await expect(page.locator("#receptor-binding:target")).toBeInViewport();
   await expect(page.locator("#receptor-binding a[download]")).toHaveCount(2);
   expect((await request.get("/data/receptor-atlas/unknown.csv")).status()).toBe(404);
+});
+
+test("CSV links focus the same pairing in both references without scripts", async ({ page }) => {
+  const rows = atlasDownloads.find(d => d.file === "evidence.csv")!.rows;
+  for (const status of ["measured", "unavailable", "negative_assay", "family_level"]) {
+    const row = rows.find(r => r.binding_status === status)!;
+    for (const [url, overview] of [
+      [row.atlas_entry_url, row.receptor_url],
+      [row.monograph_entry_url, row.molecule_url],
+    ]) {
+      const { pathname, hash } = new URL(url);
+      await page.goto(pathname + hash);
+      const target = page.locator(":target");
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", overview);
+    }
+  }
 });

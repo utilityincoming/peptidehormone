@@ -27,6 +27,21 @@ test("exports one row per atlas pairing with the original assay, scale and citat
   assert.equal(atlasRecords.filter(r => r.binding_status === "unavailable").length, 15);
 });
 
+test("each CSV appends unique evidence links and retains the overview URLs", () => {
+  for (const { rows } of atlasDownloads) {
+    assert.deepEqual(Object.keys(rows[0]).slice(-2), ["atlas_entry_url", "monograph_entry_url"]);
+    assert.equal(new Set(rows.map(row => row.atlas_entry_url)).size, rows.length);
+    assert.equal(new Set(rows.map(row => row.monograph_entry_url)).size, rows.length);
+    for (const row of rows) {
+      const receptor = row.receptor_id.toLowerCase();
+      assert.equal(new URL(row.receptor_url).pathname, "/receptors/" + receptor);
+      assert.equal(new URL(row.molecule_url).pathname, "/hormones/" + row.molecule_id);
+      assert.equal(row.atlas_entry_url, row.receptor_url + "#ligand-" + row.molecule_id);
+      assert.equal(row.monograph_entry_url, row.molecule_url + "#receptor-" + receptor);
+    }
+  }
+});
+
 test("CSV quotes cells, protects spreadsheet formulas and preserves Unicode", () => {
   const csv = atlasCsv([{ ...atlasRecords[0], finding: 'a, "β"\nline', molecule_name: " =1+1" }]);
   assert.ok(csv.includes('"a, ""β""\nline"'));
@@ -36,6 +51,7 @@ test("CSV quotes cells, protects spreadsheet formulas and preserves Unicode", ()
 
 test("review changes and bump the export version when the snapshot changes", () => {
   const snapshots: Record<string, string> = {
+    "2026-12-28-r2": "85ed6124653222e90e5e29df5bc67a0da1b96e5a09554fde9a9d8102e67555aa",
     "2026-12-28": "9f1b12581d20d54a80b0f901b0ffcbd2ea7b1a8b2c56ca045f8e069e79e0b71e",
   };
   assert.equal(createHash("sha256").update(atlasCsv(atlasRecords)).digest("hex"), snapshots[ATLAS_VERSION]);
