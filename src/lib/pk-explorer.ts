@@ -3,6 +3,8 @@ import { HORMONES } from "./hormones";
 export const PK_VERSION = "2026-12-28";
 // Only map the cited product or study. Never infer route from a molecule's usual use.
 const human: Record<string,string> = {
+  liraglutide: "Subcutaneous", exenatide: "Subcutaneous", "pt-141": "Subcutaneous",
+  leuprolide: "Intravenous", oxytocin: "Unspecified", secretin: "Intravenous",
   semaglutide: "Subcutaneous", tirzepatide: "Subcutaneous", pramlintide: "Subcutaneous",
   retatrutide: "Subcutaneous", cagrilintide: "Subcutaneous", eloralintide: "Subcutaneous",
   brenipatide: "Unspecified", goserelin: "Unspecified", octreotide: "Unspecified",
@@ -10,6 +12,8 @@ const human: Record<string,string> = {
   tesamorelin: "Subcutaneous", "cjc-1295": "Subcutaneous", ipamorelin: "Intravenous",
 };
 const other: Record<string,[string,string]> = {
+  "growth-hormone": ["Human","Endogenous"], amylin: ["Human","Infusion"],
+  pth: ["Human","Endogenous"], hcg: ["Human","Endogenous"],
   "tb-500": ["Horse","Unspecified"], "aod-9604": ["Pig","Intravenous"],
   humanin: ["Rodent analog","Unspecified"], "mots-c": ["Human","Endogenous"],
   "ss-31": ["Unspecified","Subcutaneous"],
@@ -31,9 +35,9 @@ export const pkRows = HORMONES.map(h => {
   const { slug, name, halfLife, pkNote, pkSources } = h;
   const [species, route] = human[slug] ? ["Human", human[slug]] : other[slug] ?? ["Unspecified","Unspecified"];
   const times = bounds(slug, halfLife ?? "");
-  const basis = !halfLife ? "Unavailable" : !human[slug] ? "Catalog estimate" :
+  const basis = !halfLife ? "Unavailable" : !human[slug] ? (pkSources?.length ? "Estimate with study context" : "Catalog estimate") :
     slug === "brenipatide" ? "Sponsor poster" :
-    ["retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
+    ["secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
   return { slug, name, species, route, basis, times, value: halfLife ?? "Unavailable",
     note: pkNote ?? "", sources: pkSources ?? [] };
 });

@@ -168,6 +168,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "amylin",
+    pkNote: "The 13-minute figure is a catalog estimate. Bretherton-Watt and colleagues calculated 11.8 minutes in seven healthy volunteers given synthetic amidated human amylin.",
+    pkSources: [{ label: "Bretherton-Watt et al., infusion study (1990)", url: "https://pubmed.ncbi.nlm.nih.gov/2328845/" }],
     name: "Amylin",
     abbr: "IAPP",
     family: "incretins-metabolic",
@@ -335,6 +337,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "liraglutide",
+    pkNote: "The Victoza label reports an elimination half-life of about 13 hours after a single subcutaneous dose.",
+    pkSources: [{ label: "Victoza prescribing information §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4" }],
     name: "Liraglutide",
     family: "incretins-metabolic",
     type: "analog",
@@ -377,6 +381,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "exenatide",
+    pkNote: "The Byetta label reports a mean terminal half-life of 2.4 hours in humans. The weekly extended-release formulation has a different absorption profile.",
+    pkSources: [{ label: "Byetta prescribing information §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f" }],
     name: "Exenatide",
     family: "incretins-metabolic",
     type: "analog",
@@ -860,6 +866,8 @@ const BASE: Entry[] = [
   // ── Growth & repair ────────────────────────────────────────────────────
   {
     slug: "growth-hormone",
+    pkNote: "Faria and colleagues suppressed further GH release in seven men. A single exponential fit gave 18.9 minutes. The wider catalog range is an estimate.",
+    pkSources: [{ label: "Faria et al., endogenous GH (1989)", url: "https://pubmed.ncbi.nlm.nih.gov/2563734/" }],
     name: "Growth hormone",
     abbr: "GH",
     family: "growth-repair",
@@ -1171,6 +1179,8 @@ const BASE: Entry[] = [
   // ── Neuropeptides ──────────────────────────────────────────────────────
   {
     slug: "oxytocin",
+    pkNote: "The Pitocin label gives a plasma half-life of about one to six minutes. It shortens in late pregnancy and during lactation.",
+    pkSources: [{ label: "Pitocin label, Clinical Pharmacology", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d4b2c25-2e5d-49b5-93bc-2ae8a20916d1" }],
     name: "Oxytocin",
     family: "neuropeptides",
     summary: "A nine-residue hormone involved in uterine contractions and milk ejection.",
@@ -1351,6 +1361,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "secretin",
+    pkNote: "Kolts and McGuigan measured disappearance after intravenous secretin in humans. The mean was 4.06 minutes with a standard error of 0.82 minutes.",
+    pkSources: [{ label: "Kolts and McGuigan, radioimmunoassay (1977)", url: "https://pubmed.ncbi.nlm.nih.gov/830238/" }],
     name: "Secretin",
     family: "gut-appetite",
     summary: "Stimulates pancreatic bicarbonate to neutralize gastric acid.",
@@ -1527,6 +1539,8 @@ const BASE: Entry[] = [
   },
   {
     slug: "hcg",
+    pkNote: "The catalog estimate approximates the slower phase. In six mothers after delivery, Reyes and colleagues reported averages of 4.75 hours for the rapid phase and 32.2 hours for the slow phase.",
+    pkSources: [{ label: "Reyes et al., postpartum clearance (1985)", url: "https://pubmed.ncbi.nlm.nih.gov/4061509/" }],
     name: "Human chorionic gonadotropin",
     abbr: "hCG",
     family: "reproductive-gonadal",
@@ -1623,6 +1637,8 @@ const BASE: Entry[] = [
   // ── Calcium & bone ──────────────────────────────────────────────────────
   {
     slug: "pth",
+    pkNote: "The catalog estimate describes early clearance. In six patients with single-gland disease, Davies and colleagues reported 3.3 minutes for the early phase and 96.4 minutes for the late phase after parathyroid surgery.",
+    pkSources: [{ label: "Davies et al., intact PTH after surgery (1990)", url: "https://pubmed.ncbi.nlm.nih.gov/2368438/" }],
     name: "Parathyroid hormone",
     abbr: "PTH",
     family: "calcium-bone",
@@ -2237,6 +2253,8 @@ const BASE: Entry[] = [
   // ── GnRH analogs ────────────────────────────────────────────────────────
   {
     slug: "leuprolide",
+    pkNote: "The label derives three hours from a two-compartment model after an intravenous bolus in healthy men. The depot releases drug over a separate timescale.",
+    pkSources: [{ label: "Lupron Depot prescribing information §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb" }],
     name: "Leuprolide",
     family: "reproductive-gonadal",
     type: "analog",
@@ -2642,6 +2660,8 @@ const BASE: Entry[] = [
   // ── Melanocortin analog ─────────────────────────────────────────────────
   {
     slug: "pt-141",
+    pkNote: "After a single subcutaneous injection of Vyleesi, the mean terminal half-life was about 2.7 hours. Individual values ranged from 1.9 to 4.0 hours.",
+    pkSources: [{ label: "Vyleesi prescribing information §12.3", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf" }],
     name: "Bremelanotide",
     abbr: "PT-141",
     family: "melanocortins",
@@ -2669,8 +2689,8 @@ const BASE: Entry[] = [
       "How does bremelanotide's mechanism differ from PDE5 inhibitors?",
     ],
     mw: 1025.2,
-    halfLife: "~2.5-3 h",
-    halfLifeMin: 160,
+    halfLife: "~2.7 h (mean, subcutaneous)",
+    halfLifeMin: 162,
   },
 
   // ── Mitochondrial-derived peptides ──────────────────────────────────────

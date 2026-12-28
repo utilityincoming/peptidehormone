@@ -17,3 +17,16 @@ test("PK ranges preserve reported forms, source limits and units", () => {
   }
   assert.equal(pkCsv().trim().split("\r\n").length,pkRows.length+1);
 });
+
+test("human study context never promotes an unmatched catalog range", () => {
+  const row = (slug: string) => pkRows.find(r => r.slug === slug)!;
+  for (const slug of ["amylin", "growth-hormone", "pth", "hcg"]) {
+    assert.equal(row(slug).basis, "Estimate with study context");
+    assert.ok(row(slug).sources.length && row(slug).note);
+  }
+  assert.equal(row("secretin").basis, "Human study");
+  assert.equal(row("leuprolide").route, "Intravenous");
+  assert.equal(row("pt-141").times[0], 162);
+  assert.equal(HORMONES.find(h => h.slug === "pt-141")?.halfLifeMin, 162);
+  assert.equal(row("ss-31").basis, "Catalog estimate");
+});
