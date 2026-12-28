@@ -161,6 +161,9 @@ export default function Methodology() {
             </Section>
 
             <div id="receptor-binding" className="scroll-mt-24">
+              <Section title="Half-life data">
+                <p>The <a href="/tools/half-life#pk" className="text-accent underline">half-life explorer and CSV</a> keep the original wording alongside durations in minutes. Check the species, route and form before comparing two records. A contextual study may measure a different interval.</p>
+              </Section>
               <Section title="Receptor binding data">
                 <P>
                   Each row pairs one molecule with one atlas target. The measurements file preserves

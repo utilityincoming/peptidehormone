@@ -74,3 +74,17 @@ test("atlas dataset matches the visible methodology downloads without scripts", 
     expect((await graph()).filter(node => node["@type"] === "Dataset")).toHaveLength(0);
   }
 });
+
+test("the atlas directory leads to both CSVs without scripts", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/search?q=receptor+atlas");
+  await page.locator("main li a").first().press("Enter");
+  const directory = page.locator("#receptors:target");
+  await expect(directory.locator("h2")).toBeInViewport();
+  const methods = directory.locator(`a[href="${ATLAS_METHOD}"]`);
+  await expect(methods).toBeInViewport();
+  expect(await methods.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await methods.press("Enter");
+  await expect(page.locator("#receptor-binding:target")).toBeInViewport();
+  await expect(page.locator("#receptor-binding a[download]")).toHaveCount(2);
+});

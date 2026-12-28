@@ -70,3 +70,56 @@
   .plate :global(.figure-plate-header) { font-size: .65rem; letter-spacing: .03em; }
   .plate :global(.figure-caption-serif) { font-size: .875rem; }
 }
+
+.paths { margin-top: 1rem; border-block: 1px solid var(--card-rule); }
+.paths summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .85rem;
+  cursor: pointer;
+  list-style: none;
+}
+.paths summary::-webkit-details-marker { display: none; }
+.paths summary::after {
+  content: "";
+  margin-inline: auto .5rem;
+  width: .55rem;
+  height: .55rem;
+  border-right: 2px solid var(--mineral);
+  border-bottom: 2px solid var(--mineral);
+  transform: rotate(45deg);
+}
+.collection { border-top: 1px solid var(--card-rule); }
+.paths summary > :last-child { min-width: 0; }
+.paths summary::after { flex-shrink: 0; }
+.paths[open] > summary::after, .collection[open] > summary::after { transform: rotate(225deg); }
+.tracks { display: grid; gap: 1.5rem; padding-block: .5rem 1.5rem; }
+.tracks section { background: var(--panel); padding: 1rem; }
+.tracks li { border-top: 1px solid var(--card-rule); }
+.tracks a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: .65rem;
+  min-height: 44px;
+  padding-block: .75rem;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+.tracks a::before {
+  content: counter(list-item, decimal-leading-zero);
+  color: var(--mineral);
+  font: .75rem var(--font-identifier), monospace;
+}
+.paths summary:is(:hover, :focus-visible) > :first-child,
+.tracks a:is(:hover, :focus-visible) > :first-child { text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 60rem) {
+  .tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .tracks section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .tracks h2 { align-self: start; }
+}
+@media (max-width: 40rem) {
+  .paths summary { display: grid; grid-template-columns: 1fr auto; gap: .25rem; }
+  .paths summary::after { grid-area: 1 / 2 / 3 / 3; }
+}

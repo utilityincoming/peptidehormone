@@ -257,7 +257,7 @@ h1.page-title {
 }
 
 @layer components {
-  .insight-card { @apply flex h-full min-w-0 flex-col bg-surface p-4 transition-colors hover:bg-panel sm:p-5; border: 1px solid var(--card-rule); border-radius: var(--card-radius); }
+  .insight-card { @apply flex h-full min-w-0 flex-col; }
   .scientific-frame { min-width: 0; padding: var(--figure-inset); border: 1px solid var(--card-rule); border-radius: var(--card-radius); background: var(--surface); }
   .source-utility { border-top: 1px solid var(--card-rule); background: var(--panel); padding: var(--figure-inset); }
   .page-shell { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-gutter); }
@@ -529,6 +529,7 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .search-masthead .search-types button { color: var(--ink); background: transparent; border-color: var(--brass); }
 .search-masthead .search-types button[aria-pressed="true"] { background: var(--accent); color: var(--bone); border-color: var(--accent); }
 .search-count { display: inline-block; margin-inline-start: .35em; padding-inline: .4em; border-radius: .35em; background: color-mix(in srgb, currentColor 12%, transparent); font-variant-numeric: tabular-nums; }
+.search-masthead button[aria-pressed="true"] .search-count { background: color-mix(in srgb, currentColor 6%, transparent); }
 @media (max-width: 28rem) {
   .search-types:has(.search-count) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-types:has(.search-count) button { display: flex; align-items: center; justify-content: space-between; }
@@ -626,9 +627,8 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 }
 .insight-grid {
   display: grid;
-  gap: 16px;
+  gap: 22px;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: 1fr;
 }
 @media (min-width: 768px) {
   .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -891,13 +891,34 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 }
 
 .insight-cover { border: 1px solid var(--card-rule); content-visibility: auto; background: color-mix(in oklab, currentColor 8%, var(--surface)); }
-.insight-card:is(:hover, :has(a:focus-visible)) h2 { text-decoration: underline; text-underline-offset: .16em; }
-@media (prefers-reduced-motion: no-preference) {
-  .insight-card:is(:hover, :has(a:focus-visible)) .share-card .misreg {
-    translate: 0.5px -0.5px;
-  }
+.insight-card .insight-cover {
+  content-visibility: visible;
+  min-height: 142px;
+  padding: 18px 20px;
+  gap: 15px;
+  border: none;
 }
-
+.insight-card .insight-cover > :first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+.insight-card .family-emblem { flex: none; color: inherit; background: transparent; }
+.insight-card .insight-cover > :last-child { font-size: 25px; line-height: 1.1; overflow-wrap: anywhere; }
+.insight-card .catalog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0 16px;
+  border-top: 1px solid var(--card-rule);
+  font-size: 13px;
+  opacity: 1;
+  color: var(--text-secondary);
+}
+.insight-card:is(:hover, :has(a:focus-visible)) h2 { text-decoration: underline; text-underline-offset: .16em; }
 .insight-card a:focus-visible::after { outline: inherit; outline-offset: inherit; border-radius: var(--card-radius); }
 
 /* The same registration marks frame the navigation, figures and editorial rails. */
@@ -959,10 +980,10 @@ main { counter-reset: editorial-figure; }
 figure:has(> .essay-diagram) { counter-increment: editorial-figure; }
 figure:has(> .essay-diagram) .instrument-header > :first-child::after { content: " " counter(editorial-figure, decimal-leading-zero); }
 .scientific-frame, .signal-plate, main figure:has(> .essay-diagram),
-main figure.diagram-frame, .insight-card, .catalog-card, a.reference-card, details.reference-card {
+main figure.diagram-frame, .catalog-card, a.reference-card, details.reference-card {
   background-color: var(--surface-raised); border-color: var(--card-rule); box-shadow: var(--elevation);
 }
-:is(a.reference-card, .catalog-card, .insight-card):is(:hover, :focus-visible, :focus-within) {
+:is(a.reference-card, .catalog-card):is(:hover, :focus-visible, :focus-within) {
   border-color: var(--accent); box-shadow: inset 0 1px var(--accent), var(--elevation);
 }
 a.reference-card:focus-visible {
@@ -1440,3 +1461,20 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
   .figure-caption-line[data-lines] .figure-caption-serif { font-size: .8125rem; }
   .figure-caption-line[data-lines] .figure-caption-serif span { font: 400 .75rem/1.57 Arial, sans-serif; }
 }
+
+@media print {
+  body:has(#concentration) :is(header, footer, main > :not(:has(#concentration)), #concentration ~ *, #half-life, #concentration a[href^="/insights"]) { display: none; }
+  #concentration { margin: 0; padding: 0; border: none; }
+  #concentration tr { break-inside: avoid; }
+}
+
+[data-sequence-disclosure] { min-width: 0; overflow-wrap: anywhere; }
+[data-sequence-disclosure] .residue-ladder { overflow-x: auto; padding: 4px; }
+[data-sequence-disclosure] .residue-strip button {
+  width: 24px; height: 44px; padding: 0; line-height: 1; font-weight: 600;
+}
+[data-sequence-disclosure] .residue-strip button:focus {
+  color: var(--surface); background: var(--ink);
+}
+[data-sequence-disclosure] .residue-brackets { max-width: none; }
+.sequence-record { min-width: 0; }

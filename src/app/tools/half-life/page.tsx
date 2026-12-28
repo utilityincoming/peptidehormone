@@ -1,3 +1,7 @@
+import { CitePage } from "@/components/CitePage";
+import { SITE_URL } from "@/lib/jsonld";
+import { PKExplorer } from "@/components/tools/PKExplorer";
+import { pkDataset, pkRows, PK_VERSION } from "@/lib/pk-explorer";
 import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
@@ -7,7 +11,7 @@ import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
 import { JsonLd } from "@/components/JsonLd";
-import { toolLd } from "@/lib/jsonld";
+import { pkDatasetLd, toolLd } from "@/lib/jsonld";
 
 
 const tool = TOOLS.find(t => t.href === "/tools/half-life")!;
@@ -28,6 +32,7 @@ export default async function HalfLifePage({
       <JsonLd
         data={toolLd({ path: tool.href, name: tool.name, description: tool.blurb })}
       />
+      <JsonLd data={pkDatasetLd(pkDataset)} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Container className="py-12 md:py-16">
@@ -46,9 +51,28 @@ export default async function HalfLifePage({
           </p>
 
           <div className="mt-10">
+          <a className="mb-4 inline-block text-accent underline" href="#pk">Explore catalog half-lives and download the evidence</a>
           <CatalogHalfLife searchParams={searchParams} />
           </div>
 
+          <PKExplorer rows={pkRows} version={PK_VERSION} query={await searchParams} />
+          <section aria-label="Dataset documentation" className="mt-6 max-w-3xl space-y-3 text-sm leading-6">
+            <h3 className="font-display text-xl">{pkDataset.name}</h3>
+            <p>{pkDataset.description}</p>
+            <p>Peptide Hormone. <cite>{pkDataset.name}</cite>. Dataset, version {PK_VERSION}. <a className="text-accent underline" href={pkDataset.path}>Half-life explorer</a>.</p>
+            <CitePage title={pkDataset.name} version={PK_VERSION} published={PK_VERSION} url={SITE_URL + pkDataset.path} canonical={SITE_URL + pkDataset.path} />
+            <details>
+              <summary className="cursor-pointer py-2 text-accent">CSV fields and revision history</summary>
+              <dl className="space-y-3">
+                <div><dt className="font-mono">version · molecule · monograph</dt><dd>Release date, catalog name and reference URL. The full download ignores filters.</dd></div>
+                <div><dt className="font-mono">catalog_half_life · lower_minutes · upper_minutes</dt><dd>Original wording and endpoints converted to minutes, using 60 per hour and 1,440 per day. A point repeats both endpoints. Blank endpoints indicate no comparable interval. No model presets enter the scale.</dd></div>
+                <div><dt className="font-mono">basis · source_species · route</dt><dd>Evidence category and the population and route of the cited record where known. Unavailable means no catalog half-life.</dd></div>
+                <div><dt className="font-mono">context · pk_sources</dt><dd>Interpretation limits and source URLs separated by vertical bars. A blank source field indicates no dedicated citation.</dd></div>
+              </dl>
+              <p className="mt-4"><time>{PK_VERSION}</time> · Initial explorer and CSV. The evidence review added sources for ten records in the first pass and 24 more in the second.</p>
+              <Link href="/methodology" className="text-accent underline">Evidence grading method</Link>
+            </details>
+          </section>
           <section id="model-assumptions" className="mt-16 max-w-2xl scroll-mt-24">
             <Kicker>Model assumptions</Kicker>
             <h2 className="font-display text-2xl font-semibold">The pharmacokinetics</h2>

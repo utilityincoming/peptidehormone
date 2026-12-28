@@ -1,3 +1,5 @@
+import { readingPaths } from "./reading-paths";
+import { searchText } from "./search-text";
 // Site-wide search. A single flat index is assembled at module load from every
 // content source — molecule monographs, editorial insights, signalling
 // families, glossary terms, and the tools — and scored with a small,
@@ -5,7 +7,7 @@
 // client command palette (SearchDialog) and the server-rendered /search page,
 // so results are identical whether or not JavaScript runs.
 
-import { ATLAS, atlasPath } from "./atlas";
+import { ATLAS, ATLAS_DIRECTORY, ATLAS_METHOD, atlasPath } from "./atlas";
 import { SEARCH_KIND, type ResultType } from "./search-types";
 import { TOOLS } from "@/lib/tools";
 import { HORMONES } from "@/lib/hormones";
@@ -15,7 +17,7 @@ import { ALL_TERMS } from "@/lib/glossary";
 import { catalogNames, normalizeName, type NameMatch } from "./catalog-search";
 import { aliasesFor } from "@/lib/aliases";
 
-export type SearchKind = "Hormone" | "Insight" | "Family" | "Term" | "Tool" | "Receptor";
+export type SearchKind = "Hormone" | "Insight" | "Family" | "Term" | "Tool" | "Receptor" | "Path";
 
 export interface SearchRecord {
   /** Stable id — unique across the whole index. */
@@ -41,13 +43,27 @@ export interface SearchRecord {
   matchedName?: NameMatch;
 }
 
-const STATIC_PAGES: { title: string; subtitle: string; href: string }[] = [
+const STATIC_PAGES: { title: string; subtitle: string; href: string; keywords?: string }[] = [
   { title: "Catalog", subtitle: "Every molecule, filterable by family and evidence tier.", href: "/catalog" },
   { title: "Insights", subtitle: "Long-form, evidence-led deep-dives.", href: "/insights" },
+  { title: "Reading paths", subtitle: "Follow a sequence of essays by topic.", href: "/insights#reading-path-options" },
+  { title: "Half-life explorer", subtitle: "Compare reported durations, evidence and routes. Download the CSV.", href: "/tools/half-life#pk", keywords: "pk pharmacokinetics dataset half life half-life csv halflife" },
   { title: "Families", subtitle: "The signaling families and every molecule in each.", href: "/families" },
   { title: "Research-use status", subtitle: "Evidence and regulatory status of research-use peptides.", href: "/available" },
   { title: "Glossary", subtitle: "Peptide-science vocabulary, defined in plain language.", href: "/glossary" },
   { title: "Why peptides", subtitle: "Signalling as language — the idea behind the reference.", href: "/why-peptides" },
+  {
+    title: "Receptor atlas",
+    subtitle: `Browse ${ATLAS.length} receptor profiles by name or symbol.`,
+    href: ATLAS_DIRECTORY,
+    keywords: "directory targets",
+  },
+  {
+    title: "Receptor binding data",
+    subtitle: "Download receptor atlas CSV files with binding measurements, assay conditions and citations.",
+    href: ATLAS_METHOD,
+    keywords: "affinity dataset downloads",
+  },
   { title: "Methodology", subtitle: "How entries are researched and evidence is graded.", href: "/methodology" },
 ];
 
@@ -147,6 +163,14 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
     });
   }
 
+  for (const path of readingPaths) {
+    records.push({
+      id: path.id, kind: "Path", title: path.name + " reading path",
+      subtitle: path.question, href: "/insights#" + path.id,
+      keywords: path.group.toLowerCase(), weight: 2,
+    });
+  }
+
   for (const t of TOOLS) {
     records.push({
       id: `tool:${t.href}`,
@@ -154,7 +178,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
       title: t.name,
       subtitle: truncate(t.blurb),
       href: t.href,
-      keywords: "tool calculator",
+      keywords: "tool calculator " + (t.keywords ?? ""),
       weight: 3,
     });
   }
@@ -162,11 +186,11 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
   for (const p of STATIC_PAGES) {
     records.push({
       id: `page:${p.href}`,
-      kind: "Tool",
+      kind: p.href === "/insights#reading-path-options" ? "Path" : "Tool",
       title: p.title,
       subtitle: p.subtitle,
       href: p.href,
-      keywords: "page section",
+      keywords: p.keywords ? "page section " + p.keywords : "page section",
       weight: 1,
     });
   }
@@ -183,8 +207,8 @@ export const SEARCH_INDEX: SearchRecord[] = buildSearchIndex();
  * the user typed (AND semantics). Higher is better.
  */
 function scoreRecord(record: SearchRecord, tokens: string[]): number {
-  const title = record.title.toLowerCase();
-  const haystack = `${title} ${record.keywords} ${record.subtitle.toLowerCase()}`;
+  const title = searchText(record.title);
+  const haystack = searchText(`${title} ${record.keywords} ${record.subtitle}`);
 
   let score = 0;
   for (const token of tokens) {
@@ -227,8 +251,7 @@ export function searchRecords(
   index: SearchRecord[] = SEARCH_INDEX,
   { limit = 20, kind }: SearchOptions = {},
 ): SearchRecord[] {
-  const tokens = query
-    .toLowerCase()
+  const tokens = searchText(query)
     .split(/\s+/)
     .map((t) => t.trim())
     .filter(Boolean);

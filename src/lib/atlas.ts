@@ -1,5 +1,8 @@
 import type { ReceptorId } from "./receptor-actions";
 
+export const ATLAS_DIRECTORY = "/families#receptors";
+export const ATLAS_METHOD = "/methodology#receptor-binding";
+
 // Keep this small. The search palette and sitemap need titles and paths,
 // whereas the route loads the full coordinate records and pathway text.
 export const ATLAS = [

@@ -2,7 +2,7 @@
 
 import { controlStates } from "@/lib/interaction-states";
 import { useState, type KeyboardEvent } from "react";
-import type { PeptideSequence } from "@/lib/sequences";
+import { registerFor, type PeptideSequence } from "@/lib/sequences";
 import { FigureCredit, FigureText, ScaleBar } from "@/components/figure/FigureChrome";
 
 const CELL = 26;
@@ -10,11 +10,13 @@ const CELL = 26;
 export function SequenceViewer({
   seq,
   disabled = false,
+  compact = false,
   halfLifeMin,
   halfLife,
 }: {
   seq: PeptideSequence;
   disabled?: boolean;
+  compact?: boolean;
   halfLifeMin?: number;
   halfLife?: string;
 }) {
@@ -37,6 +39,7 @@ export function SequenceViewer({
     return <p data-sequence-empty>No sequence is documented for this form. Check the linked reference record.</p>;
   }
 
+  const first = registerFor(seq.slug)?.start ?? 1;
   const span = halfLifeMin ? Math.max(halfLifeMin / 60, 1) * 4 : 24;
   const fraction = halfLifeMin ? 0.5 ** ((hours * 60) / halfLifeMin) : null;
 
@@ -54,10 +57,6 @@ export function SequenceViewer({
         const width = chain.residues.length * CELL;
         return <div key={key} className="residue-ladder">
           {chain.name && <p className="figure-note">{chain.name}</p>}
-          <noscript>
-            <style>{".residue-strip, .residue-instructions, .residue-brackets { display: none; }"}</style>
-            <p className="break-all font-mono">{chain.residues}</p>
-          </noscript>
           {brackets.length > 0 && (
             <svg className="residue-brackets" width={width} height="18" viewBox={`0 0 ${width} 18`} aria-hidden>
               {brackets.map(b => {
@@ -79,20 +78,20 @@ export function SequenceViewer({
               const hits = seq.marks.filter(m =>
                 (m.chain === chain.id && [m.at].flat().includes(pos)) ||
                 (m.to?.at === pos && m.to.chain === chain.id));
-              const label = [chain.name, aa + pos, ...hits.map(m => m.label)].filter(Boolean).join(" · ");
+              const label = [chain.name, aa + (i + first), ...hits.map(m => m.label)].filter(Boolean).join(" · ");
               function inspect() {
                 setPositions(previous => ({ ...previous, [key]: i }));
                 setDescription([label, ...hits.map(m => m.detail)].join(". "));
               }
               return <button key={pos} type="button" disabled={disabled} aria-label={label} title={label}
                 data-marked={hits.length > 0} tabIndex={(positions[key] ?? 0) === i ? 0 : -1}
-                onFocus={inspect} onClick={inspect}>{aa}</button>;
+                onFocus={inspect} onClick={inspect}><span>{aa}</span><small>{i + first}</small></button>;
             })}
           </div>
         </div>;
       })}
       <p className="figure-note residue-instructions" aria-live="polite">{description || "Use the arrow keys to inspect residues, or Home and End to reach either end."}</p>
-      <div className="figure-well mt-3 p-2">
+      {!compact && <div className="figure-well mt-3 p-2">
         <svg className="decay-plot" viewBox="0 0 320 120" role="img" aria-label="Plasma fraction remaining versus time">
           <path d="M32 8 V100 H308" fill="none" stroke="currentColor" strokeWidth="1" />
           {Array.from({ length: 4 }, (_, i) => {
@@ -145,7 +144,7 @@ export function SequenceViewer({
         )}
         <FigureCredit>
           {halfLife ? `Catalog half-life ${halfLife}. ` : ""}
-          Single-compartment exponential. {seq.source}
+          Single-compartment exponential.
         </FigureCredit>
         <FigureText>
           <p>
@@ -153,7 +152,7 @@ export function SequenceViewer({
             {halfLifeMin ? ` At ${hours.toFixed(1)} hours the model retains ${(fraction! * 100).toFixed(0)} percent, using t½ ${halfLife ?? `${halfLifeMin} min`}.` : " No half-life is attached."}
           </p>
         </FigureText>
-      </div>
+      </div>}
       {seq.marks.length > 0 && <details className="figure-note">
         <summary>All sequence annotations</summary>
         <ul>{seq.marks.map((mark, index) =>

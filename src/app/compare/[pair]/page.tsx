@@ -1,3 +1,5 @@
+import { CitePage } from "@/components/CitePage";
+import { SITE_URL } from "@/lib/jsonld";
 import { Inline } from "@/components/Inline";
 import { AskResearch } from "@/components/AskResearch";
 import { pageMetadata } from "@/lib/meta";
@@ -129,6 +131,7 @@ export default async function ComparePairPage({
             {editorial?.intro ?? evidence?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
           </p>
 
+          <CitePage title={a.name + " vs " + b.name} url={SITE_URL + "/compare/" + canonicalPair} canonical={SITE_URL + "/compare/" + canonicalPair} />
           <PairPicker currentPair={pair} key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
           {evidence && (
             <section aria-labelledby="trial-evidence" className="reference-card mt-6 max-w-3xl p-5 sm:p-6">
@@ -278,7 +281,10 @@ export default async function ComparePairPage({
             >
               interactive comparison tool
             </Link>{" "}
-            to add more molecules.
+            to add more molecules.{" "}
+            <Link href={`/tools/half-life?picks=${a.slug},${b.slug}#pk`} className="text-accent underline">
+              Compare half-life evidence for this pair
+            </Link>
           </p>
         </Container>
       </main>

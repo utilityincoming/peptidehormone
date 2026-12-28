@@ -9,23 +9,33 @@ import styles from "./monograph.module.css";
 const HEMOPRESSIN_NOTE =
   "Another nonapeptide: hemopressin (PVNFKFLSH), a hemoglobin fragment, acts as an inverse agonist at the CB1 cannabinoid receptor in rodent and cell studies (Heimann et al., PNAS 2007).";
 
-export function MolecularFacts({ hormone: h, illustrated = false }: { hormone: Hormone; illustrated?: boolean }) {
+export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
   const seq = sequenceFor(h.slug);
+  const record = regulatoryFor(h.slug);
+  const status = record && regulatoryMeta(record.status);
   const count = seq?.residues?.length ?? seq?.chains?.reduce((sum, chain) => sum + chain.residues.length, 0);
   return (
+    <div className={styles.quick} data-quick-reference>
+    <div className={styles.quickHeading}>
+      <strong>{h.name}</strong>
+      {h.evidence && <span className={`${styles.grade} ${compoundTierClasses(h.evidence)}`}>Compound evidence · {h.evidence}</span>}
+      {status && <span>US record · {record.status === "approved" ? "Approved product" : status.label}</span>}
+      <Link href="/methodology" className={styles.explain}>How we grade evidence</Link>
+    </div>
     <dl className={styles.facts} aria-label="Molecular properties">
       <div>
         <dt>{h.slug === "pthrp" ? "Fragment sequence" : "Sequence"}</dt>
         <dd title={h.slug === "oxytocin" ? HEMOPRESSIN_NOTE : undefined}>
           {count ? `${count} residues` : "Unknown"}
           {h.slug === "oxytocin" && seq?.residues && <a href="#mechanism">{seq.residues}</a>}
-          {illustrated && h.slug !== "oxytocin" && !!count && <a href="#mechanism">View sequence</a>}
+          {h.slug !== "oxytocin" && !!count && <a href="#mechanism">View sequence</a>}
         </dd>
       </div>
-      <div><dt>{h.slug === "pthrp" ? "Full protein mass" : "Molecular mass"}</dt><dd>{h.mw ? `≈ ${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
-      {h.halfLife && <div><dt>Half-life</dt><dd>{h.halfLife}</dd></div>}
-      {!/^No established receptor/i.test(h.receptor) && <div><dt>Receptor or target</dt><dd>{h.receptor || "Unknown"}</dd></div>}
+      <div><dt>{h.slug === "pthrp" ? "Full protein mass" : "Molecular mass"}</dt><dd>{h.mw ? `${h.mwApprox ? "≈ " : ""}${h.mw.toLocaleString("en-US")} Da` : "Unknown"}</dd></div>
+      <div><dt>Half-life</dt><dd>{h.halfLife ?? "Unavailable"}</dd></div>
+      <div><dt>Receptor or target</dt><dd><a className={styles.target} href="#receptor-actions">{h.receptor || "Unknown"}</a></dd></div>
     </dl>
+    </div>
   );
 }
 
@@ -37,14 +47,6 @@ export function EvidenceSummary({ hormone: h }: { hormone: Hormone }) {
   const indication = regulatory?.status === "approved" && ["ss-31", "tesamorelin", "leuprolide", "goserelin", "cetrorelix", "pt-141", "lanreotide", "pasireotide", "fsh", "hcg", "pth", "calcitonin", "cck", "secretin", "growth-hormone", "igf-1", "acth", "crh", "leptin", "vasopressin", "octreotide", "pramlintide", "insulin", "exenatide", "liraglutide", "oxytocin", "glucagon", "semaglutide", "tirzepatide"].includes(h.slug);
   return (
     <div className={styles.summary}>
-      {h.evidence && (
-        <div>
-          <Link href="/methodology" className={`${styles.grade} ${compoundTierClasses(h.evidence)}`}>
-            Compound evidence · {h.evidence}
-          </Link>
-          <Link href="/methodology" className={styles.explain}>How we grade evidence</Link>
-        </div>
-      )}
       {meta && (
         <p>
           <a href="#regulatory" className={`${styles.status} ${regulatoryClasses(meta.hue)}`}>

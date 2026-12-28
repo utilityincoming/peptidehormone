@@ -349,7 +349,7 @@ export const INSIGHTS: Insight[] = [
     slug: "the-door-swings-both-ways",
     published: "2026-10-12",
     draftTopic: "A molecule’s sequence stays fixed as its regulatory status changes. Follow how public records alter what readers can establish about current access.",
-    summary: "Semaglutide left the FDA shortage list in 2024. Why does a delisting carry more weight than a committee vote?",
+    summary: "Semaglutide left the FDA shortage list in February 2025. Why does a delisting carry more weight than a committee vote?",
     title: "The door swings both ways",
     dek: "Tirzepatide left the US shortage list in December 2024. A committee recommendation on bulk substances in July 2026 answered a separate legal question.",
     family: "incretins-metabolic",

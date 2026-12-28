@@ -101,6 +101,16 @@ describe("catalog name lookups", () => {
 });
 
 describe("receptor lookup", () => {
+  it("distinguishes the directory from the downloadable evidence", () => {
+    for (const query of ["atlas", "receptor atlas", "receptor directory"]) {
+      assert.equal(searchRecords(query)[0]?.href, "/families#receptors", query);
+    }
+    for (const query of ["atlas CSV", "receptor atlas download", "binding measurements", "receptor binding data", "binding affinity"]) {
+      assert.equal(searchRecords(query)[0]?.href, "/methodology#receptor-binding", query);
+    }
+    assert.deepEqual(searchRecords("atlas CSV", SEARCH_INDEX, { kind: "Receptor" }), []);
+  });
+
   it("resolves every atlas symbol, identifier and full name", () => {
     for (const { id, symbol, name } of ATLAS) {
       for (const query of new Set([symbol, id, name])) {
@@ -130,4 +140,16 @@ describe("receptor lookup", () => {
     assert.equal(searchRecords("Humanin", SEARCH_INDEX, { kind: "Receptor" })[0]?.href, atlasPath("HN_COMPLEX"));
     assert.ok(searchRecords("GHR", SEARCH_INDEX, { kind: "Hormone" }).every(r => r.kind === "Hormone"));
   });
+});
+
+it("finds new reference capabilities and specific reading paths", () => {
+  for (const query of ["molarity", "serial dilution", "molar mass"]) {
+    assert.equal(searchRecords(query)[0]?.href, "/tools#concentration");
+  }
+  for (const query of ["half‑life explorer", "half-life csv", "PK explorer"]) {
+    assert.equal(searchRecords(query)[0]?.href, "/tools/half-life#pk");
+  }
+  assert.equal(searchRecords("FASTA")[0]?.href, "/tools/compare");
+  assert.equal(searchRecords("reading paths")[0]?.href, "/insights#reading-path-options");
+  assert.equal(searchRecords("bone signalling reading path")[0]?.href, "/insights#path-the-hormone-built-to-stay-home");
 });

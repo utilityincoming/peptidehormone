@@ -1,5 +1,6 @@
 "use client";
 
+import { searchText } from "@/lib/search-text";
 import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
@@ -38,7 +39,9 @@ function getFilterSnapshot() {
   return window.location.search;
 }
 
-export default function InsightsBrowser() {
+type Subjects = Record<string, string>;
+
+export default function InsightsBrowser({ subjects, terms, children }: { subjects: Subjects; terms: Subjects; children: React.ReactNode }) {
   const routeParams = useSearchParams();
   // Read browser edits synchronously so fast typing does not wait for a router transition.
   const search = useSyncExternalStore(subscribeToFilters, getFilterSnapshot, () => routeParams.toString());
@@ -54,9 +57,10 @@ export default function InsightsBrowser() {
     return INSIGHTS.filter((i) => {
       if (family !== "all" && i.family !== family) return false;
       if (!q) return true;
-      return `${i.title} ${i.summary} ${i.dek}`.toLowerCase().includes(q);
+      const text = searchText(`${i.title} ${i.summary} ${i.dek} ${subjects[i.slug]} ${terms[i.slug]}`);
+      return searchText(q).split(/\s+/).every(token => text.includes(token));
     });
-  }, [family, q]);
+  }, [family, q, subjects, terms]);
 
   return (
     <div>
@@ -96,17 +100,18 @@ export default function InsightsBrowser() {
           {filtered.length === 0 ? (
             <EmptyState onClear={() => updateFilters({ q: "", family: "" })} />
           ) : (
-            <ArchiveGrid items={filtered} className="mt-4" />
+            <ArchiveGrid subjects={subjects} items={filtered} className="mt-4" />
           )}
         </>
       ) : (
         <>
+          {children}
           <section className="mt-6">
             <SectionLabel>Recently added</SectionLabel>
             <ul className="insight-grid mt-3">
               {RECENT.map((item) => (
                 <li key={item.slug}>
-                  <InsightCard post={item} />
+                  <InsightCard post={item} subject={subjects[item.slug]} />
                 </li>
               ))}
             </ul>
@@ -116,7 +121,7 @@ export default function InsightsBrowser() {
               <SectionLabel>Featured — start here</SectionLabel>
               <div className="insight-grid mt-3">
                 {FEATURED.map((post) => (
-                  <InsightCard key={post.slug} post={post} />
+                  <InsightCard key={post.slug} post={post} subject={subjects[post.slug]} />
                 ))}
               </div>
             </section>
@@ -124,7 +129,7 @@ export default function InsightsBrowser() {
 
           <section className="mt-14">
             <SectionLabel>More deep-dives <span className="tabular-nums">· {ARCHIVE.length}</span></SectionLabel>
-            <ArchiveGrid items={ARCHIVE} className="mt-4" />
+            <ArchiveGrid subjects={subjects} items={ARCHIVE} className="mt-4" />
           </section>
         </>
       )}
@@ -146,13 +151,13 @@ function updateFilters(filters: Partial<Record<"q" | "family", string>>) {
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
-function ArchiveGrid({ items, className = "" }: { items: Insight[]; className?: string }) {
+function ArchiveGrid({ items, subjects, className = "" }: { items: Insight[]; subjects: Subjects; className?: string }) {
   return (
     <div
       className={`insight-grid ${className}`}
     >
       {items.map((post) => (
-        <InsightCard key={post.slug} post={post} />
+        <InsightCard key={post.slug} post={post} subject={subjects[post.slug]} />
       ))}
     </div>
   );
@@ -169,7 +174,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function EmptyState({ onClear }: { onClear: () => void }) {
   return (
     <div data-insights-empty className="mt-6 reference-card bg-panel/30 p-10 text-center text-ink/55">
-      No deep-dives match that filter.{" "}
+      No essays match. Try a molecule name such as secretin, or change the family.{" "}
       <button type="button" onClick={onClear} className="font-medium text-accent hover:underline">
         Clear filters
       </button>

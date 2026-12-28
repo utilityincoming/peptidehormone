@@ -7,6 +7,7 @@ import { searchHref, SEARCH_TYPES, type ResultType, type SearchCounts } from "@/
 const KIND_LABEL: Record<SearchKind, string> = {
   Hormone: "Molecule",
   Insight: "Article",
+  Path: "Reading path",
   Family: "Family",
   Receptor: "Receptor",
   Term: "Glossary",
@@ -82,7 +83,7 @@ export function MatchingSearchTypes({ query, selected, counts, onSelect, disable
   onSelect?: (type: ResultType) => void;
 }) {
   const options: ResultType[] = ["molecule", "family", "article", "all"];
-  if (!counts.all) return <p data-search-alternatives-empty role="status">No filter has matches. Try a shorter molecule name or a different search term.</p>;
+  if (!counts.all) return <p data-search-alternatives-empty role="status">No filter has matches. Try a molecule, abbreviation or task such as GLP-1, molarity or reading paths.</p>;
   return <>
     <p role="status">No {selected} results for “{query}”. Try a filter with matches.</p>
     <div role="group" aria-label="Filters with matches" className="mt-3 flex flex-wrap gap-2">
