@@ -5,7 +5,7 @@ import { AskResearch } from "@/components/AskResearch";
 import { BindingPlate } from "@/components/atlas/BindingPlate";
 import { ReceptorPathway } from "@/components/atlas/ReceptorPathway";
 import { JsonLd } from "@/components/JsonLd";
-import { ATLAS, atlasEntry, atlasPath, receptorClass } from "@/lib/atlas";
+import { ATLAS, atlasEntry, atlasPath, receptorClass, receptorRowId } from "@/lib/atlas";
 import { collectionLd } from "@/lib/jsonld";
 import { getFamily } from "@/lib/families";
 import { HORMONES } from "@/lib/hormones";
@@ -89,14 +89,15 @@ export default async function ReceptorPage({ params }: Props) {
         <section id="ligands">
           <h2>{binding ? "Measured binding" : proposed ? "Evidence for the proposed complex" : includesInactive ? "Peptides tested at " + entry.symbol : "Ligands in the catalog"}</h2>
           {binding ? <p>Binding alone cannot establish receptor activation.</p> : proposed ? <p>The proposed mechanism depends on the experimental model.</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
+          {/* Native fragment navigation targets and focuses the server-rendered row. */}
           {groups.map(group => (
-            <Link key={group[1].slug} className={styles.compare} prefetch={false}
-              href={`/tools/compare?ids=${group.map(h => h.slug).join(",")}`}>
+            <a key={group[1].slug} className={styles.compare}
+              href={`/tools/compare?ids=${group.map(h => h.slug).join(",")}#${receptorRowId(entry.id)}`}>
               {groups.length === 1
                 ? `Compare ${group.length} profiles at ${entry.symbol}`
                 : `Compare ${group[0].abbr ?? group[0].name} with ${group.slice(1).map(h => h.name).join(", ")}`}
               <span aria-hidden="true"> →</span>
-            </Link>
+            </a>
           ))}
           {ligands.some(l => l.binding) && (
             <div className={styles.affinityNote}>Check the tested form and assay before comparing values. Ki, Kd and IC50 are not interchangeable.</div>

@@ -420,6 +420,13 @@ main figure:has(> .essay-diagram), main figure.diagram-frame {
 .action-matrix tr > :first-child:is(th) { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 var(--card-rule); }
 .matrix-values > * { border-top: 1px solid var(--card-rule); }
 .matrix-values th { background: var(--panel); min-width: 8.5rem; width: 23%; }
+.matrix-values th[id], .filtered-receptor { scroll-margin-top: 6rem; }
+.matrix-values th:not(:target, [data-origin]) .atlas-return { display: none; }
+.matrix-values th:is(:target, [data-origin]), .filtered-receptor {
+  border-inline-start: 3px solid var(--mineral);
+  background: color-mix(in srgb, var(--mineral) 9%, var(--panel));
+}
+.matrix-values th:is(:target, [data-origin]) ~ td { background: color-mix(in srgb, var(--mineral) 5%, transparent); }
 .matrix-values button { cursor: pointer; text-align: left; display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .6rem; font-weight: 600; }
 .matrix-values button i { flex-shrink: 0; width: .42rem; height: .42rem; border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .matrix-values button[aria-expanded="true"] i { transform: rotate(225deg); }

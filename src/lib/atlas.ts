@@ -149,6 +149,10 @@ export function receptorClass(id: AtlasId) {
   }
 }
 
+export function receptorRowId(id: AtlasId) {
+  return `receptor-${id.toLowerCase()}`;
+}
+
 export function atlasPath(id: AtlasId) {
   return `/receptors/${id.toLowerCase()}`;
 }
