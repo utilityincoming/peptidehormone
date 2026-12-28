@@ -2,20 +2,12 @@ import { Inline } from "../Inline";
 import { FigurePlate } from "@/components/figure/FigurePlate";
 import { inkPairForFamily } from "@/lib/figure-palette";
 import { Kicker } from "@/components/Kicker";
-import { halfLifeForLink, type Hormone } from "@/lib/hormones";
+import { halfLifeForLink, washoutNote, type Hormone } from "@/lib/hormones";
 
 import { ProfileWashout } from "../ProfileWashout";
 
-// A published range or formulation-specific estimate need not be a model input.
 function halfLifeNote(h: Hormone) {
-  if (h.halfLifeMin) return h.pkNote;
-  if (!h.halfLife) return h.pkNote ?? "No circulating half-life estimate is available.";
-  switch (h.slug) {
-    case "kisspeptin": return "The estimate depends on the fragment studied.";
-    case "cjc-1295":
-    case "brenipatide": return [h.pkNote, "No single value was selected from the reported range."].filter(Boolean).join(" ");
-    default: return h.pkNote ?? "No single estimate was selected for modeling.";
-  }
+  return h.slug === "kisspeptin" ? "The estimate depends on the fragment studied." : washoutNote(h);
 }
 
 export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: string }) {
