@@ -99,6 +99,18 @@
 .body h2, .family h2, .subtypes h3 { font: 500 clamp(1.7rem, 2.45vw, 2.35rem)/1.16 var(--font-headline), serif; letter-spacing: -.025em; margin-bottom: 1.2rem; }
 .body section > p, .ligands p { font: 400 1.075rem/1.6 var(--font-serif); }
 .ligands li { border-top: 1px solid var(--rule); padding-top: 1.15rem; margin-top: 1.25rem; }
+.ligands li:target {
+  margin-inline: -.6rem; padding: .6rem;
+  scroll-margin-top: 6rem;
+  border-color: var(--mineral);
+  background: color-mix(in srgb, var(--mineral) 5%, transparent);
+}
+.landing { display: none; }
+.ligands li:target .landing { display: block; }
+.landing a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 550 .95rem/1.5 var(--font-interface); text-decoration: underline; text-underline-offset: .2em;
+}
 .ligands li > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; justify-content: space-between; }
 .ligands li > div a { font: 550 1.24rem/1.35 var(--font-serif); text-decoration: underline; text-underline-offset: .18em; }
 .ligands p { margin: .5rem 0; }

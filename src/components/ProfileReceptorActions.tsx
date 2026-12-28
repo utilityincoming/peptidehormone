@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ATLAS, atlasPath } from "@/lib/atlas";
+import { ATLAS, atlasPath, ligandRowId } from "@/lib/atlas";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, comparedReceptors, RECEPTORS } from "@/lib/receptor-actions";
 import { atlasEvidence } from "@/lib/atlas-evidence";
@@ -19,8 +18,8 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
             return (
               <div className="profile-target" key={id}>
                 <dt>{source ? (
-                  <Link href={atlasPath(id)} prefetch={false} className="text-accent underline underline-offset-4"
-                    aria-label={`${RECEPTORS[id]} in the receptor atlas`}>{RECEPTORS[id]}</Link>
+                  <a href={`${atlasPath(id)}#${ligandRowId(hormone.slug)}`} className="text-accent underline underline-offset-4"
+                    aria-label={`${RECEPTORS[id]} evidence for ${hormone.name} in the receptor atlas`}>{RECEPTORS[id]}</a>
                 ) : RECEPTORS[id]}</dt>
                 <dd><span className="action-label" data-action={action}>{ACTION_LABELS[action]}</span></dd>
                 <dd className="profile-finding">
@@ -42,9 +41,9 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
         <nav aria-label="Receptor atlas" className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
           <span className="font-medium">Binding only · Receptor atlas</span>
           {bindingOnly.map(({ id, symbol }) => (
-            <Link key={id} href={atlasPath(id)} prefetch={false} className="text-accent underline underline-offset-4">
+            <a key={id} href={`${atlasPath(id)}#${ligandRowId(hormone.slug)}`} className="text-accent underline underline-offset-4">
               {symbol}
-            </Link>
+            </a>
           ))}
         </nav>
       )}

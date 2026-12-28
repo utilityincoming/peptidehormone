@@ -127,6 +127,7 @@ for (const { id, family } of ATLAS) {
     expect([...new Set(comparisonGroups.flat())]).toEqual(profiles.length > 1 ? profiles.map(h => h.slug) : []);
     for (const [i, h] of profiles.entries()) {
       const row = page.locator("#ligands li").nth(i);
+      await expect(row).toHaveAttribute("id", `ligand-${h.slug}`);
       const measurement = RECEPTOR_AFFINITIES[h.slug]?.[id];
       const source = atlasEvidence(h, id)!;
       await expect(row.locator(":scope > a")).toHaveAttribute("href", source.url);
@@ -144,7 +145,7 @@ for (const { id, family } of ATLAS) {
     const links = page.locator('#ligands a[href^="/hormones"]');
     expect(await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).toEqual(expected);
     await links.first().click();
-    await expect(page.locator(`main a[href="${atlasPath(id)}"]`).first()).toBeVisible();
+    await expect(page.locator(`.profile-actions a[href="${atlasPath(id)}#ligand-${profiles[0].slug}"]`)).toBeVisible();
   });
 }
 
@@ -223,6 +224,34 @@ test("family tables adapt to the reading column and keep sort controls usable", 
   }
 });
 
+for (const scripts of [true, false]) {
+  test.describe(`Monograph evidence with scripts ${scripts ? "on" : "off"}`, () => {
+    test.use({ javaScriptEnabled: scripts, reducedMotion: "reduce" });
+
+    test("land on the selected ligand and return to the receptor overview", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const [slug, receptor] of [["tirzepatide", "glp1r"], ["thymosin-beta-4", "il22ra2"]]) {
+        await page.goto("/hormones/" + slug);
+        const path = `/receptors/${receptor}`;
+        await page.locator(`.profile-actions a[href="${path}#ligand-${slug}"]`).press("Enter");
+        const row = page.locator("#ligands li:target");
+        await expect(row).toHaveAttribute("id", "ligand-" + slug);
+        await expect(row).toBeFocused();
+        await expect(row.locator(`a[href="/hormones/${slug}"]`)).toBeInViewport();
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + path);
+        if (receptor === "il22ra2") {
+          await expect(row.getByText("Binding alone cannot establish receptor activation.")).toBeVisible();
+          await row.locator("summary").press("Enter");
+          await expect(row.getByText(/not interchangeable/)).toBeVisible();
+        }
+        await fits(page);
+        await row.locator('a[href="#main"]').press("Enter");
+        await expect(page.locator("main h1")).toBeInViewport();
+      }
+    });
+  });
+}
+
 test.describe("Server-rendered receptor atlas", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -290,7 +319,7 @@ test.describe("Server-rendered receptor atlas", () => {
       const h = HORMONES.find(item => item.slug === slug)!;
       await page.goto("/hormones/" + slug);
       const links = page.locator('.profile-actions a[href^="/receptors/"]');
-      const expected = ATLAS.filter(a => atlasEvidence(h, a.id)).map(a => atlasPath(a.id));
+      const expected = ATLAS.filter(a => atlasEvidence(h, a.id)).map(a => `${atlasPath(a.id)}#ligand-${slug}`);
       expect(await links.evaluateAll(items => items.map(a => a.getAttribute("href")).sort())).toEqual(expected.sort());
     }
     await page.goto("/compare/semaglutide-vs-tirzepatide");
