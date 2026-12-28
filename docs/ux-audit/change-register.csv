@@ -90,3 +90,4 @@ Minor,"Supplemental profile actions",src/components/MonographSummary.tsx,"Group 
 Minor,"Supplemental site search",src/lib/search.ts,"Label reference results, suggest unambiguous spellings and count settled misses privately"
 Minor,"Supplemental corrections and evidence",src/lib/corrections.ts,"Connect 13 dated corrections to their pages and disclose PK estimate limits"
 Minor,"Supplemental directory payload",src/app/compare/page.tsx,"Trim repeated markup and prefetch work on large directories"
+Minor,"Supplemental reading journeys",src/components/EssayAnchor.tsx,"Show itinerary progress and a specific next reference for each of 24 paths"
