@@ -1478,3 +1478,18 @@ svg [stroke="var(--accent-rose)"] { stroke-dasharray: 1.4 2.2; }
 }
 [data-sequence-disclosure] .residue-brackets { max-width: none; }
 .sequence-record { min-width: 0; }
+
+/* Large server-rendered directories share presentation across hundreds of rows. */
+.family-option { @apply block py-2 text-accent hover:underline; }
+.pair-card {
+  @apply flex h-full items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3.5 py-3 transition-colors hover:border-accent hover:bg-panel;
+}
+.pair-card > span:first-child { @apply grid min-w-0 flex-1 gap-0.5 text-sm leading-5; }
+.pair-card > span > span { @apply min-w-0; }
+.pair-card b { @apply font-semibold text-ink; }
+.pair-card small { @apply ml-1.5 text-xs text-muted; }
+.pair-card > span > span > span { @apply mr-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-muted; }
+.pair-card > [aria-hidden] { @apply text-muted transition-transform; }
+@media (hover: hover) {
+  .pair-card:hover > [aria-hidden] { @apply translate-x-0.5 text-accent; }
+}

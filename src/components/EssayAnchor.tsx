@@ -1,3 +1,4 @@
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { CitePage } from "@/components/CitePage";
 import { SITE_URL } from "@/lib/jsonld";
 import { readingPaths, readingStepFor } from "@/lib/reading-paths";
@@ -13,6 +14,7 @@ export function EssayAnchor({ post }: { post: Insight }) {
   const subject = post.hormones?.[0] && getHormone(post.hormones[0]);
   const family = getFamily(post.family);
   const path = readingPaths.find(p => p.essays.some(essay => essay.slug === post.slug));
+  const position = path ? path.essays.findIndex(essay => essay.slug === post.slug) + 1 : 0;
   return (
     <>
     <div className="essay-anchor">
@@ -23,10 +25,14 @@ export function EssayAnchor({ post }: { post: Insight }) {
     <p data-editor className="mt-3 text-sm text-secondary">{post.writer ? `By ${post.writer}` : "Peptide Hormone"} · <EssayDates post={post} /></p>
     {path && <details data-reading-itinerary className="mt-3 max-w-prose border-y border-ink/15 text-sm">
       <summary className="cursor-pointer py-3 text-accent">
-        {path.name} · Essay {path.essays.findIndex(essay => essay.slug === post.slug) + 1} of {path.essays.length}
+        <span className="font-medium">{path.name}</span> · Essay {position} of {path.essays.length}
+        <span aria-hidden="true" className="mt-2 flex gap-1">
+          {path.essays.map((essay, index) => <span key={essay.slug}
+            className={`h-1 flex-1 rounded-full ${index < position ? "bg-accent" : "bg-ink/15"}`} />)}
+        </span>
       </summary>
       <p className="font-display text-xl">{path.question}</p>
-      <ol className="my-2 list-decimal pl-5">
+      <ol className="my-2 list-decimal divide-y divide-ink/10 pl-5 marker:font-mono marker:text-secondary">
         {path.essays.map(essay => <li key={essay.slug} className="py-2">
           {essay.slug === post.slug ? <strong aria-current="step">{essay.title}</strong> :
             <a className="text-accent underline" href={"/insights/" + essay.slug}>{essay.title}</a>}
@@ -44,7 +50,8 @@ export function EssayClose({ post }: { post: Insight }) {
   const step = readingStepFor(post.slug);
   return (
     <>
-      <CitePage title={post.title} published={post.published} url={SITE_URL + "/insights/" + post.slug}
+      <CorrectionLink path={"/insights/" + post.slug} />
+      <CitePage title={post.title} published={post.published} updated={post.updated && post.updated > post.published ? post.updated : undefined} url={SITE_URL + "/insights/" + post.slug}
         canonical={SITE_URL + "/insights/" + canonicalEssay(post)} />
       <AskResearch source="essay" topic={subject ? subject.name : post.title}
         question={`Which human studies support the claims in “${post.title}” about ${subject ? subject.name : post.draftTopic ?? post.summary} and what remains uncertain? Cite the sources.`} />
@@ -53,6 +60,9 @@ export function EssayClose({ post }: { post: Insight }) {
           <p className="font-mono text-xs text-secondary">End of the {step.name} path</p>
           <a href="/insights#reading-path-options" className="inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4">
             Explore reading paths <span aria-hidden="true">→</span>
+          </a>
+          <a data-path-follow-up href={step.followUp.href} className="w-full py-3 font-display text-xl leading-snug text-accent underline decoration-accent/50 underline-offset-4">
+            {step.followUp.title} <span aria-hidden="true">→</span>
           </a>
         </aside>
       ) : step && (

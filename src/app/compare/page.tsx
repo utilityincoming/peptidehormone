@@ -113,22 +113,19 @@ export default function CompareIndex() {
                   const [pa, pb] = [pairParts(it.a), pairParts(it.b)];
                   return (
                     <li key={it.path}>
-                      <Link
-                        href={it.path}
-                        className="group flex h-full items-center gap-3 rounded-[var(--card-radius)] border border-[var(--card-rule)] bg-surface px-3.5 py-3 transition-colors hover:border-accent hover:bg-panel"
-                      >
-                        <span className="grid min-w-0 flex-1 gap-0.5 text-sm leading-5">
-                          <span className="min-w-0">
-                            <span className="font-semibold text-ink">{pa.name}</span>
-                            {pa.tag && <span className="ml-1.5 text-xs text-muted">{pa.tag}</span>}
+                      <Link href={it.path} prefetch={false} className="pair-card">
+                        <span>
+                          <span>
+                            <b>{pa.name}</b>
+                            {pa.tag && <small>{pa.tag}</small>}
                           </span>
-                          <span className="min-w-0">
-                            <span className="mr-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-muted">vs</span>
-                            <span className="font-semibold text-ink">{pb.name}</span>
-                            {pb.tag && <span className="ml-1.5 text-xs text-muted">{pb.tag}</span>}
+                          <span>
+                            <span>vs</span>
+                            <b>{pb.name}</b>
+                            {pb.tag && <small>{pb.tag}</small>}
                           </span>
                         </span>
-                        <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
+                        <span aria-hidden="true">→</span>
                       </Link>
                     </li>
                   );

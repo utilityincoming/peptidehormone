@@ -1060,7 +1060,7 @@ export function primaryEssayFor(slug: string): string | undefined {
 
 /** Essays that treat a molecule: the primary essay first, then lead-subject pieces. */
 export function insightsForHormone(slug: string): Insight[] {
-  const list = byLeadSubject(slug);
+  const list = byLeadSubject(slug).filter(post => canonicalEssay(post) === post.slug);
   const primary = primaryEssayFor(slug);
   return [...list.filter((i) => i.slug === primary), ...list.filter((i) => i.slug !== primary)];
 }
@@ -1074,7 +1074,7 @@ export function alsoOnFor(essay: string): { molecules: string[]; essays: Insight
   const groups: { molecules: string[]; essays: Insight[] }[] = [];
   for (const h of new Set(INSIGHTS.flatMap((i) => i.hormones ?? []))) {
     if (primaryEssayFor(h) !== essay) continue;
-    const others = insightsForHormone(h).filter((i) => i.slug !== essay && collectionLead(i) === essay);
+    const others = byLeadSubject(h).filter((i) => i.slug !== essay && collectionLead(i) === essay);
     if (!others.length) continue;
     const key = others.map((i) => i.slug).join();
     const same = groups.find((g) => g.essays.map((i) => i.slug).join() === key);
@@ -1090,7 +1090,7 @@ export function alsoOnFor(essay: string): { molecules: string[]; essays: Insight
  * to its family, and the family links back down to its insights.
  */
 export function insightsForFamily(family: string): Insight[] {
-  return INSIGHTS.filter((i) => i.family === family);
+  return INDEX_ESSAYS.filter(i => i.family === family);
 }
 
 // A cross-topic essay can lead another molecule's collection. Keep those

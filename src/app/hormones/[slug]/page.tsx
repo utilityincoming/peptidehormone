@@ -1,5 +1,5 @@
-import { CitePage } from "@/components/CitePage";
-import { SITE_URL } from "@/lib/jsonld";
+import { referenceDates } from "@/lib/reference-dates";
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { MolecularWeight } from "@/components/Inline";
 import { figureRegistry } from "@/lib/figure-registry";
 import { EditorCredit } from "@/components/EditorCredit";
@@ -199,6 +199,7 @@ export default async function HormonePage({
   const synopsis = illustrated ? illustratedSynopses.get(h.slug) ?? h.summary : h.lead;
   const regulatory = regulatoryFor(h.slug);
   const regulatoryRecords = regulatory?.advisory?.records ?? regulatory?.approvalRecords;
+  const pkUpdated = referenceDates("/hormones/" + h.slug).updated;
   const regMeta = regulatory ? regulatoryMeta(regulatory.status) : undefined;
   const statusLabel = h.slug === "bpc-157" ? "Not compounding-eligible" : regMeta?.label;
 
@@ -315,11 +316,7 @@ export default async function HormonePage({
                       Compare with amylin
                     </Link>
                   </nav>
-                ) : (
-                  <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
-                    Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
-                  </Link>
-                )}
+                ) : null}
               </div>
               {h.slug === "oxytocin" && <OxytocinStructure n={nextFigure()} />}
               {!illustrated && <MolecularFacts hormone={h} />}
@@ -350,7 +347,7 @@ export default async function HormonePage({
                 <label><input type="radio" name="reading-width" value="wide" /> Wide</label>
               </div>
             </fieldset>
-            <CitePage title={h.name} url={SITE_URL + "/hormones/" + h.slug} canonical={SITE_URL + "/hormones/" + h.slug} />
+            <CorrectionLink path={"/hormones/" + h.slug} />
             <ProfileReceptorActions hormone={h} />
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>
@@ -472,6 +469,7 @@ export default async function HormonePage({
                         Catalog half-life
                       </div>
                       {h.halfLife && <div className="mt-1 font-display text-xl font-semibold text-ink">{h.halfLife}</div>}
+                      {pkUpdated && <p className="mt-2 text-sm text-secondary">PK record updated · <time>{pkUpdated}</time></p>}
                       {h.pkNote && <p className="mt-2 text-sm leading-6 text-ink/75">{h.pkNote}</p>}
                       {h.pkSources?.map(({ label, url }) => (
                         <a key={url} className="mt-2 block text-sm text-accent underline underline-offset-4" href={url}>{label}</a>

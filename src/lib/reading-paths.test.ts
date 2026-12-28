@@ -18,6 +18,10 @@ test("each reading path has a unique name and three exclusive indexed essays", (
       const step = readingStepFor(post.slug);
       assert.ok(step && step.name === path.name);
       assert.equal(step.end, i === path.essays.length - 1);
+      if (step.end) {
+        assert.match(step.followUp.href, /^\/[a-z]/);
+        assert.ok(step.followUp.title.trim());
+      }
       if (!step.end) {
         assert.equal(step.post, path.essays[i + 1]);
         assert.ok(step.bridge.trim());

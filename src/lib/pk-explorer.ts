@@ -53,6 +53,38 @@ function bounds(slug: string, text: string): number[] {
   return [Number(lo)*factor, Number(hi ?? lo)*factor].map(n => Number(n.toFixed(3)));
 }
 
+// Short reading cues distilled from each pkNote. Preserve the catalog value,
+// study design and source links separately, including discordant measurements.
+const limits: Record<string,string> = {
+  "glp-1": "Background estimate for native GLP-1",
+  gip: "Intact range absent from the abstract",
+  glucagon: "Study mean falls within this range",
+  amylin: "Study estimate was slightly shorter",
+  insulin: "Tracer study resolved three phases",
+  "growth-hormone": "Single-phase fit within this range",
+  "igf-1": "Study did not isolate bound and free fractions",
+  ghrh: "Distribution and elimination are distinct",
+  ghrelin: "Abstract does not verify the acyl value",
+  somatostatin: "Immunoassay estimate within this range",
+  acth: "Background estimate in a recovery study",
+  vasopressin: "Infusion study found a shorter half-life",
+  trh: "Study mean just above this range",
+  cck: "CCK-33 study found a longer half-life",
+  motilin: "Rounded from two observations",
+  gnrh: "Study overlaps only the upper endpoint",
+  lh: "Single-phase estimate was longer",
+  fsh: "Slower phase excluded",
+  kisspeptin: "Duration varies by fragment",
+  hcg: "Approximates the slower phase after delivery",
+  leptin: "Study mean near the lower endpoint",
+  pth: "Early clearance only",
+  calcitonin: "First phase only",
+  anp: "Two phases bracket this estimate",
+  cnp: "Sheep measurement below this range",
+  sermorelin: "Source cites a wider background interval",
+  "ss-31": "No dedicated half-life citation",
+};
+
 export const pkRows = HORMONES.map(h => {
   const { slug, name, halfLife, pkNote, pkSources } = h;
   const [species, route] = human[slug] ? ["Human", human[slug]] : other[slug] ?? ["Unspecified","Unspecified"];
@@ -60,8 +92,8 @@ export const pkRows = HORMONES.map(h => {
   const basis = !halfLife ? "Unavailable" : !human[slug] ? (pkSources?.length ? "Estimate with study context" : "Catalog estimate") :
     slug === "brenipatide" ? "Sponsor poster" :
     ["maridebart-cafraglutide","bnp","secretin","retatrutide","cagrilintide","eloralintide","cjc-1295","ipamorelin"].includes(slug) ? "Human study" : "Product label";
-  return { slug, name, species, route, basis, times, value: halfLife ?? "Unavailable",
-    note: pkNote ?? "", sources: pkSources ?? [] };
+  return { slug, name, abbr: h.abbr !== name ? h.abbr : undefined, species, route, basis, times, value: halfLife ?? "Unavailable",
+    limit: limits[slug], note: pkNote ?? "", sources: pkSources ?? [] };
 });
 export type PKRow = typeof pkRows[number];
 

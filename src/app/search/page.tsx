@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
-import { searchWithCounts } from "@/lib/search";
-import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
+import { relatedSearch, searchWithCounts } from "@/lib/search";
+import { SpellingHint, MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SearchResult } from "@/components/SearchPresentation";
 import { resultType, searchHref } from "@/lib/search-types";
 import SearchPageInput from "@/components/SearchPageInput";
 
@@ -25,7 +25,8 @@ export default async function SearchPage({
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = (raw ?? "").trim();
   const type = resultType(params.type);
-  const { results, counts } = searchWithCounts(query, type, 50);
+  const { results, counts, suggestion } = searchWithCounts(query, type, 50);
+  const related = counts.all === 1 && results.length === 1 && relatedSearch(results[0]);
 
   return (
     <>
@@ -65,6 +66,7 @@ export default async function SearchPage({
                   {counts.all > 0 ? <MatchingSearchTypes selected={type} counts={counts} query={query} /> : <>
                     Nothing matched. Check the spelling, or browse the{" "}
                     <Link href="/catalog" className="font-medium text-accent hover:underline">full catalog</Link>.
+                    <SpellingHint result={suggestion} />
                   </>}
                 </div>
               ) : (
@@ -81,6 +83,7 @@ export default async function SearchPage({
                   ))}
                 </ul>
               )}
+              {related && <Link className="mt-4 inline-block text-sm text-accent underline" href={related.href}>{related.title} →</Link>}
             </>
           )}
         </Container>

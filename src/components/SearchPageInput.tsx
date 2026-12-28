@@ -2,6 +2,7 @@
 
 import { controlStates } from "@/lib/interaction-states";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { useRouter } from "next/navigation";
 import { SEARCH_PLACEHOLDER, SearchIcon, SearchTypeFilters } from "@/components/SearchPresentation";
 
@@ -25,6 +26,13 @@ export default function SearchPageInput({ initialQuery, type, counts, disabled =
   }, [initialQuery]);
 
   useEffect(() => () => clearTimeout(debounce.current), []);
+
+  // Only settled full-page misses across all types. No query or identifier leaves this component.
+  useEffect(() => {
+    if (!initialQuery || initialQuery !== value.trim() || counts.all || disabled) return;
+    const timer = setTimeout(() => track("search_no_results"), 1500);
+    return () => clearTimeout(timer);
+  }, [initialQuery, value, counts.all, disabled]);
 
   function submit(query: string, nextType: ResultType) {
     clearTimeout(debounce.current);

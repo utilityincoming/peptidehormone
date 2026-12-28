@@ -106,10 +106,13 @@ export function CardArt({
       className={hidden ? "card-art card-art-wide" : "card-art card-art-narrow"}
     >
       <rect width={w} height={h} fill={BONE} />
-      <g transform="translate(1.5 1)">
-        <Marks marks={spec.marks} w={w} h={h} ink={OXBLOOD} />
-      </g>
-      <Marks marks={spec.marks} w={w} h={h} ink={TEAL} />
+      <defs>
+        <g id={`marks-${slug}-${w}`}>
+          <Marks marks={spec.marks} w={w} h={h} ink="currentColor" />
+        </g>
+      </defs>
+      <use href={`#marks-${slug}-${w}`} color={OXBLOOD} transform="translate(1.5 1)" />
+      <use href={`#marks-${slug}-${w}`} color={TEAL} />
       <rect width={w} height={h} fill={`rgb(${tint})`} fillOpacity={0.06} />
     </svg>
   );

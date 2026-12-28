@@ -23,6 +23,10 @@ export function CitePage(record: CitationRecord) {
   return <details data-page-citation className="my-4 max-w-prose text-sm leading-6 text-secondary [overflow-wrap:anywhere]">
     <summary className="cursor-pointer py-2 font-medium text-accent">{record.version ? "Cite this dataset" : "Cite this page"}</summary>
     <div className="space-y-3 border-l-2 border-ink/15 pl-4">
+      {record.published && !record.version && <p className="pt-3">
+        {record.url.includes("/insights/") ? "Published" : "First cataloged"} <time className="whitespace-nowrap">{record.published}</time>
+        {record.updated && <> · Updated <time className="whitespace-nowrap">{record.updated}</time></>}
+      </p>}
       <div className="flex flex-wrap gap-x-5">
         <button disabled={copying} type="button" className={action} onClick={()=>copy("Canonical link",record.canonical)}>Copy canonical link</button>
         <a download={key+".bib"} className={action} href={"data:application/x-bibtex;charset=utf-8,"+encodeURIComponent(bib)}>BibTeX</a>

@@ -60,6 +60,10 @@ export function PKExplorer({ rows, query, version }: {
     <h2 id="pk-title" className="font-display text-3xl">Half-life explorer</h2>
     <p className="mt-3 max-w-3xl">Compare reported forms before using the model. Sort by the lower endpoint. A dot marks one value and a line spans a range. Separate formulations and qualitative estimates stay off the scale.</p>
     <p className="figure-note mt-2">Species and route describe the source context. An animal study does not establish a human half-life. Catalog estimates lack a dedicated PK citation here.</p>
+    <details className="mt-2 max-w-prose text-sm">
+      <summary className="cursor-pointer py-2 font-medium text-accent">How to read the log scale</summary>
+      Each tick is ten times the previous duration. The distance from 10 to 100 minutes equals the distance from 100 to 1,000 minutes. “1k” means 1,000 minutes.
+    </details>
     <div className="my-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
       {keys.map(k => <label key={k}>{filters[k]}<select className={field} value={state[k]} onChange={e=>change({[k]:e.target.value})}>
         <option value="">All</option>{options(k).map(v=><option key={v}>{v}</option>)}
@@ -90,11 +94,15 @@ export function PKExplorer({ rows, query, version }: {
         </tr></thead>
         <tbody className="max-md:block">{visible.map(r=><tr key={r.slug} className="border-t border-ink/15 align-top max-md:grid max-md:grid-cols-1 max-md:gap-2 max-md:p-4 max-md:[overflow-wrap:anywhere]">
           <th scope="row" className="md:p-3 max-md:font-display max-md:text-xl"><a className="text-accent underline" href={"/hormones/"+r.slug}>{r.name}</a></th>
-          <td className="md:p-3">{r.value}
+          <td className="md:p-3">
+            {r.abbr && <span className="mr-3 font-mono text-sm text-secondary md:hidden">{r.abbr}</span>}
+            <span className="font-medium tabular-nums max-md:text-xl">{r.value}</span>
             {r.times.length > 0 && <div className="mt-2 text-xs md:hidden">Half-life · log minutes<MinuteScale /></div>}
             <Duration times={r.times}/>
           </td>
-          <td className="md:p-3"><strong>{r.basis}</strong> · {r.species} · {r.route}
+          <td className="md:p-3"><strong className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${r.basis.toLowerCase().includes("estimate") || r.basis === "Unavailable" ? "border-dashed border-current text-secondary" : "border-current text-accent"}`}>{r.basis}</strong>
+            <span className="my-1 block">{r.species} · {r.route}</span>
+            {r.limit && <p className="mb-1 text-secondary">{r.limit}</p>}
             {r.sources.map(s=><a className="block min-h-7 text-accent underline max-md:py-2" href={s.url} key={s.url}>{s.label}</a>)}
             {r.note && <details><summary className="min-h-7 cursor-pointer max-md:py-2">Study context</summary>{r.note}</details>}
             {!state.picks.length && <button type="button" className="min-h-11 font-medium text-accent underline md:hidden"
