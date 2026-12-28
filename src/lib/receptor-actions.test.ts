@@ -66,6 +66,7 @@ test("binding records retain ligand identity, source, assay and reported scale",
       assert.match(measurement.value, /\d.*(?:nM|pM|µM|ng\/mL|−log M)/);
       assert.ok(measurement.assay.trim());
       assert.equal(new URL(measurement.url).protocol, "https:");
+      assert.doesNotMatch(new URL(measurement.url).hostname, /(^|\.)dev\.guidetopharmacology\.org$/);
     }
   }
   assert.equal(RECEPTOR_AFFINITIES["bpc-157"], undefined);
@@ -99,4 +100,25 @@ test("functional EC50 stays separate from binding and untested receptor subtypes
   }
   assert.equal(RECEPTOR_AFFINITIES.amylin?.CALCR, undefined);
   assert.equal(RECEPTOR_AFFINITIES.pramlintide?.AMY3?.value, "IC50 0.114 nM");
+});
+
+test("reference binding values retain their receptor, endpoint and assay record", async () => {
+  const { RECEPTOR_AFFINITIES } = await import("./receptor-affinities");
+  for (const [slug, target, value, record] of [
+    ["crh", "CRHR1", "Kd 3.3 ± 0.45 nM", "PMC47482/"],
+    ["kisspeptin", "KISS1R", "Ki 1.45 ± 0.1 nM", "PMC12112028/#ijms-26-04890-t001"],
+    ["motilin", "MLNR", "Ki 3.1 nM", "/1017940.json"],
+    ["octreotide", "SSTR2", "IC50 0.24 nM", "PMC10340464/#cancers-15-03453-t001"],
+    ["octreotide", "SSTR3", "IC50 3.25 nM", "PMC10340464/#cancers-15-03453-t001"],
+    ["pt-141", "MC4R", "Ki 0.25 nM", "/10992074.json"],
+    ["pyy", "NPY2R", "Ki 0.51 nM", "PMC12311552/#fig1"],
+    ["vasopressin", "AVPR1A", "Ki 1.1 nM", "/6165324.json"],
+    ["vasopressin", "AVPR1B", "Ki 0.68 nM", "/6165325.json"],
+    ["vasopressin", "AVPR2", "Ki 1.2 nM", "/6165326.json"],
+    ["vasopressin", "OXTR", "Ki 1.7 nM", "/6165327.json"],
+  ] as const) {
+    const binding = RECEPTOR_AFFINITIES[slug]?.[target];
+    assert.equal(binding?.value, value, slug + "/" + target);
+    assert.ok(binding?.url.endsWith(record), slug + "/" + target);
+  }
 });
