@@ -8,6 +8,7 @@ import { Inline } from "./Inline";
 
 import { ComparisonScroll } from "./ComparisonScroll";
 import Link from "next/link";
+import { atlasPath } from "@/lib/atlas";
 import type { Hormone } from "@/lib/hormones";
 import { ACTION_LABELS, RECEPTORS, type ReceptorId } from "@/lib/receptor-actions";
 
@@ -38,6 +39,13 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
                   aria-controls={`${detailId}-${id}`} onClick={() => setExpanded(expanded === id ? null : id)}>
                   {RECEPTORS[id]}<i aria-hidden="true" />
                 </button>
+                {cells.some(cell => cell.source || cell.binding) && (
+                  <Link href={atlasPath(id)} prefetch={false}
+                    aria-label={`Receptor atlas for ${RECEPTORS[id]}`}
+                    className="inline-flex min-h-11 items-center text-xs font-medium text-accent underline underline-offset-4">
+                    Receptor atlas<span aria-hidden="true"> →</span>
+                  </Link>
+                )}
               </th>
               {cells.map(({ h, action, source, binding, affinity }) => {
                 return <td key={h.slug} data-label={h.abbr ?? h.name}>

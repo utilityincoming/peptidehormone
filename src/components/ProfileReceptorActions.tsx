@@ -7,9 +7,8 @@ import { documentedAction, sourceForAction } from "@/lib/receptor-sources";
 
 export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
   const targets = comparedReceptors([hormone.receptorActions]);
-  const atlas = ATLAS.filter(({ id }) => atlasEvidence(hormone, id));
+  const bindingOnly = ATLAS.filter(({ id }) => atlasEvidence(hormone, id)?.action === "binding");
   return (
-    <>
     <section className="profile-actions" aria-labelledby="receptor-actions">
       <h2 id="receptor-actions" className="matrix-heading">Direct receptor actions</h2>
       {targets.length ? (
@@ -19,7 +18,10 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
             const source = sourceForAction(hormone, id);
             return (
               <div className="profile-target" key={id}>
-                <dt>{RECEPTORS[id]}</dt>
+                <dt>{source ? (
+                  <Link href={atlasPath(id)} prefetch={false} className="text-accent underline underline-offset-4"
+                    aria-label={`${RECEPTORS[id]} in the receptor atlas`}>{RECEPTORS[id]}</Link>
+                ) : RECEPTORS[id]}</dt>
                 <dd><span className="action-label" data-action={action}>{ACTION_LABELS[action]}</span></dd>
                 <dd className="profile-finding">
                   {source ? <>{source.finding} <a href={source.url}>{source.title}</a></> : "The catalog has no source for this pairing."}
@@ -36,11 +38,16 @@ export function ProfileReceptorActions({ hormone }: { hormone: Hormone }) {
             : "The catalog has no documented direct receptor action for this peptide."}</p>
         </div>
       )}
+      {bindingOnly.length > 0 && (
+        <nav aria-label="Receptor atlas" className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <span className="font-medium">Binding only · Receptor atlas</span>
+          {bindingOnly.map(({ id, symbol }) => (
+            <Link key={id} href={atlasPath(id)} prefetch={false} className="text-accent underline underline-offset-4">
+              {symbol}
+            </Link>
+          ))}
+        </nav>
+      )}
     </section>
-    {atlas.length > 0 && <nav aria-label="Receptor atlas" className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-      <span className="font-medium">Receptor atlas</span>
-      {atlas.map(({ id, symbol }) => <Link key={id} className="text-accent underline underline-offset-4" href={atlasPath(id)}>{symbol}</Link>)}
-    </nav>}
-    </>
   );
 }

@@ -185,3 +185,41 @@ test("family tables adapt to the reading column and keep sort controls usable", 
     }
   }
 });
+
+test.describe("Server-rendered receptor atlas", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("atlas links follow the evidence without JavaScript", async ({ page }) => {
+    for (const slug of ["tirzepatide", "eloralintide", "adiponectin", "thymosin-beta-4", "bpc-157"]) {
+      const h = HORMONES.find(item => item.slug === slug)!;
+      await page.goto("/hormones/" + slug);
+      const links = page.locator('.profile-actions a[href^="/receptors/"]');
+      const expected = ATLAS.filter(a => atlasEvidence(h, a.id)).map(a => atlasPath(a.id));
+      expect(await links.evaluateAll(items => items.map(a => a.getAttribute("href")).sort())).toEqual(expected.sort());
+    }
+    await page.goto("/compare/semaglutide-vs-tirzepatide");
+    const links = page.locator(".matrix-values th a");
+    await expect(links).toHaveCount(2);
+    await page.getByRole("link", { name: "Receptor atlas for GIP receptor", exact: true }).click();
+    await expect(page).toHaveURL(/\/receptors\/gipr$/);
+
+    await page.goto("/compare/amylin-vs-eloralintide");
+    await expect(page.locator('.matrix-values th a[href="/receptors/amy"]')).toHaveCount(1);
+    await expect(page.locator('.matrix-values th a[href="/receptors/glp1r"]')).toHaveCount(0);
+  });
+});
+
+test("matrix links and evidence controls work independently", async ({ page }) => {
+  await page.goto("/tools/compare?ids=amylin,pramlintide");
+  const row = page.getByRole("row", { name: /^Amylin receptors/ });
+  const toggle = row.getByRole("button");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  const link = row.getByRole("rowheader").getByRole("link");
+  await expect(link).toBeFocused();
+  await expect(link).toHaveAttribute("href", "/receptors/amy");
+  await page.getByLabel("Show differing rows only").check();
+  await expect(row).toHaveCount(0);
+  await expect(page.locator('.matrix-values a[href="/receptors/amy1"]')).toHaveCount(1);
+});
