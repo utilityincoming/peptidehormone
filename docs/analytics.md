@@ -33,3 +33,16 @@ Before this fix, some browsers saved their first visit before the SDK was ready.
 | agent_answer_received | Completed answers observed by the browser, including resumed answers |
 
 Question attempts remain separate in `agent_question_submitted`. Queue pickup does not create another attempt. Failed requests and interrupted streams do not count as answers. Browser counters are estimates. Private browsing, storage restrictions, simultaneous tabs, cleared state and analytics filtering affect them. Use the same event definition in both periods. See the [decision sheet](authority/README.md).
+
+## Receptor atlas
+
+Each event has one custom property, `receptor`, the registry ID (for example, `GLP1R`). SiteAnalytics strips query strings and fragments from custom event URLs. No ligand selections, citation destinations or reader identifiers are attached.
+
+| Event | Counted when |
+| --- | --- |
+| `receptor_atlas_opened` | A receptor page becomes visible. Switching tabs and returning to the same mounted page adds no second open. |
+| `binding_assay_expanded` | A reader opens a binding assay disclosure, including a subsequent reopening. Closing it and opening figure text are excluded. |
+| `receptor_comparison_opened` | A reader activates a preselected comparison link on the atlas page. |
+| `receptor_source_opened` | A reader activates an external HTTPS citation in the atlas content, including a structure or assay record. |
+
+Link events measure activations. They do not confirm that the destination loaded. Divide events by opens for interactions per open. Repeat interactions mean this ratio may exceed one.
