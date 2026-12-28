@@ -1,5 +1,5 @@
 import { AtlasDownloads } from "@/components/atlas/AtlasDownloads";
-import { ATLAS_VERSION } from "@/lib/atlas-export";
+import { ATLAS_VERSION, atlasDataset } from "@/lib/atlas-export";
 import { figureRegistry } from "@/lib/figure-registry";
 import { readFileSync } from "node:fs";
 import { fundingStatement } from "@/lib/trust";
@@ -65,7 +65,7 @@ export default function Methodology() {
   const nextFigure = figureRegistry();
   return (
     <>
-      <JsonLd data={methodologyLd()} />
+      <JsonLd data={methodologyLd(atlasDataset)} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {/* ── Header ── */}

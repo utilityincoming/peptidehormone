@@ -42,3 +42,35 @@ test("CSV links focus the same pairing in both references without scripts", asyn
     }
   }
 });
+
+test("atlas dataset matches the visible methodology downloads without scripts", async ({ page }) => {
+  await page.goto(ATLAS_METHOD);
+  const graph = () => page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+    scripts.flatMap(script => JSON.parse(script.textContent!)["@graph"] ?? []));
+  const nodes = await graph();
+  const datasets = nodes.filter(node => node["@type"] === "Dataset");
+  expect(datasets).toHaveLength(1);
+  const [dataset] = datasets;
+  const canonical = "https://peptidehormone.com/methodology";
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  expect(nodes.find(node => node["@type"] === "AboutPage")).toMatchObject({
+    "@id": canonical, hasPart: { "@id": dataset["@id"] },
+  });
+  expect(dataset["@id"]).toBe("https://peptidehormone.com" + ATLAS_METHOD);
+  expect(dataset.url).toBe(dataset["@id"]);
+  const section = page.locator("#receptor-binding:target");
+  await expect(section.locator("time")).toHaveText(dataset.version);
+  await expect(section.locator("time")).toHaveAttribute("datetime", dataset.dateModified);
+  const downloads = await section.locator("a[download]").evaluateAll(links => links.map(link => ({
+    "@type": "DataDownload",
+    name: link.textContent!.trim(),
+    contentUrl: new URL(link.getAttribute("href")!, "https://peptidehormone.com").href,
+    encodingFormat: "text/csv",
+  })));
+  expect(downloads).toHaveLength(2);
+  expect(dataset.distribution).toEqual(downloads);
+  for (const path of ["/receptors/glp1r", "/why-peptides"]) {
+    await page.goto(path);
+    expect((await graph()).filter(node => node["@type"] === "Dataset")).toHaveLength(0);
+  }
+});
