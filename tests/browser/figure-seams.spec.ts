@@ -83,7 +83,7 @@ test("log decades stay legible at 320px and 200% zoom", async ({ page }) => {
   }
 });
 
-for (const route of ["/", pair, family, "/catalog", article,
+for (const route of ["/", pair, family, "/catalog", article, "/tools/half-life#pk",
   ...HORMONES.map(h => "/hormones/" + h.slug), "/insights/glp-1-signaling", "/methodology"]) {
   test(`axe scans ${route}`, async ({ page }) => {
     await page.goto(route);

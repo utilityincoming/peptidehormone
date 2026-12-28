@@ -1,3 +1,5 @@
+import { PKExplorer } from "@/components/tools/PKExplorer";
+import { pkRows, PK_VERSION } from "@/lib/pk-explorer";
 import { AskResearch } from "@/components/AskResearch";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
@@ -46,9 +48,11 @@ export default async function HalfLifePage({
           </p>
 
           <div className="mt-10">
+          <a className="mb-4 inline-block text-accent underline" href="#pk">Explore catalog half-lives and download the evidence</a>
           <CatalogHalfLife searchParams={searchParams} />
           </div>
 
+          <PKExplorer rows={pkRows} version={PK_VERSION} query={await searchParams} />
           <section id="model-assumptions" className="mt-16 max-w-2xl scroll-mt-24">
             <Kicker>Model assumptions</Kicker>
             <h2 className="font-display text-2xl font-semibold">The pharmacokinetics</h2>
