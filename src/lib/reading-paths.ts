@@ -252,7 +252,7 @@ function indexedEssay(slug: string) {
 
 export const readingPaths = paths.map(({ first, next, ...path }) => {
   const essays = [indexedEssay(first), ...next.map(step => indexedEssay(step.slug))];
-  return { ...path, essays, next, minutes: essays.reduce((sum, post) => sum + post.readingMinutes, 0) };
+  return { ...path, id: `path-${first}`, essays, next, minutes: essays.reduce((sum, post) => sum + post.readingMinutes, 0) };
 });
 
 export function readingStepFor(slug: string) {

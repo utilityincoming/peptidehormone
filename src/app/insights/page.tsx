@@ -1,3 +1,4 @@
+import { catalogNames } from "@/lib/catalog-search";
 import { ReadingPaths } from "./ReadingPaths";
 import { SequencePlate } from "./SequencePlate";
 import { figureRegistry } from "@/lib/figure-registry";
@@ -23,6 +24,14 @@ const subjects = Object.fromEntries(INDEX_ESSAYS.map(post => {
   const { name, abbr } = molecule;
   return [post.slug, name.length > 18 && abbr ? abbr : name];
 }));
+
+const essayTerms = Object.fromEntries(INDEX_ESSAYS.map(post => [
+  post.slug,
+  post.hormones?.flatMap(slug => {
+    const hormone = getHormone(slug);
+    return hormone ? catalogNames(hormone).map(entry => entry.label) : [];
+  }).join(" ") ?? "",
+]));
 
 export const metadata: Metadata = pageMetadata({
   path: "/insights",
@@ -74,7 +83,7 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
-          <InsightsBrowser subjects={subjects}>
+          <InsightsBrowser subjects={subjects} terms={essayTerms}>
             <ReadingPaths />
           </InsightsBrowser>
           <EvidenceUpdates />

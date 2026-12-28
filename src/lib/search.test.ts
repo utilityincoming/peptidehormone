@@ -141,3 +141,15 @@ describe("receptor lookup", () => {
     assert.ok(searchRecords("GHR", SEARCH_INDEX, { kind: "Hormone" }).every(r => r.kind === "Hormone"));
   });
 });
+
+it("finds new reference capabilities and specific reading paths", () => {
+  for (const query of ["molarity", "serial dilution", "molar mass"]) {
+    assert.equal(searchRecords(query)[0]?.href, "/tools#concentration");
+  }
+  for (const query of ["half‑life explorer", "half-life csv", "PK explorer"]) {
+    assert.equal(searchRecords(query)[0]?.href, "/tools/half-life#pk");
+  }
+  assert.equal(searchRecords("FASTA")[0]?.href, "/tools/compare");
+  assert.equal(searchRecords("reading paths")[0]?.href, "/insights#reading-path-options");
+  assert.equal(searchRecords("bone signalling reading path")[0]?.href, "/insights#path-the-hormone-built-to-stay-home");
+});

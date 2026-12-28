@@ -36,8 +36,8 @@ export function ReadingPaths() {
 function TrackGrid({ paths }: { paths: typeof readingPaths }) {
   return (
     <div className={styles.tracks}>
-      {paths.map(({ name, question, essays, minutes }) => (
-        <section key={name} aria-label={name}>
+      {paths.map(({ id, name, question, essays, minutes }) => (
+        <section key={name} id={id} className="scroll-mt-28" aria-label={name}>
           <p className="flex justify-between gap-2 font-mono text-xs text-accent">
             <span className="uppercase tracking-widest">{name}</span>
             <span>{minutes} min</span>
