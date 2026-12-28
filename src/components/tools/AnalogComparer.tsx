@@ -2,7 +2,7 @@
 
 import { controlStates } from "@/lib/interaction-states";
 import { MECHANISM_SOURCES } from "@/lib/mechanism-sources";
-import { comparisonMatrix } from "@/lib/comparison-matrix";
+import { comparisonMatrix, COMPARISON_LIMIT as MAX } from "@/lib/comparison-matrix";
 import { ACTION_LABELS, RECEPTORS } from "@/lib/receptor-actions";
 import { CompareTable } from "./CompareTable";
 import Link from "next/link";
@@ -20,8 +20,6 @@ const LINEAGES = HORMONES.filter((h) => h.type !== "analog" && h.type !== "resea
   })
   .filter((l) => l.slugs.length > 1)
   .sort((a, b) => b.slugs.length - a.slugs.length);
-
-const MAX = 8;
 
 const SelectedGuide = createContext<string | undefined>(undefined);
 
