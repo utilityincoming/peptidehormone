@@ -1,3 +1,4 @@
+import { referenceSchemaDates } from "./reference-dates";
 // Structured-data (schema.org / JSON-LD) builders. One source of truth for
 // every node the site emits, derived entirely from the existing catalog data —
 // no new content, no fabricated facts. Render with <JsonLd data={...} />.
@@ -220,6 +221,7 @@ export function hormoneLd(h: Hormone, family?: Family): Node {
     .map(({ label, url }) => ({ "@type": "CreativeWork", name: label, url }));
   const citation = [...papers, ...supportingRecords];
   const page: Node = {
+    ...referenceSchemaDates("/hormones/" + h.slug),
     "@type": "MedicalWebPage",
     "@id": url,
     url,
@@ -568,6 +570,7 @@ export function compareLd(
     }
   }
   const page: Node = {
+    ...referenceSchemaDates("/compare/" + pair),
     "@type": "MedicalWebPage",
     citation: [...citations.values()],
     "@id": url,

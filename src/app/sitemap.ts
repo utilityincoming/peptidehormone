@@ -8,7 +8,12 @@ import { INDEX_ESSAYS } from "@/lib/insights";
 import { uniqueComparePairs, comparePairPath } from "@/lib/compare";
 
 import { SITE_URL as BASE } from "@/lib/jsonld";
-import { comparisonEditorial } from "@/lib/compare-editorials";
+import { referenceDates } from "@/lib/reference-dates";
+
+function lastChange(path: string) {
+  const dates = referenceDates(path);
+  return dates.updated ?? dates.published;
+}
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -52,10 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE}/insights/${i.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-      lastModified: i.updated,
+      lastModified: i.updated ?? i.published,
     })),
     ...HORMONES.map((h) => ({
       url: `${BASE}/hormones/${h.slug}`,
+      lastModified: lastChange("/hormones/" + h.slug),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -68,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // sitemap that lists both tells Search Console we have twice the duplicates.
     ...uniqueComparePairs().map(([a, b]) => ({
       url: `${BASE}/compare/${comparePairPath(a, b)}`,
-      lastModified: comparisonEditorial(a, b)?.updated,
+      lastModified: lastChange("/compare/" + comparePairPath(a,b)),
       changeFrequency: "monthly" as const,
       priority: 0.65,
     })),

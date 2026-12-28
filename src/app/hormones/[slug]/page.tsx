@@ -1,3 +1,4 @@
+import { referenceDates } from "@/lib/reference-dates";
 import { CitePage } from "@/components/CitePage";
 import { SITE_URL } from "@/lib/jsonld";
 import { MolecularWeight } from "@/components/Inline";
@@ -350,7 +351,7 @@ export default async function HormonePage({
                 <label><input type="radio" name="reading-width" value="wide" /> Wide</label>
               </div>
             </fieldset>
-            <CitePage title={h.name} url={SITE_URL + "/hormones/" + h.slug} canonical={SITE_URL + "/hormones/" + h.slug} />
+            <CitePage {...referenceDates("/hormones/" + h.slug)} title={h.name} url={SITE_URL + "/hormones/" + h.slug} canonical={SITE_URL + "/hormones/" + h.slug} />
             <ProfileReceptorActions hormone={h} />
             <section className="profile-section">
               <h2 id="mechanism" className="scroll-mt-24 font-display text-2xl font-semibold">Sequence and mechanism</h2>

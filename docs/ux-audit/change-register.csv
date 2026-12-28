@@ -84,3 +84,4 @@ Minor,"Supplemental citation exports",src/components/CitePage.tsx,"Offer anonymo
 Minor,"Supplemental monograph quick facts",src/components/MonographSummary.tsx,"Unify monograph quick facts with evidence, status and receptor jumps"
 Minor,"Supplemental reading path itineraries",src/components/EssayAnchor.tsx,"Show path position and itinerary in essays and link majority paths from families"
 Minor,"Supplemental canonical essay links",src/lib/insights.ts,"Use indexed essays in generic rails while retaining specific editorial links"
+Minor,"Supplemental publication dates",src/lib/reference-dates.ts,"Synchronize registry dates across citations metadata and sitemap"

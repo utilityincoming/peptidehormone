@@ -44,7 +44,7 @@ export function EssayClose({ post }: { post: Insight }) {
   const step = readingStepFor(post.slug);
   return (
     <>
-      <CitePage title={post.title} published={post.published} url={SITE_URL + "/insights/" + post.slug}
+      <CitePage title={post.title} published={post.published} updated={post.updated && post.updated > post.published ? post.updated : undefined} url={SITE_URL + "/insights/" + post.slug}
         canonical={SITE_URL + "/insights/" + canonicalEssay(post)} />
       <AskResearch source="essay" topic={subject ? subject.name : post.title}
         question={`Which human studies support the claims in “${post.title}” about ${subject ? subject.name : post.draftTopic ?? post.summary} and what remains uncertain? Cite the sources.`} />
