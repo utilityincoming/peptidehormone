@@ -86,3 +86,4 @@ Minor,"Supplemental reading path itineraries",src/components/EssayAnchor.tsx,"Sh
 Minor,"Supplemental canonical essay links",src/lib/insights.ts,"Use indexed essays in generic rails while retaining specific editorial links"
 Minor,"Supplemental publication dates",src/lib/reference-dates.ts,"Synchronize registry dates across citations metadata and sitemap"
 Minor,"Supplemental mobile PK",src/components/tools/PKExplorer.tsx,"Emphasize half-life values and evidence context on narrow screens"
+Minor,"Supplemental profile actions",src/components/MonographSummary.tsx,"Group record identity, measurements and research actions on monographs"

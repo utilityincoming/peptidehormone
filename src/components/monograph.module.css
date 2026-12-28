@@ -132,3 +132,17 @@
     font-size: clamp(1.75rem, 8.65vw, 3.25rem);
   }
 }
+
+.quickHeading strong { flex-basis: 100%; }
+.research {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1rem;
+  padding: .85rem 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: .875rem;
+}
+.band .research { padding-inline: 0; }
+.research details { margin: 0; min-width: 0; }
+.research details[open] { flex-basis: 100%; }

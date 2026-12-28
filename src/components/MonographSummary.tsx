@@ -1,3 +1,8 @@
+import { referenceDates } from "@/lib/reference-dates";
+import { CitePage } from "@/components/CitePage";
+import { SITE_URL } from "@/lib/jsonld";
+import { ATLAS, atlasPath, ligandRowId } from "@/lib/atlas";
+import { atlasEvidence } from "@/lib/atlas-evidence";
 import Link from "next/link";
 import type { Hormone } from "@/lib/hormones";
 import { regulatoryFor, regulatoryMeta } from "@/lib/regulatory";
@@ -10,6 +15,7 @@ const HEMOPRESSIN_NOTE =
   "Another nonapeptide: hemopressin (PVNFKFLSH), a hemoglobin fragment, acts as an inverse agonist at the CB1 cannabinoid receptor in rodent and cell studies (Heimann et al., PNAS 2007).";
 
 export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
+  const targets = ATLAS.filter(({ id }) => atlasEvidence(h, id));
   const seq = sequenceFor(h.slug);
   const record = regulatoryFor(h.slug);
   const status = record && regulatoryMeta(record.status);
@@ -35,6 +41,14 @@ export function MolecularFacts({ hormone: h }: { hormone: Hormone }) {
       <div><dt>Half-life</dt><dd>{h.halfLife ?? "Unavailable"}</dd></div>
       <div><dt>Receptor or target</dt><dd><a className={styles.target} href="#receptor-actions">{h.receptor || "Unknown"}</a></dd></div>
     </dl>
+    <div className={styles.research}>
+      {h.slug !== "eloralintide" && <Link className="profile-compare" href={`/tools/compare?ids=${h.slug}`}>
+        Compare {h.abbr ?? h.name} <span aria-hidden="true">→</span>
+      </Link>}
+      {targets.map(({ id, symbol }) => <a key={id} className="py-2 text-accent underline underline-offset-4"
+        href={`${atlasPath(id)}#${ligandRowId(h.slug)}`}>{symbol} in the atlas</a>)}
+      <CitePage {...referenceDates("/hormones/" + h.slug)} title={h.name} url={SITE_URL + "/hormones/" + h.slug} canonical={SITE_URL + "/hormones/" + h.slug} />
+    </div>
     </div>
   );
 }
