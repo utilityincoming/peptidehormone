@@ -1,3 +1,4 @@
+import { AtlasEngagement } from "@/components/atlas/AtlasEngagement";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, SiteFooter, SiteHeader } from "@/components/site";
@@ -55,7 +56,7 @@ export default async function ReceptorPage({ params }: Props) {
         { name: family.name, path: `/families/${entry.family}` }, { name: entry.name, path }],
     })} />
     <SiteHeader />
-    <main id="main" tabIndex={-1} className={styles.page}>
+    <AtlasEngagement receptor={entry.id} className={styles.page}>
       <section className={styles.hero}>
         <Container>
           <nav aria-label="Breadcrumb" className={styles.crumbs}>
@@ -91,7 +92,7 @@ export default async function ReceptorPage({ params }: Props) {
           {binding ? <p>Binding alone cannot establish receptor activation.</p> : proposed ? <p>The proposed mechanism depends on the experimental model.</p> : <p>Each entry links to the evidence for its action at {entry.symbol}. The list covers documented pairings in this reference.</p>}
           {/* Native fragment navigation targets and focuses the server-rendered row. */}
           {groups.map(group => (
-            <a key={group[1].slug} className={styles.compare}
+            <a data-atlas-compare key={group[1].slug} className={styles.compare}
               href={`/tools/compare?ids=${group.map(h => h.slug).join(",")}#${receptorRowId(entry.id)}`}>
               {groups.length === 1
                 ? `Compare ${group.length} profiles at ${entry.symbol}`
@@ -111,7 +112,7 @@ export default async function ReceptorPage({ params }: Props) {
               {action !== "binding" && <p>{source.finding}</p>}
               <a href={source.url}>{source.title}</a>
               {binding ? (
-                <details className={styles.assay}>
+                <details data-binding-assay className={styles.assay}>
                   <summary>Affinity · <strong>{affinity}</strong> · Assay details<span className="sr-only"> for {h.name}</span></summary>
                   <p>{binding.assay}</p>
                   {binding.url !== source.url && <a href={binding.url}>Binding assay record</a>}
@@ -123,7 +124,7 @@ export default async function ReceptorPage({ params }: Props) {
             question={`Which effects of ${entry.symbol} (${entry.name}) have been shown in humans, and which come only from cell or animal studies? Cite the primary studies.`} />
         </section>
       </Container>
-    </main>
+    </AtlasEngagement>
     <SiteFooter agent={false} />
   </>;
 }
