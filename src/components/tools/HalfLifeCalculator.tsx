@@ -24,6 +24,7 @@ function num(v: string): number {
 
 function fmt(n: number, digits = 2): string {
   if (!Number.isFinite(n)) return "—";
+  if (Math.abs(n) >= 1e6) return n.toExponential(2);
   if (n !== 0 && Math.abs(n) < 0.01) return n.toExponential(1);
   return n.toLocaleString(undefined, { maximumFractionDigits: digits });
 }
@@ -456,7 +457,7 @@ function Stat({ label, value, sub, highlight }: { label: string; value: string; 
   return (
     <div className={`rounded-2xl border p-5 ${highlight ? "border-accent/40 bg-accent/[0.07]" : "border-ink/10 bg-panel/30"}`}>
       <div className="text-xs font-medium uppercase tracking-wide text-ink/45">{label}</div>
-      <div className={`mt-1 font-display text-2xl font-semibold ${highlight ? "text-accent" : "text-ink"}`}>{value}</div>
+      <div className={`mt-1 wrap-anywhere font-display text-2xl font-semibold ${highlight ? "text-accent" : "text-ink"}`}>{value}</div>
       <div className="mt-1 text-xs text-ink/45">{sub}</div>
     </div>
   );

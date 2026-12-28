@@ -21,6 +21,7 @@ function halfLifeNote(h: Hormone) {
 export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: string }) {
   const end = Math.max(...hormones.map(h => h.halfLifeMin ?? 0)) * 5;
   const time = halfLifeForLink(end);
+  const endLabel = Number(time.value.toFixed(time.unit === "min" ? 2 : 1));
   const single = hormones.length === 1 ? hormones[0] : undefined;
   const plot = <svg className="h-40 w-full rounded border border-ink/15 bg-panel/40" role="img" aria-label="Modeled fraction remaining on a shared linear time axis" viewBox="0 0 500 100" preserveAspectRatio="none">
         {single && <path d="M100 0V100" stroke="currentColor" opacity=".35" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
@@ -92,7 +93,7 @@ export function HalfLifeOverlay({ hormones, n }: { hormones: Hormone[]; n: strin
     {end > 0 && <div className="grid grid-cols-[auto_1fr] gap-2 text-xs text-secondary">
       <div className="flex flex-col justify-between text-right"><span>100%</span><span>50%</span><span>0%</span></div>
       {plot}
-      <div className="col-start-2 flex justify-between"><span>0</span>{" "}<span>Elapsed time</span>{" "}<span>{time.value} {time.unit}</span></div>
+      <div className="col-start-2 flex justify-between"><span>0</span>{" "}<span>Elapsed time</span>{" "}<span>{endLabel} {time.unit}</span></div>
     </div>}
   </FigurePlate>;
 }
