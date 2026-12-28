@@ -19,6 +19,10 @@ Share links require KV and PASS_SECRET. Only a server-signed answer under one da
 
 The experiment uses existing Vercel Analytics. The first-party storage entry `ph-authority-1` contains timestamps, a return flag and an ask count. It resets on the next observed visit after 28 days. It contains no identity, page history or question. No additional events for visits run when billing is enabled.
 
+Visit measurement runs after the Vercel pageview hook, when the SDK accepts custom events. Custom event URLs omit query strings and fragments. Research pageviews omit draft questions and fragments while retaining campaign parameters. A blocked script or unavailable browser storage still leaves gaps.
+
+Before this fix, some browsers saved their first visit before the SDK was ready. Keep their existing state to avoid recounting visitors. Mark the deployment as a measurement break. Missing historical events are unknown, and pre-fix browsers may contribute returns without a recorded first visit until their 28-day state expires. Verify collection on new traffic before interpreting return rates or views per session.
+
 | Event | Count |
 |---|---|
 | experiment_visitor | First observed browser visit in the window |
