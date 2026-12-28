@@ -33,6 +33,16 @@ const nprClearance: ReceptorSource = {
   finding: "NPR-C binds ANP, BNP and CNP and can help clear them from circulation. The binding measurements alone do not establish clearance rates.",
 };
 
+const petrelintideAssay = {
+  title: "Fischer Munch et al., Journal of Medicinal Chemistry (2025), Table 3",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12670398/#tbl3",
+};
+
+const pramlintideAssay = {
+  title: "Dahl et al., Journal of Medicinal Chemistry (2024), Table 3",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284788/#tbl3",
+};
+
 export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[] | undefined>> = {
   tirzepatide: [{
     actions: { GIPR: "agonist", GLP1R: "agonist" },
@@ -91,7 +101,15 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   "glp-1": [curated("GLP1R", "GLP1R", "P43220")],
   "gip": [curated("GIPR", "GIPR", "P48546")],
   "glucagon": [curated("GCGR", "GCGR", "P47871")],
-  "amylin": [curated("AMY", "CALCR", "P30988")],
+  "amylin": [curated("AMY", "CALCR", "P30988"), {
+    ...petrelintideAssay,
+    actions: { AMY3: "cellActivation" },
+    finding: "Zealand Pharma researchers tested human amylin as a comparator in a cAMP assay. EC50 was 0.51 nM at human AMY3.",
+  }, {
+    ...petrelintideAssay,
+    actions: { CALCR: "cellActivation" },
+    finding: "At the human calcitonin receptor, Zealand Pharma researchers measured a cAMP response to human amylin with an EC50 of 3.5 nM.",
+  }],
   "insulin": [curated("INSR", "INSR", "P06213")],
   "growth-hormone": [curated("GHR", "GHR", "P10912")],
   "igf-1": [curated("IGF1R", "IGF1R", "P08069")],
@@ -113,7 +131,11 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   "leptin": [curated("LEPR", "LEPR", "P48357")],
   "adiponectin": [curated("ADIPOR1", "ADIPOR1", "Q96A54"), curated("ADIPOR2", "ADIPOR2", "Q86V24")],
   "pth": [curated("PTH1R", "PTH1R", "Q03431")],
-  "calcitonin": [curated("CALCR", "CALCR", "P30988")],
+  "calcitonin": [curated("CALCR", "CALCR", "P30988"), {
+    ...petrelintideAssay,
+    actions: { AMY3: "cellActivation" },
+    finding: "In Zealand Pharma’s cAMP assay, human calcitonin activated human AMY3 with an EC50 of 6.3 nM. The same assay gave 0.056 nM at the calcitonin receptor.",
+  }],
   "pthrp": [curated("PTH1R", "PTH1R", "Q03431")],
   "anp": [curated("NPR1", "NPR1", "P16066"), nprClearance],
   "bnp": [curated("NPR1", "NPR1", "P16066"), nprClearance],
@@ -183,6 +205,14 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     title: "Fletcher et al., amylin receptor pharmacology",
     url: "https://pubmed.ncbi.nlm.nih.gov/33727283/",
     finding: "Fletcher and colleagues used pramlintide as an amylin receptor-selective agonist in their comparison of receptor binding and activation.",
+  }, {
+    actions: { AMY3: "cellActivation" },
+    ...pramlintideAssay,
+    finding: "Novo Nordisk researchers tested pramlintide as a comparator in a luciferase assay. EC50 was 5 pM at human AMY3.",
+  }, {
+    ...pramlintideAssay,
+    actions: { CALCR: "cellActivation" },
+    finding: "At the human calcitonin receptor, Novo Nordisk researchers measured an EC50 of 70 pM for pramlintide in a luciferase assay. Table 4 reports binding separately.",
   }],
   "eloralintide": [{
     actions: { AMY: "agonist", AMY1: "agonist", CALCR: "agonist" },
@@ -261,7 +291,7 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
     finding: "The label reports high affinity for human SSTR2 and SSTR5 and links activity at these receptors to growth hormone inhibition.",
   }],
   "ara-290": [{
-    actions: { IRR: "agonist" },
+    actions: { IRR: "proposedAgonist" },
     title: "Cibinetide in a mouse islet transplantation study",
     url: "https://pubmed.ncbi.nlm.nih.gov/32345869/",
     finding: "The authors describe cibinetide as an innate repair receptor agonist. Their study examined graft function in mice.",

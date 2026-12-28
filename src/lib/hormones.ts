@@ -175,7 +175,7 @@ const BASE: Entry[] = [
     class: "Islet amyloid polypeptide (37 aa)",
     source: "Pancreatic islet beta cells (with insulin)",
     receptor: "Amylin receptors (calcitonin receptor + RAMP complexes)",
-    receptorActions: { AMY: "agonist" },
+    receptorActions: { AMY: "agonist", AMY3: "cellActivation", CALCR: "cellActivation" },
     mechanism:
       "Amylin is released alongside insulin and complements it: it slows gastric emptying, suppresses inappropriate glucagon secretion, and promotes satiety. Together with insulin it shapes the post-meal glucose excursion.",
     facts: [
@@ -621,7 +621,7 @@ const BASE: Entry[] = [
     class: "Amylin analog (synthetic 37 aa peptide)",
     source: "Synthetic analog of human amylin",
     receptor: "Amylin receptors (calcitonin receptor + RAMP)",
-    receptorActions: { AMY: "agonist" },
+    receptorActions: { AMY: "agonist", AMY3: "cellActivation", CALCR: "cellActivation" },
     mechanism:
       "Pramlintide acts at amylin receptors. The Symlin label describes slower gastric emptying, reduced post-meal glucagon secretion and increased satiety. Its approved use is alongside mealtime insulin.",
     facts: [
@@ -1668,7 +1668,7 @@ const BASE: Entry[] = [
     class: "Peptide hormone (32 aa)",
     source: "Thyroid parafollicular (C) cells",
     receptor: "Calcitonin receptor, a class B GPCR",
-    receptorActions: { CALCR: "agonist" },
+    receptorActions: { CALCR: "agonist", AMY3: "cellActivation" },
     mechanism:
       "Calcitonin acts on osteoclasts, the cells that resorb bone. Inhibiting resorption reduces the movement of calcium from bone into blood. Kidney function and intestinal absorption also contribute to calcium balance.",
     facts: [
@@ -3022,7 +3022,7 @@ const BASE: Entry[] = [
     class: "Synthetic 11-mer from erythropoietin's helix-B domain",
     source: "Synthetic; models the helix-B surface of erythropoietin",
     receptor: "Proposed innate repair receptor (EPOR–CD131)",
-    receptorActions: { IRR: "agonist" },
+    receptorActions: { IRR: "proposedAgonist" },
     mechanism:
       "Cibinetide, also called ARA-290, was designed to study tissue protection through a proposed EPOR–CD131 receptor complex. The clinical study in sarcoidosis measured nerve fibers in the cornea and skin alongside pain scores.",
     facts: [
