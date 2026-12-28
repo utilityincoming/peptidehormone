@@ -50,7 +50,7 @@ export function SearchResult({ result, query, compact = false }: { result: Searc
           </span>
         </span>
         <span className="w-fit self-start rounded-sm bg-surface-deep px-2 py-0.5 text-xs font-medium text-secondary">
-          {KIND_LABEL[result.kind]}
+          {result.badge ?? KIND_LABEL[result.kind]}
         </span>
       </span>
       <span className="shrink-0 self-center text-accent" aria-hidden>→</span>
@@ -104,3 +104,8 @@ MatchingSearchTypes.states = {
   ...controlStates('[aria-label="Filters with matches"] :is(button,a)', "[data-search-alternatives-empty]"),
   disabled: '[aria-label="Filters with matches"] :is(button:disabled,[aria-disabled=true])',
 };
+
+export function SpellingHint({ result, onFollow }: { result?: SearchRecord; onFollow?: () => void }) {
+  if (!result) return null;
+  return <p className="mt-3">Did you mean <Link className="font-medium text-accent underline" onClick={onFollow} href={result.href}>{result.title}</Link>?</p>;
+}

@@ -4,7 +4,7 @@ import { controlStates } from "@/lib/interaction-states";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
+import { SpellingHint, MatchingSearchTypes, SEARCH_EXAMPLES, SEARCH_EXAMPLE_CLASS, SEARCH_PLACEHOLDER, SearchIcon, SearchResult, SearchTypeFilters } from "@/components/SearchPresentation";
 
 import { searchHref, type ResultType } from "@/lib/search-types";
 
@@ -231,6 +231,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                   inputRef.current?.focus();
                 }} />
               : <p role="status">No matches for “{q}”. Try a shorter term or a different spelling.</p>}
+            <SpellingHint result={matches?.suggestion} onFollow={close} />
           </div>
         ) : (
           <ul ref={listRef} className="min-h-0 divide-y divide-ink/10 overflow-y-auto overscroll-contain border-t border-ink/10">

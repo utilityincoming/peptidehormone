@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   buildSearchIndex,
   searchRecords,
+  searchWithCounts,
   SEARCH_INDEX,
   type SearchRecord,
 } from "./search";
@@ -152,4 +153,18 @@ it("finds new reference capabilities and specific reading paths", () => {
   assert.equal(searchRecords("FASTA")[0]?.href, "/tools/compare");
   assert.equal(searchRecords("reading paths")[0]?.href, "/insights#reading-path-options");
   assert.equal(searchRecords("bone signalling reading path")[0]?.href, "/insights#path-the-hormone-built-to-stay-home");
+});
+
+it("keeps spelling suggestions separate from results and never guesses an analog number", () => {
+  for (const q of ["semaglutdie", "semaglxtide", "semmaglutide", "semagltide"]) {
+    const hits = searchWithCounts(q,"all",5);
+    assert.equal(hits.counts.all,0);
+    assert.equal(hits.suggestion?.title,"Semaglutide");
+  }
+  for (const q of ["GLP-4","GLP-9","GIP","semaglutide1","oxytocin"]) {
+    assert.equal(searchWithCounts(q,"all",5).suggestion, undefined);
+  }
+  assert.equal(searchWithCounts("semaglutdie","article",5).suggestion, undefined);
+  assert.equal(searchWithCounts("serial dilution","all",5).results[0].badge,"Calculator");
+  assert.equal(searchWithCounts("dataset","all",5).results.filter(r=>r.badge === "Dataset").length,3);
 });

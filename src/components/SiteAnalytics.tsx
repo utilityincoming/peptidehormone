@@ -10,8 +10,8 @@ export function SiteAnalytics({ observeVisits }: { observeVisits: boolean }) {
       // A sibling effect may run before the SDK installs its queue. Wait for
       // the actual pageview and finish its hook before emitting custom events.
       if (observeVisits) queueMicrotask(() => measure("visit"));
-      if (url.pathname !== "/research") return event;
-      // A prefilled question is private. Preserve campaign attribution.
+      if (url.pathname !== "/research" && url.pathname !== "/search") return event;
+      // Keep search terms and prefilled questions private. Preserve campaign attribution.
       url.searchParams.delete("q");
       url.searchParams.delete("draft");
       url.hash = "";

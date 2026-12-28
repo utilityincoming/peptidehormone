@@ -23,6 +23,7 @@ export interface SearchRecord {
   /** Stable id — unique across the whole index. */
   id: string;
   kind: SearchKind;
+  badge?: "Dataset" | "Calculator" | "Tool";
   title: string;
   /** One-line description shown under the title. */
   subtitle: string;
@@ -43,11 +44,12 @@ export interface SearchRecord {
   matchedName?: NameMatch;
 }
 
-const STATIC_PAGES: { title: string; subtitle: string; href: string; keywords?: string }[] = [
+const STATIC_PAGES: { badge?: SearchRecord["badge"]; title: string; subtitle: string; href: string; keywords?: string }[] = [
   { title: "Catalog", subtitle: "Every molecule, filterable by family and evidence tier.", href: "/catalog" },
   { title: "Insights", subtitle: "Long-form, evidence-led deep-dives.", href: "/insights" },
   { title: "Reading paths", subtitle: "Follow a sequence of essays by topic.", href: "/insights#reading-path-options" },
-  { title: "Half-life explorer", subtitle: "Compare reported durations, evidence and routes. Download the CSV.", href: "/tools/half-life#pk", keywords: "pk pharmacokinetics dataset half life half-life csv halflife" },
+  { badge: "Dataset", title: "Q4 2026 peptide development landscape", subtitle: "Clinical pipeline figures, downloads and source records.", href: "/pipeline#q4-2026", keywords: "clinical trials dataset registry" },
+  { badge: "Dataset", title: "Half-life explorer", subtitle: "Compare reported durations, evidence and routes. Download the CSV.", href: "/tools/half-life#pk", keywords: "pk pharmacokinetics dataset half life half-life csv halflife" },
   { title: "Families", subtitle: "The signaling families and every molecule in each.", href: "/families" },
   { title: "Research-use status", subtitle: "Evidence and regulatory status of research-use peptides.", href: "/available" },
   { title: "Glossary", subtitle: "Peptide-science vocabulary, defined in plain language.", href: "/glossary" },
@@ -59,7 +61,7 @@ const STATIC_PAGES: { title: string; subtitle: string; href: string; keywords?: 
     keywords: "directory targets",
   },
   {
-    title: "Receptor binding data",
+    badge: "Dataset", title: "Receptor binding data",
     subtitle: "Download receptor atlas CSV files with binding measurements, assay conditions and citations.",
     href: ATLAS_METHOD,
     keywords: "affinity dataset downloads",
@@ -175,6 +177,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
     records.push({
       id: `tool:${t.href}`,
       kind: "Tool",
+      badge: ["half-life","concentration"].includes(t.preview) ? "Calculator" : "Tool",
       title: t.name,
       subtitle: truncate(t.blurb),
       href: t.href,
@@ -187,6 +190,7 @@ const HORMONE_SEARCH_TERMS: Record<string, string[]> = {
     records.push({
       id: `page:${p.href}`,
       kind: p.href === "/insights#reading-path-options" ? "Path" : "Tool",
+      badge: p.badge,
       title: p.title,
       subtitle: p.subtitle,
       href: p.href,
@@ -300,5 +304,35 @@ export function searchWithCounts(query: string, type: ResultType, limit: number)
   };
   const kind = SEARCH_KIND[type];
   const results = kind ? matches.filter(record => record.kind === kind) : matches;
-  return { counts, results: results.slice(0, limit) };
+  const suggestion = !matches.length && (type === "all" || type === "molecule")
+    ? spellingSuggestion(query.trim().toLowerCase()) : undefined;
+  return { counts, results: results.slice(0, limit), suggestion };
+}
+
+// One insertion, deletion, substitution or adjacent transposition. Never guess
+// numbered analogs, short symbols or ambiguous names.
+function spellingSuggestion(word: string) {
+  if (!/^[a-z]{6,40}$/.test(word)) return;
+  const candidates = SEARCH_INDEX.filter(record => {
+    if (record.kind !== "Hormone") return false;
+    const name = record.title.toLowerCase();
+    if (!/^[a-z]+$/.test(name) || Math.abs(name.length - word.length) > 1) return false;
+    let i = 0;
+    while (i < word.length && name[i] === word[i]) i++;
+    if (name.length !== word.length) {
+      const [long, short] = name.length > word.length ? [name, word] : [word, name];
+      return long.slice(i + 1) === short.slice(i);
+    }
+    return name.slice(i + 1) === word.slice(i + 1) ||
+      (name[i] === word[i+1] && name[i+1] === word[i] && name.slice(i+2) === word.slice(i+2));
+  });
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+export function relatedSearch(record: SearchRecord) {
+  if (record.kind === "Hormone") return { href: record.href + "#receptor-actions", title: "Check receptor actions" };
+  if (record.id.startsWith("path-") || record.kind === "Insight") return { href: "/insights#reading-path-options", title: "Browse reading paths" };
+  if (record.kind === "Receptor") return { href: ATLAS_METHOD, title: "Inspect binding measurements" };
+  if (record.badge === "Calculator" || record.badge === "Tool") return { href: "/tools", title: "Browse bench tools" };
+  if (record.href === "/tools/half-life#pk") return { href: "/tools/half-life", title: "Open the half-life model" };
 }
