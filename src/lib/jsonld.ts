@@ -6,6 +6,7 @@
 // reference them by @id and add only page-specific nodes (Google merges all
 // JSON-LD blocks on a page and resolves @id across them).
 
+import { atlasPath, receptorClass, type AtlasEntry } from "./atlas";
 import type { Hormone } from "@/lib/hormones";
 import { hormoneFaq } from "@/lib/hormones";
 import type { Family } from "@/lib/families";
@@ -299,6 +300,51 @@ export function familyLd(family: Family, members: Hormone[]): Node {
     `${url}#breadcrumb`,
   );
   return graph([page, crumbs]);
+}
+
+// Use the same rows as the visible atlas, including negative assays.
+// A mention does not imply that the molecule binds or activates the target.
+export function receptorLd(entry: AtlasEntry, family: Family, rows: readonly {
+  h: Pick<Hormone, "slug" | "name">;
+  source: { title: string; url: string; targetAccession?: string };
+  binding?: { url: string };
+}[]): Node {
+  const path = atlasPath(entry.id);
+  const url = abs(path);
+  const citations = new Map<string, string>();
+  for (const { source, binding } of rows) {
+    citations.set(source.url, source.title);
+    if (binding && !citations.has(binding.url)) citations.set(binding.url, "Binding assay record");
+  }
+  const accession = rows.find(row => row.source.targetAccession)?.source.targetAccession;
+  const term = entry.id === "AMY" || entry.id === "IRR" || entry.id === "HN_COMPLEX";
+  const about: Node = {
+    "@type": term ? "DefinedTerm" : accession ? "Protein" : "BioChemEntity",
+    "@id": url + "#receptor",
+    name: entry.name,
+    description: receptorClass(entry.id),
+    // Humanin is the ligand, not an alias of its proposed receptor.
+    ...(entry.id !== "HN_COMPLEX" && { alternateName: entry.symbol }),
+    ...(accession && {
+      identifier: { "@type": "PropertyValue", propertyID: "UniProtKB", value: accession },
+      sameAs: `https://www.uniprot.org/uniprotkb/${accession}/entry`,
+    }),
+  };
+  const page = {
+    ...webPage(url, entry.name),
+    "@type": "CollectionPage",
+    description: entry.lead,
+    about,
+    mainEntity: itemList(rows.map(({ h }) => ({ name: h.name, path: `/hormones/${h.slug}` }))),
+    mentions: rows.map(({ h }) => ({
+      "@type": "ChemicalSubstance", "@id": abs(`/hormones/${h.slug}#substance`), name: h.name,
+    })),
+    citation: Array.from(citations, ([url, name]) => ({ "@type": "CreativeWork", name, url })),
+  };
+  return graph([page, breadcrumbLd([
+    { name: "Home", path: "/" }, { name: "Families", path: "/families" },
+    { name: family.name, path: `/families/${family.slug}` }, { name: entry.name, path },
+  ], url + "#breadcrumb")]);
 }
 
 // ── Generic collection page (catalog, insights index, tools index) ──

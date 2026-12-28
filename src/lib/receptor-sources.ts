@@ -8,6 +8,8 @@ interface ReceptorSource {
   url: string;
   finding: string;
   negativeAssayNote?: string;
+  /** Only when the record identifies the entire atlas target. */
+  targetAccession?: string;
 }
 
 const label = (setId: string) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${setId}`;
@@ -15,6 +17,8 @@ const label = (setId: string) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo
 function curated(target: ReceptorId, gene: string, accession: string): ReceptorSource {
   return {
     actions: { [target]: "agonist" },
+    // CALCR is one component of the amylin receptor family.
+    targetAccession: target === "AMY" ? undefined : accession,
     title: `UniProtKB · human ${gene} (${accession})`,
     url: `https://www.uniprot.org/uniprotkb/${accession}/entry#function`,
     finding: "The reviewed human receptor record describes the ligand and its signaling function.",
@@ -29,6 +33,7 @@ const SIGNIFOR_BINDING = {
 // Attach a citation only when both the target and the reported direction match.
 const nprClearance: ReceptorSource = {
   actions: { NPR3: "clearance" },
+  targetAccession: "P17342",
   title: "UniProtKB · human NPR-C",
   url: "https://www.uniprot.org/uniprotkb/P17342/entry#function",
   finding: "NPR-C binds ANP, BNP and CNP and can help clear them from circulation. The binding measurements alone do not establish clearance rates.",
