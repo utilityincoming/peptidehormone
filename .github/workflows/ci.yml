@@ -47,7 +47,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Exercise Gate 2 research states and site browser journeys
         run: npm run test:browser
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-evidence
