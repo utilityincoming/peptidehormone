@@ -10,6 +10,15 @@ export function SiteAnalytics({ observeVisits }: { observeVisits: boolean }) {
       // A sibling effect may run before the SDK installs its queue. Wait for
       // the actual pageview and finish its hook before emitting custom events.
       if (observeVisits) queueMicrotask(() => measure("visit"));
+      if (url.pathname === "/tools/compare") {
+        // Keep campaign attribution without sharing selections or view state.
+        const campaign = new URL(url.pathname, url.origin);
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+          const value = url.searchParams.get(key);
+          if (value) campaign.searchParams.set(key, value);
+        }
+        return { ...event, url: campaign.href };
+      }
       if (url.pathname !== "/research" && url.pathname !== "/search") return event;
       // Keep search terms and prefilled questions private. Preserve campaign attribution.
       url.searchParams.delete("q");

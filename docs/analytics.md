@@ -46,3 +46,24 @@ Each event has one custom property, `receptor`, the registry ID (for example, `G
 | `receptor_source_opened` | A reader activates an external HTTPS citation in the atlas content, including a structure or assay record. |
 
 Link events measure activations. They do not confirm that the destination loaded. Divide events by opens for interactions per open. Repeat interactions mean this ratio may exceed one.
+
+## Comparison tool
+
+Measure the interactive workspace on `/tools/compare` separately from comparison articles. Use Vercel production events over complete UTC days. Skip the rollout day. The historical change and guide events do not measure all tool use.
+
+| Event | Trigger |
+| --- | --- |
+| `comparison_tool_opened` | Once per visible, hydrated tool mount when the analytics queue is available. A tab switch adds no second open. |
+| `comparison_action` | Once per action category per mount. Only the first category carries `first: true`. |
+| `analog_comparison_changed` | Existing count of each selection change leaving at least two molecules. |
+| `comparison_guide_opened` | Existing count of clicks on the selected pair’s evidence link. |
+
+Both new events classify the initial selection as `default` or `preselected` (at least one valid initial ID). A shared URL or reload with IDs counts as preselected. Use referrer data separately for acquisition.
+
+- `selection` covers a changed picker, removal or lineage selection, including removal to one or zero molecules. Restoring a selection or filter from a link does not count.
+- `differences` covers a manual filter toggle. `section`, `guide`, `profile`, `model`, `atlas` and `citation` count link activations inside the workspace. They do not establish that a destination loaded.
+- `copy_link` and `copy_data` require a successful clipboard write. Blocked copies do not count.
+
+Divide the count of `comparison_action` with `first: true` by `comparison_tool_opened` for the share of measured opens with an action. For category reach, divide that category's count by opens for the same entry type and dates. Categories overlap. Never sum them or add the legacy counts to estimate engaged opens. Check that opens are arriving before interpreting an absent action row. Passive reading, blocked analytics and missing historical observations remain unmeasured.
+
+Custom events carry the route without a query or fragment. Tool pageviews keep only standard campaign parameters. The new events use fixed labels and a boolean, with no molecule IDs, destinations, clipboard content, browser IDs or additional storage.
