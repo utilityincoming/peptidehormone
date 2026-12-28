@@ -126,8 +126,8 @@ test("the fifth series separates schematics, alternate ligands and clearance", (
   assert.equal(MODELS.CRHR2[0].ligand, "Urocortin 1");
   assert.equal(MODELS.AMY2[0].folder, "cagrilintide");
   assert.equal(MODELS.CALCR[3].folder, undefined);
-  assert.equal(documentedAction(getHormone("eloralintide")!, "AMY3"), "unknown");
-  assert.equal(ATLAS.flatMap(a => HORMONES.filter(h => sourceForAction(h, a.id))).length, 112);
+  assert.equal(documentedAction(getHormone("eloralintide")!, "AMY3"), "cellActivation");
+  assert.equal(ATLAS.flatMap(a => HORMONES.filter(h => sourceForAction(h, a.id))).length, 114);
 });
 
 test("the atlas covers every target while keeping binding distinct from activation", () => {
@@ -136,7 +136,7 @@ test("the atlas covers every target while keeping binding distinct from activati
     const evidence = atlasEvidence(h, id);
     return evidence ? [{ id, slug: h.slug, action: evidence.action }] : [];
   }));
-  assert.equal(pairs.length, 115);
+  assert.equal(pairs.length, 117);
   assert.deepEqual(pairs.filter(p => p.action === "binding").map(p => [p.id, p.slug]), [
     ["CDH13", "adiponectin"], ["VSIG4", "thymosin-beta-4"], ["IL22RA2", "thymosin-beta-4"],
   ]);

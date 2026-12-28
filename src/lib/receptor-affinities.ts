@@ -10,6 +10,11 @@ export interface BindingMeasurement {
 // Preserve the tested form, reported scale, bounds and units.
 export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<ReceptorId, BindingMeasurement>> | undefined>> = {
   "acth": {
+    MC2R: {
+      value: "Kd 0.58 and 0.69 nM",
+      assay: "Scatchard analysis of ACTH binding at high-affinity sites in two clones expressing wild-type human MC2R. Both also showed lower-affinity sites.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/9175632/",
+    },
     MC1R: {
       value: "Ki 2.5 nM",
       assay: "ACTH · human receptor competitive binding",
@@ -32,6 +37,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "activin-a": {
+    ACVR2A: {
+      value: "Apparent Kd 22 pM",
+      assay: "Surface plasmon resonance with activin A and captured ActRIIA-Fc (Figure 2, top row).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9224996/#fig2",
+    },
     ACVR2B: {
       value: "Kd 86.6 pM",
       assay: "Surface plasmon resonance at 25 °C with captured human ActRIIB-Fc ectodomain",
@@ -121,6 +131,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "cagrilintide": {
+    AMY1: {
+      value: "Ki 69.8 pM",
+      assay: "Competitive radioligand binding at human AMY1. Briere et al., Table S3 (geometric mean, n = 9).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640043/#mmc1",
+    },
     AMY3: {
       value: "IC50 0.17 nM",
       assay: "Determined by displacement of 125I-rat amylin binding to AMY3R in a radioligand binding assay",
@@ -133,6 +148,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "calcitonin": {
+    AMY3: {
+      value: "pKi 7.01 ± 0.08 (−log M)",
+      assay: "Human calcitonin displaced ¹²⁵I-rat amylin at wild-type AMY3 in CV-1 cells. Table 1 reports log Ki of −7.01 ± 0.08 (SEM, n = 17).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7088965/#tbl1",
+    },
     CALCR: {
       value: "IC50 8.1 nM",
       assay: "Displacement of ¹²⁵I-human calcitonin by human calcitonin in a human breast carcinoma cell binding assay",
@@ -140,6 +160,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "cck": {
+    CCK1R: {
+      value: "Kd 1.2 ± 0.2 nM",
+      assay: "Sulfated CCK-8 binding at human CCK1R in HEK-293 cells. Table 1 reports mean ± SE from three experiments.",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2536789/#t1",
+    },
     CCK2R: {
       value: "Kd 31 pM",
       assay: "Saturation binding of Bolton–Hunter ¹²⁵I-sulfated CCK-8 at human CCK2R in COS-M6 cells",
@@ -190,6 +215,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "eloralintide": {
+    AMY3: {
+      value: "Ki 3608.9 pM",
+      assay: "Competitive radioligand binding at human AMY3. Briere et al., Table S3 (geometric mean, n = 9).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640043/#mmc1",
+    },
     AMY1: {
       value: "Ki 478.1 pM",
       assay: "Competitive ligand binding at human AMY1R (Table S3)",
@@ -322,6 +352,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "insulin": {
+    INSR: {
+      value: "IC50 1.932 nM (rat liver)",
+      assay: "DrugMatrix measured human insulin competition with ¹²⁵I-insulin at rat liver insulin receptors. The assay does not distinguish isoforms.",
+      url: "https://www.ebi.ac.uk/chembl/api/data/activity/7773831.json",
+    },
     INSR_A: {
       value: "Kd 0.27 nM",
       assay: "Radioligand competition at human IR-A in IM-9 cells",
@@ -478,6 +513,11 @@ export const RECEPTOR_AFFINITIES: Readonly<Record<string, Partial<Record<Recepto
     },
   },
   "pramlintide": {
+    AMY1: {
+      value: "Ki 427.5 pM",
+      assay: "Competitive radioligand binding at human AMY1. Briere et al., Table S3 (geometric mean, n = 7).",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640043/#mmc1",
+    },
     AMY3: {
       value: "IC50 0.114 nM",
       assay: "Displacement of 125I-rat amylin from human AMY3R complex of CTR/RAMP3 expressed in Baby hamster kidney cell membrane incubated for 120 mins by SPA method",

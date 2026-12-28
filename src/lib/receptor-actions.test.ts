@@ -96,7 +96,7 @@ test("functional EC50 stays separate from binding and untested receptor subtypes
     const h = getHormone(slug)!;
     assert.equal(documentedAction(h, target), "cellActivation");
     assert.ok(sourceForAction(h, target)?.finding.includes(potency));
-    assert.equal(documentedAction(h, "AMY1"), "unknown");
+    assert.equal(documentedAction(h, "AMY1"), slug === "pramlintide" ? "cellActivation" : "unknown");
   }
   assert.equal(RECEPTOR_AFFINITIES.amylin?.CALCR, undefined);
   assert.equal(RECEPTOR_AFFINITIES.pramlintide?.AMY3?.value, "IC50 0.114 nM");
@@ -121,4 +121,32 @@ test("reference binding values retain their receptor, endpoint and assay record"
     assert.equal(binding?.value, value, slug + "/" + target);
     assert.ok(binding?.url.endsWith(record), slug + "/" + target);
   }
+});
+
+test("amylin subtype binding stays separate from signaling potency and family labels", async () => {
+  const { RECEPTOR_AFFINITIES: binding } = await import("./receptor-affinities");
+  const { sourceForAction } = await import("./receptor-sources");
+  for (const [slug, target, ki, ec50] of [
+    ["pramlintide", "AMY1", "427.5", "38.0"],
+    ["eloralintide", "AMY3", "3608.9", "253.8"],
+  ] as const) {
+    assert.equal(binding[slug]?.[target]?.value, "Ki " + ki + " pM");
+    assert.match(binding[slug]![target]!.assay, /Table S3/);
+    const source = sourceForAction(getHormone(slug)!, target);
+    assert.ok(source && source.finding.includes("EC50 of " + ec50 + " pM"));
+    assert.match(source.title, /Table S1/);
+    assert.equal(binding[slug]?.AMY, undefined);
+  }
+  assert.equal(binding.cagrilintide?.AMY1?.value, "Ki 69.8 pM");
+  assert.equal(binding.cagrilintide?.AMY2, undefined);
+  assert.equal(binding.calcitonin?.AMY3?.value, "pKi 7.01 ± 0.08 (−log M)");
+});
+
+test("reference assays preserve the species, receptor construct and ligand form", async () => {
+  const { RECEPTOR_AFFINITIES: binding } = await import("./receptor-affinities");
+  assert.equal(binding.insulin?.INSR?.value, "IC50 1.932 nM (rat liver)");
+  assert.match(binding.insulin!.INSR_A!.assay, /human IR-A/);
+  assert.match(binding.acth!.MC2R!.assay, /high-affinity sites/);
+  assert.match(binding.cck!.CCK1R!.assay, /Sulfated CCK-8/);
+  assert.match(binding["activin-a"]!.ACVR2A!.assay, /ActRIIA-Fc/);
 });
