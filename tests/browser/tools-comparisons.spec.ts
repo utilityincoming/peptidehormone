@@ -228,3 +228,27 @@ test("ARA-290 keeps the proposed mechanism in the profile, matrix and export", a
   await expect(page.getByText("Data copied.", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("EPOR–CD131 heteroreceptor\tProposed agonist\tUnknown");
 });
+
+test("affinity gaps agree in the filtered matrix, text version and clipboard", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/tools/compare?ids=cagrilintide,mgf,aod-9604,bpc-157&diff=1");
+  const plate = page.locator("#molecular-comparison");
+  await expect(page.getByLabel("Show differing rows only")).toBeChecked();
+  await plate.locator(".figure-text summary").click();
+  await page.getByRole("button", { name: "Copy data", exact: true }).click();
+  await expect(page.getByText("Data copied.", { exact: true })).toBeVisible();
+  const data = await page.evaluate(() => navigator.clipboard.readText());
+  for (const [target, index, label] of [
+    [/^Amylin receptors/, 0, "Receptor family. Affinity depends on the subtype."],
+    [/^AMY2 receptor/, 0, "No verified measurement"],
+    [/^IGF-1 receptor/, 1, "No verified measurement. The isolated E-peptide showed no activation in this assay."],
+    [/^Growth hormone receptor/, 2, "No binding competition detected in this assay."],
+  ] as const) {
+    const row = plate.getByRole("row", { name: target });
+    await expect(row.getByRole("cell").nth(index)).toContainText("Affinity · " + label);
+    await expect(row.getByRole("cell").last()).toContainText("Affinity · Unknown");
+    await expect(plate.locator(".figure-text-body")).toContainText("Affinity · " + label);
+    const record = data.split("Receptor affinity\t")[1].split("\n").find(line => target.test(line));
+    expect(record?.split("\t")[index + 1]).toBe(label);
+  }
+});

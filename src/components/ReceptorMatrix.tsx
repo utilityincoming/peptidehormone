@@ -17,7 +17,7 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
   const { rows, visible } = matrix;
   return <section data-receptor-empty={!visible.length || undefined} className="receptor-panel">
     <h3 className="matrix-heading">Direct receptor actions</h3>
-    <p className="figure-note mt-1">Select a receptor to inspect the action evidence. Affinity values link to the binding assay for the tested molecular form. Unknown marks a field without a verified measurement or action.</p>
+    <p className="figure-note mt-1">Select a receptor to inspect the action evidence. Affinity values link to the binding assay for the tested molecular form. “Unknown” marks a missing record. An action alone gives no binding value.</p>
     {hormones.length === 2 && hormones[0].family !== hormones[1].family &&
       !rows.some(row => row.cells.every(cell => cell.action !== "unknown")) &&
       <p className="figure-note mt-2">This pair has no shared documented receptor action to compare. Review the individual receptor records below or choose another molecule.</p>}
@@ -39,7 +39,7 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
                   {RECEPTORS[id]}<i aria-hidden="true" />
                 </button>
               </th>
-              {cells.map(({ h, action, source, binding }) => {
+              {cells.map(({ h, action, source, binding, affinity }) => {
                 return <td key={h.slug} data-label={h.abbr ?? h.name}>
                   <Inline><span className="action-label" data-action={action}>
                     {source ? <a href={source.url}
@@ -47,7 +47,7 @@ export function ReceptorMatrix({ hormones, matrix, disabled = false }: { hormone
                       title={source.finding}>{ACTION_LABELS[action]}</a> : ACTION_LABELS[action]}
                   </span>
                   <small className="mt-1 block text-xs text-secondary">
-                    Affinity · {binding ? <a className="underline" href={binding.url} title={binding.assay}>{binding.value}</a> : "Unknown"}
+                    Affinity · {binding ? <a className="underline" href={binding.url} title={binding.assay}>{affinity}</a> : affinity}
                     {" "}{binding && <span className="mt-1 block">{binding.assay}</span>}
                   </small></Inline>
                 </td>;

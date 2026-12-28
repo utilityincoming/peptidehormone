@@ -150,3 +150,26 @@ test("reference assays preserve the species, receptor construct and ligand form"
   assert.match(binding.cck!.CCK1R!.assay, /Sulfated CCK-8/);
   assert.match(binding["activin-a"]!.ACVR2A!.assay, /ActRIIA-Fc/);
 });
+
+test("every sourced action without a binding value explains the evidence gap", async () => {
+  const { comparisonMatrix, matrixText } = await import("./comparison-matrix");
+  const gaps = HORMONES.flatMap(h => {
+    const matrix = comparisonMatrix([h], false);
+    return matrix.rows.flatMap(({ id, cells: [cell] }) => {
+      if (cell.binding || !cell.source) return [];
+      assert.ok(matrixText(matrix).includes("Affinity · " + cell.affinity));
+      return [{ slug: h.slug, id, ...cell }];
+    });
+  });
+  assert.equal(gaps.length, 22);
+  const families = gaps.filter(g => g.id === "AMY");
+  assert.equal(families.length, 5);
+  for (const g of families) assert.match(g.affinity, /Receptor family.*subtype/);
+  const unavailable = gaps.filter(g => g.id !== "AMY" && g.action !== "inactive");
+  assert.equal(unavailable.length, 15);
+  for (const g of unavailable) assert.equal(g.affinity, "No verified measurement");
+  const competition = gaps.find(g => g.slug === "aod-9604" && g.id === "GHR");
+  assert.equal(competition?.affinity, "No binding competition detected in this assay.");
+  const activation = gaps.find(g => g.slug === "mgf" && g.id === "IGF1R");
+  assert.match(activation!.affinity, /No verified measurement.*isolated E-peptide showed no activation/);
+});

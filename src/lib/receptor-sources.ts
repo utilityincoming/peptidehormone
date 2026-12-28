@@ -7,6 +7,7 @@ interface ReceptorSource {
   title: string;
   url: string;
   finding: string;
+  negativeAssayNote?: string;
 }
 
 const label = (setId: string) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${setId}`;
@@ -308,12 +309,14 @@ export const RECEPTOR_SOURCES: Readonly<Record<string, readonly ReceptorSource[]
   }],
   "aod-9604": [{
     actions: { GHR: "inactive" },
+    negativeAssayNote: "No binding competition detected in this assay.",
     title: "AOD-9604 and the human growth hormone receptor",
     url: "https://pubmed.ncbi.nlm.nih.gov/11673763/",
     finding: "In cells expressing human GHR, AOD-9604 did not compete for receptor binding or induce proliferation in the reported assays. Its lipolytic target remains unresolved.",
   }],
   "mgf": [{
     actions: { IGF1R: "inactive" },
+    negativeAssayNote: "No verified measurement. The isolated E-peptide showed no activation in this assay.",
     title: "IGF-I receptor kinase activation bioassay",
     url: "https://pubmed.ncbi.nlm.nih.gov/26991004/",
     finding: "The isolated human MGF E-peptide showed no IGF1R activation in this assay. Full-length MGF was active. The direct receptor for the isolated peptide remains unidentified.",
