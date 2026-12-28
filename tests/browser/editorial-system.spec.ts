@@ -105,3 +105,49 @@ test("Insights cards show their subject, full summary and family emblem without 
     }).map(node => node.querySelector("h2")?.textContent))).toEqual([]);
   }
 });
+
+test("reading paths link to indexed essays in order without JavaScript", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto("/insights");
+    const paths = page.locator("#reading-paths");
+    await paths.locator("summary").press("Enter");
+    await expect(paths.locator("ol")).toHaveCount(3);
+    const visited = new Set<string>();
+    for (const track of await paths.locator("section").all()) {
+      const links = track.locator("a");
+      await expect(links).toHaveCount(3);
+      let minutes = 0;
+      for (const link of await links.all()) {
+        await expect(link).toBeVisible();
+        const href = await link.getAttribute("href");
+        const essay = INDEX_ESSAYS.find(post => href === "/insights/" + post.slug)!;
+        await expect(link).toContainText(essay.title);
+        visited.add(essay.slug);
+        minutes += essay.readingMinutes;
+      }
+      await expect(track.locator("p")).toContainText(minutes + " min");
+    }
+    expect(visited.size).toBe(9);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.keyboard.press("Tab");
+    await expect(paths.locator("a").first()).toBeFocused();
+  } finally {
+    await page.close();
+  }
+});
+
+test("reading paths leave search and family results uncluttered", async ({ page }) => {
+  await page.goto("/insights");
+  const paths = page.locator("#reading-paths");
+  const search = page.getByLabel("Search deep-dives");
+  await search.fill("secretin");
+  await expect(paths).toHaveCount(0);
+  await search.clear();
+  await expect(paths).toBeVisible();
+  const family = page.getByLabel("Filter by signaling family");
+  await family.selectOption("gut-appetite");
+  await expect(paths).toHaveCount(0);
+  await family.selectOption("all");
+  await expect(paths).toBeVisible();
+});

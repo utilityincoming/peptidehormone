@@ -1,3 +1,4 @@
+import { ReadingPaths } from "./ReadingPaths";
 import { SequencePlate } from "./SequencePlate";
 import { figureRegistry } from "@/lib/figure-registry";
 import styles from "./insights.module.css";
@@ -73,7 +74,9 @@ export default async function InsightsIndex() {
         </section>
 
         <Container className="pb-12 pt-5 sm:pt-6 md:pb-16">
-          <InsightsBrowser subjects={subjects} />
+          <InsightsBrowser subjects={subjects}>
+            <ReadingPaths />
+          </InsightsBrowser>
           <EvidenceUpdates />
         </Container>
       </main>

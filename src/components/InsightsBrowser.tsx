@@ -40,7 +40,7 @@ function getFilterSnapshot() {
 
 type Subjects = Record<string, string>;
 
-export default function InsightsBrowser({ subjects }: { subjects: Subjects }) {
+export default function InsightsBrowser({ subjects, children }: { subjects: Subjects; children: React.ReactNode }) {
   const routeParams = useSearchParams();
   // Read browser edits synchronously so fast typing does not wait for a router transition.
   const search = useSyncExternalStore(subscribeToFilters, getFilterSnapshot, () => routeParams.toString());
@@ -103,6 +103,7 @@ export default function InsightsBrowser({ subjects }: { subjects: Subjects }) {
         </>
       ) : (
         <>
+          {children}
           <section className="mt-6">
             <SectionLabel>Recently added</SectionLabel>
             <ul className="insight-grid mt-3">
