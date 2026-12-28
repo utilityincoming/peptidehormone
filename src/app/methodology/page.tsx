@@ -237,6 +237,12 @@ export default function Methodology() {
               <P>
                 The evidence for a claim determines its grade. Suppliers have no role in editorial decisions.
               </P>
+              <P>
+                Related site:{" "}
+                <a href="https://www.bacteriostaticwater.com/" target="_blank" rel="noopener noreferrer" className={LINK}>BacteriostaticWater.com</a>,
+                a reference on diluent labels, is built by a friend of Peptide Hormone. It sells no products and
+                carries advertising. The link is unpaid, and the site has no role in our evidence grades.
+              </P>
             </Section>
 
             <Section title="How we write a claim">
