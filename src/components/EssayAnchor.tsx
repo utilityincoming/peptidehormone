@@ -25,12 +25,12 @@ export function EssayAnchor({ post }: { post: Insight }) {
     <p data-editor className="mt-3 text-sm text-secondary">{post.writer ? `By ${post.writer}` : "Peptide Hormone"} · <EssayDates post={post} /></p>
     {path && <details data-reading-itinerary className="mt-3 max-w-prose border-y border-ink/15 text-sm">
       <summary className="cursor-pointer py-3 text-accent">
-        <span className="font-medium">{path.name}</span> · Essay {position} of {path.essays.length}
-        <span aria-hidden="true" className="mt-2 flex gap-1">
-          {path.essays.map((essay, index) => <span key={essay.slug}
-            className={`h-1 flex-1 rounded-full ${index < position ? "bg-accent" : "bg-ink/15"}`} />)}
-        </span>
+        {path.name} · Essay {position} of {path.essays.length}
       </summary>
+      <div aria-hidden="true" data-path-progress className="mb-3 flex gap-1">
+        {path.essays.map((essay, index) => <span key={essay.slug}
+          className={`h-1 flex-1 rounded-full ${index < position ? "bg-accent" : "bg-ink/15"}`} />)}
+      </div>
       <p className="font-display text-xl">{path.question}</p>
       <ol className="my-2 list-decimal divide-y divide-ink/10 pl-5 marker:font-mono marker:text-secondary">
         {path.essays.map(essay => <li key={essay.slug} className="py-2">
