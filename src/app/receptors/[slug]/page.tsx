@@ -64,7 +64,6 @@ export default async function ReceptorPage({ params }: Props) {
               <h1>{entry.name}</h1>
               <p className={styles.lead}>{entry.lead}</p>
             </div>
-            <BindingPlate n={next()} entry={entry} />
             <div className={styles.context}>
               <p>{receptorClass(entry.id)}</p>
               <nav aria-label="On this page">
@@ -73,6 +72,7 @@ export default async function ReceptorPage({ params }: Props) {
                 <Link href={`/families/${entry.family}`}>Family map</Link>
               </nav>
             </div>
+            <BindingPlate n={next()} entry={entry} />
           </div>
         </Container>
       </section>

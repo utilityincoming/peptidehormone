@@ -262,6 +262,29 @@ test.describe("Server-rendered receptor atlas", () => {
     await expect(page.locator('.matrix-values a[href="/receptors/glp1r"]')).toHaveCount(1);
   });
 
+  test("receptor shortcuts precede the mobile figure and work by keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    for (const slug of ["glp1r", "il22ra2"]) {
+      await page.goto("/receptors/" + slug);
+      const nav = page.getByRole("navigation", { name: "On this page" });
+      const links = nav.getByRole("link");
+      await expect(links).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
+      const bottom = await nav.evaluate(el => el.getBoundingClientRect().bottom);
+      expect(bottom).toBeLessThanOrEqual(568);
+      expect(bottom).toBeLessThanOrEqual(await page.locator("main figure").first().evaluate(el => el.getBoundingClientRect().top));
+      expect(await links.evaluateAll(items => items.every(a => a.getBoundingClientRect().height >= 44))).toBe(true);
+      await fits(page);
+      await links.first().focus();
+      await page.keyboard.press("Tab");
+      await expect(links.nth(1)).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#ligands:target")).toBeInViewport();
+      await links.first().press("Enter");
+      await expect(page.locator("#signaling:target")).toBeInViewport();
+    }
+  });
+
   test("atlas links follow the evidence without JavaScript", async ({ page }) => {
     for (const slug of ["tirzepatide", "eloralintide", "adiponectin", "thymosin-beta-4", "bpc-157"]) {
       const h = HORMONES.find(item => item.slug === slug)!;
