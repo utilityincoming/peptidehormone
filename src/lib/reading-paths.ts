@@ -182,6 +182,66 @@ const paths = [
       { slug: "permeation-enhancers", bridge: "Keeping a peptide dissolved solves only one problem. Where do SNAC and sodium caprate act along the digestive tract?" },
     ],
   },
+  {
+    group: "Hormones in context",
+    name: "Bone signaling",
+    question: "Why does timing matter to bone?",
+    first: "the-hormone-built-to-stay-home",
+    next: [
+      { slug: "teriparatide-backwards", bridge: "PTHrP and parathyroid hormone share a receptor. What happens when teriparatide activates it in short pulses?" },
+      { slug: "how-to-read-peptide-dosing", bridge: "A pulse has a duration. Look at the Forteo label to see how a dose and its interval fit together." },
+    ],
+  },
+  {
+    group: "Hormones in context",
+    name: "Hormone feedback",
+    question: "What does a hormone pulse set in motion?",
+    first: "the-chain-of-command",
+    next: [
+      { slug: "the-neuron-behind-the-hot-flash", bridge: "Cortisol feeds back on the glands that control its release. In the reproductive system, what happens when estrogen feedback weakens?" },
+      { slug: "the-rest-of-the-cascade", bridge: "Follow an LH pulse from the pituitary to the testis. How much of the response shows up in a blood testosterone test?" },
+    ],
+  },
+  {
+    group: "Hormones in context",
+    name: "Heart and circulation",
+    question: "What does a blood level tell us about the heart?",
+    first: "the-heart-is-a-gland",
+    next: [
+      { slug: "what-is-apelin", bridge: "A stretched heart releases natriuretic peptides. When researchers infused apelin, what changed in the heart and arteries?" },
+      { slug: "the-fat-hormone-that-falls-as-fat-rises", bridge: "An infusion tests what happens when a signal changes. Why is a high adiponectin reading in heart failure harder to interpret?" },
+    ],
+  },
+  {
+    group: "From claims to clinical questions",
+    name: "GLP-1 treatment",
+    question: "What happens when treatment stops?",
+    first: "glp-1-signaling",
+    next: [
+      { slug: "one-molecule-five-approvals", bridge: "GLP-1 changes how beta cells respond to glucose. Which clinical outcomes did the FDA review for semaglutide?" },
+      { slug: "when-the-drug-works-too-well", bridge: "An approval describes outcomes during treatment. The STEP 1 extension followed participants for a year after semaglutide stopped." },
+    ],
+  },
+  {
+    group: "From claims to clinical questions",
+    name: "Control groups",
+    question: "What makes a comparison fair?",
+    first: "early-adopters-catalog",
+    next: [
+      { slug: "a-switch-not-a-supply", bridge: "A forum post leaves the comparison open. In a proposed test of a copper peptide cream, the other cheek would supply the control." },
+      { slug: "the-half-that-did-nothing", bridge: "The cream experiment is a proposal. In the AOD-9604 trial, both groups received diet and exercise support. What did the placebo comparison show?" },
+    ],
+  },
+  {
+    group: "From claims to clinical questions",
+    name: "Brain and behavior",
+    question: "Which measurements support a behavioral claim?",
+    first: "the-touch-deficit",
+    next: [
+      { slug: "written-for-the-brain", bridge: "A blood sample leaves brain exposure uncertain. Compare what researchers measured in a rat hippocampus with what patients reported about anxiety." },
+      { slug: "read-by-the-brain", bridge: "An anxiety score measures one outcome. In alcohol research, how does counting drinks differ from counting drinking days?" },
+    ],
+  },
 ];
 
 function indexedEssay(slug: string) {

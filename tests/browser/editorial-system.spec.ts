@@ -201,9 +201,15 @@ test.describe("server-rendered essay links", () => {
   test("reading paths leave standalone essays alone", async ({ page }) => {
     const ending = page.getByRole("link", { name: "Explore reading paths" });
     const continuation = page.locator('aside[aria-label="Continue reading"]');
-    await page.goto("/insights/glp-1-signaling");
-    await expect(ending).toHaveCount(0);
-    await expect(continuation).toHaveCount(0);
+    const assigned = new Set(readingPaths.flatMap(path => path.essays.map(post => post.slug)));
+    const standalone = INDEX_ESSAYS.filter(post => !assigned.has(post.slug));
+    expect(standalone.length).toBeGreaterThan(0);
+    for (const post of standalone) {
+      const response = await page.goto("/insights/" + post.slug);
+      expect(response?.ok()).toBe(true);
+      await expect(ending).toHaveCount(0);
+      await expect(continuation).toHaveCount(0);
+    }
   });
 });
 
