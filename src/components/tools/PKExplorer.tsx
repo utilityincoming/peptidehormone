@@ -102,6 +102,7 @@ export function PKExplorer({ rows, query, version }: {
           </td>
           <td className="md:p-3"><strong className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${r.basis.toLowerCase().includes("estimate") || r.basis === "Unavailable" ? "border-dashed border-current text-secondary" : "border-current text-accent"}`}>{r.basis}</strong>
             <span className="my-1 block">{r.species} · {r.route}</span>
+            {r.limit && <p className="mb-1 text-secondary">{r.limit}</p>}
             {r.sources.map(s=><a className="block min-h-7 text-accent underline max-md:py-2" href={s.url} key={s.url}>{s.label}</a>)}
             {r.note && <details><summary className="min-h-7 cursor-pointer max-md:py-2">Study context</summary>{r.note}</details>}
             {!state.picks.length && <button type="button" className="min-h-11 font-medium text-accent underline md:hidden"

@@ -42,3 +42,10 @@ test("context stays distinct from direct PK measurements", () => {
   assert.equal(pkRows.find(r => r.slug === "maridebart-cafraglutide")?.basis, "Human study");
   assert.deepEqual(pkRows.filter(r => r.times.length && !r.sources.length).map(r => r.slug), ["ss-31"]);
 });
+
+test("every plotted estimate discloses the source limit before expansion", () => {
+  for (const r of pkRows) {
+    if (r.times.length && /estimate/i.test(r.basis)) assert.ok(r.limit && r.note, r.slug);
+    if (r.limit) assert.match(r.basis, /estimate/i);
+  }
+});

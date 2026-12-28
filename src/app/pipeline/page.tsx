@@ -1,3 +1,4 @@
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { Landscape } from "./Landscape";
 import { JsonLd } from "@/components/JsonLd";
 import { pipelineLd } from "@/lib/jsonld";
@@ -67,6 +68,7 @@ export default function Pipeline() {
           </p>
           <a className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4" href="#q4-2026">Q4 2026 landscape and downloads ↓</a>
           <Ladder rows={HORMONES.map(row)} />
+          <CorrectionLink path="/pipeline" />
         </Container>
         <Landscape />
       </main>

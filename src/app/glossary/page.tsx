@@ -1,3 +1,4 @@
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -55,6 +56,7 @@ function TermRow({ t }: { t: GlossaryTerm }) {
             )}
           </div>
         )}
+        <CorrectionLink path={"/glossary#" + t.slug} />
       </dd>
     </div>
   );

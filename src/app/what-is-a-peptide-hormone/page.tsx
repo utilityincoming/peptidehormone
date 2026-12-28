@@ -1,3 +1,4 @@
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { primerDates } from "@/lib/primer";
 import { figureRegistry } from "@/lib/figure-registry";
 import { AskResearch } from "@/components/AskResearch";
@@ -258,6 +259,7 @@ export default function WhatIsAPeptideHormone() {
                 .
               </p>
             </div>
+            <CorrectionLink path="/what-is-a-peptide-hormone" />
           </article>
         </Container>
         <Container className="max-w-3xl pb-10">

@@ -102,6 +102,7 @@ export default async function ComparePairPage({
   ).slice(0, 6);
   // Structured data carries the canonical URL so both directions describe one entity.
   const canonicalPair = comparePairPath(...canonicalComparePair(a.slug, b.slug));
+  const dates = referenceDates("/compare/" + canonicalPair);
   const evidence = comparisonTrials(canonicalPair);
 
   return (
@@ -132,7 +133,10 @@ export default async function ComparePairPage({
             {editorial?.intro ?? evidence?.intro ?? `${comparisonSummary(a)} ${comparisonSummary(b)}`}
           </p>
 
-          <CitePage {...referenceDates("/compare/" + canonicalPair)} title={a.name + " vs " + b.name} url={SITE_URL + "/compare/" + canonicalPair} canonical={SITE_URL + "/compare/" + canonicalPair} />
+          {dates.updated && <p className="mt-3 text-sm text-secondary">Comparison updated · <time>{dates.updated}</time>
+            {evidence && <> · <a className="text-accent underline" href="#trial-evidence">Trial evidence</a></>}
+          </p>}
+          <CitePage {...dates} title={a.name + " vs " + b.name} url={SITE_URL + "/compare/" + canonicalPair} canonical={SITE_URL + "/compare/" + canonicalPair} />
           <PairPicker currentPair={pair} key={pair} options={HORMONES.map(({slug,name}) => ({slug,name}))} pairs={pairs} initial={[a.slug,b.slug]} />
           {evidence && (
             <section aria-labelledby="trial-evidence" className="reference-card mt-6 max-w-3xl p-5 sm:p-6">

@@ -1,3 +1,4 @@
+import { CorrectionLink } from "@/components/CorrectionLink";
 import { CitePage } from "@/components/CitePage";
 import { SITE_URL } from "@/lib/jsonld";
 import { readingPaths, readingStepFor } from "@/lib/reading-paths";
@@ -44,6 +45,7 @@ export function EssayClose({ post }: { post: Insight }) {
   const step = readingStepFor(post.slug);
   return (
     <>
+      <CorrectionLink path={"/insights/" + post.slug} />
       <CitePage title={post.title} published={post.published} updated={post.updated && post.updated > post.published ? post.updated : undefined} url={SITE_URL + "/insights/" + post.slug}
         canonical={SITE_URL + "/insights/" + canonicalEssay(post)} />
       <AskResearch source="essay" topic={subject ? subject.name : post.title}
