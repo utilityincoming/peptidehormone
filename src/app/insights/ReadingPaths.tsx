@@ -1,30 +1,5 @@
-import { INDEX_ESSAYS } from "@/lib/insights";
+import { readingPaths as paths } from "@/lib/reading-paths";
 import styles from "./insights.module.css";
-
-const paths = [
-  {
-    name: "Discovery",
-    question: "How do you find a hormone?",
-    slugs: ["the-first-word", "the-hormone-discovered-twice", "the-hormone-found-after-its-drug"],
-  },
-  {
-    name: "Mechanisms",
-    question: "What changes a signal?",
-    slugs: ["two-residues-apart", "the-receptor-outlived-the-drug", "the-pulse-is-the-message"],
-  },
-  {
-    name: "Pharmacokinetics",
-    question: "How does a peptide reach the blood and stay there?",
-    slugs: ["getting-the-molecule-in", "the-lizard-that-ate-twice-a-year", "peptide-half-life-engineering"],
-  },
-].map(({ slugs, ...path }) => {
-  const essays = slugs.map(slug => {
-    const essay = INDEX_ESSAYS.find(post => post.slug === slug);
-    if (!essay) throw new Error(`Missing indexed essay in ${path.name}: ${slug}`);
-    return essay;
-  });
-  return { ...path, essays, minutes: essays.reduce((sum, post) => sum + post.readingMinutes, 0) };
-});
 
 export function ReadingPaths() {
   return (

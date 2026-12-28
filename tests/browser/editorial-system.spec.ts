@@ -151,3 +151,38 @@ test("reading paths leave search and family results uncluttered", async ({ page 
   await family.selectOption("all");
   await expect(paths).toBeVisible();
 });
+
+test.describe("server-rendered essay links", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("reading paths continue in index order without JavaScript and stop at the last essay", async ({ page }) => {
+    await page.goto("/insights");
+    const tracks = page.locator("#reading-paths ol");
+    await expect(tracks).toHaveCount(3);
+    const paths = await tracks.evaluateAll(lists => lists.map(list =>
+      Array.from(list.querySelectorAll("a"), a => a.pathname)));
+    const continuation = page.locator('aside[aria-label="Continue reading"]');
+    for (const path of paths) {
+      await page.goto(path[0]);
+      for (const [i, url] of path.entries()) {
+        expect(new URL(page.url()).pathname).toBe(url);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + url);
+        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+        if (i === path.length - 1) {
+          await expect(continuation).toHaveCount(0);
+          continue;
+        }
+        const target = INDEX_ESSAYS.find(post => "/insights/" + post.slug === path[i + 1])!;
+        const link = continuation.getByRole("link");
+        await expect(continuation).toContainText(`${i + 2} of ${path.length}`);
+        await expect(link).toContainText(target.title);
+        await expect(link).toContainText(target.readingMinutes + " min");
+        await expect(link).toHaveAttribute("href", path[i + 1]);
+        await link.press("Enter");
+        await page.waitForURL("**" + path[i + 1]);
+      }
+    }
+    await page.goto("/insights/glp-1-signaling");
+    await expect(continuation).toHaveCount(0);
+  });
+});
