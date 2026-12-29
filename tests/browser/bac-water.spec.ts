@@ -19,10 +19,46 @@ test("the opening tray and the 2019 recall illustration load in their sections",
   }
 });
 
-// Evidence may leave the site. Sellers, makers, newsletters and companion guides may not.
+const guide = "https://www.bacteriostaticwater.com/pages/bacteriostatic-water-for-injection#numbers";
+
+test("the recall distinguishes the package codes from the batch and links to the illustrated package guide", async ({ page }) => {
+  await page.goto(route);
+  await expect(page).toHaveTitle(/Hospira Bacteriostatic Water: Shortage, Labels & Lot Numbers/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://peptidehormone.com" + route);
+  await expect(page.locator("h1")).toHaveText("The water that came back");
+  const table = page.getByRole("table", { name: "Vial NDC, tray NDC and lot number" });
+  await expect(table.locator("tbody th")).toHaveText(["Vial NDC", "Tray NDC", "Lot number"]);
+  await expect(table.locator("tbody td:first-of-type")).toHaveText(["0409-3977-01", "0409-3977-03", "W20308"]);
+  const link = page.getByRole("link", { name: "illustrated guide to Hospira’s bacteriostatic water label" });
+  await expect(link).toHaveAttribute("href", guide);
+  const codes = page.locator("#package-codes");
+  await expect(codes.getByRole("link", { name: "Hospira’s label in DailyMed" })).toHaveAttribute(
+    "href", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7",
+  );
+  await expect(codes.locator("a")).toHaveCount(2);
+  await expect(table.locator("tbody td:last-child")).toHaveText([
+    "One 30 mL plastic vial", "A tray of 25 vials", "The batch recalled in September 2019",
+  ]);
+});
+
+test("the package reference works without scripts at narrow widths", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+  try {
+    await page.goto(route);
+    await page.getByRole("link", { name: "Vial and tray codes" }).click();
+    await expect(page).toHaveURL(/#package-codes$/);
+    await expect(page.locator("#package-codes table")).toBeInViewport();
+    expect(await page.locator("#package-codes").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expect(page.locator("#package-codes a").last()).toHaveAttribute("href", guide);
+  } finally {
+    await page.close();
+  }
+});
+
+// Allow just this exact guide URL alongside the primary records.
 const EVIDENCE_HOSTS = ["cdc.gov", "fda.gov", "nih.gov", "ashp.org"];
 
-test("the article links out only to evidence and keeps the two buying paths", async ({ page }) => {
+test("the article limits outbound links and keeps the two buying paths", async ({ page }) => {
   await page.goto(route);
   const hrefs = await page.locator("main a[href]").evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
   const origin = new URL(page.url()).origin;
@@ -33,9 +69,9 @@ test("the article links out only to evidence and keeps the two buying paths", as
   expect(downloads[1]).toMatch(/^data:application\/x-research-info-systems;charset=utf-8,/);
   for (const href of downloads) expect(decodeURIComponent(href)).toContain("https://peptidehormone.com" + route);
   const external = hrefs.filter(href => !downloads.includes(href)).map(href => new URL(href)).filter(url => url.origin !== origin);
-  expect(external.length).toBeGreaterThan(0);
+  expect(external.length).toBeGreaterThan(1);
   expect(external.filter(url => url.protocol !== "https:"
-    || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual([]);
+    || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual([guide]);
   await expect(page.locator("#one-vial")).toBeVisible();
   await expect(page.locator("#a-case")).toBeVisible();
   const prices = page.locator('p:has-text("Rx only") + aside:has(#licence-path) + p');

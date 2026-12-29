@@ -15,7 +15,7 @@ import { getFamily } from "@/lib/families";
 
 const insight = getInsight("bacteriostatic-water-the-water-that-came-back")!;
 
-export const metadata: Metadata = insightMetadata(insight, "Why Hospira Bacteriostatic Water Is Back in Stock");
+export const metadata: Metadata = insightMetadata(insight, "Hospira Bacteriostatic Water: Shortage, Labels & Lot Numbers");
 
 const WARNING_LETTERS = "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters";
 
@@ -35,15 +35,15 @@ const REF = {
 const FAQS = [
   {
     q: "Is bacteriostatic water available again?",
-    a: "Yes, in limited supply. On 22 December 2026, US medical suppliers listed Hospira 30 mL vials as in stock for customers with a medical license on file. FDA still listed the product as Currently in Shortage that day. It is a prescription product, so individuals should ask a pharmacist or clinic.",
+    a: "On 22 December 2026, US medical suppliers listed Hospira 30 mL vials as in stock for customers with a medical license on file. FDA still listed the product as Currently in Shortage that day. It is a prescription product, so individuals should ask a pharmacist or clinic.",
   },
   {
-    q: "Why does Hospira cost more?",
-    a: "The Hospira vial is an FDA-approved prescription drug with a public label, a National Drug Code and a traceable lot number. House-brand marketplace solutions reportedly sold for less, without that approval or the record that comes with it.",
+    q: "What did a tray of Hospira vials cost?",
+    a: "On 22 December 2026, the three US listings we checked ranged from $272.95 to $599 for 25 vials. That works out to $10.92 to $23.96 per vial. A pharmacy’s price for one vial may differ.",
   },
   {
     q: "Can clinics buy in case quantities?",
-    a: "Yes. The 30 mL vial is packed in trays of 25, and licensed suppliers sell it by the tray. Expect to verify a medical license first. Supply is limited, so ask for the current allocation and ship date in writing.",
+    a: "Yes. The 30 mL vial is packed in trays of 25, and licensed suppliers sell it by the tray. Expect to verify a medical license first. Ask for the current allocation and ship date in writing.",
   },
   {
     q: "Is preserved water safe for everyone?",
@@ -79,7 +79,7 @@ export default function Article() {
               {insight.readingMinutes} min read
             </p>
             <p className="mt-4 text-sm text-ink/70">
-              <a href="#one-vial" className={LINK}>Buying one vial</a> · <a href="#a-case" className={LINK}>Buying a case</a>
+              <a href="#package-codes" className={LINK}>Vial and tray codes</a> · <a href="#one-vial" className={LINK}>Buying one vial</a> · <a href="#a-case" className={LINK}>Buying a case</a>
             </p>
           </Container>
         </section>
@@ -106,7 +106,7 @@ export default function Article() {
                 Near the top of the <Ref href={REF.label}>Hospira label</Ref> are the words “Multiple-dose.” A few lines down comes a warning in capitals. <Em>NOT FOR USE IN NEONATES.</Em> One ingredient explains both.
               </P>
               <P>
-                Hospira makes this water for diluting or dissolving certain injectable medicines. Each milliliter in the 30 mL vial contains 9 milligrams of benzyl alcohol, a concentration of 0.9%. The preservative slows the growth of bacteria that might enter the vial between withdrawals.
+                Hospira makes this water for diluting or dissolving certain injectable medicines. Each milliliter in the 30 mL plastic vial contains 9 milligrams of benzyl alcohol, a concentration of 0.9%. The preservative slows the growth of bacteria that might enter the vial between withdrawals.
               </P>
               <P>
                 An unopened vial has an expiration date. Once the stopper has been punctured, a second date matters. The <Ref href={REF.cdc}>CDC advises</Ref> discarding an opened multi-dose vial within 28 days unless the manufacturer specifies a different interval. The printed expiration date still applies if it comes first.
@@ -143,10 +143,10 @@ export default function Article() {
                 Online, buyers found repackaged vials and house brands sold as “reconstitution solution.” In the listings, the liquids looked much the same. The differences that mattered were hard to photograph.
               </P>
               <P>
-                According to a March 2026 newsletter account of marketplace testing, 9 of 11 products fell outside the testers’ limits for pH or benzyl alcohol content. One sample reportedly measured pH 8.8. Hospira’s label gives a range of 4.5 to 7.0. We haven’t independently verified the underlying laboratory reports.
+                <Ref href={REF.label}>Hospira’s prescribing information</Ref> lists a pH of 5.7 and a range of 4.5 to 7.0. To find the measured pH for a particular batch, match the lot number on the vial to the one on the certificate of analysis.
               </P>
               <P>
-                A clear liquid tells you nothing about its pH. That matters because pH affects <Ref href={REF.aggregation}>how readily some peptides clump together</Ref>. A useful certificate of analysis gives the measured result and identifies the lot the lab tested.
+                You won’t see a difference in pH by holding two clear vials up to the light. Yet pH affects <Ref href={REF.aggregation}>how readily some peptides clump together</Ref>.
               </P>
               <P>
                 The FDA also looked at how sellers marketed the water. In warning letters to <Ref href={REF.gram}>Gram Peptides</Ref>, <Ref href={REF.nuscience}>NuScience Peptides</Ref> and <Ref href={REF.txp}>TXP Innovations</Ref>, the agency cited the sale of water alongside injectable products as evidence of intended use. It considered the waters in those letters unapproved drugs.
@@ -192,6 +192,37 @@ export default function Article() {
                   Hospira’s September 2019 recall covered a single lot, W20308. <i>AI-generated illustration.</i>
                 </figcaption>
               </figure>
+              <div id="package-codes" className="my-8 scroll-mt-24 space-y-5">
+                <P>
+                  Two numbers on the same vial answer different questions. The National Drug Code (NDC) identifies the product and package. The lot number identifies the batch.
+                </P>
+                <table className="w-full text-left text-sm leading-5">
+                  <caption className="pb-3 text-left font-display text-xl font-semibold">Vial NDC, tray NDC and lot number</caption>
+                  <thead className="border-y border-ink/20">
+                    <tr>
+                      <th scope="col" className="py-2">Marking</th>
+                      <th scope="col" className="px-2">Example</th>
+                      <th scope="col">What it identifies</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-ink/15 border-b border-ink/20">
+                    {[
+                      ["Vial NDC", "0409-3977-01", "One 30 mL plastic vial"],
+                      ["Tray NDC", "0409-3977-03", "A tray of 25 vials"],
+                      ["Lot number", "W20308", "The batch recalled in September 2019"],
+                    ].map(([marking, code, meaning]) => (
+                      <tr key={code}>
+                        <th scope="row" className="py-3 font-medium">{marking}</th>
+                        <td className="px-2 font-mono text-xs whitespace-nowrap sm:text-sm">{code}</td>
+                        <td>{meaning}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <P>
+                  On <Ref href={REF.label}>Hospira’s label in DailyMed</Ref>, the last two digits change from 01 to 03 when you move from vial to tray. The <Ref href="https://www.bacteriostaticwater.com/pages/bacteriostatic-water-for-injection#numbers">illustrated guide to Hospira’s bacteriostatic water label</Ref> shows where to find each code on the vial and tray.
+                </P>
+              </div>
               <SpecBox />
               <P>
                 Even the size of the container is easy to misread. Hospira fills its 30 mL plastic vial with 30 mL of water preserved with 0.9% benzyl alcohol. Its <Ref href={REF.label}>30 mL glass vial</Ref> holds just 20 mL, with 1.1% benzyl alcohol.
