@@ -1,38 +1,30 @@
-// Rasterize the ligand bar. Geometry lives in src/assets/brand.json.
+// Run with node scripts/build-brand.mjs from the project root.
 import { readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
+import { chainSvg } from "../src/lib/chain.mjs";
 
 const mark = JSON.parse(await readFile("src/assets/brand.json", "utf8"));
-
-function bar(fill, shift = 0) {
-  const { native, analog, bond } = mark;
-  return `<g transform="translate(${shift} 0)"><rect x="${bond.x}" y="${bond.y}" width="${bond.width}" height="${bond.height}" fill="${fill.bond}"/><circle cx="${native.cx}" cy="${native.cy}" r="${native.r}" fill="${fill.native}"/><circle cx="${analog.cx}" cy="${analog.cy}" r="${analog.r}" fill="${fill.analog}"/></g>`;
-}
-
-function svg(viewBox, shift, fill) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${bar(fill, shift)}</svg>`;
-}
-
-const color = { native: mark.teal, bond: mark.ligand, analog: mark.oxblood };
-const ink = { native: "#000", bond: "#000", analog: "#000" };
+const color = chainSvg(mark);
+const adaptive = chainSvg(mark, { adaptive: true });
+const fallback = chainSvg(mark, { colors: mark.fallback });
 const files = {
-  "public/mark.svg": svg(mark.viewBox, 0, color),
-  "public/brand-mark.svg": svg(mark.viewBox, 0, color),
-  "public/mark-solid.svg": svg(mark.viewBox, 0, color),
-  "public/favicon.svg": svg(mark.viewBox, 0, color),
-  "src/app/icon.svg": svg(mark.viewBox, 0, color),
-  "public/mask-icon.svg": svg(mark.viewBox, 0, ink),
-  "public/monogram.svg": svg(mark.monogramViewBox, mark.monogramShift, color),
+  "public/mark.svg": color,
+  "public/brand-mark.svg": color,
+  "public/mark-solid.svg": color,
+  "public/favicon.svg": adaptive,
+  "src/app/icon.svg": adaptive,
+  "public/mask-icon.svg": chainSvg(mark, { colors: { chain: "#000", end: "#000" } }),
+  "public/monogram.svg": chainSvg(mark, { viewBox: "-16 0 64 32" }),
 };
 for (const [file, markup] of Object.entries(files)) await writeFile(file, markup + "\n");
 
 const raster = (markup, size) => sharp(Buffer.from(markup), { density: 1000 }).resize(size, size).png().toBuffer();
 await writeFile("public/brand-mark.png", await raster(files["public/mark.svg"], 512));
 await writeFile("public/brand-mark-square.png", await raster(files["public/mark.svg"], 512));
-await writeFile("public/icon-32.png", await raster(files["public/favicon.svg"], 32));
+await writeFile("public/icon-32.png", await raster(fallback, 32));
 const apple = async (size) => {
-  const markPng = await raster(files["public/mark.svg"], size);
-  return sharp({ create: { width: size, height: size, channels: 4, background: "#F2ECE1" } })
+  const markPng = await raster(chainSvg(mark, { viewBox: "-4 -4 40 40" }), size);
+  return sharp({ create: { width: size, height: size, channels: 4, background: "#F2EBDF" } })
     .composite([{ input: markPng }])
     .png()
     .toBuffer();
@@ -48,7 +40,7 @@ header.writeUInt16LE(sizes.length, 4);
 const images = [];
 let offset = header.length;
 for (const [index, size] of sizes.entries()) {
-  const image = await raster(files["public/favicon.svg"], size);
+  const image = await raster(fallback, size);
   const entry = 6 + index * 16;
   header[entry] = header[entry + 1] = size;
   header.writeUInt16LE(1, entry + 4);

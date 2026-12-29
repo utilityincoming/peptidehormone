@@ -1,3 +1,4 @@
+import { chainSvg } from "./chain.mjs";
 import mark from "@/assets/brand.json";
 import type { ReactElement } from "react";
 import { readFile } from "node:fs/promises";
@@ -50,15 +51,7 @@ export function ogFonts() {
   return fontCache;
 }
 
-function ligandBar(shift = 0) {
-  const { native, analog, bond } = mark;
-  return `<g transform="translate(${shift} 0)"><rect x="${bond.x}" y="${bond.y}" width="${bond.width}" height="${bond.height}" fill="${mark.ligand}"/><circle cx="${native.cx}" cy="${native.cy}" r="${native.r}" fill="${mark.teal}"/><circle cx="${analog.cx}" cy="${analog.cy}" r="${analog.r}" fill="${mark.oxblood}"/></g>`;
-}
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}">${ligandBar()}</svg>`;
-const MONOGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.monogramViewBox}">${ligandBar(mark.monogramShift)}</svg>`;
-const MONOGRAM_URI = `data:image/svg+xml,${encodeURIComponent(MONOGRAM_SVG)}`;
-const grid = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><g fill="none" stroke="#A98B4E"><path d="M42 0v630M1158 0v630M0 42h1200M0 588h1200"/>${Array.from({length:24}, (_,i) => `<path d="M${i*50} 37v10M${i*50} 583v10"/>`).join("")}</g></svg>`;
-const MARK_URI = `data:image/svg+xml,${encodeURIComponent(MARK_SVG)}`;
+const MARK_URI = `data:image/svg+xml,${encodeURIComponent(chainSvg(mark))}`;
 
 export function ogImage({
   eyebrow,
@@ -74,7 +67,7 @@ export function ogImage({
   accent?: string;
   /** Optional graphic rendered under the subtitle (Satori-safe markup). */
   art?: ReactElement;
-  /** Mono source line. Defaults to the site name. */
+  /** Source line. Defaults to the site name. */
   credit?: string;
 }): ReactElement {
   return (
@@ -85,23 +78,19 @@ export function ogImage({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "72px",
+        padding: "52px 68px",
         backgroundColor: "#F2ECE1",
-        border: "1px solid #A98B4E",
-        borderLeft: `2px solid ${accent}`,
+        borderLeft: `8px solid ${accent}`,
         color: "#14110F",
         fontFamily: "Libre Caslon Text, Scientific Symbols, serif",
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" src={`data:image/svg+xml,${encodeURIComponent(grid)}`} width={1200} height={630} style={{position:"absolute", top:0, left:0}} />
-      <img alt="" src={MONOGRAM_URI} width={96} height={48} style={{position:"absolute", top:48, right:48}} />
-      <img alt="" src={MONOGRAM_URI} width={96} height={48} style={{position:"absolute", bottom:48, right:48}} />
-      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img width={48} height={48} src={MARK_URI} alt="" />
-        <div style={{ display: "flex", fontFamily: "Libre Caslon Display, Libre Caslon Text, serif", fontSize: 28, fontWeight: 400, letterSpacing: "0.01em" }}>
-          Peptide Hormone
+        <div style={{ display: "flex", fontFamily: "Libre Caslon Display, Libre Caslon Text, serif", alignItems: "center", fontSize: 32, fontWeight: 400, letterSpacing: "0.01em" }}>
+          <div>Peptide</div>
+          <div style={{ marginLeft: 7, fontFamily: "Libre Caslon Text, serif", fontStyle: "italic", color: mark.light.chain }}>Hormone</div>
         </div>
       </div>
 
@@ -114,7 +103,7 @@ export function ogImage({
             textTransform: "uppercase",
             letterSpacing: "0.16em",
             color: accent,
-            marginBottom: 22,
+            marginBottom: 16,
           }}
         >
           {eyebrow}
@@ -123,11 +112,10 @@ export function ogImage({
           style={{
             display: "flex",
             fontFamily: "Libre Caslon Display, Libre Caslon Text, serif",
-            fontSize: title.length > 60 ? 52 : 64,
+            fontSize: title.length > 90 ? 44 : title.length > 60 ? 52 : 64,
             fontWeight: 400,
             lineHeight: 1.08,
             letterSpacing: "0",
-            textShadow: "2px 1px 0 #7A2B2B",
             maxWidth: 1000,
           }}
         >
@@ -139,11 +127,11 @@ export function ogImage({
               display: "flex",
               fontFamily: "Libre Caslon Text, serif",
               fontStyle: "italic",
-              fontSize: 30,
-              lineHeight: 1.4,
+              fontSize: subtitle.length > 160 ? 26 : 30,
+              lineHeight: 1.3,
               color: "#3A332C",
-              marginTop: 26,
-              maxWidth: 920,
+              marginTop: 18,
+              maxWidth: 1000,
             }}
           >
             {subtitle}
@@ -153,10 +141,11 @@ export function ogImage({
       </div>
 
       {/* Footer */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #C7BEAC", paddingTop: 14 }}>
         <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.04em", color: "#3A332C" }}>
           {credit ?? "peptidehormone.com"}
         </div>
+        {credit && <div style={{ color: mark.light.chain, fontSize: 18, flexShrink: 0, marginLeft: 24 }}>peptidehormone.com</div>}
       </div>
     </div>
   );

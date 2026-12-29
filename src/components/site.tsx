@@ -1,4 +1,5 @@
 import { PassageReturn } from "@/components/PassageReturn";
+import { chainPath } from "@/lib/chain.mjs";
 import mark from "@/assets/brand.json";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -13,16 +14,20 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 }
 
 export function PeptideMark({ className = "" }: { className?: string }) {
-  return <svg viewBox={mark.viewBox} className={className} aria-hidden="true">
-    <rect x={mark.bond.x} y={mark.bond.y} width={mark.bond.width} height={mark.bond.height} fill={mark.ligand} />
-    <circle cx={mark.native.cx} cy={mark.native.cy} r={mark.native.r} fill={mark.teal} />
-    <circle cx={mark.analog.cx} cy={mark.analog.cy} r={mark.analog.r} fill={mark.oxblood} />
-  </svg>;
+  return (
+    <svg viewBox={mark.viewBox} width="28" height="28" className={`chain-mark ${className}`} aria-hidden="true" focusable="false" fill="currentColor">
+      <path d={chainPath(mark)} fill="none" stroke="currentColor" strokeWidth={mark.stroke} />
+      {mark.nodes.map(([x, y], i) => (
+        <circle key={x} cx={x} cy={y} r={mark.radius} fill={i === mark.nodes.length - 1 ? "var(--oxblood)" : undefined} />
+      ))}
+    </svg>
+  );
 }
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link href="/" aria-label="Peptide Hormone" className={`brand-lockup inline-flex items-center ${className}`}>
+      <PeptideMark />
       <span>Peptide <i>Hormone</i></span>
     </Link>
   );
