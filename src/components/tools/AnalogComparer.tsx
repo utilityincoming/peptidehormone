@@ -4,6 +4,7 @@ import { controlStates } from "@/lib/interaction-states";
 import { comparisonText } from "@/lib/comparison-export";
 import { COMPARISON_LIMIT as MAX } from "@/lib/comparison-matrix";
 import { CompareTable } from "./CompareTable";
+import { useComparisonEngagement } from "./useComparisonEngagement";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 
@@ -28,6 +29,7 @@ export function OtherComparison({ href, children }: { href: string; children: Re
 
 export default function AnalogComparer({ initialSlugs, pairGuides, children }: { children: ReactNode; initialSlugs?: string[]; pairGuides: [string, string][] }) {
   const validInitial = Array.from(new Set(initialSlugs ?? [])).filter((s) => getHormone(s)).slice(0, MAX);
+  const { record, link } = useComparisonEngagement(validInitial.length ? "preselected" : "default");
   const [slugs, setSlugs] = useState<string[]>(
     validInitial.length > 0 ? validInitial : ["semaglutide", "tirzepatide"],
   );
@@ -64,6 +66,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
   function select(next: string[]) {
     if (next.join(",") === slugs.join(",")) return;
     setSlugs(next);
+    record("selection");
     if (next.length >= 2) track("analog_comparison_changed");
   }
 
@@ -75,9 +78,19 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
     select(slugs.filter(s => s !== slug));
   }
 
+  const share = selected.length > 0 && <ShareableToolControls
+    dataText={comparisonText(selected)}
+    onCopied={kind => record(kind === "link" ? "copy_link" : "copy_data")}
+  />;
+
   return (
     <SelectedGuide value={guideHref}>
-    <div id="comparison-workspace" className="mt-5 space-y-5">
+    <div id="comparison-workspace" className="mt-5 space-y-5" onClick={link} onAuxClick={link}
+      onChange={event => {
+        if (event.target instanceof HTMLInputElement && event.target.hasAttribute("data-compare-differences")) {
+          record("differences");
+        }
+      }}>
       {selected.length > 0 && (
         <section aria-label={selected.length === 2 ? "Selected pair" : "Selected molecules"}>
           <h2 className="sr-only">{selected.map(h => h.name).join(selected.length === 2 ? " and " : ", ")}</h2>
@@ -149,7 +162,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
       </div>
 
       {/* Comparison table */}
-      {selected.length === 1 && <ShareComparison selected={selected} />}
+      {selected.length === 1 && share}
       {selected.length < 2 ? (
         <div data-compare-empty className="rounded-2xl border border-ink/10 bg-panel/30 p-10 text-center text-ink/50">
           {selected.length === 1
@@ -158,7 +171,7 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
         </div>
       ) : (
         <>
-          <CompareTable hormones={selected} toolbar={<ShareComparison selected={selected} />} />
+          <CompareTable hormones={selected} toolbar={share} />
           <p className="text-xs leading-5 text-secondary">
             Half-life bars use a logarithmic scale so minutes and days fit on the same axis.
             Values describe the native or representative form.
@@ -169,10 +182,6 @@ export default function AnalogComparer({ initialSlugs, pairGuides, children }: {
     {children}
     </SelectedGuide>
   );
-}
-
-function ShareComparison({ selected }: { selected: Hormone[] }) {
-  return <ShareableToolControls dataText={comparisonText(selected)} />;
 }
 
 AnalogComparer.states = controlStates("[data-compare-picker]", "[data-compare-empty]");

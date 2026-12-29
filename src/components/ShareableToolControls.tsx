@@ -8,25 +8,29 @@ export function ShareableToolControls({
   dataText,
   chartId,
   anchor,
+  onCopied,
 }: {
   dataText: string;
   chartId?: string;
   anchor?: string;
+  onCopied?: (kind: "link" | "data") => void;
 }) {
   const [note, setNote] = useState<string | null>(null);
 
   const [busy, setBusy] = useState(false);
 
-  async function copy(text: string, success: string, fallback: string) {
+  async function copy(kind: "link" | "data", text: string, success: string, fallback: string) {
     setBusy(true);
     try {
       await navigator.clipboard.writeText(text);
       setNote(success);
     } catch {
       setNote(fallback);
+      return;
     } finally {
       setBusy(false);
     }
+    onCopied?.(kind);
   }
 
   async function exportPng() {
@@ -70,10 +74,10 @@ export function ShareableToolControls({
 
   return (
     <div data-share-controls data-share-empty={!dataText || undefined} className="flex flex-wrap items-center gap-2">
-      <button type="button" disabled={busy} onClick={() => copy(anchor ? new URL(`#${anchor}`, window.location.href).href : window.location.href, "Link copied.", "Clipboard unavailable. Copy the URL from your address bar.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
+      <button type="button" disabled={busy} onClick={() => copy("link", anchor ? new URL(`#${anchor}`, window.location.href).href : window.location.href, "Link copied.", "Clipboard unavailable. Copy the URL from your address bar.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
         Copy shareable link
       </button>
-      <button type="button" disabled={busy || !dataText} onClick={() => copy(dataText, "Data copied.", "Clipboard unavailable. Select and copy the displayed values.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
+      <button type="button" disabled={busy || !dataText} onClick={() => copy("data", dataText, "Data copied.", "Clipboard unavailable. Select and copy the displayed values.")} className="rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink/70 hover:border-accent/50 hover:text-accent">
         Copy data
       </button>
       {chartId && (
