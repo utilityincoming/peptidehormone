@@ -122,11 +122,13 @@ export default function Article() {
                 contains a preservative, commonly benzyl alcohol, and is packaged for
                 repeated withdrawals under its labeling. A preservative can limit some
                 bacterial growth; it does not sterilize a contaminated vial, protect
-                against viruses, or make poor technique safe.
+                against viruses, or make poor technique safe. On Hospira’s label, the{" "}
+                <Link href="/insights/bacteriostatic-water-the-water-that-came-back#package-codes" className={LINK}>vial code, tray code and lot number</Link>{" "}
+                identify the package and batch.
               </P>
               <P>
                 The clearest proof that the two are not interchangeable comes from the same
-                molecule. The FDA label for one tesamorelin formulation, EGRIFTA SV, specifies
+                molecule. The FDA label for one <Link href="/hormones/tesamorelin" className={LINK}>tesamorelin</Link> formulation, EGRIFTA SV, specifies
                 supplied Sterile Water, gentle rolling, immediate use, and disposal of the
                 remainder (
                 <a href={REF.egriftaSv} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -180,7 +182,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="Concentration: the arithmetic that changes every draw">
+            <Section id="concentration" title="Concentration: the arithmetic that changes every draw">
               <P>
                 Reconstitution does not change the nominal mass printed on the vial. It
                 changes how densely that mass is distributed through liquid. The governing
@@ -215,7 +217,7 @@ export default function Article() {
               </P>
             </Section>
 
-            <Section title="There is no universal refrigerator rule">
+            <Section id="storage" title="There is no universal refrigerator rule">
               <P>
                 Internet charts often assign every reconstituted peptide the same cold
                 storage and discard window. Approved labels show why that cannot work.

@@ -19,9 +19,9 @@ export { GlossaryTip as Term } from "@/components/GlossaryTip";
 export const LINK =
   "text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent";
 
-export function Section({ title, kicker, children }: { title: string; kicker?: string; children: ReactNode }) {
+export function Section({ id, title, kicker, children }: { id?: string; title: string; kicker?: string; children: ReactNode }) {
   return (
-    <section>
+    <section id={id} className={id ? "scroll-mt-24" : undefined}>
       {kicker && <Kicker>{kicker}</Kicker>}
       <h2 className="font-display text-2xl font-semibold sm:text-[1.7rem]">{title}</h2>
       <div className="mt-5 space-y-4">{children}</div>

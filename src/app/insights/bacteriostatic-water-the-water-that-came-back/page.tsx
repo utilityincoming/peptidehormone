@@ -112,7 +112,7 @@ export default function Article() {
                 An unopened vial has an expiration date. Once the stopper has been punctured, a second date matters. The <Ref href={REF.cdc}>CDC advises</Ref> discarding an opened multi-dose vial within 28 days unless the manufacturer specifies a different interval. The printed expiration date still applies if it comes first.
               </P>
               <P>
-                The medicine mixed with that water has its own time limit, which may be much shorter. Our <Link href="/insights/how-to-reconstitute-peptides" className={LINK}>reconstitution guide</Link> shows where to find it on the medicine’s label.
+                The medicine mixed with that water has its own time limit, which may be much shorter. Our <Link href="/insights/how-to-reconstitute-peptides#storage" className={LINK}>reconstitution guide</Link> shows where to find it on the medicine’s label.
               </P>
             </Section>
 
@@ -227,6 +227,9 @@ export default function Article() {
               <P>
                 Even the size of the container is easy to misread. Hospira fills its 30 mL plastic vial with 30 mL of water preserved with 0.9% benzyl alcohol. Its <Ref href={REF.label}>30 mL glass vial</Ref> holds just 20 mL, with 1.1% benzyl alcohol.
               </P>
+              <P>
+                The fill volume tells you how much water the vial contains. The <Link href="/tools#concentration" className={LINK}>concentration calculator</Link> uses the final volume of the mixed solution.
+              </P>
 
               <h3 id="one-vial" className="scroll-mt-24 pt-6 font-display text-xl font-semibold">If you’re buying one vial</h3>
               <P>
@@ -256,8 +259,6 @@ export default function Article() {
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">
               <h3 className="font-display text-base font-semibold">Keep going</h3>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-                <CrossLink href="/insights/how-to-reconstitute-peptides" label="How to reconstitute peptides" />
-                <CrossLink href="/tools#concentration" label="Concentration and unit conversion calculator" />
                 <CrossLink href="/insights/how-to-read-a-peptide-coa" label="How to read a peptide COA" />
                 <CrossLink href="/insights/when-the-mix-goes-solid" label="When the mix goes solid — charge, gels, and what the receptor still reads" />
                 <CrossLink href="/insights/how-peptide-compounding-rules-work" label="Can a pharmacy compound it?" />
