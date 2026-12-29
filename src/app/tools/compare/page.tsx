@@ -1,3 +1,5 @@
+import { SequenceAtlas } from "@/components/tools/SequenceAtlas";
+import { atlasUrl } from "@/lib/sequence-atlas";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
@@ -22,18 +24,38 @@ const FEATURED: [string, string][] = [
 
 const tool = TOOLS.find(t => t.href === "/tools/compare")!;
 
-export const metadata: Metadata = pageMetadata({
-  path: tool.href,
-  title: "Peptide Comparison Tool — Half-Lives & Receptor Actions",
-  description: tool.blurb,
-});
+type Params = Promise<Record<string, string | string[] | undefined>>;
+
+export async function generateMetadata({ searchParams }: { searchParams: Params }): Promise<Metadata> {
+  if ((await searchParams).view === "sequences") return pageMetadata({
+    path: atlasUrl,
+    title: "Molecular sequence atlas",
+    description: "Inspect documented peptide sequences, compare forms with shared numbering and download supported backbone FASTA files.",
+  });
+  return pageMetadata({
+    path: tool.href,
+    title: "Peptide Comparison Tool — Half-Lives & Receptor Actions",
+    description: tool.blurb,
+  });
+}
 
 export default async function ComparePage({
   searchParams,
 }: {
-  searchParams: Promise<{ ids?: string | string[] }>;
+  searchParams: Params;
 }) {
-  const { ids } = await searchParams;
+  const { ids, view, molecule, partner } = await searchParams;
+  if (view === "sequences") {
+    return <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+        <Container className="py-6 md:py-12">
+          <SequenceAtlas slug={Array.isArray(molecule) ? "" : molecule} partner={Array.isArray(partner) ? undefined : partner} />
+        </Container>
+      </main>
+      <SiteFooter />
+    </>;
+  }
   const initialSlugs = (Array.isArray(ids) ? ids : [ids ?? ""])
     .flatMap(value => value.split(","))
     .map(slug => slug.trim())
@@ -158,6 +180,7 @@ export default async function ComparePage({
             </ul>
           </section>
           </AnalogComparer>
+          <Link className="mt-8 inline-flex min-h-11 items-center text-accent underline" href={atlasUrl}>Explore the molecular sequence atlas</Link>
         </Container>
       </main>
       <SiteFooter />
