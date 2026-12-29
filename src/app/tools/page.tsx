@@ -13,7 +13,7 @@ import { TOOLS } from "@/lib/tools";
 
 const TITLE = "Peptide calculators for reconstitution and half-life";
 const DESCRIPTION =
-  "Calculate concentration, molarity and serial dilutions. Convert mass to moles, model half-life, compare analogs and share research timelines.";
+  "Calculate mg/mL from mass and final volume after reconstitution. Convert mg to µg, check molarity and serial dilutions, or model peptide half-life.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/tools",
@@ -28,6 +28,10 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "Do I need an account, and is anything stored?",
     a: "No account, no sign-up. Every tool runs entirely in your browser; the calculator settings appear in the URL so you can share or reopen a model.",
+  },
+  {
+    q: "Which volume goes into the reconstitution calculator?",
+    a: "Use the final solution volume in mL. The amount of diluent added may differ from the final volume. Divide the mass in mg by the final volume in mL to get mg/mL. For a mass in µg, divide by 1,000 first.",
   },
   {
     q: "What does the half-life calculator actually model?",
@@ -120,8 +124,8 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
               methodology
             </Link>
             . To look a molecule up directly, start from the{" "}
-            <Link href="/" className="font-medium text-accent hover:underline">
-              hormone monographs
+            <Link href="/catalog" className="font-medium text-accent hover:underline">
+              hormone catalog
             </Link>{" "}
             or the{" "}
             <Link href="/compare" className="font-medium text-accent hover:underline">

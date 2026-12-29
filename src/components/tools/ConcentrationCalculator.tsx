@@ -96,7 +96,7 @@ export default function ConcentrationCalculator({ query, weights }: {
     </details>
     <button type="button" className="text-accent underline print:hidden" onClick={()=>window.print()}>Print worksheet</button>
     <div className="mt-4 print:hidden"><ShareableToolControls anchor="concentration" dataText={snapshot} /></div>
-    <a href="/insights/how-to-reconstitute-peptides" className="mt-4 inline-block text-sm text-accent underline">Read the concentration and reconstitution guide</a>
+    <a href="/insights/how-to-reconstitute-peptides#concentration" className="mt-4 inline-block text-sm text-accent underline">How mass and final volume determine concentration</a>
   </section>;
 }
 
