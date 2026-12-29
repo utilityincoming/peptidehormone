@@ -1,3 +1,4 @@
+import { atlasUrl } from "@/lib/sequence-atlas";
 import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { referenceCounts } from "@/lib/reference-counts";
@@ -50,6 +51,9 @@ export default function CatalogPage() {
 
         <Container className="py-6 md:py-8">
           <CatalogBrowser />
+        </Container>
+        <Container className="py-8">
+          <Link href={atlasUrl} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Explore the molecular sequence atlas</Link>
         </Container>
       </main>
       <SiteFooter />

@@ -1,3 +1,4 @@
+import { atlasUrl } from "@/lib/sequence-atlas";
 import { HORMONES } from "@/lib/hormones";
 import { Kicker } from "@/components/Kicker";
 import { pageMetadata } from "@/lib/meta";
@@ -151,6 +152,9 @@ export default async function ToolsIndex({ searchParams }: { searchParams: Promi
             </dl>
           </Container>
         </section>
+        <Container className="py-8">
+          <Link href={atlasUrl} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Explore the molecular sequence atlas</Link>
+        </Container>
       </main>
       <SiteFooter />
     </>
