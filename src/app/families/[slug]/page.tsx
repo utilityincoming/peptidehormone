@@ -1,3 +1,4 @@
+import { familyIndex } from "@/lib/family-index";
 import { pathsForFamily } from "@/lib/reading-paths";
 import { FamilyHero, FamilyStructures } from "@/components/atlas/FamilyAtlas";
 import { hasFamilyMap } from "@/lib/family-maps";
@@ -94,14 +95,27 @@ export default async function FamilyHub({
     else readingGroups.set(key, [essay]);
   }
 
+  const position = familyIndex(family.slug);
   const emblem = (
     <div id="family-emblem" data-kind="mark" className={`mt-6 max-w-xs ${family.accent}`}>
       <div className="instrument-header">Family emblem</div>
-      <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
+      <div className="my-4 flex items-center gap-5">
+        <FamilyEmblem slug={family.slug} size={96} title={`${family.name} emblem`} />
+        {position && (
+          <div className="text-ink">
+            <span className="font-mono text-sm">Family {position.number} of {position.total}</span>
+            <div className="mt-2 flex items-end gap-1" aria-hidden="true">
+              {FAMILIES.map((item, i) => (
+                <span key={item.slug} className={i === position.index ? "h-5 w-1 bg-current" : "h-2 w-1 bg-current opacity-40"} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
       <p className="figure-caption-serif">{FAMILY_SYMMETRY[family.slug]}</p>
-      <p className="figure-credit">Peptide Hormone family index · geometric mark, not a deposited structure</p>
+      <p className="figure-credit">Peptide Hormone family index · Geometric emblem</p>
       <details className="figure-text"><summary>Full text version</summary>
-        <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} Drawn as a single-color tile. It does not encode sequence, structure, or evidence.</p>
+        <p>{family.name}. {FAMILY_SYMMETRY[family.slug]} The tall tick shows this family’s position in the directory. It does not encode sequence, structure, or evidence.</p>
       </details>
     </div>
   );

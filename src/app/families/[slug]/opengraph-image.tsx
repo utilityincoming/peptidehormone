@@ -15,11 +15,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const family = getFamily(slug);
   return new ImageResponse(
     ogImage({
+      familySlug: family?.slug,
       eyebrow: "Signaling family",
       title: family?.name ?? "Peptide hormones",
       subtitle: family?.tagline,
       accent: accentHex(family?.accent),
-      }),
+    }),
     { ...size, fonts: await ogFonts() },
   );
 }
