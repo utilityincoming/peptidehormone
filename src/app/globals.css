@@ -923,7 +923,9 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 
 /* The same registration marks frame the navigation, figures and editorial rails. */
 .site-masthead { background: var(--surface-raised); border-color: var(--rule); }
-.brand-lockup { width: fit-content; color: var(--ink); white-space: nowrap; }
+.chain-mark { flex: none; color: var(--mineral); }
+.site-colophon .chain-mark { width: 24px; height: 24px; }
+.brand-lockup { gap: .5rem; width: fit-content; color: var(--ink); white-space: nowrap; }
 .brand-lockup > span { font: 400 clamp(1.35rem, 2.3vw, 1.95rem)/1.1 var(--font-serif); letter-spacing: -.05em; }
 .brand-lockup i { color: var(--mineral); font-weight: 400; }
 .site-masthead .page-shell { min-height: 5rem; gap: 1.5rem; }
@@ -944,7 +946,8 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
 .site-masthead [data-search-trigger]:hover { border-color: var(--accent); }
 @media (max-width: 63.99rem) {
   .site-masthead .page-shell { min-height: 4.25rem; gap: .5rem; }
-  .site-masthead .brand-lockup { margin-right: auto; }
+  .site-masthead .brand-lockup { margin-right: auto; gap: .375rem; }
+  .site-masthead .chain-mark { width: 22px; height: 22px; }
   .site-masthead .brand-lockup > span { font-size: clamp(1.33rem, 6.3vw, 1.68rem); }
   .mobile-menu-trigger { background: none; border: 0; color: var(--ink); }
   .mobile-menu-trigger svg { width: 1.4rem; height: 1.4rem; }
@@ -959,6 +962,10 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   .masthead-search:focus-within input { padding-right: .75rem; }
   .masthead-search:focus-within { position: absolute; inset-inline: var(--page-gutter) calc(var(--page-gutter) + 2.5rem); width: auto; z-index: 1; }
   .site-masthead:has(.masthead-search:focus-within) .brand-lockup { opacity: 0; }
+}
+/* Reserve the full search and menu targets on compact phones and at large text sizes. */
+@media (width < 22.5rem) {
+  .site-masthead .chain-mark { display: none; }
 }
 .site-colophon { border-top: 3px solid var(--accent); }
 .manifesto-signature { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-rule); }
@@ -1020,15 +1027,6 @@ main article .article-prose { font-family: var(--font-caslon-text), Palatino, Ge
 }
 section[aria-labelledby="sourcing"] { padding-inline: var(--figure-inset); }
 .availability-index .reference-card > [id] { background-color: var(--surface-raised); }
-
-@keyframes passage-turn {
-  to { transform: rotate(1turn); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .site-masthead .brand-lockup:focus-visible > svg {
-    animation: passage-turn 600ms ease-in-out;
-  }
-}
 
 /* Instrument figure spec. Radii stay at 2px. Numerals are tabular mono. */
 .numeral, .figure-credit, .figure-mark, .catalog-index :is(td, th) {
