@@ -104,7 +104,7 @@ export function ogImage({
         </div>
         {position && familySlug && (
           <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", color: accent, fontSize: 20, letterSpacing: "0.08em" }}>
-            <div style={{ marginRight: 16 }}>FAMILY {position.number} / {position.total}</div>
+            <div style={{ marginRight: 16 }}>{`FAMILY ${position.number} / ${position.total}`}</div>
             <svg width={56} height={56} viewBox="0 0 96 96" color={accent}>
               {familyGlyph(familySlug)}
             </svg>
@@ -161,7 +161,7 @@ export function ogImage({
       {/* One tick per position in the recorded backbone, in chain order. */}
       {strip && (
         <div style={{ display: "flex", flexDirection: "column", color: accent, fontSize: 20 }}>
-          <div style={{ display: "flex", marginBottom: 6 }}>Catalog sequence · {strip.form}</div>
+          <div style={{ display: "flex", marginBottom: 6 }}>{`Catalog sequence · ${strip.form}`}</div>
           {strip.rows.map(row => (
             <div key={row.id} style={{ display: "flex", alignItems: "center", gap: 16, height: 26 }}>
               <svg width={row.width} height={16} viewBox={`0 0 ${row.width} 16`}>
