@@ -30,6 +30,13 @@ test("the Chain keeps the home link clear of navigation and search", async ({ pa
   await expect(mark).not.toHaveCSS("color", light);
 });
 
+test("the editorial signature stays text-only", async ({ page }) => {
+  await page.goto("/why-peptides");
+  await expect(page.locator(".manifesto-signature")).toHaveText("Peptide Hormone");
+  await expect(page.locator(".manifesto-signature svg")).toHaveCount(0);
+  await expect(page.locator(".brand-lockup .chain-mark")).toHaveCount(2);
+});
+
 test("shared social cards are wide PNGs", async ({ request }) => {
   for (const path of ["/opengraph-image", "/hormones/insulin/opengraph-image", "/families/incretins-metabolic/opengraph-image", "/insights/the-triple-agonist/opengraph-image"]) {
     const response = await request.get(path);

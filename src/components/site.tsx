@@ -24,10 +24,10 @@ export function PeptideMark({ className = "" }: { className?: string }) {
   );
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({ className = "", withMark = false }: { className?: string; withMark?: boolean }) {
   return (
     <Link href="/" aria-label="Peptide Hormone" className={`brand-lockup inline-flex items-center ${className}`}>
-      <PeptideMark />
+      {withMark && <PeptideMark />}
       <span>Peptide <i>Hormone</i></span>
     </Link>
   );
@@ -56,7 +56,7 @@ export function SiteHeader({ inlineSearch, lookup = false }: { inlineSearch?: st
   return (
     <header className="site-masthead sticky top-0 z-20 border-b">
       <Container className="flex items-center justify-between">
-        <Wordmark />
+        <Wordmark withMark />
         <nav id="primary-nav" aria-label="Site" className="hidden items-center text-base lg:flex lg:gap-7 xl:gap-10">
           {PRIMARY_LINKS.map(({ href, label }) => (
             <SectionNavLink
@@ -83,7 +83,7 @@ export function SiteFooter({agent = true}: {agent?: boolean} = {}) {
     <footer className="site-colophon border-t border-ink/[0.06] bg-surface-deep">
       <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <Wordmark />
+          <Wordmark withMark />
           <p className="mt-4 text-sm leading-6 text-muted">
             An independent reference on peptide hormones and the research behind them.
           </p>
