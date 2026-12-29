@@ -55,7 +55,12 @@ test("the package reference works without scripts at narrow widths", async ({ br
   }
 });
 
-// Allow just this exact guide URL alongside the primary records.
+// Keep the three guide destinations exact and in reading order.
+const guides = [
+  "https://www.bacteriostaticwater.com/pages/what-does-09-mean#answer-1",
+  "https://www.bacteriostaticwater.com/blogs/news/bacteriostatic-water-vs-sterile-water-the-differences-that-can-save-your-life#ingredients",
+  guide,
+];
 const EVIDENCE_HOSTS = ["cdc.gov", "fda.gov", "nih.gov", "ashp.org"];
 
 test("the article limits outbound links and keeps the two buying paths", async ({ page }) => {
@@ -71,7 +76,7 @@ test("the article limits outbound links and keeps the two buying paths", async (
   const external = hrefs.filter(href => !downloads.includes(href)).map(href => new URL(href)).filter(url => url.origin !== origin);
   expect(external.length).toBeGreaterThan(1);
   expect(external.filter(url => url.protocol !== "https:"
-    || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual([guide]);
+    || !EVIDENCE_HOSTS.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))).map(String)).toEqual(guides);
   await expect(page.locator("#one-vial")).toBeVisible();
   await expect(page.locator("#a-case")).toBeVisible();
   const prices = page.locator('p:has-text("Rx only") + aside:has(#licence-path) + p');

@@ -106,7 +106,7 @@ export default function Article() {
                 Near the top of the <Ref href={REF.label}>Hospira label</Ref> are the words “Multiple-dose.” A few lines down comes a warning in capitals. <Em>NOT FOR USE IN NEONATES.</Em> One ingredient explains both.
               </P>
               <P>
-                Hospira makes this water for diluting or dissolving certain injectable medicines. Each milliliter in the 30 mL plastic vial contains 9 milligrams of benzyl alcohol, a concentration of 0.9%. The preservative slows the growth of bacteria that might enter the vial between withdrawals.
+                Hospira makes this water for diluting or dissolving certain injectable medicines. Each milliliter in the 30 mL plastic vial contains <Ref href="https://www.bacteriostaticwater.com/pages/what-does-09-mean#answer-1">9 milligrams of benzyl alcohol</Ref>, a concentration of 0.9%. The preservative slows the growth of bacteria that might enter the vial between withdrawals.
               </P>
               <P>
                 An unopened vial has an expiration date. Once the stopper has been punctured, a second date matters. The <Ref href={REF.cdc}>CDC advises</Ref> discarding an opened multi-dose vial within 28 days unless the manufacturer specifies a different interval. The printed expiration date still applies if it comes first.
@@ -168,7 +168,7 @@ export default function Article() {
                 For a pack of 25 Hospira 30 mL vials, the prices we found on 22 December ranged from $272.95 at Medex Supply to $599 at Mountainside Medical. A third US seller listed the same pack for $530.50. Divide by 25 and the range is $10.92 to $23.96 per vial. A pharmacy may quote a different price for a single vial.
               </P>
               <P>
-                Sterile water, bacteriostatic water and bacteriostatic saline sound similar. When you compare the labels, look for sodium chloride and benzyl alcohol. The medicine’s instructions specify which liquid to use.
+                Sterile water, bacteriostatic water and bacteriostatic saline sound similar. <Ref href="https://www.bacteriostaticwater.com/blogs/news/bacteriostatic-water-vs-sterile-water-the-differences-that-can-save-your-life#ingredients">Read across each label</Ref>. Look for sodium chloride and benzyl alcohol. The medicine’s instructions specify which liquid to use.
               </P>
             </Section>
 
