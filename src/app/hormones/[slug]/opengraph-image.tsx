@@ -1,3 +1,4 @@
+import { sequenceFor } from "@/lib/sequences";
 import { ImageResponse } from "next/og";
 import { ogImage, ogFonts, accentHex, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { HORMONES, getHormone } from "@/lib/hormones";
@@ -18,6 +19,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const title = h ? (h.abbr && h.abbr !== h.name ? `${h.name} (${h.abbr})` : h.name) : "Peptide hormone";
   return new ImageResponse(
     ogImage({
+      familySlug: family?.slug,
+      sequence: h ? sequenceFor(h.slug) : undefined,
       eyebrow: family?.name ?? "Peptide hormone",
       title,
       subtitle: h ? `${h.evidence ?? "Established"} evidence · ${h.summary}` : undefined,

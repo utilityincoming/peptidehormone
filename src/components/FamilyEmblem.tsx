@@ -48,10 +48,10 @@ const MARKS: Record<string, ReactNode> = {
   adipokines: (
     <g>
       {turns(3, (
-        <>
+        <g>
           <path {...stroke} d={`M${polar(26, -50).join(" ")}A26 26 0 0 1 ${polar(26, 40).join(" ")}`} />
           <circle cx={polar(26, -50)[0]} cy={polar(26, -50)[1]} r="9" fill="currentColor" />
-        </>
+        </g>
       ))}
     </g>
   ),
@@ -103,8 +103,13 @@ export const FAMILY_SYMMETRY: Record<string, string> = {
 
 type EmblemSize = 16 | 24 | 48 | 96;
 
-export function FamilyMark({ slug }: { slug: string }) {
+// next/og needs the SVG primitives directly, without nested component tags.
+export function familyGlyph(slug: string) {
   return MARKS[slug] ?? FALLBACK;
+}
+
+export function FamilyMark({ slug }: { slug: string }) {
+  return familyGlyph(slug);
 }
 
 export function FamilyEmblem({

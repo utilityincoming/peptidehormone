@@ -1,3 +1,7 @@
+import { familyGlyph } from "@/components/FamilyEmblem";
+import { familyIndex } from "./family-index";
+import type { PeptideSequence } from "./sequences";
+import { sequenceStrip } from "./sequence-strip";
 import { chainSvg } from "./chain.mjs";
 import mark from "@/assets/brand.json";
 import type { ReactElement } from "react";
@@ -54,6 +58,8 @@ export function ogFonts() {
 const MARK_URI = `data:image/svg+xml,${encodeURIComponent(chainSvg(mark))}`;
 
 export function ogImage({
+  familySlug,
+  sequence,
   eyebrow,
   title,
   subtitle,
@@ -61,6 +67,8 @@ export function ogImage({
   art,
   credit,
 }: {
+  familySlug?: string;
+  sequence?: PeptideSequence;
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -70,6 +78,8 @@ export function ogImage({
   /** Source line. Defaults to the site name. */
   credit?: string;
 }): ReactElement {
+  const position = familySlug && familyIndex(familySlug);
+  const strip = sequenceStrip(sequence);
   return (
     <div
       style={{
@@ -92,6 +102,14 @@ export function ogImage({
           <div>Peptide</div>
           <div style={{ marginLeft: 7, fontFamily: "Libre Caslon Text, serif", fontStyle: "italic", color: mark.light.chain }}>Hormone</div>
         </div>
+        {position && familySlug && (
+          <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", color: accent, fontSize: 20, letterSpacing: "0.08em" }}>
+            <div style={{ marginRight: 16 }}>FAMILY {position.number} / {position.total}</div>
+            <svg width={56} height={56} viewBox="0 0 96 96" color={accent}>
+              {familyGlyph(familySlug)}
+            </svg>
+          </div>
+        )}
       </div>
 
       {/* Body */}
@@ -112,7 +130,7 @@ export function ogImage({
           style={{
             display: "flex",
             fontFamily: "Libre Caslon Display, Libre Caslon Text, serif",
-            fontSize: title.length > 90 ? 44 : title.length > 60 ? 52 : 64,
+            fontSize: title.length > 90 ? 44 : title.length > (strip ? 32 : 60) ? 52 : 64,
             fontWeight: 400,
             lineHeight: 1.08,
             letterSpacing: "0",
@@ -127,7 +145,7 @@ export function ogImage({
               display: "flex",
               fontFamily: "Libre Caslon Text, serif",
               fontStyle: "italic",
-              fontSize: subtitle.length > 160 ? 26 : 30,
+              fontSize: strip || subtitle.length > 160 ? 26 : 30,
               lineHeight: 1.3,
               color: "#3A332C",
               marginTop: 18,
@@ -139,6 +157,21 @@ export function ogImage({
         )}
         {art}
       </div>
+
+      {/* One tick per position in the recorded backbone, in chain order. */}
+      {strip && (
+        <div style={{ display: "flex", flexDirection: "column", color: accent, fontSize: 20 }}>
+          <div style={{ display: "flex", marginBottom: 6 }}>Catalog sequence · {strip.form}</div>
+          {strip.rows.map(row => (
+            <div key={row.id} style={{ display: "flex", alignItems: "center", gap: 16, height: 26 }}>
+              <svg width={row.width} height={16} viewBox={`0 0 ${row.width} 16`}>
+                <path d={row.ticks} stroke={accent} strokeWidth={row.stroke} fill="none" />
+              </svg>
+              <div>{`${row.id ? row.id + " · " : ""}${row.count} residues`}</div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Footer */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #C7BEAC", paddingTop: 14 }}>
