@@ -963,6 +963,10 @@ nav[aria-label="On this comparison"] { gap: .5rem !important; }
   .masthead-search:focus-within { position: absolute; inset-inline: var(--page-gutter) calc(var(--page-gutter) + 2.5rem); width: auto; z-index: 1; }
   .site-masthead:has(.masthead-search:focus-within) .brand-lockup { opacity: 0; }
 }
+/* Reserve the full search and menu targets on compact phones and at large text sizes. */
+@media (width < 22.5rem) {
+  .site-masthead .chain-mark { display: none; }
+}
 .site-colophon { border-top: 3px solid var(--accent); }
 .manifesto-signature { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-rule); }
 .section-kicker {

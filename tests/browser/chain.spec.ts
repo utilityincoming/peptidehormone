@@ -9,9 +9,15 @@ test("the Chain keeps the home link clear of navigation and search", async ({ pa
   await expect(mark.locator("circle")).toHaveCount(4);
   await expect(page.locator(".site-colophon .chain-mark")).toHaveCSS("width", "24px");
   await page.evaluate(() => document.fonts.ready.then(() => true));
-  for (const width of [320, 390, 640, 1024, 1440]) {
+  for (const width of [320, 359, 360, 390, 640, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    await expect(mark).toHaveCSS("width", width < 1024 ? "22px" : "28px");
+    if (width < 360) {
+      await expect(mark).toBeHidden();
+      await expect(home).toBeVisible();
+    } else {
+      await expect(mark).toBeVisible();
+      await expect(mark).toHaveCSS("width", width < 1024 ? "22px" : "28px");
+    }
     const next = header.locator(width < 1024 ? ".masthead-search" : "#primary-nav");
     await expect.poll(async () => {
       const [a, b] = await Promise.all([home.boundingBox(), next.boundingBox()]);
