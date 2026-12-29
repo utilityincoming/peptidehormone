@@ -49,12 +49,13 @@ export function SequenceAtlas({ slug = "oxytocin", partner }: { slug?: string; p
       <p className="mt-3 max-w-2xl text-secondary">Explore {entries.length} documented forms. Select a residue to inspect its annotations. Outlined positions carry notes. X marks a position without a standard one-letter code.</p>
       <form action="/tools/compare" method="get" className="my-6 flex flex-wrap items-end gap-3">
         <input type="hidden" name="view" value="sequences" />
-        <label className="grid min-w-0 w-full max-w-lg gap-2 font-medium">Molecule
-          <select className="min-h-11 w-full min-w-0 rounded border border-ink/40 bg-surface px-3 text-ink" name="molecule" defaultValue={selection?.primary.slug ?? ""}>
+        <div className="grid min-w-0 w-full max-w-lg gap-2 font-medium">
+          <label htmlFor="atlas-molecule">Molecule</label>
+          <select id="atlas-molecule" className="min-h-11 w-full min-w-0 rounded border border-ink/40 bg-surface px-3 text-ink" name="molecule" defaultValue={selection?.primary.slug ?? ""}>
             <option value="" disabled>Choose a form</option>
             {entries.map(s => <option key={s.slug} value={s.slug}>{label(s)}</option>)}
           </select>
-        </label>
+        </div>
         <button className="min-h-11 rounded bg-ink px-5 text-surface" type="submit">View sequence</button>
       </form>
       {!selection ? <p role="status">No documented sequence matches this selection. Choose a form above.</p> : <>
