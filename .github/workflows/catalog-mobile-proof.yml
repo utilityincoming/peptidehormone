@@ -1,7 +1,5 @@
 name: Catalog mobile proof
-on:
-  push:
-    branches: [codex/ta1-evidence-explorer]
+on: pull_request
 permissions:
   contents: read
 jobs:
