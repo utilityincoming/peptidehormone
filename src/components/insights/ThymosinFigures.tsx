@@ -31,7 +31,7 @@ const trials = [
   { name: "TESTS", year: 2025, comparator: "Placebo", deaths: [127, 132], totals: [542, 547] },
 ];
 
-export function TrialOutcomes({ sideBySide = false }: { sideBySide?: boolean }) {
+function TrialOutcomes({ sideBySide = false }: { sideBySide?: boolean }) {
   return (
     <>
       <div className={sideBySide ? "grid gap-6 sm:grid-cols-2" : "divide-y divide-ink/15"}>
@@ -49,7 +49,7 @@ export function TrialOutcomes({ sideBySide = false }: { sideBySide?: boolean }) 
                   </div>
                   <svg aria-hidden="true" className="mt-1 h-3 w-full" viewBox="0 0 40 1" preserveAspectRatio="none">
                     <rect width="40" height="1" fill="currentColor" opacity="0.08" />
-                    <rect width={rate} height="1" fill={i === 0 ? "var(--plate-receptor, #006963)" : "var(--plate-ligand, #854536)"} />
+                    <rect width={rate} height="1" fill={i === 0 ? "var(--plate-receptor)" : "var(--plate-ligand)"} />
                   </svg>
                 </div>
               );
@@ -63,17 +63,17 @@ export function TrialOutcomes({ sideBySide = false }: { sideBySide?: boolean }) 
   );
 }
 
-export function SepsisComparison({ n }: { n: string }) {
+export function SepsisComparison({ n, sideBySide = false }: { n: string; sideBySide?: boolean }) {
   return (
     <FigurePlate n={n} id="trial-outcomes" label="Sepsis trials" reference="Day 28" pair={pair}
       caption="Deaths from any cause within 28 days."
       credit={<>
-        <a className={LINK} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4056079/">ETASS</a>
-        {" · "}<a className={LINK} href="https://www.bmj.com/content/388/bmj-2024-082583">TESTS</a>
-        {" · "}<a className={LINK} href="https://www.bmj.com/content/389/bmj.r1098">BMJ correction</a>
+        <a className="underline underline-offset-2" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4056079/">ETASS</a>
+        {" · "}<a className="underline underline-offset-2" href="https://www.bmj.com/content/388/bmj-2024-082583">TESTS</a>
+        {" · "}<a className="underline underline-offset-2" href="https://www.bmj.com/content/389/bmj.r1098">BMJ correction</a>
       </>}
       textVersion={<p>In ETASS, 47 of 181 patients receiving TA-1 died (26.0%) versus 63 of 180 controls (35.0%). In TESTS, 127 of 542 died with TA-1 (23.4%) versus 132 of 547 with placebo (24.1%). Compare arms within each trial.</p>}>
-      <TrialOutcomes />
+      <TrialOutcomes sideBySide={sideBySide} />
     </FigurePlate>
   );
 }
