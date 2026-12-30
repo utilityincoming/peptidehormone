@@ -38,6 +38,26 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "thymosin-alpha-1-dosing-whole-vial-protocols",
+    published: "2026-12-29",
+    title: "How much is a whole vial?",
+    dek: "A vial of Zadaxin contains 1.6 mg of thymosin alpha-1. A second vial says 10 mg. What would it take to call either one a dose for a cold?",
+    summary: "Compare a 10 mg thymosin alpha-1 vial with the 1.6 mg Zadaxin label and see what two sepsis trials can tell us about treating a cold.",
+    family: "repair",
+    hormones: ["thymosin-alpha-1"],
+    readingMinutes: 4,
+  },
+  {
+    slug: "thymosin-alpha-1-formulations-and-exposure",
+    published: "2026-12-29",
+    title: "The same peptide, a different exposure",
+    dek: "Nine volunteers each received three formulations of thymosin alpha-1. All three peaked within a similar window. One reached a higher concentration.",
+    summary: "A nine-person study compared three thymosin alpha-1 formulations. Peak concentration and total exposure varied even with the same dose per square meter.",
+    family: "repair",
+    hormones: ["thymosin-alpha-1"],
+    readingMinutes: 3,
+  },
+  {
     slug: "the-rail-that-kept-dying",
     published: "2026-12-23",
     summary: "Crypto replaced a payment rail regulators kept killing. The rail scaled and the testing did not.",
@@ -990,6 +1010,7 @@ export function featuredInsights(): Insight[] {
  * the molecule's other essays.
  */
 export const PRIMARY_ESSAY: Record<string, string> = {
+  "thymosin-alpha-1": "two-ways-to-bottle-a-gland",
   "glp-1": "glp-1-signaling",
   "gip": "the-gip-paradox",
   "glucagon": "the-hormone-we-tried-to-block",
@@ -1103,6 +1124,8 @@ function collectionLead(i: Insight) {
 
 // These essays answer distinct questions and keep their collection’s “Also on” links.
 const standaloneEssays = new Set([
+  "thymosin-alpha-1-dosing-whole-vial-protocols",
+  "thymosin-alpha-1-formulations-and-exposure",
   "is-there-a-glp-4",
   "glp-1-muscle-preservation",
   "the-famine-without-the-slowdown",
