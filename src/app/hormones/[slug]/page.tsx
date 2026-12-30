@@ -560,7 +560,7 @@ export default async function HormonePage({
             )}
 
 
-            {h.slug === "thymosin-alpha-1" && <ThymosinExplorer />}
+            {h.slug === "thymosin-alpha-1" && <ThymosinExplorer n={nextFigure()} />}
 
             <section className="profile-section">
               <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>

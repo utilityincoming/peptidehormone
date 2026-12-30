@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LINK } from "@/components/insight";
-import { TrialOutcomes } from "./ThymosinFigures";
+import { SepsisComparison } from "./ThymosinFigures";
 
 const studies = [
   {
@@ -33,7 +33,7 @@ const studies = [
   },
 ];
 
-export function ThymosinExplorer() {
+export function ThymosinExplorer({ n }: { n: string }) {
   return (
     <section id="ta1-evidence" aria-labelledby="ta1-heading" tabIndex={-1} className="profile-section scroll-mt-24 min-w-0">
       <h2 id="ta1-heading" className="font-display text-2xl font-semibold">TA-1 Evidence Explorer</h2>
@@ -57,11 +57,8 @@ export function ThymosinExplorer() {
           </li>
         ))}
       </ol>
-      <figure className="space-y-5 bg-panel/40 p-4 sm:p-6">
-        <figcaption className="font-display text-xl">Sepsis trials · Deaths by day 28</figcaption>
-        <TrialOutcomes sideBySide />
-        <p className="leading-6">The gap between groups narrowed from 9.0 percentage points in ETASS to 0.7 in TESTS. Neither trial measured recovery from a cold.</p>
-      </figure>
+      <SepsisComparison n={n} sideBySide />
+      <p className="mt-4 leading-6">The gap between groups narrowed from 9.0 percentage points in ETASS to 0.7 in TESTS. Neither trial measured recovery from a cold.</p>
       <nav aria-label="Read the TA-1 essays" className="mt-5 grid gap-3 text-sm">
         <Link className={LINK} href="/insights/thymosin-alpha-1-during-a-cold">The immune system was already making it</Link>
         <Link className={LINK} href="/insights/thymosin-alpha-1-formulations-and-exposure">The same peptide, a different exposure</Link>

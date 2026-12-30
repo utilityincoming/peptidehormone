@@ -44,14 +44,18 @@ test("the evidence explorer links the series and keeps two studies open", async 
   await page.getByRole("link", { name: /TA-1 Evidence Explorer/ }).click();
   const explorer = page.locator("#ta1-evidence");
   await expect(explorer).toBeVisible();
-  const rows = explorer.locator("details");
+  const rows = explorer.locator("ol > li > details");
   await expect(rows).toHaveCount(4);
   for (const row of await rows.all()) {
     await row.locator("summary").press("Enter");
     await expect(row.locator("a").first()).toBeVisible();
   }
-  await expect(explorer.locator("details[open]")).toHaveCount(4);
-  await expect(explorer.locator("figure strong")).toHaveText(["26.0%", "35.0%", "23.4%", "24.1%"]);
+  await expect(explorer.locator("ol > li > details[open]")).toHaveCount(4);
+  const plate = explorer.locator("#trial-outcomes.figure-plate");
+  await plate.locator("details.figure-text summary").press("Enter");
+  await expect(plate.locator(".figure-text-body")).toContainText("127 of 542");
+  await expect(plate.locator(".figure-credit")).toContainText("BMJ correction");
+  await expect(plate.locator(".figure-plate-inset strong")).toHaveText(["26.0%", "35.0%", "23.4%", "24.1%"]);
   for (const path of [vial, exposure, cold]) {
     await expect(explorer.locator('nav a[href="' + path + '"]')).toHaveCount(1);
   }
