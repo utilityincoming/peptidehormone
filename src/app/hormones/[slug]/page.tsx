@@ -1,3 +1,4 @@
+import { ThymosinExplorer } from "@/components/insights/ThymosinExplorer";
 import { referenceDates } from "@/lib/reference-dates";
 import { CorrectionLink } from "@/components/CorrectionLink";
 import { MolecularWeight } from "@/components/Inline";
@@ -309,6 +310,9 @@ export default async function HormonePage({
                     )}
                   </div>
                 )}
+                {h.slug === "thymosin-alpha-1" && (
+                  <a className="profile-compare" href="#ta1-evidence">Explore the TA-1 studies</a>
+                )}
                 {h.slug === "eloralintide" ? (
                   <nav aria-label="Eloralintide evidence and comparison" className="flex flex-col items-start gap-2">
                     <a className="profile-compare" href="#eloralintide-evidence-watch">Read the phase 2 evidence</a>
@@ -555,6 +559,8 @@ export default async function HormonePage({
               </section>
             )}
 
+
+            {h.slug === "thymosin-alpha-1" && <ThymosinExplorer />}
 
             <section className="profile-section">
               <h2 id="evidence" className="scroll-mt-24 font-display text-2xl font-semibold">Evidence and reference notes</h2>

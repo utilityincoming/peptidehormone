@@ -33,3 +33,39 @@ test("the TA-1 essays have independent URLs, linked figures and keyboard control
   await expect(series.getByRole("link")).toHaveAttribute("href", vial);
   expect(await page.locator("main article").first().evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test("the evidence explorer links the series and keeps two studies open", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const target = "/hormones/thymosin-alpha-1#ta1-evidence";
+  for (const path of [vial, exposure, cold]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: /TA-1 Evidence Explorer/ })).toHaveAttribute("href", target);
+  }
+  await page.getByRole("link", { name: /TA-1 Evidence Explorer/ }).click();
+  const explorer = page.locator("#ta1-evidence");
+  await expect(explorer).toBeVisible();
+  const rows = explorer.locator("details");
+  await expect(rows).toHaveCount(4);
+  for (const row of await rows.all()) {
+    await row.locator("summary").press("Enter");
+    await expect(row.locator("a").first()).toBeVisible();
+  }
+  await expect(explorer.locator("details[open]")).toHaveCount(4);
+  await expect(explorer.locator("figure strong")).toHaveText(["26.0%", "35.0%", "23.4%", "24.1%"]);
+  for (const path of [vial, exposure, cold]) {
+    await expect(explorer.locator('nav a[href="' + path + '"]')).toHaveCount(1);
+  }
+  expect(await explorer.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test("the mobile catalog essay total agrees with the Insights index", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/catalog");
+  const indexes = page.getByRole("navigation", { name: "Related indexes" });
+  const essays = indexes.locator('a[href="/insights"]');
+  await expect(essays).toHaveText(/^\d+ essays$/);
+  const count = parseInt(await essays.innerText(), 10);
+  expect(await indexes.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await essays.click();
+  await expect(page.locator("main")).toContainText(count + " essays listed");
+});
