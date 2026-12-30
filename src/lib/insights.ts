@@ -38,6 +38,26 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "thymosin-alpha-1-dosing-whole-vial-protocols",
+    published: "2026-12-29",
+    title: "How much is a whole vial?",
+    dek: "A vial of Zadaxin contains 1.6 mg of thymosin alpha-1. A second vial says 10 mg. What would it take to call either one a dose for a cold?",
+    summary: "A 10 mg thymosin alpha-1 label lists 6.25 times the amount in Zadaxin. Neither sepsis trial tested cold treatment.",
+    family: "repair",
+    hormones: ["thymosin-alpha-1"],
+    readingMinutes: 4,
+  },
+  {
+    slug: "thymosin-alpha-1-formulations-and-exposure",
+    published: "2026-12-29",
+    title: "The same peptide, a different exposure",
+    dek: "Nine volunteers each received three formulations of thymosin alpha-1. All three peaked within a similar window. One reached a higher concentration.",
+    summary: "Nine volunteers received three thymosin alpha-1 formulations. One produced a higher peak concentration and greater total exposure.",
+    family: "repair",
+    hormones: ["thymosin-alpha-1"],
+    readingMinutes: 3,
+  },
+  {
     slug: "the-rail-that-kept-dying",
     published: "2026-12-23",
     summary: "Crypto replaced a payment rail regulators kept killing. The rail scaled and the testing did not.",
@@ -990,6 +1010,7 @@ export function featuredInsights(): Insight[] {
  * the molecule's other essays.
  */
 export const PRIMARY_ESSAY: Record<string, string> = {
+  "thymosin-alpha-1": "two-ways-to-bottle-a-gland",
   "glp-1": "glp-1-signaling",
   "gip": "the-gip-paradox",
   "glucagon": "the-hormone-we-tried-to-block",
@@ -1103,6 +1124,8 @@ function collectionLead(i: Insight) {
 
 // These essays answer distinct questions and keep their collection’s “Also on” links.
 const standaloneEssays = new Set([
+  "thymosin-alpha-1-dosing-whole-vial-protocols",
+  "thymosin-alpha-1-formulations-and-exposure",
   "is-there-a-glp-4",
   "glp-1-muscle-preservation",
   "the-famine-without-the-slowdown",
