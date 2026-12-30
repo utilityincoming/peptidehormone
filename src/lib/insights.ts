@@ -38,6 +38,16 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "thymosin-alpha-1-during-a-cold",
+    published: "2026-12-29",
+    title: "The immune system was already making it",
+    dek: "Five days after exposure to a cold virus, two groups of volunteers had higher thymosin alpha-1 levels. Cortisol rose too. Did the two move together in each person?",
+    summary: "Thymosin alpha-1 rose during experimental colds. Individual blood tests told a different story from the group averages.",
+    family: "repair",
+    hormones: ["thymosin-alpha-1"],
+    readingMinutes: 3,
+  },
+  {
     slug: "thymosin-alpha-1-dosing-whole-vial-protocols",
     published: "2026-12-29",
     title: "How much is a whole vial?",
@@ -1124,6 +1134,7 @@ function collectionLead(i: Insight) {
 
 // These essays answer distinct questions and keep their collection’s “Also on” links.
 const standaloneEssays = new Set([
+  "thymosin-alpha-1-during-a-cold",
   "thymosin-alpha-1-dosing-whole-vial-protocols",
   "thymosin-alpha-1-formulations-and-exposure",
   "is-there-a-glp-4",
