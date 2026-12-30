@@ -109,6 +109,9 @@ export default function Article() {
                 The striking result of the cold experiment was how much the researchers could see in blood after a virus reached the upper airway. The missing result is the one a person with a cold wants most. How much sooner would I feel better?
               </P>
             </Section>
+            <Link href="/hormones/thymosin-alpha-1#ta1-evidence" className="block py-2 text-accent underline underline-offset-4">
+              TA-1 Evidence Explorer · Compare four studies
+            </Link>
             <nav aria-label="Thymosin alpha-1 evidence series" className="border-y border-ink/15 py-6">
               <p className="font-mono text-xs uppercase tracking-wide text-secondary">First in the series</p>
               <Link href={"/insights/" + companion.slug} className="mt-3 block font-display text-2xl text-accent underline underline-offset-4">

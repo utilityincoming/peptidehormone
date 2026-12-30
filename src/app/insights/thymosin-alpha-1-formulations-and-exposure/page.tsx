@@ -105,6 +105,9 @@ export default function Article() {
                 A vial label gives a quantity. The crossover study needed a series of blood samples to learn what reached the circulation. To learn whether that exposure helped, a researcher would have to follow patients and measure an outcome that mattered to them.
               </P>
             </Section>
+            <Link href="/hormones/thymosin-alpha-1#ta1-evidence" className="block py-2 text-accent underline underline-offset-4">
+              TA-1 Evidence Explorer · Compare four studies
+            </Link>
             <nav aria-label="Thymosin alpha-1 evidence series" className="border-y border-ink/15 py-6">
               <p className="font-mono text-xs uppercase tracking-wide text-secondary">Next in the series</p>
               <Link href={"/insights/" + companion.slug} className="mt-3 block font-display text-2xl text-accent underline underline-offset-4">

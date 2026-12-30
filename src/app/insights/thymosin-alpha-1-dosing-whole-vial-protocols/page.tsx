@@ -109,6 +109,9 @@ export default function Article() {
               </P>
             </Section>
             <p className="text-sm leading-6 text-secondary">For education only. Discuss treatment decisions with a clinician who knows your medical history.</p>
+            <Link href="/hormones/thymosin-alpha-1#ta1-evidence" className="block py-2 text-accent underline underline-offset-4">
+              TA-1 Evidence Explorer · Compare four studies
+            </Link>
             <nav aria-label="Thymosin alpha-1 evidence series" className="border-y border-ink/15 py-6">
               <p className="font-mono text-xs uppercase tracking-wide text-secondary">Next in the series</p>
               <Link href={"/insights/" + companion.slug} className="mt-3 block font-display text-2xl text-accent underline underline-offset-4">

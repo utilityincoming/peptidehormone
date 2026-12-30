@@ -31,19 +31,12 @@ const trials = [
   { name: "TESTS", year: 2025, comparator: "Placebo", deaths: [127, 132], totals: [542, 547] },
 ];
 
-export function SepsisComparison({ n }: { n: string }) {
+export function TrialOutcomes({ sideBySide = false }: { sideBySide?: boolean }) {
   return (
-    <FigurePlate n={n} id="trial-outcomes" label="Sepsis trials" reference="Day 28" pair={pair}
-      caption="Deaths from any cause within 28 days."
-      credit={<>
-        <a className={LINK} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4056079/">ETASS</a>
-        {" · "}<a className={LINK} href="https://www.bmj.com/content/388/bmj-2024-082583">TESTS</a>
-        {" · "}<a className={LINK} href="https://www.bmj.com/content/389/bmj.r1098">BMJ correction</a>
-      </>}
-      textVersion={<p>In ETASS, 47 of 181 patients receiving TA-1 died (26.0%) versus 63 of 180 controls (35.0%). In TESTS, 127 of 542 died with TA-1 (23.4%) versus 132 of 547 with placebo (24.1%). Compare arms within each trial.</p>}>
-      <div className="divide-y divide-ink/15">
+    <>
+      <div className={sideBySide ? "grid gap-6 sm:grid-cols-2" : "divide-y divide-ink/15"}>
         {trials.map(trial => (
-          <div key={trial.name} className="space-y-3 py-4 first:pt-0">
+          <div key={trial.name} className={sideBySide ? "min-w-0 space-y-3" : "space-y-3 py-4 first:pt-0"}>
             <h3 className="font-display text-xl">{trial.name} · {trial.year}</h3>
             {trial.deaths.map((count, i) => {
               const total = trial.totals[i];
@@ -56,7 +49,7 @@ export function SepsisComparison({ n }: { n: string }) {
                   </div>
                   <svg aria-hidden="true" className="mt-1 h-3 w-full" viewBox="0 0 40 1" preserveAspectRatio="none">
                     <rect width="40" height="1" fill="currentColor" opacity="0.08" />
-                    <rect width={rate} height="1" fill={i === 0 ? "var(--plate-receptor)" : "var(--plate-ligand)"} />
+                    <rect width={rate} height="1" fill={i === 0 ? "var(--plate-receptor, #006963)" : "var(--plate-ligand, #854536)"} />
                   </svg>
                 </div>
               );
@@ -65,6 +58,22 @@ export function SepsisComparison({ n }: { n: string }) {
         ))}
       </div>
       <p className="text-sm leading-6 text-secondary">All bars run from 0% to 40%. Compare the two groups within each trial. The trials enrolled different patients and used different schedules.</p>
+
+    </>
+  );
+}
+
+export function SepsisComparison({ n }: { n: string }) {
+  return (
+    <FigurePlate n={n} id="trial-outcomes" label="Sepsis trials" reference="Day 28" pair={pair}
+      caption="Deaths from any cause within 28 days."
+      credit={<>
+        <a className={LINK} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4056079/">ETASS</a>
+        {" · "}<a className={LINK} href="https://www.bmj.com/content/388/bmj-2024-082583">TESTS</a>
+        {" · "}<a className={LINK} href="https://www.bmj.com/content/389/bmj.r1098">BMJ correction</a>
+      </>}
+      textVersion={<p>In ETASS, 47 of 181 patients receiving TA-1 died (26.0%) versus 63 of 180 controls (35.0%). In TESTS, 127 of 542 died with TA-1 (23.4%) versus 132 of 547 with placebo (24.1%). Compare arms within each trial.</p>}>
+      <TrialOutcomes />
     </FigurePlate>
   );
 }
