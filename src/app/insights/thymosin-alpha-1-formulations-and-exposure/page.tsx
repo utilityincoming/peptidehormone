@@ -12,7 +12,7 @@ import { insightLd } from "@/lib/jsonld";
 import { insightMetadata } from "@/lib/meta";
 
 const insight = getInsight("thymosin-alpha-1-formulations-and-exposure")!;
-const companion = getInsight("thymosin-alpha-1-dosing-whole-vial-protocols")!;
+const companion = getInsight("thymosin-alpha-1-during-a-cold")!;
 
 export const metadata: Metadata = insightMetadata(insight, "Thymosin Alpha-1 Formulations and Drug Exposure");
 
@@ -34,7 +34,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-secondary">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-secondary">
-              TA-1 evidence · 2 of 2 · {insight.readingMinutes} min read
+              TA-1 evidence · 2 of 3 · {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
@@ -50,7 +50,7 @@ export default function Article() {
             </div>
             <Section id="crossover" title="Nine people, three turns each">
               <P>
-                Imagine comparing three products by giving each to a different group of three people. A particularly high reading in one group could have a simple explanation. Someone in that group might absorb the peptide more readily.
+                Suppose you gave each product to a different group of three volunteers. A particularly high reading in one group could have a simple explanation. Someone in that group might absorb the peptide more readily.
               </P>
               <P>
                 The investigators used a randomized crossover design. Each of the nine healthy volunteers received all three preparations in separate periods. That let the researchers compare a person’s response to one formulation with the same person’s response to another.
@@ -106,7 +106,7 @@ export default function Article() {
               </P>
             </Section>
             <nav aria-label="Thymosin alpha-1 evidence series" className="border-y border-ink/15 py-6">
-              <p className="font-mono text-xs uppercase tracking-wide text-secondary">First in the series</p>
+              <p className="font-mono text-xs uppercase tracking-wide text-secondary">Next in the series</p>
               <Link href={"/insights/" + companion.slug} className="mt-3 block font-display text-2xl text-accent underline underline-offset-4">
                 {companion.title}
               </Link>

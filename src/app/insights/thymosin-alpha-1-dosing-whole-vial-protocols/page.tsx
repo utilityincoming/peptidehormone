@@ -34,7 +34,7 @@ export default function Article() {
             <EssayAnchor post={insight} />
             <p className="mt-5 text-lg leading-8 text-secondary">{insight.dek}</p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wide text-secondary">
-              TA-1 evidence · 1 of 2 · {insight.readingMinutes} min read
+              TA-1 evidence · 1 of 3 · {insight.readingMinutes} min read
             </p>
           </Container>
         </section>
