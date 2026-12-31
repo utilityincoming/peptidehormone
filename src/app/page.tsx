@@ -23,7 +23,7 @@ import HeroTimeline, { type TimelineSeries } from "@/components/HeroTimeline";
 import { RetatrutidePropagation, RetatrutideRelay } from "@/components/figure/RetatrutidePropagation";
 import { OxytocinPropagation, OxytocinRelay } from "@/components/figure/OxytocinPropagation";
 import { compoundTierClasses, regulatoryClasses } from "@/components/evidence";
-import { regulatoryFor, regulatoryMeta, LAST_BROAD_REVIEW, formatAsOf } from "@/lib/regulatory";
+import { regulatoryFor, regulatoryMeta, formatAsOf } from "@/lib/regulatory";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
@@ -239,7 +239,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="mt-3 text-xs text-secondary">
-                  Regulatory status: United States, <ReviewDate date={formatAsOf(LAST_BROAD_REVIEW)} />.{" "}
+                  Regulatory status: United States, <ReviewDate date={formatAsOf(frontierReg.verified)} />.{" "}
                   <Link href="/methodology" className="underline underline-offset-2 hover:text-accent">How we grade evidence</Link>
                 </p>
               </div>
