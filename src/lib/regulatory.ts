@@ -184,7 +184,7 @@ const ROWS: Record<string, RegulatoryRow> = {
   },
   retatrutide: {
     status: "investigational",
-    basis: "TRIUMPH-1 and TRIUMPH-2 reported phase 3 results. Lilly announced plans on September 29, 2026 to submit a US application in the first quarter of 2027. No retatrutide product appears in the December 10, 2026 Drugs@FDA file.",
+    basis: "TRIUMPH-1 and TRIUMPH-2 reported phase 3 results. On December 7, 2026, Lilly reported TRIUMPH-5 topline results and restated plans to submit a US application in the first quarter of 2027. No retatrutide product appears in the December 10, 2026 Drugs@FDA file.",
   },
   survodutide: {
     status: "investigational",

@@ -10,7 +10,7 @@ export const pairDescriptions: Partial<Record<string, string>> = {
   "glp-1-vs-semaglutide": "Why does native GLP-1 last only minutes while semaglutide has a half-life of about a week? Compare enzyme breakdown and albumin binding.",
   "glp-1-vs-liraglutide": "Native GLP-1 lasts minutes. How does the fatty acid attached to liraglutide help extend its half-life to about 13 hours?",
   "exenatide-vs-glp-1": "Exenatide mimics a peptide isolated from Gila monster venom. How does it activate the human GLP-1 receptor and resist breakdown by DPP-4?",
-  "retatrutide-vs-tirzepatide": "Retatrutide and tirzepatide both activate GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor. What have human trials measured?",
+  "retatrutide-vs-tirzepatide": "TRIUMPH-5 compared retatrutide with tirzepatide in adults with obesity. How much weight did each group lose at 80 weeks in Lilly’s report?",
   "retatrutide-vs-semaglutide": "Semaglutide targets the GLP-1 receptor. Retatrutide also activates GIP and glucagon receptors. Compare the human evidence for each drug.",
   "tb-500-vs-thymosin-beta-4": "Which studies used TB-500 and which used full-length thymosin β4? Check the fragment sequence before applying findings from the 43-residue peptide.",
   "cjc-1295-vs-ipamorelin": "CJC-1295 and ipamorelin stimulate growth hormone release through different receptors. Which form of CJC-1295 did the human studies test?",

@@ -421,6 +421,7 @@ const claimHeadings = new Map([
     ["38858523", "Liver fat · phase 2 substudy"],
     ["42810372", "Type 2 diabetes and knee pain · separate trials"],
     ["NCT06260722", "TRANSCEND-T2D-2 · sponsor report"],
+    ["NCT06662383", "TRIUMPH-5 · sponsor report"],
   ])],
 ]);
 

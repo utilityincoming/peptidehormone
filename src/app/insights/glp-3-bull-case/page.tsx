@@ -17,7 +17,8 @@ export const metadata: Metadata = insightMetadata(insight, "The GLP-3 Bull Case:
 
 // External primary sources — named inline so the evidence grade stays checkable.
 const REF = {
-  triumph5: "https://clinicaltrials.gov/study/NCT06662383",
+  triumph5: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs", // 7 Dec 2026 — TRIUMPH-5 head-to-head vs Zepbound
+  triumph5reg: "https://clinicaltrials.gov/study/NCT06662383",
   triumph1: "https://pubmed.ncbi.nlm.nih.gov/42814954/", // Jastreboff et al. 2026, NEJM — TRIUMPH-1, treatment-regimen weight
   triumph2: "https://pubmed.ncbi.nlm.nih.gov/42810372/", // Bellido et al. 2026, Lancet — TRIUMPH-2, obesity + type 2 diabetes
   lilly1: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss", // 21 May 2026 — TRIUMPH-1 efficacy estimand + 104-week extension
@@ -37,7 +38,7 @@ const REF = {
 const FAQS = [
   {
     q: "What is the GLP-3 bull case?",
-    a: "In TRIUMPH-1 the 12 mg arm lost 25.0% of starting weight on average at 80 weeks under the treatment-regimen estimand. The comparator was placebo. A comparison with tirzepatide would require a different trial.",
+    a: "In TRIUMPH-1 the 12 mg arm lost 25.0% of starting weight on average at 80 weeks under the treatment-regimen estimand. The comparator was placebo. TRIUMPH-5 compared retatrutide with tirzepatide and used a different analysis.",
   },
   {
     q: "Is GLP-3 a real hormone or drug class?",
@@ -49,7 +50,7 @@ const FAQS = [
   },
   {
     q: "Is retatrutide better than tirzepatide or semaglutide?",
-    a: "Against semaglutide there is now a head-to-head: in TRANSCEND-T2D-2, retatrutide lowered A1C 2.2 vs 1.8 points and produced 19.5\u201320.9% weight loss vs 9.4% for Ozempic 2 mg over 80 weeks, in type 2 diabetes. Lilly registered TRIUMPH-5 to compare retatrutide with tirzepatide in adults with obesity. The registry lists no results. Separate placebo-controlled trials leave that comparison open.",
+    a: "Against semaglutide there is now a head-to-head: in TRANSCEND-T2D-2, retatrutide lowered A1C 2.2 vs 1.8 points and produced 19.5\u201320.9% weight loss vs 9.4% for Ozempic 2 mg over 80 weeks, in type 2 diabetes. Against tirzepatide, Lilly reported TRIUMPH-5 efficacy-estimand weight loss of 25.7% with retatrutide and 20.3% with tirzepatide at 80 weeks. Those figures come from a sponsor announcement. The registry still lists no posted results.",
   },
   {
     q: "When will retatrutide be approved?",
@@ -57,7 +58,7 @@ const FAQS = [
   },
   {
     q: "What are retatrutide's main risks?",
-    a: "Gastrointestinal effects are the most common adverse events, mostly during dose escalation; dysesthesia (sensory disturbance) appears more often than placebo and on semaglutide in the head-to-head; and in TRIUMPH-3 the cardiovascular event comparison did not show a benefit — the MACE-3 hazard ratio was 1.12 (95% CI 0.64\u20131.96), which crosses 1. Discontinuation for adverse events ran up to 13.5% at 12 mg vs 4.8% placebo in TRIUMPH-3.",
+    a: "Gastrointestinal effects are the most common adverse events, mostly during dose escalation. In TRIUMPH-5, dysesthesia was 9.1% with retatrutide and 2.6% with tirzepatide, and discontinuation for adverse events was 7.9% versus 3.9%. In TRIUMPH-3 the cardiovascular event comparison did not show a benefit — the MACE-3 hazard ratio was 1.12 (95% CI 0.64\u20131.96), which crosses 1. Discontinuation for adverse events ran up to 13.5% at 12 mg vs 4.8% placebo in TRIUMPH-3.",
   },
 ];
 
@@ -115,8 +116,8 @@ export default function Article() {
                 better than tirzepatide, a step change.
               </P>
               <P>
-                For three years that expectation ran on a phase 2 trial. Now five phase
-                3 trials have reported, and the bull case is no longer a vibe. This
+                For three years that expectation ran on a phase 2 trial. Now six phase
+                3 reports have appeared, and the bull case is no longer a vibe. This
                 article is that case, stated as strongly as the evidence allows — and
                 paired with the four asterisks it must survive. Both halves are the bull
                 case. A thesis that only lists its own wins is marketing.
@@ -176,8 +177,8 @@ export default function Article() {
             <Section title="Pillar two: it beat a competitor head-to-head">
               <P>
                 Cross-trial comparisons are the weakest form of evidence in this class.
-                Head-to-head trials are the strongest. Retatrutide now has one, and it
-                won. In TRANSCEND-T2D-2, the first phase 3 trial to compare retatrutide
+                Head-to-head trials are the strongest. Retatrutide now has two sponsor
+                reports of that kind. In TRANSCEND-T2D-2, the first phase 3 trial to compare retatrutide
                 with another incretin, 1,298 adults with type 2 diabetes on metformin
                 were randomized to retatrutide 9&nbsp;mg, 12&nbsp;mg, or Ozempic
                 (semaglutide) 2&nbsp;mg — the highest approved diabetes dose — for 80
@@ -196,22 +197,37 @@ export default function Article() {
                 in the trial type that matters.&rdquo; But read the population line:
                 adults with type 2 diabetes, mean A1C 8.3%, baseline weight 225.8&nbsp;lb
                 — not the obesity-without-diabetes population of TRIUMPH-1, and not a
-                comparison against Zepbound (tirzepatide) at its obesity dose. The
-                semaglutide comparison leaves the question about tirzepatide open.
+                comparison against Zepbound (tirzepatide) at its obesity dose. TRIUMPH-5
+                is that comparison.
               </P>
-              <Callout label="Asterisk two: the result still missing">
+              <P>
+                On December 7, 2026, Lilly reported TRIUMPH-5 topline results. The
+                randomized, double-blind trial enrolled 863 adults with class 2 or 3
+                obesity, with or without type 2 diabetes. Participants received a
+                maximum tolerated dose of retatrutide, up to 12&nbsp;mg, or Zepbound,
+                up to 15&nbsp;mg. Under the efficacy estimand, mean weight fell 25.7%
+                with retatrutide and 20.3% with tirzepatide at 80 weeks (
+                <a href={REF.triumph5} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  Lilly, 7 December 2026
+                </a>
+                ). Discontinuation for adverse events was 7.9% versus 3.9%.
+                Dysesthesia was 9.1% versus 2.6%.
+              </P>
+              <Callout label="Asterisk two: a sponsor report, not a paper">
                 SURMOUNT-5 already showed tirzepatide beating semaglutide 20.2% to
                 13.7% at 72 weeks (
                 <a href={REF.surmount5} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Aronne et&nbsp;al., NEJM, 2025
                 </a>
-                ). Lilly&rsquo;s{" "}
-                <a href={REF.triumph5} target="_blank" rel="noopener noreferrer" className={LINK}>
+                ). TRIUMPH-5 now supplies the matching comparison for retatrutide and
+                tirzepatide. The 25.7% and 20.3% figures assume participants stayed on
+                treatment. They are not the published treatment-regimen estimates used
+                in the ceiling table. The{" "}
+                <a href={REF.triumph5reg} target="_blank" rel="noopener noreferrer" className={LINK}>
                   TRIUMPH-5 registry record
                 </a>{" "}
-                describes a randomized comparison of retatrutide and tirzepatide in adults
-                with obesity. The primary endpoint is percentage change in body weight at
-                week 80. The record lists no results.
+                still lists no posted results, and Lilly said a peer-reviewed report
+                would follow.
               </Callout>
             </Section>
 
@@ -297,8 +313,8 @@ export default function Article() {
 
             <Section title="Asterisk four: the name is the risk">
               <P>
-                Everything above describes an investigational molecule with five positive
-                phase 3 trials and a planned Q1 2027 U.S. filing. Not an approved
+                Everything above describes an investigational molecule with six positive
+                phase 3 reports and a planned Q1 2027 U.S. filing. Not an approved
                 drug. But the nickname &ldquo;GLP-3&rdquo; already circulates in the
                 gray market, where vials labeled retatrutide sell ahead of any approval
                 — the same pattern that made &ldquo;Ozempic&rdquo; a synonym for
@@ -321,18 +337,20 @@ export default function Article() {
 
             <Section title="The verdict, with prices attached">
               <P>
-                At week 80 of TRIUMPH-1 the published treatment-regimen estimate was a mean 25.0% reduction at 12 mg. TRIUMPH-1 used placebo. TRIUMPH-5 puts tirzepatide in the comparator arm.
+                At week 80 of TRIUMPH-1 the published treatment-regimen estimate was a mean 25.0% reduction at 12 mg. TRIUMPH-1 used placebo. TRIUMPH-5 put tirzepatide in the comparator arm and reported a larger mean loss with retatrutide.
               </P>
               <P>
-                What would falsify it: a head-to-head against tirzepatide that fails to
-                separate; a cardiovascular-outcomes trial that lands on the wrong side of
-                1; a filing slip past Q1 2027 into a competitive window where
-                oral orforglipron — approved as Foundayo in April 2026 (
+                What would still unsettle the case: a peer-reviewed TRIUMPH-5 report
+                that fails to confirm the sponsor figures; a cardiovascular-outcomes
+                trial that lands on the wrong side of 1; a filing slip past Q1 2027
+                into a competitive window where oral orforglipron — approved as Foundayo
+                in April 2026 (
                 <a href={REF.foundayo} target="_blank" rel="noopener noreferrer" className={LINK}>
                   Lilly, 1 April 2026
                 </a>
                 ) — and CagriSema close the efficacy gap from cheaper or more convenient
-                positions. A randomized comparison would put both drugs on the same clock.
+                positions. The randomized comparison has now put both drugs on the same
+                clock.
               </P>
               <P>
                 The deeper story is the one{" "}
@@ -340,9 +358,10 @@ export default function Article() {
                 tells: the class did not get louder, it learned to play chords. The
                 bull case for GLP-3 is really a bet that the chord — GLP-1, GIP, and
                 glucagon in one molecule, at a balanced ratio — is a better instrument
-                than the two-note version. Phase 3 moved the ceiling. The verdict on
-                the chord itself — what the third receptor actually contributes — waits
-                on comparisons the published trials have not yet run.
+                than the two-note version. Phase 3 moved the ceiling, and TRIUMPH-5
+                compared the two whole drugs. The verdict on the chord itself — what
+                the third receptor actually contributes — still waits on a matched
+                comparison the trials have not run.
               </P>
             </Section>
 

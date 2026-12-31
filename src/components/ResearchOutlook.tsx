@@ -22,10 +22,10 @@ function Trial({ id, children }: { id: `NCT${number}`; children: string }) {
 export const outlooks: Record<string, Outlook> = {
   retatrutide: {
     phase: 3,
-    record: <>Phase 3 <Trial id="NCT05929066">TRIUMPH-1</Trial> and <Trial id="NCT05929079">TRIUMPH-2</Trial> reported obesity and diabetes outcomes. The head-to-head against semaglutide (<Trial id="NCT06260722">TRANSCEND-T2D-2</Trial>) reported sponsor topline results in October 2026.</>,
+    record: <>Phase 3 <Trial id="NCT05929066">TRIUMPH-1</Trial> and <Trial id="NCT05929079">TRIUMPH-2</Trial> reported obesity and diabetes outcomes. The head-to-head against semaglutide (<Trial id="NCT06260722">TRANSCEND-T2D-2</Trial>) reported sponsor topline results in October 2026. The head-to-head against tirzepatide (<Trial id="NCT06662383">TRIUMPH-5</Trial>) reported sponsor topline results in December 2026.</>,
     neighbor: "tirzepatide",
     distinction: "Retatrutide adds glucagon receptor activity to tirzepatide’s GIP and GLP-1 targets.",
-    question: "The head-to-head establishes a difference between the drugs. How much the third receptor contributes to that difference remains open.",
+    question: "TRIUMPH-5 compared two whole drugs. How much the third receptor contributes to that difference remains open.",
   },
   survodutide: {
     phase: 3,

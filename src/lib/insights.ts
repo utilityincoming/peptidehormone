@@ -204,10 +204,11 @@ export const INSIGHTS: Insight[] = [
   {
     slug: "glp-3-bull-case",
     published: "2026-11-14",
-    summary: "Five phase 3 trials put retatrutide to different tests. The choice of comparator changes what each result means.",
+    updated: "2026-12-31",
+    summary: "Six phase 3 reports put retatrutide to different tests. The choice of comparator changes what each result means.",
     hormones: ["retatrutide", "tirzepatide", "semaglutide", "glucagon"],
     title: "The GLP-3 bull case",
-    dek: "TRIUMPH-1 reported a mean 25.0% weight reduction in the 12 mg group at 80 weeks. The case for retatrutide depends on which comparison you want to make.",
+    dek: "Lilly reported 25.7% weight loss with retatrutide and 20.3% with tirzepatide in TRIUMPH-5. Those sponsor figures use a different analysis from TRIUMPH-1.",
     family: "incretins-metabolic",
     readingMinutes: 10,
   },
@@ -833,7 +834,7 @@ export const INSIGHTS: Insight[] = [
   {
     slug: "the-triple-agonist",
     published: "2026-07-06",
-    updated: "2026-12-13",
+    updated: "2026-12-31",
     summary: "TRIUMPH-1 reported 25.0% weight loss. Lilly reported 28.3% for the same group. The difference starts with treatment interruptions.",
     hormones: ["retatrutide", "glucagon"],
     title: "What is retatrutide? The triple agonist explained",

@@ -34,10 +34,10 @@ test("research outlooks link named trials and distinguish readout estimates from
   const outlook = page.getByRole("region", { name: "Where this is going" });
   const readout = outlook.locator("dt", { hasText: "Results and timing" }).locator("+ dd");
   await page.goto("/hormones/retatrutide");
-  for (const [name, id] of [["TRIUMPH-1", "NCT05929066"], ["TRIUMPH-2", "NCT05929079"], ["TRANSCEND-T2D-2", "NCT06260722"]]) {
+  for (const [name, id] of [["TRIUMPH-1", "NCT05929066"], ["TRIUMPH-2", "NCT05929079"], ["TRANSCEND-T2D-2", "NCT06260722"], ["TRIUMPH-5", "NCT06662383"]]) {
     await expect(outlook.getByRole("link", { name, exact: true })).toHaveAttribute("href", `https://clinicaltrials.gov/study/${id}`);
   }
-  await expect(readout).toHaveText("Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026.");
+  await expect(readout).toHaveText("Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026 and TRIUMPH-5 topline results in December 2026.");
   await page.goto("/hormones/brenipatide");
   await expect(readout).toContainText("primary completion in 2028");
   await expect(outlook.locator('a[href^="https://clinicaltrials.gov/study/"]')).toHaveCount(4);

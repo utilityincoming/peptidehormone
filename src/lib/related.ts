@@ -74,10 +74,12 @@ export const neighborReasons: Record<string, Record<string, string>> = {
     glucagon: "El and colleagues measured glucagon as well as insulin after exposing human islets to tirzepatide.",
     amylin: "Cagrilintide pairs an amylin signal with semaglutide. Tirzepatide pairs GIP and GLP-1 activity in one chain.",
     insulin: "Insulin secretion was the readout when researchers blocked GIP receptors in human islets.",
+    retatrutide: "TRIUMPH-5 compared these drugs in adults with obesity. Its primary endpoint was weight change at 80 weeks.",
   },
   retatrutide: {
     "glp-1": "Follow the insulin response shared by GLP-1 and two of retatrutide’s receptor pathways.",
     semaglutide: "TRANSCEND-T2D-2 compared these drugs in adults with type 2 diabetes. Its primary endpoint was A1C.",
+    tirzepatide: "TRIUMPH-5 compared these drugs in adults with obesity. Its primary endpoint was weight change at 80 weeks.",
     liraglutide: "Compare the daily GLP-1 analog’s fatty chain with the longer chain attached to retatrutide.",
     exenatide: "Exenatide and retatrutide both have 39 residues, yet their receptor profiles differ.",
     survodutide: "Both activate GLP-1 and glucagon receptors. Retatrutide also activates GIP receptors.",

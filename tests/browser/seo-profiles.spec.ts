@@ -56,10 +56,11 @@ for (const [slug, reports, context, registration] of [
       /type 2 diabetes.*2\.2 percentage points.*1\.8 points.*secondary endpoint.*19\.5%.*20\.9%.*9\.4% with semaglutide 2 mg/],
   ], "Eli Lilly sponsor disclosure", "NCT06260722"],
   ["retatrutide-vs-tirzepatide", [
-    ["TRIUMPH-5", "https://clinicaltrials.gov/study/NCT06662383", /percentage change in body weight.*week 80.*no results posted/],
+    ["TRIUMPH-5", "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+      /863 adults.*25\.7% with retatrutide and 20\.3% with tirzepatide.*7\.9% with retatrutide and 3\.9% with tirzepatide.*9\.1% with retatrutide and 2\.6% with tirzepatide/],
     ["TRIUMPH-1", "42814954", /2,339 adults.*week 80.*25\.0%.*3\.9% with placebo/],
     ["SURMOUNT-1", "35658024", /2,539 adults.*week 72.*20\.9%.*3\.1% with placebo/],
-  ], "eight extra weeks", "NCT05929066"],
+  ], "efficacy estimand", "NCT06662383"],
   ["cagrilintide-vs-eloralintide", [
     ["Cagrilintide at 26 weeks", "34798060", /706 adults.*6\.0% to 10\.8%.*3\.0% with placebo/],
     ["Eloralintide at 48 weeks", "41207310", /263 adults.*20% in the 9 mg group.*0\.4% with placebo/],
