@@ -493,12 +493,19 @@ const BASE: Entry[] = [
           { label: "Trial protocol", url: "https://clinicaltrials.gov/study/NCT06260722" },
         ],
       },
-      "The placebo comparison in TRIUMPH-1 leaves the contribution of each receptor unresolved. Retatrutide remains investigational.",
+      {
+        text: "On December 7, 2026, Lilly reported the 80-week TRIUMPH-5 efficacy estimand for 863 adults with class 2 or 3 obesity. Mean weight fell 25.7% with retatrutide versus 20.3% with tirzepatide. Discontinuation for adverse events was 7.9% versus 3.9%. Dysesthesia was 9.1% versus 2.6%.",
+        sources: [
+          { label: "Lilly sponsor release", url: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs" },
+          { label: "Trial protocol", url: "https://clinicaltrials.gov/study/NCT06662383" },
+        ],
+      },
+      "The placebo comparison in TRIUMPH-1 leaves the contribution of each receptor unresolved. TRIUMPH-5 compared two whole drugs. Retatrutide remains investigational.",
     ],
     narrative: [
-      "Three results often appear side by side for retatrutide. They come from different populations and answer different questions.",
+      "Four results often appear side by side for retatrutide. They come from different populations and answer different questions.",
       "The liver substudy measured the relative change in liver fat at 24 weeks. A fall of 82.4% in that measure says nothing directly about the proportion of people whose fibrosis improved.",
-      "For body weight, check the comparator. TRIUMPH-1 used placebo. TRANSCEND-T2D-2 compared two active drugs in adults with type 2 diabetes, and the figures here come from Lilly’s announcement.",
+      "For body weight, check the comparator. TRIUMPH-1 used placebo. TRANSCEND-T2D-2 compared retatrutide with semaglutide in adults with type 2 diabetes. TRIUMPH-5 compared retatrutide with tirzepatide in adults with obesity. The figures for both head-to-head trials come from Lilly’s announcements.",
     ],
     questions: [
       "What does adding glucagon agonism contribute in a tri-agonist?",
@@ -3399,7 +3406,7 @@ const PROFILE_COPY: Record<string, Pick<Hormone, "card" | "lead" | "availability
   "retatrutide": {
     card: "Three receptor targets in one investigational obesity drug.",
     availability: "Investigational obesity and diabetes drug with reported phase 3 outcomes.",
-    lead: "Participants assigned to retatrutide 12 mg lost a mean 25.0% over 80 weeks in TRIUMPH-1, but the trial never isolated glucagon’s contribution.",
+    lead: "Lilly reported greater weight loss with retatrutide than with tirzepatide in TRIUMPH-5, while TRIUMPH-1 never isolated glucagon’s contribution.",
   },
   "survodutide": {
     card: "Obesity and liver disease share a candidate in this dual agonist.",

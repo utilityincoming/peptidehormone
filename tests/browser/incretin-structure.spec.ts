@@ -108,12 +108,13 @@ test("the retatrutide monograph separates the clinical result, regulatory record
   await expect(header).toContainText("No FDA-approved indication");
   await expect(header.locator('a[href="#regulatory"]')).toContainText("Investigational");
   await expect(header.locator('a[href="#evidence"]')).toHaveText("Clinical evidence");
-  await expect(header).toContainText("the trial never isolated glucagon’s contribution");
+  await expect(header).toContainText("Lilly reported greater weight loss with retatrutide than with tirzepatide in TRIUMPH-5");
   await expect(header.getByText("View sequence")).toHaveAttribute("href", "#mechanism");
   const claims = page.locator("#evidence ~ ul li");
   await expect(claims.filter({ hasText: "Preclinical studies" }).locator("a")).toHaveAttribute("href", /35985340/);
   await expect(claims.filter({ hasText: "Obesity · TRIUMPH-1" }).locator("a")).toHaveAttribute("href", /42814954/);
-  await expect(claims.filter({ hasText: "sponsor report" })).toContainText("TRANSCEND-T2D-2");
+  await expect(claims.filter({ hasText: "TRANSCEND-T2D-2 · sponsor report" })).toContainText("TRANSCEND-T2D-2");
+  await expect(claims.filter({ hasText: "TRIUMPH-5 · sponsor report" })).toContainText("TRIUMPH-5");
 });
 
 test("tirzepatide distinguishes product uses, human islets and clinical comparisons", async ({ page }) => {

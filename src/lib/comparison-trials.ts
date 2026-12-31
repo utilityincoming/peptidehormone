@@ -103,16 +103,17 @@ const evidence: Partial<Record<string, TrialEvidence>> = {
     context: "These figures come from Lilly’s announcement. A peer-reviewed trial report would allow closer scrutiny of the analysis. Lilly estimated outcomes assuming participants stayed on treatment for 80 weeks, allowing dose changes and interruptions, without adding another glucose-lowering drug for more than 14 days.",
   },
   "retatrutide-vs-tirzepatide": {
-    intro: "Retatrutide adds glucagon receptor activity to the GIP and GLP-1 targets it shares with tirzepatide. Which drug produces greater weight loss? The direct comparison, TRIUMPH-5, has no posted results.",
-    heading: "One head-to-head trial and two placebo comparisons",
+    intro: "In adults with obesity, Lilly reported larger mean weight loss with retatrutide than with tirzepatide at 80 weeks. Those figures come from the sponsor’s efficacy estimand.",
+    heading: "Weight change at 80 weeks in TRIUMPH-5",
     trials: [
       {
         name: "TRIUMPH-5",
         sourceType: "WebPage",
-        publication: "ClinicalTrials.gov · NCT06662383",
-        url: "https://clinicaltrials.gov/study/NCT06662383",
-        design: "Lilly’s randomized, double-blind phase 3 trial compares retatrutide with tirzepatide in adults with obesity. The primary endpoint is percentage change in body weight from baseline to week 80.",
-        outcome: "On December 15, 2026, the registry listed the trial as active, with recruitment closed and no results posted.",
+        publication: "Eli Lilly sponsor disclosure, December 7, 2026",
+        url: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+        registration: { id: "NCT06662383", url: "https://clinicaltrials.gov/study/NCT06662383" },
+        design: "This randomized, double-blind phase 3 trial enrolled 863 adults with class 2 or 3 obesity, with or without type 2 diabetes. Participants received a maximum tolerated dose of retatrutide, up to 12 mg, or tirzepatide, up to 15 mg. The primary endpoint was percentage change in body weight at week 80.",
+        outcome: "Lilly reported mean weight loss of 25.7% with retatrutide and 20.3% with tirzepatide. Among participants without type 2 diabetes, the estimates were 28.9% and 23.5%. Among participants with type 2 diabetes, they were 22.8% and 17.3%. Discontinuation for adverse events was 7.9% with retatrutide and 3.9% with tirzepatide. Dysesthesia was 9.1% with retatrutide and 2.6% with tirzepatide.",
       },
       {
         name: "TRIUMPH-1",
@@ -133,7 +134,7 @@ const evidence: Partial<Record<string, TrialEvidence>> = {
         outcome: "At week 72, mean weight loss was 20.9% with tirzepatide 15 mg and 3.1% with placebo.",
       },
     ],
-    context: "Both published estimates include participants who stopped treatment. Each trial randomized participants within its own population. Subtracting 20.9% from 25.0% mixes differences in eligibility and eight extra weeks of follow-up with any difference between the drugs.",
+    context: "These TRIUMPH-5 figures come from Lilly’s announcement. The efficacy estimand assumes participants stayed on treatment, allowing dose changes and interruptions. A peer-reviewed report would allow closer scrutiny of the analysis. On December 31, 2026, ClinicalTrials.gov still listed the trial as active, with recruitment closed and no results posted. TRIUMPH-1 and SURMOUNT-1 remain published placebo comparisons. Subtracting 20.9% from 25.0% still mixes differences in eligibility and eight extra weeks of follow-up with any difference between the drugs.",
   },
   "cagrilintide-vs-eloralintide": {
     intro: "Both peptides activate amylin receptors. The cagrilintide trial measured weight change at 26 weeks. The eloralintide trial ran for 48 weeks. Neither tested the drugs head to head.",

@@ -26,6 +26,7 @@ const REF = {
   lilly1: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss", // 21 May 2026 — TRIUMPH-1 efficacy estimand + 104-week extension
   lilly23: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional", // 23 July 2026 — TRIUMPH-2/3 topline; BLA plan
   lilly2: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-substantial-weight", // 29 Sept 2026 — TRIUMPH-2 efficacy estimand; BLA plan restated
+  triumph5: "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs", // 7 Dec 2026 — TRIUMPH-5 vs Zepbound
   transcend: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-demonstrated-significant", // 19 March 2026 — TRANSCEND-T2D-1 topline
 } as const;
 
@@ -45,7 +46,7 @@ const FAQS = [
   },
   {
     q: "Is retatrutide FDA approved?",
-    a: "No. On September 29, 2026 Lilly said it plans to submit a U.S. biologics license application in the first quarter of 2027. A filing plan is not an approval. The December 10, 2026 Drugs@FDA file lists no retatrutide product.",
+    a: "No. On December 7, 2026 Lilly restated plans to submit a U.S. biologics license application in the first quarter of 2027. A filing plan is not an approval. The December 10, 2026 Drugs@FDA file lists no retatrutide product.",
   },
   {
     q: "What dose of retatrutide was studied in phase 3?",
@@ -53,7 +54,7 @@ const FAQS = [
   },
   {
     q: "Does a third receptor guarantee greater weight loss?",
-    a: "Receptor count alone predicts neither weight change nor tolerability. A placebo comparison tests the whole drug and leaves the effect of adding a third receptor unresolved.",
+    a: "Receptor count alone predicts neither weight change nor tolerability. TRIUMPH-5 compared retatrutide with tirzepatide. That comparison tests two whole drugs and leaves the effect of adding a third receptor unresolved.",
   },
 ];
 
@@ -214,7 +215,7 @@ export default function Article() {
                 judged them unrelated to the drug. Gastrointestinal events remain the
                 ones the papers call most common.
               </P>
-              <P>On <a className={LINK} href={REF.lilly2}>September 29, 2026</a>, Lilly announced plans to submit a US biologics license application in the first quarter of 2027. The <a className={LINK} href="https://www.fda.gov/media/89850/download">December 10 Drugs@FDA product file (ZIP)</a> lists no retatrutide product.</P>
+              <P>On <a className={LINK} href={REF.triumph5}>December 7, 2026</a>, Lilly reported TRIUMPH-5 topline results and restated plans to submit a US biologics license application in the first quarter of 2027. The efficacy estimand put mean weight loss at 25.7% with retatrutide and 20.3% with tirzepatide at 80 weeks. The <a className={LINK} href="https://www.fda.gov/media/89850/download">December 10 Drugs@FDA product file (ZIP)</a> lists no retatrutide product.</P>
             </Section>
             {/* Cross-links */}
             <FaqSection faqs={FAQS} />
@@ -231,7 +232,7 @@ export default function Article() {
             </details>
             <Section title="The third receptor still needs a control">
               <P><strong>Settled.</strong> In TRIUMPH-1, mean weight fell 25.0% in the 12 mg group and 3.9% with placebo over 80 weeks.</P>
-              <P><strong>Open.</strong> How much energy expenditure in people depends on glucagon receptor activity? Compare retatrutide with an analog matched for GIP and GLP-1 activity and exposure. Hold calorie intake constant and measure oxygen consumption and carbon dioxide production over 24 hours.</P>
+              <P><strong>Open.</strong> How much energy expenditure in people depends on glucagon receptor activity? TRIUMPH-5 compared two whole drugs. A matched analog with the same GIP and GLP-1 activity and exposure would still be needed. Hold calorie intake constant and measure oxygen consumption and carbon dioxide production over 24 hours.</P>
             </Section>
             <AlsoOn essay="the-triple-agonist" />
             <div className="rounded-2xl border border-ink/10 bg-panel/40 p-6">

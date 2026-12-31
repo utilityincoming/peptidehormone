@@ -32,7 +32,7 @@ export function pipelinePosition(slug: string, phase?: 1 | 2 | 3, excluded = fal
 
 export function readoutReason(slug: string) {
   if (slug === "ipamorelin") return "Development discontinued. The registry has no posted results for this trial.";
-  if (slug === "retatrutide") return "Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026.";
+  if (slug === "retatrutide") return "Investigators reported TRIUMPH results. The sponsor announced TRANSCEND-T2D-2 topline results in October 2026 and TRIUMPH-5 topline results in December 2026.";
   if (slug === "survodutide") return "SYNCHRONIZE-CVOT completed. No results posted in the registry at review.";
   if (!LIVE_EVIDENCE[slug]) return "Results date unavailable without a snapshot.";
   return "Results date not tracked.";
