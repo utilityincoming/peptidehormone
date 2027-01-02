@@ -19,7 +19,10 @@ export default async function HalfLifeEmbedPage({
   const molecules = halfLifeWidgetMolecules();
   const slugs = new Set(molecules.map((molecule) => molecule.slug));
   const defaultA = query.a && slugs.has(query.a) ? query.a : "semaglutide";
-  const defaultB = query.b && slugs.has(query.b) ? query.b : "tirzepatide";
+  const requestedB = query.b && slugs.has(query.b) ? query.b : "tirzepatide";
+  const defaultB = requestedB === defaultA
+    ? (defaultA === "semaglutide" ? "tirzepatide" : "semaglutide")
+    : requestedB;
   return (
     <main id="main" tabIndex={-1} className="flex-1 p-3 outline-none">
       <HalfLifeEmbed molecules={molecules} defaultA={defaultA} defaultB={defaultB} />

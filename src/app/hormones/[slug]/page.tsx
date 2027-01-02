@@ -492,6 +492,9 @@ export default async function HormonePage({
                       <Link href={`/tools/half-life?picks=${h.slug}#pk`} className="mt-2 block text-sm text-accent underline underline-offset-4">
                         Compare half-life evidence
                       </Link>
+                      <Link href={`/embed/half-life?a=${h.slug}`} className="mt-2 block text-sm text-accent underline underline-offset-4">
+                        Open the half-life comparison
+                      </Link>
                       {h.halfLifeMin != null &&
                         (() => {
                           const { value, unit } = halfLifeForLink(h.halfLifeMin);

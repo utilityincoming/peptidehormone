@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, SiteHeader, SiteFooter } from "@/components/site";
 import CatalogHalfLife from "@/components/tools/CatalogHalfLife";
+import { EmbedSnippetCopy } from "@/components/tools/EmbedSnippetCopy";
 import { JsonLd } from "@/components/JsonLd";
 import { pkDatasetLd, toolLd } from "@/lib/jsonld";
 
@@ -68,7 +69,7 @@ export default async function HalfLifePage({
               The same catalog facts used for share cards are in the{" "}
               <a className="text-accent underline" href="/data/share-cards">share-card JSON</a>.
             </p>
-            <pre tabIndex={0} aria-label="Embed snippet" className="mt-3 overflow-x-auto rounded-xl border border-ink/10 bg-panel/40 p-4 text-xs leading-5 text-ink/70"><code>{`<iframe src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>`}</code></pre>
+            <EmbedSnippetCopy snippet={`<iframe src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>`} />
           </section>
           <section aria-label="Dataset documentation" className="mt-6 max-w-3xl space-y-3 text-sm leading-6">
             <h3 className="font-display text-xl">{pkDataset.name}</h3>
