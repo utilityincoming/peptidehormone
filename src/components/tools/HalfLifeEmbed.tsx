@@ -1,5 +1,6 @@
 "use client";
 
+import { controlStates } from "@/lib/interaction-states";
 import { useMemo, useState } from "react";
 import type { HalfLifeWidgetMolecule } from "@/lib/half-life-widget";
 
@@ -31,20 +32,30 @@ export function HalfLifeEmbed({
   const [slugB, setSlugB] = useState(bySlug[defaultB] ? defaultB : molecules[1]?.slug);
   const a = bySlug[slugA];
   const b = bySlug[slugB];
-  if (!a || !b) return null;
+  const empty = molecules.length < 2 || !a || !b;
 
   return (
-    <section className="mx-auto max-w-xl border border-ink/15 bg-surface p-4 text-ink" aria-labelledby="hl-embed-title">
+    <section
+      data-half-life-embed
+      data-half-life-embed-empty={empty || undefined}
+      className="mx-auto max-w-xl border border-ink/15 bg-surface p-4 text-ink"
+      aria-labelledby="hl-embed-title"
+    >
       <h1 id="hl-embed-title" className="font-display text-xl font-semibold">Half-life comparison</h1>
       <p className="mt-2 text-sm leading-6 text-secondary">
         Catalog durations for two molecules. Bars use one log scale from one minute to seven days. Missing values stay missing.
       </p>
+      {empty ? (
+        <p className="mt-4 text-sm leading-6 text-secondary">Two catalog records are needed to compare half-lives.</p>
+      ) : (
+      <>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="block text-sm">
           First molecule
           <select
             className="mt-1 w-full border border-ink/20 bg-surface px-2 py-2"
             value={slugA}
+            disabled={empty}
             onChange={(event) => setSlugA(event.target.value)}
           >
             {molecules.map((molecule) => (
@@ -57,6 +68,7 @@ export function HalfLifeEmbed({
           <select
             className="mt-1 w-full border border-ink/20 bg-surface px-2 py-2"
             value={slugB}
+            disabled={empty}
             onChange={(event) => setSlugB(event.target.value)}
           >
             {molecules.map((molecule) => (
@@ -104,6 +116,10 @@ export function HalfLifeEmbed({
         Source: <a className="text-accent underline" href={TOOL}>Peptide Hormone half-life tool</a>.
         Open the full tool for species, route, citations and the washout model.
       </p>
+      </>
+      )}
     </section>
   );
 }
+
+HalfLifeEmbed.states = controlStates("[data-half-life-embed] select", "[data-half-life-embed-empty]");
