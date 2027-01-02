@@ -196,6 +196,19 @@ def _linkedin_card(facts: MonographFacts) -> str:
         ]
     )
     card = "\n".join(lines)
+    if len(card) > LINKEDIN_LIMIT and facts.pk_note:
+        without_note = MonographFacts(
+            name=facts.name,
+            slug=facts.slug,
+            evidence_tier=facts.evidence_tier,
+            receptors=facts.receptors,
+            citation=facts.citation,
+            half_life=facts.half_life,
+            pk_note=None,
+            species=facts.species,
+            route=facts.route,
+        )
+        return _linkedin_card(without_note)
     if len(card) > LINKEDIN_LIMIT:
         raise ValueError(
             f"LinkedIn card is {len(card)} characters; shorten the PK note or citation label"

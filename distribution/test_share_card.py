@@ -11,6 +11,7 @@ from share_card import (
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = json.loads((ROOT / "examples.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((ROOT / "catalog-facts.json").read_text(encoding="utf-8"))
 
 
 class ShareCardTests(unittest.TestCase):
@@ -79,6 +80,15 @@ class ShareCardTests(unittest.TestCase):
                 result = share_card(row, platform=platform)
                 self.assertLessEqual(result.character_count, limit, row["slug"])
                 self.assertTrue(result.alt_text.startswith("Text card for "))
+
+    def test_every_catalog_record_fits_both_platforms(self):
+        self.assertGreaterEqual(len(CATALOG), 80)
+        for row in CATALOG:
+            for platform, limit in (("x", X_LIMIT), ("linkedin", LINKEDIN_LIMIT)):
+                result = share_card(row, platform=platform)
+                self.assertLessEqual(result.character_count, limit, row["slug"])
+                if row.get("half_life") in (None, ""):
+                    self.assertIn("Not established in the catalog", result.card)
 
 
 if __name__ == "__main__":

@@ -10,10 +10,19 @@ export const metadata: Metadata = pageMetadata({
   robots: { index: false, follow: true },
 });
 
-export default function HalfLifeEmbedPage() {
+export default async function HalfLifeEmbedPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ a?: string; b?: string }>;
+}) {
+  const query = await searchParams;
+  const molecules = halfLifeWidgetMolecules();
+  const slugs = new Set(molecules.map((molecule) => molecule.slug));
+  const defaultA = query.a && slugs.has(query.a) ? query.a : "semaglutide";
+  const defaultB = query.b && slugs.has(query.b) ? query.b : "tirzepatide";
   return (
     <main id="main" tabIndex={-1} className="flex-1 p-3 outline-none">
-      <HalfLifeEmbed molecules={halfLifeWidgetMolecules()} />
+      <HalfLifeEmbed molecules={molecules} defaultA={defaultA} defaultB={defaultB} />
     </main>
   );
 }
