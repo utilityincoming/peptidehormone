@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const STRIPE_JS = "https://js.stripe.com";
 
-function csp(nonce: string, stripe: boolean): string {
+function csp(nonce: string, stripe: boolean, embed: boolean): string {
   const script = [
     "'self'",
     `'nonce-${nonce}'`,
@@ -34,7 +34,9 @@ function csp(nonce: string, stripe: boolean): string {
     "default-src": "'self'",
     "base-uri": "'self'",
     "object-src": "'none'",
-    "frame-ancestors": "'none'",
+    // The half-life widget is meant to be framed on other sites. Every other
+    // route stays unframeable.
+    "frame-ancestors": embed ? "*" : "'none'",
     "frame-src": frame,
     "form-action": "'self'",
     "script-src": script,
@@ -55,7 +57,8 @@ function csp(nonce: string, stripe: boolean): string {
 export function middleware(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
   const stripe = billingEnabled() && request.nextUrl.pathname === "/research/pass";
-  const policy = csp(nonce, stripe);
+  const embed = request.nextUrl.pathname === "/embed/half-life";
+  const policy = csp(nonce, stripe, embed);
   const requestHeaders = new Headers(request.headers);
   // Next stamps its own scripts from the nonce in this request header.
   requestHeaders.set("Content-Security-Policy", policy);

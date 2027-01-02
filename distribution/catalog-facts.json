@@ -1,0 +1,1048 @@
+[
+  {
+    "name": "Glucagon-like peptide-1",
+    "slug": "glp-1",
+    "half_life": "~1–2 min (native; DPP-4 cleaved)",
+    "evidence_tier": "Established",
+    "receptors": "GLP-1 receptor (GLP-1R), a class B GPCR",
+    "citation": {
+      "label": "Idorn et al. (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24712563/"
+    },
+    "pk_note": "Idorn and colleagues measured intact and total GLP-1 in 12 dialysis patients and 12 controls. Su and colleagues cite 1–2 minutes as background. Their mouse experiment tested a ferritin construct.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Glucose-dependent insulinotropic polypeptide",
+    "slug": "gip",
+    "half_life": "~5–7 min (native; DPP-4)",
+    "evidence_tier": "Established",
+    "receptors": "GIP receptor (GIPR), a class B GPCR",
+    "citation": {
+      "label": "Vilsbøll et al. (2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16934887/"
+    },
+    "pk_note": "Vilsbøll and colleagues separated intact GIP from GIP(3–42) after an intravenous bolus. The 17.5 and 20.5 minute means belong to the metabolite. The abstract gives no intact 5–7 minute range.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Glucagon",
+    "slug": "glucagon",
+    "half_life": "~3–6 min",
+    "evidence_tier": "Established",
+    "receptors": "Glucagon receptor (GCGR), a class B GPCR",
+    "citation": {
+      "label": "Laurenti et al. (2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33135460/"
+    },
+    "pk_note": "Laurenti and colleagues estimated 4 ± 1.1 minutes from the rise during infusion in 51 people without diabetes. The wider catalog interval is approximate.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Amylin",
+    "slug": "amylin",
+    "half_life": "~13 min (native)",
+    "evidence_tier": "Established",
+    "receptors": "Amylin receptors (calcitonin receptor + RAMP complexes)",
+    "citation": {
+      "label": "Bretherton-Watt et al., infusion study (1990)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2328845/"
+    },
+    "pk_note": "The 13-minute figure is a catalog estimate. Bretherton-Watt and colleagues calculated 11.8 minutes in seven healthy volunteers given synthetic amidated human amylin.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Insulin",
+    "slug": "insulin",
+    "half_life": "~4–6 min",
+    "evidence_tier": "Established",
+    "receptors": "Insulin receptor (a receptor tyrosine kinase)",
+    "citation": {
+      "label": "Silvers et al. (1969)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5796358/"
+    },
+    "pk_note": "Silvers and colleagues resolved three phases after intravenous radioiodinated insulin. Those tracer curves do not establish one 4–6 minute interval or the duration of injected insulin products.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Semaglutide",
+    "slug": "semaglutide",
+    "half_life": "~7 days (~165 h)",
+    "evidence_tier": "Established",
+    "receptors": "GLP-1 receptor (GLP-1R)",
+    "citation": {
+      "label": "Ozempic §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98"
+    },
+    "pk_note": "The Ozempic label reports about one week in humans. The 46.1 hours in Lau’s discovery paper came from intravenous administration in mini-pigs.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Tirzepatide",
+    "slug": "tirzepatide",
+    "half_life": "~5 days (~120 h)",
+    "evidence_tier": "Established",
+    "receptors": "GIP receptor + GLP-1 receptor",
+    "citation": {
+      "label": "Mounjaro prescribing information §12.3, 2022",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf"
+    },
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Liraglutide",
+    "slug": "liraglutide",
+    "half_life": "~13 h",
+    "evidence_tier": "Established",
+    "receptors": "GLP-1 receptor (GLP-1R)",
+    "citation": {
+      "label": "Victoza prescribing information §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4"
+    },
+    "pk_note": "The Victoza label reports an elimination half-life of about 13 hours after a single subcutaneous dose.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Exenatide",
+    "slug": "exenatide",
+    "half_life": "~2.4 h (immediate-release)",
+    "evidence_tier": "Established",
+    "receptors": "GLP-1 receptor (GLP-1R)",
+    "citation": {
+      "label": "Byetta prescribing information §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f"
+    },
+    "pk_note": "The Byetta label reports a mean terminal half-life of 2.4 hours in humans. The weekly extended-release formulation has a different absorption profile.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Retatrutide",
+    "slug": "retatrutide",
+    "half_life": "~6 days",
+    "evidence_tier": "Investigational",
+    "receptors": "GIP + GLP-1 + glucagon receptors",
+    "citation": {
+      "label": "Coskun et al., single-dose study, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35985340/"
+    },
+    "pk_note": "The early study followed body weight through day 43 after one injection. Duration of weight change and elimination half-life measure different things.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Survodutide",
+    "slug": "survodutide",
+    "half_life": null,
+    "evidence_tier": "Investigational",
+    "receptors": "Glucagon receptor (GCGR) + GLP-1 receptor",
+    "citation": {
+      "label": "BI 456906 pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36356832/"
+    },
+    "pk_note": "The phase 2 protocol used weekly injections. That interval alone does not establish a circulating half-life."
+  },
+  {
+    "name": "Brenipatide",
+    "slug": "brenipatide",
+    "half_life": "9.08–12.5 days (phase 1 sponsor poster)",
+    "evidence_tier": "Investigational",
+    "receptors": "GIP + GLP-1 receptors",
+    "citation": {
+      "label": "Sponsor poster P-175",
+      "url": "https://assets.ctfassets.net/mpejy6umgthp/1DBu0eLHcS9NjjpujOaamF/f0d57d38b14a73d659c3504020088e79/Brenipatide_a_GIP_GLP-1_Receptor_Agonist_DV-041369-MDD.pdf"
+    },
+    "pk_note": "Lilly’s 2026 phase 1 poster reports mean half-lives ranging from 9.08 to 12.5 days after repeated weekly doses.",
+    "species": "Human"
+  },
+  {
+    "name": "Pramlintide",
+    "slug": "pramlintide",
+    "half_life": "~48 min (healthy participants)",
+    "evidence_tier": "Established",
+    "receptors": "Amylin receptors (calcitonin receptor + RAMP)",
+    "citation": {
+      "label": "Symlin §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff"
+    },
+    "pk_note": "The Symlin label reports an approximate half-life of 48 minutes in healthy individuals.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Cagrilintide",
+    "slug": "cagrilintide",
+    "half_life": "~7 days (159-195 h)",
+    "evidence_tier": "Investigational",
+    "receptors": "Amylin receptors (calcitonin receptor + RAMP)",
+    "citation": {
+      "label": "Phase 1b pharmacokinetic study, Lancet 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33894838/"
+    },
+    "pk_note": "Enebo and colleagues measured the 159–195 hour range during coadministration with semaglutide. The curve uses seven days as an approximation.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Eloralintide",
+    "slug": "eloralintide",
+    "half_life": "~13–15 days (310–366 h)",
+    "evidence_tier": "Investigational",
+    "receptors": "Amylin receptors (calcitonin receptor + RAMP), AMY1-selective",
+    "citation": {
+      "label": "Briere et al., single-dose study, Table S11 (2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41109426/"
+    },
+    "pk_note": "In their single-dose phase 1 study, Briere and colleagues reported geometric mean terminal half-lives of 310–366 hours (about 13–15 days) across the 0.4–12 mg groups. At 0.04 and 0.12 mg, follow-up was too short for reliable estimates.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Amycretin",
+    "slug": "amycretin",
+    "half_life": null,
+    "evidence_tier": "Investigational",
+    "receptors": "GLP-1 receptor + amylin receptors",
+    "citation": {
+      "label": "Phase 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40550229/"
+    },
+    "pk_note": "The subcutaneous study used weekly dosing. An elimination estimate would need to specify the formulation and route."
+  },
+  {
+    "name": "Maridebart cafraglutide",
+    "slug": "maridebart-cafraglutide",
+    "half_life": "~21 days (monthly dosing)",
+    "evidence_tier": "Investigational",
+    "receptors": "GLP-1 receptor (agonist) + GIP receptor (antagonist)",
+    "citation": {
+      "label": "Véniant et al. (2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38316982/"
+    },
+    "pk_note": "In the first human trial, the developing group reported means of 14–24 days across assays for intact and total AMG 133 and summarized the half-life as about 21 days. Four weeks was the dosing interval.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Growth hormone",
+    "slug": "growth-hormone",
+    "half_life": "~10–20 min",
+    "evidence_tier": "Established",
+    "receptors": "Growth hormone receptor (GHR, JAK2/STAT signaling)",
+    "citation": {
+      "label": "Faria et al., endogenous GH (1989)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2563734/"
+    },
+    "pk_note": "Faria and colleagues suppressed further GH release in seven men. A single exponential fit gave 18.9 minutes. The wider catalog range is an estimate.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Insulin-like growth factor 1",
+    "slug": "igf-1",
+    "half_life": "~12–16 h bound to IGFBPs (~10 min unbound)",
+    "evidence_tier": "Established",
+    "receptors": "IGF-1 receptor (IGF-1R, a receptor tyrosine kinase)",
+    "citation": {
+      "label": "Grahnén et al. (1993)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8219484/"
+    },
+    "pk_note": "Grahnén and colleagues estimated about 20 hours in healthy volunteers and six hours in growth hormone receptor deficiency after subcutaneous recombinant IGF-I. Neither estimate isolates the unbound and bound fractions above.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Insulin-like growth factor 2",
+    "slug": "igf-2",
+    "half_life": "Short when unbound; extended in IGFBP/ALS ternary complexes",
+    "evidence_tier": "Established",
+    "receptors": "IGF-1R and insulin receptor isoform A (IR-A); cleared by the IGF-2/M6P receptor",
+    "citation": {
+      "label": "IGF2 regulation review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221339/"
+    }
+  },
+  {
+    "name": "Mechano growth factor",
+    "slug": "mgf",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "IGF1R for full-length MGF. No established receptor for the isolated E-peptide.",
+    "citation": {
+      "label": "Receptor assay",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26991004/"
+    },
+    "pk_note": "The cited receptor assay provides no human half-life for the E-peptide or PEG-MGF."
+  },
+  {
+    "name": "Long R3 IGF-1",
+    "slug": "igf-1-lr3",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "IGF-1 receptor (IGF-1R), a receptor tyrosine kinase",
+    "citation": {
+      "label": "Cell signaling experiment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19633297/"
+    },
+    "pk_note": "The cited study measured signaling in cultured cells. It does not establish a human circulating half-life for LR3."
+  },
+  {
+    "name": "Growth-hormone-releasing hormone",
+    "slug": "ghrh",
+    "half_life": "~7–50 min",
+    "evidence_tier": "Established",
+    "receptors": "GHRH receptor (GHRHR), a class B GPCR",
+    "citation": {
+      "label": "Girard et al. (1987)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3113974/"
+    },
+    "pk_note": "Girard and colleagues distinguished distribution from elimination after intravenous GRF-44 in healthy volunteers. The harmonic means were 6.6 and 39 minutes. These are separate phases.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Ghrelin",
+    "slug": "ghrelin",
+    "half_life": "~30 min (acyl-ghrelin)",
+    "evidence_tier": "Established",
+    "receptors": "Growth hormone secretagogue receptor (GHS-R1a)",
+    "citation": {
+      "label": "Tong et al. (2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23482590/"
+    },
+    "pk_note": "Tong and colleagues infused acyl ghrelin in 12 healthy subjects and distinguished acyl, des-acyl and total ghrelin. The abstract does not establish 30 minutes for the acyl form.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Somatostatin",
+    "slug": "somatostatin",
+    "half_life": "~1–3 min (very short)",
+    "evidence_tier": "Established",
+    "receptors": "Somatostatin receptors SSTR1–SSTR5",
+    "citation": {
+      "label": "Ho et al. (1986)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2884084/"
+    },
+    "pk_note": "Ho and colleagues measured about 1.5 minutes for plasma immunoreactivity during a study of intravenous synthetic cyclic somatostatin in volunteers. The catalog gives a wider interval.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Alpha-melanocyte-stimulating hormone",
+    "slug": "alpha-msh",
+    "half_life": "~minutes (very short)",
+    "evidence_tier": "Established",
+    "receptors": "Melanocortin receptors MC1R, MC3R, MC4R, MC5R",
+    "citation": {
+      "label": "Follicular melanocytes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15498881/"
+    }
+  },
+  {
+    "name": "Adrenocorticotropic hormone",
+    "slug": "acth",
+    "half_life": "~10–20 min",
+    "evidence_tier": "Established",
+    "receptors": "Melanocortin-2 receptor (MC2R)",
+    "citation": {
+      "label": "Pimentel-Filho et al. (2001)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11263476/"
+    },
+    "pk_note": "A study of postoperative ACTH cites 8–15 minutes as background. The investigators tracked recovery after surgery rather than measuring the catalog interval.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Oxytocin",
+    "slug": "oxytocin",
+    "half_life": "~1–6 min",
+    "evidence_tier": "Established",
+    "receptors": "Oxytocin receptor (OXTR), a class A GPCR",
+    "citation": {
+      "label": "Pitocin label, Clinical Pharmacology",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d4b2c25-2e5d-49b5-93bc-2ae8a20916d1"
+    },
+    "pk_note": "The Pitocin label gives a plasma half-life of about one to six minutes. It shortens in late pregnancy and during lactation.",
+    "species": "Human"
+  },
+  {
+    "name": "Vasopressin (antidiuretic hormone)",
+    "slug": "vasopressin",
+    "half_life": "~15–30 min",
+    "evidence_tier": "Established",
+    "receptors": "V1a, V1b, and V2 receptors",
+    "citation": {
+      "label": "Beardwell et al. (1975)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1206269/"
+    },
+    "pk_note": "Beardwell and colleagues reported a mean of 6.4 minutes during Pitressin infusion studies in healthy subjects. Their radioimmunoassay result falls below the catalog range.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Corticotropin-releasing hormone",
+    "slug": "crh",
+    "half_life": "~minutes (biphasic clearance)",
+    "evidence_tier": "Established",
+    "receptors": "CRH receptors CRHR1 and CRHR2",
+    "citation": {
+      "label": "Miller, HPA axis review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29719288/"
+    }
+  },
+  {
+    "name": "Thyrotropin-releasing hormone",
+    "slug": "trh",
+    "half_life": "~2–5 min",
+    "evidence_tier": "Established",
+    "receptors": "TRH receptor (TRHR), a class A GPCR",
+    "citation": {
+      "label": "Bassiri and Utiger (1973)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4198107/"
+    },
+    "pk_note": "Eight men received intravenous TRH. Bassiri and Utiger reported a mean of 5.3 minutes and a slower subsequent decline.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Peptide YY",
+    "slug": "pyy",
+    "half_life": "~minutes",
+    "evidence_tier": "Established",
+    "receptors": "Y2 receptor (for the circulating PYY3-36 form)",
+    "citation": {
+      "label": "Batterham et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12167864/"
+    }
+  },
+  {
+    "name": "Cholecystokinin",
+    "slug": "cck",
+    "half_life": "~1–2.5 min",
+    "evidence_tier": "Established",
+    "receptors": "CCK1 (gut) and CCK2 (CNS) receptors",
+    "citation": {
+      "label": "Jebbink et al. (1990)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2378793/"
+    },
+    "pk_note": "Jebbink and colleagues measured 4.2 minutes in the saline arm after CCK-33 infusion in six volunteers. That result falls outside the catalog range and applies to this fragment.",
+    "species": "Human",
+    "route": "Infusion"
+  },
+  {
+    "name": "Secretin",
+    "slug": "secretin",
+    "half_life": "~4 min",
+    "evidence_tier": "Established",
+    "receptors": "Secretin receptor (a class B GPCR)",
+    "citation": {
+      "label": "Kolts and McGuigan, radioimmunoassay (1977)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/830238/"
+    },
+    "pk_note": "Kolts and McGuigan measured disappearance after intravenous secretin in humans. The mean was 4.06 minutes with a standard error of 0.82 minutes.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Motilin",
+    "slug": "motilin",
+    "half_life": "~4–5 min",
+    "evidence_tier": "Established",
+    "receptors": "Motilin receptor (a class A GPCR)",
+    "citation": {
+      "label": "Mitznegg et al. (1977)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/832789/"
+    },
+    "pk_note": "Mitznegg and colleagues measured a 4.56-minute disappearance half-time for endogenous motilin after suppressing secretion and 4.36 minutes after stopping an infusion of a synthetic analog. The catalog rounds these observations to a range.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Gonadotropin-releasing hormone",
+    "slug": "gnrh",
+    "half_life": "~2–4 min",
+    "evidence_tier": "Established",
+    "receptors": "GnRH receptor (GnRHR), a class A GPCR",
+    "citation": {
+      "label": "Saito et al. (1975)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1100364/"
+    },
+    "pk_note": "Saito and colleagues reported disappearance half-times of 4–6 minutes after intravenous LH-RH in a human plasma radioimmunoassay study. This overlaps only the upper end of the catalog range.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Luteinizing hormone",
+    "slug": "lh",
+    "half_life": "~20 min",
+    "evidence_tier": "Established",
+    "receptors": "LH/choriogonadotropin receptor (LHCGR)",
+    "citation": {
+      "label": "Veldhuis et al. (1988)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3372689/"
+    },
+    "pk_note": "In eight men, Veldhuis and colleagues modeled an 87-minute single-phase disappearance time for endogenous LH. Their estimate differs from the catalog value. A secretory burst lasted much less time.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Follicle-stimulating hormone",
+    "slug": "fsh",
+    "half_life": "~3–4 h",
+    "evidence_tier": "Established",
+    "receptors": "FSH receptor (FSHR)",
+    "citation": {
+      "label": "Kjeld et al. (1976)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/946144/"
+    },
+    "pk_note": "Kjeld and colleagues resolved two phases after intravenous FSH in five men. The means were 2.9 and 50.6 hours. The short estimate misses the slower phase.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Kisspeptin",
+    "slug": "kisspeptin",
+    "half_life": "~4–30 min (by fragment)",
+    "evidence_tier": "Established",
+    "receptors": "KISS1R (formerly GPR54)",
+    "citation": {
+      "label": "Jayasena et al. (2011)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21976724/"
+    },
+    "pk_note": "After intravenous kisspeptin-10, Jayasena and colleagues measured 3.8 minutes in men and 4.1 minutes in both groups of women. The longer estimate concerns a different fragment, kisspeptin-54.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Human chorionic gonadotropin",
+    "slug": "hcg",
+    "half_life": "~24–36 h",
+    "evidence_tier": "Established",
+    "receptors": "LH/choriogonadotropin receptor (LHCGR)",
+    "citation": {
+      "label": "Reyes et al., postpartum clearance (1985)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4061509/"
+    },
+    "pk_note": "The catalog estimate approximates the slower phase. In six mothers after delivery, Reyes and colleagues reported averages of 4.75 hours for the rapid phase and 32.2 hours for the slow phase.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Leptin",
+    "slug": "leptin",
+    "half_life": "~25–30 min",
+    "evidence_tier": "Established",
+    "receptors": "Leptin receptor (LepR / ObR; JAK2-STAT3 signaling)",
+    "citation": {
+      "label": "Klein et al. (1996)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8666153/"
+    },
+    "pk_note": "Klein and colleagues estimated a mean plasma half-life of 24.9 minutes in 14 men. The catalog interval is approximate.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Adiponectin",
+    "slug": "adiponectin",
+    "half_life": "Hours (poorly characterized in humans)",
+    "evidence_tier": "Established",
+    "receptors": "Adiponectin receptors AdipoR1 and AdipoR2",
+    "citation": {
+      "label": "Arita et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22925674/"
+    }
+  },
+  {
+    "name": "Parathyroid hormone",
+    "slug": "pth",
+    "half_life": "~2–4 min",
+    "evidence_tier": "Established",
+    "receptors": "PTH1 receptor (PTH1R), a class B GPCR",
+    "citation": {
+      "label": "Davies et al., intact PTH after surgery (1990)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2368438/"
+    },
+    "pk_note": "The catalog estimate describes early clearance. In six patients with single-gland disease, Davies and colleagues reported 3.3 minutes for the early phase and 96.4 minutes for the late phase after parathyroid surgery.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Calcitonin",
+    "slug": "calcitonin",
+    "half_life": "~10 min",
+    "evidence_tier": "Established",
+    "receptors": "Calcitonin receptor, a class B GPCR",
+    "citation": {
+      "label": "Antonin et al. (1992)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1335402/"
+    },
+    "pk_note": "In eight volunteers, intravenous human calcitonin showed two phases with half-lives of 10.2 and 37.8 minutes. The catalog approximates the first phase alone.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Parathyroid-hormone-related protein",
+    "slug": "pthrp",
+    "half_life": "~minutes in plasma (isoform-dependent)",
+    "evidence_tier": "Established",
+    "receptors": "PTH1 receptor (PTH1R) — shared with PTH",
+    "citation": {
+      "label": "PTHrP and malignancy review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35953108/"
+    }
+  },
+  {
+    "name": "Atrial natriuretic peptide",
+    "slug": "anp",
+    "half_life": "~2–3 min",
+    "evidence_tier": "Established",
+    "receptors": "Natriuretic peptide receptor A (NPR-A, a guanylyl cyclase)",
+    "citation": {
+      "label": "Nakao et al. (1986)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2946587/"
+    },
+    "pk_note": "Nakao and colleagues resolved fast and slow plasma phases after an intravenous bolus in healthy volunteers. The half-times were 1.7 and 13.3 minutes.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "B-type natriuretic peptide",
+    "slug": "bnp",
+    "half_life": "~20 min",
+    "evidence_tier": "Established",
+    "receptors": "Natriuretic peptide receptor A (NPR-A)",
+    "citation": {
+      "label": "Richards et al. (1993)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8385176/"
+    },
+    "pk_note": "Richards and colleagues reported 19.5 minutes after intravenous infusion in six men with essential hypertension. The catalog rounds that value.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "C-type natriuretic peptide",
+    "slug": "cnp",
+    "half_life": "~2–3 min",
+    "evidence_tier": "Established",
+    "receptors": "Natriuretic peptide receptor B (NPR-B)",
+    "citation": {
+      "label": "Charles et al. (1995)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7840321/"
+    },
+    "pk_note": "Charles and colleagues measured 1.6 minutes after a CNP-22 infusion in eight sheep. This animal result does not establish the catalog range in humans.",
+    "species": "Sheep",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Apelin",
+    "slug": "apelin",
+    "half_life": "Minutes (ACE2 and other peptidases)",
+    "evidence_tier": "Established",
+    "receptors": "Apelin receptor (APLNR, also called APJ), a class A GPCR",
+    "citation": {
+      "label": "Tatemoto et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9792798/"
+    }
+  },
+  {
+    "name": "Elabela",
+    "slug": "elabela",
+    "half_life": "Minutes (peptide ligand)",
+    "evidence_tier": "Established",
+    "receptors": "Apelin receptor (APLNR / APJ)",
+    "citation": {
+      "label": "Chng et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24316148/"
+    }
+  },
+  {
+    "name": "Myostatin",
+    "slug": "myostatin",
+    "half_life": "Long (circulates as a latent complex)",
+    "evidence_tier": "Established",
+    "receptors": "Activin type II receptors (ActRIIB) → Smad2/3",
+    "citation": {
+      "label": "McPherron et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9139826/"
+    }
+  },
+  {
+    "name": "Activin A",
+    "slug": "activin-a",
+    "half_life": "Short; set by follistatin binding",
+    "evidence_tier": "Established",
+    "receptors": "Activin type II receptors (ActRIIA/B) → Smad2/3",
+    "citation": {
+      "label": "Myostatin and activin receptor review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34520530/"
+    }
+  },
+  {
+    "name": "Follistatin",
+    "slug": "follistatin",
+    "half_life": "~minutes (rapid clearance; form-dependent)",
+    "evidence_tier": "Established",
+    "receptors": "Ligand trap — binds activin/myostatin, no signaling receptor of its own",
+    "citation": {
+      "label": "Follistatin review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9785474/"
+    }
+  },
+  {
+    "name": "Thymosin α1",
+    "slug": "thymosin-alpha-1",
+    "half_life": null,
+    "evidence_tier": "Clinical",
+    "receptors": "No direct receptor target established by the cited experiments",
+    "citation": {
+      "label": "Wu et al., TESTS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39814420/"
+    }
+  },
+  {
+    "name": "Thymosin β4",
+    "slug": "thymosin-beta-4",
+    "half_life": null,
+    "evidence_tier": "Established",
+    "receptors": "No classical receptor; sequesters monomeric (G-)actin",
+    "citation": {
+      "label": "Weber et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1627561/"
+    },
+    "pk_note": "The cited evidence does not establish a reliable circulating half-life in humans."
+  },
+  {
+    "name": "GHK-Cu",
+    "slug": "ghk-cu",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "Copper binding and gene expression have been studied without establishing a single receptor.",
+    "citation": {
+      "label": "Siméon et al., Life Sciences, 2000",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11045606/"
+    },
+    "pk_note": "The topical formulation review does not establish a circulating half-life for injected GHK-Cu."
+  },
+  {
+    "name": "Glutathione",
+    "slug": "glutathione",
+    "half_life": "Minutes in plasma (cleared by γ-glutamyl transpeptidase)",
+    "evidence_tier": "Established",
+    "receptors": "No hormone receptor; functions as a cofactor and as a substrate for glutathione peroxidases, transferases, and reductases",
+    "citation": {
+      "label": "Synthesis review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22995213/"
+    }
+  },
+  {
+    "name": "BPC-157",
+    "slug": "bpc-157",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "No established receptor; proposed effects on angiogenesis and growth-factor pathways",
+    "citation": {
+      "label": "Preclinical review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42794771/"
+    },
+    "pk_note": "No reliable human half-life is established; an elimination curve would imply precision the evidence does not have."
+  },
+  {
+    "name": "TB-500",
+    "slug": "tb-500",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "No established receptor; fragment effects cannot be assumed equivalent to thymosin β4",
+    "citation": {
+      "label": "Equine plasma and urine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23084823/"
+    },
+    "pk_note": "Ho and colleagues measured the acetylated fragment in horses. Their samples give no circulating half-life for a person.",
+    "species": "Horse"
+  },
+  {
+    "name": "Leuprolide",
+    "slug": "leuprolide",
+    "half_life": "~3 h (depot formulations act for months)",
+    "evidence_tier": "Established",
+    "receptors": "GnRH receptor (GnRHR)",
+    "citation": {
+      "label": "Lupron Depot prescribing information §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb"
+    },
+    "pk_note": "The label derives three hours from a two-compartment model after an intravenous bolus in healthy men. The depot releases drug over a separate timescale.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Goserelin",
+    "slug": "goserelin",
+    "half_life": "4.2 h (solution, normal renal function)",
+    "evidence_tier": "Established",
+    "receptors": "GnRH receptor (GnRHR)",
+    "citation": {
+      "label": "Zoladex §8.6",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3"
+    },
+    "pk_note": "The model uses the solution estimate in subjects with creatinine clearance above 70 mL/min. It does not model the sustained release of goserelin from an implant.",
+    "species": "Human"
+  },
+  {
+    "name": "Cetrorelix",
+    "slug": "cetrorelix",
+    "half_life": "5.0 h (single 0.25 mg subcutaneous dose in healthy women)",
+    "evidence_tier": "Established",
+    "receptors": "GnRH receptor (GnRHR) — competitive antagonist",
+    "citation": {
+      "label": "Cetrorelix · Table 1",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f8f8ee-68ac-4ed0-a7e3-ffd6e0c1290a"
+    },
+    "pk_note": "The 5.0-hour estimate is the median after one 0.25 mg subcutaneous dose in healthy women. Table 1 reports 20.6 hours after repeated 0.25 mg doses and 62.8 hours after one 3 mg dose, with 12 participants per group.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Octreotide",
+    "slug": "octreotide",
+    "half_life": "1.7–1.9 h (Sandostatin Injection)",
+    "evidence_tier": "Established",
+    "receptors": "Somatostatin receptors including SSTR2 and SSTR5",
+    "citation": {
+      "label": "Sandostatin Injection §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e2c9856-1836-49f0-9472-4dbeeb408f39"
+    },
+    "pk_note": "The label reports an apparent plasma half-life of 1.7–1.9 hours for Sandostatin Injection. The model uses the midpoint of 1.8 hours. The LAR depot releases octreotide over weeks.",
+    "species": "Human"
+  },
+  {
+    "name": "Lanreotide",
+    "slug": "lanreotide",
+    "half_life": "23–30 days (Somatuline Depot)",
+    "evidence_tier": "Established",
+    "receptors": "Somatostatin receptors, with high affinity for SSTR2 and SSTR5",
+    "citation": {
+      "label": "Somatuline Depot §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d"
+    },
+    "pk_note": "The Somatuline Depot label reports 23–30 days after one deep subcutaneous injection in healthy subjects. Sustained release contributes to this estimate, so it cannot be used as a simple elimination constant.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Pasireotide",
+    "slug": "pasireotide",
+    "half_life": "~12 h (effective, subcutaneous Signifor)",
+    "evidence_tier": "Established",
+    "receptors": "Somatostatin receptors (SSTR1, 2, 3, and 5)",
+    "citation": {
+      "label": "Signifor §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74"
+    },
+    "pk_note": "The label calculates an effective half-life of about 12 hours from drug accumulation in healthy volunteers receiving subcutaneous pasireotide. This estimate excludes Signifor LAR.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Tesamorelin",
+    "slug": "tesamorelin",
+    "half_life": "8 min (Egrifta SV) · 11 min (Egrifta WR)",
+    "evidence_tier": "Clinical",
+    "receptors": "GHRH receptor (GHRHR), a class B GPCR",
+    "citation": {
+      "label": "Egrifta SV §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224"
+    },
+    "pk_note": "After one subcutaneous dose in healthy subjects, mean elimination half-life was 8 minutes for Egrifta SV and 11 minutes for Egrifta WR. Each estimate applies to its own formulation.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "CJC-1295",
+    "slug": "cjc-1295",
+    "half_life": "5.8–8.1 days (DAC form)",
+    "evidence_tier": "Limited",
+    "receptors": "GHRH receptor (GHRHR), a class B GPCR",
+    "citation": {
+      "label": "Human pharmacokinetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16352683/"
+    },
+    "pk_note": "Teichman and colleagues estimated the half-life of the albumin-binding drug in healthy adults after subcutaneous injection. They measured GH and IGF-1 on separate curves.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "Sermorelin",
+    "slug": "sermorelin",
+    "half_life": "~11-12 min",
+    "evidence_tier": "Clinical",
+    "receptors": "GHRH receptor (GHRHR), a class B GPCR",
+    "citation": {
+      "label": "Esposito et al. (2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14499707/"
+    },
+    "pk_note": "Esposito and colleagues cite about 10–20 minutes for circulating GRF(1–29) in humans as background to work on modified analogs. That source does not narrow the estimate to 11–12 minutes or time the pituitary GH response.",
+    "species": "Human"
+  },
+  {
+    "name": "Ipamorelin",
+    "slug": "ipamorelin",
+    "half_life": "~2 h (infusion in healthy men)",
+    "evidence_tier": "Preclinical",
+    "receptors": "Growth hormone secretagogue receptor (GHS-R1a)",
+    "citation": {
+      "label": "Human pharmacokinetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10496658/"
+    },
+    "pk_note": "The two-hour terminal half-life describes circulating ipamorelin after infusion in healthy men. The earlier peak belongs to the GH response.",
+    "species": "Human",
+    "route": "Intravenous"
+  },
+  {
+    "name": "Bremelanotide",
+    "slug": "pt-141",
+    "half_life": "~2.7 h (mean, subcutaneous)",
+    "evidence_tier": "Clinical",
+    "receptors": "Melanocortin receptors (MC4R, with MC1R activity)",
+    "citation": {
+      "label": "Vyleesi prescribing information §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf"
+    },
+    "pk_note": "After a single subcutaneous injection of Vyleesi, the mean terminal half-life was about 2.7 hours. Individual values ranged from 1.9 to 4.0 hours.",
+    "species": "Human",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "MOTS-c",
+    "slug": "mots-c",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "Metabolic signaling under study. No established surface receptor.",
+    "citation": {
+      "label": "Exercise time course, Fig. 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/"
+    },
+    "pk_note": "The fall in circulating MOTS-c after cycling reflects the body’s own production and clearance. It gives no half-life for administered MOTS-c in people.",
+    "species": "Human",
+    "route": "Endogenous"
+  },
+  {
+    "name": "Humanin",
+    "slug": "humanin",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "Proposed receptors incl. a trimeric receptor and intracellular targets",
+    "citation": {
+      "label": "Rodent analog study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23836030/"
+    },
+    "pk_note": "Chin and colleagues tracked HNG and HNGF6A in mice and HNG in rats. Their estimates leave the half-life of native humanin in people unknown.",
+    "species": "Rodent analog"
+  },
+  {
+    "name": "Epitalon",
+    "slug": "epitalon",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "No established receptor; proposed effects on telomerase and pineal signaling",
+    "citation": {
+      "label": "Fibroblast experiment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12937682/"
+    },
+    "pk_note": "The fibroblast experiment provides no measurement of clearance in people."
+  },
+  {
+    "name": "Selank",
+    "slug": "selank",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "No single receptor established in the cited gene-expression study",
+    "citation": {
+      "label": "Rat gene-expression study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26924987/"
+    },
+    "pk_note": "The cited rat study does not establish a human plasma half-life for Selank or how long any effect in the brain lasts."
+  },
+  {
+    "name": "Elamipretide",
+    "slug": "ss-31",
+    "half_life": "~4 h (subcutaneous)",
+    "evidence_tier": "Clinical",
+    "receptors": "Cardiolipin in the inner mitochondrial membrane",
+    "citation": {
+      "label": "FDA approval letter",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/215244Orig1s000Approv.pdf"
+    },
+    "pk_note": "Four hours remains a catalog estimate. The Forzinity label describes subcutaneous exposure without reporting a terminal half-life.",
+    "route": "Subcutaneous"
+  },
+  {
+    "name": "AOD-9604",
+    "slug": "aod-9604",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "No established receptor; a proposed lipolytic action separate from GH's growth effects",
+    "citation": {
+      "label": "FDA pharmacokinetic review",
+      "url": "https://www.fda.gov/media/183584/download"
+    },
+    "pk_note": "The roughly three-minute estimate in FDA’s review comes from intravenous administration in pigs. It gives no human half-life for the oral fragment.",
+    "species": "Pig",
+    "route": "Intravenous"
+  },
+  {
+    "name": "KPV",
+    "slug": "kpv",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "PepT1 mediates cellular uptake. No direct receptor is established here.",
+    "citation": {
+      "label": "Cell experiments",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18061177/"
+    },
+    "pk_note": "The cited uptake and colitis experiments do not establish a human plasma half-life."
+  },
+  {
+    "name": "Delta sleep-inducing peptide",
+    "slug": "dsip",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "No established receptor; no defined signaling pathway",
+    "citation": {
+      "label": "DSIP review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16539679/"
+    },
+    "pk_note": "The cited plasma assay does not establish an elimination half-life for sequence-confirmed DSIP in people."
+  },
+  {
+    "name": "Semax",
+    "slug": "semax",
+    "half_life": null,
+    "evidence_tier": "Limited",
+    "receptors": "Specific binding reported in rat basal forebrain. Receptor identity remains unresolved.",
+    "citation": {
+      "label": "Rat brain study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16635254/"
+    },
+    "pk_note": "The cited rat study does not establish a human plasma half-life for Semax or how long any effect in the brain lasts."
+  },
+  {
+    "name": "Cibinetide",
+    "slug": "ara-290",
+    "half_life": null,
+    "evidence_tier": "Investigational",
+    "receptors": "Proposed innate repair receptor (EPOR–CD131)",
+    "citation": {
+      "label": "Mechanism review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25728128/"
+    },
+    "pk_note": "A review cites a plasma half-life of about two minutes for ARA-290. Its abstract does not specify a human study population or route for that figure."
+  }
+]

@@ -18,6 +18,15 @@ python3 distribution/share_card.py distribution/examples.json --platform x
 
 The input may be one facts object or a list of objects.
 
+`examples.json` and `catalog-facts.json` are generated from the live catalog:
+
+```bash
+npx tsx scripts/export-share-card-facts.ts
+python3 distribution/render_examples.py
+```
+
+The same records are available at `/data/share-cards`.
+
 Pass a single JSON object, or use the example file with the renderer:
 
 ```bash
@@ -38,12 +47,13 @@ They avoid sales language.
 
 ## Half-life widget
 
-`half-life-widget.html` is a self-contained comparison of catalog half-lives.
-It links each molecule to `https://peptidehormone.com/tools/half-life`.
-BPC-157 is included with no plotted duration. The widget is a snapshot for
-embedding; the live tool remains the record for species, route and citations.
+The hosted widget is [https://peptidehormone.com/embed/half-life](https://peptidehormone.com/embed/half-life).
+It reads the catalog, so a missing half-life stays missing, and each molecule
+links back to the full tool. Other pages may frame that route.
 
-Open the file locally, or paste the section into a page that allows inline
-script. The bars use one log scale from one minute to seven days so a pair
-can be compared with another pair. The printed half-life remains the catalog
-string.
+```html
+<iframe src="https://peptidehormone.com/embed/half-life" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>
+```
+
+`half-life-widget.html` remains a static snapshot for offline use. The hosted
+page is the record to embed.
