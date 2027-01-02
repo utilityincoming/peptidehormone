@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Semaglutide",
+    "slug": "semaglutide",
+    "half_life": "~7 days (~165 h)",
+    "evidence_tier": "Established",
+    "receptors": "GLP-1 receptor (GLP-1R)",
+    "species": "Human",
+    "route": "Subcutaneous",
+    "pk_note": "The Ozempic label reports about one week in humans. The 46.1 hours in Lau’s discovery paper came from intravenous administration in mini-pigs.",
+    "citation": {
+      "label": "Ozempic §12.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98"
+    }
+  },
+  {
+    "name": "Retatrutide",
+    "slug": "retatrutide",
+    "half_life": "~6 days",
+    "evidence_tier": "Investigational",
+    "receptors": "GIP + GLP-1 + glucagon receptors",
+    "species": "Human",
+    "route": "Subcutaneous",
+    "pk_note": "The early study followed body weight through day 43 after one injection. Duration of weight change and elimination half-life measure different things.",
+    "citation": {
+      "label": "Coskun et al., single-dose study, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35985340/"
+    }
+  },
+  {
+    "name": "Oxytocin",
+    "slug": "oxytocin",
+    "half_life": "~1–6 min",
+    "evidence_tier": "Established",
+    "receptors": "Oxytocin receptor (OXTR), a class A GPCR",
+    "species": "Human",
+    "route": "Unspecified",
+    "pk_note": "The Pitocin label gives a plasma half-life of about one to six minutes. It shortens in late pregnancy and during lactation.",
+    "citation": {
+      "label": "Pitocin label, Clinical Pharmacology",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d4b2c25-2e5d-49b5-93bc-2ae8a20916d1"
+    }
+  },
+  {
+    "name": "BPC-157",
+    "slug": "bpc-157",
+    "half_life": null,
+    "evidence_tier": "Preclinical",
+    "receptors": "No established receptor; proposed effects on angiogenesis and growth-factor pathways",
+    "pk_note": "No reliable human half-life is established; an elimination curve would imply precision the evidence does not have.",
+    "citation": {
+      "label": "Preclinical review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42794771/"
+    }
+  },
+  {
+    "name": "Tirzepatide",
+    "slug": "tirzepatide",
+    "half_life": "~5 days (~120 h)",
+    "evidence_tier": "Established",
+    "receptors": "GIP receptor + GLP-1 receptor",
+    "species": "Human",
+    "route": "Subcutaneous",
+    "citation": {
+      "label": "Mounjaro prescribing information §12.3, 2022",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf"
+    }
+  }
+]
