@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peptide half-life comparison</title>
+  <style>
+    :root {
+      --ink: #14110F;
+      --bone: #F2ECE1;
+      --panel: #D9D3C7;
+      --teal: #0F5E63;
+      --oxblood: #7A2B2B;
+      --brass: #A98B4E;
+      --muted: #5c564c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.45 "Source Serif 4", "Iowan Old Style", Georgia, serif;
+      color: var(--ink);
+      background: var(--bone);
+    }
+    .widget {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding: 1rem 1.1rem 1.2rem;
+      border: 1px solid var(--brass);
+      background: var(--bone);
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    p { margin: 0.4rem 0; }
+    .lede, .note, .credit { color: var(--muted); font-size: 0.92rem; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.9rem 0;
+    }
+    label { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    select {
+      width: 100%;
+      padding: 0.4rem 0.45rem;
+      border: 1px solid var(--brass);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .bars { display: grid; gap: 0.7rem; margin: 0.8rem 0 0.4rem; }
+    .bar-label { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.92rem; }
+    .track {
+      height: 0.7rem;
+      background: var(--panel);
+      margin-top: 0.25rem;
+    }
+    .fill { height: 100%; background: var(--teal); }
+    .fill.second { background: var(--oxblood); }
+    .missing { font-size: 0.92rem; }
+    a { color: var(--teal); }
+    .credit { margin-top: 0.8rem; }
+    @media (max-width: 32rem) {
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="widget" aria-labelledby="hl-title">
+    <h1 id="hl-title">Half-life comparison</h1>
+    <p class="lede">Catalog durations for two molecules. Bars use one log scale from one minute to seven days. Missing values stay missing.</p>
+    <div class="row">
+      <div>
+        <label for="mol-a">First molecule</label>
+        <select id="mol-a"></select>
+      </div>
+      <div>
+        <label for="mol-b">Second molecule</label>
+        <select id="mol-b"></select>
+      </div>
+    </div>
+    <div class="bars" id="bars" aria-live="polite"></div>
+    <p class="note" id="limits"></p>
+    <p class="credit">
+      Source: <a href="https://peptidehormone.com/tools/half-life">Peptide Hormone half-life tool</a>.
+      Values match the catalog snapshot used on that page. Open the full tool for species, route, citations and the washout model.
+    </p>
+  </section>
+  <script>
+    const TOOL = "https://peptidehormone.com/tools/half-life";
+    const MOLECULES = [
+      { slug: "glp-1", name: "GLP-1", halfLife: "~1–2 min", minutes: 1.5, evidence: "Established", note: "Native peptide. DPP-4 cleavage." },
+      { slug: "oxytocin", name: "Oxytocin", halfLife: "~1–6 min", minutes: 3, evidence: "Established", note: "Pitocin label. Plasma half-life about one to six minutes." },
+      { slug: "semaglutide", name: "Semaglutide", halfLife: "~7 days (~165 h)", minutes: 9900, evidence: "Established", note: "Ozempic label. Human subcutaneous product." },
+      { slug: "tirzepatide", name: "Tirzepatide", halfLife: "~5 days (~120 h)", minutes: 7200, evidence: "Established", note: "Mounjaro label. Human subcutaneous product." },
+      { slug: "retatrutide", name: "Retatrutide", halfLife: "~6 days", minutes: 8640, evidence: "Investigational", note: "Human study. Coskun et al., 2022." },
+      { slug: "bpc-157", name: "BPC-157", halfLife: null, minutes: null, evidence: "Preclinical", note: "No reliable human half-life is established." }
+    ];
+
+    const bySlug = Object.fromEntries(MOLECULES.map((m) => [m.slug, m]));
+    const selectA = document.getElementById("mol-a");
+    const selectB = document.getElementById("mol-b");
+    const bars = document.getElementById("bars");
+    const limits = document.getElementById("limits");
+
+    function fillSelect(select, selected) {
+      select.innerHTML = MOLECULES.map((m) =>
+        `<option value="${m.slug}"${m.slug === selected ? " selected" : ""}>${m.name}</option>`
+      ).join("");
+    }
+
+    const SCALE_MIN = 1;
+    const SCALE_MAX = 7 * 1440;
+
+    function barWidth(minutes) {
+      if (minutes == null || minutes <= 0) return 0;
+      const clamped = Math.min(Math.max(minutes, SCALE_MIN), SCALE_MAX);
+      const span = Math.log10(SCALE_MAX) - Math.log10(SCALE_MIN);
+      return Math.max(4, ((Math.log10(clamped) - Math.log10(SCALE_MIN)) / span) * 100);
+    }
+
+    function render() {
+      const a = bySlug[selectA.value];
+      const b = bySlug[selectB.value];
+      bars.innerHTML = [a, b].map((m, i) => {
+        const href = TOOL + "?molecule=" + encodeURIComponent(m.slug);
+        if (m.minutes == null) {
+          return `<div class="missing"><strong>${m.name}</strong> · ${m.evidence}<br>${m.halfLife || "Half-life unavailable"} · <a href="${href}">Open ${m.name} in the half-life tool</a></div>`;
+        }
+        const width = barWidth(m.minutes).toFixed(1);
+        return `<div>
+          <div class="bar-label"><span><a href="${href}">${m.name}</a> · ${m.evidence}</span><span>${m.halfLife}</span></div>
+          <div class="track" role="img" aria-label="${m.name} catalog half-life ${m.halfLife}">
+            <div class="fill${i ? " second" : ""}" style="width:${width}%"></div>
+          </div>
+        </div>`;
+      }).join("");
+      limits.textContent = a.note + " " + b.note;
+    }
+
+    fillSelect(selectA, "semaglutide");
+    fillSelect(selectB, "tirzepatide");
+    selectA.addEventListener("change", render);
+    selectB.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
