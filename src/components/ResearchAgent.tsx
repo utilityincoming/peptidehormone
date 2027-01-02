@@ -13,6 +13,7 @@ import remarkGfm from "remark-gfm";
 import { controlStates } from "@/lib/interaction-states";
 import { TIERS, type Tier } from "@/lib/evidence/types";
 import type { Citation, SearchLog } from "@/lib/research-sources";
+import { RESEARCH_PROMPTS } from "@/lib/research-prompts";
 
 type AnswerState = "complete" | "no-grounding" | "citation-failed" | "stopped";
 const storageKey = "research-transcript-v1";
@@ -40,13 +41,6 @@ interface PassStatus {
   limit: number | null;
   checkoutUrl: string | null;
 }
-
-const SUGGESTIONS = [
-  "What is the incretin effect, and why is it blunted in type 2 diabetes?",
-  "How do oxytocin and vasopressin differ despite near-identical sequences?",
-  "Why does pulsatile vs continuous GnRH exposure have opposite effects?",
-  "What can a receptor-binding experiment tell us, and what takes a human study to answer?",
-];
 
 export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }) {
   const searchParams = useSearchParams();
@@ -345,16 +339,25 @@ export default function ResearchAgent({ vendorHosts }: { vendorHosts: string[] }
                 <span className="mt-1 block text-sm text-secondary">Two amino acids differ. See how the sequences relate to water balance and reproduction.</span>
               </Link>
               <h2 className="mt-6 text-sm font-medium">Ask a starting question</h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-secondary">
+                Each prompt names a measurement or a record. Open the linked monograph first if you want the catalog wording.
+              </p>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {SUGGESTIONS.map((s) => (
-                  <button
-                    key={s}
-                    disabled={Boolean(!status?.token || unavailable || seconds || queued || exhausted || status?.remaining === 0)}
-                    onClick={() => send(s)}
-                    className="rounded-xl border border-ink/10 bg-panel/40 p-4 text-left text-sm leading-6 text-ink/75 transition-colors hover:border-accent/50 hover:text-ink"
-                  >
-                    {s}
-                  </button>
+                {RESEARCH_PROMPTS.map((prompt) => (
+                  <div key={prompt.question} className="rounded-xl border border-ink/10 bg-panel/40 p-4">
+                    <button
+                      type="button"
+                      onClick={() => setInput(prompt.question)}
+                      className="w-full text-left text-sm leading-6 text-ink/75 transition-colors hover:text-ink"
+                    >
+                      {prompt.question}
+                    </button>
+                    {prompt.monograph && (
+                      <Link href={prompt.monograph.href} className="mt-2 inline-block text-sm text-accent underline">
+                        {prompt.monograph.label}
+                      </Link>
+                    )}
+                  </div>
                 ))}
               </div>
               <p className="mt-8 text-xs leading-5 text-secondary">

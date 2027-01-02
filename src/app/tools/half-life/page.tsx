@@ -56,6 +56,15 @@ export default async function HalfLifePage({
           </div>
 
           <PKExplorer rows={pkRows} version={PK_VERSION} query={await searchParams} />
+          <section className="mt-10 max-w-3xl" aria-labelledby="embed-widget">
+            <h2 id="embed-widget" className="font-display text-xl font-semibold">Embeddable comparison</h2>
+            <p className="mt-3 text-sm leading-6 text-ink/70">
+              A compact two-molecule view of the same catalog half-lives. Missing values stay missing.
+              {" "}
+              <Link href="/embed/half-life" className="text-accent underline">Open the embeddable widget</Link>
+            </p>
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-ink/10 bg-panel/40 p-4 text-xs leading-5 text-ink/70"><code>{`<iframe src="https://peptidehormone.com/embed/half-life" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>`}</code></pre>
+          </section>
           <section aria-label="Dataset documentation" className="mt-6 max-w-3xl space-y-3 text-sm leading-6">
             <h3 className="font-display text-xl">{pkDataset.name}</h3>
             <p>{pkDataset.description}</p>

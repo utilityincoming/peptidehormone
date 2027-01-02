@@ -66,6 +66,7 @@ export function GET() {
     "## Tools",
     `- [Peptide cycle planner](${SITE}/tools/cycle-planner): the lists sellers group by goal, read as clocks — shared receptors, measured half-lives, and timing labels that are convention. Reference ranges and a supply estimate. Research-use only.`,
     `- [Half-life & dosing calculator](${SITE}/tools/half-life): model bioactive duration, accumulation, and steady state from a half-life and dosing interval.`,
+    `- [Embeddable half-life comparison](${SITE}/embed/half-life): compare two catalog half-lives. Missing values stay missing.`,
     `- [Analog comparison](${SITE}/tools/compare): compare the molecules in a lineage side by side.`,
     "",
     "## Comparisons",
