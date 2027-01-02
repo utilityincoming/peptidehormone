@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
+from render_examples import render
 from share_card import (
     LINKEDIN_LIMIT,
     X_LIMIT,
@@ -89,6 +90,10 @@ class ShareCardTests(unittest.TestCase):
                 self.assertLessEqual(result.character_count, limit, row["slug"])
                 if row.get("half_life") in (None, ""):
                     self.assertIn("Not established in the catalog", result.card)
+
+    def test_examples_md_matches_the_renderer(self):
+        recorded = (ROOT / "examples.md").read_text(encoding="utf-8")
+        self.assertEqual(recorded, render())
 
 
 if __name__ == "__main__":

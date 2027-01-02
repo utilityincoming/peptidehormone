@@ -35,7 +35,8 @@ python3 -m unittest distribution/test_share_card.py
 ```
 
 `examples.md` holds the five generated cards for semaglutide, retatrutide,
-oxytocin, BPC-157 and tirzepatide.
+oxytocin, BPC-157 and tirzepatide. The Python tests fail if that file no longer
+matches `render_examples.py`.
 
 X cards stay within 280 characters. LinkedIn cards stay within 700 and include
 the citation URL, the monograph URL and the half-life tool link. If a LinkedIn

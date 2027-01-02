@@ -30,7 +30,14 @@ test("embed query params start the widget on the requested pair", async ({ page 
   await expect(page.getByText("Half-life unavailable")).toBeVisible();
 });
 
-test("half-life tool offers the embed snippet and share-card JSON", async ({ page }) => {
+test("embed query a alone keeps the pair on two molecules", async ({ page }) => {
+  await page.goto("/embed/half-life?a=tirzepatide");
+  await expect(page.getByLabel("First molecule")).toHaveValue("tirzepatide");
+  await expect(page.getByLabel("Second molecule")).toHaveValue("semaglutide");
+});
+
+test("half-life tool offers the embed snippet and share-card JSON", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/tools/half-life");
   await expect(page.getByRole("link", { name: "Open the embeddable widget" })).toHaveAttribute(
     "href",
@@ -38,4 +45,8 @@ test("half-life tool offers the embed snippet and share-card JSON", async ({ pag
   );
   await expect(page.getByText('src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157"')).toBeVisible();
   await expect(page.getByRole("link", { name: "share-card JSON" })).toHaveAttribute("href", "/data/share-cards");
+  await page.getByRole("button", { name: "Copy embed snippet" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Embed snippet copied." })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157"');
 });

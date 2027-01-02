@@ -17,6 +17,18 @@ test("monograph copies the catalog share card and alt text", async ({ page, cont
   expect(alt).toContain("Catalog half-life is not established.");
 });
 
+test("monograph links to the embed comparison for that molecule", async ({ page }) => {
+  await page.goto("/hormones/bpc-157");
+  await expect(page.getByRole("link", { name: "Open the half-life comparison" })).toHaveAttribute(
+    "href",
+    "/embed/half-life?a=bpc-157",
+  );
+  await page.getByRole("link", { name: "Open the half-life comparison" }).click();
+  await expect(page.getByLabel("First molecule")).toHaveValue("bpc-157");
+  await expect(page.getByLabel("Second molecule")).toHaveValue("tirzepatide");
+  await expect(page.getByText("Half-life unavailable")).toBeVisible();
+});
+
 test("llms.txt names the share-card JSON and embed pair query", async ({ request }) => {
   const response = await request.get("/llms.txt");
   expect(response.ok()).toBeTruthy();
