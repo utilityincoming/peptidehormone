@@ -38,7 +38,9 @@ python3 -m unittest distribution/test_share_card.py
 oxytocin, BPC-157 and tirzepatide.
 
 X cards stay within 280 characters. LinkedIn cards stay within 700 and include
-the citation URL, the monograph URL and the half-life tool link.
+the citation URL, the monograph URL and the half-life tool link. If a LinkedIn
+card would exceed 700 characters, the renderer drops the PK note and keeps the
+catalog fields.
 
 ## Research-agent prompts
 
@@ -49,11 +51,11 @@ They avoid sales language.
 
 The hosted widget is [https://peptidehormone.com/embed/half-life](https://peptidehormone.com/embed/half-life).
 It reads the catalog, so a missing half-life stays missing, and each molecule
-links back to the full tool. Other pages may frame that route.
+links back to the full tool. Other pages may frame that route. Start on a pair
+with `?a=` and `?b=`.
 
 ```html
-<iframe src="https://peptidehormone.com/embed/half-life" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>
+<iframe src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157" title="Peptide Hormone half-life comparison" width="100%" height="420" loading="lazy"></iframe>
 ```
 
-`half-life-widget.html` remains a static snapshot for offline use. The hosted
-page is the record to embed.
+The hosted page is the record to embed.

@@ -22,8 +22,20 @@ test("embeddable half-life widget uses catalog values and allows framing", async
   );
 });
 
-test("half-life tool offers the embed snippet", async ({ page }) => {
+test("embed query params start the widget on the requested pair", async ({ page }) => {
+  await page.goto("/embed/half-life?a=oxytocin&b=bpc-157");
+  await expect(page.getByLabel("First molecule")).toHaveValue("oxytocin");
+  await expect(page.getByLabel("Second molecule")).toHaveValue("bpc-157");
+  await expect(page.getByText("~1–6 min")).toBeVisible();
+  await expect(page.getByText("Half-life unavailable")).toBeVisible();
+});
+
+test("half-life tool offers the embed snippet and share-card JSON", async ({ page }) => {
   await page.goto("/tools/half-life");
-  await expect(page.getByRole("link", { name: "Open the embeddable widget" })).toHaveAttribute("href", "/embed/half-life");
-  await expect(page.getByText('src="https://peptidehormone.com/embed/half-life"')).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the embeddable widget" })).toHaveAttribute(
+    "href",
+    "/embed/half-life?a=oxytocin&b=bpc-157",
+  );
+  await expect(page.getByText('src="https://peptidehormone.com/embed/half-life?a=oxytocin&b=bpc-157"')).toBeVisible();
+  await expect(page.getByRole("link", { name: "share-card JSON" })).toHaveAttribute("href", "/data/share-cards");
 });

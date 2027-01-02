@@ -62,6 +62,9 @@ import { supplierNote } from "@/lib/supplier-notes";
 import { ResearchSources } from "@/components/ResearchSources";
 import { GlossaryTip } from "@/components/GlossaryTip";
 import { relatedMolecules, neighborReasons } from "@/lib/related";
+import { ShareCardCopy } from "@/components/ShareCardCopy";
+import { shareCardFactsFor } from "@/lib/share-card-facts";
+import { shareCard } from "@/lib/share-card";
 
 const essayLinkLabels: Readonly<Record<string, string>> = {
   "a-switch-not-a-supply": "How GHK-Cu affects skin remodeling in experimental studies",
@@ -528,6 +531,17 @@ export default async function HormonePage({
                   </Link>{" "}
                   explains.
                 </p>
+                {(() => {
+                  const facts = shareCardFactsFor(h);
+                  return (
+                    <ShareCardCopy
+                      name={h.name}
+                      xCard={shareCard(facts, "x").card}
+                      linkedinCard={shareCard(facts, "linkedin").card}
+                      altText={shareCard(facts, "x").alt_text}
+                    />
+                  );
+                })()}
               </section>
             )}
 
